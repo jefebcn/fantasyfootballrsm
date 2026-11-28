@@ -82,7 +82,7 @@ export const CALENDARIO = [
   [9,"libertas","academy","2026-11-22T15:00:00+01:00","Stadio di Acquaviva",1,2],
   [10,"juvenes","murata","2026-11-28T15:00:00+01:00","Stadio di Domagnano",1,2],
   [10,"folgore","fiorentino","2026-11-28T15:00:00+01:00","Stadio di Dogana",3,0],
-  [10,"faetano","pennarossa","2026-11-28T15:00:00+01:00","Stadio di Fiorentino",null,null],
+  [10,"faetano","pennarossa","2026-11-28T15:00:00+01:00","Stadio di Fiorentino",6,5],
   [10,"cosmos","sangiovanni","2026-11-28T15:00:00+01:00","Stadio di Montecchio",1,0],
   [10,"academy","trefiori","2026-11-29T15:00:00+01:00","Stadio di Domagnano",null,null],
   [10,"virtus","cailungo","2026-11-29T15:00:00+01:00","Stadio di Montecchio",null,null],

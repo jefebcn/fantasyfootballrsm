@@ -3675,6 +3675,22 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .sds-home .av-w{width:44px;height:52px;margin:6px 8px 0 4px}
 .sds-home .sds-vai{flex:none;font-size:12px;font-weight:700;display:flex;align-items:center;gap:2px}
 .sds-nota{margin:2px 2px 10px}
+/* Il campo della squadra della settimana (Alex, 29/11: «sistemalo graficamente»):
+   meta' campo vista dalla porta, con la linea di centrocampo in alto, il
+   mezzo cerchio, l'area e l'area piccola attorno al portiere. Le righe sono
+   elementi veri come nel campo dello scontro, cosi' restano dritte e tonde a
+   ogni larghezza; fra una fila e l'altra 36px, perche' la figura sborda 33px. */
+.field.sds-campo{--riga:rgba(255,255,255,.5);overflow:hidden;gap:36px;padding:66px 4px 20px;border-radius:14px;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 54px,rgba(0,0,0,.045) 54px 108px),
+    radial-gradient(130% 70% at 50% 100%,#3aae69,#25894f 60%,#1d7443);
+  box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.field.sds-campo::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--riga);border-radius:3px;pointer-events:none}
+.sds-campo > span{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;border:1.5px solid var(--riga)}
+.sds-campo .sds-cc{top:8px;width:96px;height:48px;border-top:0;border-radius:0 0 48px 48px/0 0 48px 48px}
+.sds-campo .sds-area{bottom:8px;width:62%;height:124px;border-bottom:0}
+.sds-campo .sds-area-p{bottom:8px;width:30%;height:42px;border-bottom:0}
+.sds-campo .sds-lunetta{bottom:130.5px;width:84px;height:22px;border-bottom:0;border-radius:42px 42px 0 0/22px 22px 0 0}
+.sds-campo .line{z-index:1}
 .sds-campo .ps{cursor:pointer}
 .sds-lista{padding:4px 0}
 .sds-riga{display:flex;align-items:center;gap:10px;padding:8px 12px;text-decoration:none;color:inherit}

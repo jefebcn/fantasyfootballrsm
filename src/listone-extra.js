@@ -42,4 +42,5 @@ export const LISTONE_EXTRA = [
   ["academy","Francesco","Onano","C"],
   ["lafiorita","Andrea","Brighi","C"],
   ["pennarossa","Lorenzo","Conti","C"],
+  ["faetano","Gallinetta","Alberto","P"],
 ];

@@ -1,6 +1,6 @@
 /** Shell applicativa: router hash, app bar, drawer, bottom nav, toast, sheet. */
 import { SPRITE } from './sprite.js';
-import { AVATAR_SPRITE } from './avatar.js';
+import { AVATAR_SPRITE, impostaMvp } from './avatar.js';
 import { esc, icon, marchio, pic, mask, crest, plurale, t } from './ui.js';
 import * as S from './state.js';
 import * as diagnostica from './diagnostica.js';
@@ -37,6 +37,8 @@ const ROUTES = [
   ['coppa', views.coppa],
   // I pronostici della giornata (071): anche senza lega
   ['pronostici', views.pronostici],
+  // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
+  ['settimana', views.settimana], ['settimana/:n', views.settimana],
 ];
 
 function resolve(hash) {
@@ -291,6 +293,7 @@ function drawer() {
     <div class="d-sec"><span class="chip">${t('La lega')}</span></div>
     ${item('#/lega', { m: 'leghe' }, t('La tua lega'), S.base.league.inviteCode ? t('codice {codice}', { codice: esc(S.base.league.inviteCode) }) : '')}${item('#/lega', { m: 'squadre' }, t('Partecipanti'), String(S.base.managers.length))}${item('#/regolamento', { m: 'guide' }, t('Regole del gioco'))}${item('#/classifica', { m: 'statistiche' }, t('Classifiche'))}
     <div class="d-sec"><span class="chip">${t('In campo')}</span></div>
+    ${item('#/settimana', 'star', t('Squadra della settimana'), t('e gli MVP di ogni partita'))}
     ${S.base.league.id ? item('#/formazioni', 'users', t('Formazioni di tutti'), t('dalla chiusura di ogni giornata')) : ''}
     ${S.legaPubblica() ? item('#/negozio', { l: 'rose' }, t('La tua rosa'), `${S.rosterIds(S.me()?.id).length}/25`) : ''}${item('#/listone', { m: 'quotazioni' }, t('Listone'), String(S.base.players.length))}${S.legaPubblica()
     // Il mercato degli svincolati e' una gara per chi e' rimasto libero: in
@@ -413,6 +416,9 @@ export function render() {
   // «null is not an object (evaluating 'me.id')» su Rosa). Qui una volta per
   // tutte, invece che in ogni schermata.
   const fuori = view.serveSquadra && !S.me();
+  // Gli MVP dell'ultima giornata hanno il personaggio speciale su ogni
+  // schermata (src/avatar.js). Senza dati del campionato non c'e' nessuno.
+  try { impostaMvp(S.appState() === 'ready' ? S.mvpAttuali() : null); } catch { impostaMvp(null); }
   const corpo = fuori
     ? `<main class="a-body"><div class="empty"><p>${t('Non fai parte di questa lega.')}</p><a class="a-btn" href="#/leghe" style="text-decoration:none">${t('Le mie leghe')}</a></div></main>`
     : view.render(ctx);

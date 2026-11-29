@@ -462,6 +462,17 @@ export function createClient(_url, _key, opts) {
             const x = per.get(p.user_id) || per.set(p.user_id, { user_id: p.user_id, segni: 0, esatti: 0, giocate: 0 }).get(p.user_id);
             x.giocate++; if (p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X')) x.segni++; if (p.gol_casa === r.gc && p.gol_ospite === r.go) x.esatti++;
           }
+          // 075: la serie e il record, con gli stessi conti del database
+          const giornate = [...new Set(ris.map((r) => r.g))].filter((g) => g !== (args.p_in_corso ?? null)).sort((a, b) => b - a);
+          for (const x of per.values()) {
+            const giuste = giornate.map((g) => {
+              const partite = ris.filter((r) => r.g === g);
+              const ok = partite.filter((r) => { const p = T('pronostici').find((q) => q.user_id === x.user_id && q.matchday === g && q.casa === r.c && q.ospite === r.o); return p && p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X'); }).length;
+              return ok * 2 >= partite.length;
+            });
+            const rotta = giuste.indexOf(false); x.serie = rotta < 0 ? giuste.length : rotta;
+            let run = 0; x.record = 0; for (const v of giuste) { run = v ? run + 1 : 0; x.record = Math.max(x.record, run); }
+          }
           const righe = [...per.values()].map((x) => ({ ...x, punti: x.segni + 2 * x.esatti })).sort((a, b) => b.punti - a.punti || b.esatti - a.esatti);
           return { data: righe.map((x) => ({ ...x, posto: righe.findIndex((y) => y.punti === x.punti && y.esatti === x.esatti) + 1, mio: x.user_id === userId,
             nome: T('profiles').find((q) => q.id === x.user_id)?.display_name || 'Giocatore' })), error: null };

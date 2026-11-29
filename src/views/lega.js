@@ -62,6 +62,17 @@ async function caricaTraguardo(ctx) {
   if (t) { traguardo = t; ctx.render(); }
 }
 
+// ---------------------------------------------------------------- chat del gruppo (074)
+// Una riga discreta (Alex, 29/11: «non deve essere una cosa principale»): il
+// tasto per chi e' nella lega, e per l'admin il modo di collegarla. Se la
+// colonna non c'e' ancora nel database (chatLink null) non si vede niente.
+function chatGruppo(admin) {
+  const link = S.base.league.chatLink;
+  if (link === null || link === undefined) return '';
+  if (link) return `<div class="chat-gruppo"><a class="chip" href="${esc(link)}" target="_blank" rel="noopener">${icon('chat', 'ic sm')} Chat del gruppo</a>${admin ? '<button class="chip" id="chat-mod">Cambia link</button>' : ''}</div>`;
+  return admin ? '<div class="chat-gruppo"><button class="chip" id="chat-mod">' + icon('chat', 'ic sm') + ' Collega la chat del gruppo</button></div>' : '';
+}
+
 // ---------------------------------------------------------------- bacheca (064)
 // I messaggi si caricano quando si apre la pagina; non cambiano con la lega,
 // quindi si tengono per id di lega.
@@ -95,6 +106,7 @@ export const lega = {
       <div class="a-card" style="display:flex;flex-direction:column;gap:6px"><b style="font:700 18px var(--font-display)">${esc(L.name)}</b><span class="small muted">${ms.length} partecipanti · ${started ? 'rose assegnate' : 'in attesa delle rose'}</span>
         ${L.inviteCode && !S.legaPubblica() ? `<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="small muted">Codice invito</span><b class="num lega-codice" style="font-size:20px;letter-spacing:.12em">${esc(L.inviteCode)}</b><button class="chip" id="share-code" style="margin-left:auto">${icon('share', 'ic sm')} Invita</button></div>` : ''}
         ${S.legaPubblica() ? `<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="small muted">Aperta a tutti, senza codice</span><button class="chip" id="share-code" style="margin-left:auto">${icon('share', 'ic sm')} Invita</button></div>` : ''}</div>
+      ${chatGruppo(admin)}
       ${reclutatore()}
       ${bacheca(admin, me)}
       ${sec('Partecipanti', `${ms.length}/${S.maxMembri()}`)}
@@ -114,6 +126,16 @@ export const lega = {
     caricaBacheca(ctx);
     caricaTraguardo(ctx);
     root.querySelector('main').addEventListener('click', async (e) => {
+      if (e.target.closest('#chat-mod')) {
+        ctx.sheet(`<h3>Chat del gruppo</h3><p class="small muted">Incolla il link d'invito del gruppo WhatsApp (in WhatsApp: info del gruppo › Invita tramite link) o di Telegram. Lo vede solo chi è nella lega. Lascia vuoto per toglierlo.</p>
+          <input class="field-input" id="chat-link" inputmode="url" autocomplete="off" placeholder="https://chat.whatsapp.com/…" value="${esc(S.base.league.chatLink || '')}">
+          <button class="a-btn" id="chat-salva" style="margin-top:12px">Salva</button>`);
+        document.getElementById('chat-salva').onclick = async () => {
+          try { await S.impostaChatLega(document.getElementById('chat-link').value); ctx.sheet(null); ctx.toast('Chat del gruppo aggiornata'); }
+          catch (err) { ctx.toast(err.message || 'Non salvato: riprova'); }
+        };
+        return;
+      }
       if (e.target.closest('#b-invia')) {
         const area = root.querySelector('#b-testo'); const testo = area.value.trim();
         if (!testo) return;

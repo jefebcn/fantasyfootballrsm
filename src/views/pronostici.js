@@ -37,6 +37,20 @@ export function risultati() {
   return out;
 }
 
+/**
+ * La giornata chiusa che sta ancora giocando: ha gia' qualche risultato ma non
+ * tutti (le rinviate e quelle senza voto contano come decise). Da' i punti in
+ * classifica a ogni risultato del weekend; la serie (075) la conta a fine.
+ */
+export function giornataInCorso() {
+  const n = ultimaChiusa(); if (!n) return null;
+  const gare = S.matchesOf(n);
+  const decise = gare.filter((m) => m.status !== 'scheduled').length;
+  return decise < gare.length ? n : null;
+}
+/** Cambia quando arriva un risultato: e' il segnale per ricaricare la classifica. */
+const firma = () => risultati().map((r) => `${r.g}${r.c}${r.gc}-${r.go}`).join('|');
+
 /** Punti di un pronostico su un risultato: 0, 1 (segno) o 3 (esatto). */
 export function punti(p, r) {
   if (!p || !r) return null;
@@ -49,15 +63,17 @@ const manca = (e) => /does not exist|schema cache|could not find|pronostici/i.te
 async function carica(ctx) {
   const io = uid();
   const lega = S.base.league?.id || null;
-  if (!io || caricando || (st.caricato && st.per === io && classifiche.per === lega)) return;
+  const f = firma();
+  if (!io || caricando || (st.caricato && st.per === io && classifiche.per === lega && classifiche.firma === f)) return;
   caricando = true;
   try {
+    const ris = risultati(); const inCorso = giornataInCorso();
     const [righe, gen, leg] = await Promise.all([
       remote.mieiPronostici(io),
-      remote.pronosticiClassifica(risultati()),
-      lega ? remote.pronosticiClassifica(risultati(), lega) : Promise.resolve(null)]);
+      remote.pronosticiClassifica(ris, null, inCorso),
+      lega ? remote.pronosticiClassifica(ris, lega, inCorso) : Promise.resolve(null)]);
     st = { per: io, caricato: true, attivo: true, miei: new Map(righe.map((r) => [chiave(r.matchday, r.casa, r.ospite), r])) };
-    classifiche = { per: lega, generale: gen, lega: leg };
+    classifiche = { per: lega, generale: gen, lega: leg, firma: f };
   } catch (e) {
     st = { per: io, caricato: true, attivo: !manca(e), errore: e.message, miei: new Map() };
   }
@@ -130,11 +146,20 @@ function classifica() {
   const lista = scheda === 'lega' ? classifiche.lega : classifiche.generale;
   const corpo = lista === null ? `<p class="small muted">${t('Carico…')}</p>`
     : !lista.length ? `<p class="small muted">${t('La classifica parte dalla prima giornata chiusa con un risultato.')}</p>`
-    : lista.map((r) => `<div class="pr-cl${r.mio ? ' mio' : ''}"><span class="num pos">${r.posto}</span><b>${esc(r.nome)}</b><span class="small muted">${r.esatti === 1 ? t('1 esatto') : t('{e} esatti', { e: r.esatti })}</span><span class="num pt">${r.punti}</span></div>`).join('');
+    : lista.map((r) => `<div class="pr-cl${r.mio ? ' mio' : ''}"><span class="num pos">${r.posto}</span><b>${esc(r.nome)}${fuoco(r.serie)}</b><span class="small muted">${r.esatti === 1 ? t('1 esatto') : t('{e} esatti', { e: r.esatti })}</span><span class="num pt">${r.punti}</span></div>`).join('');
   const schede = S.base.league?.id ? `<div class="segwrap"><div class="seg seg-cls" role="tablist">
     <button class="${scheda === 'generale' ? 'on' : ''}" data-scheda="generale" role="tab">${t('Tutti')}</button>
     <button class="${scheda === 'lega' ? 'on' : ''}" data-scheda="lega" role="tab">${t('La tua lega')}</button></div></div>` : '';
-  return `${sec(t('Classifica dei pronostici'), t('segno 1, esatto 3'))}${schede}<div class="a-card pr-classifica">${corpo}</div>`;
+  const inCorso = giornataInCorso();
+  const live = inCorso ? `<p class="pr-live"><span class="badge badge--live"><i class="pulse"></i>${t('Live')}</span> ${t('Giornata {n} in corso: la classifica si aggiorna a ogni risultato.', { n: inCorso })}</p>` : '';
+  const io = (lista || []).find((r) => r.mio);
+  const mia = io && io.serie != null ? `<p class="pr-serie small">${io.serie >= 1 ? t('La tua serie: {f} {n} di fila', { f: '🔥', n: io.serie }) : t('Nessuna serie aperta')}${io.record > io.serie ? ` · ${t('record {n}', { n: io.record })}` : ''}</p>` : '';
+  return `${sec(t('Classifica dei pronostici'), t('segno 1, esatto 3'))}${schede}${live}<div class="a-card pr-classifica">${corpo}</div>${mia}
+    ${lista?.some((r) => r.serie != null) ? `<p class="small muted pr-regola">${t('🔥 la serie: giornate di fila con almeno metà dei segni giusti. Saltarne una la spegne.')}</p>` : ''}`;
+}
+/** Il fuocherello accanto al nome: da due giornate giuste di fila in su. */
+function fuoco(n) {
+  return n >= 2 ? ` <span class="pr-fuoco" title="${esc(t('{n} giornate giuste di fila', { n }))}">🔥${n}</span>` : '';
 }
 
 export const pronostici = {

@@ -12,6 +12,7 @@ export const giocatore = {
     return `<main class="a-body">
       <div class="a-card" style="display:flex;gap:14px;align-items:center">${avatarGrande(p, club)}<div style="flex:1"><b style="font:700 18px var(--font-display)">${esc(p.firstName)} ${esc(p.lastName)}</b>${(() => { const q = S.squalifica(p.id); return q ? ` <i class="squal" title="${esc(q.motivo)}">${t('SQUALIFICATO')}</i><br><span class="small" style="color:var(--negative)">${t('Salta la {n}ª giornata: {motivo}', { n: S.giornataDaSchierare(), motivo: esc(q.motivo) })}</span>` : ''; })()}<br><span class="small muted">${esc(club.name)} · ${t(roleName(p.role))} · ${p.isActive ? (owner ? t('di {squadra}', { squadra: esc(owner.teamName) }) : t('svincolato')) : `<b style="color:var(--negative)">${t('fuori dal campionato (art. 3.3)')}</b>`}</span>${S.haAderito(p.id) ? `<br><span class="aderito" title="${t('Ha confermato che il suo nome può comparire nel gioco')}">${icon('check')}${t('Ha aderito a Fantatitano')}</span>` : ''}</div>${roleChip(p.role)}</div>
       <div class="a-card a-stats"><div><b>${p.quotation}</b><span>${t('Quotazione')}</span></div><div><b>${cnt ? fmt(sum / cnt) : '–'}</b><span>${t('Media FV')}</span></div><div><b>${cnt}</b><span>${t('Presenze')}</span></div><div><b>${hist.reduce((s, h) => s + h.evs.filter((e) => e.type === 'goal').length, 0)}</b><span>${t('Gol')}</span></div></div>
+      ${(() => { const mvp = S.mvpStagione().get(p.id) || 0; const sds = S.presenzeSettimana().get(p.id) || 0; return mvp || sds ? `<a class="a-card a-stats sds-stats" href="#/settimana" style="text-decoration:none;color:inherit"><div><b>${mvp}</b><span>${t('MVP di partita')}</span></div><div><b>${sds}</b><span>${t('Squadra della settimana')}</span></div></a>` : ''; })()}
       <a class="a-btn sec" href="#/confronto/${esc(p.id)}" style="text-decoration:none;justify-content:center">${t('Confronta con un altro {ruolo}', { ruolo: t(roleName(p.role)).toLowerCase() })}</a>
       <div class="vlist voti-spiegati"><div class="vhead">${t('Storico giornate')}<span class="small muted">${t('tocca una giornata: da dove viene il voto')}</span></div>${storico(p, hist)}</div>
     </main>`;
@@ -28,5 +29,5 @@ function storico(p, hist) {
   const ultima = [...hist].reverse().find((h) => h.r && !h.r.isSV)?.n;
   return [...hist].reverse().map(({ n, r, m, evs }) => voteRow({ ...p, name: t('Giornata {n}', { n }) },
     m ? { name: `${S.clubsById.get(m.homeClubId).name} ${m.status === 'played' ? `${m.homeGoals}-${m.awayGoals}` : '—'} ${S.clubsById.get(m.awayClubId).name}` } : null,
-    r ? { ...r, events: evs } : null, { minutes: r?.minutes, expanded: n === ultima })).join('');
+    r ? { ...r, events: evs } : null, { minutes: r?.minutes, expanded: n === ultima, mvp: S.eMvp(p.id, n) })).join('');
 }

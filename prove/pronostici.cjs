@@ -93,10 +93,17 @@ const OUT = process.env.USCITA || '/tmp';
   // diretta, nello stesso formato che usa la pagina
   const cl = await p.evaluate(async ({ n, m0 }) => (await import('/src/backend.js')).pronosticiClassifica([{ g: n, c: m0.c, o: m0.o, gc: 0, go: 2 }]), { n, m0 });
   vero(cl.length === 2 && cl[0].punti === 3 && cl[0].mio && cl[1].punti === 0, `classifica dopo 0-2: ${JSON.stringify(cl)}`);
+  // 075: la giornata finita accende la serie di chi ha indovinato; se e' ancora
+  // in corso da' i punti ma la serie aspetta
+  vero(cl[0].serie === 1 && cl[1].serie === 0, `serie a giornata finita: ${cl.map((x) => x.serie)}`);
+  const cl2 = await p.evaluate(async ({ n, m0 }) => (await import('/src/backend.js')).pronosticiClassifica([{ g: n, c: m0.c, o: m0.o, gc: 0, go: 2 }], null, n), { n, m0 });
+  vero(cl2[0].punti === 3 && cl2[0].serie === 0, `giornata in corso: punti ${cl2[0].punti}, serie ${cl2[0].serie}`);
 
   await p.evaluate(() => { location.hash = '#/'; }); await w(600);
   await p.evaluate(() => { location.hash = '#/pronostici'; }); await w(1300);
   vero(await p.$('.pr-classifica'), 'la classifica c\'è');
+  const attesa = await p.evaluate(async () => (await import('/src/views/pronostici.js')).giornataInCorso());
+  vero(!!(await p.$('.pr-live')) === !!attesa, `la scritta live c'e' solo con una giornata in corso (${attesa})`);
   vero(err.length === 0, `errori nella pagina: ${err.join(' | ')}`);
   await p.screenshot({ path: `${OUT}/pronostici-classifica.png`, fullPage: true });
 

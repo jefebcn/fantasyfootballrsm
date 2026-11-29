@@ -644,6 +644,13 @@ un nome vero non vede quel campo.
   referto che non regge (gol diversi dal risultato, meno di 22 titolari, meno righe di quelle
   in lega). Quelle restano col tasto «Aggiorna i referti cambiati». Senza la tabella non si
   aggiorna niente da solo.
+- **Chat del gruppo** (074): `leagues.chat_link`, solo link d'invito WhatsApp o Telegram
+  (vincolo `leagues_chat_link_valido`). Lo scrive l'admin della lega con `leagues_update`;
+  senza la colonna il tasto nella pagina della lega non compare.
+- **Serie dei pronostici** (075): `pronostici_classifica` restituisce anche `serie` e
+  `record` (giornate di fila con almeno metà dei segni giusti) e prende `p_in_corso`, la
+  giornata che sta giocando: dà i punti ma per la serie conta a fine giornata. Le app non
+  aggiornate chiamano con tre argomenti e trovano la stessa funzione.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

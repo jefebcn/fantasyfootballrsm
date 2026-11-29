@@ -1,4 +1,5 @@
 import * as S from '../state.js';
+import { premioApp, PREMI_VERI_ATTIVI } from '../premi.js';
 import { esc, premioHtml, fmt, badge, crest, stemmaClub, empty, icon, dateIt, timeIt, freccia, t, lingua } from '../ui.js';
 import { movimenti, conversionParams } from '../engine.js';
 
@@ -122,6 +123,20 @@ function incontri(n) {
  * Restano una promessa fra persone: l'app li scrive e li mostra, non li
  * gestisce e non li paga, e lo dice invece di lasciarlo capire.
  */
+/**
+ * Cosa vince chi arriva primo, in app (src/premi.js). Chiusa di base: si apre
+ * toccandola, per non spingere giu' la classifica. I premi veri dei partner
+ * si annunciano solo nella lega pubblica, l'unica che organizziamo noi, e
+ * solo come «in arrivo» finche' il legale non dice.
+ */
+function premiApp(n) {
+  if (n >= S.base.matchdays.length && S.isFrozen(n)) return '';
+  const pr = premioApp(S.legaPubblica());
+  const veri = S.legaPubblica() && !PREMI_VERI_ATTIVI ? `<p class="small muted">${t('Premi veri offerti dai partner: in arrivo, dopo la verifica delle regole sui concorsi a premio.')}</p>` : '';
+  return `<details class="a-card premi-app"><summary><span class="pa-ico" aria-hidden="true">🏆</span><b>${t(pr.titolo)}</b><span class="small muted">${t('cosa si vince')}</span></summary>
+    <p class="small">${t('Lo vince {chi}:', { chi: t(pr.chi) })}</p><ul>${pr.cosa.map((c) => `<li>${t(c)}</li>`).join('')}</ul>${veri}</details>`;
+}
+
 function premiCard({ vincitori = true } = {}) {
   const pr = S.premiOra();
   const admin = S.isLeagueAdmin();
@@ -283,6 +298,7 @@ export const classifica = {
       return `<main class="a-body">
         ${segPunti}${avviso}
         ${albo(st, n, stato)}
+        ${premiApp(n)}
         ${premiCard()}
         ${tabellaPunti(st, me, inCorso, mosse)}
       </main>`;
@@ -291,6 +307,7 @@ export const classifica = {
     return `<main class="a-body">
       ${seg}${avviso}
       ${albo(st, n, stato)}
+      ${premiApp(n)}
       <div class="cls">${st.map((r) => { const m = S.managersById.get(r.managerId);
         const io = r.managerId === me.id;
         return `<div class="crow${io ? ' io' : ''}">

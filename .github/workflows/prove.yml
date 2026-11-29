@@ -43,8 +43,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # le prove del tabellino FSGC (tests/gol-diretta-marcatore.test.js)
+      # leggono l'HTML con le stesse librerie del lavoro «Storie dei gol»
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Librerie
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          python3 -m pip install --quiet 'beautifulsoup4==4.15.0' 'lxml==6.1.3'
       - name: Lint e prove senza browser
         run: npm test
       - name: Postgres per le prove SQL

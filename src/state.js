@@ -224,7 +224,31 @@ async function loadAll() {
 }
 let timer = null;
 function debounced() { clearTimeout(timer); timer = setTimeout(() => refresh(), 400); }
-export async function refresh() { if (!ready) return; try { await loadAll(); } catch (e) { onError(e); } notify(); }
+/*
+ * IL TELEFONO CHE SI RISVEGLIA (Alex, 29/11: «tocco la notifica, si apre
+ * l'app e dà sempre errore server»). Una notifica riporta su l'app dopo ore:
+ * la ricarica parte nell'istante in cui iOS ridà la rete, e la prima
+ * richiesta muore («Load failed») oppure parte prima che il token scaduto si
+ * rinnovi (anonimo: «permission denied», cioè SESSIONE_PERSA). In tutti e due
+ * i casi sullo schermo compariva «Nessuna connessione al server», e in
+ * Console niente, perché diagnostica.js scarta la rete come rumore.
+ * Un errore così, alla ricarica, si riprova una volta dopo una pausa breve;
+ * solo se fallisce di nuovo si dice.
+ */
+const TRANSITORIO = /failed to fetch|networkerror|load failed|network request failed|network connection was lost|nessuna connessione|permission denied|jwt expired/i;
+export const RIPROVA_MS = 1500;
+export const transitorio = (e) => TRANSITORIO.test(String(e?.message || e || ''));
+export async function refresh() {
+  if (!ready) return;
+  try { await loadAll(); } catch (e) {
+    if (!transitorio(e)) onError(e);
+    else {
+      await new Promise((r) => setTimeout(r, RIPROVA_MS));
+      try { await loadAll(); } catch (e2) { onError(e2); }
+    }
+  }
+  notify();
+}
 /**
  * AL LOCK SI RICARICA DA SOLA. Le formazioni degli altri arrivano solo dal
  * lock in poi (policy lineups_read, 004): chi aveva l'app aperta in quel
@@ -1121,7 +1145,9 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
   segnaAccesso();
   if (Date.now() - tornataAlle < 120000) return;
   tornataAlle = Date.now();
-  if (ready) { programmaAlLock(); refresh(); }
+  // un attimo dopo, non nell'istante del risveglio: la rete e il rinnovo
+  // del token arrivano insieme alla pagina, non prima
+  if (ready) setTimeout(() => { if (!document.hidden) { programmaAlLock(); refresh(); } }, 800);
 });
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
 export const verificaRegistro = () => remote.verificaRegistro();

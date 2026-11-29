@@ -39,12 +39,19 @@ Tre famiglie, ognuna col suo compito, per dare carattere senza rumore:
 
 Tutte da Google Fonts, con fallback di sistema dichiarato.
 
-## Simbolo
+## Simbolo e scritta (decisione di Alex, 29/11/2026)
 
-Le **tre torri** (Guaita, Cesta, Montale) stilizzate in tre rettangoli merlati di altezza
-crescente, con la penna sulla cima. Funziona a 16px come favicon e a 200px come
-watermark nell'hero. Niente stemma ufficiale: l'art. 14.2 richiede autorizzazione per loghi
-e denominazioni, il simbolo delle torri è nostro.
+Questo documento è del primo progetto (palette azzurra e torri): per colori e font di oggi
+vale `CLAUDE.md`. Il simbolo è la **corona viola disegnata a mano**, che non si modifica.
+
+- **Marchio:** corona + «FANTATITANO» in Anton, alti uguali e attaccati, sempre in
+  quest'ordine. Su scuro: corona lime, FANTA bianco, TITANO lime. Su chiaro: corona viola,
+  FANTA nero, TITANO viola. È la funzione `logo()` del kit social.
+- **Niente lettere speciali nella scritta.** Provate il 29/11 e scartate: torri al posto di
+  T-I-T, corona sopra o al posto della I, tagli, vetta nella A, varianti generate con l'IA.
+  Il segno distintivo è la corona: lo si rafforza usandola sempre uguale accanto al nome.
+- Bozza tenuta da parte, non in uso: uno **scudetto** con corona, nome e fascia
+  bianco-azzurra, per maglie, Coppa e premi, solo se Alex lo chiede.
 
 ## Scelte di prodotto che si vedono nell'interfaccia
 

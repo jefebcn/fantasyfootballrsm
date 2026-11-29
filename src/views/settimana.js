@@ -52,7 +52,7 @@ export const settimana = {
       ${stato}
       <a class="a-card sds-titano" href="#/giocatore/${esc(tit.id)}">${avatarGrande(tit, ct)}<span class="nm"><span class="sds-chips"><span class="chip">${t('Titano della giornata')}</span><i class="mvp-tag">MVP</i></span><b>${esc(tit.name)}</b><span>${esc(ct.name || '')}</span></span><span class="fv">${fmt(votoTit)}</span></a>
       <div class="a-sec"><b>${t('La squadra della settimana')}</b><span>${t('3-4-3 · totale {v}', { v: fmt(sds.totale) })}</span></div>
-      <div class="field fd-campo sds-campo">${campo(sds)}<span class="box bot"></span></div>
+      <div class="field fd-campo sds-campo"><span class="sds-cc"></span><span class="sds-area"></span><span class="sds-area-p"></span><span class="sds-lunetta"></span>${campo(sds)}</div>
       ${mvpDiOgniPartita(n)}
       <p class="small muted" style="margin:12px 2px">${t('I migliori fantavoti della giornata per ruolo, fra le partite finite. A pari voto conta chi ha segnato di più, poi chi ha giocato di più.')}</p>
     </main>`;

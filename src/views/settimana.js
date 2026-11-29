@@ -1,6 +1,5 @@
 import * as S from '../state.js';
 import { esc, fmt, avatar, avatarGrande, roleChip, badge, logo, t } from '../ui.js';
-import { mvpOra } from '../avatar.js';
 
 /**
  * La squadra della settimana (Alex, 29/11): i migliori fantavoti di ogni
@@ -17,7 +16,7 @@ function campo(sds) {
   // Attaccanti in alto, portiere in fondo: si legge come una formazione.
   return ['A', 'C', 'D', 'P'].map((r) => `<div class="line">${sds.ruoli[r].map((x) => {
     const p = S.playersById.get(x.playerId); const c = club(x.playerId);
-    return `<a class="ps" href="#/giocatore/${esc(p.id)}" style="--tc:${esc(c.color || '#555')};text-decoration:none;color:inherit"><span class="av faccia">${x.playerId === sds.titano ? '<span class="cap" title="' + esc(t('Titano della giornata')) + '">T</span>' : ''}${avatar(p, c)}${roleChip(x.role)}</span><span class="pill"><span>${fmt(x.voto)}</span></span><b>${esc(p.lastName)}${x.mvp && !mvpOra(x.playerId) ? ' <small class="sds-mvp">MVP</small>' : ''}</b></a>`;
+    return `<a class="ps${x.mvp ? ' mvp' : ''}" href="#/giocatore/${esc(p.id)}" style="--tc:${esc(c.color || '#555')};text-decoration:none;color:inherit"><span class="av faccia">${x.playerId === sds.titano ? '<span class="cap" title="' + esc(t('Titano della giornata')) + '">T</span>' : ''}${avatar(p, c)}${roleChip(x.role)}</span><span class="pill"><span>${fmt(x.voto)}</span></span><b>${esc(p.lastName)}</b></a>`;
   }).join('')}</div>`).join('');
 }
 
@@ -51,7 +50,7 @@ export const settimana = {
     return `<main class="a-body">
       <div class="topbar">${badge(S.matchdayStatus(n))}${scelta}</div>
       ${stato}
-      <a class="a-card sds-titano" href="#/giocatore/${esc(tit.id)}">${avatarGrande(tit, ct)}<span class="nm"><span class="chip">${t('Titano della giornata')}</span><b>${esc(tit.name)}</b><span>${esc(ct.name || '')}</span></span><span class="fv">${fmt(votoTit)}</span></a>
+      <a class="a-card sds-titano" href="#/giocatore/${esc(tit.id)}">${avatarGrande(tit, ct)}<span class="nm"><span class="sds-chips"><span class="chip">${t('Titano della giornata')}</span><i class="mvp-tag">MVP</i></span><b>${esc(tit.name)}</b><span>${esc(ct.name || '')}</span></span><span class="fv">${fmt(votoTit)}</span></a>
       <div class="a-sec"><b>${t('La squadra della settimana')}</b><span>${t('3-4-3 · totale {v}', { v: fmt(sds.totale) })}</span></div>
       <div class="field fd-campo sds-campo">${campo(sds)}<span class="box bot"></span></div>
       ${mvpDiOgniPartita(n)}

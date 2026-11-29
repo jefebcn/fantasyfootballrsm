@@ -276,7 +276,7 @@ function titanoGiornata() {
   const p = S.playersById.get(sds.titano); if (!p) return '';
   const c = S.clubsById.get(p.clubId) || {};
   const voto = Object.values(sds.ruoli).flat().find((x) => x.playerId === sds.titano)?.voto;
-  return `<a class="a-card sds-home" href="#/settimana/${n}"><span class="av-w">${avatar(p, c)}</span><span class="nm"><span class="chip">${t('Titano della {n}ª', { n })}</span><b>${esc(p.name)}</b><span>${esc(c.name || '')} · ${t('fantavoto {v}', { v: fmt(voto) })}</span></span><span class="sds-vai">${t('Squadra della settimana')} ${icon('chev', 'ic sm')}</span></a>`;
+  return `<a class="a-card sds-home" href="#/settimana/${n}"><span class="av-w">${avatar(p, c)}</span><span class="nm"><span class="sds-chips"><span class="chip">${t('Titano della {n}ª', { n })}</span><i class="mvp-tag">MVP</i></span><b>${esc(p.name)}</b><span>${esc(c.name || '')} · ${t('fantavoto {v}', { v: fmt(voto) })}</span></span><span class="sds-vai">${t('Squadra della settimana')} ${icon('chev', 'ic sm')}</span></a>`;
 }
 
 /**

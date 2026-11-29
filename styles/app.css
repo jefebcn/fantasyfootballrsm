@@ -3643,8 +3643,10 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 /* L'MVP della partita (src/avatar.js, Alex 29/11: «diventi tipo incredibile»):
    fino alla giornata dopo il suo personaggio brilla d'oro su ogni schermata.
    La figura resta la sua — nessun disegno nuovo da tenere allineato a 130
-   caricature — ma ha un alone che pulsa, i raggi che girano dietro e la
-   targhetta MVP. Solo filter sulla figura: transform la tiene centrata. */
+   caricature — ma ha un alone che pulsa e i raggi che girano dietro.
+   La scritta MVP non va mai sulla figura ne' sul nome (Alex, 29/11): sta a
+   parte, come segmento dorato del voto in campo o targhetta accanto al nome.
+   Solo filter sulla figura: transform la tiene centrata. */
 .av-fig.av-mvp,.ps .av.faccia .av-fig.av-mvp,.slot .av.faccia .av-fig.av-mvp{
   filter:drop-shadow(0 0 2px #FFE88A) drop-shadow(0 0 7px rgba(255,190,20,.9)) saturate(1.25) brightness(1.06);
   animation:mvp-luce 2.4s ease-in-out infinite}
@@ -3654,15 +3656,16 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
     radial-gradient(closest-side,#fff3b08c,#ffd84000);
   -webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000);
   animation:mvp-raggi 10s linear infinite}
-:is(.av-w,.av-big,.av.faccia):has(> .av-mvp)::after{content:"MVP";position:absolute;top:-7px;right:-9px;z-index:3;pointer-events:none;
-  padding:2px 4px;border-radius:6px;border:1.5px solid #fff;background:linear-gradient(#FFE88A,#E5A300);color:#3A2400;
-  font:800 8px/1 var(--font-display);letter-spacing:.04em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.av-w:has(> .av-mvp)::after{top:-9px;right:-11px;font-size:7px}
 @keyframes mvp-raggi{to{rotate:360deg}}
 @keyframes mvp-luce{50%{filter:drop-shadow(0 0 3px #FFF6C4) drop-shadow(0 0 12px rgba(255,190,20,1)) saturate(1.4) brightness(1.14)}}
 @media (prefers-reduced-motion:reduce){.av-fig.av-mvp,:is(.av-w,.av-big,.av.faccia):has(> .av-mvp)::before{animation:none}}
 /* La riga del voto dell'MVP, nella lista dei voti. */
-.vr .mvp-tag{flex:none;margin-left:4px;padding:2px 5px;border-radius:6px;background:linear-gradient(#FFE88A,#E5A300);color:#3A2400;font:800 9px/1 var(--font-display);letter-spacing:.04em}
+.mvp-tag{display:inline-block;flex:none;vertical-align:middle;padding:2px 5px;border-radius:6px;background:linear-gradient(#FFE88A,#E5A300);color:#3A2400;font:800 9px/1 var(--font-display);font-style:normal;letter-spacing:.04em}
+.vr .nm b.con-mvp{display:flex;align-items:center;gap:5px}
+.vr .nm b.con-mvp bdi{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* In campo l'MVP ha un segmento dorato in fondo al voto, sotto il personaggio. */
+.ps:is(.mvp,:has(.av-mvp)) .pill::after{content:"MVP";display:flex;align-items:center;padding:0 6px;background:linear-gradient(#FFE88A,#E5A300);color:#3A2400;font:800 9.5px/1 var(--font-display);letter-spacing:.04em}
+.sds-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 /* La squadra della settimana (src/views/settimana.js) e il Titano in home. */
 .sds-titano,.sds-home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .sds-titano .nm,.sds-home .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -3673,7 +3676,6 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .sds-home .sds-vai{flex:none;font-size:12px;font-weight:700;display:flex;align-items:center;gap:2px}
 .sds-nota{margin:2px 2px 10px}
 .sds-campo .ps{cursor:pointer}
-.sds-campo .ps b small.sds-mvp,.sds-mvp{display:inline-block;padding:1px 3px;border-radius:4px;background:#E5A300;color:#3A2400;font:800 8px/1.2 var(--font-display)}
 .sds-lista{padding:4px 0}
 .sds-riga{display:flex;align-items:center;gap:10px;padding:8px 12px;text-decoration:none;color:inherit}
 .sds-riga+.sds-riga{border-top:1px solid var(--border)}

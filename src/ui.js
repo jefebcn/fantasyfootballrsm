@@ -142,7 +142,7 @@ export function voteRow(player, club, rating, { expanded = false, captain = fals
     ? `<div><span>${esc(rating?.svReason ? voceVoto(rating.svReason) : t('non entrato'))}<em>art. 4 / 10</em></span><span>S.V.</span></div>`
     : rating.breakdown.map((l) => `<div><span>${esc(voceVoto(l.label))}${l.note ? `<em>${esc(notaVoto(l.note))}</em>` : ''}</span><span class="${l.value > 0 && l.label !== 'Voto base' ? 'pos' : l.value < 0 ? 'neg' : ''}">${l.label === 'Voto base' ? fmt(l.value) : signed(l.value)}</span></div>`).join('')
       + `<div class="tot"><span>${t('Fantavoto')}</span><span>${fmt(rating.fantaVote)}</span></div>`;
-  return `<button class="vr" data-toggle>${roleChip(player.role)}<span class="nm"><b>${esc(player.name)}${mvp ? `<span class="mvp-tag" title="${t('Il migliore della partita')}">MVP</span>` : ''}</b><span>${esc(club?.name || '')}${min ? ` · ${min}'` : ''}</span></span><span class="ev">${rating?.events ? evTiles(rating.events) : ''}</span>${fv}</button>
+  return `<button class="vr" data-toggle>${roleChip(player.role)}<span class="nm">${mvp ? `<b class="con-mvp"><bdi>${esc(player.name)}</bdi><i class="mvp-tag" title="${t('Il migliore della partita')}">MVP</i></b>` : `<b>${esc(player.name)}</b>`}<span>${esc(club?.name || '')}${min ? ` · ${min}'` : ''}</span></span><span class="ev">${rating?.events ? evTiles(rating.events) : ''}</span>${fv}</button>
   <div class="vb${expanded ? ' on' : ''}">${lines}${extra}</div>`;
 }
 

@@ -821,13 +821,18 @@ export async function tutte(richiesta) {
 
 // ---------------------------------------------------------------- dato globale
 export async function loadGlobal(withLog) {
-  const [ov, ev, ap, st, lk, log] = await Promise.all([
+  // Le partite corrette a mano dal Giudice (073). Se la tabella non c'e' o non
+  // si legge, null: l'app non sa cosa e' a mano e non aggiorna niente da sola.
+  const aManoP = withLog ? Promise.resolve(sb.from('referti_a_mano').select('match_id'))
+    .then((r) => (r.error ? null : (r.data || []).map((x) => x.match_id)), () => null) : null;
+  const [ov, ev, ap, st, lk, log, aMano] = await Promise.all([
     tutte(() => sb.from('match_overrides').select('*').order('match_id')),
     tutte(() => sb.from('match_events').select('*').order('minute').order('id')),
     tutte(() => sb.from('match_appearances').select('*').order('match_id').order('player_id')),
     insieme(sb.from('matchday_status').select('*')),
     insieme(sb.from('matchday_locks').select('*')),
     withLog ? insieme(sb.from('change_log').select('*').order('at', { ascending: false }).limit(300)) : [],
+    aManoP,
   ]);
   const matchOverrides = {}; for (const o of ov) matchOverrides[o.match_id] = { status: o.status, homeGoals: o.home_goals, awayGoals: o.away_goals, ...(o.video_url ? { videoUrl: o.video_url } : {}) };
   const matchEvents = {}; for (const e of ev) (matchEvents[e.match_id] ||= []).push({ id: e.id, matchId: e.match_id, playerId: e.player_id, clubId: e.club_id, minute: e.minute, type: e.type });
@@ -837,7 +842,7 @@ export async function loadGlobal(withLog) {
   // Il lock che il SERVER applica alle policy: serve per accorgersi se si e'
   // scostato dal calendario dell'app, non per usarlo al posto suo.
   const lockServer = {}; for (const r of lk) lockServer[r.matchday] = r.lock_at;
-  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog };
+  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog, aMano };
 }
 
 /** Riscrive sul server il calendario dei lock. Solo il Giudice Dati. */
@@ -855,6 +860,9 @@ export async function replaceAppearances(matchId, list) {
 }
 export async function insertEvent(matchId, ev, userId) { return must(await sb.from('match_events').insert({ match_id: matchId, player_id: ev.playerId, club_id: ev.clubId, minute: ev.minute, type: ev.type, created_by: userId }).select().single()); }
 export async function deleteEvent(id) { return must(await sb.from('match_events').delete().eq('id', id)); }
+/** La partita e' stata corretta a mano: l'aggiornamento automatico dei referti non la tocca (073). */
+export async function togliAMano(gare) { return must(await sb.from('referti_a_mano').delete().in('match_id', gare)); }
+export async function segnaAMano(matchId) { return must(await sb.from('referti_a_mano').upsert({ match_id: matchId, at: new Date().toISOString() })); }
 /** Chiude la giornata senza essere il Giudice Dati: il controllo sta nella
  *  funzione (008), non nei permessi della tabella, che restano come sono. */
 export async function chiudiGiornata(n) { return must(await sb.rpc('chiudi_giornata', { p_matchday: n })); }

@@ -6,10 +6,12 @@
  * che in lega ha gia' qualcosa non si ricaricava mai piu'. L'import l'aveva
  * corretta, la lega no.
  *
- * Qui: si toglie a una partita della 4ª un titolare e un evento (la versione
- * a meta'), si fa lo stesso su una della 2ª congelata, e si riapre. Il Giudice
- * deve sentirselo dire, la congelata non deve comparire, e il tasto in
- * Impostazioni deve riportare la partita com'e' nel referto, senza doppioni.
+ * Qui: si toglie a due partite della 4ª un titolare e un evento (la versione
+ * a meta'), una delle due segnata come corretta a mano; a una terza si
+ * aggiunge un gol che il referto non ha; lo stesso su una della 2ª congelata,
+ * e si riapre. Dal 29/11 quella mai toccata si aggiorna da sola; le altre due
+ * il Giudice deve sentirsele dire, la congelata non deve comparire, e il tasto
+ * in Impostazioni deve riportarle com'e' nel referto, senza doppioni.
  */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4173';
@@ -41,50 +43,73 @@ const conta = (p, gara) => p.evaluate((gara) => {
   await p.click('[data-form="create"]'); await w(250);
   await p.fill('#lname', 'Torneo Titano'); await p.fill('#team', 'Hasta El Roxy'); await p.click('#go-create'); await w(1400);
 
-  const gara = 'md4_m1', congelata = 'md2_m1';
+  // gara: a meta' e mai toccata (si aggiorna da sola) · aMano: a meta' ma
+  // corretta dal Giudice (resta col tasto) · inPiu: in lega c'e' un gol che il
+  // referto non ha (il referto nuovo ne ha meno: non si fida, resta col tasto)
+  // · congelata: chiusa, non si tocca mai.
+  const gara = 'md4_m1', aMano = 'md4_m2', inPiu = 'md4_m3', congelata = 'md2_m1';
   const intera = await conta(p, gara);
+  const interaMano = await conta(p, aMano);
   et(intera.eventi > 0 && intera.presenze >= 22, `la partita della 4ª entra intera (${intera.presenze} presenze, ${intera.eventi} eventi)`);
   const pulite = await p.evaluate(async () => (await import('/src/state.js')).refertiDaAggiornare().length);
   et(pulite === 0, `appena caricati, nessun referto da aggiornare (${pulite})`);
 
   // la versione a meta': un titolare e un evento in meno
-  await p.evaluate(({ gara, congelata }) => {
+  await p.evaluate(({ gara, aMano, inPiu, congelata }) => {
     const s = JSON.parse(localStorage.getItem('fcs:mock'));
-    for (const id of [gara, congelata]) {
+    for (const id of [gara, aMano, congelata]) {
       const t = s.tables.match_appearances.findIndex((r) => r.match_id === id && r.started);
       s.tables.match_appearances.splice(t, 1);
       const e = s.tables.match_events.findIndex((r) => r.match_id === id);
       s.tables.match_events.splice(e, 1);
     }
+    const uno = s.tables.match_appearances.find((r) => r.match_id === inPiu);
+    s.tables.match_events.push({ id: 'in-piu', match_id: inPiu, player_id: uno.player_id, club_id: uno.club_id, minute: 50, type: 'goal' });
+    s.tables.referti_a_mano = [{ match_id: aMano, at: new Date().toISOString() }];
     s.tables.matchday_status = [...(s.tables.matchday_status || []), { matchday: 2, status: 'frozen' }];
     localStorage.setItem('fcs:mock', JSON.stringify(s));
-  }, { gara, congelata });
+  }, { gara, aMano, inPiu, congelata });
   const freddaPrima = await conta(p, congelata);
   await p.reload({ waitUntil: 'load' });
-  await p.waitForFunction(() => /Referti FSGC completati/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  await p.waitForFunction(() => /Referti FSGC/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   const avviso = await p.evaluate(() => document.getElementById('toast')?.textContent || '');
-  et(/una partita da aggiornare/.test(avviso), `il Giudice se lo sente dire all'apertura («${avviso}»)`);
+  et(/Referti FSGC: una partita in lega \(giornata 4\)/.test(avviso), `quella mai toccata si aggiorna da sola e lo dice («${avviso}»)`);
+  et(/2 partite da aggiornare/.test(avviso), `le altre due il Giudice se le sente dire («${avviso}»)`);
+  const sola = await conta(p, gara);
+  et(sola.presenze === intera.presenze && sola.eventi === intera.eventi, `la partita torna com'e' nel referto, senza doppioni (${sola.presenze} presenze, ${sola.eventi} eventi)`);
   const elenco = await p.evaluate(async () => (await import('/src/state.js')).refertiDaAggiornare());
-  et(elenco.length === 1 && elenco[0] === gara, `da aggiornare solo la partita aperta, non la congelata (${elenco.join(', ')})`);
-  const dopoRiapertura = await conta(p, gara);
-  et(dopoRiapertura.presenze === intera.presenze - 1, `riaprire non la tocca da solo (${dopoRiapertura.presenze} presenze)`);
+  et(elenco.length === 2 && elenco.includes(aMano) && elenco.includes(inPiu), `da aggiornare col tasto solo quella a mano e quella col gol in piu' (${elenco.join(', ')})`);
+  const manoDopo = await conta(p, aMano);
+  et(manoDopo.presenze === interaMano.presenze - 1, `quella corretta a mano non la tocca da solo (${manoDopo.presenze} presenze)`);
 
   await p.evaluate(() => { location.hash = '#/impostazioni/avanzate'; });
   await p.waitForSelector('[data-act="riallinea"]');
   const sotto = await p.$eval('[data-act="riallinea"]', (x) => x.innerText);
-  et(/Una partita diversa dal referto FSGC/.test(sotto), `in Impostazioni avanzate c'e' la riga col conto («${sotto.replace(/\s+/g, ' ')}»)`);
+  et(/2 partite diverse dal referto FSGC/i.test(sotto), `in Impostazioni avanzate c'e' la riga col conto («${sotto.replace(/\s+/g, ' ')}»)`);
   await p.click('[data-act="riallinea"]');
   await p.waitForFunction(() => /Aggiornate/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   et(domande.some((d) => /modifiche fatte a mano/.test(d) && /4ª/.test(d)), 'prima di riscrivere chiede, e dice quale partita e cosa si perde');
-  const rifatta = await conta(p, gara);
-  et(rifatta.presenze === intera.presenze && rifatta.eventi === intera.eventi,
-    `la partita torna com'e' nel referto, senza doppioni (${rifatta.presenze} presenze, ${rifatta.eventi} eventi)`);
+  const rifatta = await conta(p, aMano);
+  et(rifatta.presenze === interaMano.presenze && rifatta.eventi === interaMano.eventi,
+    `col tasto torna com'e' nel referto (${rifatta.presenze} presenze, ${rifatta.eventi} eventi)`);
+  const segni = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.referti_a_mano || []).length);
+  et(segni === 0, `riscritta col referto non e' piu' «a mano» (${segni})`);
   const fredda = await conta(p, congelata);
   const resto = await p.evaluate(async () => (await import('/src/state.js')).refertiDaAggiornare().length);
   et(resto === 0, `dopo, niente piu' da aggiornare (${resto})`);
   et(fredda.presenze === freddaPrima.presenze && fredda.eventi === freddaPrima.eventi, `la congelata resta com'era (${fredda.presenze} presenze, ${fredda.eventi} eventi)`);
   const ora = await p.$eval('[data-act="riallinea"]', (x) => x.innerText).catch(() => '');
   et(/In lega come nei referti FSGC/.test(ora), `e la riga lo dice («${ora.replace(/\s+/g, ' ')}»)`);
+
+  // una correzione a mano dalla schermata del Giudice segna la partita
+  await p.evaluate(async (gara) => {
+    const S = await import('/src/state.js');
+    const e = S.eventsOf(gara)[0];
+    await S.removeEvent(gara, e.id);
+  }, gara);
+  await p.waitForTimeout(500);
+  const segnata = await p.evaluate((gara) => (JSON.parse(localStorage.getItem('fcs:mock')).tables.referti_a_mano || []).some((r) => r.match_id === gara), gara);
+  et(segnata, 'togliere un evento a mano segna la partita come «a mano»');
 
   et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
   await b.close();

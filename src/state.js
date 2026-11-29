@@ -48,7 +48,7 @@ let prefs = load(PREFS_KEY, { theme: 'system', installedDismissed: false, curren
 let onError = (e) => console.error(e);
 export function setErrorHandler(fn) { onError = fn; }
 
-function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [] }; }
+function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [], aMano: null }; }
 function emptyLeague() { return { lineups: {}, contestazioni: [], scambi: [], offerte: [] }; }
 function load(key, def) { try { const raw = localStorage.getItem(key); return raw ? { ...def, ...JSON.parse(raw) } : { ...def }; } catch { return { ...def }; } }
 function persistPrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* quota */ } }
@@ -204,10 +204,24 @@ async function loadAll() {
       finally { refertiInCorso = false; }
     }
   }
-  // I referti gia' in lega e poi completati dalla FSGC non si toccano da
-  // soli (vedi refertiDaAggiornare): al Giudice lo si dice, una volta.
+  // I referti gia' in lega e poi completati dalla FSGC si aggiornano da soli,
+  // se nessuno li ha corretti a mano e il referto nuovo e' affidabile (vedi
+  // refertiDaAggiornareDaSoli). Gli altri restano col tasto: al Giudice lo si
+  // dice, una volta. Solo col codice aggiornato: un'app vecchia ha referti
+  // vecchi, e riscriverebbe in lega la versione di prima.
   if (prof?.is_judge && !cambiatiDetti && !refertiInCorso) {
     cambiatiDetti = true;
+    const auto = refertiDaAggiornareDaSoli();
+    if (auto.length && await codiceAggiornato()) {
+      refertiInCorso = true;
+      try {
+        const esito = await remote.aggiornaReferti(base, user.id, auto);
+        g = await remote.loadGlobal(prof.is_judge);
+        avvisoReferti = avvisoReferti ? { gare: [...avvisoReferti.gare, ...esito.gare], giornate: giornateDi([...avvisoReferti.gare, ...esito.gare]),
+          presenze: avvisoReferti.presenze + esito.presenze, eventi: avvisoReferti.eventi + esito.eventi } : esito;
+      } catch (e) { onError(e); }
+      finally { refertiInCorso = false; }
+    }
     const n = refertiDaAggiornare().length;
     if (n) avvisoCambiati = n;
   }
@@ -716,11 +730,46 @@ export function refertiDaAggiornare() {
       || firmaEventi(eventi.get(m.id) || []) !== firmaEventi(eventsOf(m.id))))
     .map((m) => m.id);
 }
+/*
+ * QUALI SI AGGIORNANO DA SOLE. Il 29/11 quattro partite della 10ª erano in
+ * lega con i soli gol (caricate a partita in corso) e una col marcatore
+ * sbagliato: il referto giusto c'era, ma aspettava il tasto del Giudice.
+ *
+ * Si aggiorna da sola una partita che il Giudice non ha toccato a mano
+ * (referti_a_mano, 073: se non si legge, nessuna) e il cui referto nuovo
+ * regge: tanti gol quanti il risultato, i ventidue titolari, e non meno
+ * eventi o presenze di quelli in lega. Una pagina FSGC rotta (il 29/11 quella
+ * di Murata-Cailungo della 9ª aveva perso i gol) non cancella niente.
+ */
+function refertoAffidabile(id) {
+  const m = base.matches.find((x) => x.id === id);
+  const ev = base.events.filter((e) => e.matchId === id);
+  const ap = base.appearances.filter((a) => a.matchId === id);
+  const gol = ev.filter((e) => e.type === 'goal' || e.type === 'own_goal').length;
+  return !!m && m.realHomeGoals != null && m.realAwayGoals != null && gol === m.realHomeGoals + m.realAwayGoals
+    && ap.filter((a) => a.started).length >= 22
+    && ev.length >= eventsOf(id).length && ap.length >= appearancesOf(id).length;
+}
+export function refertiDaAggiornareDaSoli() {
+  if (!Array.isArray(g.aMano)) return [];
+  const aMano = new Set(g.aMano);
+  return refertiDaAggiornare().filter((id) => !aMano.has(id) && refertoAffidabile(id));
+}
+/** Segna la partita come corretta a mano, perche' l'aggiornamento automatico non la tocchi.
+ *  Senza la tabella (073 non applicata) non c'e' niente da segnare: niente si aggiorna da solo. */
+async function segnaAMano(matchId) {
+  if (!Array.isArray(g.aMano)) return;
+  if (!g.aMano.includes(matchId)) g.aMano = [...g.aMano, matchId];
+  await remote.segnaAMano(matchId);
+}
 /** Riscrive in lega le partite cambiate col referto della FSGC. Le modifiche a mano su quelle partite si perdono. */
 export async function aggiornaReferti() {
   const gare = refertiDaAggiornare();
   if (!gare.length) return { gare: [], giornate: [], presenze: 0, eventi: 0 };
   const esito = await remote.aggiornaReferti(base, user.id, gare);
+  // riscritte col referto: le correzioni a mano non ci sono piu', e da qui
+  // la partita torna ad aggiornarsi da sola
+  if (Array.isArray(g.aMano)) await remote.togliAMano(gare);
   await refresh();
   return esito;
 }
@@ -1803,13 +1852,13 @@ export function setMatch(matchId, patch) {
   const next = { ...(g.matchOverrides[matchId] || {}), ...pulito }; g.matchOverrides[matchId] = next; notify();
   return write(() => remote.upsertMatch(matchId, next, user.id));
 }
-export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(() => remote.replaceAppearances(matchId, list)); }
+export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(async () => { await remote.replaceAppearances(matchId, list); await segnaAMano(matchId); }); }
 export function addEvent(matchId, ev) {
   assertOpen(matchId); const tmp = { id: `tmp${Date.now()}`, matchId, ...ev };
   g.matchEvents[matchId] = [...eventsOf(matchId), tmp].sort((a, b) => a.minute - b.minute); notify();
-  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); });
+  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); await segnaAMano(matchId); });
 }
-export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(() => remote.deleteEvent(eventId)); }
+export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(async () => { await remote.deleteEvent(eventId); await segnaAMano(matchId); }); }
 /**
  * La giornata e' pronta per essere chiusa?
  *

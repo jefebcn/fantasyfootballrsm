@@ -638,6 +638,12 @@ un nome vero non vede quel campo.
   direzione prudente: scrittura aperta (nessuno chiuso fuori), lettura chiusa (nessuno sbircia).
 - **Congelamento** (art. 9.2): un trigger rifiuta qualunque scrittura sul dato di una giornata
   con `matchday_status = 'frozen'`, anche per il Giudice Dati.
+- **Referti che si aggiornano da soli** (073): quando entra il Giudice Dati, le partite di
+  giornate aperte diverse dal referto FSGC si riscrivono da sole, tranne quelle in
+  `referti_a_mano` (le segna l'app a ogni correzione dalla schermata Giudice) e quelle con un
+  referto che non regge (gol diversi dal risultato, meno di 22 titolari, meno righe di quelle
+  in lega). Quelle restano col tasto «Aggiorna i referti cambiati». Senza la tabella non si
+  aggiorna niente da solo.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

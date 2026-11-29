@@ -75,9 +75,12 @@ jobs:
       # Quali gol hanno gia' la loro storia: il turno prima lo sa, questo no.
       # (Il database lo sa comunque, storie_pubblicate, e non ripubblica.)
       # In ritenta/ le storie che Instagram ha rifiutato: si riprovano qui.
+      # Solo il ripristino: il salvataggio e' un passo a parte, piu' sotto, che
+      # gira anche se il turno cade (29/11: col turno caduto lo stato non era
+      # stato salvato e il turno dopo e' ripartito da quello del giorno prima).
       - name: Riprendi lo stato
         if: steps.finestra.outputs.si == 'si'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             diretta/stato.json
@@ -100,12 +103,25 @@ jobs:
           PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
         run: python3 scripts/gol-in-diretta.py --uscita diretta --dati-db --pubblica --avvisa --foto --anche-vecchi --ogni 15 --per ${{ steps.finestra.outputs.per }}
 
+      - name: Salva lo stato
+        if: always() && steps.finestra.outputs.si == 'si'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            diretta/stato.json
+            diretta/ritenta
+          key: storie-gol-${{ github.run_id }}
+
+      # Con le storie, la pagina FSGC di ogni partita a ogni cambio dei gol
+      # (diretta/pagine): una storia sbagliata si riproduce con quella pagina.
       - name: Le storie fatte
         if: always() && steps.finestra.outputs.si == 'si'
         uses: actions/upload-artifact@v4
         with:
           name: storie-${{ github.run_id }}
-          path: diretta/*.jpg
+          path: |
+            diretta/*.jpg
+            diretta/pagine/*.html
           if-no-files-found: ignore
           retention-days: 14
 

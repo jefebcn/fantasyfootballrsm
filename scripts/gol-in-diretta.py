@@ -27,7 +27,10 @@ doppioni.
 
 Righe che scrive: STORIA, AVVISO, PUBBLICATA/PROVA/GIA' FATTA/TETTO (dalla
 pubblicazione), RITENTA, ANNULLATO (un gol sparito dalla pagina), ATTESA (punteggio
-cambiato ma marcatore non ancora scritto), ERRORE, FINE.
+cambiato ma marcatore non ancora scritto), DUBBIO MARCATORE (chi risulta autore
+anche dell'assist, o un gol con l'icona sbagliata: niente storia), CORRETTO (la
+FSGC ha cambiato il marcatore di una storia gia' uscita: se ne fa una giusta),
+ERRORE, FINE. In pagine/ l'HTML di ogni partita a ogni cambio dei gol.
 """
 import argparse, importlib.util, json, pathlib, shutil, subprocess, sys, time
 from datetime import datetime
@@ -45,6 +48,85 @@ PRIMA = 10 * 60
 DOPO = 210 * 60
 DUBBIO = 10 * 60      # dopo tanto un gol che il risultato FSGC non comprende esce lo stesso
 RITENTA = 15          # tentativi di pubblicazione per storia, uno per giro
+# MARCATORE FERMO (29/11, 10ª): in diretta la FSGC scrive a volte il nome
+# sbagliato e lo corregge dopo uno o due minuti (Bonetti → Babboni, Contadini
+# → Nanni, Pastorelli → Pieri; il 22/11 di nuovo Pastorelli → Pieri). Un giro
+# solo, 15 secondi, non bastava: ora il gol esce quando marcatore e minuto
+# sono rimasti uguali per STABILE secondi.
+STABILE = 3 * 60
+CORREZIONI = 2        # storie corrette al massimo per gol, se la FSGC cambia ancora il marcatore
+
+
+def brucia(stato, v):
+    """Il nome di una storia gia' usato (gol tolto o marcatore corretto): il
+    gol vero che poi lo riprende esce con un suffisso, -r1, -r2. Prima si
+    crea il dizionario e poi si legge: nell'ordine inverso, il primo gol
+    tolto della stagione faceva cadere il turno (29/11, KeyError 'bruciati')."""
+    bruciati = stato.setdefault('bruciati', {})
+    bruciati[v] = bruciati.get(v, 0) + 1
+    return bruciati[v]
+
+
+def fermi(stato, chiave, gol, ora, attesa=STABILE):
+    """
+    Quali gol della partita hanno marcatore e minuto fermi da almeno
+    `attesa` secondi. gol: chiave stabile (squadra-n) → impronta
+    (partita-minuto-giocatore). Un'impronta che cambia riparte da zero.
+    """
+    impronte = stato.setdefault('impronte', {})
+    for v in [v for v in impronte if v.startswith(chiave + '-') and v not in gol]:
+        impronte.pop(v)
+    pronti = set()
+    for x, impronta in gol.items():
+        vecchia = impronte.get(x)
+        if not vecchia or vecchia[0] != impronta:
+            impronte[x] = [impronta, ora]
+        elif ora - vecchia[1] >= attesa:
+            pronti.add(x)
+    return pronti
+
+
+def controllo_marcatore(t, pid, minuto, tipo):
+    """
+    L'ultimo controllo prima della storia: il giocatore deve essere autore di
+    un evento «goal» (o «own_goal») a quel minuto, e non dell'assist dello
+    stesso gol. Torna None se va bene, altrimenti il motivo.
+    """
+    if not any(e == [pid, minuto, tipo] for e in t['eventi']):
+        return f'{pid} non ha un evento {tipo} al {minuto}\''
+    if tipo == 'goal' and any(e == [pid, minuto, 'assist'] for e in t['eventi']):
+        return f'{pid} risulta anche autore dell\'assist al {minuto}\''
+    for s in t.get('sospetti', []):
+        if s[0] == pid and s[1] == minuto:
+            return f'{pid} al {minuto}\': {s[2]} con {s[3]}'
+    return None
+
+
+def corretti(stato, chiave, dettagli, visti):
+    """
+    I gol gia' usciti con un marcatore che ora la pagina cambia. Il gol torna
+    da fare con il nome bruciato: esce una storia nuova, giusta (al massimo
+    CORREZIONI volte per gol). Torna le righe CORRETTO per il log.
+    """
+    usciti = stato.setdefault('usciti', {})
+    righe = []
+    for x in list(visti):
+        if x not in dettagli or x not in usciti:
+            continue
+        prima, ora_pid = usciti[x], dettagli[x][0]
+        if prima == ora_pid:
+            continue
+        n = stato.get('bruciati', {}).get(x, 0)
+        if n >= CORREZIONI:
+            if usciti.get(x + '!') != ora_pid:
+                righe.append(f'CORRETTO {x}: {prima} → {ora_pid}, troppe correzioni, niente storia nuova')
+                usciti[x + '!'] = ora_pid
+            continue
+        brucia(stato, x)
+        visti.remove(x)
+        usciti.pop(x)
+        righe.append(f'CORRETTO {x}: storia uscita con {prima}, la FSGC ora scrive {ora_pid}: rifaccio la storia')
+    return righe
 
 
 def pubblica(jpg, id_storia, ia=False):
@@ -94,6 +176,7 @@ def main():
     ap.add_argument('--avvisa', action='store_true', help='notifica il gol a chi ha il marcatore fra i titolari (052)')
     ap.add_argument('--per', type=int, default=0, help='secondi, poi esce: su GitHub il turno dopo prende il posto')
     ap.add_argument('--foto', action='store_true', help='storie con la foto FSGC del marcatore o della squadra (scripts/foto_gol.py)')
+    ap.add_argument('--stabile', type=int, default=STABILE, help='secondi di marcatore fermo prima della storia')
     a = ap.parse_args()
     avvio = time.time()
     letti_db = 0
@@ -153,7 +236,8 @@ def main():
         for c in vive:
             chiave = f"{c['g']}-{c['casa']}-{c['ospite']}"
             try:
-                t = fsgc.tabellino(c['url'], idx, (c['casa'], c['ospite']))
+                html = fsgc.prendi(c['url'])
+                t = fsgc.tabellino(c['url'], idx, (c['casa'], c['ospite']), html=html)
             except Exception as e:
                 dice('ERRORE', chiave, e)
                 continue
@@ -171,15 +255,27 @@ def main():
                 conta[sq] = conta.get(sq, 0) + 1
                 gol[f"{chiave}-{sq}-{conta[sq]}"] = f"{chiave}-{m}-{pid}"
                 dettagli[f"{chiave}-{sq}-{conta[sq]}"] = (pid, m, tipo)
+            # La pagina com'era a ogni cambio dei gol, negli artefatti del
+            # lavoro: se una storia esce sbagliata si rilegge la pagina di quel
+            # momento con tabellino(..., html=) invece di indovinare (29/11).
+            firma = sorted(gol.values())
+            if stato.setdefault('firme', {}).get(chiave) != firma:
+                stato['firme'][chiave] = firma
+                pagine = uscita / 'pagine'
+                pagine.mkdir(exist_ok=True)
+                (pagine / f"{chiave}-{datetime.now().strftime('%H%M%S')}.html").write_text(html, encoding='utf-8')
             visti = stato['visti'].setdefault(chiave, [])
             for v in [v for v in visti if v not in gol]:
                 dice('ANNULLATO', v)
                 visti.remove(v)
+                stato.setdefault('usciti', {}).pop(v, None)
                 # 21/11: la storia del gol tolto e' gia' in storie_pubblicate col
                 # suo nome (squadra-n), e il gol vero che poi prende quel nome
                 # veniva scartato come «gia' fatta» (Benincasa, Virtus 0-2).
                 # Il nome bruciato riparte con un suffisso.
-                stato.setdefault('bruciati', {})[v] = stato['bruciati'].get(v, 0) + 1
+                brucia(stato, v)
+            for riga in corretti(stato, chiave, dettagli, visti):
+                dice(riga)
             nuovi = [x for x in gol if x not in visti]
             if primo and not a.anche_vecchi:
                 visti.extend(nuovi)
@@ -187,12 +283,13 @@ def main():
             # Alex, 21/11 («cerca di non sbagliare piu'»): la FSGC aveva scritto
             # per qualche minuto due gol della Virtus (10' e 20') col risultato
             # fermo sullo 0-1, ed e' uscita la storia di una doppietta mai
-            # esistita. Ora un gol esce solo se (1) e' sul referto da almeno un
-            # giro e (2) il risultato FSGC della sua squadra lo comprende. Se il
-            # risultato non torna per DUBBIO secondi esce lo stesso: meglio tardi
-            # che perso.
-            prima = set(stato.setdefault('ultimi', {}).get(chiave, []))
-            stato['ultimi'][chiave] = list(gol)
+            # esistita. Ora un gol esce solo se (1) marcatore e minuto sono
+            # fermi da STABILE secondi (29/11: un giro solo non bastava),
+            # (2) il marcatore e' autore di un «goal» e non dell'assist
+            # (controllo_marcatore) e (3) il risultato FSGC della sua squadra lo
+            # comprende. Se il risultato non torna per DUBBIO secondi esce lo
+            # stesso: meglio tardi che perso.
+            stabili = fermi(stato, chiave, gol, ora, a.stabile)
             dubbi = stato.setdefault('dubbi', {})
             for v in [v for v in dubbi if v.startswith(chiave + '-') and v not in gol]:
                 dubbi.pop(v)
@@ -200,8 +297,16 @@ def main():
             pronti = []
             for x in nuovi:
                 sq, n = x.split('-')[-2], int(x.split('-')[-1])
-                if x not in prima:
-                    continue                  # visto solo ora: si conferma al giro dopo
+                if x not in stabili:
+                    continue                  # marcatore e minuto non ancora fermi da STABILE secondi
+                pid, m, tipo = dettagli[x]
+                motivo = controllo_marcatore(t, pid, m, tipo)
+                if motivo:
+                    segnati_dubbi = stato.setdefault('marcatori_dubbi', {})
+                    if segnati_dubbi.get(x) != motivo:
+                        segnati_dubbi[x] = motivo
+                        dice('DUBBIO MARCATORE', x, motivo, ': niente storia finche\' non torna')
+                    continue
                 if tetto.get(sq) is not None and n > tetto[sq]:
                     da = dubbi.setdefault(x, ora)
                     if da == ora:
@@ -290,6 +395,8 @@ def main():
                 else:
                     visti.extend(nuovi)
                     stato['n'] += len(nuovi)
+                    for x in nuovi:           # con che marcatore e' uscita: se la FSGC lo cambia, si rifa'
+                        stato.setdefault('usciti', {})[x] = dettagli[x][0]
         stato_f.write_text(json.dumps(stato))
         primo = False
         time.sleep(a.ogni)

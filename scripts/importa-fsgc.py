@@ -214,10 +214,41 @@ def finita(quando, stato, ora):
     return passate >= (FSGC_DIMENTICA if stato == 'live' else FINE_SICURA)
 
 
-def tabellino(url, indice, squadre):
-    """Formazioni ed eventi di una partita. indice: chiave nome → nostro id giocatore."""
+ETICHETTE_FSGC = {
+    'Autogol': 'own_goal', 'Rigore Sbagliato': 'pen_missed',
+    'Gol': 'goal', 'Gol (Rig.)': 'goal', 'Assist': 'assist',
+    'Espulsione': 'red_direct', 'Ammonizione': 'yellow',
+}
+
+
+def pezzi_evento(blocco):
+    """
+    Le coppie (etichetta, icone, link) di un blocco evento della FSGC.
+
+    Di solito un blocco e' un'etichetta e un giocatore («Gol» D. Babboni) e
+    l'assist sta in un blocco suo, prima del gol. Ma se la FSGC li mettesse
+    nello stesso blocco («Assist L. Pastorelli Gol R. Pieri»), prendere il
+    primo link e la prima etichetta darebbe il gol a chi ha fatto l'assist
+    (29/11, Pastorelli al posto di Pieri). Qui ogni giocatore prende
+    l'etichetta e le icone scritte fra lui e il giocatore prima.
+    """
+    pezzi, etichetta, icone = [], '', []
+    for el in blocco.find_all(['span', 'i', 'a']):
+        if el.name == 'i':
+            icone += el.get('class') or []
+        elif el.name == 'span':
+            etichetta = re.sub(r'\s+', ' ', el.get_text(' ', strip=True))
+        elif '/it/giocatore/' in (el.get('href') or ''):
+            pezzi.append((etichetta, icone, el))
+            etichetta, icone = '', []
+    return pezzi
+
+
+def tabellino(url, indice, squadre, html=None):
+    """Formazioni ed eventi di una partita. indice: chiave nome → nostro id giocatore.
+    html: la pagina gia' scaricata (la diretta la salva; le prove la passano)."""
     from bs4 import BeautifulSoup
-    html = prendi(url)
+    html = html if html is not None else prendi(url)
     s = BeautifulSoup(html, 'lxml')
     tab = s.select('.tab-pane')
     mancanti = {}; etichette_ignote = {}
@@ -272,7 +303,7 @@ def tabellino(url, indice, squadre):
                 if p:
                     titolari[lato].append(p)
 
-    eventi, cambi = [], []
+    eventi, cambi, sospetti = [], [], []
     if tab:
         t = tab[0].select_one('table')
         for tr in (t.select('tr') if t else []):
@@ -295,21 +326,20 @@ def tabellino(url, indice, squadre):
                         continue
                     if not link:
                         continue
-                    p = risolvi(link[0], squadre[lato])
-                    if not p:
-                        continue
-                    et = blocco.find('span')
-                    etichetta = re.sub(r'\s+', ' ', et.get_text(' ', strip=True)) if et else ''
-                    tipo = {
-                        'Autogol': 'own_goal', 'Rigore Sbagliato': 'pen_missed',
-                        'Gol': 'goal', 'Gol (Rig.)': 'goal', 'Assist': 'assist',
-                        'Espulsione': 'red_direct', 'Ammonizione': 'yellow',
-                    }.get(etichetta)
-                    if not tipo:
-                        if etichetta:
-                            etichette_ignote[etichetta] = etichette_ignote.get(etichetta, 0) + 1
-                        continue
-                    eventi.append([p, minuto, tipo])
+                    for etichetta, icone_p, a in pezzi_evento(blocco):
+                        p = risolvi(a, squadre[lato])
+                        if not p:
+                            continue
+                        tipo = ETICHETTE_FSGC.get(etichetta)
+                        if not tipo:
+                            if etichetta:
+                                etichette_ignote[etichetta] = etichette_ignote.get(etichetta, 0) + 1
+                            continue
+                        # Un gol scritto con l'icona dell'assist (o il contrario):
+                        # l'evento resta, ma la diretta non ci fa la storia.
+                        if (tipo == 'goal' and 'fa-handshake' in icone_p) or (tipo == 'assist' and 'fa-futbol' in icone_p):
+                            sospetti.append([p, minuto, tipo, 'icona ' + ' '.join(c for c in icone_p if c.startswith('fa-') and c != 'fa-solid')])
+                        eventi.append([p, minuto, tipo])
     arb = s.find(string=re.compile(r'^\s*Arbitro\s*$'))
     arbitro = None
     if arb:
@@ -318,7 +348,7 @@ def tabellino(url, indice, squadre):
         if succ:
             arbitro = re.sub(r'\s+', ' ', succ.get_text(' ', strip=True)) or None
     return {'stato': stato_partita(html), 'titolari': titolari, 'eventi': eventi, 'cambi': cambi,
-            'arbitro': arbitro, 'mancanti': mancanti, 'ignote': etichette_ignote}
+            'arbitro': arbitro, 'mancanti': mancanti, 'ignote': etichette_ignote, 'sospetti': sospetti}
 
 
 def indice_giocatori():

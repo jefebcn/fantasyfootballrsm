@@ -1,6 +1,6 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-11-27 · temi: storie automatiche del futsal con la foto, squadra futsal (bonus/malus, plusvalenza, nomi uguali), coda Buffer futsal senza doppioni; in un'altra chat post delle novità e collaborazione con Il Pianello
+Aggiornato: 2026-11-29 · tema: storie dei gol col marcatore sbagliato (10ª giornata) · prima, 27/11: storie futsal con la foto, squadra futsal, Il Pianello
 
 ## Dove siamo
 - App online su fantatitano.site e su iPhone; versione su main 4.2.382. Migrazioni applicate fino alla 071.
@@ -12,6 +12,7 @@ Aggiornato: 2026-11-27 · temi: storie automatiche del futsal con la foto, squad
 - Personaggi somiglianti: fermi sul ramo `claude/personaggi-prova` (072 NON applicata).
 
 ## Aperto / in corso
+- Storie dei gol, 29/11: tre storie col marcatore sbagliato (Bonetti, Contadini, Pastorelli invece di Babboni, Nanni, Pieri) sono uscite e restano su Instagram fino a scadenza. Causa: la FSGC in diretta scrive e poi corregge il marcatore, il parser legge giusto. PR sul ramo `claude/vibrant-dijkstra-rnb6wx`: marcatore fermo 3 min, controllo goal/assist, storia rifatta se cambia, HTML delle pagine negli artefatti, fine del crollo `KeyError 'bruciati'` (il turno era caduto alle 15:51). Vale solo dopo l'unione (l'orologio fa partire `main`).
 - Sab 28/11 9:47: il controllo giornaliero riempie i posti liberi della coda Buffer futsal con contenuti NUOVI (confronto con «Già uscito» in `docs/futsal/STATO.md`), numeri dell'11ª, stile a foto piena.
 - Il Pianello: si aspetta la loro risposta; le chat su questo tema partono da `docs/PIANELLO.md` (Alex le apre a parte).
 - Personaggi: Alex prova lo stile con Gemini Pro; consenso v2 da far leggere a Elisa.
@@ -21,6 +22,7 @@ Aggiornato: 2026-11-27 · temi: storie automatiche del futsal con la foto, squad
 - Per Alex, dal pannello: password rubate su Supabase Auth; backup fuori da GitHub; seconda chiave Buffer.
 
 ## Prossimo passo consigliato
+- Prima giornata dopo l'unione della PR delle storie dei gol: nel log righe CORRETTO / DUBBIO MARCATORE e cartella `pagine/` nell'artefatto.
 - Al primo import di sabato/domenica: nel log del lavoro FSGC, righe STORIA/PUBBLICATA del futsal.
 - Mar 1/12: verificare che il futsal si apra alle 8 e che Il Pianello pubblichi la notizia.
 

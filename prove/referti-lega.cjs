@@ -95,6 +95,9 @@ const conta = (p) => p.evaluate(() => {
     s.tables.match_events = s.tables.match_events.filter((r) => !suaGiornata(r));
     s.tables.match_appearances = s.tables.match_appearances.filter((r) => !suaGiornata(r));
     s.tables.match_events.push({ id: 'ev_mano', match_id: 'md3_m1', player_id: 'academy_10', club_id: 'academy', minute: 72, type: 'yellow', created_by: s.userId });
+    // dal 29/11 una correzione dalla schermata del Giudice segna la partita
+    // (referti_a_mano): senza il segno si aggiornerebbe da sola col referto
+    s.tables.referti_a_mano = [{ match_id: 'md3_m1', at: new Date().toISOString() }];
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   });
   await p.reload({ waitUntil: 'load' }); await w(2600);

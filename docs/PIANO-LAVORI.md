@@ -15,6 +15,9 @@ di `CLAUDE.md`. Quello che è fatto esce da qui ed è in git.
 | 6 | Premi «offerti da» nell'app e nel riquadro del traguardo (`docs/CRESCITA.md`) | aspetta il legale |
 | 7 | Dati: copia dell'archivio dei tabellini fuori da GitHub e referto a mano dalla console, se un giorno la pagina FSGC non si legge più | da fare |
 
+| 8 | Dall'analisi del 29/11: squadra della settimana e MVP di ogni partita (`src/views/settimana.js`, personaggio dorato fino alla giornata dopo), chat WhatsApp della lega (074), serie col fuocherello e classifica live nei pronostici (075), listone a colonne, premi in app in classifica (`src/premi.js`) | fatto (29/11), 074 e 075 da applicare |
+| 9 | Premi in app ai vincitori a fine stagione: tabella dei campioni scritta dal Giudice e trigger `premi_reclutatore` (023) che sblocca TITO d'oro e cornice anche a loro | prima della fine del campionato |
+
 ## Dopo
 
 - Eventi automatici nella bacheca della lega (la bacheca c'è, 064): acquisti, scambi, migliore della giornata, chi non ha consegnato, risultati.

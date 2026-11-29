@@ -63,7 +63,7 @@ function builder(table) {
         // __MOCK_RETE_GIU__: il telefono è senza rete, le scritture delle formazioni non arrivano
         if (table === 'lineups' && op !== 'select' && typeof window !== 'undefined' && window.__MOCK_RETE_GIU__) { res({ data: null, error: { message: 'TypeError: Load failed' } }); return; }
         let data = null; const rows = T(table);
-        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
+        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
         const withDefaults = (r) => ({ id: uid(), created_at: now(), ...r });
         // __MOCK_SESSIONE_PERSA__: il token e' scaduto e la rete non l'ha
         // rinnovato, le richieste partono come anonimo. Come Supabase vero: i
@@ -461,6 +461,17 @@ export function createClient(_url, _key, opts) {
             const r = ris.find((y) => y.g === p.matchday && y.c === p.casa && y.o === p.ospite); if (!r) continue;
             const x = per.get(p.user_id) || per.set(p.user_id, { user_id: p.user_id, segni: 0, esatti: 0, giocate: 0 }).get(p.user_id);
             x.giocate++; if (p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X')) x.segni++; if (p.gol_casa === r.gc && p.gol_ospite === r.go) x.esatti++;
+          }
+          // 075: la serie e il record, con gli stessi conti del database
+          const giornate = [...new Set(ris.map((r) => r.g))].filter((g) => g !== (args.p_in_corso ?? null)).sort((a, b) => b - a);
+          for (const x of per.values()) {
+            const giuste = giornate.map((g) => {
+              const partite = ris.filter((r) => r.g === g);
+              const ok = partite.filter((r) => { const p = T('pronostici').find((q) => q.user_id === x.user_id && q.matchday === g && q.casa === r.c && q.ospite === r.o); return p && p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X'); }).length;
+              return ok * 2 >= partite.length;
+            });
+            const rotta = giuste.indexOf(false); x.serie = rotta < 0 ? giuste.length : rotta;
+            let run = 0; x.record = 0; for (const v of giuste) { run = v ? run + 1 : 0; x.record = Math.max(x.record, run); }
           }
           const righe = [...per.values()].map((x) => ({ ...x, punti: x.segni + 2 * x.esatti })).sort((a, b) => b.punti - a.punti || b.esatti - a.esatti);
           return { data: righe.map((x) => ({ ...x, posto: righe.findIndex((y) => y.punti === x.punti && y.esatti === x.esatti) + 1, mio: x.user_id === userId,

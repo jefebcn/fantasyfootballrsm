@@ -148,7 +148,18 @@ export const caricatura = (p) => {
   return gruppo[hash(String(p?.id || 'x')) % gruppo.length];
 };
 
+/**
+ * Gli MVP dell'ultima giornata (src/state.js, mvpAttuali): il loro personaggio
+ * diventa «incredibile» (Alex, 29/11) — aura dorata, raggi e scintille, dagli
+ * stili .av-mvp — fino a quando comincia la giornata dopo. Lo imposta app.js a
+ * ogni disegno, cosi' ogni schermata lo vede uguale senza passarlo a mano.
+ */
+let mvp = new Set();
+export function impostaMvp(ids) { mvp = ids instanceof Set ? ids : new Set(ids || []); }
+export const mvpOra = (id) => mvp.has(id);
+
 export function avatar(p, club, cls = '') {
+  if (p?.id && mvp.has(p.id)) cls = `${cls} av-mvp`.trim();
   const n = caricatura(p);
   if (n) return `<img class="av-fig av-cal ${cls}" src="media/avatar/${n}.webp" alt="" decoding="async" loading="lazy">`;
   const h = hash(String(p?.id || 'x'));

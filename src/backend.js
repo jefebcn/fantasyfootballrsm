@@ -368,7 +368,17 @@ export async function updateLeague(id, patch) { return must(await sb.from('leagu
 export async function mieiPronostici(userId) { return must(await sb.from('pronostici').select('matchday, casa, ospite, segno, gol_casa, gol_ospite').eq('user_id', userId)) || []; }
 export async function salvaPronostico(riga) { return must(await sb.from('pronostici').upsert({ ...riga, updated_at: new Date().toISOString() }, { onConflict: 'user_id,matchday,casa,ospite' })); }
 export async function togliPronostico(userId, n, casa, ospite) { return must(await sb.from('pronostici').delete().eq('user_id', userId).eq('matchday', n).eq('casa', casa).eq('ospite', ospite)); }
-export async function pronosticiClassifica(risultati, lega = null) { return must(await sb.rpc('pronostici_classifica', { p_risultati: risultati, p_lega: lega })) || []; }
+/**
+ * La classifica dei pronostici. inCorso (075) e' la giornata chiusa che non ha
+ * ancora tutti i risultati: da' i punti ma non conta per la serie. Se il
+ * database non ha ancora la 075 la funzione col quarto argomento non c'e':
+ * si richiede senza, e la classifica arriva senza serie.
+ */
+export async function pronosticiClassifica(risultati, lega = null, inCorso = null) {
+  const r = await sb.rpc('pronostici_classifica', { p_risultati: risultati, p_lega: lega, p_in_corso: inCorso });
+  if (r.error && /could not find|does not exist|schema cache|p_in_corso/i.test(r.error.message || '')) return must(await sb.rpc('pronostici_classifica', { p_risultati: risultati, p_lega: lega })) || [];
+  return must(r) || [];
+}
 export async function pronosticiPercentuali(n) { return must(await sb.rpc('pronostici_percentuali', { p_giornata: n })) || []; }
 export async function messaggiLega(leagueId) { return must(await sb.from('lega_messaggi').select('id, member_id, testo, created_at').eq('league_id', leagueId).order('created_at', { ascending: false }).limit(50)); }
 export async function scriviMessaggio(leagueId, memberId, testo) { return must(await sb.from('lega_messaggi').insert({ league_id: leagueId, member_id: memberId, testo })); }
@@ -435,7 +445,7 @@ export async function loadLeague(id) {
   for (const r of rosters) (rosterMap[r.member_id] ||= []).push({ playerId: r.player_id, pricePaid: r.price_paid });
   const lineupMap = {}; for (const l of lineups) lineupMap[`${l.matchday}:${l.member_id}`] = { ...l.lineup, submittedAt: l.submitted_at };
   const contestazioni = contest.map((c) => ({ id: c.id, at: c.created_at, by: c.member_id, matchId: c.match_id, playerId: c.player_id, minute: c.minute, text: c.text, status: c.status, note: c.note, resolvedAt: c.resolved_at }));
-  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12 }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
+  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12, chatLink: 'chat_link' in league ? league.chat_link || '' : null }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
 }
 export async function upsertLineup(leagueId, memberId, matchday, lineup) {
   // submittedAt e source non vanno nel JSON della formazione: il primo lo
@@ -821,13 +831,18 @@ export async function tutte(richiesta) {
 
 // ---------------------------------------------------------------- dato globale
 export async function loadGlobal(withLog) {
-  const [ov, ev, ap, st, lk, log] = await Promise.all([
+  // Le partite corrette a mano dal Giudice (073). Se la tabella non c'e' o non
+  // si legge, null: l'app non sa cosa e' a mano e non aggiorna niente da sola.
+  const aManoP = withLog ? Promise.resolve(sb.from('referti_a_mano').select('match_id'))
+    .then((r) => (r.error ? null : (r.data || []).map((x) => x.match_id)), () => null) : null;
+  const [ov, ev, ap, st, lk, log, aMano] = await Promise.all([
     tutte(() => sb.from('match_overrides').select('*').order('match_id')),
     tutte(() => sb.from('match_events').select('*').order('minute').order('id')),
     tutte(() => sb.from('match_appearances').select('*').order('match_id').order('player_id')),
     insieme(sb.from('matchday_status').select('*')),
     insieme(sb.from('matchday_locks').select('*')),
     withLog ? insieme(sb.from('change_log').select('*').order('at', { ascending: false }).limit(300)) : [],
+    aManoP,
   ]);
   const matchOverrides = {}; for (const o of ov) matchOverrides[o.match_id] = { status: o.status, homeGoals: o.home_goals, awayGoals: o.away_goals, ...(o.video_url ? { videoUrl: o.video_url } : {}) };
   const matchEvents = {}; for (const e of ev) (matchEvents[e.match_id] ||= []).push({ id: e.id, matchId: e.match_id, playerId: e.player_id, clubId: e.club_id, minute: e.minute, type: e.type });
@@ -837,7 +852,7 @@ export async function loadGlobal(withLog) {
   // Il lock che il SERVER applica alle policy: serve per accorgersi se si e'
   // scostato dal calendario dell'app, non per usarlo al posto suo.
   const lockServer = {}; for (const r of lk) lockServer[r.matchday] = r.lock_at;
-  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog };
+  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog, aMano };
 }
 
 /** Riscrive sul server il calendario dei lock. Solo il Giudice Dati. */
@@ -855,6 +870,9 @@ export async function replaceAppearances(matchId, list) {
 }
 export async function insertEvent(matchId, ev, userId) { return must(await sb.from('match_events').insert({ match_id: matchId, player_id: ev.playerId, club_id: ev.clubId, minute: ev.minute, type: ev.type, created_by: userId }).select().single()); }
 export async function deleteEvent(id) { return must(await sb.from('match_events').delete().eq('id', id)); }
+/** La partita e' stata corretta a mano: l'aggiornamento automatico dei referti non la tocca (073). */
+export async function togliAMano(gare) { return must(await sb.from('referti_a_mano').delete().in('match_id', gare)); }
+export async function segnaAMano(matchId) { return must(await sb.from('referti_a_mano').upsert({ match_id: matchId, at: new Date().toISOString() })); }
 /** Chiude la giornata senza essere il Giudice Dati: il controllo sta nella
  *  funzione (008), non nei permessi della tabella, che restano come sono. */
 export async function chiudiGiornata(n) { return must(await sb.rpc('chiudi_giornata', { p_matchday: n })); }

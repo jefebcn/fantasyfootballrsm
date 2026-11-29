@@ -126,7 +126,9 @@ una giornata svuotata rientra, una toccata a mano resta com'e'.
 Dashboard · Rosa · Formazione (moduli, capitano/vice, panchina ordinata, lock) · Calendario
 (scontri di lega + partite reali con campo e Titani.TV) · Classifica · Voti (breakdown di ogni
 fantavoto, segnalazione errori) · Live (campo lungo, panchina, totali) · Listone · Giocatore ·
-Mercato libero · Regolamento · Scheda condivisibile · Impostazioni · Accesso · Le mie leghe · Gestione lega.
+Mercato libero · Regolamento · Scheda condivisibile · Impostazioni · Accesso · Le mie leghe · Gestione lega ·
+Squadra della settimana (3-4-3 dei migliori fantavoti, Titano della giornata e MVP di ogni partita: chi è MVP
+ha il personaggio dorato fino alla giornata dopo).
 
 L'app ha sei stati d'ingresso, ciascuno con la sua schermata: server non configurato,
 server irraggiungibile (con riprova), primo avvio (presentazione), non autenticato,

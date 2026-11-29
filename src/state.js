@@ -48,7 +48,7 @@ let prefs = load(PREFS_KEY, { theme: 'system', installedDismissed: false, curren
 let onError = (e) => console.error(e);
 export function setErrorHandler(fn) { onError = fn; }
 
-function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [] }; }
+function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [], aMano: null }; }
 function emptyLeague() { return { lineups: {}, contestazioni: [], scambi: [], offerte: [] }; }
 function load(key, def) { try { const raw = localStorage.getItem(key); return raw ? { ...def, ...JSON.parse(raw) } : { ...def }; } catch { return { ...def }; } }
 function persistPrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* quota */ } }
@@ -204,10 +204,24 @@ async function loadAll() {
       finally { refertiInCorso = false; }
     }
   }
-  // I referti gia' in lega e poi completati dalla FSGC non si toccano da
-  // soli (vedi refertiDaAggiornare): al Giudice lo si dice, una volta.
+  // I referti gia' in lega e poi completati dalla FSGC si aggiornano da soli,
+  // se nessuno li ha corretti a mano e il referto nuovo e' affidabile (vedi
+  // refertiDaAggiornareDaSoli). Gli altri restano col tasto: al Giudice lo si
+  // dice, una volta. Solo col codice aggiornato: un'app vecchia ha referti
+  // vecchi, e riscriverebbe in lega la versione di prima.
   if (prof?.is_judge && !cambiatiDetti && !refertiInCorso) {
     cambiatiDetti = true;
+    const auto = refertiDaAggiornareDaSoli();
+    if (auto.length && await codiceAggiornato()) {
+      refertiInCorso = true;
+      try {
+        const esito = await remote.aggiornaReferti(base, user.id, auto);
+        g = await remote.loadGlobal(prof.is_judge);
+        avvisoReferti = avvisoReferti ? { gare: [...avvisoReferti.gare, ...esito.gare], giornate: giornateDi([...avvisoReferti.gare, ...esito.gare]),
+          presenze: avvisoReferti.presenze + esito.presenze, eventi: avvisoReferti.eventi + esito.eventi } : esito;
+      } catch (e) { onError(e); }
+      finally { refertiInCorso = false; }
+    }
     const n = refertiDaAggiornare().length;
     if (n) avvisoCambiati = n;
   }
@@ -238,6 +252,17 @@ function debounced() { clearTimeout(timer); timer = setTimeout(() => refresh(), 
 const TRANSITORIO = /failed to fetch|networkerror|load failed|network request failed|network connection was lost|nessuna connessione|permission denied|jwt expired/i;
 export const RIPROVA_MS = 1500;
 export const transitorio = (e) => TRANSITORIO.test(String(e?.message || e || ''));
+/**
+ * Il link della chat di gruppo (074): solo inviti di WhatsApp o Telegram, la
+ * stessa regola del vincolo nel database. Vuoto lo toglie.
+ */
+export const CHAT_VALIDA = /^https:\/\/(chat\.whatsapp\.com|wa\.me|t\.me)\/[A-Za-z0-9_+/=?-]+$/;
+export async function impostaChatLega(link) {
+  const v = String(link || '').trim();
+  if (v && (v.length > 200 || !CHAT_VALIDA.test(v))) throw new Error('Incolla il link d\'invito del gruppo WhatsApp (chat.whatsapp.com/…) o Telegram (t.me/…)');
+  await remote.updateLeague(base.league.id, { chat_link: v || null });
+  await refresh();
+}
 export async function refresh() {
   if (!ready) return;
   try { await loadAll(); } catch (e) {
@@ -716,11 +741,46 @@ export function refertiDaAggiornare() {
       || firmaEventi(eventi.get(m.id) || []) !== firmaEventi(eventsOf(m.id))))
     .map((m) => m.id);
 }
+/*
+ * QUALI SI AGGIORNANO DA SOLE. Il 29/11 quattro partite della 10ª erano in
+ * lega con i soli gol (caricate a partita in corso) e una col marcatore
+ * sbagliato: il referto giusto c'era, ma aspettava il tasto del Giudice.
+ *
+ * Si aggiorna da sola una partita che il Giudice non ha toccato a mano
+ * (referti_a_mano, 073: se non si legge, nessuna) e il cui referto nuovo
+ * regge: tanti gol quanti il risultato, i ventidue titolari, e non meno
+ * eventi o presenze di quelli in lega. Una pagina FSGC rotta (il 29/11 quella
+ * di Murata-Cailungo della 9ª aveva perso i gol) non cancella niente.
+ */
+function refertoAffidabile(id) {
+  const m = base.matches.find((x) => x.id === id);
+  const ev = base.events.filter((e) => e.matchId === id);
+  const ap = base.appearances.filter((a) => a.matchId === id);
+  const gol = ev.filter((e) => e.type === 'goal' || e.type === 'own_goal').length;
+  return !!m && m.realHomeGoals != null && m.realAwayGoals != null && gol === m.realHomeGoals + m.realAwayGoals
+    && ap.filter((a) => a.started).length >= 22
+    && ev.length >= eventsOf(id).length && ap.length >= appearancesOf(id).length;
+}
+export function refertiDaAggiornareDaSoli() {
+  if (!Array.isArray(g.aMano)) return [];
+  const aMano = new Set(g.aMano);
+  return refertiDaAggiornare().filter((id) => !aMano.has(id) && refertoAffidabile(id));
+}
+/** Segna la partita come corretta a mano, perche' l'aggiornamento automatico non la tocchi.
+ *  Senza la tabella (073 non applicata) non c'e' niente da segnare: niente si aggiorna da solo. */
+async function segnaAMano(matchId) {
+  if (!Array.isArray(g.aMano)) return;
+  if (!g.aMano.includes(matchId)) g.aMano = [...g.aMano, matchId];
+  await remote.segnaAMano(matchId);
+}
 /** Riscrive in lega le partite cambiate col referto della FSGC. Le modifiche a mano su quelle partite si perdono. */
 export async function aggiornaReferti() {
   const gare = refertiDaAggiornare();
   if (!gare.length) return { gare: [], giornate: [], presenze: 0, eventi: 0 };
   const esito = await remote.aggiornaReferti(base, user.id, gare);
+  // riscritte col referto: le correzioni a mano non ci sono piu', e da qui
+  // la partita torna ad aggiornarsi da sola
+  if (Array.isArray(g.aMano)) await remote.togliAMano(gare);
   await refresh();
   return esito;
 }
@@ -1370,15 +1430,21 @@ export function weekPhase() { const n = currentMatchday(); const nxt = matchday(
 export function statisticheStagione() {
   return memo(`stagione:${currentMatchday()}`, () => {
     const out = new Map();
-    const di = (id) => { if (!out.has(id)) out.set(id, { presenze: 0, somma: 0, gol: 0, assist: 0 }); return out.get(id); };
+    const di = (id) => { if (!out.has(id)) out.set(id, { presenze: 0, somma: 0, gol: 0, assist: 0, minuti: 0, cartellini: 0, voti: [] }); return out.get(id); };
     for (let n = 1; n <= currentMatchday(); n++) {
-      for (const [id, r] of ratingsOf(n)) if (r && !r.isSV) { const x = di(id); x.presenze++; x.somma += r.fantaVote; }
+      for (const [id, r] of ratingsOf(n)) if (r && !r.isSV) { const x = di(id); x.presenze++; x.somma += r.fantaVote; x.minuti += r.minutes || 0; x.voti.push(r.fantaVote); }
       for (const m of matchesOf(n)) for (const e of eventsOf(m.id)) {
         if (e.type === 'goal') di(e.playerId).gol++;
         else if (e.type === 'assist' || e.type === 'assist_set') di(e.playerId).assist++;
+        else if (e.type === 'yellow' || e.type === 'second_yellow' || e.type === 'red_direct') di(e.playerId).cartellini++;
       }
     }
-    for (const x of out.values()) x.media = x.presenze ? Math.round((x.somma / x.presenze) * 100) / 100 : 0;
+    const tondo = (v) => Math.round(v * 100) / 100;
+    for (const x of out.values()) {
+      x.media = x.presenze ? tondo(x.somma / x.presenze) : 0;
+      // la forma: la media degli ultimi tre fantavoti, per chi sta salendo adesso
+      const ultimi = x.voti.slice(-3); x.forma = ultimi.length ? tondo(ultimi.reduce((a, b) => a + b, 0) / ultimi.length) : 0;
+    }
     return out;
   });
 }
@@ -1387,6 +1453,102 @@ export function ratingsOf(n) {
     const map = new Map();
     for (const m of matchesOf(n)) { const evs = eventsOf(m.id); for (const a of appearancesOf(m.id)) { const player = playersById.get(a.playerId); if (!player) continue; map.set(a.playerId, { ...computeRating({ player, appearance: a, events: evs, match: m, rules: rules() }), minutes: a.minutesPlayed, matchId: m.id }); } }
     return map;
+  });
+}
+
+// ---------------------------------------------------------------- MVP e squadra della settimana
+/**
+ * Chi vince il confronto fra due giocatori con un voto: fantavoto piu' alto,
+ * poi piu' gol, piu' minuti, e alla fine il cognome, perche' a pari tutto la
+ * scelta non deve cambiare da un telefono all'altro.
+ */
+function migliore(a, b) {
+  return (b.voto - a.voto) || (b.gol - a.gol) || (b.minuti - a.minuti)
+    || String(a.p.lastName).localeCompare(String(b.p.lastName), 'it') || String(a.p.id).localeCompare(String(b.p.id));
+}
+/** Chi ha un voto vero nella giornata n, con gol e minuti per gli spareggi. */
+function conVoto(n) {
+  const out = [];
+  for (const [id, r] of ratingsOf(n)) {
+    const p = playersById.get(id);
+    if (!p || !r || r.isSV) continue;
+    const gol = eventsOf(r.matchId).filter((e) => e.playerId === id && e.type === 'goal').length;
+    out.push({ p, id, matchId: r.matchId, voto: r.fantaVote, gol, minuti: r.minutes || 0 });
+  }
+  return out;
+}
+/**
+ * L'MVP di ogni partita (Alex, 29/11: uno per partita): il fantavoto piu'
+ * alto fra chi ha giocato. Solo a partita finita e con le presenze in lega:
+ * a meta' partita, o col referto dei soli gol, il premio andrebbe a chi ha
+ * segnato per primo e poi cambierebbe sotto gli occhi.
+ * Mappa matchId -> { playerId, voto }.
+ */
+export function mvpPartite(n) {
+  return memo(`mvp:${n}`, () => {
+    const finite = new Set(matchesOf(n).filter((m) => m.status === 'played').map((m) => m.id));
+    const per = new Map();
+    for (const x of conVoto(n)) {
+      if (!finite.has(x.matchId)) continue;
+      const ora = per.get(x.matchId);
+      if (!ora || migliore(ora, x) > 0) per.set(x.matchId, x);
+    }
+    return new Map([...per].map(([m, x]) => [m, { playerId: x.id, voto: x.voto }]));
+  });
+}
+/** true se il giocatore e' l'MVP di una partita della giornata n. */
+export const eMvp = (playerId, n) => [...mvpPartite(n).values()].some((x) => x.playerId === playerId);
+/**
+ * I personaggi «incredibili»: gli MVP dell'ultima giornata cominciata. Restano
+ * cosi' fino a quando parte la giornata dopo (Alex, 29/11), che porta i suoi.
+ */
+export function mvpAttuali() {
+  return new Set([...mvpPartite(currentMatchday()).values()].map((x) => x.playerId));
+}
+/** Quante volte ogni giocatore e' stato MVP in stagione: playerId -> numero. */
+export function mvpStagione() {
+  return memo(`mvp-stagione:${currentMatchday()}`, () => {
+    const out = new Map();
+    for (let n = 1; n <= currentMatchday(); n++) for (const x of mvpPartite(n).values()) out.set(x.playerId, (out.get(x.playerId) || 0) + 1);
+    return out;
+  });
+}
+/** Il modulo della squadra della settimana: portiere, 3 dietro, 4 in mezzo, 3 davanti. */
+export const MODULO_SETTIMANA = { P: 1, D: 3, C: 4, A: 3 };
+/**
+ * La squadra della settimana della giornata n: i migliori fantavoti per ruolo
+ * nel 3-4-3, fra le partite finite. Il «Titano della giornata» e' il migliore
+ * di tutti. null finche' non c'e' un portiere e almeno un giocatore per ruolo.
+ */
+export function squadraSettimana(n) {
+  return memo(`sds:${n}`, () => {
+    const finite = new Set(matchesOf(n).filter((m) => m.status === 'played').map((m) => m.id));
+    const tutti = conVoto(n).filter((x) => finite.has(x.matchId)).sort(migliore);
+    const ruoli = {};
+    for (const r of Object.keys(MODULO_SETTIMANA)) ruoli[r] = tutti.filter((x) => x.p.role === r).slice(0, MODULO_SETTIMANA[r]);
+    if (Object.values(ruoli).some((l) => !l.length)) return null;
+    const mvp = mvpPartite(n);
+    const mvpIds = new Set([...mvp.values()].map((x) => x.playerId));
+    const righe = (l) => l.map((x) => ({ playerId: x.id, role: x.p.role, voto: x.voto, matchId: x.matchId, mvp: mvpIds.has(x.id) }));
+    const scelti = Object.values(ruoli).flat();
+    return {
+      giornata: n,
+      ruoli: Object.fromEntries(Object.entries(ruoli).map(([r, l]) => [r, righe(l)])),
+      titano: scelti.slice().sort(migliore)[0].id,
+      totale: Math.round(scelti.reduce((s, x) => s + x.voto, 0) * 10) / 10,
+      partite: finite.size, gare: matchesOf(n).length,
+    };
+  });
+}
+/** Quante volte ogni giocatore e' entrato nella squadra della settimana. */
+export function presenzeSettimana() {
+  return memo(`sds-stagione:${currentMatchday()}`, () => {
+    const out = new Map();
+    for (let n = 1; n <= currentMatchday(); n++) {
+      const s = squadraSettimana(n); if (!s) continue;
+      for (const l of Object.values(s.ruoli)) for (const x of l) out.set(x.playerId, (out.get(x.playerId) || 0) + 1);
+    }
+    return out;
   });
 }
 
@@ -1803,13 +1965,13 @@ export function setMatch(matchId, patch) {
   const next = { ...(g.matchOverrides[matchId] || {}), ...pulito }; g.matchOverrides[matchId] = next; notify();
   return write(() => remote.upsertMatch(matchId, next, user.id));
 }
-export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(() => remote.replaceAppearances(matchId, list)); }
+export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(async () => { await remote.replaceAppearances(matchId, list); await segnaAMano(matchId); }); }
 export function addEvent(matchId, ev) {
   assertOpen(matchId); const tmp = { id: `tmp${Date.now()}`, matchId, ...ev };
   g.matchEvents[matchId] = [...eventsOf(matchId), tmp].sort((a, b) => a.minute - b.minute); notify();
-  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); });
+  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); await segnaAMano(matchId); });
 }
-export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(() => remote.deleteEvent(eventId)); }
+export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(async () => { await remote.deleteEvent(eventId); await segnaAMano(matchId); }); }
 /**
  * La giornata e' pronta per essere chiusa?
  *

@@ -2,7 +2,7 @@ import * as S from '../state.js';
 import { videoGiornata, giornateConVideo } from '../video.js';
 import * as AV from '../notifiche.js';
 import * as N from '../notizie.js';
-import { esc, premioHtml, fmt, icon, logo, badge, crest, stemmaClub, pic, tile, sec, dateIt, timeIt, plurale, freccia, t, lingua } from '../ui.js';
+import { esc, premioHtml, fmt, icon, logo, badge, crest, avatar, stemmaClub, pic, tile, sec, dateIt, timeIt, plurale, freccia, t, lingua } from '../ui.js';
 import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
@@ -263,6 +263,20 @@ function giocaAnche() {
   return sec(t('Gioca anche')) + `<div class="gioca n${tessere.length}">${tessere.map((x) => `<a class="gtile ${x.cls}" href="${x.href}">
     <span class="gt-ico" aria-hidden="true">${x.ico}</span>${x.nuova ? `<em class="gt-nuova">${t('nuova')}</em>` : ''}
     <b>${x.nome}</b><span>${esc(x.stato)}</span></a>`).join('')}</div>`;
+}
+
+/**
+ * Il Titano della giornata in home (Alex, 29/11): il migliore dell'ultima
+ * giornata con il suo personaggio da MVP, e il tasto per la squadra della
+ * settimana. Compare col primo referto di una partita finita.
+ */
+function titanoGiornata() {
+  const n = S.currentMatchday(); const sds = S.squadraSettimana(n);
+  if (!sds) return '';
+  const p = S.playersById.get(sds.titano); if (!p) return '';
+  const c = S.clubsById.get(p.clubId) || {};
+  const voto = Object.values(sds.ruoli).flat().find((x) => x.playerId === sds.titano)?.voto;
+  return `<a class="a-card sds-home" href="#/settimana/${n}"><span class="av-w">${avatar(p, c)}</span><span class="nm"><span class="sds-chips"><span class="chip">${t('Titano della {n}ª', { n })}</span><i class="mvp-tag">MVP</i></span><b>${esc(p.name)}</b><span>${esc(c.name || '')} · ${t('fantavoto {v}', { v: fmt(voto) })}</span></span><span class="sds-vai">${t('Squadra della settimana')} ${icon('chev', 'ic sm')}</span></a>`;
 }
 
 /**
@@ -698,6 +712,7 @@ export const dashboard = {
       ${lockDaSistemare()}
       ${S.aPunti() ? '' : conclusa(ultima)}
       ${giocaAnche()}
+      ${titanoGiornata()}
       ${notiziaBreve()}
       ${invitoPubblica()}
       ${fasciaSponsor()}

@@ -49,7 +49,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const s = JSON.parse(localStorage.getItem('fcs:mock'));
     s.tables.matchday_locks = S.base.matchdays.map((md) => ({ matchday: md.number, lock_at: new Date(md.lockAt).toISOString() }));
     const m = s.tables.league_members[0]; const quote = { P: 3, D: 8, C: 8, A: 6 };
-    s.tables.rosters = Object.entries(quote).flatMap(([r, q]) => S.base.players.filter((x) => x.role === r && x.isActive).slice(0, q))
+    // prima i giocatori dei club che hanno gia' giocato l'ultima giornata col
+    // lock passato: a giornata in corso (sabato e domenica) gli altri non hanno
+    // ancora il voto e «i migliori» resterebbero vuoti senza colpa dell'app
+    const chiuse = S.base.matchdays.filter((md) => new Date(md.lockAt) < new Date()).map((md) => md.number);
+    const giocato = new Set(S.matchesOf(Math.max(...chiuse)).filter((x) => x.status === 'played').flatMap((x) => [x.homeClubId, x.awayClubId]));
+    const prima = (a, b) => giocato.has(b.clubId) - giocato.has(a.clubId);
+    s.tables.rosters = Object.entries(quote).flatMap(([r, q]) => S.base.players.filter((x) => x.role === r && x.isActive).sort(prima).slice(0, q))
       .map((x) => ({ id: `r_${x.id}`, league_id: m.league_id, member_id: m.id, player_id: x.id, price_paid: 1, released_at: null }));
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   });

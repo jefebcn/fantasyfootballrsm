@@ -50,6 +50,10 @@ async function scontro(b, una) {
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   }, una);
   await p.evaluate(() => { location.hash = '#/'; }); await p.reload({ waitUntil: 'load' }); await w(1800);
+  // chi gioca in casa cambia di giornata in giornata (calendario all'italiana):
+  // lo legge dalla riga della sfida in home, che mette prima la squadra di casa
+  const riga = await p.locator('a.mrow.tocca').first().innerText();
+  const casa = riga.indexOf('Fuego Roxy') < riga.indexOf('Hasta El Roxy') ? 'Fuego Roxy' : 'Hasta El Roxy';
   await p.locator('a.mrow.tocca').first().click(); await w(1500);
   const r = await p.evaluate(() => {
     const campo = document.querySelector('.field.scontro'); if (!campo) return null;
@@ -61,13 +65,13 @@ async function scontro(b, una) {
         for (const el of b.querySelectorAll('b, .avv')) { const t = el.getBoundingClientRect();
           if (fig.left < t.right && fig.right > t.left && fig.top < t.bottom && fig.bottom > t.top) coperti.push(`${a.querySelector('b').textContent} copre ${b.querySelector('b').textContent}`); } }
     }
-    return { mete: [...campo.querySelectorAll('.meta')].map((m) => ({ nome: m.querySelector('.tag-sq')?.textContent, giocatori: m.querySelectorAll('.ps').length, vuota: !!m.querySelector('.vuota-sq') })),
+    return { mete: [...campo.querySelectorAll('.meta')].map((m) => ({ nome: m.querySelector('.tag-sq')?.textContent, lato: m.classList.contains('casa') ? 'casa' : 'ospite', giocatori: m.querySelectorAll('.ps').length, vuota: !!m.querySelector('.vuota-sq') })),
       centro: !!campo.querySelector('.centro'), aree: campo.querySelectorAll('.area').length,
       partite: ps.filter((x) => /^[A-Z0-9]{2,4} (vs|@) [A-Z0-9]{2,4}$|riposa/.test(x.querySelector('.avv')?.textContent || '')).length, tot: ps.length, coperti };
   });
   await p.locator('.field.scontro').screenshot({ path: `${USCITA}/scontro-campo${una ? '-una' : ''}.png` }).catch(() => {});
   await ctx.close();
-  return { r, errori };
+  return { r, errori, casa };
 }
 
 (async () => {
@@ -75,13 +79,15 @@ async function scontro(b, una) {
   const due = await scontro(b, false);
   const r = due.r || { mete: [], coperti: ['campo dello scontro assente'] };
   et(r.mete.length === 2 && r.mete.every((m) => m.giocatori === 11), `due meta' da 11 (${JSON.stringify(r.mete)})`);
-  et(r.mete[0]?.nome === 'Fuego Roxy' && r.mete[1]?.nome === 'Hasta El Roxy', 'ogni meta\' ha il nome della sua squadra, casa sopra');
+  const ospite = (c) => (c === 'Fuego Roxy' ? 'Hasta El Roxy' : 'Fuego Roxy');
+  et(r.mete[0]?.lato === 'casa' && r.mete[0]?.nome === due.casa && r.mete[1]?.nome === ospite(due.casa), `ogni meta' ha il nome della sua squadra, casa sopra (casa: ${due.casa})`);
   et(r.centro && r.aree === 2, 'linea di centrocampo in mezzo e due aree di rigore');
   et(r.partite === r.tot && r.tot === 22, `sotto ogni nome la sua squadra e l'avversaria (${r.partite}/${r.tot})`);
   et(r.coperti.length === 0, `nessuna figura copre un nome o una partita${r.coperti.length ? ' — ' + r.coperti.slice(0, 3).join(', ') : ''}`);
   const una = await scontro(b, true);
   const u = una.r || { mete: [] };
-  et(u.mete[0]?.giocatori === 11 && u.mete[1]?.vuota, `chi non ha nessuno da schierare ha la sua meta' con la scritta (${JSON.stringify(u.mete)})`);
+  const mia = u.mete.find((m) => m.nome === 'Hasta El Roxy'), sua = u.mete.find((m) => m.nome === 'Fuego Roxy');
+  et(u.mete.length === 2 && u.mete[0]?.nome === una.casa && mia?.vuota && mia.giocatori === 0 && sua?.giocatori === 11 && !sua.vuota, `chi non ha nessuno da schierare ha la sua meta' con la scritta (${JSON.stringify(u.mete)})`);
   const errori = [...due.errori, ...una.errori];
   et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
   await b.close();

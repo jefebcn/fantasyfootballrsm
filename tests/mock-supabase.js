@@ -704,6 +704,9 @@ export function createClient(_url, _key, opts) {
         }
         // 026: il proprio profilo intero (gli altri ne leggono solo nome e amici)
         // mio_profilo e' solo per chi e' entrato: da anonimo la rifiuta (026)
+        // __MOCK_RETE_GIU__ = n: le prossime n letture del profilo muoiono per
+        // strada, come la prima richiesta di un iPhone appena risvegliato
+        if (name === 'mio_profilo' && globalThis.__MOCK_RETE_GIU__ > 0) { globalThis.__MOCK_RETE_GIU__ -= 1; return { data: null, error: { message: 'TypeError: Load failed' } }; }
         if (name === 'mio_profilo' && globalThis.__MOCK_SESSIONE_PERSA__) return { data: null, error: { code: '42501', message: 'permission denied for function mio_profilo' } };
         // __MOCK_PROFILO_ASSENTE__: il primo accesso, quando l'utente c'e' ma
         // il profilo no — lo crea il client (001). Finche' non lo scrive,

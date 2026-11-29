@@ -89,7 +89,8 @@ function programmaAllaChiusura() {
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && st.caricato && Date.now() - caricataAlle > 120e3) carica({ forza: true });
+    // un attimo dopo il risveglio: la rete torna insieme alla pagina (state.js, refresh)
+    if (!document.hidden && st.caricato && Date.now() - caricataAlle > 120e3) setTimeout(() => { if (!document.hidden) carica({ forza: true }); }, 800);
   });
 }
 

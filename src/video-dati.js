@@ -77,11 +77,11 @@ export const PARTITE = [
   [10, "virtus", "cailungo", "bu_DownqTLo", "2026-11-30"],
 ];
 export const VIDEO_CANALE = [
+  ["RhKhO8P33pc", "Campionato Sammarinese 2026-27, 10. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-11-30"],
   ["0niYDWzn5Ug", "Campionato Sammarinese 2026-27, 10. giornata - VOTA IL GOL PIÙ BELLO!", "2026-11-30"],
   ["vw_WswQ2TCA", "Amichevoli FIFA | San Marino-Liechtenstein 0-2", "2026-11-29"],
   ["wP0lUifwgPA", "Coppa Titano 2026-27, Andata dei Quarti | HL Folgore - Virtus 0-1", "2026-11-26"],
   ["CV-HUyv_izc", "Coppa Titano 2026-27, Andata dei Quarti | HL Tre Penne - Pennarossa 2-1", "2026-11-26"],
   ["PYZWPvmxV2A", "Coppa Titano 2026-27, Andata dei Quarti | HL Domagnano - Tre Fiori 1-0 (sospesa)", "2026-11-26"],
   ["YKlBESCI_Sw", "Coppa Titano 2026-27, Andata dei Quarti | HL La Fiorita - Cosmos 0-0", "2026-11-26"],
-  ["FWVg45aW5t8", "Campionato Sammarinese 2026-27, 9. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-11-23"],
 ];

@@ -67,6 +67,8 @@ export const PARTITE = [
   [9, "pennarossa", "trepenne", "JWILvJdFaxs", "2026-11-23"],
   [9, "sangiovanni", "virtus", "xt8hSSuEgEM", "2026-11-23"],
   [9, "trefiori", "juvenes", "BodExZ8RkhY", "2026-11-23"],
+  [10, "cosmos", "sangiovanni", "Ye53rf7lFXM", "2026-11-30"],
+  [10, "faetano", "pennarossa", "QatPljOgh94", "2026-11-30"],
   [10, "folgore", "fiorentino", "4pjsL_n8xEo", "2026-11-30"],
   [10, "juvenes", "murata", "dn7tk_ozFiA", "2026-11-30"],
 ];

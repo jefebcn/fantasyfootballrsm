@@ -656,6 +656,13 @@ un nome vero non vede quel campo.
   per sezione e telefono. `admin_attivita(giorni)` risponde SOLO al proprietario
   (`is_owner`): giorno per giorno, sezioni, percorso da iscritto a giocatore, futsal, ore.
   Senza la 076 la scheda «Attività» della console dice «Serve la SQL 076».
+- **Da dove arrivano** (077, da applicare): l'app dice `app-ios`, `app-android`,
+  `sito-home` o `sito` (`src/origine.js`, da `window.Capacitor`: niente aggiornamento sugli
+  store). All'iscrizione la parola va in `raw_user_meta_data.iscritto_da`, e l'avviso del
+  nuovo iscritto la scrive nell'oggetto e nel testo («Arriva da»); accesso con Apple = app
+  iPhone finché `APPLE_WEB` è spento. `provenienza` segna la prima volta in ciascun posto,
+  anche per chi era iscritto da prima; `admin_provenienza()` dà solo totali e SOLO al
+  proprietario. La funzione dell'avviso è la stessa in `avviso-nuovi-iscritti.sql`.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

@@ -523,6 +523,23 @@ export function createClient(_url, _key, opts) {
           }
           persisti(); return { data: null, error: null };
         }
+        // 077: da dove si usa il gioco; i totali solo al proprietario
+        if (name === 'segna_provenienza') {
+          const k = { 'app-ios': 'app_ios_at', 'app-android': 'app_android_at', 'sito-home': 'sito_home_at', sito: 'sito_at' }[args.p_dove];
+          if (!userId || !k) return { data: null, error: null };
+          let r = T('provenienza').find((x) => x.user_id === userId);
+          if (!r) { r = { user_id: userId, prima: args.p_dove, prima_at: new Date().toISOString() }; T('provenienza').push(r); }
+          r[k] = r[k] || new Date().toISOString();
+          persisti(); return { data: null, error: null };
+        }
+        if (name === 'admin_provenienza') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const v = T('provenienza'); const n = (k) => v.filter((x) => x[k]).length;
+          return { data: { dal: v.map((x) => x.prima_at).sort()[0] || null, iscritti: T('profiles').length, visti: v.length,
+            usano: { 'app-ios': n('app_ios_at'), 'app-android': n('app_android_at'), 'sito-home': n('sito_home_at'), sito: n('sito_at') },
+            solo_sito: v.filter((x) => !x.app_ios_at && !x.app_android_at).length,
+            iscritti_da: { sette: { sito: v.length }, trenta: { sito: v.length }, tutti: { sito: v.length } } }, error: null };
+        }
         if (name === 'admin_attivita') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
           const n = Math.max(7, Math.min(Number(args.p_giorni) || 14, 60));

@@ -1,4 +1,5 @@
 import * as S from '../state.js';
+import { ORIGINI } from '../origine.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
 
@@ -421,6 +422,8 @@ function attivita(r) {
     <div class="a-card adm-barre">${passi.map(([e, v]) => `<div class="riga"><span class="nm">${e}</span>
       <span class="barra"><i style="width:${pe.iscritti ? Math.round(((v || 0) / pe.iscritti) * 100) : 0}%"></i></span><b>${v ?? 0}</b><small>${pc(v || 0, pe.iscritti)}</small></div>`).join('')}</div>
 
+    ${provenienza(r.provenienza)}
+
     <div class="a-sec"><b>Futsal</b><span>formazioni per giornata</span></div>
     ${(fs.giornate || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Giornata</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
       <tbody>${fs.giornate.map((g) => `<tr><td>${g.giornata}ª</td><td><b>${g.formazioni}</b></td><td>${pc(g.formazioni, fs.iscritti)}</td></tr>`).join('')}</tbody></table></div>`
@@ -430,6 +433,27 @@ function attivita(r) {
     <div class="a-card adm-graf ore">${ore.map((v, h) => `<span class="col" title="${h}:00 · ${v}"><i style="height:${Math.round((v / maxOra) * 100)}%"></i><small>${h % 6 === 0 ? `${h}` : ''}</small>${v ? `<b>${v}</b>` : ''}</span>`).join('')}</div>
     <p class="small muted" style="margin:-4px 2px 0">Calcio e futsal insieme; l'ora è quella dell'ultimo salvataggio di ogni formazione.</p>
   </div>`;
+}
+
+/**
+ * App Store, app Android o sito (077, Alex 30/11). «Usano»: chi ha aperto il
+ * gioco almeno una volta da li' (una persona puo' stare in piu' righe), anche
+ * gli iscritti di prima. «Iscritti da»: dove hanno compilato l'iscrizione.
+ */
+function provenienza(p) {
+  if (p === undefined) return '';
+  if (!p) return `<div class="a-sec"><b>Da dove arrivano</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>077</b>.</p>`;
+  const us = p.usano || {}, da = p.iscritti_da || {};
+  const chiavi = ['app-ios', 'app-android', 'sito-home', 'sito'];
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const righeDa = [...chiavi, '?'].filter((k) => (da.tutti || {})[k]);
+  return `<div class="a-sec"><b>Da dove arrivano</b><span>${p.dal ? `${p.visti} di ${p.iscritti} visti · si conta dal ${esc(dateIt(p.dal))}` : 'si comincia a contare da adesso'}</span></div>
+    <div class="a-card adm-barre">${chiavi.map((k) => `<div class="riga"><span class="nm">${ORIGINI[k]}</span>
+      <span class="barra"><i style="width:${p.visti ? Math.round(((us[k] || 0) / p.visti) * 100) : 0}%"></i></span><b>${us[k] || 0}</b><small>${pc(us[k] || 0, p.visti)}</small></div>`).join('')}</div>
+    <p class="small muted" style="margin:-4px 2px 0">Persone che hanno aperto il gioco almeno una volta da lì, anche se iscritte da prima. Solo dal sito: <b>${p.solo_sito ?? 0}</b>.</p>
+    ${righeDa.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Iscritti da</th><th>7 giorni</th><th>30 giorni</th><th>In tutto</th></tr></thead>
+      <tbody>${righeDa.map((k) => `<tr><td>${ORIGINI[k]}</td><td>${(da.sette || {})[k] || 0}</td><td>${(da.trenta || {})[k] || 0}</td><td><b>${(da.tutti || {})[k] || 0}</b></td></tr>`).join('')}</tbody></table></div>
+      <p class="small muted" style="margin:-4px 2px 0">Dove hanno compilato l'iscrizione. «Non si sa» = iscritti prima di questa funzione.</p>` : ''}`;
 }
 
 function andamento(persone) {
@@ -1107,7 +1131,10 @@ export const adminConsole = {
         }
         if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
           caricoAttivita = true;
-          try { cache.attivita = await S.adminAttivita(14); } finally { caricoAttivita = false; }
+          try {
+            const [att, prov] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null)]);
+            cache.attivita = att && { ...att, provenienza: prov };
+          } finally { caricoAttivita = false; }
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }

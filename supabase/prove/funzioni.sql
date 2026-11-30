@@ -2756,6 +2756,63 @@ exception when others then
 end $$;
 reset role;
 
+-- Da dove arrivano (077): app dell'App Store, app Android o sito. Ogni posto
+-- si segna la prima volta; parole storte fuori; i totali solo al proprietario.
+reset role;
+delete from public.provenienza;
+insert into public.profiles (id, display_name) values ('user_prov', 'Prov') on conflict (id) do nothing;
+select pg_temp.entra('user_prov');
+set role authenticated;
+select public.segna_provenienza('sito');
+select public.segna_provenienza('app-ios');
+select public.segna_provenienza('app-ios');
+select public.segna_provenienza('NON VA');
+do $$ begin
+  perform * from public.provenienza;
+  raise exception 'FALLITA: provenienza non doveva leggersi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  provenienza non si legge da fuori (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('la prima volta dal sito, poi anche dall''app iPhone; niente Android',
+  (select prima = 'sito' and sito_at is not null and app_ios_at is not null and app_android_at is null and sito_home_at is null
+     from public.provenienza where user_id = 'user_prov'));
+select pg_temp.esige('le parole dell''iscrizione: quella detta, Apple = app iPhone, se no non si sa',
+  public.origine_iscrizione('{"iscritto_da":"app-android"}', '{}') = 'app-android'
+  and public.origine_iscrizione('{}', '{"provider":"apple"}') = 'app-ios'
+  and public.origine_iscrizione('{"iscritto_da":"<b>"}', '{"provider":"email"}') = '?');
+update public.profiles set is_admin = true where id = 'user_alex';
+select pg_temp.entra('user_alex');
+set role authenticated;
+do $$ begin
+  perform public.admin_provenienza();
+  raise exception 'FALLITA: un admin che non e'' il proprietario legge la provenienza';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  la provenienza la legge solo il proprietario (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub1');
+select pg_temp.esige('il proprietario vede chi usa l''app iPhone e il sito',
+  (select (r -> 'usano' ->> 'app-ios')::int = 1 and (r -> 'usano' ->> 'sito')::int = 1 and (r ->> 'visti')::int = 1
+            and (r ->> 'solo_sito')::int = 0 and r ? 'iscritti_da'
+     from public.admin_provenienza() r));
+reset role;
+update public.profiles set is_admin = false where id = 'user_alex';
+delete from public.profiles where id = 'user_prov';
+select pg_temp.esige('cancellato il profilo, se ne va anche la sua provenienza',
+  not exists (select 1 from public.provenienza where user_id = 'user_prov'));
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.segna_provenienza('sito');
+  raise exception 'FALLITA: senza account non si segna la provenienza';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account segna_provenienza non si chiama (%)', sqlerrm;
+end $$;
+reset role;
+
 -- Le notifiche del gol e della giornata finita (052): a chi ha il giocatore
 -- fra i titolari, una volta sola per telefono, il capitano detto, e solo
 -- dal service role.

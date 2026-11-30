@@ -168,6 +168,22 @@ M "body->>'html'" | grep -q "matty@esempio.it"; et $? "e con quale e-mail entrar
 [ "$(Q "select count(*) from net.chiamate where id > $N1 and body->'to'->>0 = 'alex@esempio.it'")" = 1 ]; et $? "e a te arriva il solito avviso del nuovo iscritto"
 [ "$(Q "select count(*) from interno.conferme_a_mano where request_id is not null and da_chi = 'user_alex'")" = 1 ]; et $? "la conferma a mano resta scritta"
 
+echo "== da dove arriva l'iscritto (077) =="
+# Alex, 30/11: «quando mi arriva l'email di un nuovo iscritto, da dove arriva:
+# sito, App Store o App Android». La 077 riscrive l'avviso con «Arriva da».
+"${P[@]}" -c "create table if not exists public.profiles (id text primary key, display_name text);
+              create or replace function public.is_owner() returns boolean language sql as \$\$ select false \$\$;" >/dev/null
+USCITA=$("${P[@]}" -f supabase/migrations/077-provenienza.sql 2>&1); ESITO=$?
+[ $ESITO -eq 0 ]; et $? "la 077 si esegue$([ $ESITO -eq 0 ] || echo ": $(echo "$USCITA" | grep -i error | head -1)")"
+Q "insert into auth.users (id, email, raw_user_meta_data) values ('33333333-3333-3333-3333-333333333333', 'app@esempio.it', '{\"display_name\":\"Appo\",\"iscritto_da\":\"app-ios\"}')" >/dev/null
+Q "update auth.users set email_confirmed_at = now() where id = '33333333-3333-3333-3333-333333333333'" >/dev/null
+U "body->>'subject'" | grep -q "App Store"; et $? "nell'oggetto c'e' da dove arriva ($(U "body->>'subject'"))"
+U "body->>'html'" | grep -q "Arriva da: <b>App Store (app iPhone)"; et $? "e nel testo"
+Q "insert into auth.users (email, email_confirmed_at, raw_user_meta_data) values ('sito@esempio.it', now(), '{\"iscritto_da\":\"sito\"}')" >/dev/null
+U "body->>'html'" | grep -q "Arriva da: <b>Sito (browser)"; et $? "chi si iscrive dal sito risulta dal sito"
+Q "insert into auth.users (email, email_confirmed_at) values ('vecchio@esempio.it', now())" >/dev/null
+U "body->>'html'" | grep -q "Arriva da: <b>non si sa"; et $? "senza la parola: «non si sa»"
+
 echo "== un avviso rotto non blocca un'iscrizione =="
 cat > /tmp/avv-rotto.sql <<'SQL'
 create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',

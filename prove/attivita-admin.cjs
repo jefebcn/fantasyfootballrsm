@@ -50,11 +50,16 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
       righe: document.querySelectorAll('.adm-giorni tbody tr').length,
       sezioni: [...document.querySelectorAll('.adm-att .adm-barre')][0]?.textContent || '',
       ore: document.querySelectorAll('.adm-graf.ore .col').length,
+      prov: [...document.querySelectorAll('.adm-att .a-sec')].find((x) => /Da dove arrivano/.test(x.textContent))?.nextElementSibling?.textContent || '',
       largo: document.documentElement.scrollWidth <= innerWidth + 1,
     }));
     et(d.righe === 14, `${w}: 14 giorni nella tabella (${d.righe})`);
     et(/Classifica/.test(d.sezioni) && /Listone/.test(d.sezioni) && /Home/.test(d.sezioni), `${w}: le sezioni coi nomi dell'app`);
     et(d.ore === 24, `${w}: 24 ore nel grafico`);
+    // 077: chi apre dal browser risulta «sito»; nel pannello i quattro posti
+    const prov = (await mock()).tables.provenienza || [];
+    et(prov.length === 1 && prov[0].sito_at && !prov[0].app_ios_at, `${w}: dal browser si segna «sito» (${JSON.stringify(prov)})`);
+    et(/App Store/.test(d.prov) && /Sito nel browser/.test(d.prov), `${w}: «Da dove arrivano» con App Store e sito`);
     et(d.largo, `${w}: niente scorrimento di lato della pagina`);
     const adminContato = ((await mock()).tables.uso_sezioni || []).some((x) => x.sezione.startsWith('admin'));
     et(!adminContato, `${w}: le schermate dell'admin non si contano`);

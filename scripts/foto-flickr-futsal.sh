@@ -45,7 +45,7 @@ for x in json.load(sys.stdin):
         t = x[2].get("title", "")
         if re.search(r"Campionato Sammarinese di futsal,? " + stagione + r" \| \d+\. giornata", t):
             print(x[1])
-' "$STAGIONE")
+' "$STAGIONE" || true)
 if [ -z "$ALBUM" ]; then echo "Nessun album trovato: controlla la connessione e riprova."; exit 1; fi
 echo "$ALBUM" | sed 's/^/  /'
 

@@ -3,6 +3,7 @@
  * Ogni funzione ritorna dati già nel formato usato da state.js.
  */
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_JS, SUPABASE_TIMEOUT_MS, FUNZIONE_AVVISI } from './config.js';
+import { origine } from './origine.js';
 
 let sb = null; let cfg = null; let providers = {}; let external = false; let settings = null;
 export function config() {
@@ -194,7 +195,7 @@ export async function revocaApple(codice) {
 export const conApple = (u) => !!(u?.app_metadata?.providers || []).includes('apple') || !!(u?.identities || []).some((i) => i.provider === 'apple');
 export async function signInPassword(email, password) { return authCall(sb.auth.signInWithPassword({ email, password })); }
 export async function signUpPassword(email, password, displayName, redirectTo) {
-  const data = await authCall(sb.auth.signUp({ email, password, options: { data: { display_name: displayName }, emailRedirectTo: redirectTo } }));
+  const data = await authCall(sb.auth.signUp({ email, password, options: { data: { display_name: displayName, iscritto_da: origine() }, emailRedirectTo: redirectTo } }));
   // Con la conferma e-mail attiva la sessione non c'è: serve aprire il link ricevuto.
   // MA se l'e-mail ha GIA' un account Supabase non lo dice (per non rivelare
   // chi e' iscritto): risponde come a un'iscrizione riuscita, con l'utente
@@ -205,7 +206,7 @@ export async function signUpPassword(email, password, displayName, redirectTo) {
   const giaIscritto = !data.session && Array.isArray(data.user?.identities) && data.user.identities.length === 0;
   return { user: data.user, needsConfirmation: !data.session && !giaIscritto, giaIscritto };
 }
-export async function signInLink(email, redirectTo) { return authCall(sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: true } })); }
+export async function signInLink(email, redirectTo) { return authCall(sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: true, data: { iscritto_da: origine() } } })); }
 export async function verifyOtp(email, token) { return authCall(sb.auth.verifyOtp({ email, token: token.trim(), type: 'email' })); }
 export async function resendConfirmation(email, redirectTo) { return authCall(sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectTo } })); }
 export async function resetPassword(email, redirectTo) { return authCall(sb.auth.resetPasswordForEmail(email, { redirectTo })); }
@@ -771,6 +772,16 @@ export function segnaAccesso() {
 export function segnaSezioni(sezioni) {
   if (!sb) return Promise.resolve(false);
   return sb.rpc('segna_sezioni', { p_sezioni: sezioni }).then(({ error }) => !error, () => false);
+}
+/** Da dove si usa il gioco (077): app-ios, app-android, sito-home o sito. */
+export function segnaProvenienza(dove) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_provenienza', { p_dove: dove }).then(({ error }) => !error, () => false);
+}
+/** App Store, app Android o sito: solo totali, solo per il proprietario (077). null se manca. */
+export async function adminProvenienza() {
+  const { data, error } = await sb.rpc('admin_provenienza');
+  return error ? null : data || null;
 }
 /** Cosa fanno le persone, solo per il proprietario (076). null se la 076 non c'e' o non sei tu. */
 export async function adminAttivita(giorni = 14) {

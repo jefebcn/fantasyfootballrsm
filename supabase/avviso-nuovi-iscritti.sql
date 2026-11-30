@@ -24,6 +24,10 @@
 -- SI PUO' RILANCIARE quando vuoi: e' anche il modo di cambiare chiave o
 -- indirizzo.
 --
+-- DA DOVE ARRIVA (077, Alex 30/11): l'avviso dice «Arriva da: App Store,
+-- App Android o sito». La funzione qui sotto e' la stessa della 077: se la 077
+-- non c'e' ancora dice «non si sa». Se cambi l'avviso, cambialo in tutti e due.
+--
 -- DOPO, per vedere com'e' andata:
 --   select * from interno.avvisi_iscritti_ultimi;
 -- Per spegnerlo:
@@ -128,6 +132,7 @@ declare
   rid    bigint;
   nome   text;
   totale bigint;
+  da     text;
 begin
   -- solo il passaggio da "non confermato" a "confermato", o un account che
   -- nasce gia' confermato
@@ -147,6 +152,16 @@ begin
 
     nome := nullif(trim(coalesce(new.raw_user_meta_data->>'display_name', new.raw_user_meta_data->>'name', '')), '');
     select count(*) into totale from auth.users where email_confirmed_at is not null;
+    -- da dove si e' iscritto (077): se la 077 non c'e', «non si sa»
+    if to_regprocedure('public.origine_iscrizione(jsonb,jsonb)') is not null then
+      execute 'select public.origine_iscrizione($1, $2)' into da using new.raw_user_meta_data, new.raw_app_meta_data;
+    end if;
+    da := case da
+      when 'app-ios' then 'App Store (app iPhone)'
+      when 'app-android' then 'App Android (Play Store)'
+      when 'sito-home' then 'Sito salvato sulla schermata Home'
+      when 'sito' then 'Sito (browser)'
+      else 'non si sa' end;
 
     execute format(
       'select %I.http_post(url := $1, headers := $2, body := $3, timeout_milliseconds := $4)', sch)
@@ -156,11 +171,12 @@ begin
             jsonb_build_object(
               'from', c.da,
               'to', jsonb_build_array(c.a),
-              'subject', 'Nuovo iscritto su Fantatitano: ' || coalesce(nome, new.email) || ' (' || totale || ')',
+              'subject', 'Nuovo iscritto su Fantatitano: ' || coalesce(nome, new.email) || ' (' || totale || ') · ' || da,
               'html',
                 '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">'
                 || '<p><b>' || interno.html_sicuro(coalesce(nome, 'Senza nome')) || '</b> ha appena confermato l''iscrizione a Fantatitano.</p>'
                 || '<p>E-mail: ' || interno.html_sicuro(new.email) || '<br>'
+                || 'Arriva da: <b>' || da || '</b><br>'
                 || 'Quando: ' || to_char(new.email_confirmed_at at time zone 'Europe/Rome', 'DD/MM/YYYY HH24:MI') || '</p>'
                 || '<p>Iscritti confermati in tutto: <b>' || totale || '</b></p></div>'),
             10000;

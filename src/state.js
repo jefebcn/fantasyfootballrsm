@@ -13,6 +13,7 @@ import * as clerk from './auth-clerk.js';
 import * as AV from './notifiche.js';
 import { appleMostrabile, appleNativo, accediNativo, annullato } from './apple.js';
 import { t } from './lingua.js';
+import { origine } from './origine.js';
 
 const PREFS_KEY = 'fcs:prefs';
 export const base = buildSeason();
@@ -1186,6 +1187,7 @@ export const caricaConteggiBanner = () => remote.caricaConteggiBanner();
 let accessoInCorso = false;
 const giornoItalia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export function segnaAccesso() {
+  segnaProvenienza();
   if (!user || accessoInCorso) return;
   const k = `ft.accesso.${user.id}`; const oggi = giornoItalia();
   try { if (localStorage.getItem(k) === oggi) return; } catch { /* senza memoria si chiede lo stesso: il server tiene una riga al giorno */ }
@@ -1209,6 +1211,25 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
   // del token arrivano insieme alla pagina, non prima
   if (ready) setTimeout(() => { if (!document.hidden) { programmaAlLock(); refresh(); } }, 800);
 });
+/**
+ * Da dove si usa il gioco (077, Alex 30/11): app dell'App Store, app Android
+ * o sito. Il telefono lo dice una volta per persona e per posto; vale anche
+ * per chi era iscritto da prima.
+ */
+let provenienzaInCorso = false;
+function segnaProvenienza() {
+  if (!user || provenienzaInCorso) return;
+  const dove = origine(); const k = `ft.origine.${user.id}`;
+  try { if (localStorage.getItem(k) === dove) return; } catch { /* senza memoria si dice lo stesso: il server tiene la prima volta */ }
+  provenienzaInCorso = true;
+  remote.segnaProvenienza(dove).then((ok) => {
+    // se non riesce (senza la 077, rete giu') riprova alla prossima apertura, non a ogni ritorno
+    if (!ok) return;
+    provenienzaInCorso = false;
+    try { localStorage.setItem(k, dove); } catch { /* lo ridice la prossima volta */ }
+  });
+}
+export const adminProvenienza = () => remote.adminProvenienza();
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
 export const adminAttivita = (giorni) => remote.adminAttivita(giorni);
 /**

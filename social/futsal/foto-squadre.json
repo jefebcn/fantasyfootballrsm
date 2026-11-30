@@ -8,6 +8,70 @@
   "Ogni foto si usa una sola volta nei post: le usate sono in docs/futsal/STATO.md.",
   "Si aggiorna con scripts/catalogo-foto-futsal.py unisci <risultati>."
  ],
+ "cailungo": [
+  {
+   "flickr": "55544121480",
+   "drive": "1E0S31RNsIu4_9sgn7MA3ykcL0ek-hwz0",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Cailungo – Juvenes Dogana",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cailungo in posa con lo staff"
+  },
+  {
+   "flickr": "55544121485",
+   "drive": "1XqSJo5JFc8Gy_Rh5drSeDV8wOPpKd4DJ",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Cailungo – Juvenes Dogana",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cailungo in maglia rossa e verde, in posa"
+  },
+  {
+   "flickr": "55657872068",
+   "drive": "1rCbBnkmv0kp06W20hbTHlZCC-iPn00xh",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Tre Penne – Cailungo",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cailungo in posa con staff, seconda foto"
+  },
+  {
+   "flickr": "55657936004",
+   "drive": "1IA9FQLolLKDgCFTBsvQIvD6rXD5YjzUP",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Tre Penne – Cailungo",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cailungo in posa con staff prima della partita"
+  }
+ ],
+ "cosmos": [
+  {
+   "flickr": "55544111120",
+   "drive": "1UAQ9QfW2VL7bo1H_gRmr44bSC3Mq22WV",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Cosmos – San Giovanni",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cosmos in verde con staff, in posa"
+  },
+  {
+   "flickr": "55544111125",
+   "drive": "1QXcXoNqaMD9cnx0PWACRe_ROnI3MjrnH",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Cosmos – San Giovanni",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cosmos in verde con staff, in posa"
+  }
+ ],
  "domagnano": [
   {
    "flickr": "55542702637",
@@ -40,6 +104,28 @@
    "nota": "Domagnano in posa, maglie rosse"
   }
  ],
+ "faetano": [
+  {
+   "flickr": "55549850973",
+   "drive": "1K3o61FYdWwMnUJMETLAS1kjoGkxA1sDS",
+   "credito": "© FSGC / Onofri",
+   "partita": "La Fiorita – Faetano",
+   "giornata": 2,
+   "centro": 0.45,
+   "qualita": 3,
+   "nota": "Faetano in maglia nera e gialla con staff, in posa"
+  },
+  {
+   "flickr": "55644741215",
+   "drive": "1ZruYW4yDa-Tev7n7SuFw2pDlUkWPckwh",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Faetano – Murata",
+   "giornata": 9,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "Faetano in fila saluta gli arbitri prima del via"
+  }
+ ],
  "fiorentino": [
   {
    "flickr": "55543894119",
@@ -52,6 +138,18 @@
    "nota": "Fiorentino in posa, maglie bianche numerate"
   }
  ],
+ "folgore": [
+  {
+   "flickr": "55529581714",
+   "drive": "1f3qdCSKCIgnF4SLndnD_hhrsaDYLXSaX",
+   "credito": "© FSGC / Novelli",
+   "partita": "Folgore – Murata",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Folgore in posa: 11, 15, 7 e portiere 12 in maglia gialla"
+  }
+ ],
  "juvenes": [
   {
    "flickr": "55529804430",
@@ -62,9 +160,39 @@
    "centro": 0.5,
    "qualita": 3,
    "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro"
+  },
+  {
+   "flickr": "55543848258",
+   "drive": "1g7dBP_JA3o160T6NilmadyWVyE6StaFf",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Cailungo – Juvenes Dogana",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes in posa, capitano con la fascia"
+  },
+  {
+   "flickr": "55543848328",
+   "drive": "1AayNXiNjscUvL3Mzp8TO0IhHfW6CquRC",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Cailungo – Juvenes Dogana",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes in nero con i portieri in rosa"
   }
  ],
  "lafiorita": [
+  {
+   "flickr": "55550124090",
+   "drive": "1XPQkC4AczRmzvJFU3RgU-_x-dHGOx4Ll",
+   "credito": "© FSGC / Onofri",
+   "partita": "La Fiorita – Faetano",
+   "giornata": 2,
+   "centro": 0.4,
+   "qualita": 3,
+   "nota": "La Fiorita in maglia gialla con staff, in posa"
+  },
   {
    "flickr": "55529411836",
    "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
@@ -74,6 +202,148 @@
    "centro": 0.5,
    "qualita": 2,
    "nota": "La Fiorita entra in campo"
+  },
+  {
+   "flickr": "55646464674",
+   "drive": "1p94y1hbpIcfHVnYg9xIH85RW23k-Qq3X",
+   "credito": "© FSGC / Marinelli",
+   "partita": "Cosmos – La Fiorita",
+   "giornata": 9,
+   "centro": 0.8,
+   "qualita": 2,
+   "nota": "La Fiorita schierata, Cosmos a sinistra, prima del via"
+  }
+ ],
+ "murata": [
+  {
+   "flickr": "55529533533",
+   "drive": "1eGNTxtgt721DFJLqvyFWP8hfPMoMok8N",
+   "credito": "© FSGC / Novelli",
+   "partita": "Folgore – Murata",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Murata in posa: portiere verde e quattro compagni"
+  },
+  {
+   "flickr": "55546095630",
+   "drive": "1HeM03gs_mOVHnUIqKrw1st4-PG_yT00w",
+   "credito": "© FSGC / Onofri",
+   "partita": "Murata – Virtus",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Murata in nero e bianco con staff, in posa"
+  }
+ ],
+ "pennarossa": [
+  {
+   "flickr": "55531257452",
+   "drive": "1Z2g8MDcuTF7psYUHfFFEaMbmQlCjAHuy",
+   "credito": "© FSGC / Pierini",
+   "partita": "Pennarossa – Domagnano",
+   "giornata": 1,
+   "centro": 0.3,
+   "qualita": 3,
+   "nota": "Pennarossa schierato con arbitri prima del via (8, 9, 6 in prima fila)"
+  },
+  {
+   "flickr": "55542713272",
+   "drive": "1GOMfa3_-BVGARpr-NhA4cP4_Yk3XTrqe",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Tre Fiori – Pennarossa",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Pennarossa in posa con lo staff"
+  },
+  {
+   "flickr": "55542713287",
+   "drive": "1ZvuAAvc9lkk2dPxSQtgTsQi4t_4FaPKT",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Tre Fiori – Pennarossa",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Pennarossa in posa prima della partita"
+  },
+  {
+   "flickr": "55656768022",
+   "drive": "1xdX5XoIEd2nweLnvLXgk_tEOkbLJ4cnb",
+   "credito": "© FSGC / Onofri",
+   "partita": "Pennarossa – Libertas",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "Pennarossa e Libertas schierate e applaudono prima della partita"
+  }
+ ],
+ "sangiovanni": [
+  {
+   "flickr": "55543893184",
+   "drive": "1c9kx1SfFFofKYL3BxYP-LFfjBPLU12-O",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Cosmos – San Giovanni",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "San Giovanni in rosso con staff, in posa"
+  }
+ ],
+ "trefiori": [
+  {
+   "flickr": "55543741471",
+   "drive": "19J-8-EgE_MBwti9irIaXkT76mbdBxXTn",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Tre Fiori – Pennarossa",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Tre Fiori in posa con lo staff"
+  },
+  {
+   "flickr": "55543904664",
+   "drive": "1EhguYDus7Ow2zJu8oIwx9lvhib4obxHF",
+   "credito": "© FSGC / MovieByDaniels",
+   "partita": "Tre Fiori – Pennarossa",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Tre Fiori in posa prima della partita"
+  }
+ ],
+ "trepenne": [
+  {
+   "flickr": "55650326498",
+   "drive": "1i8fq6lmkDrjxW0D3ccMYypQZ--EFOjMh",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Tre Penne – Fiorentino",
+   "giornata": 9,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Tre Penne schierato prima della partita, con portiere in maglia colorata"
+  }
+ ],
+ "virtus": [
+  {
+   "flickr": "55528395597",
+   "drive": "13H8xDBw12eEzA60DHmrs5VISrLZ05sgM",
+   "credito": "© FSGC / Montanari",
+   "partita": "Virtus – Cosmos",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Virtus in maglia grigia in posa con staff"
+  },
+  {
+   "flickr": "55546095610",
+   "drive": "1RDL1AYDtaJqN4tEL2JrGTmjY2k8qySOp",
+   "credito": "© FSGC / Onofri",
+   "partita": "Murata – Virtus",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Virtus in maglia grigia con staff, in posa"
   }
  ]
 }

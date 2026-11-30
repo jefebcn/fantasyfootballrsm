@@ -67,13 +67,21 @@ export const PARTITE = [
   [9, "pennarossa", "trepenne", "JWILvJdFaxs", "2026-11-23"],
   [9, "sangiovanni", "virtus", "xt8hSSuEgEM", "2026-11-23"],
   [9, "trefiori", "juvenes", "BodExZ8RkhY", "2026-11-23"],
+  [10, "academy", "trefiori", "uAMeDw3L20Q", "2026-11-30"],
+  [10, "cosmos", "sangiovanni", "Ye53rf7lFXM", "2026-11-30"],
+  [10, "faetano", "pennarossa", "QatPljOgh94", "2026-11-30"],
+  [10, "folgore", "fiorentino", "4pjsL_n8xEo", "2026-11-30"],
+  [10, "juvenes", "murata", "dn7tk_ozFiA", "2026-11-30"],
+  [10, "lafiorita", "trepenne", "_Nubug-ajPk", "2026-11-30"],
+  [10, "libertas", "domagnano", "O632KfADVEI", "2026-11-30"],
+  [10, "virtus", "cailungo", "bu_DownqTLo", "2026-11-30"],
 ];
 export const VIDEO_CANALE = [
+  ["RhKhO8P33pc", "Campionato Sammarinese 2026-27, 10. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-11-30"],
+  ["0niYDWzn5Ug", "Campionato Sammarinese 2026-27, 10. giornata - VOTA IL GOL PIÙ BELLO!", "2026-11-30"],
   ["vw_WswQ2TCA", "Amichevoli FIFA | San Marino-Liechtenstein 0-2", "2026-11-29"],
   ["wP0lUifwgPA", "Coppa Titano 2026-27, Andata dei Quarti | HL Folgore - Virtus 0-1", "2026-11-26"],
   ["CV-HUyv_izc", "Coppa Titano 2026-27, Andata dei Quarti | HL Tre Penne - Pennarossa 2-1", "2026-11-26"],
   ["PYZWPvmxV2A", "Coppa Titano 2026-27, Andata dei Quarti | HL Domagnano - Tre Fiori 1-0 (sospesa)", "2026-11-26"],
   ["YKlBESCI_Sw", "Coppa Titano 2026-27, Andata dei Quarti | HL La Fiorita - Cosmos 0-0", "2026-11-26"],
-  ["FWVg45aW5t8", "Campionato Sammarinese 2026-27, 9. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-11-23"],
-  ["TDVEwq5EW9g", "Campionato Sammarinese 2026-27, 9. giornata - VOTA IL GOL PIÙ BELLO!", "2026-11-23"],
 ];

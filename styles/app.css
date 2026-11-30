@@ -3233,6 +3233,26 @@ div.fs-carta{cursor:default}
 .adm-gioco th{font-size:11px;font-weight:600;color:var(--text-muted);text-align:left;padding:8px 6px;text-transform:uppercase;letter-spacing:.03em}
 .adm-gioco td{padding:8px 6px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;white-space:nowrap}
 .adm-gioco td small{color:var(--text-muted)}
+/* Attività (076): giorno per giorno con la cella più piena più colorata, barre orizzontali, ore */
+.adm-att{display:flex;flex-direction:column;gap:12px}
+@media (min-width:900px){.adm-att .adm-numeri{grid-template-columns:repeat(4,1fr)}}
+.adm-giorni table{font-size:13px}
+.adm-giorni th,.adm-giorni td{text-align:center;padding:7px 5px}
+.adm-giorni th:first-child,.adm-giorni td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
+.adm-giorni td:not(:first-child){background:color-mix(in srgb,var(--primary) calc(var(--q,0) * 32%),transparent)}
+.adm-barre{display:flex;flex-direction:column;gap:7px;padding:12px}
+.adm-barre .riga{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em 4.2em;align-items:center;gap:8px;font-size:13px}
+.adm-barre .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-barre .barra{height:10px;border-radius:5px;background:var(--border);overflow:hidden}
+.adm-barre .barra i{display:block;height:100%;min-width:2px;border-radius:5px;background:var(--primary)}
+.adm-barre b{text-align:right;font-variant-numeric:tabular-nums}
+.adm-barre small{color:var(--text-muted);font-size:11px;white-space:nowrap}
+.adm-graf.ore{gap:2px}
+/* con la scheda Attività le schede della console sono 8: sul telefono due righe da 4, nomi interi */
+@media (max-width:1099px){
+  .adm-tabs .seg-cls:has(> button:nth-child(8)){flex-wrap:wrap;row-gap:4px}
+  .adm-tabs .seg-cls:has(> button:nth-child(8)) > button{flex:1 0 24%}
+}
 /* «Chi è?»: perche' continuare (049) */
 .ce-num b{display:flex;align-items:center;gap:8px}
 .ce-info{border:0;background:none;color:var(--text-muted);font:600 20px/1 var(--font-body);padding:4px;cursor:pointer;min-width:32px;min-height:32px}

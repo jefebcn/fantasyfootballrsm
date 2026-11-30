@@ -651,6 +651,11 @@ un nome vero non vede quel campo.
   `record` (giornate di fila con almeno metà dei segni giusti) e prende `p_in_corso`, la
   giornata che sta giocando: dà i punti ma per la serie conta a fine giornata. Le app non
   aggiornate chiamano con tre argomenti e trovano la stessa funzione.
+- **Cosa fanno le persone** (076, applicata il 30/11): `uso_sezioni` (giorno, sezione, volte),
+  solo totali senza chi; l'app chiama `segna_sezioni(text[])` a gruppi, una volta al giorno
+  per sezione e telefono. `admin_attivita(giorni)` risponde SOLO al proprietario
+  (`is_owner`): giorno per giorno, sezioni, percorso da iscritto a giocatore, futsal, ore.
+  Senza la 076 la scheda «Attività» della console dice «Serve la SQL 076».
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

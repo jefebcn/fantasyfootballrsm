@@ -298,7 +298,7 @@ export const adminRegistro = {
  * chiavi del database su ogni telefono. Si manda un link per reimpostarla e
  * se la rifa' la persona — che e' anche l'unico modo in cui resta sua.
  */
-let aTab = 'numeri';        // 'numeri' | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop'
+let aTab = 'numeri';        // 'numeri' | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' (solo proprietario)
 let shopTutti = false;      // scheda Shop: solo gli ordini aperti, o anche consegnati e annullati
 let soloDaSistemare = true;  // scheda Formazioni: solo le squadre con qualcosa da fare
 // Le richieste dei calciatori, il registro dei passaggi e la sua verifica
@@ -309,6 +309,7 @@ async function ricaricaConsensi() {
 }
 let cache = { numeri: null, persone: null, squadre: null, leghe: null, conteggi: null, errori: undefined, daConfermare: undefined };
 let cerca = '';
+let caricoAttivita = false;  // la scheda Attività la chiede una volta sola anche se si ridisegna mentre aspetta
 
 const quando = (iso) => (iso ? `${dateIt(iso)} ${timeIt(iso)}` : '—');
 
@@ -353,6 +354,82 @@ function accessi(r) {
       <i style="height:${Math.round((g.persone / max) * 100)}%"></i><small>${i === 0 || i === giorni.length - 1 ? et(g.giorno) : ''}</small>
       ${g.persone ? `<b>${g.persone}</b>` : ''}</span>`).join('')}</div>
     <p class="small muted" style="margin:-4px 2px 0">Una persona conta una volta al giorno, da qualsiasi telefono. Si salva solo il giorno: niente ora, schermate o telefono.</p>`;
+}
+
+/**
+ * COSA FANNO LE PERSONE (076). Alex, 30/11: «mi serve nel pannello admin
+ * avere più dati di che cosa fanno le persone all'interno dell'applicazione,
+ * soprattutto da domani che ci sarà anche il futsal», «quello mio dove ho
+ * accesso solo io». Una scheda che vede solo il proprietario (anche il server
+ * risponde solo a lui). Solo conteggi, mai nomi: le sezioni aperte sono un
+ * totale per giorno senza chi, il resto si conta da formazioni, pronostici,
+ * offerte e messaggi che il gioco ha già.
+ */
+const SEZIONI = {
+  home: 'Home', rosa: 'Rosa', 'rosa/formazione': 'Formazione', formazione: 'Formazione di un altro', formazioni: 'Tutte le formazioni',
+  calendario: 'Calendario', classifica: 'Classifica', voti: 'Voti', live: 'Partita in diretta', listone: 'Listone', giocatore: 'Scheda giocatore',
+  confronto: 'Confronto', mercato: 'Mercato', asta: 'Asta', scambi: 'Scambi', pronostici: 'Pronostici', gioco: 'Chi è?', settimana: 'Squadra della settimana',
+  coppa: 'Coppa', leghe: 'Leghe', lega: 'La mia lega', gestione: 'Gestione lega', squadra: 'La mia squadra', negozio: 'Negozio', shop: 'Shop',
+  video: 'Video', regolamento: 'Regolamento', regole: 'Regole', scheda: 'Perché Fantatitano', impostazioni: 'Impostazioni', guida: 'Guida', benvenuto: 'Benvenuto',
+  futsal: 'Futsal · home', 'futsal/squadra': 'Futsal · squadra', 'futsal/formazione': 'Futsal · formazione', 'futsal/giornata': 'Futsal · giornata',
+  'futsal/statistiche': 'Futsal · statistiche', 'futsal/giocatore': 'Futsal · giocatore', 'futsal/listone': 'Futsal · listone', 'futsal/regolamento': 'Futsal · regolamento',
+  'futsal/benvenuto': 'Futsal · benvenuto', 'futsal/classifica': 'Futsal · classifica', 'futsal/coppa': 'Futsal · coppa', 'futsal/leghe': 'Futsal · leghe', 'futsal/lega': 'Futsal · lega',
+};
+const COSE = [
+  ['aperture', 'Aprono'], ['iscritti', 'Nuovi'], ['formazioni', 'Formaz.'], ['pronostici', 'Pronost.'], ['chi_e', 'Chi è?'],
+  ['mercato', 'Mercato'], ['bacheca', 'Bacheca'], ['futsal_iscritti', 'Futsal nuovi'], ['futsal_formazioni', 'Futsal formaz.'],
+];
+function attivita(r) {
+  if (r === undefined) return '<p class="small muted">Carico…</p>';
+  if (r === null) return `<div class="a-sec"><b>Cosa fanno le persone</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>076</b>.</p>`;
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const fs = r.futsal || {}, pe = r.percorso || {};
+  const kpi = [
+    ['Aprono l\'app', r.aperto_7, 'persone, ultimi 7 giorni'],
+    ['Ci fanno qualcosa', r.fatto_7, `${pc(r.fatto_7, r.aperto_7)} di chi apre · 7 giorni`],
+    ['Futsal iscritti', fs.iscritti ?? 0, `${fs.oggi || 0} oggi`],
+    ['Futsal in una lega', fs.in_lega ?? 0, `${plurale(fs.leghe || 0, 'lega', 'leghe')}, ${fs.leghe_private || 0} private`],
+  ];
+  const giorni = r.giorni || [];
+  const max = Object.fromEntries(COSE.map(([k]) => [k, Math.max(1, ...giorni.map((g) => g[k] || 0))]));
+  const cella = (g, k) => { const v = g[k] || 0; return `<td style="--q:${(v / max[k]).toFixed(2)}">${v ? `<b>${v}</b>` : '<small>·</small>'}</td>`; };
+  const sez = r.sezioni || [];
+  const maxSez = Math.max(1, ...sez.map((x) => x.sette));
+  const passi = [
+    ['Iscritti', pe.iscritti], ['In una lega', pe.in_lega], ['Con la rosa', pe.rosa], ['Con una formazione', pe.formazione], ['Notifiche accese', pe.notifiche],
+    ['Iscritti al futsal', pe.futsal], ['Formazione futsal', pe.futsal_formazione],
+  ];
+  const ore = r.ore || [];
+  const maxOra = Math.max(1, ...ore);
+  return `<div class="adm-att">
+    <div class="adm-numeri">${kpi.map(([e, v, s]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? '—'}</b><span class="sotto">${esc(s)}</span></div>`).join('')}</div>
+
+    <div class="a-sec"><b>Giorno per giorno</b><span>persone diverse per cosa</span></div>
+    <div class="a-card adm-gioco adm-giorni"><table>
+      <thead><tr><th>Giorno</th>${COSE.map(([, e]) => `<th>${e}</th>`).join('')}</tr></thead>
+      <tbody>${giorni.map((g) => `<tr><td>${esc(dateIt(`${g.giorno}T12:00:00`))}</td>${COSE.map(([k]) => cella(g, k)).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:-4px 2px 0">Formazioni e pronostici contano chi li ha salvati o cambiati quel giorno; mercato = offerte e scambi proposti; bacheca = messaggi nelle leghe.</p>
+
+    <div class="a-sec"><b>Sezioni più aperte</b><span>${r.sezioni_dal ? `ultimi 7 giorni · si conta dal ${dateIt(`${r.sezioni_dal}T12:00:00`)}` : 'si comincia a contare da adesso'}</span></div>
+    ${sez.length ? `<div class="a-card adm-barre">${sez.slice(0, 25).map((x) => `<div class="riga"><span class="nm">${esc(SEZIONI[x.sezione] || x.sezione)}</span>
+      <span class="barra"><i style="width:${Math.round((x.sette / maxSez) * 100)}%"></i></span><b>${x.sette}</b><small>${x.oggi ? `oggi ${x.oggi}` : ''}</small></div>`).join('')}</div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora niente: le sezioni compaiono appena qualcuno apre l\'app.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Ogni telefono conta una volta al giorno per sezione. Si salva solo il totale, non chi.</p>
+
+    <div class="a-sec"><b>Da iscritto a giocatore</b><span>di ${pe.iscritti ?? 0} iscritti</span></div>
+    <div class="a-card adm-barre">${passi.map(([e, v]) => `<div class="riga"><span class="nm">${e}</span>
+      <span class="barra"><i style="width:${pe.iscritti ? Math.round(((v || 0) / pe.iscritti) * 100) : 0}%"></i></span><b>${v ?? 0}</b><small>${pc(v || 0, pe.iscritti)}</small></div>`).join('')}</div>
+
+    <div class="a-sec"><b>Futsal</b><span>formazioni per giornata</span></div>
+    ${(fs.giornate || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Giornata</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
+      <tbody>${fs.giornate.map((g) => `<tr><td>${g.giornata}ª</td><td><b>${g.formazioni}</b></td><td>${pc(g.formazioni, fs.iscritti)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna formazione futsal.</p>'}
+
+    <div class="a-sec"><b>Quando si salvano le formazioni</b><span>ora, 30 giorni</span></div>
+    <div class="a-card adm-graf ore">${ore.map((v, h) => `<span class="col" title="${h}:00 · ${v}"><i style="height:${Math.round((v / maxOra) * 100)}%"></i><small>${h % 6 === 0 ? `${h}` : ''}</small>${v ? `<b>${v}</b>` : ''}</span>`).join('')}</div>
+    <p class="small muted" style="margin:-4px 2px 0">Calcio e futsal insieme; l'ora è quella dell'ultimo salvataggio di ogni formazione.</p>
+  </div>`;
 }
 
 function andamento(persone) {
@@ -973,7 +1050,8 @@ export const adminConsole = {
       <button class="${aTab === 'squadre' ? 'on' : ''}" data-atab="squadre">Squadre</button>
       <button class="${aTab === 'leghe' ? 'on' : ''}" data-atab="leghe">Leghe</button>
       <button class="${aTab === 'sponsor' ? 'on' : ''}" data-atab="sponsor">Sponsor</button>
-      <button class="${aTab === 'shop' ? 'on' : ''}" data-atab="shop">Shop</button></div></div>`;
+      <button class="${aTab === 'shop' ? 'on' : ''}" data-atab="shop">Shop</button>${S.isOwner() ? `
+      <button class="${aTab === 'attivita' ? 'on' : ''}" data-atab="attivita">Attività</button>` : ''}</div></div>`;
     let corpo = '';
     // Sul telefono i blocchi restano in colonna, nell'ordine di sempre (lo
     // dice il CSS con `order`); dal computer diventano un cruscotto: i numeri
@@ -998,6 +1076,7 @@ export const adminConsole = {
         ${squadre(cache.squadre)}`;
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
+    else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
     else corpo = leghe(cache.leghe);
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
@@ -1024,6 +1103,11 @@ export const adminConsole = {
         if (aTab === 'formazioni' && cache.formazioni === undefined) {
           cache.formazioni = null;
           try { cache.formazioni = await S.adminFormazioni(S.giornataDaSchierare()); } catch (e) { cache.formazioni = { errore: e.message }; }
+          ctx.render();
+        }
+        if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
+          caricoAttivita = true;
+          try { cache.attivita = await S.adminAttivita(14); } finally { caricoAttivita = false; }
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
@@ -1075,7 +1159,8 @@ export const adminConsole = {
     });
     root.querySelector('main').addEventListener('click', async (e) => {
       const t = e.target.closest('[data-atab]');
-      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; ctx.render(); return; }
+      // Attività si rilegge a ogni tocco: il giorno del lancio i numeri cambiano di minuto in minuto
+      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; ctx.render(); return; }
       const sf = e.target.closest('[data-shop-filtro]');
       if (sf) { shopTutti = sf.dataset.shopFiltro === 'tutti'; cache.shop = undefined; ctx.render(); return; }
       const ss = e.target.closest('[data-shop-stato]');

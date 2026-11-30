@@ -1,0 +1,79 @@
+{
+ "_come": [
+  "Foto FSGC del futsal (archivio Flickr FSGC su Drive), guardate una per una (Alex, 30/11).",
+  "Un giocatore e' segnato solo se numero o cognome sulla maglia combaciano con la distinta FSGC della partita.",
+  "Per voce: flickr (id), drive (id file su Drive, per scaricarla), credito, partita, giornata, centro (dove",
+  "tagliare in verticale: 0 sinistra, 1 destra), qualita (3 = grande e nitido, 2 = buona, 1 = piccola),",
+  "principale (true se la foto e' su di lui), esultanza, nota. Ordinate dalla migliore.",
+  "Ogni foto si usa una sola volta nei post: le usate sono in docs/futsal/STATO.md.",
+  "Si aggiorna con scripts/catalogo-foto-futsal.py unisci <risultati>."
+ ],
+ "domagnano": [
+  {
+   "flickr": "55542702637",
+   "drive": "1ojf5Ev59SvWJU8qCShpKcOX5Tu7BcwML",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Domagnano in posa, seconda foto"
+  },
+  {
+   "flickr": "55543728986",
+   "drive": "1VYHMAqrZAmYv1hx9mdYebWqN_mdmKCrz",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Domagnano in posa, inquadratura più stretta"
+  },
+  {
+   "flickr": "55544113970",
+   "drive": "190Z8F8CMPqbQVfZWq-ho3R-9Pfety5dD",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Domagnano in posa, maglie rosse"
+  }
+ ],
+ "fiorentino": [
+  {
+   "flickr": "55543894119",
+   "drive": "124qZRjpFoTvktsO4_kKhaiquPXZcwgMU",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Fiorentino in posa, maglie bianche numerate"
+  }
+ ],
+ "juvenes": [
+  {
+   "flickr": "55529804430",
+   "drive": "1w5_XlCPfmgA6rykGLJStTBB2l3MwqUas",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro"
+  }
+ ],
+ "lafiorita": [
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  }
+ ]
+}

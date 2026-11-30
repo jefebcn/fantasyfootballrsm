@@ -1,0 +1,1295 @@
+{
+ "_come": [
+  "Foto FSGC del futsal (archivio Flickr FSGC su Drive), guardate una per una (Alex, 30/11).",
+  "Un giocatore e' segnato solo se numero o cognome sulla maglia combaciano con la distinta FSGC della partita.",
+  "Per voce: flickr (id), drive (id file su Drive, per scaricarla), credito, partita, giornata, centro (dove",
+  "tagliare in verticale: 0 sinistra, 1 destra), qualita (3 = grande e nitido, 2 = buona, 1 = piccola),",
+  "principale (true se la foto e' su di lui), esultanza, nota. Ordinate dalla migliore.",
+  "Ogni foto si usa una sola volta nei post: le usate sono in docs/futsal/STATO.md.",
+  "Si aggiorna con scripts/catalogo-foto-futsal.py unisci <risultati>."
+ ],
+ "f100": [
+  {
+   "flickr": "55529563004",
+   "drive": "1f1eymtdiK8FUbvAkVML7-HCEVXgpUOsV",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "M. Chezzi (9) in corsa, Mazza (2) a sinistra",
+   "principale": true
+  },
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  },
+  {
+   "flickr": "55529411956",
+   "drive": "1lRf9PWi5YJdjDAPnF4Sq6kysscIX8VCD",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Quaranta (16) e Cecchini (9) protestano, M. Chezzi (9) a sinistra"
+  },
+  {
+   "flickr": "55529413361",
+   "drive": "1u3QEYszFqjnnfsFLLA3aCYAtIDUJMJi-",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.72,
+   "qualita": 2,
+   "nota": "Pasqualini (30) di spalle, Juvenes col pallone",
+   "certezza": "media"
+  }
+ ],
+ "f102": [
+  {
+   "flickr": "55529515573",
+   "drive": "1PXKa1secmlOL00XQglSL9hWt-pmaLaAf",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "tuffo del portiere La Fiorita, S. Chezzi (11) e Mazza (2) guardano",
+   "principale": true
+  },
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  },
+  {
+   "flickr": "55529412136",
+   "drive": "18LkM7Dx3P_seSpLjfn_0hZ36YdD9r2-x",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.74,
+   "qualita": 2,
+   "nota": "Zafferani (29) col pallone, S. Chezzi (11) e Quaranta (16) in area"
+  },
+  {
+   "flickr": "55529562469",
+   "drive": "1bCfqfL9N3APDxdCBjmbrKb_E7yIW3t71",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.27,
+   "qualita": 2,
+   "nota": "Fabbri (10) calcia, S. Chezzi (11) a destra"
+  }
+ ],
+ "f1061": [
+  {
+   "flickr": "55543892009",
+   "drive": "1cZ1_KWXI9lXXalPVHkt9iHQIUNNITCue",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.53,
+   "qualita": 3,
+   "nota": "De Bellis (6 Domagnano) contro Contato (16)",
+   "principale": true
+  }
+ ],
+ "f1206": [
+  {
+   "flickr": "55656774232",
+   "drive": "17fPZYIKn30EgMO_luSOZUKTETelFEeQM",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "Liistro (10 Cosmos) col pallone fra Tani (11) e Recober (8, scritta RODRI)",
+   "principale": true
+  },
+  {
+   "flickr": "55657953509",
+   "drive": "16Exzxf2AEolkw1UUGU4rOOKCSnS-MEHo",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Liistro (10 Cosmos) di spalle, a destra Andolina (28 Murata)",
+   "principale": true
+  }
+ ],
+ "f1208": [
+  {
+   "flickr": "55543891659",
+   "drive": "1PpSd2pTs_Vpsga_zkCGap4oweFvqsNli",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.46,
+   "qualita": 3,
+   "nota": "G. Michelotti, portiere del Fiorentino, calcia",
+   "principale": true,
+   "certezza": "media"
+  },
+  {
+   "flickr": "55542700087",
+   "drive": "1NPG19IlVBBLE5F6VA7OAFHxvS1j7jy-Z",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.6,
+   "qualita": 2,
+   "nota": "G. Michelotti (portiere Fiorentino) calcia, Benedettini (6) a sinistra",
+   "principale": true
+  },
+  {
+   "flickr": "55543891514",
+   "drive": "1kHuEaRPx43BO43XaSMZSNGkcNddr8fE3",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.77,
+   "qualita": 3,
+   "nota": "Menghi (7) davanti alla porta, portiere G. Michelotti (1)"
+  },
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti"
+  }
+ ],
+ "f1209": [
+  {
+   "flickr": "55543838148",
+   "drive": "1dNpwCNdh8xuUErAan6SlX15PjU86cwCo",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.38,
+   "qualita": 3,
+   "nota": "Benedettini (6) e Contato (16) chiudono un rosso",
+   "principale": true
+  },
+  {
+   "flickr": "55542701677",
+   "drive": "1MoLVxNlP5jI6_yL40MXbC80pf5OwgK1b",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.29,
+   "qualita": 2,
+   "nota": "azione: Hidri (10) a sinistra, Benedettini (6) di spalle",
+   "principale": true
+  },
+  {
+   "flickr": "55543891514",
+   "drive": "1kHuEaRPx43BO43XaSMZSNGkcNddr8fE3",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.77,
+   "qualita": 3,
+   "nota": "Menghi (7) davanti alla porta, portiere G. Michelotti (1)"
+  },
+  {
+   "flickr": "55542700087",
+   "drive": "1NPG19IlVBBLE5F6VA7OAFHxvS1j7jy-Z",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.6,
+   "qualita": 2,
+   "nota": "G. Michelotti (portiere Fiorentino) calcia, Benedettini (6) a sinistra"
+  }
+ ],
+ "f1210": [
+  {
+   "flickr": "55543893589",
+   "drive": "1PJOJB5coDDBrox22PSfK9261gT6h7OL3",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.57,
+   "qualita": 3,
+   "nota": "Giardi (3 Fiorentino) in contrasto con un rosso",
+   "principale": true
+  },
+  {
+   "flickr": "55543728841",
+   "drive": "1BE8wt9pzNEX7yRxAurwo7SLWX6KKV7HT",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.57,
+   "qualita": 3,
+   "nota": "Menghi (7 Domagnano) punta Giardi (3 Fiorentino)"
+  },
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti"
+  }
+ ],
+ "f1212": [
+  {
+   "flickr": "55543730451",
+   "drive": "14KrjtaOop4wGn6ZcR3QEcqTXetOq1Dn6",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.45,
+   "qualita": 3,
+   "nota": "Sensoli (28 Domagnano) col pallone, A. Michelotti (11) lo segue"
+  },
+  {
+   "flickr": "55544113495",
+   "drive": "1oskCG0MI4TgOD-U_K2jzM4Se-oRdza5Y",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.38,
+   "qualita": 3,
+   "nota": "Cavalli (15 Domagnano) calcia, A. Michelotti (11) dietro"
+  },
+  {
+   "flickr": "55543728616",
+   "drive": "1Xs0aWCdXU3bcb2We6udAyWa8PcOHODuy",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.82,
+   "qualita": 2,
+   "nota": "tiro di un rosso senza numero, A. Michelotti (11) e Rossini (9)"
+  },
+  {
+   "flickr": "55543893214",
+   "drive": "1uVCZuzTQXFrnxv7kxwLdeUWoBBbUTCXG",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.66,
+   "qualita": 2,
+   "nota": "rosso senza numero col pallone, F. Rossi (18) insegue"
+  }
+ ],
+ "f1218": [
+  {
+   "flickr": "55529804430",
+   "drive": "1w5_XlCPfmgA6rykGLJStTBB2l3MwqUas",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro",
+   "certezza": "media"
+  }
+ ],
+ "f1219": [
+  {
+   "flickr": "55529566324",
+   "drive": "1h0g9aefxuPH_M4bj57FfU4_QKJ-mk8wJ",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.53,
+   "qualita": 2,
+   "nota": "Grazioso (5) a fuoco, Fabbri (10) sfocato davanti",
+   "principale": true
+  },
+  {
+   "flickr": "55529800270",
+   "drive": "1h-pMTtOoP7S8iwFwakY35LghGwX3RRT1",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.47,
+   "qualita": 2,
+   "nota": "Grazioso (5) calcia verso la barriera La Fiorita",
+   "principale": true
+  },
+  {
+   "flickr": "55529515363",
+   "drive": "1VniuL9QjzmDxzw0U997jTvXIh8nRMzJd",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.6,
+   "qualita": 3,
+   "nota": "Zafferani (29) in volo, Grazioso (5) e Fabbri (10) a terra"
+  },
+  {
+   "flickr": "55529561719",
+   "drive": "1pn4w6SKRqef_BTSFr249FebT3NpyLXik",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.42,
+   "qualita": 3,
+   "nota": "tiro di Pasqualini (30), portiere Juvenes in uscita"
+  },
+  {
+   "flickr": "55529563329",
+   "drive": "1yDbE1S0aJ1_EJN9RBYRBo2ejVDoGXqLy",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Pellegrini (21) di spalle davanti alla difesa Juvenes"
+  }
+ ],
+ "f1224": [
+  {
+   "flickr": "55656774232",
+   "drive": "17fPZYIKn30EgMO_luSOZUKTETelFEeQM",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "Liistro (10 Cosmos) col pallone fra Tani (11) e Recober (8, scritta RODRI)"
+  }
+ ],
+ "f1226": [
+  {
+   "flickr": "55658183600",
+   "drive": "1pLNUrUKpYfI6pEI4enGaFP-JUf7K_AeF",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.53,
+   "qualita": 2,
+   "nota": "Tani, l'11 del Murata, col pallone",
+   "principale": true
+  },
+  {
+   "flickr": "55656774232",
+   "drive": "17fPZYIKn30EgMO_luSOZUKTETelFEeQM",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "Liistro (10 Cosmos) col pallone fra Tani (11) e Recober (8, scritta RODRI)"
+  }
+ ],
+ "f146": [
+  {
+   "flickr": "55529411956",
+   "drive": "1lRf9PWi5YJdjDAPnF4Sq6kysscIX8VCD",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Quaranta (16) e Cecchini (9) protestano, M. Chezzi (9) a sinistra",
+   "principale": true
+  },
+  {
+   "flickr": "55529412136",
+   "drive": "18LkM7Dx3P_seSpLjfn_0hZ36YdD9r2-x",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.74,
+   "qualita": 2,
+   "nota": "Zafferani (29) col pallone, S. Chezzi (11) e Quaranta (16) in area"
+  },
+  {
+   "flickr": "55528397277",
+   "drive": "15LqxZVGyH0fARYqsXw5jJhUMKogNpuso",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 1,
+   "nota": "Juvenes entra in campo: Mazza, Chiaruzzi, Celli, Quaranta"
+  }
+ ],
+ "f155": [
+  {
+   "flickr": "55544113495",
+   "drive": "1oskCG0MI4TgOD-U_K2jzM4Se-oRdza5Y",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.38,
+   "qualita": 3,
+   "nota": "Cavalli (15 Domagnano) calcia, A. Michelotti (11) dietro",
+   "principale": true
+  },
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti"
+  }
+ ],
+ "f159": [
+  {
+   "flickr": "55528397277",
+   "drive": "15LqxZVGyH0fARYqsXw5jJhUMKogNpuso",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 1,
+   "nota": "Juvenes entra in campo: Mazza, Chiaruzzi, Celli, Quaranta",
+   "principale": true
+  },
+  {
+   "flickr": "55529799925",
+   "drive": "1h6ATuxAZoeitAmYMUqXfDrghMRylR-YY",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.95,
+   "qualita": 1,
+   "nota": "duello al centro senza numeri, Chiaruzzi (6) di spalle",
+   "principale": true
+  }
+ ],
+ "f184": [
+  {
+   "flickr": "55657751971",
+   "drive": "1ThEMADWNYQBPc9Fj6bGrtfrRzPmzKHUW",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.4,
+   "qualita": 2,
+   "nota": "Gualtieri (2 Cosmos) contro un capitano del Murata",
+   "principale": true,
+   "certezza": "media"
+  },
+  {
+   "flickr": "55657953294",
+   "drive": "1oAKZEk28CiBgXYyrPnm4ficoCPOa73Eo",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.42,
+   "qualita": 2,
+   "nota": "Molinas (10 Murata, scritta ENZO) a terra davanti alla porta",
+   "certezza": "media"
+  }
+ ],
+ "f190": [
+  {
+   "flickr": "55529563004",
+   "drive": "1f1eymtdiK8FUbvAkVML7-HCEVXgpUOsV",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "M. Chezzi (9) in corsa, Mazza (2) a sinistra"
+  },
+  {
+   "flickr": "55529804430",
+   "drive": "1w5_XlCPfmgA6rykGLJStTBB2l3MwqUas",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro"
+  },
+  {
+   "flickr": "55529515573",
+   "drive": "1PXKa1secmlOL00XQglSL9hWt-pmaLaAf",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "tuffo del portiere La Fiorita, S. Chezzi (11) e Mazza (2) guardano"
+  },
+  {
+   "flickr": "55528397277",
+   "drive": "15LqxZVGyH0fARYqsXw5jJhUMKogNpuso",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 1,
+   "nota": "Juvenes entra in campo: Mazza, Chiaruzzi, Celli, Quaranta"
+  }
+ ],
+ "f241": [
+  {
+   "flickr": "55529566784",
+   "drive": "1V3G0Z3z_dS2DCEVYK3fvxoZS93R1W8zF",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.78,
+   "qualita": 1,
+   "nota": "ingresso Juvenes col portiere in rosa, Righi (18) a destra",
+   "principale": true
+  },
+  {
+   "flickr": "55529561719",
+   "drive": "1pn4w6SKRqef_BTSFr249FebT3NpyLXik",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.42,
+   "qualita": 3,
+   "nota": "tiro di Pasqualini (30), portiere Juvenes in uscita"
+  },
+  {
+   "flickr": "55529566774",
+   "drive": "1KRSZlu3lsTtOQzkmEiTW_x2XosJ2hdR6",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.53,
+   "qualita": 1,
+   "nota": "Cecchini (9) e Righi (18) della Juvenes in panchina"
+  }
+ ],
+ "f26": [
+  {
+   "flickr": "55529515363",
+   "drive": "1VniuL9QjzmDxzw0U997jTvXIh8nRMzJd",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.6,
+   "qualita": 3,
+   "nota": "Zafferani (29) in volo, Grazioso (5) e Fabbri (10) a terra",
+   "principale": true
+  },
+  {
+   "flickr": "55529412136",
+   "drive": "18LkM7Dx3P_seSpLjfn_0hZ36YdD9r2-x",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.74,
+   "qualita": 2,
+   "nota": "Zafferani (29) col pallone, S. Chezzi (11) e Quaranta (16) in area",
+   "principale": true
+  },
+  {
+   "flickr": "55529799280",
+   "drive": "1pC5m_O8eqDJX9z7UbArnLCQIomGoIm2_",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza La Fiorita: compagno va incontro a Pellegrini (21), Zafferani (29) a destra"
+  },
+  {
+   "flickr": "55529411661",
+   "drive": "1V-OwSuWXSqqccLVHJvDjFnb8Vcpk3ZMa",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.31,
+   "qualita": 2,
+   "nota": "palla sul palo, Bizzocchi a terra, Stacchini (6) di spalle"
+  },
+  {
+   "flickr": "55529515573",
+   "drive": "1PXKa1secmlOL00XQglSL9hWt-pmaLaAf",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "tuffo del portiere La Fiorita, S. Chezzi (11) e Mazza (2) guardano",
+   "certezza": "media"
+  }
+ ],
+ "f262": [
+  {
+   "flickr": "55529561719",
+   "drive": "1pn4w6SKRqef_BTSFr249FebT3NpyLXik",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.42,
+   "qualita": 3,
+   "nota": "tiro di Pasqualini (30), portiere Juvenes in uscita",
+   "principale": true
+  },
+  {
+   "flickr": "55529413361",
+   "drive": "1u3QEYszFqjnnfsFLLA3aCYAtIDUJMJi-",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.72,
+   "qualita": 2,
+   "nota": "Pasqualini (30) di spalle, Juvenes col pallone",
+   "principale": true
+  },
+  {
+   "flickr": "55529562829",
+   "drive": "1aGx_1RgI0rxwlDb4iHtHxCOYB2hB261M",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.6,
+   "qualita": 2,
+   "nota": "Pasqualini (30) e Fabbri (10) sotto porta",
+   "principale": true
+  },
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  }
+ ],
+ "f263": [
+  {
+   "flickr": "55543728841",
+   "drive": "1BE8wt9pzNEX7yRxAurwo7SLWX6KKV7HT",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.57,
+   "qualita": 3,
+   "nota": "Menghi (7 Domagnano) punta Giardi (3 Fiorentino)",
+   "principale": true
+  },
+  {
+   "flickr": "55543891514",
+   "drive": "1kHuEaRPx43BO43XaSMZSNGkcNddr8fE3",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.77,
+   "qualita": 3,
+   "nota": "Menghi (7) davanti alla porta, portiere G. Michelotti (1)",
+   "principale": true
+  }
+ ],
+ "f27": [
+  {
+   "flickr": "55656774492",
+   "drive": "1Hynvenl1F8J5ETFBRmGjDMhCwjW3UZ0a",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cesarini (23 Murata) col pallone, Cervellini (17 Cosmos) a destra",
+   "principale": true
+  },
+  {
+   "flickr": "55657890133",
+   "drive": "1Mh2fF_wCIFqL73yCT2aO1rJkZO99iUgb",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.52,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza del Murata: Andolina (28) di spalle, Cesarini (23) sorride a sinistra"
+  }
+ ],
+ "f326": [
+  {
+   "flickr": "55529799280",
+   "drive": "1pC5m_O8eqDJX9z7UbArnLCQIomGoIm2_",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza La Fiorita: compagno va incontro a Pellegrini (21), Zafferani (29) a destra",
+   "certezza": "media"
+  },
+  {
+   "flickr": "55529561719",
+   "drive": "1pn4w6SKRqef_BTSFr249FebT3NpyLXik",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.42,
+   "qualita": 3,
+   "nota": "tiro di Pasqualini (30), portiere Juvenes in uscita",
+   "certezza": "media"
+  },
+  {
+   "flickr": "55529563329",
+   "drive": "1yDbE1S0aJ1_EJN9RBYRBo2ejVDoGXqLy",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Pellegrini (21) di spalle davanti alla difesa Juvenes",
+   "certezza": "media"
+  },
+  {
+   "flickr": "55529804310",
+   "drive": "1bnYii7xcxFCJ3ru4RdI6gpJ1AEC73E6_",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.86,
+   "qualita": 2,
+   "nota": "Cecchini (9) e Celli (3), a sinistra un giallo senza numero"
+  },
+  {
+   "flickr": "55528397277",
+   "drive": "15LqxZVGyH0fARYqsXw5jJhUMKogNpuso",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 1,
+   "nota": "Juvenes entra in campo: Mazza, Chiaruzzi, Celli, Quaranta"
+  }
+ ],
+ "f328": [
+  {
+   "flickr": "55543728566",
+   "drive": "1fAq5nobI95d_Eq9zl10GE0PxKqJVI-ab",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.67,
+   "qualita": 3,
+   "nota": "Tomassoni (17 Fiorentino) in scivolata davanti alla porta",
+   "principale": true
+  }
+ ],
+ "f334": [
+  {
+   "flickr": "55529804310",
+   "drive": "1bnYii7xcxFCJ3ru4RdI6gpJ1AEC73E6_",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.86,
+   "qualita": 2,
+   "nota": "Cecchini (9) e Celli (3), a sinistra un giallo senza numero",
+   "principale": true
+  },
+  {
+   "flickr": "55529566774",
+   "drive": "1KRSZlu3lsTtOQzkmEiTW_x2XosJ2hdR6",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.53,
+   "qualita": 1,
+   "nota": "Cecchini (9) e Righi (18) della Juvenes in panchina",
+   "principale": true
+  },
+  {
+   "flickr": "55529804430",
+   "drive": "1w5_XlCPfmgA6rykGLJStTBB2l3MwqUas",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro"
+  },
+  {
+   "flickr": "55529411956",
+   "drive": "1lRf9PWi5YJdjDAPnF4Sq6kysscIX8VCD",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Quaranta (16) e Cecchini (9) protestano, M. Chezzi (9) a sinistra"
+  },
+  {
+   "flickr": "55529412136",
+   "drive": "18LkM7Dx3P_seSpLjfn_0hZ36YdD9r2-x",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.74,
+   "qualita": 2,
+   "nota": "Zafferani (29) col pallone, S. Chezzi (11) e Quaranta (16) in area"
+  },
+  {
+   "flickr": "55529563329",
+   "drive": "1yDbE1S0aJ1_EJN9RBYRBo2ejVDoGXqLy",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Pellegrini (21) di spalle davanti alla difesa Juvenes"
+  }
+ ],
+ "f340": [
+  {
+   "flickr": "55543728616",
+   "drive": "1Xs0aWCdXU3bcb2We6udAyWa8PcOHODuy",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.82,
+   "qualita": 2,
+   "nota": "tiro di un rosso senza numero, A. Michelotti (11) e Rossini (9)",
+   "principale": true
+  },
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti"
+  }
+ ],
+ "f342": [
+  {
+   "flickr": "55543730451",
+   "drive": "14KrjtaOop4wGn6ZcR3QEcqTXetOq1Dn6",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.45,
+   "qualita": 3,
+   "nota": "Sensoli (28 Domagnano) col pallone, A. Michelotti (11) lo segue",
+   "principale": true
+  },
+  {
+   "flickr": "55543891719",
+   "drive": "1FEqtC7071h_2LCS4-J_YKrEUJ7h4Juun",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "Sensoli (28 Domagnano) di spalle in contrasto",
+   "principale": true
+  },
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti"
+  }
+ ],
+ "f343": [
+  {
+   "flickr": "55529411661",
+   "drive": "1V-OwSuWXSqqccLVHJvDjFnb8Vcpk3ZMa",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.31,
+   "qualita": 2,
+   "nota": "palla sul palo, Bizzocchi a terra, Stacchini (6) di spalle"
+  }
+ ],
+ "f35": [
+  {
+   "flickr": "55542702572",
+   "drive": "1MI5NsNclapH8tP2xbB7ZoBCx1_-709Zn",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "saluto prima della partita: Contato (16) davanti",
+   "principale": true
+  },
+  {
+   "flickr": "55543838148",
+   "drive": "1dNpwCNdh8xuUErAan6SlX15PjU86cwCo",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.38,
+   "qualita": 3,
+   "nota": "Benedettini (6) e Contato (16) chiudono un rosso"
+  },
+  {
+   "flickr": "55543892009",
+   "drive": "1cZ1_KWXI9lXXalPVHkt9iHQIUNNITCue",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.53,
+   "qualita": 3,
+   "nota": "De Bellis (6 Domagnano) contro Contato (16)"
+  },
+  {
+   "flickr": "55542701677",
+   "drive": "1MoLVxNlP5jI6_yL40MXbC80pf5OwgK1b",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.29,
+   "qualita": 2,
+   "nota": "azione: Hidri (10) a sinistra, Benedettini (6) di spalle",
+   "certezza": "media"
+  }
+ ],
+ "f355": [
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  }
+ ],
+ "f358": [
+  {
+   "flickr": "55658184035",
+   "drive": "1O9Lwi180kMJbfDGozDvrMMtY3inbjpwu",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "Stolfi, l'8 del Cosmos, primo piano",
+   "principale": true
+  },
+  {
+   "flickr": "55658183765",
+   "drive": "1yBBkdtgJaM4tvcfjTtfu86rEr1tMwkrq",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.7,
+   "qualita": 2,
+   "nota": "Stolfi (8) di spalle, un compagno del Cosmos col pallone",
+   "principale": true
+  }
+ ],
+ "f361": [
+  {
+   "flickr": "55529563179",
+   "drive": "1k0R5QI4AJ5P_t5cFdB6jQM7GBm8gxRE7",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Ercolani (88) col pallone contro la Juvenes",
+   "principale": true
+  }
+ ],
+ "f362": [
+  {
+   "flickr": "55656774492",
+   "drive": "1Hynvenl1F8J5ETFBRmGjDMhCwjW3UZ0a",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Cesarini (23 Murata) col pallone, Cervellini (17 Cosmos) a destra"
+  }
+ ],
+ "f385": [
+  {
+   "flickr": "55543893214",
+   "drive": "1uVCZuzTQXFrnxv7kxwLdeUWoBBbUTCXG",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.66,
+   "qualita": 2,
+   "nota": "rosso senza numero col pallone, F. Rossi (18) insegue",
+   "principale": true
+  }
+ ],
+ "f45": [
+  {
+   "flickr": "55529799280",
+   "drive": "1pC5m_O8eqDJX9z7UbArnLCQIomGoIm2_",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.4,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza La Fiorita: compagno va incontro a Pellegrini (21), Zafferani (29) a destra",
+   "principale": true
+  },
+  {
+   "flickr": "55529563329",
+   "drive": "1yDbE1S0aJ1_EJN9RBYRBo2ejVDoGXqLy",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Pellegrini (21) di spalle davanti alla difesa Juvenes",
+   "principale": true
+  },
+  {
+   "flickr": "55529563004",
+   "drive": "1f1eymtdiK8FUbvAkVML7-HCEVXgpUOsV",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 3,
+   "nota": "M. Chezzi (9) in corsa, Mazza (2) a sinistra"
+  },
+  {
+   "flickr": "55529563179",
+   "drive": "1k0R5QI4AJ5P_t5cFdB6jQM7GBm8gxRE7",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Ercolani (88) col pallone contro la Juvenes"
+  },
+  {
+   "flickr": "55529411836",
+   "drive": "1lP76oAvpbP-9gd8Hccq9cirXbLnMRPzq",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 2,
+   "nota": "La Fiorita entra in campo"
+  },
+  {
+   "flickr": "55529411956",
+   "drive": "1lRf9PWi5YJdjDAPnF4Sq6kysscIX8VCD",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Quaranta (16) e Cecchini (9) protestano, M. Chezzi (9) a sinistra",
+   "certezza": "media"
+  }
+ ],
+ "f51": [
+  {
+   "flickr": "55529411661",
+   "drive": "1V-OwSuWXSqqccLVHJvDjFnb8Vcpk3ZMa",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.31,
+   "qualita": 2,
+   "nota": "palla sul palo, Bizzocchi a terra, Stacchini (6) di spalle",
+   "principale": true
+  }
+ ],
+ "f546": [
+  {
+   "flickr": "55657953294",
+   "drive": "1oAKZEk28CiBgXYyrPnm4ficoCPOa73Eo",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.42,
+   "qualita": 2,
+   "nota": "Molinas (10 Murata, scritta ENZO) a terra davanti alla porta",
+   "principale": true
+  },
+  {
+   "flickr": "55657890133",
+   "drive": "1Mh2fF_wCIFqL73yCT2aO1rJkZO99iUgb",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.52,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza del Murata: Andolina (28) di spalle, Cesarini (23) sorride a sinistra",
+   "certezza": "media"
+  }
+ ],
+ "f957": [
+  {
+   "flickr": "55543838528",
+   "drive": "11q-82lzewoMaYdOhscGMGdvyqpQygmJ1",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.58,
+   "qualita": 3,
+   "nota": "Hidri (10 Domagnano) di spalle col pallone",
+   "principale": true
+  },
+  {
+   "flickr": "55542702427",
+   "drive": "1_A2KMANmslYclVS4dNyKENILnPBh2TSF",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.54,
+   "qualita": 2,
+   "nota": "Hidri (10 Domagnano) in corsa, marcato da dietro",
+   "principale": true
+  },
+  {
+   "flickr": "55542701677",
+   "drive": "1MoLVxNlP5jI6_yL40MXbC80pf5OwgK1b",
+   "credito": "© FSGC / Caminiti",
+   "partita": "Domagnano – Fiorentino",
+   "giornata": 2,
+   "centro": 0.29,
+   "qualita": 2,
+   "nota": "azione: Hidri (10) a sinistra, Benedettini (6) di spalle"
+  }
+ ],
+ "f965": [
+  {
+   "flickr": "55529562469",
+   "drive": "1bCfqfL9N3APDxdCBjmbrKb_E7yIW3t71",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.27,
+   "qualita": 2,
+   "nota": "Fabbri (10) calcia, S. Chezzi (11) a destra",
+   "principale": true
+  },
+  {
+   "flickr": "55529515363",
+   "drive": "1VniuL9QjzmDxzw0U997jTvXIh8nRMzJd",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.6,
+   "qualita": 3,
+   "nota": "Zafferani (29) in volo, Grazioso (5) e Fabbri (10) a terra"
+  },
+  {
+   "flickr": "55529563179",
+   "drive": "1k0R5QI4AJ5P_t5cFdB6jQM7GBm8gxRE7",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Ercolani (88) col pallone contro la Juvenes"
+  },
+  {
+   "flickr": "55529515573",
+   "drive": "1PXKa1secmlOL00XQglSL9hWt-pmaLaAf",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "tuffo del portiere La Fiorita, S. Chezzi (11) e Mazza (2) guardano"
+  },
+  {
+   "flickr": "55529562829",
+   "drive": "1aGx_1RgI0rxwlDb4iHtHxCOYB2hB261M",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.6,
+   "qualita": 2,
+   "nota": "Pasqualini (30) e Fabbri (10) sotto porta"
+  },
+  {
+   "flickr": "55529563329",
+   "drive": "1yDbE1S0aJ1_EJN9RBYRBo2ejVDoGXqLy",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.55,
+   "qualita": 2,
+   "nota": "Pellegrini (21) di spalle davanti alla difesa Juvenes"
+  },
+  {
+   "flickr": "55529566324",
+   "drive": "1h0g9aefxuPH_M4bj57FfU4_QKJ-mk8wJ",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.53,
+   "qualita": 2,
+   "nota": "Grazioso (5) a fuoco, Fabbri (10) sfocato davanti"
+  },
+  {
+   "flickr": "55529566784",
+   "drive": "1V3G0Z3z_dS2DCEVYK3fvxoZS93R1W8zF",
+   "credito": "© FSGC / Mularoni",
+   "partita": "Juvenes Dogana – La Fiorita",
+   "giornata": 1,
+   "centro": 0.78,
+   "qualita": 1,
+   "nota": "ingresso Juvenes col portiere in rosa, Righi (18) a destra"
+  }
+ ],
+ "f969": [
+  {
+   "flickr": "55657890133",
+   "drive": "1Mh2fF_wCIFqL73yCT2aO1rJkZO99iUgb",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.52,
+   "qualita": 3,
+   "esultanza": true,
+   "nota": "esultanza del Murata: Andolina (28) di spalle, Cesarini (23) sorride a sinistra",
+   "principale": true
+  },
+  {
+   "flickr": "55657953509",
+   "drive": "16Exzxf2AEolkw1UUGU4rOOKCSnS-MEHo",
+   "credito": "© FSGC / Montanari",
+   "partita": "Murata – Cosmos",
+   "giornata": 10,
+   "centro": 0.5,
+   "qualita": 3,
+   "nota": "Liistro (10 Cosmos) di spalle, a destra Andolina (28 Murata)"
+  }
+ ]
+}

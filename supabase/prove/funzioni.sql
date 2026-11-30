@@ -2705,6 +2705,57 @@ select pg_temp.esige('cancellato il profilo, i suoi giorni non ci sono piu''',
   not exists (select 1 from public.accessi where user_id = 'user_via'));
 select set_config('request.jwt.claims', '', false);
 
+-- Cosa fanno le persone (076): le sezioni si contano in totale, senza chi;
+-- i numeri li legge solo il proprietario, non gli altri admin.
+reset role;
+delete from public.uso_sezioni;
+select pg_temp.entra('user_bea');
+set role authenticated;
+select public.segna_sezioni(array['home', 'classifica', 'classifica', 'futsal/formazione', 'NON VA BENE', '../x']);
+select pg_temp.entra('user_cip');
+select public.segna_sezioni(array['home']);
+do $$ begin
+  perform * from public.uso_sezioni;
+  raise exception 'FALLITA: uso_sezioni non doveva leggersi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  uso_sezioni non si legge da fuori (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('home 2, classifica 1 (doppione nella stessa chiamata), futsal 1, nomi storti fuori',
+  (select string_agg(sezione || '=' || volte, ',' order by sezione) from public.uso_sezioni)
+    = 'classifica=1,futsal/formazione=1,home=2');
+select pg_temp.esige('nella tabella delle sezioni non c''e'' nessuna colonna con la persona',
+  not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'uso_sezioni' and column_name like '%user%'));
+update public.profiles set is_admin = true where id = 'user_alex';
+select pg_temp.entra('user_alex');
+set role authenticated;
+do $$ begin
+  perform public.admin_attivita(14);
+  raise exception 'FALLITA: un admin che non e'' il proprietario legge le attivita''';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  le attivita'' le legge solo il proprietario (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub1');
+select pg_temp.esige('il proprietario vede 14 giorni, le sezioni in ordine e 24 ore',
+  (select jsonb_array_length(r -> 'giorni') = 14 and r -> 'sezioni' -> 0 ->> 'sezione' = 'home'
+            and (r -> 'sezioni' -> 0 ->> 'sette')::int = 2 and jsonb_array_length(r -> 'ore') = 24
+            and (r -> 'percorso' ->> 'iscritti')::int > 0 and r -> 'futsal' ? 'giornate'
+     from public.admin_attivita(14) r));
+reset role;
+update public.profiles set is_admin = false where id = 'user_alex';
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.segna_sezioni(array['home']);
+  raise exception 'FALLITA: senza account non si segna nessuna sezione';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account segna_sezioni non si chiama (%)', sqlerrm;
+end $$;
+reset role;
+
 -- Le notifiche del gol e della giornata finita (052): a chi ha il giocatore
 -- fra i titolari, una volta sola per telefono, il capitano detto, e solo
 -- dal service role.

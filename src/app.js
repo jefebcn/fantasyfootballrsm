@@ -48,9 +48,9 @@ function resolve(hash) {
     if (pp.length !== hp.length && !(pattern === '' && path === '')) continue;
     const params = {}; let ok = true;
     pp.forEach((seg, i) => { if (seg.startsWith(':')) params[seg.slice(1)] = decodeURIComponent(hp[i]); else if (seg !== hp[i]) ok = false; });
-    if (ok) return { view, params, path };
+    if (ok) return { view, params, path, pattern };
   }
-  return { view: views.dashboard, params: {}, path: '' };
+  return { view: views.dashboard, params: {}, path: '', pattern: '' };
 }
 
 export function go(hash) { location.hash = hash.startsWith('#') ? hash : `#/${hash.replace(/^\//, '')}`; }
@@ -394,10 +394,18 @@ function sport(path, prevPath) {
     }
   }
 }
+let prevPathSegnato;
 export function render() {
   const g = gate(resolve(location.hash).path); if (g !== null && g !== resolve(location.hash).path) { location.hash = `#/${g}`; return; }
-  const { view, params, path } = resolve(location.hash);
+  const { view, params, path, pattern } = resolve(location.hash);
   const ctx = { params, path, go, toast, sheet, render };
+  // quale sezione si apre (076): il nome della schermata senza numeri e id,
+  // contato in totale e senza chi; le schermate dell'admin non contano
+  // (chi non e' ancora entrato non conta: la stessa schermata si riprova al giro dopo)
+  if (path !== prevPathSegnato) {
+    const sez = pattern.split('/').filter((x) => !x.startsWith(':')).join('/') || 'home';
+    if (sez.startsWith('admin') || S.segnaSezione(sez)) prevPathSegnato = path;
+  }
   const prevPath = current?.path;
   if (path === 'login' && prevPath !== 'login') views.resetLogin();
   if (prevPath !== undefined) { const m = root.querySelector('.a-body'); if (m) scrollMemo[prevPath] = m.scrollTop; }

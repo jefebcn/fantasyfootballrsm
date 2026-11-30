@@ -767,6 +767,16 @@ export function segnaAccesso() {
   if (!sb) return Promise.resolve(false);
   return sb.rpc('segna_accesso').then(({ error }) => !error, () => false);
 }
+/** Le sezioni aperte (076): solo il nome, il server conta +1 per giorno. */
+export function segnaSezioni(sezioni) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_sezioni', { p_sezioni: sezioni }).then(({ error }) => !error, () => false);
+}
+/** Cosa fanno le persone, solo per il proprietario (076). null se la 076 non c'e' o non sei tu. */
+export async function adminAttivita(giorni = 14) {
+  const { data, error } = await sb.rpc('admin_attivita', { p_giorni: giorni });
+  return error ? null : data || null;
+}
 /** Quanti aprono l'app, per l'admin (051). null se la 051 non c'e'. */
 export async function adminAccessi(giorni = 14) {
   const { data, error } = await sb.rpc('admin_accessi', { p_giorni: giorni });

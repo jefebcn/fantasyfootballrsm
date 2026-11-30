@@ -514,6 +514,35 @@ export function createClient(_url, _key, opts) {
             tornati: [...prima].filter((u) => sette.has(u)).length, dal: T('accessi').map((x) => x.giorno).sort()[0] || null,
             giorni: Array.from({ length: n }, (_, k) => ({ giorno: giorno(k), persone: persone(k, k).size })) }, error: null };
         }
+        // 076: le sezioni aperte (totali senza chi) e cosa fanno le persone, solo il proprietario
+        if (name === 'segna_sezioni') {
+          const g = new Date().toISOString().slice(0, 10);
+          for (const sez of new Set(args.p_sezioni || [])) {
+            const r = T('uso_sezioni').find((x) => x.giorno === g && x.sezione === sez);
+            if (r) r.volte++; else T('uso_sezioni').push({ giorno: g, sezione: sez, volte: 1 });
+          }
+          persisti(); return { data: null, error: null };
+        }
+        if (name === 'admin_attivita') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const n = Math.max(7, Math.min(Number(args.p_giorni) || 14, 60));
+          const giorno = (k) => new Date(Date.now() - k * 864e5).toISOString().slice(0, 10);
+          const sez = new Map();
+          for (const r of T('uso_sezioni').filter((x) => x.giorno > giorno(7))) {
+            const x = sez.get(r.sezione) || sez.set(r.sezione, { sezione: r.sezione, oggi: 0, sette: 0 }).get(r.sezione);
+            x.sette += r.volte; if (r.giorno === giorno(0)) x.oggi += r.volte;
+          }
+          return { data: {
+            dal: giorno(n - 1), aperto_7: new Set(T('accessi').map((x) => x.user_id)).size, fatto_7: 0,
+            giorni: Array.from({ length: n }, (_, k) => ({ giorno: giorno(k), aperture: T('accessi').filter((x) => x.giorno === giorno(k)).length,
+              chi_e: T('gioco_partite').filter((x) => x.giorno === giorno(k)).length })),
+            sezioni_dal: T('uso_sezioni').map((x) => x.giorno).sort()[0] || null,
+            sezioni: [...sez.values()].sort((a, b) => b.sette - a.sette),
+            percorso: { iscritti: T('profiles').length, in_lega: new Set(T('league_members').map((x) => x.user_id)).size, rosa: 0, formazione: 0, notifiche: 0, futsal: 0, futsal_formazione: 0 },
+            futsal: { iscritti: 0, oggi: 0, leghe: 0, leghe_private: 0, in_lega: 0, giornate: [] },
+            ore: Array(24).fill(0),
+          }, error: null };
+        }
         if (name === 'admin_gioco_conteggi') {
           if (!amministro()) throw new Error('solo admin');
           const per = new Map();

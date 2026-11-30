@@ -1210,6 +1210,36 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
   if (ready) setTimeout(() => { if (!document.hidden) { programmaAlLock(); refresh(); } }, 800);
 });
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
+export const adminAttivita = (giorni) => remote.adminAttivita(giorni);
+/**
+ * Le sezioni aperte (076, Alex 30/11: sapere cosa fanno le persone). Come
+ * gli sponsor: il server conta solo un totale per sezione e per giorno, senza
+ * chi. Il telefono dice ogni sezione una volta al giorno (cosi' il numero e'
+ * «quanti telefoni l'hanno aperta») e le manda a gruppi, dopo qualche
+ * secondo, con una chiamata sola.
+ */
+let sezioniInCoda = new Set(), sezioniTimer = null;
+export function segnaSezione(sez) {
+  if (!user || !sez) return false;
+  const k = `ft.sezioni.${giornoItalia()}`;
+  let fatte = [];
+  try { fatte = JSON.parse(localStorage.getItem(k) || '[]'); } catch { /* senza memoria si manda lo stesso */ }
+  if (fatte.includes(sez) || sezioniInCoda.has(sez)) return true;
+  sezioniInCoda.add(sez);
+  clearTimeout(sezioniTimer);
+  sezioniTimer = setTimeout(() => {
+    const lista = [...sezioniInCoda]; sezioniInCoda = new Set();
+    remote.segnaSezioni(lista).then((ok) => {
+      if (!ok) return;
+      try {
+        for (const x of Object.keys(localStorage)) if (x.startsWith('ft.sezioni.') && x !== k) localStorage.removeItem(x);
+        const ora = JSON.parse(localStorage.getItem(k) || '[]');
+        localStorage.setItem(k, JSON.stringify([...new Set([...ora, ...lista])]));
+      } catch { /* domani si ricomincia, pazienza */ }
+    });
+  }, 4000);
+  return true;
+}
 export const verificaRegistro = () => remote.verificaRegistro();
 export const testoConsenso = (v) => remote.testoConsenso(v);
 export const caricaProva = (id) => remote.caricaProva(id);

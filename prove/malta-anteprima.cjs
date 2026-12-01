@@ -39,13 +39,19 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   await p.goto('http://malta.local/', { waitUntil: 'load' }); await w(1300);
   et(await p.evaluate(() => document.documentElement.lang) === 'en', 'la pagina e\' in inglese');
-  et(await p.evaluate(() => !!document.querySelector('.mt-avviso')), 'c\'e\' l\'avviso dell\'anteprima');
+  et(await p.evaluate(() => !document.querySelector('.mt-avviso')), 'sul login niente avviso sopra i tasti');
   et(await p.evaluate(() => !!document.querySelector('.mt-marchio')), 'il marchio maltese al posto della corona');
+  await foto('0-presentazione');
+  const intro = await p.evaluate(() => ({ video: !!document.querySelector('#intro-video source[src="media/intro.mp4"]'), testo: document.querySelector('.intro')?.innerText || '' }));
+  et(intro.video, 'la presentazione col video');
+  et(!/futsal/i.test(intro.testo), 'nella presentazione niente futsal di San Marino');
+  for (let i = 0; i < 6 && await p.$('.intro'); i++) { await p.click(i < 2 ? '[data-next]' : '[data-skip]').catch(() => {}); await w(700); }
   await foto('0-accesso');
   await p.click('[data-tab="up"]'); await w(250);
   await p.fill('#email', 'prova@e.mt'); await p.fill('#name', 'Prova'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
   await p.click('[data-form="create"]'); await w(250);
   await p.fill('#lname', 'Valletta Friends'); await p.fill('#team', 'Il-Kavallieri'); await p.click('#go-create'); await w(1400);
+  et(await p.evaluate(() => !!document.querySelector('.mt-avviso')), 'dentro l\'app c\'e\' l\'avviso dell\'anteprima');
   await p.evaluate(() => { location.hash = '#/lega'; }); await w(700); await p.click('#draft').catch(() => {}); await w(2200);
   await p.evaluate(() => { location.hash = '#/'; }); await w(1200);
   await foto('1-home');

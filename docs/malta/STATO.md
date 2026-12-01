@@ -43,6 +43,7 @@ Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, ma
 - Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), **23 nei referti senza ruolo** (fuori dal listone finché Alex non li mette in `a_mano`). Ali = A, trequartisti = C.
 - Quotazioni sulla scala di San Marino (5-40, mediana 16): valore di mercato + minuti + gol.
 - Stemmi **provvisori** (sigle, `malta/stemmi.py`): quelli veri solo col permesso MFA.
+- Ingresso diverso da San Marino (Alex): sfondo del login `malta/media/sfondo-accesso.jpg` e video della presentazione `malta/media/intro.mp4` (generati, 0,07 $ + 0,24 $). Presentazione in inglese senza futsal (date del lancio futsal spente nel build) e senza link all'App Store.
 Ancora da fare per l'app vera: dizionario completo (lo spagnolo è ~4 volte); testi fuori da `t()` (ora ritoccati da `avvio.js`); FSGC → MFA nei testi e nelle pagine legali (inglese); blocco 10' prima della prima partita; **classifica per fasi**; spegnere futsal, Coppa Fantatitano, notizie, shop; «Titano della giornata» → «Player of the Round»; Yuri (Birzebbuga nei referti, Gzira nelle rose) e i trasferimenti.
 
 ## Campionato 2026/27

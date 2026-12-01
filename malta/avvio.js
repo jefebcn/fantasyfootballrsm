@@ -9,7 +9,7 @@
   try {
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://anteprima.invalid', key: 'anteprima-anteprima-anteprima' }));
-    if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, lingua: 'en' }));
+    if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ guidaVista: true, lingua: 'en' }));
   } catch (e) { /* senza memoria l'app parte lo stesso */ }
 
   var MARCHIO = '<span class="mt-marchio"><span class="mt-riga"><span class="mt-croce"></span><span class="mt-nome">FANTA<b>TITANO</b></span></span><span class="mt-motto">Fantasy Football of Malta League</span></span>';
@@ -32,7 +32,7 @@
     }
   }
   function avviso() {
-    if (sessionStorage.getItem('mt:avviso')) return;
+    if (sessionStorage.getItem('mt:avviso') || !document.querySelector('.a-nav')) return; // solo dentro l'app: sul login coprirebbe i tasti
     var a = document.createElement('div');
     a.className = 'mt-avviso';
     a.textContent = 'Preview · your games stay on this device · player roles and prices are provisional';
@@ -45,7 +45,7 @@
   new MutationObserver(function () {
     if (attesa) return;
     attesa = true;
-    requestAnimationFrame(function () { attesa = false; marchio(); testi(); });
+    requestAnimationFrame(function () { attesa = false; marchio(); testi(); avviso(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', function () { marchio(); testi(); avviso(); });
 })();

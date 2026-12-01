@@ -117,6 +117,12 @@ lingua = cambia(lingua, "(attuale === 'es' ? 'es-ES' : 'it-IT')", "(attuale === 
 await scrivi('src/lingua.js', await comprimi(lingua));
 await scrivi('src/lingue/en.js', await comprimi(`export const EN = ${await readFile(join(MALTA, 'en.json'), 'utf8')};`));
 
+// --- niente futsal di San Marino (sezione, presentazione a due giochi, corona del lancio)
+let lancio = await readFile(join(RADICE, 'src', 'lancio-futsal.js'), 'utf8');
+lancio = cambia(lancio, /da: Date\.parse\('[^']+'\)/, 'da: Infinity', 'src/lancio-futsal.js');
+lancio = cambia(lancio, /a: Date\.parse\('[^']+'\)/, 'a: Infinity', 'src/lancio-futsal.js');
+await scrivi('src/lancio-futsal.js', await comprimi(lancio));
+
 // --- avvio, backend finto, colori
 await scrivi('src/malta-avvio.js', await comprimi(await readFile(join(MALTA, 'avvio.js'), 'utf8')));
 await scrivi('src/malta-mock.js', await comprimi(await readFile(join(RADICE, 'tests', 'mock-supabase.js'), 'utf8')));
@@ -124,6 +130,8 @@ await scrivi('styles/malta.css', await comprimi(await readFile(join(MALTA, 'tema
 
 // --- immagini: La Valletta al posto del Titano, stemmi provvisori (malta/stemmi.py)
 for (const f of ['sfondo-titano.jpg', 'sfondo-titano-notte.jpg']) await copyFile(join(MALTA, 'media', 'sfondo-valletta.jpg'), join(USCITA, 'media', f));
+// login e video della presentazione maltesi (Alex, 1/12: «non identico a San Marino»)
+for (const f of ['sfondo-accesso.jpg', 'intro.mp4']) await copyFile(join(MALTA, 'media', f), join(USCITA, 'media', f));
 for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-mini.webp`]) await copyFile(join(MALTA, 'media', 'stemmi', f), join(USCITA, 'media', 'stemmi', f));
 
 // --- la pagina

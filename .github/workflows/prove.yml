@@ -89,7 +89,14 @@ jobs:
       - name: Librerie
         run: npm install --no-audit --no-fund
       - name: Chromium
-        run: npx playwright install --with-deps chromium
+        # Tre tentativi: il 01/12 apt non ha scaricato due font da
+        # security.ubuntu.com e il gruppo e' caduto prima di qualsiasi prova.
+        run: |
+          for i in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Installazione non riuscita (tentativo $i), riprovo tra 20 secondi"; sleep 20
+          done
+          exit 1
       - name: Prove col browser
         # A ogni push senza l'audit; di notte e a mano tutte.
         env:

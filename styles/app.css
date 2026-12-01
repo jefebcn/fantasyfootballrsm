@@ -2769,6 +2769,8 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 /* «Vuoi il tuo personaggio?» (082): esempi da scorrere, codice prima dell'invio */
 .pg-giro{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:2px -16px 6px;padding:0 16px 6px;scrollbar-width:none}
 .pg-giro::-webkit-scrollbar{display:none}
+.pg-giro.pochi{justify-content:center;gap:14px;margin-bottom:12px}
+.pg-giro.pochi .pg-es img{width:140px;height:172px}
 .pg-es{margin:0;flex:none;scroll-snap-align:start;text-align:center}
 .pg-es img{width:104px;height:128px;object-fit:contain;border-radius:14px;background:#fff;display:block}
 .pg-es figcaption{font:500 13px var(--font-display);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}

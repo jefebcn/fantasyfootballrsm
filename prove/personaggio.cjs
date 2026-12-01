@@ -57,6 +57,15 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     // il modulo dei calciatori: i riquadri non sono piu' attaccati
     await p.evaluate(() => { location.hash = '#/giocatori'; }); await w(1200);
     et(await p.evaluate(() => getComputedStyle(document.querySelector('#ades')).rowGap === '12px'), 'modulo #/giocatori: spazio tra i riquadri');
+
+    // chi ha detto si' (Babboni): il suo personaggio al posto dell'avatar;
+    // qui il file non c'e' (404), quindi deve tornare la caricatura di sempre
+    await p.evaluate(() => { location.hash = '#/giocatore/domagnano_23'; }); await w(1500);
+    const src = await p.evaluate(() => document.querySelector('.av-big img.av-pg')?.getAttribute('src') || '');
+    et(/^media\/avatar\/\d+\.webp$/.test(src), `personaggio non caricato: torna la caricatura (${src})`);
+    // e chi non ha detto si' resta com'era
+    await p.evaluate(() => { location.hash = '#/giocatore/domagnano_2'; }); await w(1200);
+    et(await p.evaluate(() => !document.querySelector('.av-pg') && !!document.querySelector('.av-big .av-cal')), 'gli altri giocatori tengono la caricatura');
     et(!errori.length, `nessun errore in Home (${errori.join(' | ')})`);
     await ctx.close();
   }

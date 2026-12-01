@@ -124,6 +124,17 @@ export const PERSONAGGI_ESEMPI = [
   { file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
+/**
+ * I personaggi LIVE: al posto dell'avatar in formazioni, rose, listone e
+ * pagina del giocatore. Solo chi ha detto si' (Alex, 01/12: Nanni e Babboni;
+ * gli altri disegni restano esempi). Il file sta nel bucket «personaggi»,
+ * cartella giocatori/, scontornato; se manca torna l'avatar di sempre.
+ * Ritiro: togliere la riga qui e il file dal bucket.
+ */
+export const PERSONAGGI_ATTIVI = {
+  domagnano_9: 'giocatori/domagnano_9.webp', // Simone Nanni
+  domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
+};
 
 /**
  * Chiave PUBBLICA VAPID per le notifiche a telefono chiuso. E' pubblica per

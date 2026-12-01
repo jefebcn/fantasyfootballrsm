@@ -30,5 +30,9 @@
  [
   "<span>Voto Titano</span></a>",
   "<span>Malta Rating</span></a>"
+ ],
+ [
+  "${row.position}<sup>ª</sup>",
+  "${row.position}<sup>${row.position % 100 >= 11 && row.position % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[row.position % 10] || 'th'}</sup>"
  ]
 ]

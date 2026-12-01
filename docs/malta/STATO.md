@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese (PR #220 unita), tutti i ruoli dei giocatori (testate + UEFA.com), nessuno fuori rosa
+Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese, tutti i ruoli dei giocatori, presentazione e cartella stampa spedite
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -54,7 +54,14 @@ Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, ma
 - **Sempre chiaro** (Alex): bianco anche col telefono in modalità scura (`applyTheme` fissato a `light` nel build, `data-theme` già in `avvio.js`, scelta del tema nascosta), barra di stato rossa, apertura dell'app bianca (manifest).
 - Stemmi **provvisori** (sigle, `malta/stemmi.py`): quelli veri solo col permesso MFA.
 - Ingresso diverso da San Marino (Alex): sfondo del login `malta/media/sfondo-accesso.jpg` e video della presentazione `malta/media/intro.mp4` (generati, 0,07 $ + 0,24 $). Presentazione in inglese senza futsal (date del lancio futsal spente nel build) e senza link all'App Store.
-Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora descrivono l'anteprima); blocco 10' prima della prima partita; **classifica per fasi**; spegnere davvero futsal e notizie (Coppa, shop, video ora solo nascosti); «Titano della giornata» → «Player of the Round»; altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
+Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora descrivono l'anteprima); blocco 10' prima della prima partita; **classifica per fasi**; spegnere davvero futsal e notizie (Coppa, shop, video ora solo nascosti); altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
+
+## Contatti con Malta (1/12)
+- Presentazione A4 per MFA e cartella stampa A4 in inglese (artifact «FantaTitano Malta – One-pager», PDF dal canvas). Numeri veri al 1/12: 350+ iscritti, 195 squadre nella lega pubblica, 2.000+ formazioni, 18 leghe private; 1.000 scritto come obiettivo, non come risultato.
+- Spedite il 1/12 da contiale2001@gmail.com: MFA (info@, cc marketing@) con la presentazione; maltafootball.com, Times of Malta, Malta Sport, Malta Sports Journalists con la presentazione; Newsbook e Malta FPA con la cartella stampa.
+- Mancano: Malta Independent (indirizzo solo nel browser, independent.com.mt/contactus), TVM (solo modulo), i club (dopo la risposta MFA).
+- Venerdì 4/12 alle 10 un controllo pianificato legge risposte e rimbalzi e prepara le bozze di risposta (da spedire solo col sì di Alex).
+- Se Alex vede ancora italiano sul telefono, prima di cercare nel codice: versione in memoria vecchia (service worker). Si chiude e si riapre l'app, o si ricarica la pagina.
 
 ## Campionato 2026/27
 12 squadre. Opening Round: girone unico di 11 giornate, poi Top 6 / Bottom 6 (5 giornate, fino a metà dicembre). Closing Round: si riparte da zero punti, stesso schema (data d'inizio da trovare). Poi spareggi. Si gioca venerdì–lunedì, a volte a metà settimana. **Lancio consigliato: inizio del Closing Round.**

@@ -2,7 +2,16 @@
 "fonte": "Transfermarkt (ruoli, valori) + MFA (giocatori dei referti)",
 "regola": "P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali",
 "a_mano": {},
+"abbina_a_mano": {
+"96612": "https://www.transfermarkt.com/yuri/profil/spieler/288017"
+},
 "giocatori": {
+"96612": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 150000.0,
+"nascita": "1991-09-11"
+},
 "93226": {
 "ruolo": "P",
 "posizione": "Goalkeeper",
@@ -1730,16 +1739,6 @@
 "nascita": "2004-05-25"
 },
 {
-"squadra": 39615,
-"nome": "",
-"cognome": "Yuri",
-"numero": null,
-"ruolo": "A",
-"posizione": "Centre-Forward",
-"valore": 150000.0,
-"nascita": "1991-09-11"
-},
-{
 "squadra": 39639,
 "nome": "Essien",
 "cognome": "Borg",
@@ -1851,13 +1850,6 @@
 }
 ],
 "senza_ruolo": [
-{
-"id": 96612,
-"squadra": "Birzebbuga St.Peter's",
-"giocatore": "Yuri De Jesus Messias",
-"numero": "10",
-"minuti": 854
-},
 {
 "id": 141855,
 "squadra": "Hibernians",

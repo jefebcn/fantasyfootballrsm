@@ -1,13 +1,13 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-01 · tema: anteprima online su malta.fantatitano.site, ruoli Transfermarkt
+Aggiornato: 2026-12-01 · tema: anteprima **online** su https://malta.fantatitano.site (PR #207 unita), ruoli Transfermarkt
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
 - **Stesso repository** di Fantatitano, a patto di non toccare San Marino (regole sotto).
 - Futsal maltese: **dopo**. Il campionato adulto (Enemed Futsal League) non è nel Match Centre.
 - Prima l'app in prova privata (visibile solo al proprietario), poi la mail a federazione (MFA) e Malta Premier League. Pubblica solo col loro sì.
-- **Indirizzo: malta.fantatitano.site**: progetto Vercel **a parte** (stesso repo, Root Directory `malta`, vedi `malta/README.md`). Così il sito di San Marino non cambia di un byte. DNS: CNAME `malta` su GoDaddy (`DNS.md`).
+- **Indirizzo: malta.fantatitano.site**: progetto Vercel **a parte** (stesso repo, Root Directory `malta`, vedi `malta/README.md`). Così il sito di San Marino non cambia di un byte. Progetto Vercel `fantatitano-malta` creato, CNAME `malta` su GoDaddy fatto (`DNS.md`). Finché `malta/` non era su main ogni deploy di Malta falliva («Root Directory does not exist»): ora non più.
 - Anteprima pubblica ma `noindex`, con backend finto nel browser (niente Supabase). Numeri veri soltanto nella presentazione per MFA (Alex voleva gonfiarli: no).
 - Instagram **@fantatitano.malta** (lo prende Alex). Data del Closing Round: ancora da non dire.
 - **Marchio approvato** (`malta/tema.css`, `malta/avvio.js`): croce di Malta a otto punte (non la George Cross della bandiera) + «FANTA» bianco e «TITANO» rosso, sotto «Fantasy Football of Malta League». Rosso #CF142B e bianco al posto di blu/viola. Il logo sammarinese non si tocca.
@@ -40,17 +40,16 @@ Aggiornato: 2026-12-01 · tema: anteprima online su malta.fantatitano.site, ruol
 
 ## Anteprima (1/12): `malta/`, `scripts/costruisci-malta.mjs`
 Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, marchio, sfondo, stemmi; se un pezzo di `src/` cambiato non combacia più, il build si ferma. Prova: `node prove/malta-anteprima.cjs`.
-- Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), **23 nei referti senza ruolo** (fuori dal listone finché Alex non li mette in `a_mano`). Ali = A, trequartisti = C.
+- Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), **22 nei referti senza ruolo** (fuori dal listone finché Alex non li mette in `a_mano`). Ali = A, trequartisti = C (Alex, ok). Trasferiti: `abbina_a_mano` {id MFA: profilo TM} aggancia anche con squadra diversa; vale la squadra dei referti (Yuri → Birzebbuga, Alex).
 - Quotazioni sulla scala di San Marino (5-40, mediana 16): valore di mercato + minuti + gol.
 - Stemmi **provvisori** (sigle, `malta/stemmi.py`): quelli veri solo col permesso MFA.
 - Ingresso diverso da San Marino (Alex): sfondo del login `malta/media/sfondo-accesso.jpg` e video della presentazione `malta/media/intro.mp4` (generati, 0,07 $ + 0,24 $). Presentazione in inglese senza futsal (date del lancio futsal spente nel build) e senza link all'App Store.
-Ancora da fare per l'app vera: dizionario completo (lo spagnolo è ~4 volte); testi fuori da `t()` (ora ritoccati da `avvio.js`); FSGC → MFA nei testi e nelle pagine legali (inglese); blocco 10' prima della prima partita; **classifica per fasi**; spegnere futsal, Coppa Fantatitano, notizie, shop; «Titano della giornata» → «Player of the Round»; Yuri (Birzebbuga nei referti, Gzira nelle rose) e i trasferimenti.
+Ancora da fare per l'app vera: dizionario completo (lo spagnolo è ~4 volte); testi fuori da `t()` (ora ritoccati da `avvio.js`); FSGC → MFA nei testi e nelle pagine legali (inglese); blocco 10' prima della prima partita; **classifica per fasi**; spegnere futsal, Coppa Fantatitano, notizie, shop; «Titano della giornata» → «Player of the Round»; altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
 
 ## Campionato 2026/27
 12 squadre. Opening Round: girone unico di 11 giornate, poi Top 6 / Bottom 6 (5 giornate, fino a metà dicembre). Closing Round: si riparte da zero punti, stesso schema (data d'inizio da trovare). Poi spareggi. Si gioca venerdì–lunedì, a volte a metà settimana. **Lancio consigliato: inizio del Closing Round.**
 
 ## Prossimo passo
-1. Alex: «ok merge» della PR #207, poi su Vercel nuovo progetto dallo stesso repo con Root Directory `malta` e dominio malta.fantatitano.site; su GoDaddy il CNAME `malta`.
-2. Alex: ruoli dei 23 senza ruolo (elenco in `data/malta/ruoli.json`, `senza_ruolo`).
-3. Presentazione di una pagina in inglese (solo numeri veri) e regole, termini, privacy in inglese.
-4. Mail a MFA e Malta Premier League: permesso per dati e stemmi; se chiedono soldi, lo dicono loro.
+1. Alex: ruoli dei 22 senza ruolo (elenco in `data/malta/ruoli.json`, `senza_ruolo`).
+2. Presentazione di una pagina in inglese (solo numeri veri) e regole, termini, privacy in inglese.
+3. Mail a MFA e Malta Premier League: permesso per dati e stemmi; se chiedono soldi, lo dicono loro.

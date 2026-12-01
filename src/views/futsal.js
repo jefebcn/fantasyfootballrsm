@@ -18,6 +18,7 @@ import * as V from '../futsal-valori.js';
 import { magliaFs, logoFs, caricaFs } from '../futsal-grafica.js';
 import * as FB from './futsal-benvenuto.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
+import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { controllaFormazione, punteggioFormazione, REGOLE_FUTSAL as R } from '../futsal-engine.js';
 import { classificaSomma, classificaScontri, calendarioTesta, coppa, formatoCoppa, COPPA, SERIE, giornateSerie } from '../futsal-gare.js';
 
@@ -614,7 +615,11 @@ export const futsalSquadra = {
       if (errori.length || (cambia && !m.aperto) || (cambia && bil.residui < 0)) { tentato = true; ctx.toast(errori.length ? 'Mancano ancora delle scelte' : !m.aperto ? 'Mercato chiuso' : 'Crediti insufficienti'); ctx.render(); return; }
       if (!sulServer()) { scriviLocale(n, sal); timbro('Squadra salvata', 'sul telefono'); ctx.render(); return; }
       b.disabled = true;
-      try { await FS.consegna(n, sal); timbro('Squadra salvata', `${n}ª giornata`); ctx.render(); } catch (err) { ctx.toast(err.message); b.disabled = false; }
+      try { await FS.consegna(n, sal); timbro('Squadra salvata', `${n}ª giornata`); ctx.render(); } catch (err) { ctx.toast(err.message); b.disabled = false; return; }
+      // appena inviata la squadra, la richiesta delle notifiche (Alex, 01/12): dopo il
+      // timbro, e solo se si è ancora qui (chi è già andato altrove non se la trova addosso)
+      const qui = location.hash;
+      setTimeout(() => { if (location.hash === qui && !document.querySelector('#sheet-scrim.on')) chiediDopoIlSalvataggio(ctx, { gioco: 'futsal' }); }, 1600);
     });
     root.querySelector('#fs-prova')?.addEventListener('change', (e) => { provaSu = Number(e.target.value); ctx.render(); });
   },

@@ -139,9 +139,15 @@ const CARICATURE = Array.from({ length: 130 }, (_, i) => 101 + i);
  * elencati a mano, guardandoli. Il 198 sembra uno di loro e non lo e': maglia
  * gialla, niente guanti.
  */
-const PORTIERI = [103, 104, 112, 113, 114, 129, 130, 143, 144,
+const PORTIERI = [103, 104, 112, 113, 114, 129, 218, 143, 144,
   158, 160, 174, 182, 186, 199, 206, 218, 219];
-const MOVIMENTO = CARICATURE.filter((n) => !PORTIERI.includes(n));
+/**
+ * Disegni tolti. Il 130 (portiere in tuffo) ha la testa storta (Alex, 1/12):
+ * al suo posto nell'elenco c'e' il 218, cosi' gli altri portieri tengono la
+ * loro figura e cambia solo chi aveva il 130. Fuori anche dal movimento.
+ */
+const SCARTATI = [130];
+const MOVIMENTO = CARICATURE.filter((n) => !PORTIERI.includes(n) && !SCARTATI.includes(n));
 
 export const caricatura = (p) => {
   const gruppo = p?.role === 'P' ? PORTIERI : MOVIMENTO;

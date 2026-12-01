@@ -64,11 +64,14 @@ const TOLLERANZA = 3;          // pt: meno di cosi' e' arrotondamento, non disal
     await w(500);
     await inAsse('.intro-eyebrow', "l'occhiello");
     await inAsse('.intro h1', 'il titolo');
-    const card = await asse('.intro-points li');
+    // dal lancio del futsal (01/12 alle 8) la seconda schermata presenta i due
+    // giochi (.intro-giochi) al posto delle tre regole (.intro-points)
+    const lista = (await p.$('.intro-giochi')) ? '.intro-giochi' : '.intro-points';
+    const card = await asse(`${lista} li`);
     et(card && card.align === 'left', `${nome}: le schede restano allineate a sinistra (${card ? card.align : 'assenti'})`);
     // e il marchio grande della prima schermata non deve essere una scritta
     // rifatta: se rimpicciolisce sotto i 180pt non e' piu' il marchio.
-    const m1 = await asse('.intro-points');
+    const m1 = await asse(lista);
     et(m1 && m1.largo >= vp.width - 60, `${nome}: le schede occupano la riga (${m1 ? m1.largo : 0}pt su ${vp.width})`);
 
     // --- accesso -----------------------------------------------------------

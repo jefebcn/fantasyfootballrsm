@@ -40,6 +40,10 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
       { id: 'u-matty', email: 'matty@esempio.it', nome: 'Matty', iscritto: '2026-10-11T18:00:00Z', mail_inviata: '2026-10-12T07:00:00Z' },
       { id: 'u-gigi', email: 'gigi@esempio.it', nome: 'Gigi', iscritto: '2026-10-10T18:00:00Z', mail_inviata: '2026-10-10T18:00:00Z' },
     ];
+    // a che gioco gioca ognuno (078, Alex 01/12): Alex ha la squadra del futsal, Luca è in una lega del calcio
+    s.tables.futsal_iscritti = [{ user_id: s.userId, squadra: 'MagicTrip', created_at: '2026-11-21T12:00:00Z' }];
+    s.tables.profiles.push({ id: 'u-luca', display_name: 'Luca', email: 'luca@esempio.it', created_at: '2026-11-01T10:00:00Z' });
+    s.tables.league_members = [...(s.tables.league_members || []), { id: 'm-luca', league_id: 'L-luca', user_id: 'u-luca' }];
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   });
   await p.reload({ waitUntil: 'load' }); await w(1300);
@@ -49,6 +53,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(/Da confermare/i.test(lista.testo) && lista.tasti === 2, `in Persone c'è «Da confermare» con i due iscritti (${lista.tasti})`);
   et(/matty@esempio\.it/.test(lista.testo) && /Matty/.test(lista.testo), 'con nome ed e-mail');
   et(/ultima mail/i.test(lista.testo), 'e quando è partita l\'ultima mail');
+  await p.waitForSelector('.adm-giochi', { timeout: 10000 }).catch(() => {});
+  const giochi = await p.evaluate(() => document.querySelector('.adm-giochi')?.innerText.replace(/\s+/g, ' ') || '');
+  et(/2 Iscritti/i.test(giochi) && /1 Calcio/i.test(giochi) && /1 Futsal/i.test(giochi) && /0 Tutti e due/i.test(giochi) && /0 Nessuno/i.test(giochi), `in cima quanti giocano a calcio e a futsal (${giochi})`);
+  const righe = await p.evaluate(() => [...document.querySelectorAll('.adm-u')].map((x) => x.innerText.replace(/\s+/g, ' ')));
+  et(righe.some((r) => /^Alex/.test(r) && /futsal: «MagicTrip»/.test(r) && /calcio: nessuna lega/.test(r) && /FUTSAL/i.test(r)), 'Alex: futsal con la squadra, calcio nessuna lega');
+  et(righe.some((r) => /^Luca/.test(r) && /calcio: 1 lega/.test(r) && /futsal: no/.test(r)), 'Luca: una lega del calcio, futsal no');
+  await p.screenshot({ path: require('path').join(process.env.USCITA || '/tmp', 'admin-persone-giochi.png') });
 
   await p.click('[data-conferma="u-matty"]'); await w(900);
   et(dialoghi.some((d) => /matty@esempio\.it/.test(d) && /mail/i.test(d)), 'prima chiede conferma, nominando l\'e-mail');

@@ -2,6 +2,7 @@
 "fonte": "Transfermarkt (ruoli, valori) + MFA (giocatori dei referti)",
 "regola": "P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali",
 "a_mano": {},
+"fonti_a_mano": {},
 "abbina_a_mano": {
 "96612": "https://www.transfermarkt.com/yuri/profil/spieler/288017"
 },

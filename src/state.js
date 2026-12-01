@@ -826,7 +826,7 @@ function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.ch
 export const store = {
   get: () => ({ theme: prefs.theme, installedDismissed: prefs.installedDismissed, onboarded: prefs.onboarded,
     avvisi: prefs.avvisi, sfondoFoto: prefs.sfondoFoto !== false, avvisatoPer: prefs.avvisatoPer || 0, guidaVista: !!prefs.guidaVista,
-    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori }),
+    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori, bannerPersonaggio: !!prefs.bannerPersonaggio }),
   set: (patch) => { Object.assign(prefs, patch); persistPrefs(); notify(); },
 };
 export function resetAll() { localStorage.removeItem(PREFS_KEY); }
@@ -1157,6 +1157,10 @@ export async function togliSqualifica(playerId, n) {
 export const haAderito = (playerId) => aderenti.has(playerId);
 export const VERSIONE_CONSENSO = 'v1 · 17/10/2026';
 export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione: VERSIONE_CONSENSO });
+/** Il testo del modulo #/personaggio (082): il personaggio e' immagine, la v1 no. */
+export const VERSIONE_PERSONAGGIO = 'p1 · 01/12/2026';
+export const inviaPersonaggio = (dati) => remote.inviaPersonaggio({ ...dati, versione: VERSIONE_PERSONAGGIO });
+export const nuovoCodice = () => remote.nuovoCodice();
 export const caricaAdesioni = () => remote.caricaAdesioni();
 export const segnaAdesioneLetta = (id) => remote.segnaAdesioneLetta(id);
 export async function verificaAdesione(a, come, playerId, file) {

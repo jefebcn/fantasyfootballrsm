@@ -589,6 +589,21 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
   }
   throw new Error('Non è stato possibile inviare: riprova fra poco');
 }
+/**
+ * «Vuoi il tuo personaggio?» (082). Il codice lo vede il calciatore PRIMA di
+ * inviare (lo manda in DM appena si apre Instagram), quindi si scrive quello:
+ * se per caso e' gia' preso (indice unico) risponde { preso: true } e la
+ * pagina ne mostra un altro.
+ */
+export async function inviaPersonaggio({ nome, squadra, numero, instagram, versione, codice }) {
+  const { error } = await sb.from('adesioni_giocatori').insert({
+    nome, squadra: squadra || null, scelta: 'aderisco', nota: `Personaggio · maglia ${numero}`,
+    maggiorenne: true, instagram: instagram || null, versione, codice,
+  });
+  if (!error) return { codice };
+  if (error.code === '23505') return { preso: true };
+  throw new Error(/adesioni_giocatori|relation|schema cache|consensi_testi|foreign key/i.test(error.message) ? 'Il modulo non è ancora attivo: riprova fra qualche giorno' : error.message);
+}
 /** Le richieste arrivate, per la console. null se la 041 non c'e'. */
 export async function caricaAdesioni() {
   const base = 'id, nome, squadra, scelta, contatto, nota, letta, created_at';

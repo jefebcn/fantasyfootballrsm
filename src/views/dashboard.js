@@ -7,7 +7,8 @@ import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
 import { partitaDiOggi } from './gioco.js';
-import { INVITO_CALCIATORI } from '../config.js';
+import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, PERSONAGGI_ESEMPI } from '../config.js';
+import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
 import { eNotte } from '../sole.js';
 import { ARTICOLI, euro } from '../shop.js';
@@ -301,6 +302,25 @@ function bannerShop() {
       <img src="media/shop/top-mini.webp" alt="" width="240" height="300" loading="lazy" decoding="async">
     </a>
     <button class="sb-chiudi" data-shop-nascondi aria-label="${t('Nascondi per ora')}"><span>✕</span></button>
+  </div>`;
+}
+
+/**
+ * «Vuoi il tuo personaggio?» (Alex, 01/12): subito sotto la copertina, perche'
+ * si veda appena si apre l'app, con un esempio diverso a ogni apertura
+ * (scelto una volta per caricamento: i ridisegni della Home non lo cambiano).
+ * Sparisce con «Non gioco» o quando da questo telefono la richiesta e' partita.
+ */
+const esempioBanner = Math.floor(Math.random() * PERSONAGGI_ESEMPI.length);
+function invitoPersonaggio() {
+  if (!INVITO_PERSONAGGIO || S.store.get().bannerPersonaggio || ricordaPersonaggio()) return '';
+  const e = PERSONAGGI_ESEMPI[esempioBanner];
+  return `<div class="a-card invito-pg">
+    <i class="cp-ico pg-mini"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="" width="56" height="64" decoding="async"></i>
+    <div class="cp-txt"><b>${t('Vuoi il tuo personaggio?')}</b>
+      <span>${t('Giochi nel campionato sammarinese? Ti disegniamo un personaggio che ti somiglia, con la maglia della tua squadra.')}</span>
+      <div class="cp-btn"><a class="a-btn" href="#/personaggio" data-pg="si">${t('Lo voglio')}</a><button class="a-btn sec" data-pg="no">${t('Non gioco')}</button></div>
+    </div>
   </div>`;
 }
 
@@ -700,6 +720,7 @@ export const dashboard = {
     return `<main class="a-body home">
       <div id="install-slot"></div>
       ${copertina(me, row, ph)}
+      ${invitoPersonaggio()}
       ${invitoNegozio()}
       ${giornata}
       ${/* l'avviso del tavolino sta gia' nella card, accanto al tasto */ giornata.includes('href="#/rosa/formazione"') ? '' : daConsegnare()}
@@ -767,6 +788,13 @@ export const dashboard = {
       if (e.target.closest('[data-calc="si"]')) { S.contaBannerUnaVolta('ci_gioco'); location.hash = '#/giocatori'; return; }
       if (e.target.closest('[data-calc="no"]')) { S.contaBannerUnaVolta('non_gioco'); S.store.set({ bannerCalciatori: true }); ctx.toast(t('Va bene, non lo mostro più')); }
     });
+    root.querySelector('.invito-pg')?.addEventListener('click', (e) => {
+      if (e.target.closest('[data-pg="no"]')) { S.store.set({ bannerPersonaggio: true }); ctx.toast(t('Va bene, non lo mostro più')); }
+    });
+    // l'esempio non c'e' (ancora non caricato, rete giu'): la corona al suo posto
+    const mini = root.querySelector('.pg-mini img');
+    const senza = () => { const i = mini.closest('i'); i.classList.remove('pg-mini'); i.classList.add('cp-logo'); i.innerHTML = logo(); };
+    if (mini) { if (mini.complete && !mini.naturalWidth) senza(); else mini.addEventListener('error', senza, { once: true }); }
     root.querySelector('.chiedi-push')?.addEventListener('click', (e) => {
       const b = e.target.closest('[data-push]'); if (b) rispondi(b, ctx, () => ctx.render());
     });

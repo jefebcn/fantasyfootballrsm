@@ -1,11 +1,12 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo foto futsal completo per giocatore, copia offline, prove CI più robuste
+Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo foto futsal completo per giocatore, copia offline, prove CI più robuste, portieri visibili nel futsal
 
 ## Dove siamo
-- App online su fantatitano.site e sulle app degli store; versione su main 4.2.432. Migrazioni su main fino alla 080 (e-mail di benvenuto, da un'altra chat) e futsal-15 (traguardo inviti con la maglietta, applicata il 01/12, PR #213). La 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata.
+- App online su fantatitano.site e sulle app degli store; versione su main 4.2.433. Migrazioni su main fino alla 080 (e-mail di benvenuto, da un'altra chat) e futsal-15 (traguardo inviti con la maglietta, applicata il 01/12, PR #213). La 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata.
 - Foto futsal: Alex ha ricaricato su Drive tutto l'archivio Flickr FSGC (13.862 foto + i loro `.json`, per questo Drive ne conta ~27.700). Cartelle e foglio «catalogo-futsal» in `docs/futsal/STATO.md` (PR #219).
 - Catalogo per giocatore (PR #222): 14.647 foto delle giornate 1-12 guardate una per una, 6.877 con giocatori, 203/208 giocatori, 210 foto di squadra → `social/futsal/foto-giocatori.json` e `foto-squadre.json`. Pagina: https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. Copia offline in un file solo (47 MB, va anche senza JavaScript) mandata ad Alex in chat; si rifà con `scripts/foto-futsal/offline.py`.
+- Portieri futsal (PR #226, online il 01/12, dopo il messaggio di un portiere su Instagram): la Porta mostra i cognomi dei suoi portieri (testata, lista per comprare, distinta, elenco «I portieri»); ogni portiere ha la sua pagina con presenze in distinta, gol, cartellini e partite, senza prezzo. Le regole non cambiano: si compra sempre la Porta. Prova: `prove/futsal-portieri.cjs`.
 - Prove CI: se apt non raggiunge security.ubuntu.com (font di Playwright), Chromium si installa senza dipendenze e le prove partono lo stesso (`.github/workflows/prove.yml`).
 
 ## Aperto / in corso
@@ -23,6 +24,7 @@ Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo fo
 - Album Flickr nuovi (13ª in poi): solo le giornate nuove nel catalogo, poi `salva.py` (ricetta in `docs/futsal/RICETTE.md`).
 
 ## Decisioni recenti di Alex ancora valide
+- Portieri futsal: visibili per nome e con la loro pagina, ma si compra sempre la Porta (il referto non dice chi era in porta).
 - Traguardo inviti futsal: la maglietta si mostra («tanto non vale nulla»).
 - Social: titoli a due righe «|» per i big match; FantaFutsal solo con il kit futsal, mai viola/lime.
 - Premi in natura o buoni, mai denaro né sorteggi; niente annunci prima del legale.

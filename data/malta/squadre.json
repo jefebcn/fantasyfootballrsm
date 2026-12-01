@@ -1,0 +1,66 @@
+{
+ "fonte": "MFA Match Centre",
+ "competizione": "VBET Malta Premier",
+ "squadre": [
+  {
+   "id": 39612,
+   "nome": "Balzan",
+   "stemma": "https://comet.mfa.com.mt/file?id=aaf542ce-ec26-4bf9-9680-e1e42a393a72"
+  },
+  {
+   "id": 39636,
+   "nome": "Birkirkara",
+   "stemma": "https://comet.mfa.com.mt/file?id=8dc0d0eb-bb20-4dc3-a88b-8380511f4cac"
+  },
+  {
+   "id": 40417,
+   "nome": "Birzebbuga St.Peter's",
+   "stemma": "https://comet.mfa.com.mt/file?id=9fc92a53-f49e-4efa-9293-0a0bf3a3baa3"
+  },
+  {
+   "id": 39615,
+   "nome": "Gzira United",
+   "stemma": "https://comet.mfa.com.mt/file?id=fdefafc5-b449-4319-8a62-81a6cebb524a"
+  },
+  {
+   "id": 39606,
+   "nome": "Mosta",
+   "stemma": "https://comet.mfa.com.mt/file?id=694f251d-6bf4-4a25-bfa4-5c0291c395e7"
+  },
+  {
+   "id": 40419,
+   "nome": "Zabbar St.Patrick",
+   "stemma": "https://comet.mfa.com.mt/file?id=03a2af50-0144-468d-abb0-fdeb48212888"
+  },
+  {
+   "id": 39637,
+   "nome": "Floriana",
+   "stemma": "https://comet.mfa.com.mt/file?id=d3a1a363-2c4f-4f2b-b239-45bb6410c911"
+  },
+  {
+   "id": 39639,
+   "nome": "Hamrun Spartans",
+   "stemma": "https://comet.mfa.com.mt/file?id=359d35c6-3cb3-45b1-933e-340b09aa5ddf"
+  },
+  {
+   "id": 39640,
+   "nome": "Hibernians",
+   "stemma": "https://comet.mfa.com.mt/file?id=2c63c583-60ce-43c5-a7c9-22d8903f5eac"
+  },
+  {
+   "id": 39617,
+   "nome": "Marsaxlokk",
+   "stemma": "https://comet.mfa.com.mt/file?id=afb80e33-52e2-4bb2-8c56-39429aa31044"
+  },
+  {
+   "id": 39646,
+   "nome": "Sliema Wanderers",
+   "stemma": "https://comet.mfa.com.mt/file?id=585b33ff-d7a3-4735-be83-a570c3cb83b6"
+  },
+  {
+   "id": 39648,
+   "nome": "Valletta",
+   "stemma": "https://comet.mfa.com.mt/file?id=0e53a16f-cd12-48d5-8acb-3eb2c2d425c7"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+/**
+ * FANTATITANO MALTA, L'ANTEPRIMA (scripts/costruisci-malta.mjs).
+ *
+ * Costruisce il sito maltese in una cartella a parte e lo apre come lo apre
+ * un visitatore di malta.fantatitano.site: iscrizione, lega, asta, poi le
+ * schermate principali. Guarda che sia in inglese, con le squadre maltesi e
+ * il backend finto (niente richieste al database vero), senza errori.
+ * Non usa BASE: il sito lo serve da se'.
+ *
+ *   node prove/malta-anteprima.cjs     (SCHERMATE=1 lascia gli screenshot in $USCITA)
+ */
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs'); const os = require('os'); const path = require('path');
+const REPO = path.resolve(__dirname, '..');
+const SITO = fs.mkdtempSync(path.join(os.tmpdir(), 'malta-'));
+const USCITA = process.env.USCITA || os.tmpdir();
+const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
+
+(async () => {
+  execFileSync(process.execPath, [path.join(REPO, 'scripts', 'costruisci-malta.mjs'), SITO], { stdio: 'ignore' });
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
+  const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'en-GB', timezoneId: 'Europe/Malta' });
+  const fuori = [];
+  await ctx.route(/^https?:\/\//, async (r) => {
+    const u = new URL(r.request().url());
+    if (u.hostname.endsWith('.invalid')) return r.abort(); // il finto indirizzo del database: non esiste apposta
+    if (u.hostname !== 'malta.local') { fuori.push(u.hostname); return r.abort(); }
+    let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(SITO, p);
+    if (!f.startsWith(SITO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
+    return r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: TIPI[path.extname(f)] || 'application/octet-stream' });
+  });
+  const p = await ctx.newPage(); p.on('dialog', (d) => d.accept());
+  const errori = []; p.on('pageerror', (e) => errori.push(e.message));
+  const w = (ms = 700) => p.waitForTimeout(ms);
+  const foto = async (n) => { if (process.env.SCHERMATE) await p.screenshot({ path: path.join(USCITA, `malta-${n}.png`) }); };
+
+  await p.goto('http://malta.local/', { waitUntil: 'load' }); await w(1300);
+  et(await p.evaluate(() => document.documentElement.lang) === 'en', 'la pagina e\' in inglese');
+  et(await p.evaluate(() => !document.querySelector('.mt-avviso')), 'sul login niente avviso sopra i tasti');
+  et(await p.evaluate(() => !!document.querySelector('.mt-marchio')), 'il marchio maltese al posto della corona');
+  await foto('0-presentazione');
+  const intro = await p.evaluate(() => ({ video: !!document.querySelector('#intro-video source[src="media/intro.mp4"]'), testo: document.querySelector('.intro')?.innerText || '' }));
+  et(intro.video, 'la presentazione col video');
+  et(!/futsal/i.test(intro.testo), 'nella presentazione niente futsal di San Marino');
+  for (let i = 0; i < 6 && await p.$('.intro'); i++) { await p.click(i < 2 ? '[data-next]' : '[data-skip]').catch(() => {}); await w(700); }
+  await foto('0-accesso');
+  await p.click('[data-tab="up"]'); await w(250);
+  await p.fill('#email', 'prova@e.mt'); await p.fill('#name', 'Prova'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
+  await p.click('[data-form="create"]'); await w(250);
+  await p.fill('#lname', 'Valletta Friends'); await p.fill('#team', 'Il-Kavallieri'); await p.click('#go-create'); await w(1400);
+  et(await p.evaluate(() => !!document.querySelector('.mt-avviso')), 'dentro l\'app c\'e\' l\'avviso dell\'anteprima');
+  await p.evaluate(() => { location.hash = '#/lega'; }); await w(700); await p.click('#draft').catch(() => {}); await w(2200);
+  await p.evaluate(() => { location.hash = '#/'; }); await w(1200);
+  await foto('1-home');
+  await p.evaluate(() => { location.hash = '#/listone'; }); await w(1200);
+  const listone = await p.evaluate(() => document.body.innerText);
+  et(/Valletta|Hamrun|Floriana|Birkirkara/.test(listone), 'il listone ha le squadre maltesi');
+  et(!/Tre Fiori|La Fiorita|Tre Penne|Virtus/.test(listone), 'nel listone niente squadre sammarinesi');
+  await foto('2-listone');
+  await p.evaluate(() => { location.hash = '#/calendario'; }); await w(1200);
+  et(/Centenary|Tony Bezzina|Hibernians|Sliema/.test(await p.evaluate(() => document.body.innerText)), 'il calendario e\' quello maltese');
+  await foto('3-calendario');
+  await p.evaluate(() => { location.hash = '#/rosa'; }); await w(1200);
+  await foto('4-rosa');
+  if (process.env.MANCANTI) console.log('frasi senza inglese:', JSON.stringify(await p.evaluate(() => window.__mancanti || []), null, 1));
+  et(errori.length === 0, `nessun errore nella pagina (${errori.slice(0, 2).join(' | ')})`);
+  et(fuori.length === 0, `nessuna richiesta fuori dal sito (${[...new Set(fuori)].join(', ')})`);
+  await b.close();
+  fs.rmSync(SITO, { recursive: true, force: true });
+  ok.forEach((t) => console.log('  ok', t)); ko.forEach((t) => console.log('  NO', t));
+  process.exit(ko.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

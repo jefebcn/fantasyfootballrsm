@@ -1,0 +1,2651 @@
+{
+"fonte": "Transfermarkt, rose 2026/27 (copiate da Alex il 01/12/2026)",
+"giocatori": [
+{
+"squadra": "Balzan",
+"numero": 1,
+"giocatore": "Dylan Ciappara",
+"posizione": "Goalkeeper",
+"nascita": "2002-07-12",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/dylan-ciappara/profil/spieler/567018"
+},
+{
+"squadra": "Balzan",
+"numero": 99,
+"giocatore": "Manuel Djaló",
+"posizione": "Goalkeeper",
+"nascita": "2001-08-04",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/manuel-djalo/profil/spieler/952729"
+},
+{
+"squadra": "Balzan",
+"numero": 21,
+"giocatore": "Gabriel Santos",
+"posizione": "Centre-Back",
+"nascita": "2000-02-10",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/gabriel-santos/profil/spieler/1112249"
+},
+{
+"squadra": "Balzan",
+"numero": 2,
+"giocatore": "Nikola Đorić",
+"posizione": "Centre-Back",
+"nascita": "2000-03-03",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/nikola-doric/profil/spieler/655338"
+},
+{
+"squadra": "Balzan",
+"numero": 44,
+"giocatore": "Nikola Ignjatovic",
+"posizione": "Centre-Back",
+"nascita": "1998-02-02",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/nikola-ignjatovic/profil/spieler/586908"
+},
+{
+"squadra": "Balzan",
+"numero": 5,
+"giocatore": "Samir Arab",
+"posizione": "Centre-Back",
+"nascita": "1994-03-25",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/samir-arab/profil/spieler/203375"
+},
+{
+"squadra": "Balzan",
+"numero": 8,
+"giocatore": "Nicolas Pulis",
+"posizione": "Centre-Back",
+"nascita": "1998-01-29",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/nicolas-pulis/profil/spieler/344099"
+},
+{
+"squadra": "Balzan",
+"numero": 96,
+"giocatore": "Léo Fernandes",
+"posizione": "Right-Back",
+"nascita": "1996-03-16",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/leo-fernandes/profil/spieler/866849"
+},
+{
+"squadra": "Balzan",
+"numero": 42,
+"giocatore": "Zachary Grech",
+"posizione": "Right-Back",
+"nascita": "1999-07-21",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/zachary-grech/profil/spieler/411961"
+},
+{
+"squadra": "Balzan",
+"numero": 22,
+"giocatore": "Isaac Davey",
+"posizione": "Right-Back",
+"nascita": "2002-09-19",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/isaac-davey/profil/spieler/1307064"
+},
+{
+"squadra": "Balzan",
+"numero": 4,
+"giocatore": "Jake Portelli",
+"posizione": "Midfielder",
+"nascita": "2004-12-14",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jake-portelli/profil/spieler/1307085"
+},
+{
+"squadra": "Balzan",
+"numero": 17,
+"giocatore": "Sekala Guehi",
+"posizione": "Central Midfield",
+"nascita": "1999-09-10",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/sekala-guehi/profil/spieler/938366"
+},
+{
+"squadra": "Balzan",
+"numero": 6,
+"giocatore": "Jake Grech",
+"posizione": "Central Midfield",
+"nascita": "2004-03-06",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jake-grech/profil/spieler/951781"
+},
+{
+"squadra": "Balzan",
+"numero": 23,
+"giocatore": "Sean Cipriott",
+"posizione": "Central Midfield",
+"nascita": "1997-09-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/sean-cipriott/profil/spieler/323021"
+},
+{
+"squadra": "Balzan",
+"numero": 24,
+"giocatore": "Rosiel",
+"posizione": "Attacking Midfield",
+"nascita": "1997-09-04",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/rosiel/profil/spieler/1368272"
+},
+{
+"squadra": "Balzan",
+"numero": 10,
+"giocatore": "James Scicluna",
+"posizione": "Attacking Midfield",
+"nascita": "1998-03-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/james-scicluna/profil/spieler/418475"
+},
+{
+"squadra": "Balzan",
+"numero": 11,
+"giocatore": "Macula",
+"posizione": "Left Winger",
+"nascita": "2000-06-10",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/macula/profil/spieler/634374"
+},
+{
+"squadra": "Balzan",
+"numero": 14,
+"giocatore": "Awosanya Oluwatobiloba Dimeji",
+"posizione": "Left Winger",
+"nascita": "2003-01-15",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/awosanya-oluwatobiloba-dimeji/profil/spieler/1130549"
+},
+{
+"squadra": "Balzan",
+"numero": 18,
+"giocatore": "Ederson",
+"posizione": "Right Winger",
+"nascita": "1989-08-21",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/ederson/profil/spieler/74585"
+},
+{
+"squadra": "Balzan",
+"numero": 9,
+"giocatore": "Mohammed Marzuq Yahaya",
+"posizione": "Centre-Forward",
+"nascita": "2004-01-10",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/mohammed-marzuq-yahaya/profil/spieler/1048444"
+},
+{
+"squadra": "Balzan",
+"numero": 7,
+"giocatore": "Kuach Yuel",
+"posizione": "Centre-Forward",
+"nascita": "1994-10-12",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/kuach-yuel/profil/spieler/662257"
+},
+{
+"squadra": "Balzan",
+"numero": 80,
+"giocatore": "Ayom Majok",
+"posizione": "Centre-Forward",
+"nascita": "2003-12-14",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ayom-majok/profil/spieler/848812"
+},
+{
+"squadra": "Balzan",
+"numero": 19,
+"giocatore": "Emmanuel Asante",
+"posizione": "Centre-Forward",
+"nascita": "2003-07-12",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/emmanuel-asante/profil/spieler/941081"
+},
+{
+"squadra": "Balzan",
+"numero": 19,
+"giocatore": "Leon Lapira",
+"posizione": "Striker",
+"nascita": "2006-01-20",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/leon-lapira/profil/spieler/1505750"
+},
+{
+"squadra": "Birkirkara",
+"numero": 1,
+"giocatore": "Fabrice Ondoa",
+"posizione": "Goalkeeper",
+"nascita": "1995-12-24",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/fabrice-ondoa/profil/spieler/220999"
+},
+{
+"squadra": "Birkirkara",
+"numero": 13,
+"giocatore": "Rashed Al-Tumi",
+"posizione": "Goalkeeper",
+"nascita": "2000-10-14",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/rashed-al-tumi/profil/spieler/497103"
+},
+{
+"squadra": "Birkirkara",
+"numero": 19,
+"giocatore": "Matthew Grech",
+"posizione": "Goalkeeper",
+"nascita": "1996-02-19",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/matthew-grech/profil/spieler/347295"
+},
+{
+"squadra": "Birkirkara",
+"numero": 74,
+"giocatore": "Jake Vassallo",
+"posizione": "Centre-Back",
+"nascita": "2004-06-21",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/jake-vassallo/profil/spieler/922512"
+},
+{
+"squadra": "Birkirkara",
+"numero": 3,
+"giocatore": "Frazan",
+"posizione": "Centre-Back",
+"nascita": "1996-06-05",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/frazan/profil/spieler/522979"
+},
+{
+"squadra": "Birkirkara",
+"numero": 97,
+"giocatore": "Kadu",
+"posizione": "Centre-Back",
+"nascita": "1997-02-09",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/kadu/profil/spieler/606729"
+},
+{
+"squadra": "Birkirkara",
+"numero": 22,
+"giocatore": "Zach Muscat",
+"posizione": "Centre-Back",
+"nascita": "1993-08-22",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/zach-muscat/profil/spieler/198722"
+},
+{
+"squadra": "Birkirkara",
+"numero": 4,
+"giocatore": "Yago",
+"posizione": "Centre-Back",
+"nascita": "2007-04-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/yago/profil/spieler/1226628"
+},
+{
+"squadra": "Birkirkara",
+"numero": 14,
+"giocatore": "Jefferson Vinicius",
+"posizione": "Left-Back",
+"nascita": "2000-05-03",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/jefferson-vinicius/profil/spieler/742861"
+},
+{
+"squadra": "Birkirkara",
+"numero": 28,
+"giocatore": "Shaft Brewer Jr.",
+"posizione": "Right-Back",
+"nascita": "1999-10-28",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/shaft-brewer-jr-/profil/spieler/455980"
+},
+{
+"squadra": "Birkirkara",
+"numero": 77,
+"giocatore": "Alejandro Garzia",
+"posizione": "Right-Back",
+"nascita": "2002-03-21",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/alejandro-garzia/profil/spieler/569829"
+},
+{
+"squadra": "Birkirkara",
+"numero": 24,
+"giocatore": "Pablo Gabriel",
+"posizione": "Defensive Midfield",
+"nascita": "1997-01-26",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/pablo-gabriel/profil/spieler/848479"
+},
+{
+"squadra": "Birkirkara",
+"numero": 5,
+"giocatore": "JP Iseppe",
+"posizione": "Defensive Midfield",
+"nascita": "2001-03-24",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jp-iseppe/profil/spieler/838144"
+},
+{
+"squadra": "Birkirkara",
+"numero": 25,
+"giocatore": "Neil Micallef",
+"posizione": "Central Midfield",
+"nascita": "1999-01-12",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/neil-micallef/profil/spieler/476714"
+},
+{
+"squadra": "Birkirkara",
+"numero": 8,
+"giocatore": "Rafa Santos",
+"posizione": "Attacking Midfield",
+"nascita": "1997-02-14",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/rafa-santos/profil/spieler/596204"
+},
+{
+"squadra": "Birkirkara",
+"numero": 9,
+"giocatore": "Kemar Reid",
+"posizione": "Attacking Midfield",
+"nascita": "1994-08-15",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/kemar-reid/profil/spieler/465495"
+},
+{
+"squadra": "Birkirkara",
+"numero": 10,
+"giocatore": "Jan Busuttil",
+"posizione": "Attacking Midfield",
+"nascita": "1999-03-06",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/jan-busuttil/profil/spieler/411979"
+},
+{
+"squadra": "Birkirkara",
+"numero": 88,
+"giocatore": "Aleksandar Djordjevic",
+"posizione": "Attacking Midfield",
+"nascita": "1999-12-20",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/aleksandar-djordjevic/profil/spieler/466116"
+},
+{
+"squadra": "Birkirkara",
+"numero": 94,
+"giocatore": "Fernandinho",
+"posizione": "Attacking Midfield",
+"nascita": "1994-09-15",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/fernandinho/profil/spieler/639314"
+},
+{
+"squadra": "Birkirkara",
+"numero": 27,
+"giocatore": "Franklin Sasere",
+"posizione": "Centre-Forward",
+"nascita": "1998-06-27",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/franklin-sasere/profil/spieler/673971"
+},
+{
+"squadra": "Birkirkara",
+"numero": 99,
+"giocatore": "Amarildo",
+"posizione": "Centre-Forward",
+"nascita": "1999-01-19",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/amarildo/profil/spieler/662950"
+},
+{
+"squadra": "Birkirkara",
+"numero": 17,
+"giocatore": "Louis Pahama",
+"posizione": "Centre-Forward",
+"nascita": "1993-07-24",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/louis-pahama/profil/spieler/664998"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 1,
+"giocatore": "Mattia Chiesa",
+"posizione": "Goalkeeper",
+"nascita": "2000-07-16",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/mattia-chiesa/profil/spieler/535881"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 1,
+"giocatore": "Isaac Abela",
+"posizione": "Goalkeeper",
+"nascita": "2005-05-22",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/isaac-abela/profil/spieler/1192198"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 22,
+"giocatore": "Julian Azzopardi",
+"posizione": "Goalkeeper",
+"nascita": "1987-10-09",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/julian-azzopardi/profil/spieler/286048"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 77,
+"giocatore": "Aiden Barbara",
+"posizione": "Defender",
+"nascita": "2007-12-21",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/aiden-barbara/profil/spieler/1281425"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 2,
+"giocatore": "Gustavo Felipe",
+"posizione": "Centre-Back",
+"nascita": "1997-01-28",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/gustavo-felipe/profil/spieler/671860"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 26,
+"giocatore": "Alessandro Coppola",
+"posizione": "Centre-Back",
+"nascita": "2000-03-13",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/alessandro-coppola/profil/spieler/463798"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": null,
+"giocatore": "Miguel Azzopardi",
+"posizione": "Centre-Back",
+"nascita": "2004-05-24",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/miguel-azzopardi/profil/spieler/956172"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 25,
+"giocatore": "Juan Bolaños",
+"posizione": "Centre-Back",
+"nascita": "1991-07-22",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/juan-bolanos/profil/spieler/258418"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 94,
+"giocatore": "Daniel Zerafa",
+"posizione": "Centre-Back",
+"nascita": "1994-04-08",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/daniel-zerafa/profil/spieler/206696"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 5,
+"giocatore": "Zachary Cassar",
+"posizione": "Left-Back",
+"nascita": "1998-11-02",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/zachary-cassar/profil/spieler/476720"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 14,
+"giocatore": "Sam Azimzadeh Tabrizi",
+"posizione": "Right-Back",
+"nascita": "2002-10-29",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/sam-azimzadeh-tabrizi/profil/spieler/1263775"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 17,
+"giocatore": "Jacob Walker",
+"posizione": "Right-Back",
+"nascita": "1997-07-31",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jacob-walker/profil/spieler/390206"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 98,
+"giocatore": "Jackson Mendoza",
+"posizione": "Defensive Midfield",
+"nascita": "1998-04-20",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/jackson-mendoza/profil/spieler/630030"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 88,
+"giocatore": "Zachary Scerri",
+"posizione": "Defensive Midfield",
+"nascita": "1996-03-08",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/zachary-scerri/profil/spieler/309750"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 30,
+"giocatore": "Luis Riascos",
+"posizione": "Defensive Midfield",
+"nascita": "2001-09-17",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/luis-riascos/profil/spieler/719639"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 21,
+"giocatore": "Kurt Bondin",
+"posizione": "Defensive Midfield",
+"nascita": "2002-06-03",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/kurt-bondin/profil/spieler/830977"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 6,
+"giocatore": "Hubert Vella",
+"posizione": "Defensive Midfield",
+"nascita": "1994-02-07",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/hubert-vella/profil/spieler/370002"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 19,
+"giocatore": "Juan Belfiore",
+"posizione": "Midfielder",
+"nascita": "2007-01-10",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/juan-belfiore/profil/spieler/1303821"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 28,
+"giocatore": "Federico Galea",
+"posizione": "Midfielder",
+"nascita": "2006-12-12",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/federico-galea/profil/spieler/1210410"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 7,
+"giocatore": "Shaun Dimech",
+"posizione": "Central Midfield",
+"nascita": "2001-08-08",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/shaun-dimech/profil/spieler/476713"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 18,
+"giocatore": "Rasmus Thellufsen",
+"posizione": "Central Midfield",
+"nascita": "1997-01-09",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/rasmus-thellufsen/profil/spieler/283231"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 7,
+"giocatore": "Pietro Tomaselli",
+"posizione": "Central Midfield",
+"nascita": "2004-11-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/pietro-tomaselli/profil/spieler/615742"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 29,
+"giocatore": "Aléx Bruno",
+"posizione": "Left Winger",
+"nascita": "1993-10-07",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/alex-bruno/profil/spieler/236231"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 20,
+"giocatore": "Gabriel Costa",
+"posizione": "Centre-Forward",
+"nascita": "1998-02-26",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/gabriel-costa/profil/spieler/636516"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 9,
+"giocatore": "Daishawn Redan",
+"posizione": "Centre-Forward",
+"nascita": "2001-02-02",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/daishawn-redan/profil/spieler/361081"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 8,
+"giocatore": "Matthew Xuereb",
+"posizione": "Striker",
+"nascita": "2001-03-03",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/matthew-xuereb/profil/spieler/727780"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": null,
+"giocatore": "Gabriel Borg",
+"posizione": "Striker",
+"nascita": "1999-09-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/gabriel-borg/profil/spieler/476288"
+},
+{
+"squadra": "Birzebbuga St. Peter's",
+"numero": 97,
+"giocatore": "Godberg Cooper",
+"posizione": "Centre-Forward",
+"nascita": "1997-08-20",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/godberg-cooper/profil/spieler/444984"
+},
+{
+"squadra": "Floriana",
+"numero": 23,
+"giocatore": "Guilherme Cioletti",
+"posizione": "Goalkeeper",
+"nascita": "1994-03-30",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/guilherme-cioletti/profil/spieler/569352"
+},
+{
+"squadra": "Floriana",
+"numero": 80,
+"giocatore": "Pablo Picón",
+"posizione": "Goalkeeper",
+"nascita": "2000-02-01",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/pablo-picon/profil/spieler/611202"
+},
+{
+"squadra": "Floriana",
+"numero": 17,
+"giocatore": "Owen Spiteri",
+"posizione": "Centre-Back",
+"nascita": "2002-11-02",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/owen-spiteri/profil/spieler/609725"
+},
+{
+"squadra": "Floriana",
+"numero": 4,
+"giocatore": "Kauan",
+"posizione": "Centre-Back",
+"nascita": "2000-07-12",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/kauan/profil/spieler/874288"
+},
+{
+"squadra": "Floriana",
+"numero": 6,
+"giocatore": "Amar Drina",
+"posizione": "Centre-Back",
+"nascita": "2002-05-30",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/amar-drina/profil/spieler/536565"
+},
+{
+"squadra": "Floriana",
+"numero": 86,
+"giocatore": "Nikita Shchepetkin",
+"posizione": "Centre-Back",
+"nascita": "2006-09-01",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/nikita-shchepetkin/profil/spieler/849185"
+},
+{
+"squadra": "Floriana",
+"numero": 18,
+"giocatore": "Nico Delmonte",
+"posizione": "Centre-Back",
+"nascita": "1989-05-10",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/nico-delmonte/profil/spieler/107779"
+},
+{
+"squadra": "Floriana",
+"numero": 3,
+"giocatore": "Myles Beerman",
+"posizione": "Left-Back",
+"nascita": "1999-03-13",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/myles-beerman/profil/spieler/324366"
+},
+{
+"squadra": "Floriana",
+"numero": 37,
+"giocatore": "Yassine Jbira",
+"posizione": "Left-Back",
+"nascita": "1996-02-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/yassine-jbira/profil/spieler/238963"
+},
+{
+"squadra": "Floriana",
+"numero": 21,
+"giocatore": "Carlo Zammit Lonardelli",
+"posizione": "Right-Back",
+"nascita": "2001-04-29",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/carlo-zammit-lonardelli/profil/spieler/547743"
+},
+{
+"squadra": "Floriana",
+"numero": 14,
+"giocatore": "Alen Kurtalic",
+"posizione": "Defensive Midfield",
+"nascita": "1999-10-28",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/alen-kurtalic/profil/spieler/553338"
+},
+{
+"squadra": "Floriana",
+"numero": 5,
+"giocatore": "Gerrard Rodgers",
+"posizione": "Defensive Midfield",
+"nascita": "2006-01-11",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/gerrard-rodgers/profil/spieler/998564"
+},
+{
+"squadra": "Floriana",
+"numero": 12,
+"giocatore": "Dunstan Vella",
+"posizione": "Central Midfield",
+"nascita": "1996-04-27",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/dunstan-vella/profil/spieler/323053"
+},
+{
+"squadra": "Floriana",
+"numero": 16,
+"giocatore": "Gastón Manuel Romano",
+"posizione": "Central Midfield",
+"nascita": "1998-05-25",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/gaston-manuel-romano/profil/spieler/726052"
+},
+{
+"squadra": "Floriana",
+"numero": 19,
+"giocatore": "Luca Accarino",
+"posizione": "Central Midfield",
+"nascita": "2004-05-19",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/luca-accarino/profil/spieler/1030898"
+},
+{
+"squadra": "Floriana",
+"numero": 10,
+"giocatore": "Federico Varela",
+"posizione": "Attacking Midfield",
+"nascita": "1996-05-07",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/federico-varela/profil/spieler/309980"
+},
+{
+"squadra": "Floriana",
+"numero": 70,
+"giocatore": "Mattia Veselji",
+"posizione": "Left Winger",
+"nascita": "2002-03-14",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/mattia-veselji/profil/spieler/537526"
+},
+{
+"squadra": "Floriana",
+"numero": 88,
+"giocatore": "Ange Curtis N Dri",
+"posizione": "Left Winger",
+"nascita": "2005-09-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ange-curtis-n-dri/profil/spieler/1172165"
+},
+{
+"squadra": "Floriana",
+"numero": 8,
+"giocatore": "Paul Mbong",
+"posizione": "Right Winger",
+"nascita": "2001-09-02",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/paul-mbong/profil/spieler/547744"
+},
+{
+"squadra": "Floriana",
+"numero": 11,
+"giocatore": "Robert Muric",
+"posizione": "Right Winger",
+"nascita": "1996-03-12",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/robert-muric/profil/spieler/226085"
+},
+{
+"squadra": "Floriana",
+"numero": 9,
+"giocatore": "Kenan Dervisagic",
+"posizione": "Centre-Forward",
+"nascita": "2000-07-29",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/kenan-dervisagic/profil/spieler/429311"
+},
+{
+"squadra": "Floriana",
+"numero": 22,
+"giocatore": "Tomislav Gudelj",
+"posizione": "Centre-Forward",
+"nascita": "1998-05-01",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/tomislav-gudelj/profil/spieler/400991"
+},
+{
+"squadra": "Floriana",
+"numero": 90,
+"giocatore": "Stephen Odey",
+"posizione": "Centre-Forward",
+"nascita": "1998-01-15",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/stephen-odey/profil/spieler/491890"
+},
+{
+"squadra": "Floriana",
+"numero": 19,
+"giocatore": "Mustapha Jah",
+"posizione": "Centre-Forward",
+"nascita": "2004-01-27",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/mustapha-jah/profil/spieler/863846"
+},
+{
+"squadra": "Gzira United",
+"numero": 33,
+"giocatore": "Edoardo Colombo",
+"posizione": "Goalkeeper",
+"nascita": "2001-01-24",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/edoardo-colombo/profil/spieler/463559"
+},
+{
+"squadra": "Gzira United",
+"numero": 1,
+"giocatore": "Karl Sargent",
+"posizione": "Goalkeeper",
+"nascita": "2004-12-24",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/karl-sargent/profil/spieler/1007975"
+},
+{
+"squadra": "Gzira United",
+"numero": 3,
+"giocatore": "Gabriel Mentz",
+"posizione": "Centre-Back",
+"nascita": "1998-08-11",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/gabriel-mentz/profil/spieler/699249"
+},
+{
+"squadra": "Gzira United",
+"numero": 5,
+"giocatore": "Deacon Abela",
+"posizione": "Centre-Back",
+"nascita": "2004-09-23",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/deacon-abela/profil/spieler/922507"
+},
+{
+"squadra": "Gzira United",
+"numero": 13,
+"giocatore": "João Teixeira",
+"posizione": "Centre-Back",
+"nascita": "1997-07-03",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/joao-teixeira/profil/spieler/1127253"
+},
+{
+"squadra": "Gzira United",
+"numero": 22,
+"giocatore": "Marc Van de Bovenkamp",
+"posizione": "Centre-Back",
+"nascita": "1998-08-13",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/marc-van-de-bovenkamp/profil/spieler/1073763"
+},
+{
+"squadra": "Gzira United",
+"numero": 4,
+"giocatore": "Nathan Joyce",
+"posizione": "Centre-Back",
+"nascita": "2007-01-25",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/nathan-joyce/profil/spieler/1027046"
+},
+{
+"squadra": "Gzira United",
+"numero": 27,
+"giocatore": "Filipe Maio",
+"posizione": "Left-Back",
+"nascita": "1999-01-06",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/filipe-maio/profil/spieler/613640"
+},
+{
+"squadra": "Gzira United",
+"numero": 2,
+"giocatore": "Albion Pllana",
+"posizione": "Right-Back",
+"nascita": "2000-08-20",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/albion-pllana/profil/spieler/624806"
+},
+{
+"squadra": "Gzira United",
+"numero": 14,
+"giocatore": "Daylen Trakosopoulos",
+"posizione": "Right-Back",
+"nascita": "2006-08-07",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/daylen-trakosopoulos/profil/spieler/1260759"
+},
+{
+"squadra": "Gzira United",
+"numero": 44,
+"giocatore": "Saldanha",
+"posizione": "Midfielder",
+"nascita": "2001-03-19",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/saldanha/profil/spieler/479634"
+},
+{
+"squadra": "Gzira United",
+"numero": 30,
+"giocatore": "David Xuereb",
+"posizione": "Midfielder",
+"nascita": "1998-03-30",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/david-xuereb/profil/spieler/344101"
+},
+{
+"squadra": "Gzira United",
+"numero": 17,
+"giocatore": "Antiago De Flavia",
+"posizione": "Midfielder",
+"nascita": "2006-07-12",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/antiago-de-flavia/profil/spieler/1072240"
+},
+{
+"squadra": "Gzira United",
+"numero": 6,
+"giocatore": "Andy Borg",
+"posizione": "Central Midfield",
+"nascita": "2004-05-27",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/andy-borg/profil/spieler/1022611"
+},
+{
+"squadra": "Gzira United",
+"numero": 11,
+"giocatore": "Dejan Farrugia",
+"posizione": "Central Midfield",
+"nascita": "2007-06-18",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/dejan-farrugia/profil/spieler/1108662"
+},
+{
+"squadra": "Gzira United",
+"numero": 16,
+"giocatore": "Kianz Froese",
+"posizione": "Attacking Midfield",
+"nascita": "1996-04-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/kianz-froese/profil/spieler/294701"
+},
+{
+"squadra": "Gzira United",
+"numero": 32,
+"giocatore": "Jonathan Farías",
+"posizione": "Attacking Midfield",
+"nascita": "1998-05-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jonathan-farias/profil/spieler/514928"
+},
+{
+"squadra": "Gzira United",
+"numero": 8,
+"giocatore": "Brooklyn Borg",
+"posizione": "Left Winger",
+"nascita": "2004-01-08",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/brooklyn-borg/profil/spieler/716745"
+},
+{
+"squadra": "Gzira United",
+"numero": 7,
+"giocatore": "Luisinho",
+"posizione": "Right Winger",
+"nascita": "2001-06-18",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/luisinho/profil/spieler/1022343"
+},
+{
+"squadra": "Gzira United",
+"numero": null,
+"giocatore": "Trustin van 't Loo",
+"posizione": "Right Winger",
+"nascita": "2004-05-25",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/trustin-van-t-loo/profil/spieler/703820"
+},
+{
+"squadra": "Gzira United",
+"numero": 9,
+"giocatore": "André",
+"posizione": "Centre-Forward",
+"nascita": "1995-11-07",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/andre/profil/spieler/731513"
+},
+{
+"squadra": "Gzira United",
+"numero": null,
+"giocatore": "Yuri",
+"posizione": "Centre-Forward",
+"nascita": "1991-09-11",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/yuri/profil/spieler/288017"
+},
+{
+"squadra": "Gzira United",
+"numero": 10,
+"giocatore": "Maxuell Samurai",
+"posizione": "Centre-Forward",
+"nascita": "1991-09-30",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/maxuell-samurai/profil/spieler/211984"
+},
+{
+"squadra": "Gzira United",
+"numero": 45,
+"giocatore": "Ange Fofana",
+"posizione": "Centre-Forward",
+"nascita": "2000-05-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ange-fofana/profil/spieler/1196681"
+},
+{
+"squadra": "Gzira United",
+"numero": 23,
+"giocatore": "Dinis Djadjo",
+"posizione": "Centre-Forward",
+"nascita": "2002-07-12",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/dinis-djadjo/profil/spieler/1066263"
+},
+{
+"squadra": "Gzira United",
+"numero": 15,
+"giocatore": "Justin Pena Serna",
+"posizione": "Striker",
+"nascita": "2009-02-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/justin-pena-serna/profil/spieler/1372943"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 1,
+"giocatore": "Gabriele Marchegiani",
+"posizione": "Goalkeeper",
+"nascita": "1996-06-03",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/gabriele-marchegiani/profil/spieler/250937"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 16,
+"giocatore": "Hugo Sacco",
+"posizione": "Goalkeeper",
+"nascita": "2004-01-12",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/hugo-sacco/profil/spieler/960628"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 22,
+"giocatore": "Matthias Debono",
+"posizione": "Goalkeeper",
+"nascita": "2002-02-11",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/matthias-debono/profil/spieler/568711"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 98,
+"giocatore": "Célio",
+"posizione": "Goalkeeper",
+"nascita": "1998-01-25",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/celio/profil/spieler/873597"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 14,
+"giocatore": "Essien Borg",
+"posizione": "Defender",
+"nascita": "2006-06-13",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/essien-borg/profil/spieler/1510225"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 5,
+"giocatore": "Sven Xerri",
+"posizione": "Centre-Back",
+"nascita": "2005-02-10",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/sven-xerri/profil/spieler/863078"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 91,
+"giocatore": "Emerson",
+"posizione": "Centre-Back",
+"nascita": "1991-02-24",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/emerson/profil/spieler/169049"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": null,
+"giocatore": "Tobias Bjørnstad",
+"posizione": "Left-Back",
+"nascita": "2002-04-20",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/tobias-bjornstad/profil/spieler/945094"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 13,
+"giocatore": "Vincenzo Polito",
+"posizione": "Right-Back",
+"nascita": "1999-03-14",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/vincenzo-polito/profil/spieler/462223"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 2,
+"giocatore": "Rafael Compri",
+"posizione": "Right-Back",
+"nascita": "1995-11-17",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/rafael-compri/profil/spieler/1366690"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 6,
+"giocatore": "Matthew Guillaumier",
+"posizione": "Defensive Midfield",
+"nascita": "1998-04-09",
+"valore": 450000.0,
+"profilo": "https://www.transfermarkt.com/matthew-guillaumier/profil/spieler/309472"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 27,
+"giocatore": "Ognjen Bjelicic",
+"posizione": "Defensive Midfield",
+"nascita": "1997-07-29",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/ognjen-bjelicic/profil/spieler/274326"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 55,
+"giocatore": "Kean Scicluna",
+"posizione": "Defensive Midfield",
+"nascita": "2006-09-12",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/kean-scicluna/profil/spieler/998560"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 18,
+"giocatore": "Jack Ipalibo",
+"posizione": "Defensive Midfield",
+"nascita": "1998-04-06",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jack-ipalibo/profil/spieler/527967"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 8,
+"giocatore": "Jake Grech",
+"posizione": "Central Midfield",
+"nascita": "1997-11-18",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/jake-grech/profil/spieler/273689"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 7,
+"giocatore": "Shaisen Attard",
+"posizione": "Central Midfield",
+"nascita": "2004-10-29",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/shaisen-attard/profil/spieler/903185"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 47,
+"giocatore": "Gonzalo Virano",
+"posizione": "Central Midfield",
+"nascita": "1999-07-22",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/gonzalo-virano/profil/spieler/537427"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": null,
+"giocatore": "Christopher Galea",
+"posizione": "Central Midfield",
+"nascita": "2001-04-04",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/christopher-galea/profil/spieler/580483"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 94,
+"giocatore": "Ryan Camenzuli",
+"posizione": "Left Midfield",
+"nascita": "1994-09-08",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/ryan-camenzuli/profil/spieler/191723"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 88,
+"giocatore": "Ante Coric",
+"posizione": "Attacking Midfield",
+"nascita": "1997-04-14",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/ante-coric/profil/spieler/96630"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 21,
+"giocatore": "Daniel Letherby",
+"posizione": "Attacking Midfield",
+"nascita": "2004-08-21",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/daniel-letherby/profil/spieler/1126966"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 77,
+"giocatore": "Marcelo",
+"posizione": "Attacking Midfield",
+"nascita": "2003-06-10",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/marcelo/profil/spieler/1095659"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 10,
+"giocatore": "Villela",
+"posizione": "Centre-Forward",
+"nascita": "1998-07-27",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/villela/profil/spieler/1062092"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 9,
+"giocatore": "Damir Céter",
+"posizione": "Centre-Forward",
+"nascita": "1997-11-02",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/damir-ceter/profil/spieler/460898"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 70,
+"giocatore": "Saliou Thioune",
+"posizione": "Centre-Forward",
+"nascita": "2004-02-07",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/saliou-thioune/profil/spieler/707421"
+},
+{
+"squadra": "Hamrun Spartans",
+"numero": 29,
+"giocatore": "Marcello Trotta",
+"posizione": "Centre-Forward",
+"nascita": "1992-09-29",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/marcello-trotta/profil/spieler/129505"
+},
+{
+"squadra": "Hibernians",
+"numero": 45,
+"giocatore": "Matteo Cardinali",
+"posizione": "Goalkeeper",
+"nascita": "2001-06-28",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/matteo-cardinali/profil/spieler/421764"
+},
+{
+"squadra": "Hibernians",
+"numero": 1,
+"giocatore": "Pablo Sánchez",
+"posizione": "Goalkeeper",
+"nascita": "1995-10-20",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/pablo-sanchez/profil/spieler/328842"
+},
+{
+"squadra": "Hibernians",
+"numero": 5,
+"giocatore": "Kurt Shaw",
+"posizione": "Centre-Back",
+"nascita": "1999-04-01",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/kurt-shaw/profil/spieler/411964"
+},
+{
+"squadra": "Hibernians",
+"numero": 15,
+"giocatore": "Olivier N'Zi",
+"posizione": "Centre-Back",
+"nascita": "2000-12-20",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/olivier-nzi/profil/spieler/650339"
+},
+{
+"squadra": "Hibernians",
+"numero": 23,
+"giocatore": "Matthew Ellul",
+"posizione": "Centre-Back",
+"nascita": "2002-05-23",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/matthew-ellul/profil/spieler/568713"
+},
+{
+"squadra": "Hibernians",
+"numero": 3,
+"giocatore": "Moritz Römling",
+"posizione": "Left-Back",
+"nascita": "2001-04-30",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/moritz-romling/profil/spieler/452222"
+},
+{
+"squadra": "Hibernians",
+"numero": 22,
+"giocatore": "Duane Bonnici",
+"posizione": "Left-Back",
+"nascita": "1995-10-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/duane-bonnici/profil/spieler/292057"
+},
+{
+"squadra": "Hibernians",
+"numero": 24,
+"giocatore": "Leandro Lacunza",
+"posizione": "Right-Back",
+"nascita": "1997-07-24",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/leandro-lacunza/profil/spieler/441381"
+},
+{
+"squadra": "Hibernians",
+"numero": 14,
+"giocatore": "Dexter Xuereb",
+"posizione": "Right-Back",
+"nascita": "1997-09-21",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/dexter-xuereb/profil/spieler/353568"
+},
+{
+"squadra": "Hibernians",
+"numero": 6,
+"giocatore": "Fabian Jankovic",
+"posizione": "Defensive Midfield",
+"nascita": "2005-01-12",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/fabian-jankovic/profil/spieler/724047"
+},
+{
+"squadra": "Hibernians",
+"numero": 11,
+"giocatore": "Bjorn Kristensen",
+"posizione": "Defensive Midfield",
+"nascita": "1993-04-05",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/bjorn-kristensen/profil/spieler/198716"
+},
+{
+"squadra": "Hibernians",
+"numero": 88,
+"giocatore": "Khevin Fraga",
+"posizione": "Defensive Midfield",
+"nascita": "1997-06-03",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/khevin-fraga/profil/spieler/636667"
+},
+{
+"squadra": "Hibernians",
+"numero": 16,
+"giocatore": "Aiden Zammit",
+"posizione": "Midfielder",
+"nascita": "2006-08-02",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/aiden-zammit/profil/spieler/998610"
+},
+{
+"squadra": "Hibernians",
+"numero": 8,
+"giocatore": "Jamie Wähling",
+"posizione": "Central Midfield",
+"nascita": "2006-08-06",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/jamie-wahling/profil/spieler/923592"
+},
+{
+"squadra": "Hibernians",
+"numero": 21,
+"giocatore": "Nathan Agius",
+"posizione": "Left Midfield",
+"nascita": "2003-11-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/nathan-agius/profil/spieler/654706"
+},
+{
+"squadra": "Hibernians",
+"numero": 4,
+"giocatore": "Silas Alfred",
+"posizione": "Attacking Midfield",
+"nascita": "2005-02-18",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/silas-alfred/profil/spieler/867883"
+},
+{
+"squadra": "Hibernians",
+"numero": 47,
+"giocatore": "Mouad El Fanis",
+"posizione": "Attacking Midfield",
+"nascita": "2004-01-01",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/mouad-el-fanis/profil/spieler/727091"
+},
+{
+"squadra": "Hibernians",
+"numero": 10,
+"giocatore": "Jurgen Degabriele",
+"posizione": "Left Winger",
+"nascita": "1996-10-10",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/jurgen-degabriele/profil/spieler/290655"
+},
+{
+"squadra": "Hibernians",
+"numero": 77,
+"giocatore": "Boris Druga",
+"posizione": "Left Winger",
+"nascita": "2002-03-25",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/boris-druga/profil/spieler/708651"
+},
+{
+"squadra": "Hibernians",
+"numero": 18,
+"giocatore": "Ryder Matos",
+"posizione": "Left Winger",
+"nascita": "1993-02-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/ryder-matos/profil/spieler/62713"
+},
+{
+"squadra": "Hibernians",
+"numero": 7,
+"giocatore": "Joseph Mbong",
+"posizione": "Right Winger",
+"nascita": "1997-07-15",
+"valore": 450000.0,
+"profilo": "https://www.transfermarkt.com/joseph-mbong/profil/spieler/324380"
+},
+{
+"squadra": "Hibernians",
+"numero": 17,
+"giocatore": "Isaiah Chukunyere",
+"posizione": "Right Winger",
+"nascita": "2005-04-28",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/isaiah-chukunyere/profil/spieler/942693"
+},
+{
+"squadra": "Hibernians",
+"numero": 34,
+"giocatore": "Alex Sobczyk",
+"posizione": "Centre-Forward",
+"nascita": "1997-05-20",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/alex-sobczyk/profil/spieler/287191"
+},
+{
+"squadra": "Hibernians",
+"numero": 9,
+"giocatore": "Joy-Slayd Mickels",
+"posizione": "Centre-Forward",
+"nascita": "1994-03-29",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/joy-slayd-mickels/profil/spieler/152635"
+},
+{
+"squadra": "Hibernians",
+"numero": 19,
+"giocatore": "Lyon Abela",
+"posizione": "Striker",
+"nascita": "2007-12-09",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/lyon-abela/profil/spieler/1364731"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 22,
+"giocatore": "Christoffer Mafoumbi",
+"posizione": "Goalkeeper",
+"nascita": "1994-03-03",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/christoffer-mafoumbi/profil/spieler/247594"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 1,
+"giocatore": "Andrea Cassar",
+"posizione": "Goalkeeper",
+"nascita": "1992-12-19",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/andrea-cassar/profil/spieler/206638"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 1,
+"giocatore": "Matthew Calleja Cremona",
+"posizione": "Goalkeeper",
+"nascita": "1994-09-14",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/matthew-calleja-cremona/profil/spieler/308578"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 4,
+"giocatore": "Oualid El Hasni",
+"posizione": "Centre-Back",
+"nascita": "1993-08-09",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/oualid-el-hasni/profil/spieler/125023"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 3,
+"giocatore": "Weder Silva",
+"posizione": "Centre-Back",
+"nascita": "1992-07-07",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/weder-silva/profil/spieler/935990"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 5,
+"giocatore": "Enrico Pepe",
+"posizione": "Centre-Back",
+"nascita": "1989-11-12",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/enrico-pepe/profil/spieler/98853"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 2,
+"giocatore": "Oleksiy Bykov",
+"posizione": "Centre-Back",
+"nascita": "1998-03-29",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/oleksiy-bykov/profil/spieler/396395"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 27,
+"giocatore": "Leandro Aguirre",
+"posizione": "Left-Back",
+"nascita": "1989-02-08",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/leandro-aguirre/profil/spieler/110283"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 20,
+"giocatore": "Matías García",
+"posizione": "Defensive Midfield",
+"nascita": "1996-07-22",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/matias-garcia/profil/spieler/355903"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 25,
+"giocatore": "Joseph Minala",
+"posizione": "Defensive Midfield",
+"nascita": "1996-08-24",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/joseph-minala/profil/spieler/289087"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 23,
+"giocatore": "Tristan Caruana",
+"posizione": "Defensive Midfield",
+"nascita": "1991-09-15",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/tristan-caruana/profil/spieler/78516"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": null,
+"giocatore": "Matthias Mallia",
+"posizione": "Midfielder",
+"nascita": "2005-03-30",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/matthias-mallia/profil/spieler/1365481"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 6,
+"giocatore": "Nicky Muscat",
+"posizione": "Central Midfield",
+"nascita": "1996-07-13",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/nicky-muscat/profil/spieler/372577"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 33,
+"giocatore": "Domantas Šimkus",
+"posizione": "Central Midfield",
+"nascita": "1996-02-10",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/domantas-simkus/profil/spieler/214264"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 24,
+"giocatore": "Lucas Caruana",
+"posizione": "Central Midfield",
+"nascita": "2005-09-24",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/lucas-caruana/profil/spieler/942707"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 8,
+"giocatore": "Ulises Arias",
+"posizione": "Attacking Midfield",
+"nascita": "1996-08-05",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/ulises-arias/profil/spieler/644758"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 7,
+"giocatore": "Isaac Christie-Davies",
+"posizione": "Attacking Midfield",
+"nascita": "1997-10-18",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/isaac-christie-davies/profil/spieler/264660"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 28,
+"giocatore": "Redon Mihana",
+"posizione": "Left Winger",
+"nascita": "1999-06-28",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/redon-mihana/profil/spieler/676618"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 11,
+"giocatore": "Juan Corbalan",
+"posizione": "Right Winger",
+"nascita": "1997-03-03",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/juan-corbalan/profil/spieler/260097"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 10,
+"giocatore": "Dodo",
+"posizione": "Right Winger",
+"nascita": "1990-12-06",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/dodo/profil/spieler/699240"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 9,
+"giocatore": "Rasmus Lindén",
+"posizione": "Centre-Forward",
+"nascita": "2004-04-10",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/rasmus-linden/profil/spieler/885875"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 17,
+"giocatore": "Semir Smajlagic",
+"posizione": "Centre-Forward",
+"nascita": "1998-09-18",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/semir-smajlagic/profil/spieler/396661"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 14,
+"giocatore": "Ensell Attard",
+"posizione": "Striker",
+"nascita": "2005-08-18",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/ensell-attard/profil/spieler/942699"
+},
+{
+"squadra": "Marsaxlokk",
+"numero": 97,
+"giocatore": "Matheus Silva",
+"posizione": "Centre-Forward",
+"nascita": "1997-06-18",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/matheus-silva/profil/spieler/384560"
+},
+{
+"squadra": "Mosta",
+"numero": 22,
+"giocatore": "Akpan Udoh",
+"posizione": "Goalkeeper",
+"nascita": "1999-07-18",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/akpan-udoh/profil/spieler/401915"
+},
+{
+"squadra": "Mosta",
+"numero": 99,
+"giocatore": "Jayden Farrugia",
+"posizione": "Goalkeeper",
+"nascita": "2008-05-03",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jayden-farrugia/profil/spieler/1061230"
+},
+{
+"squadra": "Mosta",
+"numero": 29,
+"giocatore": "Charles Oderinde",
+"posizione": "Defender",
+"nascita": "2008-01-03",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/charles-oderinde/profil/spieler/1508881"
+},
+{
+"squadra": "Mosta",
+"numero": 9,
+"giocatore": "Peter Ohaka",
+"posizione": "Defender",
+"nascita": "2006-09-04",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/peter-ohaka/profil/spieler/998554"
+},
+{
+"squadra": "Mosta",
+"numero": 20,
+"giocatore": "Prince Afriyie",
+"posizione": "Centre-Back",
+"nascita": "2006-01-01",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/prince-afriyie/profil/spieler/1247029"
+},
+{
+"squadra": "Mosta",
+"numero": 4,
+"giocatore": "Emmanuel Ugwu",
+"posizione": "Centre-Back",
+"nascita": "2004-05-01",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/emmanuel-ugwu/profil/spieler/1105024"
+},
+{
+"squadra": "Mosta",
+"numero": 5,
+"giocatore": "Sasha Cachia",
+"posizione": "Centre-Back",
+"nascita": "2004-05-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/sasha-cachia/profil/spieler/903217"
+},
+{
+"squadra": "Mosta",
+"numero": 11,
+"giocatore": "Kurt Zammit",
+"posizione": "Left-Back",
+"nascita": "1996-02-26",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/kurt-zammit/profil/spieler/251490"
+},
+{
+"squadra": "Mosta",
+"numero": 93,
+"giocatore": "Thiaguinho",
+"posizione": "Left-Back",
+"nascita": "1993-05-14",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/thiaguinho/profil/spieler/435220"
+},
+{
+"squadra": "Mosta",
+"numero": 2,
+"giocatore": "Lydon Seychell",
+"posizione": "Right-Back",
+"nascita": "2007-03-17",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/lydon-seychell/profil/spieler/1026946"
+},
+{
+"squadra": "Mosta",
+"numero": 8,
+"giocatore": "Chukwuemeka Eke",
+"posizione": "Defensive Midfield",
+"nascita": "2005-05-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/chukwuemeka-eke/profil/spieler/1236145"
+},
+{
+"squadra": "Mosta",
+"numero": null,
+"giocatore": "Luke Urpani",
+"posizione": "Midfielder",
+"nascita": "2008-02-29",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/luke-urpani/profil/spieler/1463624"
+},
+{
+"squadra": "Mosta",
+"numero": null,
+"giocatore": "Tyron Zammit",
+"posizione": "Midfielder",
+"nascita": "2006-09-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/tyron-zammit/profil/spieler/1538084"
+},
+{
+"squadra": "Mosta",
+"numero": 6,
+"giocatore": "Neil Frendo",
+"posizione": "Central Midfield",
+"nascita": "1999-01-04",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/neil-frendo/profil/spieler/411969"
+},
+{
+"squadra": "Mosta",
+"numero": null,
+"giocatore": "Hogan Ukpa",
+"posizione": "Central Midfield",
+"nascita": "2001-09-28",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/hogan-ukpa/profil/spieler/794354"
+},
+{
+"squadra": "Mosta",
+"numero": 10,
+"giocatore": "Giancarlo",
+"posizione": "Attacking Midfield",
+"nascita": "1999-12-16",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/giancarlo/profil/spieler/798451"
+},
+{
+"squadra": "Mosta",
+"numero": 7,
+"giocatore": "Nevin Portelli",
+"posizione": "Attacking Midfield",
+"nascita": "1999-09-16",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/nevin-portelli/profil/spieler/635695"
+},
+{
+"squadra": "Mosta",
+"numero": 66,
+"giocatore": "Geoffrey Acheampong",
+"posizione": "Attacking Midfield",
+"nascita": "1997-01-28",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/geoffrey-acheampong/profil/spieler/451848"
+},
+{
+"squadra": "Mosta",
+"numero": 96,
+"giocatore": "Wanderson Gotinha",
+"posizione": "Attacking Midfield",
+"nascita": "1996-08-27",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/wanderson-gotinha/profil/spieler/870958"
+},
+{
+"squadra": "Mosta",
+"numero": 14,
+"giocatore": "Ernest Agyiri",
+"posizione": "Right Winger",
+"nascita": "1998-03-06",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/ernest-agyiri/profil/spieler/332326"
+},
+{
+"squadra": "Mosta",
+"numero": 42,
+"giocatore": "Foguete",
+"posizione": "Right Winger",
+"nascita": "1995-03-28",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/foguete/profil/spieler/978092"
+},
+{
+"squadra": "Mosta",
+"numero": 30,
+"giocatore": "Nathan Cross",
+"posizione": "Centre-Forward",
+"nascita": "2004-09-01",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/nathan-cross/profil/spieler/903184"
+},
+{
+"squadra": "Mosta",
+"numero": 13,
+"giocatore": "Ebere Eugene",
+"posizione": "Centre-Forward",
+"nascita": "2005-05-01",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ebere-eugene/profil/spieler/1322907"
+},
+{
+"squadra": "Mosta",
+"numero": 26,
+"giocatore": "Oscar Ezejiofor",
+"posizione": "Centre-Forward",
+"nascita": "2006-01-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/oscar-ezejiofor/profil/spieler/1457953"
+},
+{
+"squadra": "Mosta",
+"numero": 31,
+"giocatore": "Emmanuel Chukwuemeka",
+"posizione": "Striker",
+"nascita": "2008-01-02",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/emmanuel-chukwuemeka/profil/spieler/1510780"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 44,
+"giocatore": "Emeka Kelvin Agu",
+"posizione": "Goalkeeper",
+"nascita": "2004-07-25",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/emeka-kelvin-agu/profil/spieler/1122558"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 1,
+"giocatore": "Henry Bonello",
+"posizione": "Goalkeeper",
+"nascita": "1988-10-13",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/henry-bonello/profil/spieler/125033"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": null,
+"giocatore": "Bradley Scalpello",
+"posizione": "Goalkeeper",
+"nascita": "2002-09-01",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/bradley-scalpello/profil/spieler/988786"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 31,
+"giocatore": "Fabian Lauri",
+"posizione": "Goalkeeper",
+"nascita": "2006-06-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/fabian-lauri/profil/spieler/1326928"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 2,
+"giocatore": "Jean Borg",
+"posizione": "Centre-Back",
+"nascita": "1998-01-08",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/jean-borg/profil/spieler/324369"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 4,
+"giocatore": "Diego Cámara",
+"posizione": "Centre-Back",
+"nascita": "1998-07-01",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/diego-camara/profil/spieler/717913"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 15,
+"giocatore": "Gustavo Alcino",
+"posizione": "Centre-Back",
+"nascita": "1997-11-18",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/gustavo-alcino/profil/spieler/561457"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 28,
+"giocatore": "Vlatko Drobarov",
+"posizione": "Centre-Back",
+"nascita": "1992-11-02",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/vlatko-drobarov/profil/spieler/165468"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 3,
+"giocatore": "Nikolai Micallef",
+"posizione": "Centre-Back",
+"nascita": "2003-08-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/nikolai-micallef/profil/spieler/654703"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 7,
+"giocatore": "Adam Magri Overend",
+"posizione": "Right-Back",
+"nascita": "2000-05-03",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/adam-magri-overend/profil/spieler/564167"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": null,
+"giocatore": "Christ Kouadio",
+"posizione": "Right-Back",
+"nascita": "2000-12-23",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/christ-kouadio/profil/spieler/481178"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 40,
+"giocatore": "Robin Polley",
+"posizione": "Right-Back",
+"nascita": "1998-12-28",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/robin-polley/profil/spieler/438689"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 8,
+"giocatore": "Matteo Lorenzi",
+"posizione": "Defensive Midfield",
+"nascita": "2005-03-23",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/matteo-lorenzi/profil/spieler/1294119"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 10,
+"giocatore": "Teddy Teuma",
+"posizione": "Central Midfield",
+"nascita": "1993-09-30",
+"valore": 600000.0,
+"profilo": "https://www.transfermarkt.com/teddy-teuma/profil/spieler/409153"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 70,
+"giocatore": "Stephen Pisani",
+"posizione": "Central Midfield",
+"nascita": "1992-08-07",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/stephen-pisani/profil/spieler/198738"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 29,
+"giocatore": "Ionuț Cojocaru",
+"posizione": "Left Winger",
+"nascita": "2003-07-28",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/ionut-cojocaru/profil/spieler/901511"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 11,
+"giocatore": "Brian Gambarte",
+"posizione": "Left Winger",
+"nascita": "1999-03-15",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/brian-gambarte/profil/spieler/565747"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 30,
+"giocatore": "Wale Musa Alli",
+"posizione": "Left Winger",
+"nascita": "2000-12-31",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/wale-musa-alli/profil/spieler/655691"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 17,
+"giocatore": "Anthony Limbombe",
+"posizione": "Left Winger",
+"nascita": "1994-07-15",
+"valore": 225000.0,
+"profilo": "https://www.transfermarkt.com/anthony-limbombe/profil/spieler/140803"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 77,
+"giocatore": "Mohamed Awad",
+"posizione": "Right Winger",
+"nascita": "1994-05-07",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/mohamed-awad/profil/spieler/205506"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 23,
+"giocatore": "Alexander Satariano",
+"posizione": "Centre-Forward",
+"nascita": "2001-10-25",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/alexander-satariano/profil/spieler/491026"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 9,
+"giocatore": "Nigel Robertha",
+"posizione": "Centre-Forward",
+"nascita": "1998-02-13",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/nigel-robertha/profil/spieler/315280"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": 19,
+"giocatore": "Nikolaos Karelis",
+"posizione": "Centre-Forward",
+"nascita": "1992-02-24",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/nikolaos-karelis/profil/spieler/63487"
+},
+{
+"squadra": "Sliema Wanderers",
+"numero": null,
+"giocatore": "Kyrian Nwoko",
+"posizione": "Centre-Forward",
+"nascita": "1997-07-04",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/kyrian-nwoko/profil/spieler/309353"
+},
+{
+"squadra": "Valletta",
+"numero": 90,
+"giocatore": "Adilson Maringá",
+"posizione": "Goalkeeper",
+"nascita": "1990-08-22",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/adilson-maringa/profil/spieler/587179"
+},
+{
+"squadra": "Valletta",
+"numero": 1,
+"giocatore": "Julani Archibald",
+"posizione": "Goalkeeper",
+"nascita": "1991-05-18",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/julani-archibald/profil/spieler/222911"
+},
+{
+"squadra": "Valletta",
+"numero": 13,
+"giocatore": "Liam Frendo",
+"posizione": "Goalkeeper",
+"nascita": "2006-03-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/liam-frendo/profil/spieler/1261686"
+},
+{
+"squadra": "Valletta",
+"numero": 55,
+"giocatore": "Sava Radic",
+"posizione": "Centre-Back",
+"nascita": "1998-03-04",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/sava-radic/profil/spieler/343955"
+},
+{
+"squadra": "Valletta",
+"numero": 33,
+"giocatore": "Emmanuel Mbende",
+"posizione": "Centre-Back",
+"nascita": "1996-03-03",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/emmanuel-mbende/profil/spieler/196646"
+},
+{
+"squadra": "Valletta",
+"numero": 4,
+"giocatore": "Ermin Bicakcic",
+"posizione": "Centre-Back",
+"nascita": "1990-01-24",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/ermin-bicakcic/profil/spieler/51676"
+},
+{
+"squadra": "Valletta",
+"numero": 3,
+"giocatore": "Matthias Ellul",
+"posizione": "Left-Back",
+"nascita": "2004-12-03",
+"valore": 450000.0,
+"profilo": "https://www.transfermarkt.com/matthias-ellul/profil/spieler/981086"
+},
+{
+"squadra": "Valletta",
+"numero": 94,
+"giocatore": "Manuel Morello",
+"posizione": "Left-Back",
+"nascita": "1994-10-20",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/manuel-morello/profil/spieler/571208"
+},
+{
+"squadra": "Valletta",
+"numero": 11,
+"giocatore": "Jake Azzopardi",
+"posizione": "Defensive Midfield",
+"nascita": "2006-02-13",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/jake-azzopardi/profil/spieler/998609"
+},
+{
+"squadra": "Valletta",
+"numero": 21,
+"giocatore": "Roko Prsa",
+"posizione": "Defensive Midfield",
+"nascita": "1996-02-16",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/roko-prsa/profil/spieler/226089"
+},
+{
+"squadra": "Valletta",
+"numero": 42,
+"giocatore": "Mohamad Sylla",
+"posizione": "Defensive Midfield",
+"nascita": "1993-12-01",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/mohamad-sylla/profil/spieler/526790"
+},
+{
+"squadra": "Valletta",
+"numero": 10,
+"giocatore": "Brandon Paiber",
+"posizione": "Central Midfield",
+"nascita": "1995-06-05",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/brandon-paiber/profil/spieler/482776"
+},
+{
+"squadra": "Valletta",
+"numero": 23,
+"giocatore": "Petar Sekulovic",
+"posizione": "Central Midfield",
+"nascita": "1998-08-14",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/petar-sekulovic/profil/spieler/468115"
+},
+{
+"squadra": "Valletta",
+"numero": 44,
+"giocatore": "Neil Anthony Micallef",
+"posizione": "Central Midfield",
+"nascita": "1998-11-23",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/neil-anthony-micallef/profil/spieler/468947"
+},
+{
+"squadra": "Valletta",
+"numero": 20,
+"giocatore": "Yannick Yankam",
+"posizione": "Attacking Midfield",
+"nascita": "1997-12-12",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/yannick-yankam/profil/spieler/408950"
+},
+{
+"squadra": "Valletta",
+"numero": 80,
+"giocatore": "Keyon Ewurum",
+"posizione": "Attacking Midfield",
+"nascita": "2007-04-20",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/keyon-ewurum/profil/spieler/998556"
+},
+{
+"squadra": "Valletta",
+"numero": 19,
+"giocatore": "Diogo Tavares",
+"posizione": "Right Winger",
+"nascita": "1998-02-19",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/diogo-tavares/profil/spieler/558310"
+},
+{
+"squadra": "Valletta",
+"numero": 77,
+"giocatore": "Thaylor",
+"posizione": "Right Winger",
+"nascita": "1994-02-27",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/thaylor/profil/spieler/279110"
+},
+{
+"squadra": "Valletta",
+"numero": 8,
+"giocatore": "Andrea Zammit",
+"posizione": "Centre-Forward",
+"nascita": "2003-04-05",
+"valore": 450000.0,
+"profilo": "https://www.transfermarkt.com/andrea-zammit/profil/spieler/654673"
+},
+{
+"squadra": "Valletta",
+"numero": 32,
+"giocatore": "Alex Tanque",
+"posizione": "Centre-Forward",
+"nascita": "1994-04-14",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/alex-tanque/profil/spieler/848642"
+},
+{
+"squadra": "Valletta",
+"numero": 9,
+"giocatore": "Bruno Gomes",
+"posizione": "Centre-Forward",
+"nascita": "1996-07-19",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/bruno-gomes/profil/spieler/294576"
+},
+{
+"squadra": "Valletta",
+"numero": 98,
+"giocatore": "Matteo Paolo Grech",
+"posizione": "Centre-Forward",
+"nascita": "2008-02-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/matteo-paolo-grech/profil/spieler/1061250"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 30,
+"giocatore": "Patrik Mohorovic",
+"posizione": "Goalkeeper",
+"nascita": "1999-05-24",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/patrik-mohorovic/profil/spieler/537273"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": null,
+"giocatore": "Leonard Kacaj",
+"posizione": "Goalkeeper",
+"nascita": "2003-06-19",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/leonard-kacaj/profil/spieler/900395"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 1,
+"giocatore": "Leon Seisun",
+"posizione": "Goalkeeper",
+"nascita": "1998-01-11",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/leon-seisun/profil/spieler/1065698"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 18,
+"giocatore": "Zven Polidano",
+"posizione": "Defender",
+"nascita": "2006-01-30",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/zven-polidano/profil/spieler/1266985"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 16,
+"giocatore": "Jake Micallef",
+"posizione": "Centre-Back",
+"nascita": "2004-01-12",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/jake-micallef/profil/spieler/372865"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 21,
+"giocatore": "Strahinja Jovancic",
+"posizione": "Centre-Back",
+"nascita": "1998-07-06",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/strahinja-jovancic/profil/spieler/531856"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 4,
+"giocatore": "Shelom Magri",
+"posizione": "Centre-Back",
+"nascita": "2007-03-02",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/shelom-magri/profil/spieler/1027045"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 2,
+"giocatore": "Karlo Brucic",
+"posizione": "Centre-Back",
+"nascita": "1992-04-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/karlo-brucic/profil/spieler/115447"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 32,
+"giocatore": "Tobías Moriceau",
+"posizione": "Left-Back",
+"nascita": "1997-04-09",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/tobias-moriceau/profil/spieler/878337"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 17,
+"giocatore": "Jurgen Pisani",
+"posizione": "Left-Back",
+"nascita": "1992-09-03",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jurgen-pisani/profil/spieler/243176"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 22,
+"giocatore": "Zean Leonardi",
+"posizione": "Right-Back",
+"nascita": "2003-03-05",
+"valore": 350000.0,
+"profilo": "https://www.transfermarkt.com/zean-leonardi/profil/spieler/654702"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 71,
+"giocatore": "Thomas Melillo",
+"posizione": "Midfielder",
+"nascita": "2007-06-27",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/thomas-melillo/profil/spieler/1025827"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 70,
+"giocatore": "Kaiden Fenech",
+"posizione": "Midfielder",
+"nascita": "2005-11-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/kaiden-fenech/profil/spieler/942708"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 8,
+"giocatore": "Charles M'Mombwa",
+"posizione": "Central Midfield",
+"nascita": "1998-03-14",
+"valore": 400000.0,
+"profilo": "https://www.transfermarkt.com/charles-mmombwa/profil/spieler/603866"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 55,
+"giocatore": "Pah Franck Gouhon",
+"posizione": "Central Midfield",
+"nascita": "2007-01-01",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/pah-franck-gouhon/profil/spieler/1511015"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 10,
+"giocatore": "João Mafra",
+"posizione": "Attacking Midfield",
+"nascita": "2001-12-07",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/joao-mafra/profil/spieler/867996"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 15,
+"giocatore": "Milos Jovicic",
+"posizione": "Left Winger",
+"nascita": "2006-01-23",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/milos-jovicic/profil/spieler/1173837"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 77,
+"giocatore": "Aston Ellard",
+"posizione": "Left Winger",
+"nascita": "2006-06-23",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/aston-ellard/profil/spieler/1284369"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 7,
+"giocatore": "Nicolas Lancioni",
+"posizione": "Right Winger",
+"nascita": "1999-04-08",
+"valore": 300000.0,
+"profilo": "https://www.transfermarkt.com/nicolas-lancioni/profil/spieler/1175458"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 33,
+"giocatore": "Alfie Agyeman",
+"posizione": "Right Winger",
+"nascita": "2000-03-15",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/alfie-agyeman/profil/spieler/471938"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 11,
+"giocatore": "Nicholas Agius",
+"posizione": "Second Striker",
+"nascita": "2006-06-22",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/nicholas-agius/profil/spieler/998557"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 29,
+"giocatore": "Vinicius Kanu",
+"posizione": "Centre-Forward",
+"nascita": "2003-04-24",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/vinicius-kanu/profil/spieler/1095621"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": 89,
+"giocatore": "Mario Fontanella",
+"posizione": "Centre-Forward",
+"nascita": "1989-06-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/mario-fontanella/profil/spieler/61517"
+},
+{
+"squadra": "Zabbar St. Patrick",
+"numero": null,
+"giocatore": "Favela",
+"posizione": "Centre-Forward",
+"nascita": "2006-11-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/favela/profil/spieler/1117982"
+}
+]
+}

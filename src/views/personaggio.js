@@ -1,6 +1,6 @@
 import * as S from '../state.js';
 import { esc, icon } from '../ui.js';
-import { PERSONAGGI_URL, PERSONAGGI_ESEMPI } from '../config.js';
+import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
 
 /**
  * «VUOI IL TUO PERSONAGGIO?» (Alex, 01/12). Aperta anche senza account: il
@@ -41,11 +41,12 @@ const TESTO = `
   <p>La tua scelta, il nome, la squadra, il numero di maglia, il profilo Instagram se lo hai dato, data e ora, l'indirizzo IP e il tipo di dispositivo da cui hai inviato, la versione di questo testo e come abbiamo verificato che sei tu, compreso lo screenshot del messaggio di verifica. Lo legge solo chi gestisce l'app. Lo teniamo finché il consenso vale e per 2 anni dopo un ritiro, come prova di cosa avevi scelto.</p>`;
 
 function esempi() {
+  const PERSONAGGI_ESEMPI = esempiPersonaggi((id) => S.playersById.get(id)?.lastName);
   // fino a tre stanno tutti in vista: al centro e senza puntini
   const pochi = PERSONAGGI_ESEMPI.length <= 3;
   return `<div class="pg-giro${pochi ? ' pochi' : ''}" id="pg-giro">
       ${PERSONAGGI_ESEMPI.map((e) => `<figure class="pg-es"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="${esc(e.nome ? `Il personaggio di ${e.nome}` : 'Un personaggio di esempio')}" width="104" height="128" loading="lazy" decoding="async">${e.nome
-    ? `<figcaption>${esc(e.nome)} <span>${esc(e.numero)}</span></figcaption>` : ''}</figure>`).join('')}
+    ? `<figcaption>${esc(e.nome)}${e.numero ? ` <span>${esc(e.numero)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}
     </div>
     ${pochi ? '' : `<div class="pg-punti" aria-hidden="true">${PERSONAGGI_ESEMPI.map((_, i) => `<i${i < 3 ? ' class="on"' : ''}></i>`).join('')}</div>`}`;
 }

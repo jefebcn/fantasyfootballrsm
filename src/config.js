@@ -120,8 +120,9 @@ export const INVITO_PERSONAGGIO = true;
 export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
 export const PERSONAGGI_ESEMPI = [
   { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
-  { file: 'esempi/nanni.webp', nome: 'Nanni', numero: 31 },
-  { file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
+  { id: 'domagnano_9', file: 'esempi/nanni.webp', nome: 'Nanni', numero: 31 },
+  { id: 'domagnano_23', file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
+  { id: 'academy_5', file: 'giocatori/academy_5.webp', nome: 'Ciacci', numero: 26 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -136,6 +137,20 @@ export const PERSONAGGI_ATTIVI = {
   domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
   academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
 };
+/**
+ * Gli esempi da far vedere (banner in Home e pagina #/personaggio): ogni
+ * personaggio LIVE ci entra da solo (Alex, 02/12: «quando viene aggiunto un
+ * personaggio aggiungilo anche nella lista»), dopo quelli col nome e prima
+ * dei disegni senza nome. Meglio scriverlo anche in PERSONAGGI_ESEMPI con id,
+ * nome e numero di maglia: se manca, esce col cognome del listone.
+ */
+export function esempiPersonaggi(cognome = () => '') {
+  const gia = new Set(PERSONAGGI_ESEMPI.map((e) => e.id).filter(Boolean));
+  const nuovi = Object.entries(PERSONAGGI_ATTIVI).filter(([id]) => !gia.has(id))
+    .map(([id, file]) => ({ id, file, nome: cognome(id) || undefined }));
+  const conNome = PERSONAGGI_ESEMPI.filter((e) => e.nome);
+  return [...conNome, ...nuovi, ...PERSONAGGI_ESEMPI.filter((e) => !e.nome)];
+}
 
 /**
  * Chiave PUBBLICA VAPID per le notifiche a telefono chiuso. E' pubblica per

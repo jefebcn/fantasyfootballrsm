@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese (PR #220 unita), ruoli dei giocatori mancanti da testata
+Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese (PR #220 unita), tutti i ruoli dei giocatori (testate + UEFA.com), nessuno fuori rosa
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -40,7 +40,7 @@ Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese (PR #220 unita), ruol
 
 ## Anteprima (1/12): `malta/`, `scripts/costruisci-malta.mjs`
 Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, marchio, sfondo, stemmi; se un pezzo di `src/` cambiato non combacia più, il build si ferma. Prova: `node prove/malta-anteprima.cjs`.
-- Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), 14 ruoli presi da maltafootball.com (convocazioni U17/U19 e articoli sugli acquisti) in `a_mano`, con link e frase in `fonti_a_mano`; **8 restano fuori rosa** da aggiungere più avanti (Alex, 1/12: solo con una testata): Grioli, J. Scerri, K. Pace, Scribano, S. Vassallo, J. Bartolo, Z. Cassar, Abo Assaf, 2-15 minuti a testa. Per 7 di loro il ruolo c'è solo nella rosa di UEFA.com. Ali = A, trequartisti = C (Alex, ok). Trasferiti: `abbina_a_mano` {id MFA: profilo TM} aggancia anche con squadra diversa; vale la squadra dei referti (Yuri → Birzebbuga, Alex).
+- Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), 14 ruoli presi da maltafootball.com (convocazioni U17/U19 e articoli sugli acquisti) in `a_mano`, con link e frase in `fonti_a_mano`; altri 8 (2-15 minuti a testa: Scribano, S. Vassallo, J. Scerri, J. Bartolo, K. Pace, Abo Assaf, Z. Cassar, Grioli) dalle rose di UEFA.com (Alex, 1/12), stessa forma in `fonti_a_mano`; `senza_ruolo` è vuoto. Grioli è incerto (UEFA: centrocampista ai tempi degli Hibernians; un aggregatore lo dà difensore). Ali = A, trequartisti = C (Alex, ok). Trasferiti: `abbina_a_mano` {id MFA: profilo TM} aggancia anche con squadra diversa; vale la squadra dei referti (Yuri → Birzebbuga, Alex).
 - Quotazioni sulla scala di San Marino (5-40, mediana 16): valore di mercato + minuti + gol.
 - **Lega pubblica** «FantaTitano Malta League» già pronta per tutti (`malta/avvio.js`): si entra dalla scheda «Public» senza codice, rosa dal negozio (prezzi = listone, scritti dal build nella tabella `quotazioni` del backend finto). Il backend finto faceva giudice il primo iscritto: ora c'è un profilo staff, chi prova è un giocatore normale, e i referti in lega li scrive il backend finto all'avvio (`costruisci-malta.mjs`, come `caricaReferti`). Per la classifica servono almeno due squadre: nell'anteprima ognuno è da solo sul suo telefono.
 - **Tutto in inglese** (Alex, 1/12: «non deve rimanere nulla in italiano»), in tre modi:

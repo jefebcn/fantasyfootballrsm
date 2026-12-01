@@ -7,7 +7,7 @@ import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
 import { partitaDiOggi } from './gioco.js';
-import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, PERSONAGGI_ESEMPI } from '../config.js';
+import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
 import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
 import { eNotte } from '../sole.js';
@@ -339,10 +339,10 @@ function bannerShop() {
  * (scelto una volta per caricamento: i ridisegni della Home non lo cambiano).
  * Sparisce con «Non gioco» o quando da questo telefono la richiesta e' partita.
  */
-const esempioBanner = Math.floor(Math.random() * PERSONAGGI_ESEMPI.length);
+const esempioBanner = Math.random();
 function invitoPersonaggio() {
   if (!INVITO_PERSONAGGIO || S.store.get().bannerPersonaggio || ricordaPersonaggio()) return '';
-  const e = PERSONAGGI_ESEMPI[esempioBanner];
+  const tutti = esempiPersonaggi(); const e = tutti[Math.floor(esempioBanner * tutti.length)];
   return `<div class="a-card invito-pg">
     <i class="cp-ico pg-mini"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="" width="56" height="64" decoding="async"></i>
     <div class="cp-txt"><b>${t('Vuoi il tuo personaggio?')}</b>

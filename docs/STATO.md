@@ -1,36 +1,36 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-11-30 · temi: provenienza degli iscritti (App Store, app Android o sito), copertine degli highlights Instagram, copertina del lunedì
+Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo foto futsal completo per giocatore, copia offline, prove CI più robuste
 
 ## Dove siamo
-- App online su fantatitano.site e sulle app degli store; versione su main 4.2.408. Migrazioni applicate fino alla 077 (la 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata).
-- 077 (PR #203, unita il 30/11): l'e-mail del nuovo iscritto dice «Arriva da: App Store / App Android / Sito sulla Home / Sito»; pannello admin → scheda Attività → «Da dove arrivano». Gli iscritti prima del 30/11 risultano «non si sa»; le persone vengono contate quando riaprono app o sito.
-- Coda Buffer @fantatitano: 6/10, da lun 30/11 a mer 2/12 (post 14:00 + storia 14:15). Da gio 3/12 si aspettano i referti dell'11ª. Id e titoli in `kit/STATO.md` del kit social.
-- Copertine highlights (8, 1080×1920, senza scritte; futsal col pallone originale del sito futsal) consegnate: Alex le carica lui.
-- Futsal: si apre a tutti da solo il 01/12 alle 8:00 (`futsalPerTutti`), corona del lancio fino al 14/12.
+- App online su fantatitano.site e sulle app degli store; versione su main 4.2.432. Migrazioni su main fino alla 080 (e-mail di benvenuto, da un'altra chat) e futsal-15 (traguardo inviti con la maglietta, applicata il 01/12, PR #213). La 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata.
+- Foto futsal: Alex ha ricaricato su Drive tutto l'archivio Flickr FSGC (13.862 foto + i loro `.json`, per questo Drive ne conta ~27.700). Cartelle e foglio «catalogo-futsal» in `docs/futsal/STATO.md` (PR #219).
+- Catalogo per giocatore (PR #222): 14.647 foto delle giornate 1-12 guardate una per una, 6.877 con giocatori, 203/208 giocatori, 210 foto di squadra → `social/futsal/foto-giocatori.json` e `foto-squadre.json`. Pagina: https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. Copia offline in un file solo (47 MB, va anche senza JavaScript) mandata ad Alex in chat; si rifà con `scripts/foto-futsal/offline.py`.
+- Prove CI: se apt non raggiunge security.ubuntu.com (font di Playwright), Chromium si installa senza dipendenze e le prove partono lo stesso (`.github/workflows/prove.yml`).
 
 ## Aperto / in corso
-- Highlights: se Alex vuole, preparare le 5 storie «INIZIA» (poi REGOLE e LEGHE), una al giorno su Buffer.
+- Buffer: post del poker 6b0d38b3e88bd9210b37bcc0 (5/12) in attesa della decisione di Alex.
+- Premio della classifica generale ancora «in arrivo».
+- Catalogo foto: 66 partite viste dal modello leggero, possibili errori sparsi; se Alex segnala una partita, si rifà con il modello più preciso. Senza foto: Cecchetti (SG, portiere), Pelliccioni (TP, portiere), Guidi (Cosmos), Gatti (Domagnano), M. Zanotti (Libertas).
 - Personaggi: stile da decidere; consenso v2 da far leggere a Elisa.
 - Legale sui premi: 7 domande in `legale/premi-regolamento-bozza.md`.
 - Dopo il lancio futsal: cancellare `.github/workflows/futsal-prova.yml`.
 - Per Alex, dal pannello: password rubate su Supabase Auth; backup fuori da GitHub; seconda chiave Buffer.
 
 ## Prossimo passo consigliato
-- Mar 1/12: verificare che il futsal si apra alle 8 (e la notizia del Pianello).
-- Gio 3/12, coi referti dell'11ª: riempire la coda Buffer da giovedì in poi.
-- Fra qualche giorno: guardare «Da dove arrivano» nel pannello e le e-mail dei nuovi iscritti.
+- Verificare che il futsal sia aperto a tutti (doveva aprirsi da solo il 01/12 alle 8) e poi cancellare `futsal-prova.yml`.
+- Gio 3/12, coi referti: riempire la coda Buffer; per il futsal la routine delle 9:47 prende le foto dal catalogo nuovo.
+- Album Flickr nuovi (13ª in poi): solo le giornate nuove nel catalogo, poi `salva.py` (ricetta in `docs/futsal/RICETTE.md`).
 
 ## Decisioni recenti di Alex ancora valide
-- Social: titoli a due righe «|» per i big match; nomi sulle maglie leggibili nel testa a testa; FantaFutsal solo con il kit futsal, mai viola/lime.
-- Provenienza: basta il pannello admin più la riga nell'e-mail del nuovo iscritto; gli scaricamenti dagli store si guardano in App Store Connect → Analytics e Play Console → Statistiche.
+- Traguardo inviti futsal: la maglietta si mostra («tanto non vale nulla»).
+- Social: titoli a due righe «|» per i big match; FantaFutsal solo con il kit futsal, mai viola/lime.
 - Premi in natura o buoni, mai denaro né sorteggi; niente annunci prima del legale.
 - Instagram: almeno 5 post e 4-5 storie a settimana; mai «fantatitano.site» nelle grafiche.
-- Merge solo dopo il suo «ok merge»; migrazioni sul database solo dopo «Applica».
+- Merge solo dopo il suo «ok merge»; database solo dopo «ok database».
 
 ## Attenzione
-- PR in attesa: gli import automatici alzano `sw.js`/`src/versione.js`. Unire main, tenere la versione di main, rilanciare `bump-sw.py`, e controllare che i moduli nuovi di `src/` siano ancora nel guscio di `sw.js` (con `--theirs` si perdono).
-- L'avviso del nuovo iscritto sta in due posti (077 e `supabase/avviso-nuovi-iscritti.sql`): se lo cambi, cambialo in tutti e due.
+- Main si muove spesso (altre chat, import): prima del merge unire main, rilanciare `bump-sw.py` se la versione coincide, e controllare il guscio di `sw.js`. Il merge via API risponde 405 «Base branch was modified» quando main è cambiato.
+- Da qui non si rilancia un job CI né si avvia un workflow (403): serve una modifica vera, oppure il «Re-run» di Alex.
 - GitHub: solo `gh api` REST (niente `gh pr`). Unire solo con CI verde sull'ultima testa.
-- `delete_trigger` è bloccato: spegnere i controlli con `update_trigger enabled=false`.
-- Commit e push in comandi separati se il controllo dei permessi li blocca insieme.
+- Flickr: senza User-Agent da browser risponde 429. L'artefatto non mostra immagini esterne: miniature a mosaico pubblicate come file.

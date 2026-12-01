@@ -2448,6 +2448,9 @@ button,a,.chip,[data-compra],[data-vendi]{touch-action:manipulation}
 .chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
 .chiedi-push .cp-txt>span,.invito-calc .cp-txt>span{font-size:13px;color:var(--text-muted)}
 .chiedi-push .cp-btn,.invito-calc .cp-btn{display:flex;gap:8px;margin-top:8px}
+.chiedi-push.fs .cp-ico{background:#FF4B2B}
+/* futsal nel browser Android: il consiglio della schermata Home (Alex, 01/12) */
+.chiedi-push .cp-txt>span.cp-home{margin-top:4px;padding:8px 10px;border-radius:10px;background:var(--surface-2,rgba(0,0,0,.05));color:var(--text);font-size:12.5px;line-height:1.4}
 .chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
 /* Classifica a punti: la riga si tocca e porta alla formazione (#/formazione/:id) */
 a.crow{color:inherit;text-decoration:none}

@@ -46,7 +46,8 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:fs-benvenuto', '1'); // il benvenuto ha la sua prova (futsal-benvenuto.cjs)
-    localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'light' }));
+    // la richiesta delle notifiche dopo la squadra ha la sua prova (futsal-notifiche.cjs): qui è già fatta
+    localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'light', pushChiesto: { volte: 2, ultima: 0 } }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
     localStorage.setItem('fcs:futsal', '1'); window.__PROVA_FUTSAL__ = true;
     // l'invito si legge: niente foglio di condivisione, si copia

@@ -79,6 +79,14 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   const b2 = await banda();
   et(/Titano Futsal Open\s*1º su 1/.test(b2) && !(await p.$('[data-entra-pub-home]')), `dentro: la pubblica con la tua posizione, il tasto sparisce (${b2.slice(0, 120)})`);
   await p.screenshot({ path: path.join(USCITA, 'futsal-home-lega.png') });
+  // ogni classifica ha i suoi premi; finché non ci sono, «Premi in arrivo a breve» (Alex, 01/12)
+  for (const [h, nome] of [['#/futsal/classifica/generale', 'generale'], ['#/futsal/coppa', 'coppa'], ['#/futsal/lega/pub-1', 'lega pubblica']]) {
+    await p.evaluate((x) => { location.hash = x; }, h); await w(900);
+    const pr = await p.evaluate(() => document.querySelector('.fs-premi')?.innerText.replace(/\s+/g, ' ') || '');
+    et(/Premi/i.test(pr) && /Premi in arrivo a breve/i.test(pr), `${nome}: la sezione premi (${pr})`);
+    await p.screenshot({ path: path.join(USCITA, `futsal-premi-${nome.replace(' ', '-')}.png`) });
+  }
+  await p.evaluate(() => { location.hash = '#/futsal'; }); await w(900);
   await p.evaluate(() => { const m = document.querySelector('.a-body'); m.scrollTop = 760; }); await w(300);
   await p.screenshot({ path: path.join(USCITA, 'futsal-home-2.png') });
 

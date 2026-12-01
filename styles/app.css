@@ -2976,6 +2976,12 @@ div.fs-slot2{cursor:default}
 .fs-pub .fs-stato>.ic{color:var(--primary);flex:none}
 .fs-premio{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px}
 .fs-premio .ic{color:var(--primary);flex:none}
+.fs-premi{padding:12px 14px;margin-top:10px}
+.fs-premi-top{display:flex;align-items:center;gap:8px;font:800 16px var(--font-display);text-transform:uppercase;letter-spacing:.02em}
+.fs-premi-top .ic{color:var(--primary)}
+.fs-premi p{display:flex;gap:10px;margin:8px 0 0;font-size:14px}
+.fs-premi p b{flex:none;min-width:64px}
+.fs-premi .fs-premi-presto{font-weight:700;color:var(--primary)}
 .fs-invitato{box-shadow:0 0 0 3px var(--primary)}
 #fs-invita{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .fs-stato-lega>span.small{flex:none}

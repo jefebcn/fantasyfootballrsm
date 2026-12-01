@@ -160,7 +160,8 @@ export const personaggio = {
           ctx.toast(eta === 'no' ? 'Per ora il personaggio è solo per i maggiorenni' : 'Manca qualcosa: completa il modulo e spunta le due caselle');
           return;
         }
-        try { navigator.clipboard?.writeText(codice); } catch { /* il codice resta scritto */ }
+        // copia «di cortesia»: se il telefono non la permette, il codice resta scritto a schermo
+        try { navigator.clipboard?.writeText(codice)?.catch(() => {}); } catch { /* idem */ }
         const mio = codice; salva({ codice: mio, nome: dati.nome, inCorso: true });
         S.inviaPersonaggio({ ...dati, codice: mio }).then((r) => {
           if (r.preso) {

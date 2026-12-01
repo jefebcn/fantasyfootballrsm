@@ -15,6 +15,20 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  // Fra il lock di una giornata e il primo referto la scheda dice giustamente
+  // «Nessuna giornata con i voti» (1/12, turno infrasettimanale chiuso alle 21:05):
+  // in quella finestra la prova si mette un'ora prima del lock, quando la
+  // giornata corrente era ancora quella prima, gia' giocata.
+  const sonda = await b.newPage();
+  await sonda.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  const lockSenzaVoti = await sonda.evaluate(async () => {
+    const S = await import('/src/state.js');
+    const chiuse = S.base.matchdays.filter((md) => new Date(md.lockAt) < new Date());
+    const ultima = chiuse.sort((a, b) => b.number - a.number)[0];
+    return ultima && !S.matchesOf(ultima.number).some((x) => x.status === 'played') ? new Date(ultima.lockAt).toISOString() : null;
+  });
+  await sonda.close();
+  if (lockSenzaVoti) await ctx.clock.install({ time: new Date(+new Date(lockSenzaVoti) - 3600000) });
   await ctx.addInitScript(() => {
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');

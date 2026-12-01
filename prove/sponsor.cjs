@@ -138,7 +138,7 @@ const giorno = (scarto) => { const d = new Date(); d.setDate(d.getDate() + scart
   et(!!cornice, 'con la cornice accesa, il campo della formazione è incorniciato');
   if (cornice) {
     et(cornice.campo, 'e il campo sta dentro la cornice');
-    et(/sponsor/i.test(cornice.tag), `dichiarata con la targhetta ("${cornice.tag}")`);
+    et(!cornice.tag, 'senza targhetta: c\'è già nella fascia in Home (Alex, 1/12)');
     et(cornice.alto === 'A' && /sponsored/.test(cornice.rel), `la fascia sopra porta allo sponsor (rel="${cornice.rel}")`);
     et(/1972/.test(cornice.basso), `la riga sotto è la sua ("${cornice.basso}")`);
     et(!cornice.linkNelCampo, 'dentro il campo nessun collegamento: i giocatori restano del gioco');

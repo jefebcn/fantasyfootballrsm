@@ -11,8 +11,9 @@ import { vibra, formazioneConfermata } from '../nativo.js';
  * guarda piu' a lungo: chi ha comprato la cornice incornicia il campo, con la
  * scritta sopra, il nome sui lati e la sua riga sotto.
  *
- * Come la fascia in Home e' DICHIARATA (targhetta «Sponsor», rel="sponsored")
- * e i collegamenti sono solo le due fasce, sopra e sotto: il campo dentro
+ * Senza la targhetta «Sponsor» (Alex, 1/12: c'e' gia' nella fascia in Home),
+ * ma i collegamenti restano rel="sponsored", e sono solo le due fasce sopra
+ * e sotto: il campo dentro
  * resta del gioco, e un tocco su un giocatore non apre mai il sito di
  * nessuno. Si conta a parte (posto 'formazione'), per dire a chi paga quanto
  * rende quello spazio e non solo il totale.
@@ -34,9 +35,13 @@ function cornice(campo) {
     ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener sponsored" data-spon-tocco>${dentro}</a>`
     : `<div class="${cls}">${dentro}</div>`);
   const nome = esc(sp.nome);
-  const lato = Array(4).fill(nome).join(' · ');
+  // Discrete e lungo quasi tutto il lato, ma con il nome sempre intero:
+  // ripetuto a tappeto si tagliava alle estremita' e si leggeva male (Alex,
+  // 1/12). Due nomi interi, uno per estremita', e un punto in mezzo: tre
+  // nomi non ci stavano sui telefoni piccoli.
+  const lato = `<i>${nome}</i><i>·</i><i>${nome}</i>`;
   return `<div class="spon-cornice${fondoChiaro(colore) ? ' chiaro' : ''}" style="--sc:${colore}" data-sponsor="${esc(sp.id)}">
-    ${fascia('sc-alto', `<span class="sc-tag">${t('Sponsor')}</span>${scritta ? `<img src="${esc(scritta)}" alt="${nome}">` : `<b>${nome}</b>`}`)}
+    ${fascia('sc-alto', scritta ? `<img src="${esc(scritta)}" alt="${nome}">` : `<b>${nome}</b>`)}
     <span class="sc-lato sx" aria-hidden="true">${lato}</span><span class="sc-lato dx" aria-hidden="true">${lato}</span>
     ${campo}
     ${fascia('sc-basso', `<span>${esc(sp.claim || sp.nome)}</span>${link ? `<b>${t('Scopri')} ›</b>` : ''}`)}

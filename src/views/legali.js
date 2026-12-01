@@ -158,6 +158,8 @@ export const termini = {
     // il marchio. Alla registrazione: «marchio registrato» e ® al posto di ™.
     'FANTATITANO™ è un marchio depositato a San Marino (domanda n. SM-M-202600154 del 6 novembre 2026).',
     'Il codice, la grafica, le illustrazioni e i testi dell\'app appartengono a chi gestisce l\'app: tutti i diritti sono riservati. Non si possono copiare, ripubblicare o riusare, in tutto o in parte, senza un permesso scritto.',
+    // Alex, 1/12: niente estrazione automatica dei dati; i dati civetta (scripts/civette.mjs) servono a dimostrarla.
+    'Non è consentito estrarre in modo automatico i dati dell\'app (voti, quotazioni, statistiche, calendari, rose), con programmi, bot o leggendo il codice, né ricostruire l\'app o i suoi archivi per riusarli altrove. I dati dell\'app contengono segni di riconoscimento che permettono di dimostrarne la copia.',
     'I nomi dei giocatori e delle società e i risultati delle partite restano di chi ne ha i diritti: l\'app li usa solo per far funzionare il gioco.',
     'Gli stemmi delle squadre che compaiono nell\'app e sui profili social di Fantatitano sono disegni di fantasia: non sono gli stemmi ufficiali delle società e non indicano un legame con loro.',
   ])}

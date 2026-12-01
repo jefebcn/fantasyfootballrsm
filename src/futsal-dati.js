@@ -89,11 +89,11 @@ export const CALENDARIO = [
   [11,"lafiorita","pennarossa","2026-11-23T21:45:00+01:00","Stadio di Domagnano",1,0],
   [11,"juvenes","folgore","2026-11-24T22:00:00+01:00","Palestra di Acquaviva",3,2],
   [11,"virtus","trepenne","2026-11-26T22:00:00+01:00","Palestra di Acquaviva",2,4],
-  [12,"pennarossa","sangiovanni","2026-11-30T20:15:00+01:00","Stadio di Fiorentino",null,null],
-  [12,"domagnano","virtus","2026-11-30T20:15:00+01:00","Stadio di Domagnano",null,null],
+  [12,"pennarossa","sangiovanni","2026-11-30T20:15:00+01:00","Stadio di Fiorentino",5,2],
+  [12,"domagnano","virtus","2026-11-30T20:15:00+01:00","Stadio di Domagnano",1,5],
   [12,"trepenne","cosmos","2026-11-30T21:45:00+01:00","Stadio di Domagnano",null,null],
-  [12,"trefiori","juvenes","2026-11-30T21:45:00+01:00","Stadio di Fiorentino",null,null],
-  [12,"folgore","cailungo","2026-11-30T22:00:00+01:00","Multieventi Sport Domus",null,null],
+  [12,"trefiori","juvenes","2026-11-30T21:45:00+01:00","Stadio di Fiorentino",5,1],
+  [12,"folgore","cailungo","2026-11-30T22:00:00+01:00","Multieventi Sport Domus",2,1],
   [12,"murata","lafiorita","2026-12-01T22:00:00+01:00","Palestra di Acquaviva",null,null],
   [12,"fiorentino","libertas","2026-12-03T22:00:00+01:00","Palestra di Acquaviva",null,null],
   [13,"libertas","domagnano","2026-12-07T20:15:00+01:00","Stadio di Fiorentino",null,null],
@@ -511,5 +511,9 @@ export const REFERTI = [
   {g:11,casa:"libertas",ospite:"faetano",distinte:[["f337", "f105", "f134", "f968", "f195", "f44", "f139", "f104", "f135", "f270", "f96", "f595", "f1221"], ["f286", "f990", "f992", "f1207", "f171", "f292", "f987", "f986", "f720", "f991"]],eventi:[["f720", 60, "yellow"], ["f286", 57, "yellow"], ["f105", 49, "yellow"], ["f337", 36, "goal"], ["f292", 28, "yellow"], ["f171", 16, "goal"]]},
   {g:11,casa:"sangiovanni",ospite:"trefiori",distinte:[["f423", "f1008", "f315", "f974", "f332", "f276", "f168", "f977", "f160", "f1227"], ["f163", "f222", "f179", "f81", "f1237", "f91", "f78", "f699", "f16", "f1239", "f1238", "f3"]],eventi:[["f168", 52, "goal"], ["f276", 46, "yellow"], ["f16", 45, "goal"], ["f699", 41, "goal"], ["f315", 33, "goal"], ["f1008", 31, "goal"], ["f1008", 21, "goal"], ["f699", 8, "goal"], ["f699", 2, "goal"]]},
   {g:11,casa:"virtus",ospite:"trepenne",distinte:[["f474", "f64", "f264", "f984", "f145", "f985", "f983", "f363", "f261", "f1233", "f1231", "f994"], ["f1230", "f307", "f1229", "f149", "f199", "f1042", "f198", "f223", "f302", "f495"]],eventi:[["f199", 62, "goal"], ["f261", 60, "yellow"], ["f363", 60, "own_goal"], ["f983", 47, "yellow"], ["f261", 46, "goal"], ["f1229", 39, "goal"], ["f302", 26, "goal"], ["f985", 25, "yellow"], ["f264", 11, "goal"]]},
+  {g:12,casa:"domagnano",ospite:"virtus",distinte:[["f215", "f14", "f263", "f246", "f957", "f341", "f155", "f964", "f288", "f360", "f115"], ["f474", "f64", "f264", "f984", "f145", "f985", "f983", "f363", "f1233", "f1231", "f1232", "f994"]],eventi:[["f983", 55, "yellow"], ["f64", 53, "goal"], ["f155", 49, "goal"], ["f984", 45, "goal"], ["f264", 19, "goal"], ["f363", 12, "goal"], ["f984", 11, "goal"]]},
+  {g:12,casa:"folgore",ospite:"cailungo",distinte:[["f174", "f353", "f152", "f170", "f147", "f150", "f173", "f1051", "f1214", "f1217", "f494", "f252"], ["f144", "f269", "f186", "f993", "f47", "f182", "f267", "f282", "f583", "f976"]],eventi:[["f147", 60, "goal"], ["f173", 59, "yellow"], ["f152", 59, "yellow"], ["f993", 54, "goal"], ["f173", 50, "goal"], ["f993", 37, "yellow"], ["f269", 32, "yellow"]]},
+  {g:12,casa:"pennarossa",ospite:"sangiovanni",distinte:[["f142", "f83", "f272", "f80", "f1000", "f93", "f29", "f125", "f228"], ["f423", "f1008", "f315", "f332", "f276", "f975", "f977", "f1227"]],eventi:[["f125", 56, "goal"], ["f1008", 53, "goal"], ["f315", 41, "goal"], ["f93", 35, "goal"], ["f80", 22, "goal"], ["f272", 8, "goal"], ["f142", 4, "goal"]]},
+  {g:12,casa:"trefiori",ospite:"juvenes",distinte:[["f163", "f222", "f179", "f81", "f1236", "f1237", "f91", "f271", "f78", "f699", "f16", "f1239", "f1238", "f3"], ["f1218", "f190", "f39", "f334", "f965", "f244", "f146", "f241"]],eventi:[["f1238", 58, "goal"], ["f244", 56, "goal"], ["f699", 51, "goal"], ["f965", 45, "yellow"], ["f91", 32, "goal"], ["f1238", 27, "goal"], ["f190", 25, "yellow"], ["f1238", 12, "goal"]]},
 ];
-export const PROVVISORI = {"12:pennarossa:sangiovanni":[],"12:domagnano:virtus":[],"12:trepenne:cosmos":[],"12:trefiori:juvenes":[],"12:folgore:cailungo":[]};
+export const PROVVISORI = {"12:trepenne:cosmos":[]};

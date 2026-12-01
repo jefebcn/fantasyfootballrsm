@@ -104,10 +104,30 @@ export async function init() {
     // «Benvenuto, per giocare serve una lega» come se avesse perso la
     // squadra (prove/sessione-persa.cjs). Meglio la schermata con «Riprova».
     const err = await remote.seSessionePersa(e).catch(() => e);
+    // Rete che balla (1/12, 4G con due tacche): un secondo tentativo da capo,
+    // ricaricando la pagina, prima di mostrare l'errore. Riprovare nella stessa
+    // pagina non basta: il rinnovo della sessione rimasto appeso tiene bloccato
+    // il client di Supabase e anche il secondo giro scade.
+    if (erroreDiRete(err) && ricaricaUnaVolta()) return;
     connError = err; ready = false; onError(err);
   }
 }
 export async function retry() { await init(); notify(); return ready; }
+
+const RETE = /non raggiungibile|non pronto|nessuna risposta|failed to fetch|load failed|networkerror|network request failed|dynamically imported module|importing a module script failed/i;
+/** Errore di collegamento (timeout, rete assente), non un errore dei dati. */
+export const erroreDiRete = (e) => RETE.test(e?.message || '');
+const RIAVVIO = 'fcs:riavvio-rete';
+/** Ricarica l'app, ma non piu' di una volta ogni due minuti (niente giri infiniti). */
+export function ricaricaUnaVolta() {
+  try {
+    if (typeof location === 'undefined') return false;
+    if (Date.now() - Number(sessionStorage.getItem(RIAVVIO) || 0) < 120000) return false;
+    sessionStorage.setItem(RIAVVIO, String(Date.now()));
+  } catch { return false; }
+  location.reload();
+  return true;
+}
 
 async function loadAll() {
   if (!user) { prof = null; leagues = []; g = emptyGlobal(); L = emptyLeague(); base.managers = []; base.rosters = {}; base.league = NO_LEAGUE; refreshManagers(); return; }

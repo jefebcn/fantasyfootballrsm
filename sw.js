@@ -27,7 +27,7 @@ const SHELL = [
   // ...e quelle in alto: pallone (aggiorna) e fischietto (regolamento).
   './media/icone/nav/pallone-scambio.png', './media/icone/nav/fischietto.png',
   // Sfondo della schermata d'accesso: è la prima cosa che si vede.
-  './media/sfondo-accesso.jpg',
+  './media/sfondo-accesso.jpg', './media/tito/braccia.webp',
   // La maglia sta in copertina: e' la prima immagine della dashboard.
   './media/maglia-base.webp', './media/sfondo-home.jpg', './media/sfondo-titano.jpg',
   './media/sfondo-titano-notte.jpg',

@@ -361,6 +361,11 @@ export const ACCESSO = {
   'URL o chiave non validi': 'URL o clave no válidos',
   'Niente collegamento': 'Sin conexión',
   'Il server non risponde.': 'El servidor no responde.',
+  'C\'è nebbia sul Titano': 'Hay niebla en el Titano',
+  'Il segnale si è perso tra le tre torri e la risposta non è arrivata in tempo. Tranquillo: la tua squadra è al sicuro.':
+    'La señal se perdió entre las tres torres y la respuesta no llegó a tiempo. Tranquilo: tu equipo está a salvo.',
+  'Controlla la connessione: se hai poco campo, prova col Wi-Fi o spostati dove prende meglio, poi tocca «Riprova».':
+    'Revisa la conexión: si tienes poca cobertura, prueba con el Wi-Fi o muévete donde haya mejor señal, y luego toca «Reintentar».',
   'Controlla la connessione e riprova. Se il problema resta, potrebbe essere il server della lega a essere irraggiungibile: i dati non vanno persi, sono sul server.':
     'Revisa la conexión y vuelve a intentarlo. Si el problema sigue, puede que el servidor de la liga no esté disponible: los datos no se pierden, están en el servidor.',
   'Riprova': 'Reintentar',

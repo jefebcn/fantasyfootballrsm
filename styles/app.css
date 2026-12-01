@@ -307,11 +307,11 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sc-lato i{font-style:normal;opacity:.5}
 .sc-vuoto{flex:none;height:44px}
 /* il prodotto a meta' lato: dritto, mezzo sulla cornice e mezzo nel campo */
-.sc-ogg{position:absolute;top:50%;z-index:2;width:50px;height:auto;transform:translateY(-50%);pointer-events:none;
+.sc-ogg{position:absolute;top:calc(50% - 8px);z-index:2;width:44px;height:auto;transform:translateY(-50%);pointer-events:none;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 /* leggermente inclinati, ognuno verso il campo (Alex, 1/12) */
-.sc-ogg.sx{left:1px;transform:translateY(-50%) rotate(-12deg)}
-.sc-ogg.dx{right:1px;transform:translateY(-50%) rotate(12deg)}
+.sc-ogg.sx{left:-3px;transform:translateY(-50%) rotate(-12deg)}
+.sc-ogg.dx{right:-3px;transform:translateY(-50%) rotate(12deg)}
 .sc-lato.sx{left:0;transform:rotate(180deg)}
 .sc-lato.dx{right:0}
 .sc-alto:active,.sc-basso:active{opacity:.7}
@@ -786,7 +786,11 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
     linear-gradient(180deg,#34a463,#1f7f4a);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.18)}
 /* Linee: una sola sovrapposizione, cosi' non servono altri elementi nel DOM. */
-.pitch .campo{position:absolute;inset:0;pointer-events:none}
+/* width/height al 100%: un svg posizionato con inset:0 prende comunque la sua
+   altezza naturale (larghezza x 1,36), e quando il campo e' piu' alto (FM e
+   partita sotto ogni giocatore) la linea di fondo finiva sopra gli attaccanti,
+   che sembravano fuori dal campo (Alex, 1/12). */
+.pitch .campo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pitch .campo path,.pitch .campo circle,.pitch .campo rect{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.4;vector-effect:non-scaling-stroke}
 .line{display:flex;justify-content:space-evenly;align-items:flex-start;position:relative;z-index:1;padding:2px 0}
 /* La riga del portiere vuole piu' aria sopra. Le figure sono appoggiate in

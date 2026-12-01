@@ -84,6 +84,13 @@ const RIGHE = [
       (s.tables.lineups ||= []).push({ league_id: lega, member_id: m, matchday: 11, lineup: l, submitted_at: ora });
     }
     s.tables.partite_live = righe;
+    // la prova e' «alle 22:00 del 01/12», prima del referto: se nel frattempo
+    // l'import ha portato i referti veri dell'11ª, qui non ci sono ancora (e
+    // chi prova non e' il Giudice, cosi' l'app non li ricarica da sola)
+    const md11 = (r) => /^md11_/.test(r.match_id || '');
+    s.tables.match_events = (s.tables.match_events || []).filter((r) => !md11(r));
+    s.tables.match_appearances = (s.tables.match_appearances || []).filter((r) => !md11(r));
+    s.tables.profiles.filter((x) => x.id === s.userId).forEach((x) => { x.is_judge = false; });
     localStorage.setItem('fcs:mock', JSON.stringify(s));
     localStorage.setItem('fcs:prova-capitano', l1.captainId);
   }, RIGHE);

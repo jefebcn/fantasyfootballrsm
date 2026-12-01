@@ -32,3 +32,7 @@
 .intro-appstore { display: none !important; }
 /* sempre chiaro: la scelta del tema in Impostazioni non serve */
 .a-card:has(button[data-theme]) { display:none !important; }
+
+/* Sezioni solo di San Marino, spente nell'anteprima (malta/avvio.js, SOLO_SM) */
+a[href="#/video"], a[href="#/coppa"], a[href="#/shop"], a[href="#/gioco"], a[href="#/giocatori"],
+.shop-banner, .a-card.vhs { display: none !important; }

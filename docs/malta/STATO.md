@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-01 · tema: anteprima **online** su https://malta.fantatitano.site (PR #207 unita), ruoli Transfermarkt
+Aggiornato: 2026-12-01 · tema: anteprima **tutta in inglese** (regolamento, termini, privacy), su https://malta.fantatitano.site
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -43,16 +43,23 @@ Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, ma
 - Ruoli e valori: rose Transfermarkt copiate da Alex (`data/malta/transfermarkt.json`, 294) → `scripts/malta-ruoli.py` → `ruoli.json`: 274 agganciati ai referti, 20 solo nelle rose (entrano nel listone), **22 nei referti senza ruolo** (fuori dal listone finché Alex non li mette in `a_mano`). Ali = A, trequartisti = C (Alex, ok). Trasferiti: `abbina_a_mano` {id MFA: profilo TM} aggancia anche con squadra diversa; vale la squadra dei referti (Yuri → Birzebbuga, Alex).
 - Quotazioni sulla scala di San Marino (5-40, mediana 16): valore di mercato + minuti + gol.
 - **Lega pubblica** «FantaTitano Malta League» già pronta per tutti (`malta/avvio.js`): si entra dalla scheda «Public» senza codice, rosa dal negozio (prezzi = listone, scritti dal build nella tabella `quotazioni` del backend finto). Il backend finto faceva giudice il primo iscritto: ora c'è un profilo staff, chi prova è un giocatore normale, e i referti in lega li scrive il backend finto all'avvio (`costruisci-malta.mjs`, come `caricaReferti`). Per la classifica servono almeno due squadre: nell'anteprima ognuno è da solo sul suo telefono.
-- Frasi delle pagine scritte senza `t()` (`lega.js`, `formazioni.js`) tradotte in `malta/avvio.js` (tabella `FISSE`); il regolamento resta in italiano finché non si fanno regole, termini e privacy in inglese.
+- **Tutto in inglese** (Alex, 1/12: «non deve rimanere nulla in italiano»), in tre modi:
+  - frasi di `t()` in `malta/en.json`;
+  - viste riscritte in `malta/viste/` (regolamento, regole, pagine legali adattate all'anteprima: dati solo nel browser, fonte MFA, assist e rigori parati non contano perché il referto MFA non li ha), copiate sopra `src/views/`;
+  - frasi fisse nel codice in `malta/testi/<percorso>.json` (coppie italiano → inglese applicate ai sorgenti nel build; controllo `node scripts/malta-testi.mjs`). Resta qualche ritocco a schermo in `avvio.js` (`FISSE`).
+- Pagine statiche (`privacy.html`, `termini.html`, `cancella-account.html`) generate dalle viste con `node scripts/genera-legali-malta.cjs` → `malta/pagine/`; `assistenza.html` a mano; `link.html` (Instagram di San Marino) tolta.
+- Spente nell'anteprima le sezioni solo di San Marino: video FSGC, Coppa Titano, shop (magliette e pagamento), pagina per i calciatori, gioco «Chi è?» (`SOLO_SM` in `avvio.js`, link nascosti in `tema.css`).
+- Dizionario `malta/en.json` completo (~1300 frasi, anche quelle che lo spagnolo aveva). Messaggi d'acquisto di `src/engine.js` tradotti in `malta/testi/engine.json` (solo testo, la logica non cambia). Giro largo: 0 frasi italiane (prima 492).
+- Backend finto: password salvata solo come impronta SHA-256; «Delete profile» funziona (toglie profilo, sue righe e leghe create). La prova controlla anche che non resti italiano a schermo.
 - **Sempre chiaro** (Alex): bianco anche col telefono in modalità scura (`applyTheme` fissato a `light` nel build, `data-theme` già in `avvio.js`, scelta del tema nascosta), barra di stato rossa, apertura dell'app bianca (manifest).
 - Stemmi **provvisori** (sigle, `malta/stemmi.py`): quelli veri solo col permesso MFA.
 - Ingresso diverso da San Marino (Alex): sfondo del login `malta/media/sfondo-accesso.jpg` e video della presentazione `malta/media/intro.mp4` (generati, 0,07 $ + 0,24 $). Presentazione in inglese senza futsal (date del lancio futsal spente nel build) e senza link all'App Store.
-Ancora da fare per l'app vera: dizionario completo (lo spagnolo è ~4 volte); testi fuori da `t()` (ora ritoccati da `avvio.js`); FSGC → MFA nei testi e nelle pagine legali (inglese); blocco 10' prima della prima partita; **classifica per fasi**; spegnere futsal, Coppa Fantatitano, notizie, shop; «Titano della giornata» → «Player of the Round»; altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
+Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora descrivono l'anteprima); blocco 10' prima della prima partita; **classifica per fasi**; spegnere davvero futsal e notizie (Coppa, shop, video ora solo nascosti); «Titano della giornata» → «Player of the Round»; altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
 
 ## Campionato 2026/27
 12 squadre. Opening Round: girone unico di 11 giornate, poi Top 6 / Bottom 6 (5 giornate, fino a metà dicembre). Closing Round: si riparte da zero punti, stesso schema (data d'inizio da trovare). Poi spareggi. Si gioca venerdì–lunedì, a volte a metà settimana. **Lancio consigliato: inizio del Closing Round.**
 
 ## Prossimo passo
 1. Alex: ruoli dei 22 senza ruolo (elenco in `data/malta/ruoli.json`, `senza_ruolo`).
-2. Presentazione di una pagina in inglese (solo numeri veri) e regole, termini, privacy in inglese.
+2. Presentazione di una pagina in inglese (solo numeri veri).
 3. Mail a MFA e Malta Premier League: permesso per dati e stemmi; se chiedono soldi, lo dicono loro.

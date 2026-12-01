@@ -52,6 +52,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.fill('#email', 'prova@e.mt'); await p.fill('#name', 'Prova'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
   await p.getByText('Private', { exact: true }).first().click().catch(() => {}); await w(400); // con la lega pubblica si apre su «Public»
   await p.click('[data-form="create"]'); await w(250);
+  et(!(await p.evaluate(() => localStorage.getItem('fcs:mock') || '')).includes('password123'), 'la password non resta in chiaro nel browser');
   await p.fill('#lname', 'Valletta Friends'); await p.fill('#team', 'Il-Kavallieri'); await p.click('#go-create'); await w(1400);
   et(await p.evaluate(() => !!document.querySelector('.mt-avviso')), 'dentro l\'app c\'e\' l\'avviso dell\'anteprima');
   await p.evaluate(() => { location.hash = '#/lega'; }); await w(700); await p.click('#draft').catch(() => {}); await w(2200);
@@ -79,7 +80,34 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await foto('5-negozio');
   await p.evaluate(() => { location.hash = '#/voti'; }); await w(1200);
   et(!/ratings not in yet/.test(await p.evaluate(() => document.body.innerText)), 'i voti dei referti ci sono anche per chi non e\' giudice');
+  // tutto in inglese (Alex, 1/12): un giro sulle pagine, niente parole italiane a schermo
+  const IT = /(^|[^a-zà-ù'-])(della|delle|degli|nella|sulla|dalla|giornata|giornate|squadra|squadre|giocatore|giocatori|crediti|formazione|formazioni|classifica|voti|tocca|scegli|nessun|nessuna|ancora|sono|più|già|anche|perché|quando|ogni|questa|questo|puoi|hai|serve|alla|alle|non|che|una|è|cosa|tutte|tutti|lega|leghe|partita|partite|impostazioni|indietro|salva|annulla|chiudi|esci|cancella)(?=$|[^a-zà-ù'-])/i;
+  const italiano = new Map();
+  const raccogli = async (dove) => {
+    const testi = await p.evaluate(() => {
+      const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const s = n.nodeValue.trim(); if (s && !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(n.parentElement?.tagName)) out.push(s); }
+      document.querySelectorAll('[placeholder],[aria-label],[title]').forEach((e) => ['placeholder', 'aria-label', 'title'].forEach((a) => { const v = e.getAttribute(a); if (v) out.push(v); }));
+      return out;
+    });
+    for (const s of testi) if (IT.test(s) && !italiano.has(s)) italiano.set(s, dove);
+  };
+  const giocatore = await p.evaluate(() => (document.querySelector('[data-vendi]') || {}).dataset?.vendi || 'valletta_1');
+  for (const r of ['', 'rosa', 'rosa/formazione', 'calendario', 'classifica', 'voti', 'formazioni', 'listone', 'negozio', `giocatore/${giocatore}`, `confronto/${giocatore}`,
+    'regolamento', 'regole', 'scheda', 'impostazioni', 'impostazioni/avanzate', 'scambi', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account',
+    'mercato', 'leghe', 'lega', 'gestione', 'squadra', 'guida', 'pronostici']) {
+    await p.evaluate((h) => { location.hash = '#/' + h; }, r); await w(900); await raccogli('#/' + r);
+    for (const bt of (await p.$$('.seg button, .chips button')).slice(0, 5)) { await bt.click({ timeout: 1500 }).catch(() => {}); await w(250); await raccogli('#/' + r + ' (schede)'); }
+  }
+  for (const pag of ['privacy.html', 'termini.html', 'cancella-account.html', 'assistenza.html']) { await p.goto(`http://malta.local/${pag}`); await w(300); await raccogli(pag); }
+  et(italiano.size === 0, `niente italiano a schermo (${[...italiano].slice(0, 6).map(([s, d]) => `${d}: «${s.slice(0, 70)}»`).join(' | ')})`);
+  if (process.env.ITALIANO) console.log(JSON.stringify([...italiano], null, 1));
   if (process.env.MANCANTI) console.log('frasi senza inglese:', JSON.stringify(await p.evaluate(() => window.__mancanti || []), null, 1));
+  // «Delete profile» funziona anche senza server: via il profilo e le sue squadre
+  await p.goto('http://malta.local/#/impostazioni'); await w(1200);
+  await p.click('[data-act="elimina-profilo"]').catch(() => {}); await w(600);
+  await p.click('[data-conferma="si"]').catch(() => {}); await w(1500);
+  et(!(await p.evaluate(() => localStorage.getItem('fcs:mock') || '')).includes('prova@e.mt'), 'cancellare il profilo toglie account e squadre dal browser');
   et(errori.length === 0, `nessun errore nella pagina (${errori.slice(0, 2).join(' | ')})`);
   et(fuori.length === 0, `nessuna richiesta fuori dal sito (${[...new Set(fuori)].join(', ')})`);
   await b.close();

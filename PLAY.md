@@ -30,7 +30,7 @@ giornata:
 
 | | |
 |---|---|
-| Otto screenshot 1080×1920 | `store/*.jpg`, rigenerabili con `node scripts/schermate-store.cjs` |
+| Sei screenshot 1080×1920 (3 calcio, 3 futsal) | `store/*.jpg`, vedi `store/scheda-play.md` |
 | Grafica d'intestazione 1024×500 | `store/grafica-1024x500.jpg` |
 | Nome, descrizioni, categoria, Data safety | `store/scheda-play.md`, gia' dentro i limiti |
 | Pagina per cancellare l'account | `cancella-account.html` — **Play la pretende**, vedi il punto 2 |

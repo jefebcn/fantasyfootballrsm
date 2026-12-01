@@ -25,7 +25,7 @@ condivisione nativa, link che aprono l'app.
 | Questa guida | `IOS.md` | sempre |
 | Testi della scheda, privacy, età, note per il revisore | `store/scheda-appstore.md` | passi 4 e 9 |
 | Icona 1024×1024 | `store/ios/icona-1024.png` (è anche già dentro Xcode) | passo 4 |
-| Screenshot iPhone 1290×2796 | `store/ios/*.jpg` | passo 4 |
+| Screenshot iPhone 1290×2796 (3 calcio, 3 futsal) | `store/ios/*.jpg` | passo 4 |
 | Progetto Xcode | `ios/App/App.xcodeproj` | passo 7 |
 | Impostazioni dell'app (indirizzo del sito, nome, bundle id) | `capacitor.config.json` | non si tocca |
 | Pagina mostrata se manca la rete | `nativo/www/offline.html` | non si tocca |
@@ -165,8 +165,8 @@ Fantacalcio` e dimmelo: aggiorno la scheda.
 
 **4c. Compila la scheda** copiando da `store/scheda-appstore.md`:
 sottotitolo, testo promozionale, descrizione, parole chiave, URL, categoria,
-prezzo (Gratis), classificazione per età, privacy dell'app. Carica i sette
-screenshot da `store/ios/` nella sezione **iPhone 6,9"**, nell'ordine scritto
+prezzo (Gratis), classificazione per età, privacy dell'app. Carica gli
+screenshot da `store/ios/` (sei) nella sezione **iPhone 6,9"**, nell'ordine scritto
 nella scheda.
 
 La build non c'è ancora: il bottone «Invia per la revisione» resta spento

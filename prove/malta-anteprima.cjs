@@ -21,7 +21,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 (async () => {
   execFileSync(process.execPath, [path.join(REPO, 'scripts', 'costruisci-malta.mjs'), SITO], { stdio: 'ignore' });
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
-  const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'en-GB', timezoneId: 'Europe/Malta' });
+  const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', colorScheme: 'dark', locale: 'en-GB', timezoneId: 'Europe/Malta' });
   const fuori = [];
   await ctx.route(/^https?:\/\//, async (r) => {
     const u = new URL(r.request().url());
@@ -39,6 +39,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   await p.goto('http://malta.local/', { waitUntil: 'load' }); await w(1300);
   et(await p.evaluate(() => document.documentElement.lang) === 'en', 'la pagina e\' in inglese');
+  et(await p.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor !== 'rgb(0, 0, 0)'), 'sempre chiaro, anche col telefono in modalita\' scura');
   et(await p.evaluate(() => !document.querySelector('.mt-avviso')), 'sul login niente avviso sopra i tasti');
   et(await p.evaluate(() => !!document.querySelector('.mt-marchio')), 'il marchio maltese al posto della corona');
   await foto('0-presentazione');

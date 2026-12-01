@@ -6,6 +6,8 @@
  */
 (function () {
   window.__SUPABASE_JS__ = '/src/malta-mock.js';
+  // Sempre chiaro, gia' prima che l'app parta: col telefono in modalita' scura niente schermo nero.
+  document.documentElement.setAttribute('data-theme', 'light');
   try {
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://anteprima.invalid', key: 'anteprima-anteprima-anteprima' }));

@@ -108,6 +108,12 @@ data = cambia(data, /export const VENUES = \[.*?\];/, `export const VENUES = ${J
 data = cambia(data, /export const SEASON_START = new Date\('[^']+'\)/, `export const SEASON_START = new Date('${calendario[0][3]}')`, 'src/data.js');
 await scrivi('src/data.js', await comprimi(data));
 
+// --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura, barra di stato rossa
+let app = await readFile(join(RADICE, 'src', 'app.js'), 'utf8');
+app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
+app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#CF142B' : '#CF142B'", 'src/app.js');
+await scrivi('src/app.js', await comprimi(app));
+
 // --- inglese, sempre: il dizionario e' malta/en.json (chiavi = frasi italiane dell'app)
 let lingua = await readFile(join(RADICE, 'src', 'lingua.js'), 'utf8');
 lingua = cambia(lingua, "import { ES } from './lingue/es.js';", "import { EN } from './lingue/en.js';", 'src/lingua.js');
@@ -165,7 +171,7 @@ html = cambia(html, '<link rel="stylesheet" href="styles/futsal-tema.css">',
 await scrivi('index.html', html);
 
 const manifest = await json(join(USCITA, 'manifest.webmanifest'));
-Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#CF142B', background_color: '#4A0610' });
+Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#CF142B', background_color: '#FFFFFF' });
 await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });

@@ -349,17 +349,6 @@ export const futsalHome = {
     }
     root.querySelector('#fs-modifica-squadra')?.addEventListener('click', (e) => { e.preventDefault(); foglioSquadra(ctx); });
     root.querySelectorAll('[data-vai-leghe]').forEach((a) => a.addEventListener('click', () => { vistaLeghe = a.dataset.vaiLeghe; }));
-    // la lega pubblica nella testata (Alex, 01/12): se non ci sei, il tasto per entrarci
-    const srv = FS.stato();
-    if (srv.caricato && FS.io() && !mieLeghe(srv).some((l) => l.pubblica) && pubblicheFs === null && !chiedoPubbliche) {
-      chiedoPubbliche = true;
-      FS.leghePubbliche().then((l) => { pubblicheFs = l; }).catch(() => { pubblicheFs = []; })
-        .finally(() => { chiedoPubbliche = false; if (root.isConnected) ctx.render(); });
-    }
-    root.querySelector('[data-entra-pub-home]')?.addEventListener('click', async (e) => {
-      const b = e.currentTarget; b.disabled = true;
-      try { await FS.entraLegaPubblica(b.dataset.entraPubHome); pubblicheFs = null; ctx.toast('Sei nella lega pubblica'); ctx.render(); } catch (err) { ctx.toast(err.message); b.disabled = false; }
-    });
   },
 };
 
@@ -383,19 +372,16 @@ function postoLega(l) {
 }
 
 /**
- * Sotto il nome della squadra (Alex, 01/12): la classifica generale e le leghe
- * in cui sei, con la tua posizione; se non sei in una lega pubblica, il tasto
- * per entrare in quella aperta.
+ * Sotto il nome della squadra: la classifica generale, dove ci sono tutti e
+ * dove vanno i premi, e le leghe fra amici in cui sei, con la tua posizione.
+ * Niente lega pubblica qui (Alex, 01/12: «lasciamo la classifica generale»).
  */
 function bandaLeghe(srv, generale) {
   const riga = (href, ic, nome, ev) => `<a class="fs-banda-riga" href="${href}">${icon(ic, 'ic sm')}<span>${esc(nome)}</span><b>${esc(ev)}</b></a>`;
-  const leghe = mieLeghe(srv).sort((a, b) => b.pubblica - a.pubblica);
-  const libera = !leghe.some((l) => l.pubblica) && Array.isArray(pubblicheFs) ? pubblicheFs.find((l) => !l.dentro && l.membri < l.max_membri) : null;
+  const leghe = mieLeghe(srv).filter((l) => !l.pubblica);
   return `<div class="fs-banda-leghe">
     ${riga('#/futsal/classifica/generale', 'globe', 'Classifica generale', generale)}
-    ${leghe.map((l) => riga(`#/futsal/lega/${l.id}`, l.pubblica ? 'globe' : l.tipo === 'testa' ? 'users' : 'cup', l.nome, postoLega(l))).join('')}
-    ${libera ? `<button class="a-btn fs-banda-entra" type="button" data-entra-pub-home="${esc(libera.id)}">Entra nella lega pubblica<small>${esc(libera.nome)} · ${libera.membri} ${libera.membri === 1 ? 'squadra' : 'squadre'}</small></button>`
-    : !leghe.length && Array.isArray(pubblicheFs) ? '<a class="fs-banda-riga" href="#/futsal/leghe" data-vai-leghe="private">' + icon('users', 'ic sm') + '<span>Non sei ancora in una lega</span><b>Gioca con gli amici</b></a>' : ''}
+    ${leghe.map((l) => riga(`#/futsal/lega/${l.id}`, l.tipo === 'testa' ? 'users' : 'cup', l.nome, postoLega(l))).join('')}
   </div>`;
 }
 

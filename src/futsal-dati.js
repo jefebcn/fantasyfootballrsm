@@ -512,4 +512,4 @@ export const REFERTI = [
   {g:11,casa:"sangiovanni",ospite:"trefiori",distinte:[["f423", "f1008", "f315", "f974", "f332", "f276", "f168", "f977", "f160", "f1227"], ["f163", "f222", "f179", "f81", "f1237", "f91", "f78", "f699", "f16", "f1239", "f1238", "f3"]],eventi:[["f168", 52, "goal"], ["f276", 46, "yellow"], ["f16", 45, "goal"], ["f699", 41, "goal"], ["f315", 33, "goal"], ["f1008", 31, "goal"], ["f1008", 21, "goal"], ["f699", 8, "goal"], ["f699", 2, "goal"]]},
   {g:11,casa:"virtus",ospite:"trepenne",distinte:[["f474", "f64", "f264", "f984", "f145", "f985", "f983", "f363", "f261", "f1233", "f1231", "f994"], ["f1230", "f307", "f1229", "f149", "f199", "f1042", "f198", "f223", "f302", "f495"]],eventi:[["f199", 62, "goal"], ["f261", 60, "yellow"], ["f363", 60, "own_goal"], ["f983", 47, "yellow"], ["f261", 46, "goal"], ["f1229", 39, "goal"], ["f302", 26, "goal"], ["f985", 25, "yellow"], ["f264", 11, "goal"]]},
 ];
-export const PROVVISORI = {};
+export const PROVVISORI = {"12:pennarossa:sangiovanni":[],"12:domagnano:virtus":[]};

@@ -1293,5 +1293,14 @@
  "Invia il link d'invito": "Send the invite link",
  "Non sono riuscito a preparare l'immagine.": "I couldn't prepare the image.",
  "La tua card della {n}ª giornata": "Your round {n} card",
- "Condivisione non riuscita: salva l'immagine": "Sharing failed: save the image"
+ "Condivisione non riuscita: salva l'immagine": "Sharing failed: save the image",
+ "Live <small>· fantapunti se finisse adesso</small>": "Live <small>· fantasy points if it ended now</small>",
+ "Provvisorio · se finisse adesso": "Provisional · if it ended now",
+ "Segui la diretta": "Follow live",
+ "Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.": "Provisional fantasy points: they change with every goal, the official report is what counts.",
+ "Si gioca adesso": "Playing now",
+ "ancora nessun gol": "no goals yet",
+ "LIVE": "LIVE",
+ "FINALE": "FULL TIME",
+ "aut.": "o.g."
 }

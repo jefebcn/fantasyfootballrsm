@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { esc, icon, logo, badge, matchCard, stemmaClub, sec, dateIt, timeIt, t } from '../ui.js';
 import { videoDi } from '../video.js';
+import { etichettaLive } from '../live.js';
 
 const STATUS = { played: null, scheduled: null, postponed: 'Rinviata', suspended_before_45: 'Sospesa <45\'', suspended_after_45: 'Sospesa >45\'', awarded: 'A tavolino' };
 /** La riga della chiusura: «si chiude sab 5/12 15:00», o «chiusura stimata» se la FSGC non ha dato gli orari. */
@@ -40,7 +41,9 @@ export const calendario = {
       ${Object.entries(real.reduce((acc, m) => { (acc[m.kickoffAt ? dateIt(m.kickoffAt) : t('Data da definire')] ||= []).push(m); return acc; }, {}))
         .map(([giorno, lista]) => `<div class="daygroup"><div class="dayhead">${esc(giorno)}</div>${lista.map((m) => {
           const h = S.clubsById.get(m.homeClubId), a = S.clubsById.get(m.awayClubId); const label = STATUS[m.status] && t(STATUS[m.status]);
-          const right = m.status === 'played' ? `<span class="sc">${m.homeGoals} – ${m.awayGoals}</span>`
+          const d = m.status !== 'played' && S.liveDi(m);
+          const right = d ? `<span class="sc live${d.finita ? ' finale' : ''}">${d.gc} – ${d.go}<small>${d.finita ? '' : '<i class="live-dot"></i>'}${t(etichettaLive(d))}</small></span>`
+            : m.status === 'played' ? `<span class="sc">${m.homeGoals} – ${m.awayGoals}</span>`
             : label ? `<span class="sc st">${label}</span>` : `<span class="sc time">${m.kickoffAt ? timeIt(m.kickoffAt) : '—'}</span>`;
           return `<div class="rr"><div><b>${stemmaClub(h, 'xs')}${esc(h.name)} — ${esc(a.name)}${stemmaClub(a, 'xs')}</b><span>${m.venue ? esc(m.venue) : ''}</span></div>${right}${(() => { const yt = videoDi(m); return m.videoUrl
             ? `<a href="${m.videoUrl}" target="_blank" rel="noopener" class="play" aria-label="${t('Guarda su Titani.TV')}">${icon('play', 'ic sm')}</a>`

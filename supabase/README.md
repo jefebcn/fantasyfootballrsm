@@ -663,6 +663,10 @@ un nome vero non vede quel campo.
   iPhone finché `APPLE_WEB` è spento. `provenienza` segna la prima volta in ciascun posto,
   anche per chi era iscritto da prima; `admin_provenienza()` dà solo totali e SOLO al
   proprietario. La funzione dell'avviso è la stessa in `avviso-nuovi-iscritti.sql`.
+- **Partite in diretta** (083, da applicare): `partite_live`, una riga per partita del
+  campionato in corso (punteggio, titolari, eventi, cambi) scritta solo dal turno dei gol
+  (`scripts/gol-in-diretta.py --live`, chiave di servizio); la leggono tutti. L'app ne fa i
+  fantapunti provvisori «se finisse adesso» (`src/live.js`), solo da vedere: conta il referto.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

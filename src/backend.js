@@ -682,6 +682,17 @@ export async function caricaConteggiBanner() {
   if (error) return null;
   return data || [];
 }
+/**
+ * Le partite del campionato in diretta (083): le righe dell'ultimo giorno e
+ * mezzo. null se la tabella non c'e' ancora o la rete non risponde: l'app va
+ * avanti con la diretta che aveva (all'apertura, nessuna).
+ */
+export async function caricaLive() {
+  if (!sb) return null;
+  const dal = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const { data, error } = await sb.from('partite_live').select('giornata, casa, ospite, gc, go, stato, referto, aggiornato_at').gte('aggiornato_at', dal);
+  return error || !Array.isArray(data) ? null : data;
+}
 /** I giocatori col bollino «Ha aderito» (044). Senza la 044: nessuno. */
 export async function caricaAderenti() {
   const { data, error } = await sb.rpc('giocatori_aderenti');

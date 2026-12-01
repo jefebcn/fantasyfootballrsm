@@ -300,4 +300,14 @@ export const HOME = {
   'Chi vince la lega': 'Quien gana la liga',
   'il primo della classifica della lega a fine campionato': 'el primero de la clasificación de la liga al final del campeonato',
   "la coppa nell'albo d'oro della lega": 'la copa en el palmarés de la liga',
+  // la diretta del campionato (083)
+  'Live <small>· fantapunti se finisse adesso</small>': 'Live <small>· fantapuntos si terminara ahora</small>',
+  'Provvisorio · se finisse adesso': 'Provisional · si terminara ahora',
+  'Segui la diretta': 'Sigue el directo',
+  'Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.': 'Fantapuntos provisionales: cambian con cada gol, cuentan los del acta.',
+  'Si gioca adesso': 'Se juega ahora',
+  'ancora nessun gol': 'todavía sin goles',
+  'LIVE': 'EN VIVO',
+  'FINALE': 'FINAL',
+  'aut.': 'p.p.',
 };

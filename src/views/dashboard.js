@@ -316,6 +316,21 @@ function invitoCalciatori() {
   </div>`;
 }
 
+// I personaggi dei calciatori (082): un invito tranquillo, che si chiude con
+// la ✕ e non torna. Con i primi personaggi approvati li mostra, prima no.
+function invitoPersonaggi() {
+  if (S.store.get().bannerPersonaggi) return '';
+  const n = S.quantiPersonaggi();
+  return `<div class="a-card invito-pers">
+    <i class="cp-ico">${icon('star')}</i>
+    <div class="cp-txt"><b>${n ? t('Arrivano i personaggi dei calciatori') : t('In arrivo: i personaggi dei calciatori')}</b>
+      <span>${n ? t('I primi calciatori hanno il loro personaggio, col bordo lime. Giochi nel campionato? Puoi chiederlo anche tu, se ti va.') : t('Un personaggio a fumetto che somiglia al calciatore, solo per chi lo chiede e lo approva. Giochi nel campionato? Scopri come funziona.')}</span>
+      <div class="cp-btn"><a class="a-btn sec" href="#/personaggio">${t('Come funziona')}</a></div>
+    </div>
+    <button class="sb-chiudi" data-pers-chiudi aria-label="${t('Nascondi')}"><span>✕</span></button>
+  </div>`;
+}
+
 const INDIRIZZO_OK = /^(https?:\/\/|\/)/i;
 function fasciaSponsor() {
   const sp = S.sponsorInVetrina(); if (!sp) return '';
@@ -722,6 +737,7 @@ export const dashboard = {
       ${highlights()}
       ${notizie()}
       ${invitoCalciatori()}
+      ${invitoPersonaggi()}
       ${sec(t('Dal regolamento'))}
       <div class="rule"><span class="art">${art}</span><p><b>${t(titolo)}.</b> ${t(testo)}</p></div>
       ${bannerShop()}
@@ -761,6 +777,9 @@ export const dashboard = {
     root.querySelector('[data-shop-nascondi]')?.addEventListener('click', (e) => {
       try { const v = JSON.parse(localStorage.getItem('fcs:shop')) || {}; v.nascosto = Date.now(); localStorage.setItem('fcs:shop', JSON.stringify(v)); } catch { /* privato: sparisce fino al prossimo giro */ }
       e.currentTarget.closest('.shop-banner')?.remove(); ctx.toast(t('Ok, lo shop resta nel menu'));
+    });
+    root.querySelector('[data-pers-chiudi]')?.addEventListener('click', (e) => {
+      S.store.set({ bannerPersonaggi: true }); e.currentTarget.closest('.invito-pers')?.remove();
     });
     if (root.querySelector('.invito-calc')) S.contaBannerUnaVolta('visto');
     root.querySelector('.invito-calc')?.addEventListener('click', (e) => {

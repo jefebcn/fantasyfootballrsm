@@ -2215,6 +2215,11 @@ button,a{-webkit-tap-highlight-color:transparent}
    spazio. A 150% comanda l'altezza, e i 66px che ne escono stanno larghi anche
    in una difesa a cinque, dove ogni posto ne ha 78. */
 .ps .av.faccia .av-cal,.slot .av.faccia .av-cal{max-width:150%}
+/* Il personaggio somigliante del calciatore (082, solo col suo consenso):
+   un contorno lime lo distingue dalle caricature generiche. Prima del blocco
+   dell'MVP: se e' anche MVP, vince l'oro. */
+.av-fig.av-pers,.ps .av.faccia .av-fig.av-pers,.slot .av.faccia .av-fig.av-pers{
+  filter:drop-shadow(1.5px 0 0 var(--c-lime)) drop-shadow(-1.5px 0 0 var(--c-lime)) drop-shadow(0 1.5px 0 var(--c-lime)) drop-shadow(0 -1.5px 0 var(--c-lime)) drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 /* Il cerchietto del ruolo si sposta nell'angolo in basso a destra, il piu'
    fuori possibile senza uscire dal posto e senza scendere sulla targhetta del
    nome — cinque pixel piu' giu' e si mangiava "Perazzini".
@@ -2485,19 +2490,19 @@ button,a,.chip,[data-compra],[data-vendi]{touch-action:manipulation}
 .moduli.spenti .chip{opacity:.55;pointer-events:none}
 .moduli.spenti .chip.on{opacity:1}
 /* La richiesta gentile delle push (dashboard, sotto la formazione) */
-.chiedi-push,.invito-calc{display:flex;gap:12px;align-items:flex-start}
-.chiedi-push .cp-ico,.invito-calc .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
-.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic{width:18px;height:18px}
-.chiedi-push .cp-txt,.invito-calc .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.chiedi-push .cp-txt b,.invito-calc .cp-txt b{font-family:var(--font-display);font-size:15px}
+.chiedi-push,.invito-calc,.invito-pers{display:flex;gap:12px;align-items:flex-start}
+.chiedi-push .cp-ico,.invito-calc .cp-ico,.invito-pers .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
+.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic,.invito-pers .cp-ico .ic{width:18px;height:18px}
+.chiedi-push .cp-txt,.invito-calc .cp-txt,.invito-pers .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.chiedi-push .cp-txt b,.invito-calc .cp-txt b,.invito-pers .cp-txt b{font-family:var(--font-display);font-size:15px}
 .chiedi-push .cp-passi,.invito-calc .cp-passi{margin:4px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
 .chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
-.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span{font-size:13px;color:var(--text-muted)}
-.chiedi-push .cp-btn,.invito-calc .cp-btn{display:flex;gap:8px;margin-top:8px}
+.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span,.invito-pers .cp-txt>span{font-size:13px;color:var(--text-muted)}
+.chiedi-push .cp-btn,.invito-calc .cp-btn,.invito-pers .cp-btn{display:flex;gap:8px;margin-top:8px}
 .chiedi-push.fs .cp-ico{background:#FF4B2B}
 /* futsal nel browser Android: il consiglio della schermata Home (Alex, 01/12) */
 .chiedi-push .cp-txt>span.cp-home{margin-top:4px;padding:8px 10px;border-radius:10px;background:var(--surface-2,rgba(0,0,0,.05));color:var(--text);font-size:12.5px;line-height:1.4}
-.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
+.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn,.invito-pers .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
 /* Classifica a punti: la riga si tocca e porta alla formazione (#/formazione/:id) */
 a.crow{color:inherit;text-decoration:none}
 a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
@@ -3851,3 +3856,18 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 @keyframes fs-aura-respira{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes fs-scintilla{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.fs-aura::before,.fs-aura::after,.fs-scintilla{animation:none}}
+
+/* Il tuo personaggio (src/views/personaggio.js) e il suo invito in Home. */
+.invito-pers{position:relative;padding-right:44px}
+.invito-pers .sb-chiudi{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--text-muted)}
+.invito-pers .cp-btn .a-btn{text-decoration:none}
+.aderito.pers{text-decoration:none;color:#2E3A00;background:#E9FBB0}
+.pers-link{display:inline-block;margin-top:4px;color:var(--text-muted);text-underline-offset:3px}
+.pers-codice{display:flex;gap:8px;margin:4px 0 6px}
+.pers-codice input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.08em}
+.pers-esito.si{border-left:3px solid var(--c-lime)}
+.pers-esito .a-btn{width:100%}
+.pers-presto{margin:10px 0 0;font-weight:700}
+.a-card.testo ul{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.7}
+.a-card.testo > h3:first-child{margin-top:0}
+.adm-pers-img{display:block;height:110px;width:auto;margin:6px 0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}

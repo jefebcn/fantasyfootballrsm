@@ -305,8 +305,8 @@ let soloDaSistemare = true;  // scheda Formazioni: solo le squadre con qualcosa 
 // Le richieste dei calciatori, il registro dei passaggi e la sua verifica
 // arrivano insieme: l'attestato e il CSV li usano tutti e tre.
 async function ricaricaConsensi() {
-  const [ad, reg, ok, ban] = await Promise.all([S.caricaAdesioni(), S.caricaRegistro(), S.verificaRegistro(), S.caricaConteggiBanner()]);
-  cache.adesioni = ad; cache.registro = reg; cache.integro = ok; cache.banner = ban;
+  const [ad, reg, ok, ban, pers] = await Promise.all([S.caricaAdesioni(), S.caricaRegistro(), S.verificaRegistro(), S.caricaConteggiBanner(), S.caricaPersonaggiAdmin().catch(() => null)]);
+  cache.adesioni = ad; cache.registro = reg; cache.integro = ok; cache.banner = ban; cache.personaggi = pers;
 }
 let cache = { numeri: null, persone: null, squadre: null, leghe: null, conteggi: null, errori: undefined, daConfermare: undefined };
 let cerca = '';
@@ -668,7 +668,71 @@ function riservatezza(adesioni) {
     ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${vero(p)}</b> <span class="small muted">${club(p)}</span></span>
       <button class="chip" data-escludi="${esc(p.id)}">Escludi</button></div>`).join('')}</div>` : ''}
   </div>
-  ${calciatori(adesioni)}`;
+  ${calciatori(adesioni)}
+  ${personaggiCard(adesioni)}`;
+}
+
+/**
+ * I PERSONAGGI DEI CALCIATORI (082). Tre passi, nell'ordine in cui la legge
+ * li vuole: il consenso (la casella del modulo, oppure l'accordo scritto a
+ * parte con lo screenshot come prova), il disegno, l'approvazione del
+ * calciatore. Solo l'ultimo passo lo mette nell'app; il database controlla
+ * ogni volta che il consenso valga ancora. L'interruttore apre la casella
+ * nel modulo: si accende col via del legale.
+ */
+const persMemo = new Map(); // file e scelte, che un ridisegno non deve perdere
+const COME_SCRITTO = { instagram: 'DM Instagram', email: 'e-mail', carta: 'carta firmata' };
+function personaggiCard(adesioni) {
+  const dati = cache.personaggi;
+  const aperti = S.personaggiAperti();
+  const intest = `<b>Personaggi dei calciatori</b><span class="small muted" style="display:block;margin:2px 0 8px">Consenso, disegno, approvazione: compare nell'app solo dopo il terzo passo, col bordo lime.</span>
+    <div class="a-card prudente${aperti ? ' on' : ''}" style="margin:0 0 10px;box-shadow:none;padding:8px 0 8px 10px">
+      <b>Casella nel modulo: ${aperti ? 'aperta' : 'chiusa'}</b>
+      <span class="small muted">${aperti ? 'Chi aderisce legge il testo v2 e può chiedere il personaggio con due foto.' : 'Si apre col via del legale sul testo v2. Intanto valgono gli accordi scritti registrati qui sotto.'}</span>
+      <div class="azioni"><button class="chip" data-pers-aperti="${aperti ? 'off' : 'on'}">${aperti ? 'Chiudi' : 'Apri'}</button></div>
+    </div>`;
+  if (dati === null || adesioni === null) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Per usarli esegui la SQL <b>082</b>.</p></div>`;
+  if (!dati || !adesioni) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Sto guardando…</p></div>`;
+  // l'ultima richiesta verificata di ogni giocatore decide (come nel database)
+  const ultima = new Map();
+  adesioni.filter((a) => a.stato === 'verificato' && a.player_id).slice()
+    .sort((x, y) => String(x.verificato_at).localeCompare(String(y.verificato_at))).forEach((a) => ultima.set(a.player_id, a));
+  const buoni = [...ultima.values()].filter((a) => a.scelta === 'aderisco' && !a.ritirato_at && a.maggiorenne === true);
+  const scritto = new Map(dati.immagine.map((c) => [c.player_id, c]));
+  const disegno = new Map(dati.personaggi.map((p) => [p.player_id, p]));
+  const nome = (pid) => { const p = S.playersById.get(pid); return p ? `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}` : pid; };
+  const conConsenso = buoni.filter((a) => scritto.has(a.player_id) || (a.personaggio && !a.personaggio_ritirato_at));
+  const senza = buoni.filter((a) => !conConsenso.includes(a)).sort((x, y) => nome(x.player_id).localeCompare(nome(y.player_id)));
+  const STATO = { lavorazione: 'In lavorazione', da_approvare: 'Da approvare', approvato: 'Nell\'app', rifiutato: 'Rifiutato', ritirato: 'Ritirato' };
+  const righe = conConsenso.map((a) => {
+    const pid = a.player_id; const c = scritto.get(pid); const d = disegno.get(pid);
+    const memo = persMemo.get(pid) || {};
+    const consenso = c ? ['Accordo scritto', COME_SCRITTO[c.come] || c.come, c.registrato_at ? new Date(c.registrato_at).toLocaleDateString('it-IT') : ''].filter(Boolean).join(' · ') : 'Casella del modulo (v2)';
+    return `<div class="adm-ades adm-pers">
+      <div class="riga1"><b>${esc(nome(pid))}</b><span class="stato-ades ${d?.stato === 'approvato' ? 'verificato' : 'attesa'}">${d ? STATO[d.stato] || d.stato : 'Senza disegno'}</span></div>
+      <span class="small muted">${esc(consenso)}${c?.nota ? ` · ${esc(c.nota)}` : ''}</span>
+      ${d?.file && d.stato !== 'ritirato' ? `<img class="adm-pers-img" src="${esc(S.urlDisegno(d.file, 256))}" alt="" loading="lazy">` : ''}
+      <label class="lbl" for="pers-file-${esc(pid)}">${d?.file ? 'Disegno nuovo (si riapprova)' : 'Il disegno, scontornato (PNG o WebP)'}</label>
+      <input class="field-input" type="file" accept="image/png,image/webp" id="pers-file-${esc(pid)}" data-pers-file="${esc(pid)}">
+      ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'disegno')}</b> ✓</span>` : ''}
+      <div class="azioni"><button class="chip" data-pers-carica="${esc(pid)}|${a.id}">Carica il disegno</button>
+        ${d?.stato === 'da_approvare' ? `<button class="chip" data-pers-ok="${esc(pid)}|instagram">Approvato via Instagram</button><button class="chip" data-pers-ok="${esc(pid)}|societa">Dalla società</button>` : ''}
+        ${c ? `<button class="chip" data-pers-ritira="${c.id}">Ha ritirato l'accordo</button>` : ''}</div>
+    </div>`;
+  }).join('');
+  const m = persMemo.get('nuovo') || {};
+  const nuovo = senza.length ? `<div class="adm-ades adm-pers">
+      <b>Registra un accordo scritto</b>
+      <span class="small muted">Solo chi ha il «Ci sto» verificato ed è maggiorenne. Serve lo screenshot dell'accordo (DM, e-mail o foto della carta).</span>
+      <select class="field-input" data-pers-nuovo="pid" aria-label="Chi">${senza.map((a) => `<option value="${a.id}"${String(a.id) === m.pid ? ' selected' : ''}>${esc(nome(a.player_id))} · ${esc(a.squadra || '')}</option>`).join('')}</select>
+      <select class="field-input" data-pers-nuovo="come" aria-label="Come">${Object.entries(COME_SCRITTO).map(([k, v]) => `<option value="${k}"${k === m.come ? ' selected' : ''}>${v}</option>`).join('')}</select>
+      <input class="field-input" data-pers-nuovo="nota" placeholder="Nota (facoltativa): data del messaggio, cosa dice" maxlength="200" value="${esc(m.nota || '')}">
+      <label class="lbl" for="pers-prova">Screenshot dell'accordo (obbligatorio)</label>
+      <input class="field-input" type="file" accept="image/*" id="pers-prova" data-pers-nuovo="file">
+      ${m.file ? `<span class="small">Allegato: <b>${esc(m.file.name || 'screenshot')}</b> ✓</span>` : ''}
+      <div class="azioni"><button class="chip" data-pers-scritto>Registra l'accordo</button></div>
+    </div>` : '';
+  return `<div class="a-card">${intest}${righe || '<p class="small muted" style="margin:0 0 8px">Nessun consenso al personaggio, per ora.</p>'}${nuovo}</div>`;
 }
 
 /**
@@ -1265,6 +1329,9 @@ export const adminConsole = {
     const inpEs = root.querySelector('#adm-escludi');
     if (inpEs) inpEs.onkeydown = (e) => { if (e.key === 'Enter') { cercaEscluso = inpEs.value; ctx.render(); } };
     root.querySelector('main').addEventListener('change', (e) => {
+      const pf = e.target.closest('[data-pers-file]'); const pn = e.target.closest('[data-pers-nuovo]');
+      if (pf) { persMemo.set(pf.dataset.persFile, { file: pf.files?.[0] }); return; }
+      if (pn) { const m = persMemo.get('nuovo') || {}; m[pn.dataset.persNuovo] = pn.type === 'file' ? pn.files?.[0] : pn.value; persMemo.set('nuovo', m); return; }
       const f = e.target.closest('[data-ades-file]'); const g = e.target.closest('[data-ades-gioc]');
       const id = f?.dataset.adesFile || g?.dataset.adesGioc; if (!id) return;
       const memo = scelti.get(id) || {};
@@ -1439,6 +1506,55 @@ export const adminConsole = {
         rt.disabled = true;
         try { await S.ritiraAdesione(a); await ricaricaConsensi(); ctx.toast('Ritiro registrato'); ctx.render(); }
         catch (err) { ctx.toast(err.message || 'Non è stato possibile'); rt.disabled = false; }
+        return;
+      }
+      const pa = e.target.closest('[data-pers-aperti]');
+      if (pa) {
+        const acceso = pa.dataset.persAperti === 'on';
+        if (!confirm(acceso ? 'Aprire la casella del personaggio nel modulo? Fallo solo col via del legale sul testo v2: da adesso chi aderisce firma la v2.' : 'Chiudere la casella del personaggio? Le richieste già arrivate restano.')) return;
+        pa.disabled = true;
+        try { await S.impostaPersonaggiAperti(acceso); ctx.toast(acceso ? 'Casella aperta' : 'Casella chiusa'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); pa.disabled = false; }
+        return;
+      }
+      if (e.target.closest('[data-pers-scritto]')) {
+        const m = persMemo.get('nuovo') || {};
+        const lista = (cache.adesioni || []);
+        const idA = m.pid || root.querySelector('[data-pers-nuovo="pid"]')?.value;
+        const a = lista.find((x) => String(x.id) === String(idA)); if (!a) { ctx.toast('Scegli il calciatore'); return; }
+        const come = m.come || root.querySelector('[data-pers-nuovo="come"]')?.value || 'instagram';
+        const nota = m.nota ?? root.querySelector('[data-pers-nuovo="nota"]')?.value ?? '';
+        if (!m.file) { ctx.toast('Allega lo screenshot dell\'accordo: è la prova'); return; }
+        const p = S.playersById.get(a.player_id);
+        if (!confirm(`Registri l'accordo scritto di ${p ? `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}` : a.nome} (${COME_SCRITTO[come]})? Da qui potrai caricare il suo personaggio.`)) return;
+        try { await S.registraConsensoImmagine(a, come, m.file, nota); persMemo.delete('nuovo'); await ricaricaConsensi(); ctx.toast('Accordo registrato'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); }
+        return;
+      }
+      const pc = e.target.closest('[data-pers-carica]');
+      if (pc) {
+        const [pid, idA] = pc.dataset.persCarica.split('|');
+        const file = persMemo.get(pid)?.file; if (!file) { ctx.toast('Scegli prima il file del disegno'); return; }
+        pc.disabled = true;
+        try { await S.caricaDisegno(pid, +idA, file); persMemo.delete(pid); await ricaricaConsensi(); ctx.toast('Disegno caricato: ora mostralo al calciatore'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); pc.disabled = false; }
+        return;
+      }
+      const po = e.target.closest('[data-pers-ok]');
+      if (po) {
+        const [pid, come] = po.dataset.persOk.split('|');
+        if (!confirm(`Il calciatore ha visto questo disegno e l'ha approvato ${come === 'societa' ? 'tramite la società' : 'in DM su Instagram'}? Da adesso compare nell'app.`)) return;
+        po.disabled = true;
+        try { await S.approvaPersonaggio(pid, come); await ricaricaConsensi(); ctx.toast('Approvato: è nell\'app'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); po.disabled = false; }
+        return;
+      }
+      const pr2 = e.target.closest('[data-pers-ritira]');
+      if (pr2) {
+        if (!confirm('Il calciatore ritira l\'accordo scritto? Il personaggio sparisce subito dall\'app e il file va cancellato.')) return;
+        pr2.disabled = true;
+        try { await S.ritiraConsensoImmagine(+pr2.dataset.persRitira); await ricaricaConsensi(); ctx.toast('Ritiro registrato'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); pr2.disabled = false; }
         return;
       }
       const cv = e.target.closest('[data-ades-csv]');

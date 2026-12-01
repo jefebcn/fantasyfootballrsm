@@ -571,10 +571,12 @@ export async function togliSqualifica(playerId, matchday) {
  */
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const nuovoCodice = () => `FT-${Array.from({ length: 4 }, () => ALFABETO[Math.floor(Math.random() * ALFABETO.length)]).join('')}`;
-export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, sponsor, maggiorenne, genitore, instagram, versione }) {
+export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, sponsor, maggiorenne, genitore, instagram, versione, personaggio }) {
   const riga = { nome, squadra: squadra || null, scelta, contatto: contatto || null, nota: nota || null };
   // dalla 044: senza le colonne nuove la richiesta parte come prima (041)
   const piu = { sponsor: !!sponsor, maggiorenne, genitore: genitore || null, instagram: instagram || null, versione };
+  // la casella del personaggio (082) solo se spuntata: senza la 082 la colonna non c'e'
+  if (personaggio) piu.personaggio = true;
   for (let prova = 0; prova < 4; prova++) {
     const codice = nuovoCodice();
     const { error } = await sb.from('adesioni_giocatori').insert({ ...riga, ...piu, codice });
@@ -592,9 +594,11 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
 /** Le richieste arrivate, per la console. null se la 041 non c'e'. */
 export async function caricaAdesioni() {
   const base = 'id, nome, squadra, scelta, contatto, nota, letta, created_at';
-  let { data, error } = await sb.from('adesioni_giocatori')
-    .select(`${base}, sponsor, maggiorenne, genitore, instagram, codice, versione, ip, dispositivo, stato, verificato_come, verificato_at, verificato_da, prova, player_id, ritirato_at`)
+  const c044 = `${base}, sponsor, maggiorenne, genitore, instagram, codice, versione, ip, dispositivo, stato, verificato_come, verificato_at, verificato_da, prova, player_id, ritirato_at`;
+  // dalla 082 anche la casella del personaggio; senza, le colonne della 044
+  let { data, error } = await sb.from('adesioni_giocatori').select(`${c044}, personaggio, personaggio_ritirato_at`)
     .order('created_at', { ascending: false }).limit(200);
+  if (error && /column/i.test(error.message)) ({ data, error } = await sb.from('adesioni_giocatori').select(c044).order('created_at', { ascending: false }).limit(200));
   // senza la 044 le colonne nuove non ci sono: si leggono quelle della 041
   if (error && /column/i.test(error.message)) ({ data, error } = await sb.from('adesioni_giocatori').select(base).order('created_at', { ascending: false }).limit(200));
   if (error) return null;
@@ -612,13 +616,26 @@ export async function segnaAdesioneLetta(id) {
 async function comprimi(file) {
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('Lo screenshot non si apre: prova con un PNG o un JPEG')); i.src = url; });
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('L\'immagine non si apre: prova con un PNG o un JPEG')); i.src = url; });
     const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     for (const q of [0.85, 0.7, 0.55]) { const d = c.toDataURL('image/jpeg', q); if (d.length <= 2700000) return d; }
-    throw new Error('Lo screenshot è troppo grande anche compresso');
+    throw new Error('L\'immagine è troppo grande anche compressa');
   } finally { URL.revokeObjectURL(url); }
+}
+/**
+ * Le due foto del personaggio (082), nella cartella privata del codice:
+ * «FT-AB12/fronte.jpg» e «FT-AB12/tre-quarti.jpg». Le legge solo chi
+ * amministra e si cancellano entro 30 giorni. foto = { fronte, treQuarti }.
+ */
+export async function inviaSelfie(codice, foto) {
+  for (const [nome, file] of [['fronte', foto.fronte], ['tre-quarti', foto.treQuarti]]) {
+    const dati = await comprimi(file);
+    const blob = await (await fetch(dati)).blob();
+    const { error } = await sb.storage.from('selfie').upload(`${codice}/${nome}.jpg`, blob, { contentType: 'image/jpeg', upsert: false });
+    if (error && !/exists|duplicate/i.test(error.message)) throw new Error('Le foto non sono partite: riprova fra poco. La richiesta è comunque arrivata.');
+  }
 }
 export async function verificaAdesione(a, come, playerId, file) {
   const dati = await comprimi(file);
@@ -666,6 +683,89 @@ export async function caricaConteggiBanner() {
   const { data, error } = await sb.from('banner_conteggi').select('giorno, evento, n');
   if (error) return null;
   return data || [];
+}
+/**
+ * I personaggi somiglianti approvati, col consenso che vale adesso (082):
+ * { playerId: indirizzo del disegno }. Senza la 082: nessuno, restano le
+ * caricature. Il disegno sta nel bucket pubblico «personaggi», mai nel repo.
+ */
+export async function caricaPersonaggi() {
+  const { data, error } = await sb.rpc('personaggi_attivi');
+  if (error || !Array.isArray(data)) return {};
+  const base = `${config()?.url || ''}/storage/v1/object/public/personaggi/`;
+  return Object.fromEntries(data.filter((r) => r?.player_id && /^[a-z0-9_-]{1,40}-[0-9a-f]{16}$/.test(r.file || ''))
+    .map((r) => [r.player_id, `${base}${r.file}-256.webp`]));
+}
+/**
+ * Per la console (082): i personaggi e gli accordi scritti che valgono.
+ * null se la 082 non c'e' ancora.
+ */
+export async function caricaPersonaggiAdmin() {
+  const [pe, ci] = await Promise.all([
+    sb.from('personaggi').select('player_id, adesione_id, stato, file, approvato_come, approvato_at, ritirato_at'),
+    sb.from('consensi_immagine').select('id, player_id, adesione_id, come, nota, registrato_at, ritirato_at').is('ritirato_at', null),
+  ]);
+  if (pe.error || ci.error) return null;
+  return { personaggi: pe.data || [], immagine: ci.data || [] };
+}
+/**
+ * L'accordo scritto all'immagine (082): il calciatore ce l'ha dato a parte
+ * (DM, e-mail, carta). Lo screenshot va fra le prove della sua richiesta
+ * verificata, poi si registra l'accordo: da li' il personaggio si puo' fare.
+ */
+export async function registraConsensoImmagine(a, come, file, nota) {
+  const dati = await comprimi(file);
+  const { data: pr, error: ep } = await sb.from('prove_consenso').insert({ adesione_id: a.id, tipo: 'image/jpeg', dati }).select('id').single();
+  if (ep) throw new Error(ep.message);
+  return must(await sb.from('consensi_immagine').insert({ player_id: a.player_id, adesione_id: a.id, come, nota: nota || null, prova: pr.id }));
+}
+export async function ritiraConsensoImmagine(id) {
+  return must(await sb.from('consensi_immagine').update({ ritirato_at: new Date().toISOString() }).eq('id', id));
+}
+/** Un'immagine in webp, alta al massimo `lato` (il disegno resta intero). */
+async function inWebp(file, lato) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('Il disegno non si apre: serve un PNG o un WebP scontornato')); i.src = url; });
+    const k = Math.min(1, lato / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', 0.9));
+    // Safari non sa scrivere i webp: rende un PNG, che il bucket rifiuta
+    if (!blob || blob.type !== 'image/webp') throw new Error('Questo browser non sa preparare il disegno: caricalo da Chrome, anche sul computer');
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+/**
+ * Il disegno (082): due misure nel bucket pubblico «personaggi», col nome
+ * nuovo a ogni versione (<id giocatore>-<16 cifre a caso>), poi la riga del
+ * personaggio, che passa «da approvare». Un disegno nuovo si riapprova sempre.
+ */
+export async function caricaDisegno(playerId, adesioneId, file) {
+  const caso = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const nome = `${playerId}-${caso}`;
+  for (const lato of [256, 512]) {
+    const { error } = await sb.storage.from('personaggi').upload(`${nome}-${lato}.webp`, await inWebp(file, lato), { contentType: 'image/webp', upsert: false });
+    if (error) throw new Error(error.message);
+  }
+  return must(await sb.from('personaggi').upsert({ player_id: playerId, adesione_id: adesioneId, file: nome }, { onConflict: 'player_id' }));
+}
+/** Il calciatore ha approvato il disegno (082): come = instagram | societa. */
+export async function approvaPersonaggio(playerId, come) {
+  return must(await sb.from('personaggi').update({ stato: 'approvato', approvato_come: come }).eq('player_id', playerId));
+}
+export const urlDisegno = (file, lato = 256) => `${config()?.url || ''}/storage/v1/object/public/personaggi/${file}-${lato}.webp`;
+/** Il calciatore, col codice: a che punto e' il suo personaggio (082). */
+export async function statoPersonaggio(codice) {
+  const { data, error } = await sb.rpc('personaggio_stato', { p_codice: codice });
+  if (error) throw new Error(/function|schema cache/i.test(error.message) ? 'La pagina non è ancora attiva: riprova fra qualche giorno' : error.message);
+  return (Array.isArray(data) ? data[0] : data) || null;
+}
+/** Il calciatore ritira solo il personaggio, col suo codice (082). */
+export async function ritiraPersonaggio(codice) {
+  const { data, error } = await sb.rpc('personaggio_ritira', { p_codice: codice });
+  if (error) throw new Error(error.message);
+  return !!data;
 }
 /** I giocatori col bollino «Ha aderito» (044). Senza la 044: nessuno. */
 export async function caricaAderenti() {

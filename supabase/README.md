@@ -663,6 +663,11 @@ un nome vero non vede quel campo.
   iPhone finché `APPLE_WEB` è spento. `provenienza` segna la prima volta in ciascun posto,
   anche per chi era iscritto da prima; `admin_provenienza()` dà solo totali e SOLO al
   proprietario. La funzione dell'avviso è la stessa in `avviso-nuovi-iscritti.sql`.
+- **Personaggi dei calciatori** (082, da applicare): testo v2 con la casella del personaggio
+  (si apre con l'interruttore `personaggi_aperti`, spento), accordo scritto a parte
+  (`consensi_immagine`, con prova), `personaggi` con sigillo e registro, `personaggi_attivi()`
+  per tutti, ritiro del solo personaggio col codice (`personaggio_stato`, `personaggio_ritira`),
+  bucket `personaggi` (pubblico) e `selfie` (privato). Dettagli in `docs/PERSONAGGI.md`.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

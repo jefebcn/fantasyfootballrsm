@@ -25,3 +25,13 @@ test('la versione del testo nell\'app è quella della 044', () => {
   const sql = readFileSync(new URL('../supabase/migrations/044-consenso-calciatori.sql', import.meta.url), 'utf8');
   assert.ok(sql.includes(`select '${v}', t,`), `la 044 non inserisce la versione ${v}`);
 });
+
+test('il testo v2 col personaggio nell\'app e nella 082 è lo stesso', () => {
+  const v2 = src.match(/export const TESTO_CONSENSO_V2 = `([\s\S]*?)`;/)[1];
+  const sql = readFileSync(new URL('../supabase/migrations/082-personaggi.sql', import.meta.url), 'utf8');
+  const nelDb = sql.match(/\$testo\$([\s\S]*?)\$testo\$/)[1];
+  assert.equal(nelDb, testoInChiaro(SCELTE, v2, true));
+  const st = readFileSync(new URL('../src/state.js', import.meta.url), 'utf8');
+  const v = st.match(/VERSIONE_CONSENSO_V2 = '([^']+)'/)[1];
+  assert.ok(sql.includes(`select '${v}', t,`), `la 082 non inserisce la versione ${v}`);
+});

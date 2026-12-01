@@ -164,8 +164,23 @@ let mvp = new Set();
 export function impostaMvp(ids) { mvp = ids instanceof Set ? ids : new Set(ids || []); }
 export const mvpOra = (id) => mvp.has(id);
 
+/**
+ * I personaggi somiglianti dei calciatori (082): solo chi ha dato il consenso
+ * all'immagine e ha approvato il suo disegno. Quali sono lo decide il database
+ * (personaggi_attivi): se il consenso cade, al caricamento dopo torna la
+ * caricatura di sempre. Lo imposta state.js all'avvio: { playerId: url }.
+ * L'indirizzo cambia a ogni disegno nuovo (16 cifre a caso nel nome), quindi
+ * nessuna cache tiene un disegno ritirato o rifatto.
+ */
+let personaggi = new Map();
+export function impostaPersonaggi(voci) { personaggi = voci instanceof Map ? voci : new Map(Object.entries(voci || {})); }
+export const personaggioDi = (id) => personaggi.get(id) || null;
+export const quantiPersonaggi = () => personaggi.size;
+
 export function avatar(p, club, cls = '') {
   if (p?.id && mvp.has(p.id)) cls = `${cls} av-mvp`.trim();
+  const mio = p?.id ? personaggi.get(p.id) : null;
+  if (mio) return `<img class="av-fig av-cal av-pers ${cls}" src="${mio}" alt="" decoding="async" loading="lazy">`;
   const n = caricatura(p);
   if (n) return `<img class="av-fig av-cal ${cls}" src="media/avatar/${n}.webp" alt="" decoding="async" loading="lazy">`;
   const h = hash(String(p?.id || 'x'));

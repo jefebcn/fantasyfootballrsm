@@ -63,7 +63,7 @@ function builder(table) {
         // __MOCK_RETE_GIU__: il telefono è senza rete, le scritture delle formazioni non arrivano
         if (table === 'lineups' && op !== 'select' && typeof window !== 'undefined' && window.__MOCK_RETE_GIU__) { res({ data: null, error: { message: 'TypeError: Load failed' } }); return; }
         let data = null; const rows = T(table);
-        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
+        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'], personaggi: ['player_id'] }[table] || ['id'];
         const withDefaults = (r) => ({ id: uid(), created_at: now(), ...r });
         // __MOCK_SESSIONE_PERSA__: il token e' scaduto e la rete non l'ha
         // rinnovato, le richieste partono come anonimo. Come Supabase vero: i
@@ -90,6 +90,8 @@ function builder(table) {
         if (op === 'insert') { const list = (Array.isArray(payload) ? payload : [payload]).map(withDefaults); guardFrozen(table, list); if (table === 'adesioni_giocatori') list.forEach((r) => sigillo(r, null)); if (table === 'prove_consenso') list.forEach((r) => { r.id = T('prove_consenso').length + 1; r.impronta = Math.random().toString(16).slice(2).padEnd(64, '0'); r.caricata_at = now(); r.caricata_da = userId; }); rows.push(...list); data = list.map(expand); }
         if (op === 'upsert' && table === 'profiles') globalThis.__mockProfiloScritto = true;
         if (op === 'upsert') { const list = (Array.isArray(payload) ? payload : [payload]); guardFrozen(table, list); for (const r of list) { const i = rows.findIndex((x) => pk.every((k) => x[k] === r[k])); if (i >= 0) rows[i] = { ...rows[i], ...r }; else rows.push(withDefaults(r)); } data = list; }
+        // il sigillo dei personaggi (082), in piccolo: un disegno nuovo si riapprova
+        if (op === 'upsert' && table === 'personaggi') for (const r of (Array.isArray(payload) ? payload : [payload])) { const x = rows.find((y) => y.player_id === r.player_id); if (x && r.file) Object.assign(x, { stato: 'da_approvare', approvato_come: null }); }
         if (op === 'upsert' && table === 'lineups') inAvanti(Array.isArray(payload) ? payload : [payload]);
         if (op === 'update') { data = []; for (const r of rows) if (filters.every((f) => f(r))) { const prima = { ...r }; Object.assign(r, payload); if (table === 'adesioni_giocatori') sigillo(r, prima); data.push(expand(r)); } }
         if (op === 'delete') { const del = apply(rows); guardFrozen(table, del); tables[table] = rows.filter((r) => !del.includes(r)); data = del; }
@@ -199,6 +201,12 @@ export function createClient(_url, _key, opts) {
       onAuthStateChange(fn) { authListeners.push(fn); },
     },
     from: builder,
+    // Lo storage, in piccolo (082): si ricorda solo cosa e' stato caricato.
+    storage: { from: (bucket) => ({ async upload(path, file, opz) {
+      const lista = T('_storage');
+      if (lista.some((x) => x.bucket === bucket && x.path === path) && !opz?.upsert) return { data: null, error: { message: 'The resource already exists' } };
+      lista.push({ bucket, path, tipo: opz?.contentType || file?.type || '' }); persisti(); return { data: { path }, error: null };
+    } }) },
 
     async rpc(name, args) {
       try {
@@ -225,6 +233,23 @@ export function createClient(_url, _key, opts) {
             localStorage.setItem(CHIAVE, JSON.stringify(salv));
           } catch { /* quota */ }
           return { data: null, error: null };
+        }
+        // I personaggi (082), in piccolo: le prove preparano «personaggi» con
+        // { player_id, file, stato, consenso }, dove consenso sta per tutto il
+        // controllo che nel vero fa consenso_personaggio().
+        if (name === 'personaggi_attivi') {
+          return { data: T('personaggi').filter((p) => p.stato === 'approvato' && p.file && p.consenso !== false).map((p) => ({ player_id: p.player_id, file: p.file })), error: null };
+        }
+        if (name === 'personaggio_stato' || name === 'personaggio_ritira') {
+          const a = T('adesioni_giocatori').find((r) => r.codice === String(args.p_codice || '').trim().toUpperCase() && r.stato === 'verificato' && r.player_id);
+          if (!a) return name === 'personaggio_stato' ? { data: [], error: null } : { data: null, error: { message: 'Codice non trovato' } };
+          const p = T('personaggi').find((x) => x.player_id === a.player_id);
+          if (name === 'personaggio_ritira') {
+            if (p) { p.consenso = false; p.stato = 'ritirato'; }
+            persisti(); return { data: true, error: null };
+          }
+          return { data: [{ nome: String(a.nome || '').split(' ')[0], player_id: a.player_id, consenso: !!p && p.consenso !== false,
+            come: p && p.consenso !== false ? (p.come || 'scritto') : null, dal: p?.dal || null, disegno: p?.stato || null }], error: null };
         }
         if (name === 'verifica_registro') return { data: { righe: T('consensi_registro').length, integro: true, prima_rotta: null }, error: null };
         // Il contatore dello sponsor (018) sta PRIMA del controllo

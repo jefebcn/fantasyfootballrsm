@@ -14,6 +14,7 @@ import * as AV from './notifiche.js';
 import { appleMostrabile, appleNativo, accediNativo, annullato } from './apple.js';
 import { t } from './lingua.js';
 import { origine } from './origine.js';
+import { impostaPersonaggi, personaggioDi, quantiPersonaggi } from './avatar.js';
 
 const PREFS_KEY = 'fcs:prefs';
 export const base = buildSeason();
@@ -140,6 +141,7 @@ async function loadAll() {
   const esclusiP = remote.caricaEsclusi().catch(() => []);
   const squalificheP = remote.caricaSqualifiche().catch(() => []);
   const aderentiP = remote.caricaAderenti().catch(() => []);
+  const personaggiP = remote.caricaPersonaggi().catch(() => ({}));
   prof = (await remote.ensureProfile(user)) || { id: user.id, display_name: user.email, is_judge: false };
   await consegnaReclutatore();
   // INSIEME, NON IN FILA. Le leghe, i voti di tutti, lo sponsor e — per il
@@ -199,6 +201,7 @@ async function loadAll() {
   applicaNomi();
   squalifiche = await squalificheP;
   aderenti = new Set(await aderentiP);
+  impostaPersonaggi(await personaggiP);
   remote.subscribe(prefs.currentLeagueId, debounced);
   // Il Giudice Dati allinea il calendario dei lock senza doverselo ricordare:
   // e' un dato derivato dal calendario, identico a ogni giro, e l'RPC riscrive
@@ -826,7 +829,7 @@ function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.ch
 export const store = {
   get: () => ({ theme: prefs.theme, installedDismissed: prefs.installedDismissed, onboarded: prefs.onboarded,
     avvisi: prefs.avvisi, sfondoFoto: prefs.sfondoFoto !== false, avvisatoPer: prefs.avvisatoPer || 0, guidaVista: !!prefs.guidaVista,
-    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori }),
+    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori, bannerPersonaggi: !!prefs.bannerPersonaggi }),
   set: (patch) => { Object.assign(prefs, patch); persistPrefs(); notify(); },
 };
 export function resetAll() { localStorage.removeItem(PREFS_KEY); }
@@ -1155,8 +1158,30 @@ export async function togliSqualifica(playerId, n) {
  * listone. Da li': un si' da' il bollino «Ha aderito», un no lo esclude.
  */
 export const haAderito = (playerId) => aderenti.has(playerId);
+/** Ha il suo personaggio somigliante, approvato (082). */
+export const haPersonaggio = (playerId) => !!personaggioDi(playerId);
+export { quantiPersonaggi };
+export const statoPersonaggio = (codice) => remote.statoPersonaggio(codice);
+export const ritiraPersonaggio = async (codice) => { const ok = await remote.ritiraPersonaggio(codice); impostaPersonaggi(await remote.caricaPersonaggi().catch(() => ({}))); return ok; };
+/** La casella del personaggio e' aperta (interruttore 'personaggi_aperti', 082). */
+export const personaggiAperti = () => !!interruttori?.personaggi_aperti;
+export const caricaPersonaggiAdmin = () => remote.caricaPersonaggiAdmin();
+export const registraConsensoImmagine = (a, come, file, nota) => remote.registraConsensoImmagine(a, come, file, nota);
+export const ritiraConsensoImmagine = (id) => remote.ritiraConsensoImmagine(id);
+export const urlDisegno = (file, lato) => remote.urlDisegno(file, lato);
+/** Dopo ogni passo della console i personaggi dell'app si rileggono. */
+const rileggiPersonaggi = async () => impostaPersonaggi(await remote.caricaPersonaggi().catch(() => ({})));
+export const caricaDisegno = async (pid, adesioneId, file) => { await remote.caricaDisegno(pid, adesioneId, file); await rileggiPersonaggi(); };
+export const approvaPersonaggio = async (pid, come) => { await remote.approvaPersonaggio(pid, come); await rileggiPersonaggi(); };
+export async function impostaPersonaggiAperti(acceso) {
+  await remote.impostaInterruttore('personaggi_aperti', acceso, user.id);
+  interruttori = { ...interruttori, personaggi_aperti: acceso }; notify();
+}
 export const VERSIONE_CONSENSO = 'v1 · 17/10/2026';
-export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione: VERSIONE_CONSENSO });
+export const VERSIONE_CONSENSO_V2 = 'v2 · 01/12/2026';
+/** Col testo v2 (casella del personaggio aperta) firma la v2, anche senza spuntarla. */
+export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione: dati.v2 ? VERSIONE_CONSENSO_V2 : VERSIONE_CONSENSO });
+export const inviaSelfie = (codice, foto) => remote.inviaSelfie(codice, foto);
 export const caricaAdesioni = () => remote.caricaAdesioni();
 export const segnaAdesioneLetta = (id) => remote.segnaAdesioneLetta(id);
 export async function verificaAdesione(a, come, playerId, file) {

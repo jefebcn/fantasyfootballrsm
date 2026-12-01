@@ -303,4 +303,14 @@ export const HOME = {
   'I primi calciatori hanno il loro personaggio, col bordo lime. Giochi nel campionato? Puoi chiederlo anche tu, se ti va.': 'Los primeros futbolistas ya tienen su personaje, con el borde lima. ¿Juegas en el campeonato? Tú también puedes pedirlo, si te apetece.',
   'Un personaggio a fumetto che somiglia al calciatore, solo per chi lo chiede e lo approva. Giochi nel campionato? Scopri come funziona.': 'Un personaje de cómic que se parece al futbolista, solo para quien lo pide y lo aprueba. ¿Juegas en el campeonato? Descubre cómo funciona.',
   Nascondi: 'Ocultar',
+  // la diretta del campionato (083)
+  'Live <small>· fantapunti se finisse adesso</small>': 'Live <small>· fantapuntos si terminara ahora</small>',
+  'Provvisorio · se finisse adesso': 'Provisional · si terminara ahora',
+  'Segui la diretta': 'Sigue el directo',
+  'Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.': 'Fantapuntos provisionales: cambian con cada gol, cuentan los del acta.',
+  'Si gioca adesso': 'Se juega ahora',
+  'ancora nessun gol': 'todavía sin goles',
+  'LIVE': 'EN VIVO',
+  'FINALE': 'FINAL',
+  'aut.': 'p.p.',
 };

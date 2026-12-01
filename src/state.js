@@ -15,6 +15,7 @@ import { appleMostrabile, appleNativo, accediNativo, annullato } from './apple.j
 import { t } from './lingua.js';
 import { origine } from './origine.js';
 import { impostaPersonaggi, personaggioDi, quantiPersonaggi } from './avatar.js';
+import { mappaLive, chiaveLive, partitaLive, presenzeLive } from './live.js';
 
 const PREFS_KEY = 'fcs:prefs';
 export const base = buildSeason();
@@ -142,6 +143,7 @@ async function loadAll() {
   const squalificheP = remote.caricaSqualifiche().catch(() => []);
   const aderentiP = remote.caricaAderenti().catch(() => []);
   const personaggiP = remote.caricaPersonaggi().catch(() => ({}));
+  const liveP = remote.caricaLive().catch(() => null);
   prof = (await remote.ensureProfile(user)) || { id: user.id, display_name: user.email, is_judge: false };
   await consegnaReclutatore();
   // INSIEME, NON IN FILA. Le leghe, i voti di tutti, lo sponsor e — per il
@@ -202,6 +204,8 @@ async function loadAll() {
   squalifiche = await squalificheP;
   aderenti = new Set(await aderentiP);
   impostaPersonaggi(await personaggiP);
+  diretta = mappaLive(await liveP);
+  programmaLive();
   remote.subscribe(prefs.currentLeagueId, debounced);
   // Il Giudice Dati allinea il calendario dei lock senza doverselo ricordare:
   // e' un dato derivato dal calendario, identico a ogni giro, e l'RPC riscrive
@@ -903,6 +907,58 @@ export function match(id) { const m = base.matches.find((x) => x.id === id); ret
 export function eventsOf(matchId) { return g.matchEvents[matchId] || []; }
 export function appearancesOf(matchId) { return g.appearanceOverrides[matchId] || []; }
 
+// ---------------------------------------------------------------- diretta (083)
+/**
+ * LA DIRETTA DI UNA PARTITA (Alex, 01/12): punteggio, titolari ed eventi che
+ * la FSGC scrive mentre si gioca (src/live.js). Vale solo finche' la partita
+ * non ha il suo referto in lega e la giornata non e' congelata: da li' in
+ * poi conta solo il referto. Nessuna scrittura: e' tutta da vedere.
+ */
+let diretta = new Map();
+export function liveDi(m) {
+  if (!m) return null;
+  const d = diretta.get(chiaveLive(m.matchday, m.homeClubId, m.awayClubId));
+  if (!d || g.matchdayStatus[m.matchday] === 'frozen') return null;
+  if ((g.matchEvents[m.id] || []).length || (g.appearanceOverrides[m.id] || []).length) return null;
+  return d;
+}
+/** Presenze ed eventi della diretta di m (memo: si rifanno solo quando arriva una diretta nuova). */
+function presenzeDiretta(m) {
+  return memo(`live:${m.id}`, () => presenzeLive(liveDi(m), m));
+}
+/** Gli eventi da mostrare: quelli del referto, o quelli della diretta finche' il referto non c'e'. */
+export function eventiDi(matchId) {
+  const veri = eventsOf(matchId); if (veri.length) return veri;
+  const m = match(matchId); return m && liveDi(m) ? presenzeDiretta(m).events : [];
+}
+/** Quante partite della giornata n si stanno guardando in diretta adesso. */
+export function inDiretta(n) { return matchesOf(n).filter((m) => liveDi(m)).length; }
+/**
+ * La diretta si ricarica da sola mentre si gioca: ogni 30 secondi, a pagina
+ * visibile, da 10 minuti prima del calcio d'inizio a 3 ore e mezza dopo
+ * (come il turno dei gol). Fuori da quelle ore non chiede niente.
+ */
+let timerLive = null;
+const LIVE_OGNI = 30 * 1000;
+function siGioca(ora = Date.now()) {
+  return base.matches.some((m) => { const k = Date.parse(m.kickoffAt); return Number.isFinite(k) && ora >= k - 10 * 60000 && ora <= k + 210 * 60000; });
+}
+function programmaLive() {
+  clearTimeout(timerLive);
+  if (typeof document === 'undefined' || !user) return;
+  timerLive = setTimeout(async () => {
+    if (!document.hidden && siGioca()) {
+      // null: la rete non ha risposto, si tiene quella di prima
+      const righe = await remote.caricaLive().catch(() => null);
+      if (righe) {
+        const nuova = mappaLive(righe);
+        if (JSON.stringify([...nuova]) !== JSON.stringify([...diretta])) { diretta = nuova; notify(); }
+      }
+    }
+    programmaLive();
+  }, LIVE_OGNI);
+}
+
 /**
  * La prima giornata che si chiude nel futuro: quella su cui si puo' ancora
  * agire. Viene dal CALENDARIO e da nient'altro, e per questo non si pianta.
@@ -967,7 +1023,7 @@ export function currentMatchday() {
   });
 }
 export const hasData = (n) => !!g.matchdayStatus[n]
-  || matchesOf(n).some((m) => g.matchOverrides[m.id] || (g.matchEvents[m.id] || []).length);
+  || matchesOf(n).some((m) => g.matchOverrides[m.id] || (g.matchEvents[m.id] || []).length || liveDi(m));
 /**
  * La prossima da giocare. E' la prima ancora aperta: passato il lock non c'e'
  * piu' niente da fare su quella giornata, che i suoi voti siano arrivati o no.
@@ -1567,6 +1623,13 @@ export function ratingsOf(n) {
   return memo(`ratings:${n}`, () => {
     const map = new Map();
     for (const m of matchesOf(n)) { const evs = eventsOf(m.id); for (const a of appearancesOf(m.id)) { const player = playersById.get(a.playerId); if (!player) continue; map.set(a.playerId, { ...computeRating({ player, appearance: a, events: evs, match: m, rules: rules() }), minutes: a.minutesPlayed, matchId: m.id }); } }
+    // La diretta (083): i fantapunti «se finisse adesso» delle partite che non
+    // hanno ancora il referto in lega. live: true li fa riconoscere a schermo.
+    for (const m of matchesOf(n)) {
+      const d = liveDi(m); if (!d) continue;
+      const { appearances, events } = presenzeDiretta(m); const pm = partitaLive(m, d);
+      for (const a of appearances) { const player = playersById.get(a.playerId); if (!player || map.has(a.playerId)) continue; map.set(a.playerId, { ...computeRating({ player, appearance: a, events, match: pm, rules: rules() }), minutes: a.minutesPlayed, matchId: m.id, live: true }); }
+    }
     return map;
   });
 }

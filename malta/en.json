@@ -1301,5 +1301,14 @@
  "Nascondi": "Hide",
  "Il disegno l'ha approvato il calciatore": "The player approved this drawing",
  "Personaggio approvato dal calciatore": "Character approved by the player",
- "Giochi qui? Il tuo personaggio": "Playing here? Your character"
+ "Giochi qui? Il tuo personaggio": "Playing here? Your character",
+ "Live <small>· fantapunti se finisse adesso</small>": "Live <small>· fantasy points if it ended now</small>",
+ "Provvisorio · se finisse adesso": "Provisional · if it ended now",
+ "Segui la diretta": "Follow live",
+ "Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.": "Provisional fantasy points: they change with every goal, the official report is what counts.",
+ "Si gioca adesso": "Playing now",
+ "ancora nessun gol": "no goals yet",
+ "LIVE": "LIVE",
+ "FINALE": "FULL TIME",
+ "aut.": "o.g."
 }

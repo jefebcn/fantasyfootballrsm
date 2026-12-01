@@ -689,6 +689,17 @@ export async function caricaConteggiBanner() {
  * { playerId: indirizzo del disegno }. Senza la 082: nessuno, restano le
  * caricature. Il disegno sta nel bucket pubblico «personaggi», mai nel repo.
  */
+/**
+ * Le partite del campionato in diretta (083): le righe dell'ultimo giorno e
+ * mezzo. null se la tabella non c'e' ancora o la rete non risponde: l'app va
+ * avanti con la diretta che aveva (all'apertura, nessuna).
+ */
+export async function caricaLive() {
+  if (!sb) return null;
+  const dal = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const { data, error } = await sb.from('partite_live').select('giornata, casa, ospite, gc, go, stato, referto, aggiornato_at').gte('aggiornato_at', dal);
+  return error || !Array.isArray(data) ? null : data;
+}
 export async function caricaPersonaggi() {
   const { data, error } = await sb.rpc('personaggi_attivi');
   if (error || !Array.isArray(data)) return {};

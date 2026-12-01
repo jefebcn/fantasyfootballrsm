@@ -668,6 +668,10 @@ un nome vero non vede quel campo.
   (`consensi_immagine`, con prova), `personaggi` con sigillo e registro, `personaggi_attivi()`
   per tutti, ritiro del solo personaggio col codice (`personaggio_stato`, `personaggio_ritira`),
   bucket `personaggi` (pubblico) e `selfie` (privato). Dettagli in `docs/PERSONAGGI.md`.
+- **Partite in diretta** (083, da applicare): `partite_live`, una riga per partita del
+  campionato in corso (punteggio, titolari, eventi, cambi) scritta solo dal turno dei gol
+  (`scripts/gol-in-diretta.py --live`, chiave di servizio); la leggono tutti. L'app ne fa i
+  fantapunti provvisori «se finisse adesso» (`src/live.js`), solo da vedere: conta il referto.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

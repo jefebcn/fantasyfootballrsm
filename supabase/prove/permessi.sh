@@ -130,6 +130,20 @@ for t in personaggi consensi_immagine; do
     fi
   done
 done
+# La diretta del campionato (083): la legge chiunque, la scrive solo il turno
+# dei gol con la chiave di servizio. Un iscritto che potesse scriverci
+# cambierebbe i fantapunti provvisori di tutti.
+for ruolo in anon authenticated; do
+  [ "$(V "select has_table_privilege('$ruolo','public.partite_live','select')")" = t ] \
+    && ok "$ruolo legge partite_live" || ko "$ruolo non legge partite_live: la diretta non si vede"
+  for pr in insert update delete truncate; do
+    if [ "$(V "select has_table_privilege('$ruolo','public.partite_live','$pr')")" = f ]; then
+      ok "$ruolo non ha $pr su partite_live"
+    else
+      ko "$ruolo ha $pr su partite_live"
+    fi
+  done
+done
 # Aperta si', ma limitata: se un giorno restituisse righe invece di void
 # diventerebbe un modo per leggere il database senza account, e se l'anonimo
 # avesse i permessi sulla tabella il contatore si potrebbe riempire a mano.

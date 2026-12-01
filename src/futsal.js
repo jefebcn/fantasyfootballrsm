@@ -206,6 +206,40 @@ export function statistichePorte() {
   return s;
 }
 
+/** I portieri di una squadra, dal listone, in ordine di maglia (i nomi della sua Porta). */
+export const portieri = (club) => GIOCATORI_FUTSAL.filter((g) => g.club === club && g.ruolo === 'P')
+  .sort((a, b) => (Number(a.numero) || 99) - (Number(b.numero) || 99));
+
+/**
+ * I numeri di ogni portiere. Non fanno punti da soli (vanno nella Porta della
+ * squadra, perche' il referto non dice chi era in porta), ma le presenze in
+ * distinta, i gol e i cartellini sono loro. trend: una riga per giornata
+ * giocata, { g, ref, lato } con il referto della sua partita, o senza se la
+ * squadra non ha giocato.
+ */
+export function statistichePortieri() {
+  if (cache.has('spo')) return cache.get('spo');
+  const s = new Map();
+  const tipo = { goal: 'gol', own_goal: 'autogol', yellow: 'amm', red: 'esp', pen_missed: 'rs' };
+  for (const g of GIOCATORI_FUTSAL.filter((x) => x.ruolo === 'P')) {
+    const x = { presenze: 0, gol: 0, autogol: 0, amm: 0, esp: 0, rs: 0, trend: [] };
+    for (const n of giocate()) {
+      const refs = referti(n);
+      // dove compare in distinta (anche con un'altra squadra), se no la partita della sua
+      const ref = refs.find((r) => r.distinte.some((d) => d.includes(g.id))) || refs.find((r) => r.casa === g.club || r.ospite === g.club);
+      if (!ref) { x.trend.push({ g: n }); continue; }
+      const lato = ref.distinte[0].includes(g.id) ? 0 : ref.distinte[1].includes(g.id) ? 1 : ref.casa === g.club ? 0 : 1;
+      const inDistinta = ref.distinte[lato].includes(g.id);
+      const eventi = ref.eventi.filter((e) => e[0] === g.id);
+      if (inDistinta) { x.presenze++; for (const e of eventi) if (tipo[e[2]]) x[tipo[e[2]]]++; }
+      x.trend.push({ g: n, ref, lato, inDistinta, eventi });
+    }
+    s.set(g.id, x);
+  }
+  cache.set('spo', s);
+  return s;
+}
+
 /**
  * La classifica vera del campionato, dai risultati del calendario FSGC, e
  * quanti fantapunti a partita lasciano agli avversari per ruolo (la «difesa

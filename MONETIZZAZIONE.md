@@ -13,7 +13,7 @@ Oggi l'app gira **gratis**, ma su piani pensati per progetti personali.
 |---|---|---|
 | Vercel | **Pro, già pagato** | nessun costo in più: il piano commerciale c'è già, ed è quello che serve col banner sponsor |
 | Supabase | Free, €0 | Free regge ancora un po' (500 MB, 50k utenti/mese); **Pro 25 $/mese** quando servono i backup giornalieri e più spazio |
-| Resend | Free, 100 e-mail/giorno | 20 $/mese oltre |
+| Resend | **Pro dal 1/12/2026**: 20 $/mese, 50.000 e-mail/mese, senza tetto giornaliero | — |
 | Dominio | **1 €** il primo anno (~20 € al rinnovo) | uguale |
 | Play Console | 25 $ una tantum, già pagati | — |
 

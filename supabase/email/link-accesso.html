@@ -1,28 +1,38 @@
 <!doctype html>
-<html lang="it"><body style="margin:0;padding:0;background:#0D1733;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0D1733;padding:28px 12px;">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<title>Il tuo link per entrare</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#F1EEFB;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Entra in Fantatitano senza password.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1EEFB;padding:28px 12px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#14245A;border-radius:18px;font-family:Arial,Helvetica,sans-serif;color:#FFFFFF;">
-<tr><td align="center" style="padding:28px 28px 8px;">
-<img src="https://fantatitano.site/icons/icon-192.png" width="64" height="64" alt="Fantatitano" style="display:block;border-radius:14px;">
-<div style="margin-top:10px;font-size:20px;font-weight:900;font-style:italic;letter-spacing:.5px;">FANTATITANO</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:22px;">
+<tr><td align="center" style="padding:26px 28px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;padding-right:6px;"><img src="https://fantatitano.site/media/email/corona.png" width="40" height="35" alt="" style="display:block;border:0;"></td>
+<td style="vertical-align:middle;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:32px;line-height:35px;letter-spacing:.5px;white-space:nowrap;"><span style="color:#111111;">FANTA</span><span style="color:#4B06FC;">TITANO</span></td>
+</tr></table>
 </td></tr>
-<tr><td style="padding:12px 28px 0;">
-<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#FFC94D;">Il tuo link per entrare</h1>
-<p style="margin:0 0 22px;font-size:16px;line-height:1.5;color:#E4E9F5;">Tocca il tasto e sei dentro Fantatitano, senza password.</p>
-</td></tr>
-<tr><td align="center" style="padding:0 28px 8px;">
-<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFC94D;color:#0D1733;font-size:17px;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:999px;">Entra in Fantatitano</a>
+<tr><td align="center" style="padding:18px 28px 0;">
+<img src="https://fantatitano.site/media/email/tito-indica.png" width="134" height="180" alt="Tito" style="display:block;border:0;width:134px;height:auto;">
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;">
-<p style="margin:0 0 6px;font-size:13px;color:#B7C2E0;">Il tasto non si apre? Nell'app scrivi questo codice:</p>
-<div style="font-size:28px;font-weight:900;letter-spacing:6px;color:#FFFFFF;">{{ .Token }}</div>
+<h1 style="margin:0 0 12px;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:#111111;">Ecco la chiave del Titano</h1>
+<p style="margin:0 0 20px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#3D3A4F;">Tocca il tasto ed entri subito, senza password. Il link dura poco e si usa una volta sola.</p>
 </td></tr>
-<tr><td style="padding:18px 28px 26px;">
-<p style="margin:0;font-size:13px;line-height:1.5;color:#B7C2E0;">Il link vale una volta sola e scade dopo poco. Se non l'hai chiesto tu, ignora questa e-mail.</p>
+<tr><td align="center" style="padding:6px 28px 6px;">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#D9F51F;color:#111111;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:15px 34px 13px;border-radius:14px;border-bottom:4px solid #4B06FC;">Entra in Fantatitano</a>
+</td></tr><tr><td align="center" style="padding:18px 28px 0;">
+<p style="margin:0 0 8px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:#7A7690;">Il tasto non si apre? Nell'app scrivi questo codice:</p>
+<div style="display:inline-block;background:#F1EEFB;color:#4B06FC;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:32px;letter-spacing:8px;padding:10px 22px 8px;border-radius:12px;">{{ .Token }}</div>
+</td></tr>
+<tr><td style="padding:20px 28px 26px;">
+<p style="margin:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#7A7690;text-align:center;">Non l'hai chiesto tu? Ignora questa e-mail: senza il tasto nessuno entra nel tuo account.</p>
 </td></tr>
 </table>
-<p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#7F8BB0;">Fantatitano · il fantacalcio del campionato sammarinese · fantatitano.site</p>
+<p style="margin:18px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#7A7690;text-align:center;">Fantatitano · il fantacalcio del Campionato Sammarinese<br><a href="https://fantatitano.site" style="color:#4B06FC;text-decoration:none;font-weight:700;">Apri l'app</a></p>
 </td></tr>
 </table>
 </body></html>

@@ -1,7 +1,94 @@
 {
 "fonte": "Transfermarkt (ruoli, valori) + MFA (giocatori dei referti)",
 "regola": "P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali",
-"a_mano": {},
+"a_mano": {
+"141855": "C",
+"161995": "A",
+"140173": "C",
+"108447": "C",
+"162299": "A",
+"138300": "D",
+"101859": "A",
+"138294": "D",
+"139521": "A",
+"141849": "A",
+"110829": "C",
+"134231": "D",
+"109490": "A",
+"117939": "A"
+},
+"fonti_a_mano": {
+"141855": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Midfielders: … Jayden Roe (Hibernians FC)"
+},
+"161995": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/08/09/another-two-new-signings-for-birzebbuga-st-peters/",
+"testo": "Bosnian-Croat forward Stipe Tokić"
+},
+"140173": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Midfielders: … Ryan Debono (Mosta FC)"
+},
+"108447": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2024/09/06/under-19-coach-paul-gatt-names-squad-for-bulgaria-friendlies",
+"testo": "Midfielders: … Bradley Farrugia (Mosta FC)"
+},
+"162299": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/07/18/zabbar-st-patrick-sign-bosnian-forward/",
+"testo": "Bosnian forward Adnan Bašić"
+},
+"138300": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Defenders: Lydon Calleja Attard (Mosta FC)"
+},
+"101859": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2025/06/26/luke-montebello-completes-sliema-wanderers-move/",
+"testo": "forward Luke Montebello"
+},
+"138294": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Defenders: … Zayden Chetcuti (Mosta FC)"
+},
+"139521": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Forwards: … Luca Chetcuti (Mosta FC)"
+},
+"141849": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/21/macri-announces-final-squad-ahead-of-uefa-under-17-championship-qualifiers",
+"testo": "Forwards: … Denzel Attard (Floriana FC)"
+},
+"110829": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2025/11/11/vasco-regini-names-final-squad-for-uefa-under-19-mini-tournament/",
+"testo": "Midfielders: … Liam Micallef (Zabbar St Patrick FC)"
+},
+"134231": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/22/regini-names-final-squad-ahead-of-uefa-under-19-championship-qualifiers",
+"testo": "Defenders: … Aeneas Farrugia (Mosta FC)"
+},
+"109490": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2025/11/11/vasco-regini-names-final-squad-for-uefa-under-19-mini-tournament/",
+"testo": "Forwards: … Emerson Piscopo (Floriana FC)"
+},
+"117939": {
+"testata": "maltafootball.com",
+"url": "https://www.maltafootball.com/2026/03/22/regini-names-final-squad-ahead-of-uefa-under-19-championship-qualifiers",
+"testo": "Forwards: … Zyas Vella Newell (Floriana FC)"
+}
+},
 "abbina_a_mano": {
 "96612": "https://www.transfermarkt.com/yuri/profil/spieler/288017"
 },
@@ -1851,102 +1938,11 @@
 ],
 "senza_ruolo": [
 {
-"id": 141855,
-"squadra": "Hibernians",
-"giocatore": "Jayden Roe",
-"numero": "20",
-"minuti": 777
-},
-{
-"id": 161995,
-"squadra": "Birzebbuga St.Peter's",
-"giocatore": "Stipe Tokic",
-"numero": "15",
-"minuti": 494
-},
-{
-"id": 140173,
-"squadra": "Mosta",
-"giocatore": "Ryan Debono",
-"numero": "19",
-"minuti": 194
-},
-{
-"id": 108447,
-"squadra": "Mosta",
-"giocatore": "Bradley Farrugia",
-"numero": "33",
-"minuti": 187
-},
-{
-"id": 162299,
-"squadra": "Zabbar St.Patrick",
-"giocatore": "Adnan Basic",
-"numero": "33",
-"minuti": 176
-},
-{
-"id": 138300,
-"squadra": "Mosta",
-"giocatore": "Lydon Calleja Attard",
-"numero": "15",
-"minuti": 154
-},
-{
-"id": 101859,
-"squadra": "Sliema Wanderers",
-"giocatore": "Luke Montebello",
-"numero": "27",
-"minuti": 69
-},
-{
-"id": 138294,
-"squadra": "Mosta",
-"giocatore": "Zayden Chetcuti",
-"numero": "21",
-"minuti": 27
-},
-{
-"id": 139521,
-"squadra": "Mosta",
-"giocatore": "Luca Chetcuti",
-"numero": "16",
-"minuti": 19
-},
-{
-"id": 141849,
-"squadra": "Floriana",
-"giocatore": "Denzel Attard",
-"numero": "99",
-"minuti": 18
-},
-{
-"id": 110829,
-"squadra": "Zabbar St.Patrick",
-"giocatore": "Liam Micallef",
-"numero": "20",
-"minuti": 18
-},
-{
-"id": 134231,
-"squadra": "Mosta",
-"giocatore": "Aeneas Farrugia",
-"numero": "18",
-"minuti": 16
-},
-{
 "id": 110953,
 "squadra": "Birzebbuga St.Peter's",
 "giocatore": "Elyas Grioli",
 "numero": "19",
 "minuti": 15
-},
-{
-"id": 109490,
-"squadra": "Floriana",
-"giocatore": "Emerson Piscopo",
-"numero": "20",
-"minuti": 13
 },
 {
 "id": 99152,
@@ -1968,13 +1964,6 @@
 "giocatore": "Andrea Scribano",
 "numero": "23",
 "minuti": 7
-},
-{
-"id": 117939,
-"squadra": "Floriana",
-"giocatore": "Zyas Vella Newell",
-"numero": "27",
-"minuti": 6
 },
 {
 "id": 110608,

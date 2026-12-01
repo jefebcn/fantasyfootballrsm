@@ -5,6 +5,7 @@
 # meta' delle parole + stesso numero); i soprannomi di una parola (Dodo, Foguete) col numero.
 # Chi e' nei referti ma non nelle rose resta "senza_ruolo": il ruolo lo decide Alex in
 # "a_mano" (si conserva fra un giro e l'altro); i portieri si sanno dal referto.
+# "fonti_a_mano" {id MFA: {testata, url, testo}}: da dove viene un ruolo messo a mano (mai inventati).
 # "abbina_a_mano" {id MFA: profilo Transfermarkt}: stesso giocatore anche con squadra diversa
 # (trasferito; vale la squadra dei referti). Si conserva anche questo.
 import json, unicodedata, re, difflib, collections, os
@@ -56,9 +57,9 @@ for i, t in enumerate(tm):
     nuovi.append({'squadra': CL[chiave(t['squadra'])], 'nome': p[0] if len(p) > 1 else '', 'cognome': p[-1],
                   'numero': str(t['numero']) if t['numero'] is not None else None, **dati(t)})
 senza = [{'id': g['id'], 'squadra': sq[g['squadra']], 'giocatore': f"{g['nome']} {g['cognome']}", 'numero': g.get('numero'), 'minuti': g['minuti']}
-         for g in sorted(gi, key=lambda g: -g['minuti']) if g['id'] not in usati and g['minuti'] > 0 and not g['portiere']]
+         for g in sorted(gi, key=lambda g: -g['minuti']) if g['id'] not in usati and str(g['id']) not in vecchio.get('a_mano', {}) and g['minuti'] > 0 and not g['portiere']]
 out = {'fonte': 'Transfermarkt (ruoli, valori) + MFA (giocatori dei referti)',
        'regola': 'P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali',
-       'a_mano': vecchio.get('a_mano', {}), 'abbina_a_mano': abbina, 'giocatori': giocatori, 'nuovi': nuovi, 'senza_ruolo': senza}
+       'a_mano': vecchio.get('a_mano', {}), 'fonti_a_mano': vecchio.get('fonti_a_mano', {}), 'abbina_a_mano': abbina, 'giocatori': giocatori, 'nuovi': nuovi, 'senza_ruolo': senza}
 json.dump(out, open(f'{R}/ruoli.json', 'w'), ensure_ascii=False, indent=0)
 print('agganciati', len(giocatori), 'solo nelle rose', len(nuovi), 'nei referti senza ruolo (con minuti)', len(senza))

@@ -30,6 +30,7 @@ I documenti grandi (`IOS.md` e `PLAY.md` 23 KB, `MONETIZZAZIONE.md` 17 KB) si le
 - Le app iPhone/Android aprono fantatitano.site: ogni deploy arriva anche lì, senza aggiornamento sugli store (serve solo per cambiare la parte nativa).
 - Brand: il logo originale (corona viola disegnata a mano) non si modifica. Marchio = corona + «FANTATITANO» in Anton, alti uguali e attaccati (FANTA bianco/nero, TITANO lime/viola); niente lettere speciali nella scritta (Alex, 29/11). Font: Anton per i titoli grandi, Bebas Neue per i titoli alternativi, Montserrat per sottotitoli e testi. La mascotte è Tito, draghetto viola streetwear (felpa nera, cargo viola), senza corona.
 - Social: niente inviti tipo «scrivetelo nei commenti». Le partite si giocano sabato e domenica.
+- Social: se un post o una storia nomina un giocatore, la foto è davvero di lui (numero o cognome controllati guardandola; futsal: `social/futsal/foto-giocatori.json`, calcio: `social/gol/`). Se non c'è: foto di gruppo della sua squadra o niente foto, mai un altro giocatore col suo nome (Alex, 01/12).
 - Mai citare le app a cui ci ispiriamo (app, social, codice, documenti): il gioco si presenta da solo.
 - Buffer: al massimo una chiamata per pubblicazione, mai controlli in continuo (20/11: blocco di 24 ore). Le storie uscite si leggono dalla funzione `storie-oggi`.
 - Non inventare dati del campionato: le fonti sono il referto FSGC e gli script `scripts/importa-*.py`.

@@ -5,15 +5,16 @@ breve 80, descrizione lunga 4000). Le lunghezze le misura
 `npm test` (tests/scheda-play.test.js), così non si scopre di essere lunghi
 incollando.
 
-Le immagini stanno in questa stessa cartella e le rigenera
-`node scripts/schermate-store.cjs`: otto screenshot 1080×1920 e la grafica
-d'intestazione 1024×500, tutte JPEG — Play non vuole il canale alfa.
+Le immagini stanno in questa stessa cartella e le rigenerano
+`scripts/schermate-store.cjs` (calcio, più la grafica d'intestazione
+1024×500) e `scripts/schermate-store-futsal.cjs` (futsal), con
+`BASE=http://app.local node -r ./prove/strumenti/servi-da-disco.cjs …`:
+screenshot 1080×1920, tutte JPEG — Play non vuole il canale alfa.
 
-L'ordine in cui caricarle, che è la storia che racconta la scheda:
-`la-giornata`, `la-formazione`, `i-voti`, `il-voto-titano`, `lo-scontro`,
-`la-classifica`, `il-negozio`, `gli-highlights`. Otto schermate che mostrano
-otto cose diverse: le prime versioni avevano calendario, rosa e listone, cioè
-tre elenchi che in miniatura sembrano la stessa immagine ripetuta.
+L'ordine in cui caricarle (Alex, 1/12: tre del calcio e tre del futsal):
+`la-giornata`, `la-formazione`, `i-voti`, `futsal-home`, `futsal-squadra`,
+`futsal-statistiche`. Schermate che mostrano cose diverse: elenchi simili in
+miniatura sembrano la stessa immagine ripetuta.
 
 ---
 
@@ -42,6 +43,9 @@ Schieri 11 titolari e 7 in panchina, ordinati: al posto di un titolare senza vot
 
 SE UN DATO È SBAGLIATO, SI CONTESTA
 Hai tempo fino al martedì per segnalare un evento che non torna. Alle 20:00 la giornata si congela e non si tocca più: da quel momento la classifica è definitiva, per tutti.
+
+C'È ANCHE IL FANTAFUTSAL
+Lo stesso gioco sul campionato di futsal di San Marino: compri la rosa con i crediti, schieri cinque giocatori con il sesto uomo, segui i punti dai referti e giochi in classifica generale, nelle leghe con gli amici e nella Coppa Titano.
 
 DENTRO L'APP
 • Asta iniziale a crediti, e il mercato degli svincolati a stagione aperta

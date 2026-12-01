@@ -8,17 +8,18 @@ Le immagini stanno in `store/ios/`:
 
 - `icona-1024.png`: l'icona dell'app, 1024×1024, senza trasparenza (Apple la
   rifiuta se ha il canale alfa). È anche già dentro il progetto Xcode.
-- Sette screenshot 1290×2796, il formato iPhone 6,9" che Apple chiede. Si
-  rigenerano con `LARGO=430 ALTO=932 FUORI=store/ios node scripts/schermate-store.cjs`.
+- Sei screenshot 1290×2796, il formato iPhone 6,9" che Apple chiede: tre del
+  calcio e tre del futsal (Alex, 1/12). Si rigenerano con
+  `BASE=http://app.local LARGO=430 ALTO=932 FUORI=store/ios node -r ./prove/strumenti/servi-da-disco.cjs scripts/schermate-store.cjs`
+  e, con le stesse variabili, `scripts/schermate-store-futsal.cjs`; poi si
+  tengono solo i sei qui sotto.
 
-- Otto screenshot 1206×2622 in `store/ios-6.3/`, per la casella «iPhone con
-  Dynamic Island (display medio)» che App Store Connect chiede dal 2026.
-  Si rigenerano con `LARGO=402 ALTO=874 FUORI=store/ios-6.3 node scripts/schermate-store.cjs`
-  (poi si toglie `grafica-1024x500.jpg`, che serve solo a Google Play).
+- Gli stessi sei a 1206×2622 in `store/ios-6.3/`, per la casella «iPhone con
+  Dynamic Island (display medio)»: `LARGO=402 ALTO=874 FUORI=store/ios-6.3`.
 
 L'ordine in cui caricarli: `la-giornata`, `la-formazione`, `i-voti`,
-`il-voto-titano`, `la-classifica`, `il-negozio`, `gli-highlights` (e in
-`store/ios-6.3/` per ultimo anche `lo-scontro`).
+`futsal-home`, `futsal-squadra`, `futsal-statistiche`. In App Store Connect
+prima si cancellano le vecchie (la scheda tiene quelle già caricate).
 
 ---
 
@@ -37,7 +38,7 @@ Il fantacalcio di San Marino
 ## Testo promozionale
 
 ```
-Schiera la formazione, segui il Voto Titano calcolato dai referti delle partite e sfida i tuoi amici in una lega che dura tutta la stagione.
+Novità: il FantaFutsal! Componi la rosa nel campionato di futsal di San Marino e sfida gli amici. E nel calcio il Voto Titano nasce dai referti delle partite.
 ```
 
 ## Parole chiave
@@ -62,6 +63,9 @@ Schieri 11 titolari e 7 in panchina, ordinati: al posto di un titolare senza vot
 
 SE UN DATO È SBAGLIATO, SI CONTESTA
 Hai tempo fino al martedì per segnalare un evento che non torna. Alle 20:00 la giornata si congela e non si tocca più: da quel momento la classifica è definitiva, per tutti.
+
+C'È ANCHE IL FANTAFUTSAL
+Lo stesso gioco sul campionato di futsal di San Marino: compri la rosa con i crediti, schieri cinque giocatori con il sesto uomo, segui i punti dai referti e giochi in classifica generale, nelle leghe con gli amici e nella Coppa Titano.
 
 DENTRO L'APP
 • Asta iniziale a crediti, e il mercato degli svincolati a stagione aperta

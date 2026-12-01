@@ -44,6 +44,12 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     s.tables.futsal_iscritti = [{ user_id: s.userId, squadra: 'MagicTrip', created_at: '2026-11-21T12:00:00Z' }];
     s.tables.profiles.push({ id: 'u-luca', display_name: 'Luca', email: 'luca@esempio.it', created_at: '2026-11-01T10:00:00Z' });
     s.tables.league_members = [...(s.tables.league_members || []), { id: 'm-luca', league_id: 'L-luca', user_id: 'u-luca' }];
+    // le leghe del futsal (079, Alex 01/12): due private create da Alex, una testa a testa ancora da avviare
+    s.tables.futsal_leghe = [
+      { id: 'fl-amici', nome: 'Amici del Multieventi', tipo: 'testa', codice: 'AMICI1', creata_da: s.userId, pubblica: false, max_membri: 50, premi: [], created_at: '2026-12-01T09:00:00Z' },
+      { id: 'fl-ufficio', nome: 'Ufficio', tipo: 'somma', codice: 'UFF123', creata_da: s.userId, pubblica: false, max_membri: 50, premi: [{ posto: 1, premio: 'una pizza' }], dalla_giornata: 13, created_at: '2026-12-01T08:00:00Z' },
+    ];
+    s.tables.futsal_membri = [{ lega_id: 'fl-amici', user_id: s.userId }, { lega_id: 'fl-ufficio', user_id: s.userId }];
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   });
   await p.reload({ waitUntil: 'load' }); await w(1300);
@@ -60,6 +66,16 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(righe.some((r) => /^Alex/.test(r) && /futsal: «MagicTrip»/.test(r) && /calcio: nessuna lega/.test(r) && /FUTSAL/i.test(r)), 'Alex: futsal con la squadra, calcio nessuna lega');
   et(righe.some((r) => /^Luca/.test(r) && /calcio: 1 lega/.test(r) && /futsal: no/.test(r)), 'Luca: una lega del calcio, futsal no');
   await p.screenshot({ path: require('path').join(process.env.USCITA || '/tmp', 'admin-persone-giochi.png') });
+
+  // Leghe: in cima quelle del FantaFutsal, private comprese, con chi le ha create
+  await p.click('[data-atab="leghe"]'); await p.waitForSelector('.adm-fs-leghe', { timeout: 10000 }).catch(() => {});
+  const fs = await p.evaluate(() => ({ conti: document.querySelector('.adm-fs-conti')?.innerText || '', righe: [...document.querySelectorAll('.adm-fs-leghe .adm-u')].map((x) => x.innerText.replace(/\s+/g, ' ')), testo: document.querySelector('main')?.innerText || '' }));
+  et(/FantaFutsal/i.test(fs.testo) && /2 leghe/i.test(fs.testo) && /2 private · 0 pubbliche · create da 1 persona/.test(fs.conti), `Leghe: il futsal con quante private e chi le crea («${fs.conti}»)`);
+  et(fs.righe.length === 2 && /^Amici del Multieventi/.test(fs.righe[0]) && /creata da Alex \(«MagicTrip»\)/.test(fs.righe[0]) && /privata/i.test(fs.righe[0]) && /testa a testa/.test(fs.righe[0]) && /in attesa dell'avvio/.test(fs.righe[0]), `la testa a testa: creatore, privata, da avviare (${fs.righe[0]})`);
+  et(/^Ufficio/.test(fs.righe[1] || '') && /a somma di punti/.test(fs.righe[1]) && /punti dalla 13ª/.test(fs.righe[1]) && /in palio: una pizza/.test(fs.righe[1]), `la lega a somma: dalla 13ª, col premio (${fs.righe[1]})`);
+  et(/Fantacalcio/i.test(fs.testo), 'sotto restano le leghe del Fantacalcio');
+  await p.screenshot({ path: require('path').join(process.env.USCITA || '/tmp', 'admin-leghe-futsal.png') });
+  await p.click('[data-atab="persone"]'); await p.waitForSelector('[data-conferma]', { timeout: 15000 }).catch(() => {});
 
   await p.click('[data-conferma="u-matty"]'); await w(900);
   et(dialoghi.some((d) => /matty@esempio\.it/.test(d) && /mail/i.test(d)), 'prima chiede conferma, nominando l\'e-mail');

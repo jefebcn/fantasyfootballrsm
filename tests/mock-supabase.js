@@ -339,6 +339,29 @@ export function createClient(_url, _key, opts) {
             .forEach((l) => prima.set(l.submitted_at, Math.min(prima.get(l.submitted_at) ?? Infinity, l.matchday)));
           return new Set(prima.values()).size;
         };
+        // futsal-15: il traguardo inviti del futsal. Attivo = squadra salvata per una
+        // giornata g e una chiusura (futsal_lock) dalla g in poi già passata
+        const inCampoFs = (u) => T('futsal_formazioni').some((f) => f.user_id === u
+          && T('futsal_lock').some((l) => l.giornata >= f.giornata && new Date(l.lock_at).getTime() <= Date.now()));
+        if (name === 'futsal_traguardo_inviti') {
+          const amici = T('futsal_iscritti').filter((x) => x.invitato_da && x.invitato_da === userId);
+          return { data: { amici: amici.length, attivi: amici.filter((x) => inCampoFs(x.user_id)).length, aura: 3, maglietta: 10 }, error: null };
+        }
+        if (name === 'futsal_aure') {
+          const n = new Map();
+          T('futsal_iscritti').filter((x) => x.invitato_da && inCampoFs(x.user_id)).forEach((x) => n.set(x.invitato_da, (n.get(x.invitato_da) || 0) + 1));
+          return { data: [...n].filter(([, k]) => k >= 3).map(([id]) => id), error: null };
+        }
+        if (name === 'futsal_traguardo_elenco') {
+          if (!prof?.is_admin) throw new Error("Serve essere amministratore dell'app");
+          const per = new Map();
+          T('futsal_iscritti').filter((x) => x.invitato_da).forEach((x) => {
+            const r0 = T('futsal_iscritti').find((y) => y.user_id === x.invitato_da);
+            const r = per.get(x.invitato_da) || { utente: x.invitato_da, nome: T('profiles').find((y) => y.id === x.invitato_da)?.display_name || null, squadra: r0?.squadra || null, amici: 0, attivi: 0 };
+            r.amici++; if (inCampoFs(x.user_id)) r.attivi++; per.set(x.invitato_da, r);
+          });
+          return { data: [...per.values()].sort((a, b) => b.attivi - a.attivi || b.amici - a.amici), error: null };
+        }
         if (name === 'traguardo_inviti') {
           const amici = T('profiles').filter((x) => x.invitato_da && x.invitato_da === userId);
           return { data: { amici: amici.length, attivi: amici.filter((x) => giornateConfermate(x.id) >= 2).length, soglia: 3, giornate: 2 }, error: null };
@@ -700,6 +723,16 @@ export function createClient(_url, _key, opts) {
             max_membri: l.max_membri || 12, budget: l.rules?.budget ?? 500, premi: l.premi || [],
             started: !!l.started, creata: l.created_at,
             creatore: T('profiles').find((x) => x.id === l.created_by)?.display_name || null })), error: null };
+        }
+        if (name === 'admin_futsal_leghe') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: T('futsal_leghe').slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).map((l) => ({
+            id: l.id, nome: l.nome, tipo: l.tipo || 'somma', pubblica: !!l.pubblica,
+            membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length,
+            max_membri: l.max_membri || 50, premi: l.premi || [], avvio_giornata: l.avvio_giornata ?? null,
+            dalla_giornata: l.dalla_giornata ?? null, creata: l.created_at || now(),
+            creatore: T('profiles').find((x) => x.id === l.creata_da)?.display_name || null,
+            creatore_squadra: T('futsal_iscritti').find((x) => x.user_id === l.creata_da)?.squadra || null })), error: null };
         }
         // 033: il proprietario, come nel vero database
         if (name === 'proprietario_app') {

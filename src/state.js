@@ -547,6 +547,7 @@ export const adminGiochiConteggi = () => remote.adminGiochiConteggi();
 export const adminDaConfermare = () => remote.adminDaConfermare();
 export const adminConfermaEmail = (id) => remote.adminConfermaEmail(id);
 export const adminLeghe = (limite) => remote.adminLeghe(limite);
+export const adminFutsalLeghe = (limite) => remote.adminFutsalLeghe(limite);
 // --- moderazione (015)
 export const adminSquadre = (cerca, limite) => remote.adminSquadre(cerca, limite);
 export const adminFormazioni = (n) => remote.adminFormazioni(n);
@@ -1303,6 +1304,7 @@ export const adminGiocoConteggi = (giorni) => remote.adminGiocoConteggi(giorni);
 // Il traguardo inviti (070, docs/CRESCITA.md)
 export const traguardoInviti = () => (user ? remote.traguardoInviti().catch(() => null) : Promise.resolve(null));
 export const adminTraguardoInviti = () => remote.adminTraguardoInviti().catch(() => null);
+export const adminFutsalTraguardo = () => remote.adminFutsalTraguardo().catch(() => null);
 // Lo shop (056). Si ordina solo con un account vero sul server: in prova
 // (senza server) la pagina si vede ma il tasto non c'e'.
 export const shopDisponibile = () => !!(remote.config() && user);

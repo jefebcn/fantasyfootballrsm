@@ -26,7 +26,7 @@ async function aPagine(richiesta) {
     if ((r.data || []).length < PAGINA) return { data, error: null };
   }
 }
-const vuoto = () => ({ caricato: false, inCorso: false, attivo: true, errore: null, iscritti: [], formazioni: new Map(), leghe: [], membri: [], aMano: new Map() });
+const vuoto = () => ({ caricato: false, inCorso: false, attivo: true, errore: null, iscritti: [], formazioni: new Map(), leghe: [], membri: [], aMano: new Map(), aure: new Set() });
 let st = vuoto(), per = null;
 const ascolta = new Set();
 export const stato = () => st;
@@ -44,20 +44,23 @@ export async function carica({ forza = false } = {}) {
   try {
     // a pagine da 1000 righe: oltre, Supabase taglia SENZA errore (backend.js, tutte()), e con
     // 150 iscritti le formazioni di 7 giornate sono già di più: classifiche diverse da telefono a telefono
-    const [isc, form, leghe, membri, mano] = await Promise.all([
+    const [isc, form, leghe, membri, mano, aure] = await Promise.all([
       aPagine(() => sb.from('futsal_iscritti').select('*').order('user_id')),
       aPagine(() => sb.from('futsal_formazioni').select('*').order('giornata').order('user_id')),
       aPagine(() => sb.from('futsal_leghe').select('*').order('id')),
       aPagine(() => sb.from('futsal_membri').select('*').order('lega_id').order('user_id')),
       // i risultati a mano (futsal-12): se la tabella manca non cambia niente
-      Promise.resolve(sb.from('futsal_risultati_provvisori').select('*')).catch(() => ({ data: [] }))]);
+      Promise.resolve(sb.from('futsal_risultati_provvisori').select('*')).catch(() => ({ data: [] })),
+      // chi ha l'Aura del Titano (futsal-15): se la funzione manca, nessuno
+      Promise.resolve(sb.rpc('futsal_aure')).catch(() => ({ data: [] }))]);
     const errore = [isc, form, leghe, membri].map((r) => r.error).find(Boolean);
     if (manca(errore)) st = { ...vuoto(), caricato: true, attivo: false };
     else if (errore) st = { ...st, caricato: true, errore: errore.message };
     else {
       st = { ...vuoto(), caricato: true, iscritti: isc.data || [], leghe: leghe.data || [], membri: membri.data || [],
         formazioni: new Map((form.data || []).map((r) => [`${r.giornata}:${r.user_id}`, r])),
-        aMano: new Map((mano?.error ? [] : mano?.data || []).map((r) => [`${r.giornata}:${r.casa}:${r.ospite}`, r])) };
+        aMano: new Map((mano?.error ? [] : mano?.data || []).map((r) => [`${r.giornata}:${r.casa}:${r.ospite}`, r])),
+        aure: new Set((aure?.error ? [] : aure?.data || []).map((x) => (typeof x === 'string' ? x : x?.futsal_aure)).filter(Boolean)) };
     }
   } catch (e) { st = { ...st, caricato: true, errore: e.message }; }
   st.inCorso = false;
@@ -141,7 +144,14 @@ export async function togliAMano(p) {
 
 export async function iscriviti(squadra, colore = '#1B84C6', clubCuore = null) {
   const iniziali = squadra.split(/\s+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
-  deve(await remote.client().from('futsal_iscritti').insert({ user_id: uid(), squadra: squadra.trim(), colore, iniziali, ...(clubCuore ? { club_cuore: clubCuore } : {}) }));
+  const riga = { user_id: uid(), squadra: squadra.trim(), colore, iniziali, ...(clubCuore ? { club_cuore: clubCuore } : {}) };
+  // arrivato dal link di un amico (futsal-15): l'invito si segna sull'iscrizione
+  const da = amicoCheInvita();
+  let r = await remote.client().from('futsal_iscritti').insert(da && da !== riga.user_id ? { ...riga, invitato_da: da } : riga);
+  // database senza la futsal-15: ci si iscrive lo stesso, senza invito
+  if (r.error && da && /invitato_da/.test(r.error.message || '')) r = await remote.client().from('futsal_iscritti').insert(riga);
+  deve(r);
+  dimenticaAmico();
   await carica({ forza: true });
 }
 
@@ -174,7 +184,27 @@ export async function entraLegaPubblica(id) { const r = deve(await remote.client
 
 // ---- inviti: ?futsal-codice=F12AB3 (lega fra amici) o ?futsal-pubblica=<id>, letti all'avvio
 const INVITO = 'fcs:futsal-invito';
+// ---- il traguardo inviti del futsal (futsal-15, Alex 01/12): chi ti ha
+// mandato il link personale (?futsal-da=<id>) si ricorda fino all'iscrizione
+const AMICO = 'fcs:futsal-da';
+const amicoCheInvita = () => { try { return localStorage.getItem(AMICO) || null; } catch { return null; } };
+const dimenticaAmico = () => { try { localStorage.removeItem(AMICO); } catch { /* niente */ } };
+/** Il link personale da mandare agli amici: porta al FantaFutsal e ricorda chi l'ha mandato. */
+/** L'Aura del Titano: 3 amici portati al futsal con la squadra in campo (futsal-15). */
+export const aura = (id) => !!id && !!st.aure?.has(id);
+export function linkAmici() {
+  const u = new URL(S.linkInvito());
+  if (uid()) u.searchParams.set('futsal-da', uid());
+  u.hash = '#/futsal';
+  return u.toString();
+}
+/** Amici iscritti dal tuo link e quanti hanno la squadra in campo; null se il database non lo sa ancora. */
+export async function traguardoInviti() {
+  try { const { data, error } = await remote.client().rpc('futsal_traguardo_inviti'); return error ? null : data; } catch { return null; }
+}
 export function ricordaInvito(qs) {
+  const da = qs.get('futsal-da');
+  if (da && /^[A-Za-z0-9_-]{6,64}$/.test(da)) { try { localStorage.setItem(AMICO, da); } catch { /* senza storage niente invito */ } }
   const codice = qs.get('futsal-codice'), pubblica = qs.get('futsal-pubblica');
   const v = codice && /^[A-Za-z0-9]{4,8}$/.test(codice) ? { codice: codice.toUpperCase() } : pubblica && /^[A-Za-z0-9-]{6,64}$/.test(pubblica) ? { pubblica } : null;
   if (!v) return;

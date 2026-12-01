@@ -18,7 +18,8 @@ export const SQUADRE = [
 ].map(([id, nome]) => ({ id, nome }));
 export const squadra = new Map(SQUADRE.map((s) => [s.id, s]));
 
-export const GIOCATORI_FUTSAL = GIOCATORI.map(([id, club, nome, cognome, ruoloFsgc, numero]) => ({
+// Le righe col settimo campo non sono giocatori: si scartano (scripts/civette.mjs).
+export const GIOCATORI_FUTSAL = GIOCATORI.filter((g) => !g[6]).map(([id, club, nome, cognome, ruoloFsgc, numero]) => ({
   id, club, nome, cognome, ruoloFsgc, numero, ruolo: RUOLO_GIOCO[ruoloFsgc] || 'A',
 }));
 const perId = new Map(GIOCATORI_FUTSAL.map((g) => [g.id, g]));

@@ -166,7 +166,8 @@ export function buildSeason(_seed = 20262027) {
   // Omonimi veri esistono (fratelli, cugini): l'id tiene il progressivo per
   // società, così due "Gasperoni M." restano due tesserati distinti.
   const perClub = {};
-  const players = LISTONE.map(([clubId, firstName, lastName, role, quotation, age]) => {
+  // Le righe col settimo campo non sono giocatori: si scartano (scripts/civette.mjs).
+  const players = LISTONE.filter((r) => !r[6]).map(([clubId, firstName, lastName, role, quotation, age]) => {
     const idx = (perClub[clubId] = (perClub[clubId] || 0) + 1);
     return { id: `${clubId}_${idx}`, firstName, lastName, name: `${lastName} ${firstName[0]}.`,
       clubId, role, quotation, age, isActive: true };

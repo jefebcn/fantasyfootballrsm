@@ -22,6 +22,7 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promi
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { datiWidget } from './widget-dati.mjs';
+import { leggiCivette, conCivette } from './civette.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'pubblico');
@@ -43,6 +44,8 @@ async function* file(dir) {
   }
 }
 
+const CIVETTE = leggiCivette();
+
 const senzaCommentiHtml = (html) => html.replace(/<!--(?!\[if)[\s\S]*?-->/g, '');
 
 async function copia(rel) {
@@ -54,11 +57,11 @@ async function copia(rel) {
   // (che nomina gli script): compressi non pesano meno di tanto, e le prove
   // col browser li riscrivono al volo cercando il loro testo.
   if (DATI.test(rel)) {
-    await writeFile(a, (await readFile(da, 'utf8')).replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
+    await writeFile(a, conCivette(rel, (await readFile(da, 'utf8')).replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''), CIVETTE));
     return 1;
   }
   if (rel.endsWith('.js') || rel.endsWith('.css')) {
-    const codice = await readFile(da, 'utf8');
+    const codice = conCivette(rel, await readFile(da, 'utf8'), CIVETTE);
     const { code } = await transform(codice, {
       loader: rel.endsWith('.css') ? 'css' : 'js',
       minify: true, legalComments: 'none', charset: 'utf8',

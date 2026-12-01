@@ -46,7 +46,8 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:fs-benvenuto', '1'); // il benvenuto ha la sua prova (futsal-benvenuto.cjs)
-    localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'light' }));
+    // la richiesta delle notifiche dopo la squadra ha la sua prova (futsal-notifiche.cjs): qui è già fatta
+    localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'light', pushChiesto: { volte: 2, ultima: 0 } }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
     localStorage.setItem('fcs:futsal', '1'); window.__PROVA_FUTSAL__ = true;
     // l'invito si legge: niente foglio di condivisione, si copia
@@ -137,7 +138,9 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   // come nel calcio: senza pubbliche in cui entrare si apre «Private», e «Pubbliche» lo dice
   const aperta = await p.evaluate(() => document.querySelector('.fs-tabs-leghe .on')?.dataset.vleghe);
   await scheda('pubbliche');
-  et(aperta === 'private' && /non c'è una lega pubblica/i.test(await testo()), `B2 senza pubbliche si apre «Private» (${aperta}); «Pubbliche» dice che non ce n'è`);
+  const vuota = await testo();
+  et(aperta === 'private' && /classifica generale è già la lega pubblica/i.test(vuota) && await p.$('.fs-generale-pub a[href="#/futsal/classifica/generale"]'),
+    `B2 senza pubbliche si apre «Private» (${aperta}); «Pubbliche» dice che la lega di tutti è la classifica generale e porta lì`);
   await foto('leghe-pubbliche-vuote');
   // il primo amministratore si nomina dal database, come nel calcio (014)
   await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('fcs:mock')); st.tables.profiles.find((x) => x.id === st.userId).is_admin = true; localStorage.setItem('fcs:mock', JSON.stringify(st)); });

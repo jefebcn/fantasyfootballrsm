@@ -425,6 +425,15 @@ export function createClient(_url, _key, opts) {
               leghe: T('league_members').filter((m) => m.user_id === p2.id).length,
               squadre: T('league_members').filter((m) => m.user_id === p2.id).length })), error: null };
         }
+        if (name === 'admin_persone_giochi') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: (args.p_ids || []).slice(0, 200).map((id) => ({ id, futsal_squadra: T('futsal_iscritti').find((x) => x.user_id === id)?.squadra ?? null, futsal_leghe: T('futsal_membri').filter((m) => m.user_id === id).length })), error: null };
+        }
+        if (name === 'admin_giochi_conteggi') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          const g = T('profiles').map((p2) => ({ c: T('league_members').some((m) => m.user_id === p2.id), f: T('futsal_iscritti').some((x) => x.user_id === p2.id) }));
+          return { data: [{ persone: g.length, calcio: g.filter((x) => x.c).length, futsal: g.filter((x) => x.f).length, entrambi: g.filter((x) => x.c && x.f).length, nessuno: g.filter((x) => !x.c && !x.f).length }], error: null };
+        }
         // 030: chi non ha confermato l'e-mail (sul vero database: auth.users
         // senza email_confirmed_at). Le prove lo mettono in «da_confermare».
         if (name === 'admin_da_confermare') {
@@ -691,6 +700,16 @@ export function createClient(_url, _key, opts) {
             max_membri: l.max_membri || 12, budget: l.rules?.budget ?? 500, premi: l.premi || [],
             started: !!l.started, creata: l.created_at,
             creatore: T('profiles').find((x) => x.id === l.created_by)?.display_name || null })), error: null };
+        }
+        if (name === 'admin_futsal_leghe') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: T('futsal_leghe').slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).map((l) => ({
+            id: l.id, nome: l.nome, tipo: l.tipo || 'somma', pubblica: !!l.pubblica,
+            membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length,
+            max_membri: l.max_membri || 50, premi: l.premi || [], avvio_giornata: l.avvio_giornata ?? null,
+            dalla_giornata: l.dalla_giornata ?? null, creata: l.created_at || now(),
+            creatore: T('profiles').find((x) => x.id === l.creata_da)?.display_name || null,
+            creatore_squadra: T('futsal_iscritti').find((x) => x.user_id === l.creata_da)?.squadra || null })), error: null };
         }
         // 033: il proprietario, come nel vero database
         if (name === 'proprietario_app') {

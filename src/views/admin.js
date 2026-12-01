@@ -851,6 +851,21 @@ function daConfermare(list) {
  * tasto: il database li rifiuterebbe tutti. Qui si nascondono soltanto i
  * tasti che non servono: a decidere resta il database.
  */
+/** A che gioco gioca (078, Alex 01/12): leghe del calcio, squadra e leghe del futsal. */
+function giochiDi(u) {
+  const calcio = `calcio: ${u.leghe ? plurale(u.leghe, 'lega', 'leghe') : 'nessuna lega'}`;
+  const futsal = u.futsal_squadra === undefined ? '' : u.futsal_squadra
+    ? ` · futsal: «${esc(u.futsal_squadra)}»${u.futsal_leghe ? `, ${plurale(u.futsal_leghe, 'lega', 'leghe')}` : ''}` : ' · futsal: no';
+  return calcio + futsal;
+}
+/** Quante persone per gioco, su tutti gli iscritti all'app. */
+function giochiConteggi(c) {
+  if (c === undefined) return '';
+  if (c === null) return '<p class="small muted">Per i numeri di calcio e futsal serve la SQL <b>078</b>.</p>';
+  const v = [['Iscritti', c.persone], ['Calcio', c.calcio], ['Futsal', c.futsal], ['Tutti e due', c.entrambi], ['Nessuno', c.nessuno]];
+  return `<div class="adm-giochi">${v.map(([k, n]) => `<span><b>${n ?? 0}</b>${k}</span>`).join('')}</div>
+    <p class="small muted" style="margin:-2px 2px 8px">Calcio = in almeno una lega del fantacalcio; futsal = ha la squadra del FantaFutsal.</p>`;
+}
 function persone(list) {
   if (!list) return `<p class="small muted">Sto cercando…</p>`;
   if (!list.length) return `<p class="small muted">Nessuno con questo nome${S.isOwner() ? ' o indirizzo' : ''}.</p>`;
@@ -858,13 +873,13 @@ function persone(list) {
   return `<div class="vlist">${list.map((u) => `<div class="adm-u">
     <div class="riga">
       <span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || 'e-mail non disponibile')}</span></span>
-      <span class="tag">${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
+      <span class="tag">${u.leghe ? '<i class="calcio">calcio</i>' : ''}${u.futsal_squadra ? '<i class="futsal">futsal</i>' : ''}${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
     </div>
     <div class="dati">
       <span>iscritto ${quando(u.iscritto)}</span>
       <span>ultimo accesso ${quando(u.ultimo_accesso)}</span>
       <span>${u.email_confermata ? 'e-mail confermata' : '<b>e-mail NON confermata</b>'}</span>
-      <span>${u.leghe} ${u.leghe === 1 ? 'lega' : 'leghe'}</span>
+      <span>${giochiDi(u)}</span>
     </div>
     ${u.id === prop ? '' : `<div class="azioni">
       <button class="chip" data-ruolo="is_judge:${esc(u.id)}:${u.is_judge ? 'off' : 'on'}">${u.is_judge ? 'Togli giudice' : 'Fai giudice'}</button>
@@ -910,6 +925,34 @@ function leghe(list) {
       <div class="dati"><span>${l.membri}${l.pubblica ? `/${l.max_membri}` : ''} squadre</span>
         <span>${l.budget} crediti</span>
         <span>${l.started ? 'rose assegnate' : 'in attesa delle rose'}</span>
+        ${premio ? `<span>in palio: ${esc(premio.premio)}</span>` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+
+/**
+ * LE LEGHE DEL FANTAFUTSAL (079). Alex, 01/12: «vedere anche sul futsal chi
+ * crea leghe e se ce ne sono di private». Sopra quelle del calcio, perché
+ * sono poche: quante sono, quante private, chi le ha create.
+ */
+const plur = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`;
+function legheFutsal(list) {
+  const testa = `<div class="a-sec"><b>FantaFutsal</b><span>${Array.isArray(list) ? plur(list.length, 'lega', 'leghe') : ''}</span></div>`;
+  if (list == null) return `${testa}<p class="small muted">Sto guardando…</p>`;
+  if (list === 'assente') return `${testa}<p class="small muted">Manca la funzione sul database (079): le leghe del futsal compaiono appena è applicata.</p>`;
+  if (!Array.isArray(list)) return `${testa}<p class="small muted">Le leghe del futsal non si leggono, per ora: riprova più tardi.</p>`;
+  if (!list.length) return `${testa}<p class="small muted">Nessuna lega del futsal, per ora.</p>`;
+  const private_ = list.filter((l) => !l.pubblica).length;
+  const creatori = new Set(list.map((l) => l.creatore || '—')).size;
+  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : 'in attesa dell\'avvio') : `punti dalla ${l.dalla_giornata || 1}ª`);
+  return `${testa}<p class="small muted adm-fs-conti">${plur(private_, 'privata', 'private')} · ${plur(list.length - private_, 'pubblica', 'pubbliche')} · create da ${plur(creatori, 'persona', 'persone')}</p>
+    <div class="vlist adm-fs-leghe">${list.map((l) => {
+    const premio = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];
+    return `<div class="adm-u">
+      <div class="riga"><span class="nm"><b>${esc(l.nome)}</b><span>creata da ${esc(l.creatore || '—')}${l.creatore_squadra ? ` («${esc(l.creatore_squadra)}»)` : ''} · ${quando(l.creata)}</span></span>
+        <span class="tag">${l.pubblica ? '<i class="adm">pubblica</i>' : '<i class="giu">privata</i>'}</span></div>
+      <div class="dati"><span>${plur(l.membri, 'squadra', 'squadre')}${l.pubblica ? ` su ${l.max_membri}` : ''}</span>
+        <span>${l.tipo === 'testa' ? 'testa a testa' : 'a somma di punti'}</span>
+        <span>${stato(l)}</span>
         ${premio ? `<span>in palio: ${esc(premio.premio)}</span>` : ''}</div></div>`;
   }).join('')}</div>`;
 }
@@ -1093,7 +1136,7 @@ export const adminConsole = {
     }
     else if (aTab === 'formazioni') corpo = formazioni(cache.formazioni ?? null);
     else if (aTab === 'persone') {
-      corpo = `${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
+      corpo = `${giochiConteggi(cache.giochi)}${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
         ${persone(cache.persone)}`;
     } else if (aTab === 'squadre') {
       corpo = `<input class="field-input" id="adm-cerca" placeholder="Cerca per squadra, fantallenatore o lega" value="${esc(cerca)}" autocomplete="off">
@@ -1101,7 +1144,7 @@ export const adminConsole = {
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
     else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
-    else corpo = leghe(cache.leghe);
+    else corpo = `${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
       ${corpo}
@@ -1138,8 +1181,18 @@ export const adminConsole = {
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
+        if (aTab === 'leghe' && cache.legheFutsal === undefined) {
+          cache.legheFutsal = null;
+          try { cache.legheFutsal = await S.adminFutsalLeghe(200); } catch (e) { cache.legheFutsal = /admin_futsal_leghe|function|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.proprietario === undefined) { cache.proprietario = await S.proprietarioApp(); ctx.render(); }
         if (aTab === 'persone' && !cache.persone) { cache.persone = await S.adminPersone(cerca, 100); ctx.render(); }
+        if (aTab === 'persone' && cache.giochi === undefined) {
+          // senza la 078 la funzione non c'e': lo si dice, non e' un errore
+          try { cache.giochi = await S.adminGiochiConteggi(); } catch { cache.giochi = null; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.daConfermare === undefined) {
           // senza la 030 la funzione non c'e': lo si dice, non e' un errore
           try { cache.daConfermare = await S.adminDaConfermare(); } catch (e) { cache.daConfermare = /admin_da_confermare|function|schema cache/i.test(e.message || '') ? 'assente' : null; }

@@ -330,7 +330,17 @@ export async function adminRiepilogo() { return must(await sb.rpc('admin_riepilo
 // admin_persone e non admin_utenti: la 015 ha aggiunto la colonna "sospeso"
 // all'elenco, e un tipo di ritorno non si cambia con create or replace —
 // spiegato per esteso nella migrazione.
-export async function adminPersone(cerca, limite = 50) { return must(await sb.rpc('admin_persone', { p_cerca: cerca || null, p_limite: limite })) || []; }
+export async function adminPersone(cerca, limite = 50) {
+  const lista = must(await sb.rpc('admin_persone', { p_cerca: cerca || null, p_limite: limite })) || [];
+  // squadra e leghe del futsal di ognuno (078): senza la SQL la lista resta com'era
+  if (lista.length) {
+    const { data, error } = await sb.rpc('admin_persone_giochi', { p_ids: lista.map((u) => u.id) });
+    if (!error && Array.isArray(data)) { const g = new Map(data.map((x) => [x.id, x])); for (const u of lista) { const x = g.get(u.id); if (x) { u.futsal_squadra = x.futsal_squadra; u.futsal_leghe = x.futsal_leghe; } } }
+  }
+  return lista;
+}
+// Quante persone giocano a calcio, a futsal, a tutti e due (078).
+export async function adminGiochiConteggi() { return (must(await sb.rpc('admin_giochi_conteggi')) || [])[0] || null; }
 // Chi si e' iscritto e non ha confermato l'e-mail, e la conferma a mano (030).
 export async function adminDaConfermare() { return must(await sb.rpc('admin_da_confermare')) || []; }
 export async function adminConfermaEmail(id) { return must(await sb.rpc('admin_conferma_email', { p_user: id })); }
@@ -358,6 +368,8 @@ export async function salvaBozza(leagueId, memberId, matchday, lineup) {
   return !error;
 }
 export async function adminLeghe(limite = 50) { return must(await sb.rpc('admin_leghe', { p_limite: limite })) || []; }
+// 079: le leghe del FantaFutsal, private e pubbliche, con chi le ha create
+export async function adminFutsalLeghe(limite = 200) { return must(await sb.rpc('admin_futsal_leghe', { p_limite: limite })) || []; }
 /** Chi e' il proprietario dell'app (033). Senza la 033 la funzione non c'e': nessuno. */
 export async function proprietarioApp() { const { data, error } = await sb.rpc('proprietario_app'); return error ? null : data || null; }
 export async function adminImpostaRuolo(userId, ruolo, on) { return must(await sb.rpc('admin_imposta_ruolo', { p_user: userId, p_ruolo: ruolo, p_on: on })); }

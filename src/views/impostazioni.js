@@ -132,6 +132,7 @@ export const impostazioni = {
       ${row('globe', t('Impostazione lingua'), LINGUE.find(([k]) => k === lingua())?.[1] || 'Italiano', 'lingua')}
       ${row('bell', 'Preferenze notifiche', avvisiSottotitolo(d), 'avvisi')}
       ${row('chat', 'Contattaci', CONTATTO || 'Indirizzo non ancora impostato', 'contatto')}
+      ${CONTATTO ? row('star', 'Sponsor e collaborazioni', 'Per proporre uno sponsor, una collaborazione o chiedere informazioni', 'collabora') : ''}
       ${row('gear', 'Impostazioni avanzate', 'Tema, lega, server e diagnostica', 'avanzate')}`);
 
     const conto = group('Account', `
@@ -262,6 +263,11 @@ export const impostazioni = {
           S.store.set({ lingua: b.dataset.lingua });
           location.reload();
         };
+        return;
+      }
+      // Sponsor e collaborazioni (Alex, 1/12): stesso indirizzo di Contattaci, oggetto suo
+      if (act === 'collabora' && CONTATTO) {
+        location.href = `mailto:${CONTATTO}?subject=${encodeURIComponent('Fantatitano — sponsor e collaborazioni')}`;
         return;
       }
       if (act === 'contatto') {

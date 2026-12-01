@@ -2,6 +2,7 @@ import * as S from '../state.js';
 import { esc, fmt, icon, crest, roleChip, avatar, evTiles, pic, voteRow, dateIt, timeIt, logo, t } from '../ui.js';
 import { videoDi } from '../video.js';
 import { figura } from '../personaggio.js';
+import { etichettaLive } from '../live.js';
 
 /** Nella testata dello scontro il personaggio di chi l'ha scelto; se ce l'ha
  *  solo l'altro, qui lo stemma alla stessa altezza, se no i nomi non stanno
@@ -57,7 +58,9 @@ export function fieldTeam(res, ratings, evs, mirrored, attesa = new Map(), n = 0
     const aspetta = row.official && inAttesa(attesa, shown);
     if (row.subFor) ind.push(`<i class="segno">${pic('sostituzione-in')}</i>`); if (row.official && !aspetta) ind.push(`<i class="segno">${pic('sostituzione-out')}</i>`);
     ind.push(evTiles(evs[shown] || []).replace(/style="[^"]*"/g, ''));
-    const pill = aspetta ? `<span class="pill attesa"><span>${ora(attesa.get(P(shown).clubId))}</span></span>` : row.official ? `<span class="pill sv"><span>S.V.</span><span>${fmt(row.fantaVote)}</span></span>` : `<span class="pill"><span>${fmt(row.baseVote)}</span><span>${fmt(row.fantaVote)}</span></span>`;
+    // in diretta (083): la pastiglia col puntino rosso, perche' quel voto cambia ancora
+    const vivo = !row.official && ratings.get(shown)?.live;
+    const pill = aspetta ? `<span class="pill attesa"><span>${ora(attesa.get(P(shown).clubId))}</span></span>` : row.official ? `<span class="pill sv"><span>S.V.</span><span>${fmt(row.fantaVote)}</span></span>` : `<span class="pill${vivo ? ' live' : ''}"><span>${fmt(row.baseVote)}</span><span>${fmt(row.fantaVote)}</span></span>`;
     const cap = row.isCaptain ? '<span class="cap">C</span>' : (res.lineup.viceCaptainId === shown && !row.isCaptain ? '<span class="cap">V</span>' : '');
     return `<div class="ps" style="--tc:${club(shown).color}"><span class="av faccia">${cap}${avatar(p, club(shown))}${roleChip(row.role)}</span><span class="ind">${ind.join('')}</span>${pill}<b>${esc(p.lastName)}${row.subFor ? ` <small>(x ${esc(P(row.subFor).lastName)})</small>` : ''}</b>${contro(shown, n)}</div>`;
   }).join('')}</div>`).join('');
@@ -156,25 +159,37 @@ function probabili(n, h, a, f) {
   </div>`;
 }
 
+/**
+ * I marcatori di una partita in diretta, in una riga: «17' Rossi, 18' Bianchi».
+ * L'autogol si scrive com'e' («aut.»), per non darlo alla squadra sbagliata.
+ */
+export function marcatori(m) {
+  return S.eventiDi(m.id).filter((e) => e.type === 'goal' || e.type === 'own_goal')
+    .sort((x, y) => x.minute - y.minute)
+    .map((e) => `${e.minute}' ${esc(P(e.playerId)?.lastName || '')}${e.type === 'own_goal' ? ` (${t('aut.')})` : ''}`).join(', ');
+}
+
 export const live = {
   title: 'Live', appbar: 'none', nav: false,
   render({ params }) {
     const f = S.fixture(params.id); if (!f) return `<main class="a-body"><div class="empty"><p>${t('Partita non trovata.')}</p><a class="a-btn" href="#/">${t('Torna alla Home')}</a></div></main>`;
     const r = S.fixtureResult(f); const h = S.managersById.get(f.homeManagerId), a = S.managersById.get(f.awayManagerId);
     const n = f.matchday; const st = S.matchdayStatus(n); const ratings = S.ratingsOf(n);
-    const evs = {}; for (const m of S.matchesOf(n)) for (const e of S.eventsOf(m.id)) (evs[e.playerId] ||= []).push(e);
+    const evs = {}; for (const m of S.matchesOf(n)) for (const e of S.eventiDi(m.id)) (evs[e.playerId] ||= []).push(e);
+    const vivi = S.inDiretta(n);
     const played = r.played;
     const inserted = S.matchesOf(n).filter((m) => m.status !== 'scheduled').length;
     const head = `<div class="l-bar"><div class="row"><button class="ib flip" data-back aria-label="${t('Indietro')}">${icon('chev')}</button><div class="lg">${crest({ color: 'var(--c-titano-800)', initials: 'SR' })}<div style="min-width:0"><b>${esc(S.base.league.name)}</b><span>${t('Giornata {n}', { n })}</span></div></div><a class="ib" href="#/calendario/${n}" aria-label="${t('Calendario')}">${icon('cal')}</a><a class="ib" href="#/scheda" aria-label="${t('Scheda')}">${icon('share')}</a></div>
       <div class="l-head"><div class="tm">${testaTm(h, a)}<b>${esc(h.teamName)}</b><span>${played ? (r.home.lineup?.formation || t('non consegnata')) : ''}</span></div><div class="sc">${played ? `${r.homeGoals} – ${r.awayGoals}` : 'VS'}<small>${played ? `${fmt(r.homeScore)} – ${fmt(r.awayScore)}` : dateIt(S.matchday(n).lockAt)}</small></div><div class="tm">${testaTm(a, h)}<b>${esc(a.teamName)}</b><span>${played ? (r.away.lineup?.formation || t('non consegnata')) : ''}</span></div></div>
-      <div class="l-sub"><span class="badge badge--prov" style="background:rgba(255,255,255,.18);color:#fff">${st === 'frozen' ? icon('lock') + t('Congelato') : st === 'live' ? icon('clock') + t('Parziale <small>· {n}/8 partite inserite</small>', { n: inserted }) : st === 'provisional' ? icon('clock') + t('Provvisorio') : icon('clock') + t('Da giocare')}</span>${played && !r.forfait ? `<button class="a-btn" id="formula">${icon('calc', 'ic sm')}${t('Conversione in gol')}</button>` : ''}</div></div>`;
+      <div class="l-sub"><span class="badge badge--prov" style="background:rgba(255,255,255,.18);color:#fff">${st === 'frozen' ? icon('lock') + t('Congelato') : st === 'live' && vivi ? `<i class="live-dot"></i>${t('Live <small>· fantapunti se finisse adesso</small>')}` : st === 'live' ? icon('clock') + t('Parziale <small>· {n}/8 partite inserite</small>', { n: inserted }) : st === 'provisional' ? icon('clock') + t('Provvisorio') : icon('clock') + t('Da giocare')}</span>${played && !r.forfait ? `<button class="a-btn" id="formula">${icon('calc', 'ic sm')}${t('Conversione in gol')}</button>` : ''}</div></div>`;
     // Prima del fischio d'inizio la pagina mostrava solo un vuoto. Le probabili
     // ci sono gia': lineupFor() ripiega sulla formazione salvata, poi su quella
     // dell'ultima giornata, poi sull'undici d'ufficio, e dice quale sta usando —
     // e che senza consegna non conta: e' 0-3 a tavolino.
-    const campionato = `<div class="real">${S.matchesOf(n).map((m) => { const hc = S.clubsById.get(m.homeClubId), ac = S.clubsById.get(m.awayClubId);
-      return `<div class="rr"><div><b>${esc(hc.name)} — ${esc(ac.name)}</b><span>${m.venue ? esc(m.venue) : ''}</span></div>
-        <span class="sc${m.status === 'played' ? '' : ' stato'}">${m.status === 'played' ? `${m.homeGoals} – ${m.awayGoals}` : m.status === 'postponed' ? t('Rinviata') : timeIt(m.kickoffAt)}</span>
+    const campionato = `<div class="real">${S.matchesOf(n).map((m) => { const hc = S.clubsById.get(m.homeClubId), ac = S.clubsById.get(m.awayClubId); const d = S.liveDi(m);
+      return `<div class="rr"><div><b>${esc(hc.name)} — ${esc(ac.name)}</b><span>${d ? marcatori(m) || esc(m.venue || '') : m.venue ? esc(m.venue) : ''}</span></div>
+        ${d && m.status !== 'played' ? `<span class="sc live${d.finita ? ' finale' : ''}">${d.gc} – ${d.go}<small>${d.finita ? '' : '<i class="live-dot"></i>'}${t(etichettaLive(d))}</small></span>`
+    : `<span class="sc${m.status === 'played' ? '' : ' stato'}">${m.status === 'played' ? `${m.homeGoals} – ${m.awayGoals}` : m.status === 'postponed' ? t('Rinviata') : timeIt(m.kickoffAt)}</span>`}
         ${m.videoUrl ? `<a href="${m.videoUrl}" target="_blank" rel="noopener" class="play">${icon('play', 'ic sm')}</a>` : videoDi(m) ? `<a href="#/video" class="play" aria-label="${t('Highlights')}">${icon('play', 'ic sm')}</a>` : '<span></span>'}</div>`; }).join('')}</div>`;
     const barra = `<nav class="l-nav"><button class="${tab === 'campo' ? 'on' : ''}" data-tab="campo" aria-label="${t('Campo')}">${icon('shirt')}</button><button class="${tab === 'lista' ? 'on' : ''}" data-tab="lista" aria-label="${t('Lista')}">${icon('list')}</button><span class="sep"></span><a href="#/video" aria-label="${t('Video')}" style="display:grid;place-items:center;color:var(--text-muted)">${icon('play')}</a><button class="${tab === 'campionato' ? 'on' : ''}" data-tab="campionato" aria-label="${t('Campionato')}">${logo()}</button></nav>`;
     // Prima del fischio le due squadre si guardano sul campo, come a partita
@@ -218,7 +233,7 @@ export const live = {
       <a class="legend" href="#/regolamento" style="text-decoration:none">${icon('book')}${t('Legenda Voto Titano')}${icon('chev', 'ic sm chev')}</a>`;
     else if (tab === 'lista') body = [r.home, r.away].map((x, i) => `<div class="vlist"><div class="vhead">${esc((i ? a : h).teamName)} · ${x.lineup.formation} <span>${fmt(x.total)}</span></div>${x.rows.map((row) => row.official ? `<div class="sub"><span class="arr">↓ ${row.role}</span><span><s>${esc(P(row.playerId).name)}</s> S.V. → <b>${t('nessun sostituto')}</b></span><span class="fv">${fmt(row.fantaVote)}</span></div>` : (row.subFor ? `<div class="sub"><span class="arr">↓ ${row.role}</span><span><s>${esc(P(row.subFor).name)}</s> S.V. → <b>${esc(P(row.playerId).name)}</b></span><span class="fv">${fmt(row.fantaVote)}</span></div>` : '') + voteRow(P(row.playerId), club(row.playerId), { ...ratings.get(row.playerId), events: evs[row.playerId] || [], breakdown: row.isCaptain ? ratings.get(row.playerId).breakdown.map((l) => l.label === 'Voto base' || l.label === 'Esito collettivo' ? l : { ...l, value: l.value * 2, note: `${l.note ? l.note + ' · ' : ''}×2 capitano` }) : ratings.get(row.playerId).breakdown, fantaVote: row.fantaVote }, { captain: row.isCaptain })).join('')}</div>`).join('');
     else body = campionato;
-    const tot = `<div class="tot"><span class="pillt">${t('Totale parziali')}</span><div class="r"><b>${fmt(r.home.baseTotal)}</b><span>${t('Voto Titano')}</span><b>${fmt(r.away.baseTotal)}</b></div><hr><div class="r fv"><b>${fmt(r.homeScore)}</b><span>${t('con bonus/malus')}</span><b>${fmt(r.awayScore)}</b></div></div>`;
+    const tot = `<div class="tot"><span class="pillt">${vivi ? t('Provvisorio · se finisse adesso') : t('Totale parziali')}</span><div class="r"><b>${fmt(r.home.baseTotal)}</b><span>${t('Voto Titano')}</span><b>${fmt(r.away.baseTotal)}</b></div><hr><div class="r fv"><b>${fmt(r.homeScore)}</b><span>${t('con bonus/malus')}</span><b>${fmt(r.awayScore)}</b></div></div>`;
     const others = S.fixturesOf(n).filter((x) => x.id !== f.id);
     return `<main class="a-body" style="padding:0;gap:0">${head}<div style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px">${formula}${body}${tot}
       <div class="a-sec"><b>${t('Altri incontri')}</b><span>${t('giornata {n}', { n })}</span></div><div class="real">${others.map((x) => { const rr = S.fixtureResult(x); const hh = S.managersById.get(x.homeManagerId), aa = S.managersById.get(x.awayManagerId); return `<a class="rr" href="#/live/${x.id}" style="text-decoration:none;color:inherit"><div><b>${esc(hh.teamName)} — ${esc(aa.teamName)}</b><span>${rr.played ? `${fmt(rr.homeScore)} – ${fmt(rr.awayScore)}` : ''}</span></div><span class="sc">${rr.played ? `${rr.homeGoals} – ${rr.awayGoals}` : 'VS'}</span>${icon('chev', 'ic sm')}</a>`; }).join('')}</div></div></main>

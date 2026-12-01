@@ -111,6 +111,33 @@ export const ETA_MINIMA = 14;
 export const INVITO_CALCIATORI = false;
 
 /**
+ * «Vuoi il tuo personaggio?» (Alex, 01/12): il banner in Home sotto la
+ * copertina e la pagina #/personaggio. Gli esempi stanno nel bucket pubblico
+ * «personaggi» di Supabase (082), cartella esempi/: NON nel repository, che e'
+ * pubblico. Il nome sotto l'esempio solo per chi ha detto di si'.
+ */
+export const INVITO_PERSONAGGIO = true;
+export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
+export const PERSONAGGI_ESEMPI = [
+  { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
+  { file: 'esempi/nanni.webp', nome: 'Nanni', numero: 31 },
+  { file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
+  { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
+];
+/**
+ * I personaggi LIVE: al posto dell'avatar in formazioni, rose, listone e
+ * pagina del giocatore. Solo chi ha detto si' (Alex, 01/12: Nanni e Babboni;
+ * gli altri disegni restano esempi). Il file sta nel bucket «personaggi»,
+ * cartella giocatori/, scontornato; se manca torna l'avatar di sempre.
+ * Ritiro: togliere la riga qui e il file dal bucket.
+ */
+export const PERSONAGGI_ATTIVI = {
+  domagnano_9: 'giocatori/domagnano_9.webp', // Simone Nanni
+  domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
+  academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
+};
+
+/**
  * Chiave PUBBLICA VAPID per le notifiche a telefono chiuso. E' pubblica per
  * costruzione: sta nel frontend come la chiave anon di Supabase.
  *

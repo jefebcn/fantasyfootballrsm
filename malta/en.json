@@ -180,7 +180,7 @@
  "Squadra della settimana": "Team of the week",
  "Sto guardando quali ci sono…": "Looking for leagues…",
  "Ti serve il codice a 6 caratteri dell'organizzatore": "You need the 6-character code from the organiser",
- "Titano della {n}ª": "Titan of round {n}",
+ "Titano della {n}ª": "Player of round {n}",
  "Tocca un panchinaro per mandarlo in campo.": "Tap a substitute to bring him on.",
  "Tocca un titolare per cambiarlo o dargli la fascia: il capitano raddoppia bonus e malus (art. 6).": "Tap a starter to swap him or give him the armband: the captain doubles bonuses and penalties (rule 6).",
  "Tocca una lega per entrarci. Il tasto a destra {azione}.": "Tap a league to open it. The button on the right {azione}.",
@@ -1293,5 +1293,14 @@
  "Invia il link d'invito": "Send the invite link",
  "Non sono riuscito a preparare l'immagine.": "I couldn't prepare the image.",
  "La tua card della {n}ª giornata": "Your round {n} card",
- "Condivisione non riuscita: salva l'immagine": "Sharing failed: save the image"
+ "Condivisione non riuscita: salva l'immagine": "Sharing failed: save the image",
+ "Live <small>· fantapunti se finisse adesso</small>": "Live <small>· fantasy points if it ended now</small>",
+ "Provvisorio · se finisse adesso": "Provisional · if it ended now",
+ "Segui la diretta": "Follow live",
+ "Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.": "Provisional fantasy points: they change with every goal, the official report is what counts.",
+ "Si gioca adesso": "Playing now",
+ "ancora nessun gol": "no goals yet",
+ "LIVE": "LIVE",
+ "FINALE": "FULL TIME",
+ "aut.": "o.g."
 }

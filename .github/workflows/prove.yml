@@ -89,14 +89,17 @@ jobs:
       - name: Librerie
         run: npm install --no-audit --no-fund
       - name: Chromium
-        # Tre tentativi: il 01/12 apt non ha scaricato due font da
-        # security.ubuntu.com e il gruppo e' caduto prima di qualsiasi prova.
+        # Il 01/12 alcune macchine non raggiungevano security.ubuntu.com, unica
+        # fonte di quattro pacchetti di font: il gruppo cadeva prima di qualsiasi
+        # prova, anche ritentando. Due tentativi con le dipendenze, poi Chromium
+        # da solo (le librerie di sistema ci sono gia': la macchina ha Chrome).
         run: |
-          for i in 1 2 3; do
+          for i in 1 2; do
             npx playwright install --with-deps chromium && exit 0
-            echo "Installazione non riuscita (tentativo $i), riprovo tra 20 secondi"; sleep 20
+            echo "Dipendenze non installate (tentativo $i), riprovo tra 20 secondi"; sleep 20
           done
-          exit 1
+          echo "::warning::Chromium senza dipendenze di sistema: apt non raggiunge i suoi server"
+          npx playwright install chromium
       - name: Prove col browser
         # A ogni push senza l'audit; di notte e a mano tutte.
         env:

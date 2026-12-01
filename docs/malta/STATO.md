@@ -10,6 +10,9 @@ Aggiornato: 2026-12-01 · tema: dati del campionato maltese, import e prova graf
 - **Indirizzo: malta.fantatitano.site** (stesso deploy; l'app capisce dall'indirizzo che è Malta). Il sottodominio si aggiunge su Vercel/DNS solo al momento della prova privata (`DNS.md`).
 - **Marchio approvato** (bozza in `docs/malta/prova-grafica/tema.css`): croce di Malta a otto punte (non la George Cross della bandiera) + «FANTA» bianco e «TITANO» rosso, sotto «Fantasy Football of Malta League». Rosso #CF142B e bianco al posto di blu/viola. Il logo sammarinese non si tocca.
 - App in **inglese** (a Malta lingue ufficiali maltese e inglese; il calcio parla inglese).
+- Rosso che scende nel bianco **sfumato**, senza stacco (Alex). Coppa: **FantaMalta Cup** (nessun gioco con questo nome trovato in rete). Classifica generale come a San Marino.
+- App sugli store: Apple chiede di non fare app separate per luoghi o squadre diverse (regola 4.3, rischio rifiuto). Proposta: la stessa app Fantatitano con scelta del campionato e scheda in inglese «FantaTitano Malta»; il dominio nuovo non cambierebbe nulla. Decisione di Alex da prendere.
+- Errori di battitura: il DNS non ha `*.fantatitano.site`, quindi un sottodominio sbagliato dà «sito non trovato», non apre Fantatitano.
 - Immagine della home: `media/malta/sfondo-valletta.jpg` (La Valletta dal mare, stesso stile del Titano, 1200×509). Manca la versione notte.
 
 ## Regole per non toccare San Marino

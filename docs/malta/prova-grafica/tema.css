@@ -17,7 +17,7 @@
 .mt-marchio .mt-nome b { color:#EF2B43; font-weight:400; }
 .mt-marchio .mt-motto { white-space:nowrap; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.3em; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.92; }
 .sport-sw { display:none !important; }
-.a-hero.foto, .a-hero.foto.notte { background:linear-gradient(180deg,#8E0E1E 0,#8E0E1E calc(var(--cielo) + var(--fh) - 10px),#A90F22 calc(var(--cielo) + var(--fh) + 140px),#C0122A 80%,#CF142B 100%) !important; }
+.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#8E0E1E 0,#8E0E1E calc(var(--cielo) + var(--fh) - 10px),#C21329 calc(100% - 170px),#CF142B calc(100% - 120px),color-mix(in srgb,#CF142B 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#CF142B 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
 .a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#B5162B 0,#C98A8E calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
 .a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(142,14,30,0) 0%,rgba(142,14,30,0) 58%,rgba(142,14,30,.55) 82%,#8E0E1E 100%) !important; }
 .a-hero.foto .sfondo img { filter:none !important; }

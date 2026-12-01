@@ -50,6 +50,7 @@ const SCHERMATE = (process.env.SCHERMATE || 'home:#/,rosa:#/rosa,formazione:#/ro
   let i = 1;
   for (const [nome, hash] of SCHERMATE) {
     await p.evaluate((h) => { location.hash = h; }, hash); await w(1200);
+    if (process.env.ISPEZIONA) console.log(nome, await p.evaluate((ys) => ys.map((y) => { const e = document.elementFromPoint(200, y); const st = e && getComputedStyle(e); return `${y}: ${e?.tagName}.${[...(e?.classList || [])].join('.')} bg=${st?.backgroundImage} ${st?.backgroundColor}`; }), process.env.ISPEZIONA.split(',').map(Number)));
     await p.screenshot({ path: path.join(OUT, `${i++}-${nome}.png`) });
     await raccogli();
     if (nome === 'classifica') { const t = await p.$('text=League'); if (t) { await t.click(); await w(1000); await p.screenshot({ path: path.join(OUT, `${i++}-campionato.png`) }); await raccogli(); } }

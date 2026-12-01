@@ -5,6 +5,8 @@
 # meta' delle parole + stesso numero); i soprannomi di una parola (Dodo, Foguete) col numero.
 # Chi e' nei referti ma non nelle rose resta "senza_ruolo": il ruolo lo decide Alex in
 # "a_mano" (si conserva fra un giro e l'altro); i portieri si sanno dal referto.
+# "abbina_a_mano" {id MFA: profilo Transfermarkt}: stesso giocatore anche con squadra diversa
+# (trasferito; vale la squadra dei referti). Si conserva anche questo.
 import json, unicodedata, re, difflib, collections, os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'malta')
 tm = json.load(open(f'{R}/transfermarkt.json'))['giocatori']
@@ -36,6 +38,10 @@ for i, t in enumerate(tm):
         if p[1] >= 1 or (p[1] >= 0.5 and p[3]) or (p[3] and p[2] >= 0.5): coppie.append((p[0], i, g))
 coppie.sort(key=lambda x: -x[0])
 presi, usati, giocatori = set(), set(), {}
+abbina = vecchio.get('abbina_a_mano', {})
+for mid, prof in abbina.items():
+    i = next(i for i, t in enumerate(tm) if t.get('profilo') == prof)
+    presi.add(i); usati.add(int(mid)); giocatori[mid] = dati(tm[i])
 for _, i, g in coppie:
     if i in presi or g['id'] in usati: continue
     presi.add(i); usati.add(g['id']); giocatori[str(g['id'])] = dati(tm[i])
@@ -53,6 +59,6 @@ senza = [{'id': g['id'], 'squadra': sq[g['squadra']], 'giocatore': f"{g['nome']}
          for g in sorted(gi, key=lambda g: -g['minuti']) if g['id'] not in usati and g['minuti'] > 0 and not g['portiere']]
 out = {'fonte': 'Transfermarkt (ruoli, valori) + MFA (giocatori dei referti)',
        'regola': 'P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali',
-       'a_mano': vecchio.get('a_mano', {}), 'giocatori': giocatori, 'nuovi': nuovi, 'senza_ruolo': senza}
+       'a_mano': vecchio.get('a_mano', {}), 'abbina_a_mano': abbina, 'giocatori': giocatori, 'nuovi': nuovi, 'senza_ruolo': senza}
 json.dump(out, open(f'{R}/ruoli.json', 'w'), ensure_ascii=False, indent=0)
 print('agganciati', len(giocatori), 'solo nelle rose', len(nuovi), 'nei referti senza ruolo (con minuti)', len(senza))

@@ -8,7 +8,7 @@
  ["aria-label=\"Giornata ${prima}\">", "aria-label=\"Round ${prima}\">"],
  ["<b>Giornata ${n}</b>", "<b>Round ${n}</b>"],
  ["aria-label=\"Giornata ${dopo}\">", "aria-label=\"Round ${dopo}\">"],
- ["<b>Nessuna formazione consegnata per la ${n}ª.</b><span>Senza consegna la giornata vale zero fantapunti (art. 8.4).</span>", "<b>No line-up submitted for round ${n}.</b><span>Without a line-up the round is worth zero fantasy points (rule 8.4).</span>"],
+ ["<b>Nessuna formazione consegnata per la ${n}ª.</b><span>Senza consegna la giornata vale zero fantapunti (art. 8.4).</span>", "<b>No line-up submitted for round ${n}.</b><span>Without a line-up the round is worth zero fantasy points (art. 8.4).</span>"],
  ["`Fantapunti finora <small>· ${daGiocare === 1 ? '1 deve ancora giocare' : `${daGiocare} devono ancora giocare`}</small>` : 'Fantapunti'", "`Fantasy points so far <small>· ${daGiocare === 1 ? '1 still to play' : `${daGiocare} still to play`}</small>` : 'Fantasy points'"],
  ["` · consegnata ${dateIt(salvata.submittedAt)} alle ${timeIt(salvata.submittedAt)}`", "` · submitted ${dateIt(salvata.submittedAt)} at ${timeIt(salvata.submittedAt)}`"],
  ["<span>Consegnata come ${esc(", "<span>Submitted as ${esc("],

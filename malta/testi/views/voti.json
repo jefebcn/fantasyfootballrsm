@@ -1,8 +1,8 @@
 [
  ["t: 'Non ancora giocata'", "t: 'Not played yet'"],
- ["t: 'Gara rinviata', d: 'Si recupera entro martedì alle 18:00 (art. 10).'", "t: 'Match postponed', d: 'To be replayed by Tuesday 18:00 (rule 10).'"],
- ["t: \"Sospesa prima del 45'\", d: 'Gli eventi della gara sono annullati (art. 10).'", "t: \"Suspended before 45'\", d: 'The match events are void (rule 10).'"],
- ["t: \"Sospesa dopo il 45'\", d: 'Gli eventi restano validi, il risultato no (art. 10).'", "t: \"Suspended after 45'\", d: 'The events stand, the result does not (rule 10).'"],
- ["t: 'Decisa a tavolino', d: 'Il campo non fa testo: la gara è assegnata a tavolino (art. 10).'", "t: 'Awarded', d: 'The pitch result does not count: the match is awarded by the league (rule 10).'"],
+ ["t: 'Gara rinviata', d: 'Si recupera entro martedì alle 18:00 (art. 10).'", "t: 'Match postponed', d: 'To be replayed by Tuesday 18:00 (art. 10).'"],
+ ["t: \"Sospesa prima del 45'\", d: 'Gli eventi della gara sono annullati (art. 10).'", "t: \"Suspended before 45'\", d: 'The match events are void (art. 10).'"],
+ ["t: \"Sospesa dopo il 45'\", d: 'Gli eventi restano validi, il risultato no (art. 10).'", "t: \"Suspended after 45'\", d: 'The events stand, the result does not (art. 10).'"],
+ ["t: 'Decisa a tavolino', d: 'Il campo non fa testo: la gara è assegnata a tavolino (art. 10).'", "t: 'Awarded', d: 'The pitch result does not count: the match is awarded by the league (art. 10).'"],
  ["t: 'Voti non disponibili'", "t: 'Ratings not available'"]
 ]

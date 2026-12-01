@@ -3,7 +3,8 @@
 -- Fino alla 080 lo sponsor aveva un posto solo: la fascia in Home. Dal primo
 -- sponsor (Pepitos, 1/12/2026) ne ha due:
 --   - 'home'        la fascia di sempre, sotto il montepremi;
---   - 'formazione'  la cornice intorno al campo dove si schiera la squadra.
+--   - 'formazione'  la cornice intorno al campo dove si schiera la squadra;
+--   - 'futsal'      la stessa cornice intorno al campo del FantaFutsal.
 --
 -- La cornice si accende per sponsor (colonna `cornice`), con il colore di
 -- fondo e, se c'e', la scritta del marchio (immagine larga) al posto del
@@ -49,7 +50,7 @@ alter table public.sponsor_conteggi
 alter table public.sponsor_conteggi
   drop constraint if exists sponsor_conteggi_posto_ok;
 alter table public.sponsor_conteggi
-  add constraint sponsor_conteggi_posto_ok check (posto in ('home', 'formazione'));
+  add constraint sponsor_conteggi_posto_ok check (posto in ('home', 'formazione', 'futsal'));
 
 alter table public.sponsor_conteggi drop constraint if exists sponsor_conteggi_pkey;
 alter table public.sponsor_conteggi add primary key (sponsor_id, giorno, posto);
@@ -62,7 +63,7 @@ begin
   if p_tipo not in ('vista', 'tocco') then
     raise exception 'tipo sconosciuto: %', p_tipo;
   end if;
-  if p_posto not in ('home', 'formazione') then
+  if p_posto not in ('home', 'formazione', 'futsal') then
     raise exception 'posto sconosciuto: %', p_posto;
   end if;
   select s.lega_id, s.cornice into v_lega, v_cornice
@@ -76,7 +77,7 @@ begin
   if v_lega is not null and not public.is_league_member(v_lega) then
     return;                                   -- non e' la tua lega: non conti
   end if;
-  if p_posto = 'formazione' and not v_cornice then
+  if p_posto in ('formazione', 'futsal') and not v_cornice then
     return;                                   -- quello spazio non l'ha comprato
   end if;
   insert into public.sponsor_conteggi as c (sponsor_id, giorno, posto, viste, tocchi)

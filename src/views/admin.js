@@ -993,7 +993,8 @@ function rendiconto(x) {
   const pct = (c) => (c === null ? '—' : `${(c * 100).toFixed(1).replace('.', ',')}%`);
   const pl = (n, uno, molti) => `<b>${n}</b> ${n === 1 ? uno : molti}`;
   // PER POSTO (081): chi paga vuole sapere quale spazio rende. Il totale
-  // resta in cima, sotto la Home e la cornice della formazione.
+  // resta in cima, sotto la Home e la cornice (formazione del calcio e
+  // squadra del futsal).
   const posto = (chiave, nome) => {
     const p = S.rendicontoSponsor(x.id, chiave);
     return `<span class="sp-conti sp-posto">${nome}: ${pl(p.viste, 'vista', 'viste')} · ${pl(p.tocchi, 'tocco', 'tocchi')} · ${pct(p.ctr)}
@@ -1001,7 +1002,7 @@ function rendiconto(x) {
   };
   return `<span class="sp-conti">Totale: ${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct(r.ctr)}
     <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>
-    ${posto('home', 'Home')}${x.cornice || S.rendicontoSponsor(x.id, 'formazione').viste ? posto('formazione', 'Formazione') : ''}`;
+    ${posto('home', 'Home')}${['formazione', 'futsal'].map((k) => (x.cornice || S.rendicontoSponsor(x.id, k).viste ? posto(k, k === 'futsal' ? 'Futsal' : 'Formazione') : '')).join('')}`;
 }
 function sponsor() {
   const elenco = S.sponsorTutti();
@@ -1013,7 +1014,7 @@ function sponsor() {
   // distinguono solo da qui.
   const elencoLeghe = cache.leghe || [];
   const nomeLega = (id) => elencoLeghe.find((l) => l.id === id)?.nome || 'una lega';
-  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.cornice ? ' · Home + formazione' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
+  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
   return `<div class="adm-sp">
     ${elenco.length ? elenco.map((x) => { const [testo, cls] = stato(x); return `<div class="adm-u">
       <div class="riga">
@@ -1041,7 +1042,7 @@ function sponsor() {
       ${elencoLeghe.map((l) => `<option value="${esc(l.id)}"${b.lega === l.id ? ' selected' : ''}>Solo in ${esc(l.nome)}</option>`).join('')}
     </select>
     <p class="small muted" style="margin:4px 2px 0">Legato a una lega, lo vede solo chi ci gioca dentro — è quello che compra chi paga per la propria lega. «Tutta l'app» è il banner di sempre.</p>
-    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione</label>
+    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione (calcio e futsal)</label>
     <div class="sp-date">
       <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
       <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>

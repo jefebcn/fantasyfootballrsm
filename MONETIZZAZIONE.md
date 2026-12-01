@@ -276,8 +276,9 @@ In ordine, e sono tutte cose piccole:
    (immagine chiara) e un prodotto a metà di ogni lato, dritto e un po' dentro
    il campo (per Pepitos: occhiali da bici Extrem a sinistra, da vista Lilli a
    destra). Le fasce sopra e sotto portano allo sponsor, dentro il
-   campo nessun collegamento. **Viste e tocchi per posto**: Home e Formazione
-   si contano a parte (colonna `posto` dei conteggi), e la console li mostra
+   campo nessun collegamento. Vale anche nel FantaFutsal, intorno al campo
+   della squadra (solo sponsor di tutta l'app). **Viste e tocchi per posto**:
+   Home, Formazione e Futsal si contano a parte (colonna `posto` dei conteggi), e la console li mostra
    sotto il totale: è il numero che dice quale spazio rende.
 
 ## 6. Le cose legali da sistemare prima del primo euro

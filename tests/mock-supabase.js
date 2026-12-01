@@ -260,10 +260,10 @@ export function createClient(_url, _key, opts) {
             return { data: null, error: null };
           }
           // 081: il posto. La firma a due argomenti conta la Home; la cornice
-          // della formazione conta solo se lo sponsor l'ha accesa.
+          // (formazione e futsal) conta solo se lo sponsor l'ha accesa.
           const posto = args.p_posto || 'home';
-          if (posto !== 'home' && posto !== 'formazione') throw new Error('posto sconosciuto: ' + posto);
-          if (posto === 'formazione' && !sp.cornice) return { data: null, error: null };
+          if (!['home', 'formazione', 'futsal'].includes(posto)) throw new Error('posto sconosciuto: ' + posto);
+          if (posto !== 'home' && !sp.cornice) return { data: null, error: null };
           let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi && (x.posto || 'home') === posto);
           if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, posto, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
           if (args.p_tipo === 'vista') riga.viste++; else riga.tocchi++;

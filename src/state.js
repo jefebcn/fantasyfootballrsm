@@ -1314,6 +1314,16 @@ export function sponsorInVetrina() {
   // il database li manda comunque, perche' li deve poter gestire.
   return sponsor.find((s) => !s.lega && inFinestra(s)) || null;
 }
+/**
+ * Lo sponsor del FantaFutsal (081): solo quelli di tutta l'app. Le leghe del
+ * calcio nel futsal non ci sono, quindi uno sponsor comprato per una lega del
+ * calcio non deve finire intorno al campo del futsal.
+ */
+export function sponsorDiTuttaLApp() {
+  if (prudente()) return null;
+  const oggi = now().toISOString().slice(0, 10);
+  return sponsor.find((s) => !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
+}
 /** Tutti quelli che il database lascia vedere: per la console. */
 export const sponsorTutti = () => sponsor.slice();
 /** Gli errori dei telefoni (022): li manda diagnostica.js, li legge la console. */
@@ -1355,7 +1365,7 @@ export async function eliminaSponsor(id) { await remote.eliminaSponsor(id); awai
  */
 const VISTO_KEY = 'fcs:sponsor-visto';
 const visteDiSessione = new Set();
-const POSTI_SPONSOR = new Set(['home', 'formazione']);
+const POSTI_SPONSOR = new Set(['home', 'formazione', 'futsal']);
 export function contaSponsor(id, tipo, posto = 'home') {
   if (!id || (tipo !== 'vista' && tipo !== 'tocco') || !POSTI_SPONSOR.has(posto)) return false;
   if (tipo === 'vista') {

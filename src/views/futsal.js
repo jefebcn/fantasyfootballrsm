@@ -19,6 +19,7 @@ import { magliaFs, logoFs, caricaFs } from '../futsal-grafica.js';
 import * as FB from './futsal-benvenuto.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
+import { cornice, contaCornice } from '../sponsor-cornice.js';
 
 /**
  * Lo stemma di una squadra del FantaFutsal. Con l'AURA DEL TITANO (3 amici
@@ -620,11 +621,11 @@ export const futsalSquadra = {
       ${!prima ? primaGiornata(n, m) : ''}
       <p class="small muted fs-nota">${esc(m.testo)}.${m.aperto ? ` ${bil.primo !== null && bil.primo < n ? `${R.cambiGratis === 1 ? 'Un cambio gratis' : `${R.cambiGratis} cambi gratis`}, poi −${R.malusCambio} punto a cambio.` : 'Prima rosa: cambi illimitati e gratis.'}` : ' Puoi cambiare schema, chi va in campo, sesto uomo e capitano, ma non comprare o vendere.'}</p>
       <div class="seg seg-cls fs-schemi" role="tablist" aria-label="Schema">${Object.keys(R.schemi).map((k) => `<button data-schema="${k}" class="${b.schema === k ? 'on' : ''}">${k}${k === R.bonusDifesa.schema ? ' bonus' : ''}</button>`).join('')}</div>
-      <div class="fs-campo">${CAMPO}
+      ${cornice(`<div class="fs-campo">${CAMPO}
         <div class="fs-linea">${linea('A', s.A)}</div>
         <div class="fs-linea">${linea('D', s.D)}</div>
         <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true })}</div>
-      </div>
+      </div>`, Stato.sponsorDiTuttaLApp(), 'futsal')}
       <div class="fs-panca">
         <p><span>Sesto uomo · 100%</span><span>Panchina · ${fmt(R.panchina * 100, 0)}%</span></p>
         <div>${pan.map(({ slot, id }) => cartellino(slot, id, n, { sesto: id && id === b.sesto, peso: id ? (id === b.sesto ? '6°' : '½') : null })).join('')}</div>
@@ -642,6 +643,7 @@ export const futsalSquadra = {
   mount(root, ctx) {
     caricaE(ctx);
     montaIscrizione(root, ctx);
+    contaCornice(root);   // lo sponsor intorno al campo (081), se c'e'
     const main = root.querySelector('main');
     const n = Number(ctx.params.n) || daPreparare() || F.giornataCorrente();
     if (mossa) { scorriCrediti(root, mossa.da); mossa = null; }
@@ -736,9 +738,9 @@ function risultati(n) {
   return `<main class="a-body fs">
     <div class="fs-cruscotto"><span><b>${n}ª</b>giornata</span><span class="fs-merc chiuso"><b>Chiuso</b>mercato</span><span><b>${r ? fmt(r.totale) : '–'}</b>${mancano ? 'parziali' : 'fantapunti'}</span><span><b>${b.schema}</b>schema</span></div>
     <p class="small muted fs-nota">${r ? `${mancano ? `Punti parziali: ${mancano === 1 ? 'manca 1 partita' : `mancano ${mancano} partite`}. ` : ''}I punti dai referti FSGC. R = riposa, prende la media${mancano ? ' a fine giornata' : ''}.` : 'La giornata è chiusa: i punti arrivano con i referti FSGC, di solito il giorno dopo.'}</p>
-    <div class="fs-campo">${CAMPO}
+    ${cornice(`<div class="fs-campo">${CAMPO}
       <div class="fs-linea">${linea('A', s.A)}</div><div class="fs-linea">${linea('D', s.D)}</div>
-      <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true, riga: r?.righe[0], modificabile: false })}</div></div>
+      <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true, riga: r?.righe[0], modificabile: false })}</div></div>`, Stato.sponsorDiTuttaLApp(), 'futsal')}
     <div class="fs-panca"><p><span>Sesto uomo · 100%</span><span>Panchina · ${fmt(R.panchina * 100, 0)}%</span></p><div>${pan}</div></div>
     ${r ? tabellaPunti(r, n) : ''}
     ${vai}

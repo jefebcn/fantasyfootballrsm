@@ -5,54 +5,7 @@ import { schedeRosa } from './rosa.js';
 import * as M from '../formazione-mosse.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { vibra, formazioneConfermata } from '../nativo.js';
-
-/**
- * LO SPONSOR INTORNO AL CAMPO (081). La formazione e' la schermata che si
- * guarda piu' a lungo: chi ha comprato la cornice incornicia il campo, con la
- * scritta sopra, il nome sui lati e la sua riga sotto.
- *
- * Senza la targhetta «Sponsor» (Alex, 1/12: c'e' gia' nella fascia in Home),
- * ma i collegamenti restano rel="sponsored", e sono solo le due fasce sopra
- * e sotto: il campo dentro
- * resta del gioco, e un tocco su un giocatore non apre mai il sito di
- * nessuno. Si conta a parte (posto 'formazione'), per dire a chi paga quanto
- * rende quello spazio e non solo il totale.
- */
-const INDIRIZZO_OK = /^(https?:\/\/|\/)/i;
-const COLORE_OK = /^#[0-9a-f]{6}$/i;
-// Su un fondo chiaro le scritte bianche spariscono: allora diventano nere.
-const fondoChiaro = (hex) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6;
-};
-function cornice(campo) {
-  const sp = S.sponsorInVetrina();
-  if (!sp || !sp.cornice) return campo;
-  const link = INDIRIZZO_OK.test(sp.link || '') ? sp.link : '';
-  const scritta = INDIRIZZO_OK.test(sp.scritta || '') ? sp.scritta : '';
-  const colore = COLORE_OK.test(sp.colore || '') ? sp.colore : '#111111';
-  const fascia = (cls, dentro) => (link
-    ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener sponsored" data-spon-tocco>${dentro}</a>`
-    : `<div class="${cls}">${dentro}</div>`);
-  const nome = esc(sp.nome);
-  // Discrete e lungo quasi tutto il lato, ma con il nome sempre intero:
-  // ripetuto a tappeto si tagliava alle estremita' e si leggeva male (Alex,
-  // 1/12). Due nomi interi, uno per estremita' (tre non ci stavano sui
-  // telefoni piccoli), e a meta' lato un suo prodotto in rilievo, dritto e un
-  // po' dentro il campo: per Pepitos gli occhiali da bici a sinistra e quelli
-  // da vista a destra. Non si toccano: un tocco li attraversa e arriva al
-  // campo. Senza immagine, un punto.
-  const ok = (u) => (INDIRIZZO_OK.test(u || '') ? u : '');
-  const dx = ok(sp.simbolo); const sx = ok(sp.simboloSx) || dx;
-  const lato = `<i>${nome}</i>${dx ? '<b class="sc-vuoto"></b>' : '<i>·</i>'}<i>${nome}</i>`;
-  const prodotti = dx ? `<img class="sc-ogg sx" src="${esc(sx)}" alt="" aria-hidden="true"><img class="sc-ogg dx" src="${esc(dx)}" alt="" aria-hidden="true">` : '';
-  return `<div class="spon-cornice${fondoChiaro(colore) ? ' chiaro' : ''}" style="--sc:${colore}" data-sponsor="${esc(sp.id)}">
-    ${fascia('sc-alto', scritta ? `<img src="${esc(scritta)}" alt="${nome}">` : `<b>${nome}</b>`)}
-    <span class="sc-lato sx" aria-hidden="true">${lato}</span><span class="sc-lato dx" aria-hidden="true">${lato}</span>${prodotti}
-    ${campo}
-    ${fascia('sc-basso', `<span>${esc(sp.claim || sp.nome)}</span>${link ? `<b>${t('Scopri')} ›</b>` : ''}`)}
-  </div>`;
-}
+import { cornice, contaCornice } from '../sponsor-cornice.js';
 
 let draft = null; let draftFor = null;
 // la formazione com'era all'apertura (gia' sistemata) o all'ultima conferma: per formazioneInSospeso
@@ -352,7 +305,7 @@ export const formazione = {
       <div class="moduli spenti" aria-hidden="true">${S.rules().modules.map((m) => `<span class="chip mod${m === d.formation ? ' on' : ''}">${m}</span>`).join('')}</div>`
     : `<p class="small muted nota">${t('Si cambia a ogni giornata: {n} moduli, la rosa li copre tutti.', { n: S.rules().modules.length })}</p>
       <div class="moduli" data-modules>${S.rules().modules.map((m) => `<button class="chip mod${m === d.formation ? ' on' : ''}" data-mod="${m}" ${locked ? 'disabled' : ''}>${m}</button>`).join('')}</div>`}
-      ${cornice(`<div class="pitch-wrap"><div class="pitch${!locked ? ' con-avv' : ''}">${CAMPO}${line('P')}${line('D')}${line('C')}${line('A')}</div></div>`)}
+      ${cornice(`<div class="pitch-wrap"><div class="pitch${!locked ? ' con-avv' : ''}">${CAMPO}${line('P')}${line('D')}${line('C')}${line('A')}</div></div>`, S.sponsorInVetrina(), 'formazione')}
       ${!locked && !b ? `<p class="small muted nota fm-nota">${t('<b>FM</b> è la fantamedia: la media dei fantavoti nelle partite giocate fin qui. <span class="fm-su">Verde</span> da 7 in su, <span class="fm-giu">rossa</span> sotto il 6.')} ${t('Sotto, la partita della giornata: <b>vs</b> in casa, <b>@</b> fuori.')}</p>` : ''}
       <div class="a-sec"><b>${t('Panchina')}</b><span class="copertura">${editabile ? M.RUOLI.map((r) => `<i class="${ruoliPanca.has(r) ? '' : 'manca'}" title="${ruoliPanca.has(r) ? t('{ruolo} in panchina', { ruolo: uno(r) }) : t('nessun {ruolo} in panchina', { ruolo: uno(r) })}">${r}</i>`).join('') : ''}${bench.filter(Boolean).length}/7</span></div>
       <p class="small muted nota">${t('L\'ordine conta: al posto di un titolare senza voto entra il <b>primo panchinaro dello stesso ruolo</b> (art. 8.2).')}${editabile ? ` ${t('Tocca un panchinaro per mandarlo in campo.')}` : ''}</p>
@@ -377,13 +330,7 @@ export const formazione = {
     </main>`;
   },
   mount(root, ctx) {
-    // La cornice si conta qui, dove e' nel documento per davvero (come la
-    // fascia in Home): una vista per dispositivo al giorno, il tocco sempre.
-    const sc = root.querySelector('.spon-cornice');
-    if (sc) {
-      S.contaSponsor(sc.dataset.sponsor, 'vista', 'formazione');
-      sc.querySelectorAll('[data-spon-tocco]').forEach((a) => a.addEventListener('click', () => S.contaSponsor(sc.dataset.sponsor, 'tocco', 'formazione')));
-    }
+    contaCornice(root);   // la cornice dello sponsor (081), se c'e'
     if (S.schieramentoBloccato()) return;   // la schermata e' un avviso, non ha niente da agganciare
     const d = ensureDraft(); const n = S.giornataDaSchierare(); const me = S.me(); const st = S.matchdayStatus(n);
     if (st !== 'open' && st !== 'scheduled') return;

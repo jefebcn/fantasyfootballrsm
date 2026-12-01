@@ -930,6 +930,34 @@ function leghe(list) {
 }
 
 /**
+ * LE LEGHE DEL FANTAFUTSAL (079). Alex, 01/12: «vedere anche sul futsal chi
+ * crea leghe e se ce ne sono di private». Sopra quelle del calcio, perché
+ * sono poche: quante sono, quante private, chi le ha create.
+ */
+const plur = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`;
+function legheFutsal(list) {
+  const testa = `<div class="a-sec"><b>FantaFutsal</b><span>${Array.isArray(list) ? plur(list.length, 'lega', 'leghe') : ''}</span></div>`;
+  if (list == null) return `${testa}<p class="small muted">Sto guardando…</p>`;
+  if (list === 'assente') return `${testa}<p class="small muted">Manca la funzione sul database (079): le leghe del futsal compaiono appena è applicata.</p>`;
+  if (!Array.isArray(list)) return `${testa}<p class="small muted">Le leghe del futsal non si leggono, per ora: riprova più tardi.</p>`;
+  if (!list.length) return `${testa}<p class="small muted">Nessuna lega del futsal, per ora.</p>`;
+  const private_ = list.filter((l) => !l.pubblica).length;
+  const creatori = new Set(list.map((l) => l.creatore || '—')).size;
+  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : 'in attesa dell\'avvio') : `punti dalla ${l.dalla_giornata || 1}ª`);
+  return `${testa}<p class="small muted adm-fs-conti">${plur(private_, 'privata', 'private')} · ${plur(list.length - private_, 'pubblica', 'pubbliche')} · create da ${plur(creatori, 'persona', 'persone')}</p>
+    <div class="vlist adm-fs-leghe">${list.map((l) => {
+    const premio = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];
+    return `<div class="adm-u">
+      <div class="riga"><span class="nm"><b>${esc(l.nome)}</b><span>creata da ${esc(l.creatore || '—')}${l.creatore_squadra ? ` («${esc(l.creatore_squadra)}»)` : ''} · ${quando(l.creata)}</span></span>
+        <span class="tag">${l.pubblica ? '<i class="adm">pubblica</i>' : '<i class="giu">privata</i>'}</span></div>
+      <div class="dati"><span>${plur(l.membri, 'squadra', 'squadre')}${l.pubblica ? ` su ${l.max_membri}` : ''}</span>
+        <span>${l.tipo === 'testa' ? 'testa a testa' : 'a somma di punti'}</span>
+        <span>${stato(l)}</span>
+        ${premio ? `<span>in palio: ${esc(premio.premio)}</span>` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+
+/**
  * Gli sponsor, dalla console.
  *
  * Il modulo e' uno solo: vuoto crea, con un id modifica. Due moduli separati
@@ -1116,7 +1144,7 @@ export const adminConsole = {
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
     else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
-    else corpo = leghe(cache.leghe);
+    else corpo = `${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
       ${corpo}
@@ -1153,6 +1181,11 @@ export const adminConsole = {
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
+        if (aTab === 'leghe' && cache.legheFutsal === undefined) {
+          cache.legheFutsal = null;
+          try { cache.legheFutsal = await S.adminFutsalLeghe(200); } catch (e) { cache.legheFutsal = /admin_futsal_leghe|function|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.proprietario === undefined) { cache.proprietario = await S.proprietarioApp(); ctx.render(); }
         if (aTab === 'persone' && !cache.persone) { cache.persone = await S.adminPersone(cerca, 100); ctx.render(); }
         if (aTab === 'persone' && cache.giochi === undefined) {

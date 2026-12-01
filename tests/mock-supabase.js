@@ -701,6 +701,16 @@ export function createClient(_url, _key, opts) {
             started: !!l.started, creata: l.created_at,
             creatore: T('profiles').find((x) => x.id === l.created_by)?.display_name || null })), error: null };
         }
+        if (name === 'admin_futsal_leghe') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: T('futsal_leghe').slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).map((l) => ({
+            id: l.id, nome: l.nome, tipo: l.tipo || 'somma', pubblica: !!l.pubblica,
+            membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length,
+            max_membri: l.max_membri || 50, premi: l.premi || [], avvio_giornata: l.avvio_giornata ?? null,
+            dalla_giornata: l.dalla_giornata ?? null, creata: l.created_at || now(),
+            creatore: T('profiles').find((x) => x.id === l.creata_da)?.display_name || null,
+            creatore_squadra: T('futsal_iscritti').find((x) => x.user_id === l.creata_da)?.squadra || null })), error: null };
+        }
         // 033: il proprietario, come nel vero database
         if (name === 'proprietario_app') {
           if (!amministro()) throw new Error("Serve essere amministratore dell'app");

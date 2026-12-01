@@ -368,6 +368,8 @@ export async function salvaBozza(leagueId, memberId, matchday, lineup) {
   return !error;
 }
 export async function adminLeghe(limite = 50) { return must(await sb.rpc('admin_leghe', { p_limite: limite })) || []; }
+// 079: le leghe del FantaFutsal, private e pubbliche, con chi le ha create
+export async function adminFutsalLeghe(limite = 200) { return must(await sb.rpc('admin_futsal_leghe', { p_limite: limite })) || []; }
 /** Chi e' il proprietario dell'app (033). Senza la 033 la funzione non c'e': nessuno. */
 export async function proprietarioApp() { const { data, error } = await sb.rpc('proprietario_app'); return error ? null : data || null; }
 export async function adminImpostaRuolo(userId, ruolo, on) { return must(await sb.rpc('admin_imposta_ruolo', { p_user: userId, p_ruolo: ruolo, p_on: on })); }

@@ -15,7 +15,15 @@
 "110829": "C",
 "134231": "D",
 "109490": "A",
-"117939": "A"
+"117939": "A",
+"138284": "D",
+"110608": "C",
+"99152": "C",
+"110201": "A",
+"138933": "D",
+"111173": "C",
+"137312": "C",
+"110953": "C"
 },
 "fonti_a_mano": {
 "141855": {
@@ -87,6 +95,46 @@
 "testata": "maltafootball.com",
 "url": "https://www.maltafootball.com/2026/03/22/regini-names-final-squad-ahead-of-uefa-under-19-championship-qualifiers",
 "testo": "Forwards: … Zyas Vella Newell (Floriana FC)"
+},
+"138284": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/79947--mosta/squad/",
+"testo": "Defenders: A. Scribano (ITA, 17)"
+},
+"110608": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/79947--mosta/squad/",
+"testo": "Midfielders: S. Vassallo (MLT, 19)"
+},
+"99152": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/79947--mosta/squad/",
+"testo": "Midfielders: J. Scerri (MLT, 22)"
+},
+"110201": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/64201/squad/",
+"testo": "Forwards: J. Bartolo (MLT, 20)"
+},
+"138933": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/64201/squad/",
+"testo": "Defenders: K. Pace (MLT, 17)"
+},
+"111173": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/64201/squad/",
+"testo": "Midfielders: Z. Abo Assaf (MLT, 19)"
+},
+"137312": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/nationalassociations/teams/84734--balzan/squad/",
+"testo": "Midfielders: Z. Cassar (MLT, 18). Non Zachary Cassar, difensore del Valletta"
+},
+"110953": {
+"testata": "UEFA.com",
+"url": "https://www.uefa.com/uefaconferenceleague/clubs/players/250210210--elyas-grioli",
+"testo": "Midfielder (pagina UEFA Conference League, ai tempi degli Hibernians, n. 34). Incerto: un aggregatore lo dà difensore al Birzebbuga"
 }
 },
 "abbina_a_mano": {
@@ -1936,62 +1984,5 @@
 "nascita": "2006-11-04"
 }
 ],
-"senza_ruolo": [
-{
-"id": 110953,
-"squadra": "Birzebbuga St.Peter's",
-"giocatore": "Elyas Grioli",
-"numero": "19",
-"minuti": 15
-},
-{
-"id": 99152,
-"squadra": "Mosta",
-"giocatore": "Jamie Scerri",
-"numero": "77",
-"minuti": 9
-},
-{
-"id": 138933,
-"squadra": "Gzira United",
-"giocatore": "Kayden Pace",
-"numero": "77",
-"minuti": 7
-},
-{
-"id": 138284,
-"squadra": "Mosta",
-"giocatore": "Andrea Scribano",
-"numero": "23",
-"minuti": 7
-},
-{
-"id": 110608,
-"squadra": "Mosta",
-"giocatore": "Samuel Vassallo",
-"numero": "94",
-"minuti": 6
-},
-{
-"id": 110201,
-"squadra": "Gzira United",
-"giocatore": "Jamie Bartolo",
-"numero": "19",
-"minuti": 4
-},
-{
-"id": 137312,
-"squadra": "Balzan",
-"giocatore": "Zion Cassar",
-"numero": "77",
-"minuti": 3
-},
-{
-"id": 111173,
-"squadra": "Gzira United",
-"giocatore": "Zachary Abo Assaf",
-"numero": "19",
-"minuti": 2
-}
-]
+"senza_ruolo": []
 }

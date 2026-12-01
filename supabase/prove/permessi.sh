@@ -83,6 +83,16 @@ APERTE="$APERTE giocatori_aderenti"
 # si conta anche senza account (la pagina #/giocatori si apre dalla storia).
 # Come conta_sponsor: pochi tipi, nessun ritorno, un tetto al giorno.
 APERTE="$APERTE conta_banner"
+# E i personaggi dei calciatori (082). personaggi_attivi: la figura col
+# bordo lime la vede chiunque, come il bollino; restituisce solo
+# l'identificativo del listone e il nome del file nel bucket pubblico.
+# personaggio_stato, personaggio_ritira, personaggio_bozza e
+# personaggio_rispondi: il calciatore non ha un account, e la chiave e' il
+# codice della SUA richiesta verificata (lo stesso che ci ha mandato dal suo
+# profilo); senza codice giusto non leggono e non cambiano niente.
+# selfie_ammesso: la usa la regola dello storage per le due foto, che il
+# calciatore carica senza account nella cartella del suo codice.
+APERTE="$APERTE personaggi_attivi personaggio_stato personaggio_ritira personaggio_bozza personaggio_rispondi selfie_ammesso"
 # Su una riga sola, con uno spazio davanti e dietro: il confronto piu' sotto
 # cerca " nome " e i ritorni a capo dell'elenco lo facevano fallire per gli
 # ultimi di ogni riga. Preso dal guardiano stesso alla prima corsa, che e' il
@@ -106,6 +116,20 @@ done <<< "$LISTA"
 [ "$SFUGGITE" = 0 ] && ok "nessuna, a parte quelle aperte di proposito"
 
 echo "== le funzioni che l'anonimo puo' chiamare non aprono altro =="
+if [ "$(V "select pg_get_function_result('public.personaggi_attivi()'::regprocedure)")" = "TABLE(player_idtext,filetext)" ]; then
+  ok "personaggi_attivi restituisce solo giocatore e file"
+else
+  ko "personaggi_attivi restituisce altro: da anonimo diventa una finestra sul database"
+fi
+for t in personaggi consensi_immagine; do
+  for pr in select insert update delete; do
+    if [ "$(V "select has_table_privilege('anon','public.$t','$pr')")" = f ]; then
+      ok "l'anonimo non ha $pr su $t"
+    else
+      ko "l'anonimo ha $pr su $t"
+    fi
+  done
+done
 # Aperta si', ma limitata: se un giorno restituisse righe invece di void
 # diventerebbe un modo per leggere il database senza account, e se l'anonimo
 # avesse i permessi sulla tabella il contatore si potrebbe riempire a mano.

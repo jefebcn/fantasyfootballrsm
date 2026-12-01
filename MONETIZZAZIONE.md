@@ -273,7 +273,9 @@ In ordine, e sono tutte cose piccole:
 6. **Cornice intorno al campo della formazione** (migrazione 081, 1/12/2026,
    per il primo sponsor, Pepitos Eyewear). Console → Sponsor: «Anche intorno
    al campo della formazione», colore della cornice, scritta del marchio
-   (immagine chiara). Le fasce sopra e sotto portano allo sponsor, dentro il
+   (immagine chiara) e un prodotto a metà di ogni lato, dritto e un po' dentro
+   il campo (per Pepitos: occhiali da bici Extrem a sinistra, da vista Lilli a
+   destra). Le fasce sopra e sotto portano allo sponsor, dentro il
    campo nessun collegamento. **Viste e tocchi per posto**: Home e Formazione
    si contano a parte (colonna `posto` dei conteggi), e la console li mostra
    sotto il totale: è il numero che dice quale spazio rende.

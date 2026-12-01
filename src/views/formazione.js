@@ -37,12 +37,18 @@ function cornice(campo) {
   const nome = esc(sp.nome);
   // Discrete e lungo quasi tutto il lato, ma con il nome sempre intero:
   // ripetuto a tappeto si tagliava alle estremita' e si leggeva male (Alex,
-  // 1/12). Due nomi interi, uno per estremita', e un punto in mezzo: tre
-  // nomi non ci stavano sui telefoni piccoli.
-  const lato = `<i>${nome}</i><i>·</i><i>${nome}</i>`;
+  // 1/12). Due nomi interi, uno per estremita' (tre non ci stavano sui
+  // telefoni piccoli), e a meta' lato un suo prodotto in rilievo, dritto e un
+  // po' dentro il campo: per Pepitos gli occhiali da bici a sinistra e quelli
+  // da vista a destra. Non si toccano: un tocco li attraversa e arriva al
+  // campo. Senza immagine, un punto.
+  const ok = (u) => (INDIRIZZO_OK.test(u || '') ? u : '');
+  const dx = ok(sp.simbolo); const sx = ok(sp.simboloSx) || dx;
+  const lato = `<i>${nome}</i>${dx ? '<b class="sc-vuoto"></b>' : '<i>·</i>'}<i>${nome}</i>`;
+  const prodotti = dx ? `<img class="sc-ogg sx" src="${esc(sx)}" alt="" aria-hidden="true"><img class="sc-ogg dx" src="${esc(dx)}" alt="" aria-hidden="true">` : '';
   return `<div class="spon-cornice${fondoChiaro(colore) ? ' chiaro' : ''}" style="--sc:${colore}" data-sponsor="${esc(sp.id)}">
     ${fascia('sc-alto', scritta ? `<img src="${esc(scritta)}" alt="${nome}">` : `<b>${nome}</b>`)}
-    <span class="sc-lato sx" aria-hidden="true">${lato}</span><span class="sc-lato dx" aria-hidden="true">${lato}</span>
+    <span class="sc-lato sx" aria-hidden="true">${lato}</span><span class="sc-lato dx" aria-hidden="true">${lato}</span>${prodotti}
     ${campo}
     ${fascia('sc-basso', `<span>${esc(sp.claim || sp.nome)}</span>${link ? `<b>${t('Scopri')} ›</b>` : ''}`)}
   </div>`;

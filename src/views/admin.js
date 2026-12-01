@@ -1005,7 +1005,7 @@ function rendiconto(x) {
 }
 function sponsor() {
   const elenco = S.sponsorTutti();
-  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', cornice: false, colore: '', scritta: '' };
+  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', cornice: false, colore: '', scritta: '', simbolo: '', simboloSx: '' };
   const oggi = oggiISO();
   const stato = (x) => (!x.attivo ? ['spento', 'sos'] : x.dal > oggi ? ['programmato', ''] : x.al && x.al < oggi ? ['scaduto', 'sos'] : ['in corso', 'ok']);
   // A CHI APPARTIENE LO SPAZIO (021). Nell'elenco conta piu' di quello che
@@ -1046,7 +1046,11 @@ function sponsor() {
       <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
       <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>
     </div>
-    <p class="small muted" style="margin:4px 2px 0">La cornice ha la scritta sopra (o il nome, se manca), il nome sui lati e la riga sotto. Su un colore chiaro le scritte diventano nere: la scritta allora va scura. Viste e tocchi si contano a parte.</p>
+    <div class="sp-date">
+      <span><label class="lbl" for="sp-simbolo-sx">Prodotto a sinistra</label><input class="field-input" id="sp-simbolo-sx" value="${esc(b.simboloSx || '')}" placeholder="vuoto = come a destra"></span>
+      <span><label class="lbl" for="sp-simbolo">Prodotto a destra</label><input class="field-input" id="sp-simbolo" value="${esc(b.simbolo || '')}" placeholder="/media/sponsor/nome-prodotto.png"></span>
+    </div>
+    <p class="small muted" style="margin:4px 2px 0">La cornice ha la scritta sopra (o il nome, se manca), il nome sui lati con un prodotto a metà (immagine orizzontale, sfondo trasparente, entra un po' nel campo) e la riga sotto. Su un colore chiaro le scritte diventano nere: la scritta allora va scura. Viste e tocchi si contano a parte.</p>
     <label class="lbl"><input type="checkbox" id="sp-attivo" ${b.attivo ? 'checked' : ''}> Acceso</label>
     <div class="chips" style="margin-top:10px"><button class="a-btn" id="sp-salva">${b.id ? 'Salva le modifiche' : 'Aggiungi'}</button>
       ${b.id ? '<button class="chip" id="sp-annulla">Annulla</button>' : ''}</div>`
@@ -1314,7 +1318,7 @@ export const adminConsole = {
         const v = (id) => root.querySelector(id)?.value.trim() || '';
         const dati = { id: spBozza?.id, nome: v('#sp-nome'), claim: v('#sp-claim'), logo: v('#sp-logo'),
           link: v('#sp-link'), dal: v('#sp-dal') || oggiISO(), al: v('#sp-al'), attivo: !!root.querySelector('#sp-attivo')?.checked,
-          lega: v('#sp-lega'), cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta') };
+          lega: v('#sp-lega'), cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta'), simbolo: v('#sp-simbolo'), simboloSx: v('#sp-simbolo-sx') };
         if (!dati.nome) { ctx.toast('Serve almeno il nome'); return; }
         if (dati.colore && !/^#[0-9a-f]{6}$/i.test(dati.colore)) { ctx.toast('Il colore va scritto come #111111'); return; }
         if (dati.al && dati.al < dati.dal) { ctx.toast('La fine viene prima dell\'inizio'); return; }

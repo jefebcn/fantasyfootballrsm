@@ -7,7 +7,8 @@
 --
 -- La cornice si accende per sponsor (colonna `cornice`), con il colore di
 -- fondo e, se c'e', la scritta del marchio (immagine larga) al posto del
--- nome. Senza cornice lo sponsor resta solo in Home, come prima.
+-- nome, e un prodotto a meta' di ogni lato (`simbolo_url` a destra,
+-- `simbolo_sx_url` a sinistra). Senza cornice lo sponsor resta solo in Home, come prima.
 --
 -- I CONTEGGI PER POSTO. Chi paga vuole sapere dove lo guardano e dove lo
 -- toccano: un numero solo mescola due spazi che valgono diverso. Quindi la
@@ -22,7 +23,9 @@
 alter table public.sponsor
   add column if not exists cornice boolean not null default false,
   add column if not exists colore text,
-  add column if not exists scritta_url text;
+  add column if not exists scritta_url text,
+  add column if not exists simbolo_url text,
+  add column if not exists simbolo_sx_url text;
 
 comment on column public.sponsor.cornice is
   'Acceso: lo sponsor incornicia anche il campo della formazione (posto ''formazione'').';
@@ -30,6 +33,10 @@ comment on column public.sponsor.colore is
   'Colore di fondo della cornice, #rrggbb. Vuoto: nero.';
 comment on column public.sponsor.scritta_url is
   'La scritta del marchio (immagine larga, chiara su fondo scuro) per la cornice. Vuota: il nome.';
+comment on column public.sponsor.simbolo_url is
+  'Un prodotto a meta'' del lato destro della cornice, dritto e un po'' dentro il campo (sfondo trasparente). Vuoto: un punto.';
+comment on column public.sponsor.simbolo_sx_url is
+  'Il prodotto del lato sinistro. Vuoto: lo stesso del destro.';
 
 alter table public.sponsor
   drop constraint if exists sponsor_colore_ok;

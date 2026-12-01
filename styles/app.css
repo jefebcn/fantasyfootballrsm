@@ -2485,19 +2485,20 @@ button,a,.chip,[data-compra],[data-vendi]{touch-action:manipulation}
 .moduli.spenti .chip{opacity:.55;pointer-events:none}
 .moduli.spenti .chip.on{opacity:1}
 /* La richiesta gentile delle push (dashboard, sotto la formazione) */
-.chiedi-push,.invito-calc{display:flex;gap:12px;align-items:flex-start}
-.chiedi-push .cp-ico,.invito-calc .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
-.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic{width:18px;height:18px}
-.chiedi-push .cp-txt,.invito-calc .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.chiedi-push .cp-txt b,.invito-calc .cp-txt b{font-family:var(--font-display);font-size:15px}
-.chiedi-push .cp-passi,.invito-calc .cp-passi{margin:4px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
-.chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
-.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span{font-size:13px;color:var(--text-muted)}
-.chiedi-push .cp-btn,.invito-calc .cp-btn{display:flex;gap:8px;margin-top:8px}
+.chiedi-push,.invito-calc,.invito-pg{display:flex;gap:12px;align-items:flex-start}
+.chiedi-push .cp-ico,.invito-calc .cp-ico,.invito-pg .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
+.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic,.invito-pg .cp-ico .ic{width:18px;height:18px}
+.chiedi-push .cp-txt,.invito-calc .cp-txt,.invito-pg .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.chiedi-push .cp-txt b,.invito-calc .cp-txt b,.invito-pg .cp-txt b{font-family:var(--font-display);font-size:15px}
+.chiedi-push .cp-passi,.invito-calc .cp-passi,.invito-pg .cp-passi{margin:4px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
+.chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b,.invito-pg .cp-passi b,.invito-pg .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
+.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span,.invito-pg .cp-txt>span{font-size:13px;color:var(--text-muted)}
+.chiedi-push .cp-btn,.invito-calc .cp-btn,.invito-pg .cp-btn{display:flex;gap:8px;margin-top:8px}
 .chiedi-push.fs .cp-ico{background:#FF4B2B}
 /* futsal nel browser Android: il consiglio della schermata Home (Alex, 01/12) */
 .chiedi-push .cp-txt>span.cp-home{margin-top:4px;padding:8px 10px;border-radius:10px;background:var(--surface-2,rgba(0,0,0,.05));color:var(--text);font-size:12.5px;line-height:1.4}
-.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
+.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn,.invito-pg .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
+.invito-pg .cp-btn .a-btn:not(.sec):not(.danger):not(.ghost){background:var(--c-viola,#4B06FC);color:#fff}
 /* Classifica a punti: la riga si tocca e porta alla formazione (#/formazione/:id) */
 a.crow{color:inherit;text-decoration:none}
 a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
@@ -2763,9 +2764,32 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .ades-azioni{display:flex;gap:8px}
 .ades-azioni .a-btn{flex:1;text-decoration:none;font-size:12px}
 .mono{font-family:var(--font-data)}
+/* I riquadri dentro il <form> non sono figli diretti di .a-body e ne
+   perdevano lo spazio: stavano attaccati uno all'altro (Alex, 01/12) */
+#ades,.pg-form{display:flex;flex-direction:column;gap:12px}
+/* «Vuoi il tuo personaggio?» (082): esempi da scorrere, codice prima dell'invio */
+.pg-giro{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:2px -16px 6px;padding:0 16px 6px;scrollbar-width:none}
+.pg-giro::-webkit-scrollbar{display:none}
+.pg-giro.pochi{justify-content:center;gap:14px;margin-bottom:12px}
+.pg-giro.pochi .pg-es img{width:140px;height:172px}
+.pg-es{margin:0;flex:none;scroll-snap-align:start;text-align:center}
+.pg-es img{width:104px;height:128px;object-fit:contain;border-radius:14px;background:#fff;display:block}
+.pg-es figcaption{font:500 13px var(--font-display);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+.pg-es figcaption span{color:var(--text-muted)}
+.pg-punti{display:flex;gap:5px;justify-content:center;margin:0 0 12px}
+.pg-punti i{width:6px;height:6px;border-radius:50%;background:var(--border-strong)}
+.pg-punti i.on{background:var(--primary)}
+.pg-avviso{color:var(--negative-ink, #e5484d)}
+.pg-cod{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.pg-cod p{margin:0;line-height:1.45}
+.pg-invia{margin-top:12px;width:100%;text-decoration:none}
+.pg-invia[aria-disabled="true"]{opacity:.45}
+.invito-pg .cp-ico.pg-mini{width:56px;height:64px;border-radius:14px;overflow:hidden;background:#fff}
+.invito-pg .pg-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.invito-pg .cp-btn a.a-btn{text-decoration:none}
 /* Banner in Home per i calciatori, e il bollino sulla scheda (044) */
-.invito-calc .cp-ico.cp-logo{background:var(--c-titano-700, #21397F)}
-.invito-calc .cp-logo .logo{width:24px;height:24px}
+.invito-calc .cp-ico.cp-logo,.invito-pg .cp-ico.cp-logo{background:var(--c-titano-700, #21397F)}
+.invito-calc .cp-logo .logo,.invito-pg .cp-logo .logo{width:24px;height:24px}
 .aderito{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--font-display);color:var(--positive-ink);background:var(--positive-soft);border-radius:999px;padding:3px 10px}
 .aderito .ic{width:12px;height:12px}
 /* La console: le richieste dei calciatori */

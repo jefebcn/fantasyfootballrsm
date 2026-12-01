@@ -239,6 +239,14 @@
 .fs-log button.vr{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .fs-log button.vr .nm b::after{content:" ›";color:#FF4B2B}
 .fs-distinte a.vr{text-decoration:none;color:inherit}
+/* i portieri: elenco nella pagina della Porta, e dalla pagina del portiere il rimando alla sua Porta */
+a.vr.fs-portiere{text-decoration:none;color:inherit}
+.fs-porta-link{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;text-decoration:none;color:inherit}
+.fs-porta-link .fs-mg{flex:none;width:40px;line-height:0}
+.fs-porta-link span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.fs-porta-link b{font:600 20px/1.05 var(--fs-font,var(--font-display));text-transform:uppercase;letter-spacing:.02em}
+.fs-porta-link small{font-size:12.5px;line-height:1.35;color:var(--text-muted)}
+.fs-porta-link i{font-style:normal;font-size:22px;color:#FF4B2B}
 .vr .ev i.fs-ev{width:auto;height:auto;min-width:0}
 .vr .ev i.fs-ev.amm,.vr .ev i.fs-ev.esp{width:10px;height:14px}
 /* la maglia al posto della lettera del ruolo nelle liste: piccola, col ruolo nell'angolo */

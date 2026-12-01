@@ -97,6 +97,8 @@ const fascia = (p) => (p == null ? 'fp-n' : p < 6 ? 'fp-r' : p < 9 ? 'fp-g' : 'f
 const punti = (p, extra = '') => `<span class="fp ${fascia(p)}${extra}">${p == null ? '–' : fmt(p)}</span>`;
 const nomeId = (id) => (V.ePorta(id) ? `Porta ${nomeSq(id.slice(2))}` : nomeG(F.giocatore(id)));
 const clubId = (id) => (V.ePorta(id) ? id.slice(2) : F.giocatore(id)?.club);
+/** I cognomi dei portieri di una squadra, per la sua Porta: «Di Gilio, Zavoli». */
+const nomiPortieri = (club) => F.portieri(club).map((g) => g.cognome).join(', ');
 const profilo = (id) => `#/futsal/giocatore/${encodeURIComponent(id)}`;
 
 /** «tra 9 ore», «tra 2 giorni», «tra 25 minuti». */
@@ -898,7 +900,7 @@ function listino(r, idx, n, ctx) {
   const righe = ids.sort((a, b) => chiave(b) - chiave(a)).map((id) => {
     const c = clubId(id), prezzo = V.quotazione(id, n);
     const perche = rosa.has(id) && id !== attuale ? 'già in rosa' : (club.get(c) || 0) >= R.perClub ? `già ${R.perClub} del ${nomeSq(c)}` : prezzo > disponibili + 1e-9 ? 'crediti insufficienti' : '';
-    return `<button class="vr fs-compra" data-compra="${esc(id)}" data-nome="${esc(`${nomeId(id)} ${nomeSq(c)}`.toLowerCase())}" ${perche ? 'disabled' : ''}>${stemma(c)}<span class="nm"><b>${esc(nomeId(id))}${inForma(id) ? ' <i class="fs-fuoco" title="in forma">in forma</i>' : ''}</b><span>${esc(nomeSq(c))} · ${esc(avversario(c, n))}${perche ? ` · ${perche}` : ''}</span></span>${punti(numeri(id).presenze ? numeri(id).media : null)}<span class="fs-prezzo">${cr(prezzo)}</span></button>`;
+    return `<button class="vr fs-compra" data-compra="${esc(id)}" data-nome="${esc(`${nomeId(id)} ${nomeSq(c)}${V.ePorta(id) ? ` ${nomiPortieri(c)}` : ''}`.toLowerCase())}" ${perche ? 'disabled' : ''}>${stemma(c)}<span class="nm"><b>${esc(nomeId(id))}${inForma(id) ? ' <i class="fs-fuoco" title="in forma">in forma</i>' : ''}</b><span>${esc(V.ePorta(id) && nomiPortieri(c) ? nomiPortieri(c) : nomeSq(c))} · ${esc(avversario(c, n))}${perche ? ` · ${perche}` : ''}</span></span>${punti(numeri(id).presenze ? numeri(id).media : null)}<span class="fs-prezzo">${cr(prezzo)}</span></button>`;
   }).join('');
   ctx.sheet(`<h3>${r === 'P' ? 'Compra una Porta' : `Compra un ${RUOLI[r].toLowerCase()}`}</h3>
     <p class="sheet-sub">Hai <b>${cr(disponibili)} crediti</b>.${r === 'P' ? ' La Porta prende i gol subiti e gli eventi di tutti i portieri della squadra.' : ''}</p>
@@ -918,6 +920,52 @@ function listino(r, idx, n, ctx) {
   };
 }
 
+// ---------------------------------------------------------------- portieri
+/** I portieri della Porta di una squadra, con i loro numeri: dalla pagina della Porta. */
+function elencoPortieri(club) {
+  const ps = F.portieri(club);
+  if (!ps.length) return '';
+  const sp2 = F.statistichePortieri();
+  return `${sec('I portieri')}<div class="a-card fs-list">${ps.map((g) => {
+    const x = sp2.get(g.id);
+    const ev = [x.gol && `${x.gol} gol`, x.amm && `${x.amm} amm.`, x.esp && `${x.esp} esp.`].filter(Boolean).join(' · ');
+    return `<a class="vr fs-dist fs-portiere" href="${profilo(g.id)}"><span class="fs-dist-n">${esc(g.numero ?? '')}</span><span class="nm"><b>${esc(g.cognome)} ${esc(g.nome)}</b><span>${x.presenze} ${x.presenze === 1 ? 'presenza' : 'presenze'} in distinta${ev ? ` · ${ev}` : ''}</span></span><span class="ev"></span><span class="fv sv">›</span></a>`;
+  }).join('')}</div><p class="small muted fs-nota">Il referto FSGC non dice chi era in porta: i punti vanno alla Porta, i gol e i cartellini di ogni portiere contano per la Porta.</p>`;
+}
+
+/** La pagina di un portiere: non si compra da solo (fa parte della Porta), ma ha le sue partite. */
+function profiloPortiere(g) {
+  const club = g.club;
+  const x = F.statistichePortieri().get(g.id) || { presenze: 0, gol: 0, amm: 0, esp: 0, autogol: 0, rs: 0, trend: [] };
+  const n = daPreparare() || F.giornataCorrente();
+  const prossime = F.prossime(club, n);
+  const segni = (e) => {
+    const c = (t) => e.filter((y) => y[2] === t).length;
+    const gol = c('goal');
+    return `${gol ? `<i class="fs-ev gol">${gol > 1 ? `${gol}×` : ''}gol</i>` : ''}${c('own_goal') ? '<i class="fs-ev ag">AG</i>' : ''}${c('yellow') ? '<i class="fs-ev amm"></i>' : ''}${c('red') ? '<i class="fs-ev esp"></i>' : ''}${c('pen_missed') ? '<i class="fs-ev rs">RS</i>' : ''}`;
+  };
+  const log = [...x.trend].reverse().map((t) => {
+    if (!t.ref) return `<div class="vr"><span class="fs-gg">${t.g}ª</span><span class="nm"><b>riposa</b><span>la squadra non gioca</span></span><span class="ev"></span><span class="fv sv">–</span></div>`;
+    const io = t.lato === 0 ? t.ref.casa : t.ref.ospite, altro = t.lato === 0 ? t.ref.ospite : t.ref.casa;
+    const p = F.PARTITE.find((q) => q.g === t.g && q.casa === t.ref.casa);
+    const ris = p && p.gc != null ? ` ${p.gc}–${p.go}` : '';
+    const contro = `${t.lato === 0 ? 'vs' : '@'} ${nomeSq(altro)}${io !== club ? ` (con ${nomeSq(io)})` : ''}`;
+    return `<button class="vr" data-partita="${t.g}|${t.ref.casa}"><span class="fs-gg">${t.g}ª</span><span class="nm"><b>${esc(contro)}${ris}</b><span>${t.inDistinta ? 'in distinta' : 'non in distinta'}</span></span><span class="ev">${segni(t.eventi)}</span><span class="fv sv">${t.inDistinta ? '✓' : '–'}</span></button>`;
+  }).join('');
+  return `<main class="a-body fs">
+      <div class="fs-modale fs-prof">
+        <div class="fs-mod-top">${maglietta(club, g.numero, 'grande', g.cognome)}<div><small>${esc(g.nome)}</small><b>${esc(g.cognome)}</b><span>Portiere · ${esc(nomeSq(club))}</span></div></div>
+        <div class="fs-mod-num"><span><b>${x.presenze}</b>presenze</span><span><b>${x.gol}</b>gol</span><span><b>${x.amm}</b>amm.</span><span><b>${x.esp}</b>esp.</span></div>
+      </div>
+      <a class="a-card fs-porta-link" href="${profilo(V.idPorta(club))}">${maglietta(club, 'P')}<span><b>Fa parte della Porta ${esc(nomeSq(club))}</b><small>Nel FantaFutsal si compra la Porta della squadra: prende i gol subiti e anche i gol e i cartellini di ${esc(nomiPortieri(club))}. Il referto FSGC non dice chi era in porta.</small></span><i>›</i></a>
+      ${sec('Prossime partite', `<a href="#/futsal/giornata">Calendario</a>`)}
+      <div class="a-card fs-prossime">${prossime.map((p) => { const casa = p.casa === club; const o = casa ? p.ospite : p.casa; return `<div><small>${p.quando ? `${dateIt(p.quando)}` : `${p.g}ª`}</small><small>${p.quando ? timeIt(p.quando) : ''}</small>${stemma(o)}<b>${casa ? 'vs' : '@'} ${esc(nomeSq(o))}</b></div>`; }).join('') || '<p class="small muted">Nessuna partita in calendario.</p>'}</div>
+      ${sec('Partite')}
+      <p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto FSGC.</p>
+      <div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>
+    </main>`;
+}
+
 // ---------------------------------------------------------------- profilo giocatore
 let schedaProf = 'info';
 export const futsalGiocatore = {
@@ -927,6 +975,7 @@ export const futsalGiocatore = {
     const porta = V.ePorta(id);
     const g = porta ? null : F.giocatore(id);
     if (!porta && !g) return `<main class="a-body fs">${empty('Giocatore non trovato.')}</main>`;
+    if (g?.ruolo === 'P') return profiloPortiere(g);
     const club = clubId(id);
     const n = daPreparare() || F.giornataCorrente();
     const x = numeri(id);
@@ -956,7 +1005,7 @@ export const futsalGiocatore = {
     }).join('');
     return `<main class="a-body fs">
       <div class="fs-modale fs-prof">
-        <div class="fs-mod-top">${maglietta(club, porta ? 'P' : g.numero, 'grande', porta ? '' : g.cognome)}<div><small>${porta ? 'Porta' : esc(g.nome)}</small><b>${esc(porta ? nomeSq(club) : g.cognome)}</b><span>${porta ? 'tutti i portieri della squadra' : `${esc(g.ruoloFsgc)} · ${RUOLI[g.ruolo]}`} · ${esc(nomeSq(club))}</span></div>${inForma(id) ? '<i class="fs-fuoco">in forma</i>' : ''}</div>
+        <div class="fs-mod-top">${maglietta(club, porta ? 'P' : g.numero, 'grande', porta ? '' : g.cognome)}<div><small>${porta ? 'Porta' : esc(g.nome)}</small><b>${esc(porta ? nomeSq(club) : g.cognome)}</b><span>${porta ? esc(nomiPortieri(club) || 'tutti i portieri della squadra') : `${esc(g.ruoloFsgc)} · ${RUOLI[g.ruolo]} · ${esc(nomeSq(club))}`}</span></div>${inForma(id) ? '<i class="fs-fuoco">in forma</i>' : ''}</div>
         <div class="fs-mod-num"><span><b>${cr(V.quotazione(id, n))}</b>crediti</span><span><b>${fmt(x.media)}</b>media</span><span><b>${piu(V.plusTotale(id, n))}</b>plus</span><span><b>${pop && pop.squadre ? `${Math.round(pop.di(id) * 100)}%` : '–'}</b>pop</span></div>
       </div>
       <div class="seg seg-cls" role="tablist"><button data-tab="info" class="${schedaProf === 'info' ? 'on' : ''}">Info</button><button data-tab="partite" class="${schedaProf === 'partite' ? 'on' : ''}">Partite</button></div>
@@ -967,7 +1016,7 @@ export const futsalGiocatore = {
       <div class="a-card fs-forma"><span><b>${media(giocate.slice(-3)) == null ? '–' : fmt(media(giocate.slice(-3)))}</b>media ultime 3</span><span><b>${media(giocate.slice(-5)) == null ? '–' : fmt(media(giocate.slice(-5)))}</b>media ultime 5</span><span><b>${x.presenze}</b>${porta ? 'partite' : 'presenze'}</span></div>
       ${sec('Punti per giornata')}<div class="a-card">${trend}<p class="small muted" style="margin:8px 0 0">Rosso sotto il 6, giallo fino a 9, verde da 9 in su. Grigio: riposo o partita non giocata.</p></div>
       ${sec('Quotazione')}<div class="a-card">${linea}<p class="small muted" style="margin:6px 0 0">Si muove dopo ogni giornata: sale se fa più punti di quanti ne promette il suo prezzo, scende se ne fa meno.</p></div>
-      ${porta ? (() => { const q = sp().get(club); return `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${q.subiti}</b>gol subiti</span><span><b>${q.inviolate}</b>inviolate</span><span><b>${q.v}-${q.n}-${q.p}</b>V-N-P</span></div>`; })()
+      ${porta ? (() => { const q = sp().get(club); return `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${q.subiti}</b>gol subiti</span><span><b>${q.inviolate}</b>inviolate</span><span><b>${q.v}-${q.n}-${q.p}</b>V-N-P</span></div>${elencoPortieri(club)}`; })()
     : `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${x.gol}</b>gol</span><span><b>${x.amm}</b>ammonizioni</span><span><b>${x.esp}</b>espulsioni</span><span><b>${x.autogol + x.rs}</b>autogol e rigori sbagliati</span></div>`}`
     : `<p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto FSGC.</p><div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>`}
     </main>`;
@@ -1064,7 +1113,7 @@ function distinte(n, casa, evid = null) {
     const ids = [...(ref.distinte[i] || [])].sort((a, b) => (Number(F.giocatore(a)?.numero) || 99) - (Number(F.giocatore(b)?.numero) || 99));
     const porta = voti.porta.get(club);
     return `<div class="fs-dist-testa">${stemma(club)}<b>${esc(nomeSq(club))}</b><span>${ids.length} in distinta</span></div>
-      <a class="vr fs-dist" href="${profilo(V.idPorta(club))}"><span class="fs-dist-n">P</span><span class="nm"><b>Porta ${esc(nomeSq(club))}</b><span>${esc((porta.sv ? '' : bonusMalus(porta)) || 'tutti i portieri')}</span></span><span class="ev"></span>${voto(porta)}</a>
+      <a class="vr fs-dist" href="${profilo(V.idPorta(club))}"><span class="fs-dist-n">P</span><span class="nm"><b>Porta ${esc(nomeSq(club))}</b><span>${esc((porta.sv ? '' : bonusMalus(porta)) || ids.filter((x) => F.giocatore(x)?.ruolo === 'P').map((x) => F.giocatore(x).cognome).join(', ') || 'tutti i portieri')}</span></span><span class="ev"></span>${voto(porta)}</a>
       ${ids.map((id) => { const g = F.giocatore(id); if (!g) return ''; return `<a class="vr fs-dist${id === evid ? ' fs-evid' : ''}" href="${profilo(id)}"><span class="fs-dist-n">${esc(g.numero ?? '')}</span><span class="nm"><b>${esc(g.cognome)} ${esc(g.nome)}</b><span>${esc(g.ruoloFsgc)}</span></span><span class="ev">${segni(id)}</span>${g.ruolo === 'P' ? '<span class="fv sv">–</span>' : voto(voti.giocatori.get(id))}</a>`; }).join('')}`;
   };
   return `${lato(p.casa, 0)}<div class="fs-div"></div>${lato(p.ospite, 1)}`;

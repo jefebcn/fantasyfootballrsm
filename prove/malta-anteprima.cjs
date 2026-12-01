@@ -4,7 +4,7 @@
  * Costruisce il sito maltese in una cartella a parte e lo apre come lo apre
  * un visitatore di malta.fantatitano.site: iscrizione, lega, asta, poi le
  * schermate principali. Guarda che sia in inglese, con le squadre maltesi e
- * il backend finto (niente richieste al database vero), senza errori.
+ * il backend finto (niente richieste al database vero), senza errori; poi la lega pubblica.
  * Non usa BASE: il sito lo serve da se'.
  *
  *   node prove/malta-anteprima.cjs     (SCHERMATE=1 lascia gli screenshot in $USCITA)
@@ -21,7 +21,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 (async () => {
   execFileSync(process.execPath, [path.join(REPO, 'scripts', 'costruisci-malta.mjs'), SITO], { stdio: 'ignore' });
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
-  const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'en-GB', timezoneId: 'Europe/Malta' });
+  const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', colorScheme: 'dark', locale: 'en-GB', timezoneId: 'Europe/Malta' });
   const fuori = [];
   await ctx.route(/^https?:\/\//, async (r) => {
     const u = new URL(r.request().url());
@@ -39,6 +39,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   await p.goto('http://malta.local/', { waitUntil: 'load' }); await w(1300);
   et(await p.evaluate(() => document.documentElement.lang) === 'en', 'la pagina e\' in inglese');
+  et(await p.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor !== 'rgb(0, 0, 0)'), 'sempre chiaro, anche col telefono in modalita\' scura');
   et(await p.evaluate(() => !document.querySelector('.mt-avviso')), 'sul login niente avviso sopra i tasti');
   et(await p.evaluate(() => !!document.querySelector('.mt-marchio')), 'il marchio maltese al posto della corona');
   await foto('0-presentazione');
@@ -49,6 +50,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await foto('0-accesso');
   await p.click('[data-tab="up"]'); await w(250);
   await p.fill('#email', 'prova@e.mt'); await p.fill('#name', 'Prova'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
+  await p.getByText('Private', { exact: true }).first().click().catch(() => {}); await w(400); // con la lega pubblica si apre su «Public»
   await p.click('[data-form="create"]'); await w(250);
   await p.fill('#lname', 'Valletta Friends'); await p.fill('#team', 'Il-Kavallieri'); await p.click('#go-create'); await w(1400);
   et(await p.evaluate(() => !!document.querySelector('.mt-avviso')), 'dentro l\'app c\'e\' l\'avviso dell\'anteprima');
@@ -65,6 +67,18 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await foto('3-calendario');
   await p.evaluate(() => { location.hash = '#/rosa'; }); await w(1200);
   await foto('4-rosa');
+  // la lega pubblica che c'e' gia' per tutti (malta/avvio.js): si entra senza codice e la rosa si fa dal negozio
+  await p.evaluate(() => { location.hash = '#/leghe'; }); await w(1000);
+  await p.getByText('Public', { exact: true }).first().click().catch(() => {}); await w(800);
+  et(/FantaTitano Malta League/i.test(await p.evaluate(() => document.querySelector('[data-pubblica]')?.innerText || '')), 'c\'e\' la lega pubblica, da cui si entra senza codice');
+  await p.click('[data-pubblica]').catch(() => {}); await w(500);
+  await p.fill('#team', 'Il-Kavallieri').catch(() => {}); await p.click('#go-entra').catch(() => {}); await w(1500);
+  await p.evaluate(() => { location.hash = '#/negozio'; }); await w(1200);
+  await p.click('[data-compra]:not([disabled])').catch(() => {}); await w(1200);
+  et(/Bought for/.test(await p.evaluate(() => document.body.innerText)), 'nella lega pubblica il negozio vende (prezzi dal listone maltese)');
+  await foto('5-negozio');
+  await p.evaluate(() => { location.hash = '#/voti'; }); await w(1200);
+  et(!/ratings not in yet/.test(await p.evaluate(() => document.body.innerText)), 'i voti dei referti ci sono anche per chi non e\' giudice');
   if (process.env.MANCANTI) console.log('frasi senza inglese:', JSON.stringify(await p.evaluate(() => window.__mancanti || []), null, 1));
   et(errori.length === 0, `nessun errore nella pagina (${errori.slice(0, 2).join(' | ')})`);
   et(fuori.length === 0, `nessuna richiesta fuori dal sito (${[...new Set(fuori)].join(', ')})`);

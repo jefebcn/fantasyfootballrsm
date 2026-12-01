@@ -108,6 +108,12 @@ data = cambia(data, /export const VENUES = \[.*?\];/, `export const VENUES = ${J
 data = cambia(data, /export const SEASON_START = new Date\('[^']+'\)/, `export const SEASON_START = new Date('${calendario[0][3]}')`, 'src/data.js');
 await scrivi('src/data.js', await comprimi(data));
 
+// --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura, barra di stato rossa
+let app = await readFile(join(RADICE, 'src', 'app.js'), 'utf8');
+app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
+app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#CF142B' : '#CF142B'", 'src/app.js');
+await scrivi('src/app.js', await comprimi(app));
+
 // --- inglese, sempre: il dizionario e' malta/en.json (chiavi = frasi italiane dell'app)
 let lingua = await readFile(join(RADICE, 'src', 'lingua.js'), 'utf8');
 lingua = cambia(lingua, "import { ES } from './lingue/es.js';", "import { EN } from './lingue/en.js';", 'src/lingua.js');
@@ -124,8 +130,22 @@ lancio = cambia(lancio, /a: Date\.parse\('[^']+'\)/, 'a: Infinity', 'src/lancio-
 await scrivi('src/lancio-futsal.js', await comprimi(lancio));
 
 // --- avvio, backend finto, colori
-await scrivi('src/malta-avvio.js', await comprimi(await readFile(join(MALTA, 'avvio.js'), 'utf8')));
-await scrivi('src/malta-mock.js', await comprimi(await readFile(join(RADICE, 'tests', 'mock-supabase.js'), 'utf8')));
+// i prezzi del negozio della lega pubblica: il backend finto li legge dalla tabella quotazioni
+const quotazioni = J(lista.map((p) => [p.id, p.ruolo, p.q]));
+await scrivi('src/malta-avvio.js', await comprimi(cambia(await readFile(join(MALTA, 'avvio.js'), 'utf8'), 'const QUOTAZIONI = [];', () => `const QUOTAZIONI = ${quotazioni};`, 'malta/avvio.js')));
+// I referti in lega: a San Marino li carica il Giudice Dati quando apre l'app; qui chi prova e'
+// un giocatore normale (malta/avvio.js), quindi li scrive il backend finto quando parte, dagli
+// stessi referti MFA del build (come caricaReferti in src/backend.js).
+const REFERTI_IN_LEGA = `
+import { buildSeason as __stagione } from './data.js';
+if (!T('match_appearances').length && !T('match_events').length) {
+  const s = __stagione();
+  for (const a of s.appearances) T('match_appearances').push({ match_id: a.matchId, player_id: a.playerId, club_id: a.clubId, started: a.started, minutes_played: a.minutesPlayed, entered_at: a.enteredAt ?? 0 });
+  for (const e of s.events) T('match_events').push({ id: uid(), match_id: e.matchId, player_id: e.playerId, club_id: e.clubId, minute: e.minute, type: e.type, created_by: 'mt-staff' });
+  persisti();
+}
+`;
+await scrivi('src/malta-mock.js', await comprimi(await readFile(join(RADICE, 'tests', 'mock-supabase.js'), 'utf8') + REFERTI_IN_LEGA));
 await scrivi('styles/malta.css', await comprimi(await readFile(join(MALTA, 'tema.css'), 'utf8'), 'css'));
 
 // --- immagini: La Valletta al posto del Titano, stemmi provvisori (malta/stemmi.py)
@@ -151,7 +171,7 @@ html = cambia(html, '<link rel="stylesheet" href="styles/futsal-tema.css">',
 await scrivi('index.html', html);
 
 const manifest = await json(join(USCITA, 'manifest.webmanifest'));
-Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#CF142B', background_color: '#4A0610' });
+Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#CF142B', background_color: '#FFFFFF' });
 await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });

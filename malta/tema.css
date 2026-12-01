@@ -30,3 +30,5 @@
 
 /* la presentazione non porta all'app di San Marino sugli store */
 .intro-appstore { display: none !important; }
+/* sempre chiaro: la scelta del tema in Impostazioni non serve */
+.a-card:has(button[data-theme]) { display:none !important; }

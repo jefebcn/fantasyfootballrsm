@@ -17,10 +17,11 @@
  */
 import { transform } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tabelle, traduci } from './malta-testi.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'malta', 'pubblico');
@@ -38,6 +39,9 @@ function cambia(testo, da, a, dove) {
   return testo.replace(da, a);
 }
 const J = (x) => JSON.stringify(x);
+const TESTI = await tabelle(); // scritte fisse di San Marino tradotte (malta/testi/, scripts/malta-testi.mjs)
+const GIA_SCRITTI = new Set(['src/app.js']);
+for (const f of ['src/data.js', 'src/lingua.js', 'src/lancio-futsal.js']) if (TESTI[f]) throw new Error(`malta/testi: ${f} lo riscrive gia' il build, traduci li'`);
 
 const squadre = (await json(join(DATI, 'squadre.json'))).squadre;
 const giocatori = (await json(join(DATI, 'giocatori.json'))).giocatori;
@@ -109,7 +113,7 @@ data = cambia(data, /export const SEASON_START = new Date\('[^']+'\)/, `export c
 await scrivi('src/data.js', await comprimi(data));
 
 // --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura, barra di stato rossa
-let app = await readFile(join(RADICE, 'src', 'app.js'), 'utf8');
+let app = traduci('src/app.js', await readFile(join(RADICE, 'src', 'app.js'), 'utf8'), TESTI);
 app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
 app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#CF142B' : '#CF142B'", 'src/app.js');
 await scrivi('src/app.js', await comprimi(app));
@@ -145,7 +149,67 @@ if (!T('match_appearances').length && !T('match_events').length) {
   persisti();
 }
 `;
-await scrivi('src/malta-mock.js', await comprimi(await readFile(join(RADICE, 'tests', 'mock-supabase.js'), 'utf8') + REFERTI_IN_LEGA));
+// Password mai in chiaro nel browser (impronta SHA-256), e «Cancella il profilo» che funziona
+// anche senza server: via il profilo, le sue righe in ogni tabella e le leghe che ha creato.
+let mock = await readFile(join(RADICE, 'tests', 'mock-supabase.js'), 'utf8');
+const M = 'tests/mock-supabase.js';
+mock = cambia(mock, 'const p = { id: uid(), email, password, display_name', 'const p = { id: uid(), email, password: await __impronta(password), display_name', M);
+mock = cambia(mock, "async signInWithPassword({ email, password }) {\n        const p = T('profiles').find((x) => x.email === email && x.password === password);",
+  "async signInWithPassword({ email, password }) {\n        const h = await __impronta(password); const p = T('profiles').find((x) => x.email === email && x.password === h);", M);
+mock = cambia(mock, 'if (p) p.password = password; persisti();', 'if (p) p.password = await __impronta(password); persisti();', M);
+mock = cambia(mock, "        throw new Error('rpc sconosciuta ' + name);", `        if (name === 'elimina_profilo') {
+          if (!userId || userId === 'mt-staff') throw new Error('No profile');
+          const io = userId; const leghe = T('leagues').filter((l) => l.created_by === io).map((l) => l.id);
+          for (const k of Object.keys(tables)) {
+            tables[k] = tables[k].filter((r) => !(r && (r.user_id === io || r.created_by === io || (k === 'profiles' && r.id === io) || (k === 'leagues' && leghe.includes(r.id)) || leghe.includes(r.league_id))));
+          }
+          persisti();
+          return { data: null, error: null };
+        }
+        throw new Error('rpc sconosciuta ' + name);`, M);
+const IMPRONTA = `
+// SHA-256 in JS: crypto.subtle c'e' solo su https, e la prova gira in http
+async function __impronta(s) {
+  const K = []; const H = []; let n = 2;
+  const fr = (x) => ((x - Math.floor(x)) * 4294967296) | 0;
+  while (K.length < 64) { let primo = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { primo = false; break; } if (primo) { if (H.length < 8) H.push(fr(n ** (1 / 2))); K.push(fr(n ** (1 / 3))); } n++; }
+  const by = [...new TextEncoder().encode('fantatitano-malta:' + s)]; const bits = by.length * 8;
+  by.push(0x80); while (by.length % 64 !== 56) by.push(0);
+  for (let i = 7; i >= 0; i--) by.push(i > 3 ? 0 : (bits >>> (i * 8)) & 255);
+  const r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < by.length; o += 64) {
+    const W = [];
+    for (let i = 0; i < 64; i++) {
+      W[i] = i < 16 ? (by[o + 4 * i] << 24) | (by[o + 4 * i + 1] << 16) | (by[o + 4 * i + 2] << 8) | by[o + 4 * i + 3]
+        : (W[i - 16] + (r(W[i - 15], 7) ^ r(W[i - 15], 18) ^ (W[i - 15] >>> 3)) + W[i - 7] + (r(W[i - 2], 17) ^ r(W[i - 2], 19) ^ (W[i - 2] >>> 10))) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map((v) => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+// chi ha provato prima di questa versione: la password salvata in chiaro diventa un'impronta
+Promise.all(T('profiles').filter((p) => p.password && !/^[0-9a-f]{64}$/.test(p.password)).map(async (p) => { p.password = await __impronta(p.password); })).then(persisti);
+`;
+await scrivi('src/malta-mock.js', await comprimi(mock + REFERTI_IN_LEGA + IMPRONTA));
+// --- viste in inglese al posto di quelle di San Marino (stessi export): regolamento, pagine legali...
+for (const f of (await readdir(join(MALTA, 'viste'))).filter((x) => x.endsWith('.js'))) {
+  if (!existsSync(join(RADICE, 'src', 'views', f))) throw new Error(`malta/viste/${f}: in src/views non c'e'`);
+  await scrivi(`src/views/${f}`, await comprimi(await readFile(join(MALTA, 'viste', f), 'utf8')));
+}
+for (const rel of Object.keys(TESTI)) {
+  if (GIA_SCRITTI.has(rel)) continue;
+  if (rel.startsWith('src/views/') && existsSync(join(MALTA, 'viste', rel.slice(10)))) throw new Error(`${rel}: c'e' gia' la vista inglese in malta/viste`);
+  await scrivi(rel, await comprimi(traduci(rel, await readFile(join(RADICE, rel), 'utf8'), TESTI)));
+}
+// pagine statiche in inglese (privacy, termini, cancellazione: scripts/genera-legali-malta.cjs; assistenza a mano)
+for (const f of (await readdir(join(MALTA, 'pagine'))).filter((x) => x.endsWith('.html'))) await copyFile(join(MALTA, 'pagine', f), join(USCITA, f));
+await rm(join(USCITA, 'link.html'), { force: true }); // link per Instagram di San Marino
 await scrivi('styles/malta.css', await comprimi(await readFile(join(MALTA, 'tema.css'), 'utf8'), 'css'));
 
 // --- immagini: La Valletta al posto del Titano, stemmi provvisori (malta/stemmi.py)

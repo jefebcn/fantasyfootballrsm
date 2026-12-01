@@ -1,0 +1,17 @@
+[
+ ["sub: () => 'Le formazioni di tutti'", "sub: () => 'Everyone’s line-ups'"],
+ ["<b>Panchina</b><span>", "<b>Bench</b><span>"],
+ ["<span>Quelle della <b>${prossima.number}ª</b> si vedono da <b>${dateIt(prossima.lockAt)} alle ${timeIt(prossima.lockAt)}</b>, quando si chiude la consegna: prima restano segrete, così nessuno copia.</span>", "<span>Round <b>${prossima.number}</b> line-ups show from <b>${dateIt(prossima.lockAt)} at ${timeIt(prossima.lockAt)}</b>, when line-ups close: until then they stay secret, so nobody copies.</span>"],
+ ["<p>Nessuna giornata ancora chiusa: le formazioni di tutti si vedono dal lock della prima.</p>", "<p>No round has closed yet: everyone’s line-ups show from the first lock.</p>"],
+ ["<span class=\"fx-nc\">non consegnata</span>", "<span class=\"fx-nc\">not submitted</span>"],
+ ["<i class=\"fx-tua\">la tua</i>", "<i class=\"fx-tua\">yours</i>"],
+ ["<span>punti</span>", "<span>points</span>"],
+ ["<span>Consegnata come ${esc(", "<span>Submitted as ${esc("],
+ [": dopo, nel listone, un giocatore ha cambiato ruolo e oggi i ruoli fanno ${nonTorna(l)}. Vale la formazione com'era quando è stata consegnata.", ": later a player changed role in the player list and today the roles make ${nonTorna(l)}. The line-up counts as it was when submitted."],
+ ["aria-label=\"Giornata ${prima}\">", "aria-label=\"Round ${prima}\">"],
+ ["<b>Giornata ${n}</b>", "<b>Round ${n}</b>"],
+ ["aria-label=\"Giornata ${dopo}\">", "aria-label=\"Round ${dopo}\">"],
+ ["</b> su ${righe.length} hanno consegnato.${voti ? ' Accanto ai nomi il fantavoto, appena c\\'è.' : ''}${mie.size ? ' <span class=\"anche\">Sottolineati</span> i giocatori che hai schierato anche tu.' : ''} Tocca una squadra per vederla sul campo.", "</b> of ${righe.length} have submitted.${voti ? ' Fantasy points next to the names, as soon as they arrive.' : ''}${mie.size ? ' <span class=\"anche\">Underlined</span>: players you also fielded.' : ''} Tap a team to see it on the pitch."],
+ ["placeholder=\"Cerca una squadra o un allenatore\"", "placeholder=\"Search a team or a manager\""],
+ ["Nessuna squadra con questo nome.", "No team with this name."]
+]

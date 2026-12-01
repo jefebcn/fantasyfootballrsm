@@ -288,11 +288,15 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 /* La cornice dello sponsor intorno al campo della formazione (081): fasce
    sopra e sotto (gli unici collegamenti), il nome sui lati. Il colore lo
    sceglie lo sponsor; su un fondo chiaro le scritte diventano nere. */
-.spon-cornice{--sct:#fff;position:relative;margin:0 -4px;padding:0 20px;border-radius:18px;overflow:hidden;
+.spon-cornice{--sct:#fff;position:relative;margin:0 -4px;padding:0 28px;border-radius:18px;overflow:hidden;
   background:var(--sc,#111);color:var(--sct);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .spon-cornice.chiaro{--sct:#111}
 .spon-cornice .pitch-wrap{margin:0}
 .spon-cornice .pitch{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+/* la cornice stringe il campo: con cinque in fila i riquadri devono potersi
+   stringere anche loro (nome coi puntini), o l'ultimo esce dal campo */
+.spon-cornice .slot{min-width:0}
+.spon-cornice .slot b{max-width:100%}
 .sc-alto,.sc-basso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 4px;
   color:var(--sct);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .sc-alto img{height:15px;width:auto;max-width:62%;object-fit:contain}
@@ -301,17 +305,19 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sc-basso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
 .sc-basso b{flex:none;font-weight:800;color:var(--c-lime)}
 .spon-cornice.chiaro .sc-basso b{color:inherit;text-decoration:underline}
-.sc-lato{position:absolute;top:44px;bottom:44px;width:20px;display:flex;align-items:center;justify-content:space-between;
+.sc-lato{position:absolute;top:44px;bottom:44px;width:28px;display:flex;align-items:center;justify-content:space-between;
   writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;pointer-events:none;
   font:400 11px/1 var(--font-display);letter-spacing:.26em;text-transform:uppercase}
 .sc-lato i{font-style:normal;opacity:.5}
 .sc-vuoto{flex:none;height:44px}
-/* il prodotto a meta' lato: dritto, mezzo sulla cornice e mezzo nel campo */
-.sc-ogg{position:absolute;top:calc(50% - 8px);z-index:2;width:44px;height:auto;transform:translateY(-50%);pointer-events:none;
+/* il prodotto a meta' lato: dritto, sulla cornice, e un po' dentro il campo.
+   Occhiali e giocatori non si toccano mai (Alex, 1/12): se a meta' c'e' un
+   giocatore, posaProdotti (sponsor-cornice.js) lo sposta poco piu' in la'. */
+.sc-ogg{position:absolute;top:calc(50% - 8px);z-index:2;width:38px;height:auto;transform:translateY(-50%);pointer-events:none;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 /* leggermente inclinati, ognuno verso il campo (Alex, 1/12) */
-.sc-ogg.sx{left:-3px;transform:translateY(-50%) rotate(-12deg)}
-.sc-ogg.dx{right:-3px;transform:translateY(-50%) rotate(12deg)}
+.sc-ogg.sx{left:-4px;transform:translateY(-50%) rotate(-12deg)}
+.sc-ogg.dx{right:-4px;transform:translateY(-50%) rotate(12deg)}
 .sc-lato.sx{left:0;transform:rotate(180deg)}
 .sc-lato.dx{right:0}
 .sc-alto:active,.sc-basso:active{opacity:.7}

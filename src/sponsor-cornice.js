@@ -64,4 +64,55 @@ export function contaCornice(root) {
   const { sponsor, posto } = sc.dataset;
   S.contaSponsor(sponsor, 'vista', posto);
   sc.querySelectorAll('[data-spon-tocco]').forEach((a) => a.addEventListener('click', () => S.contaSponsor(sponsor, 'tocco', posto)));
+  posaProdotti(sc);
+}
+
+// I prodotti ai lati non devono mai toccare i giocatori (Alex, 1/12). Con
+// cinque in fila la riga occupa tutto il campo, e le figure sbordano di lato:
+// nessun margine fisso basta per ogni modulo e ogni telefono. Quindi ogni
+// prodotto va a meta' lato se li' e' libero, altrimenti nel punto libero piu'
+// vicino; se non c'e' spazio si nasconde. Si rifa' quando cambia la misura del
+// campo o finisce di caricare una figura.
+const MARGINE = 4;
+export function posaProdotti(sc) {
+  const campo = sc.querySelector('.pitch, .fs-campo');
+  const prodotti = [...sc.querySelectorAll('.sc-ogg')];
+  if (!campo || !prodotti.length) return;
+  let attesa = 0;
+  const posa = () => {
+    attesa = 0;
+    if (!sc.isConnected) return;
+    const c = sc.getBoundingClientRect();
+    const pc = campo.getBoundingClientRect();
+    const pezzi = [...campo.querySelectorAll('*'), ...sc.querySelectorAll('.sc-lato i')]
+      .filter((e) => !e.closest('svg') && (e.children.length === 0 || e.tagName === 'IMG'))
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.width && r.height);
+    // per ogni prodotto: i centri dove non tocca niente
+    const regole = prodotti.map((o) => {
+      o.hidden = false;
+      const r = o.getBoundingClientRect();
+      const meta = r.height / 2;
+      const su = pc.top + meta + MARGINE;
+      const giu = pc.bottom - meta - MARGINE;
+      const vietati = pezzi
+        .filter((p) => p.left < r.right + MARGINE && p.right > r.left - MARGINE)
+        .map((p) => [p.top - MARGINE - meta, p.bottom + MARGINE + meta]);
+      return { o, vietati, libero: (y) => y >= su && y <= giu && vietati.every(([a, b]) => y <= a || y >= b) };
+    });
+    const centro = pc.top + pc.height / 2;
+    const vicino = (lista, ok) => [centro, ...lista.flatMap((x) => x.vietati.flat())]
+      .filter(ok).sort((a, b) => Math.abs(a - centro) - Math.abs(b - centro))[0];
+    // meglio alla stessa altezza tutti e due; se non si puo', ognuno per se'
+    const insieme = vicino(regole, (y) => regole.every((x) => x.libero(y)));
+    for (const x of regole) {
+      const y = insieme ?? vicino([x], x.libero);
+      if (y === undefined) { x.o.hidden = true; continue; }
+      x.o.style.top = `${y - c.top}px`;
+    }
+  };
+  const dopo = () => { if (!attesa) attesa = requestAnimationFrame(posa); };
+  posa();
+  sc.addEventListener('load', dopo, true);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(dopo).observe(campo);
 }

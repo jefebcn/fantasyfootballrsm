@@ -45,7 +45,7 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 ## Attenzione
 - Chiusura PROVVISORIA (`F.chiusura`): la prima giornata senza date FSGC chiude una settimana dopo la precedente, stessa ora; finisce anche in `futsal_lock`. Se il file SQL è già aggiornato nel commit, l'import non ricarica: la riga va messa a mano sul database.
 - Comandi per il PC di Alex (Windows, PowerShell): sempre completi, mai segnaposto; la cartella è `$env:USERPROFILE\Desktop\FOTO FSGC`.
-- Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 174 giocatori; `foto-squadre.json`): giornate 1ª, 2ª, 9ª, 10ª. Il campo `drive` punta alla vecchia «Albums» nel CESTINO: non usarlo, la foto si trova per titolo (`title = 'flickr_<id>.jpg' and trashed = false`, provato il 01/12 sull'archivio nuovo). Da catalogare: 3ª-8ª e 11ª.
+- Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 205 giocatori, 9.402 voci; `foto-squadre.json`, 214 foto di squadra): TUTTE le foto Flickr FSGC delle giornate 1-12 (01/12), con `url` Flickr per scaricarle; pagina da sfogliare https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. 66 partite viste da un modello leggero: qualche foto può essere attribuita male. Ricetta in RICETTE («Catalogo foto futsal»).
 - Flickr dal cloud: il 30/11 gallery-dl scaricava anche le immagini (prima 429).
 - Buffer gratuito: max 10 in coda per canale. Referti FSGC 11-22 ore dopo la partita, di solito il pomeriggio dopo.
 - Prove browser in cloud: `prove/strumenti/servi-da-disco.cjs` (vedi docs/STATO.md); per il service worker serve https://app.local.

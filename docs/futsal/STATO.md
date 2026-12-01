@@ -14,6 +14,8 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 - Velocità: la FSGC non aggiorna il futsal in diretta (7ª: 0-0 segnaposto fino al referto, 11-22 h dopo); i siti di notizie escono il mattino dopo, non prima. Il finale la sera c'è solo sui social delle società.
 - Instagram @fantatitano.futsal via Buffer: coda piena (10) fino al 4/12. Foto: archivio Flickr FSGC ricaricato da Alex su Drive il 01/12 (cartella 1PPzjY53v2vBVUUON_6HqQOGCHzgyFLEg → «Albums» 1PjpBH1bNmYZDd90cFko8sIfzl8M4VNdb → «Futsal - Giornata NN»; 13.862 foto, ognuna con il suo `.json`, per questo Drive ne conta ~27.700), catalogo: foglio Google «catalogo-futsal» 1qTfK3zrXtqrQoz_vlAWQRy9UgFD3FyuaqeIwLrMXxE8.
 
+- 01/12 (PR #226): portieri visibili. `F.portieri(club)` e `F.statistichePortieri()` in `src/futsal.js`; nella vista `nomiPortieri`, `elencoPortieri`, `profiloPortiere` (`src/views/futsal.js`). Si compra sempre la Porta.
+
 ## Aperto / in corso
 - Alex prova il futsal dal suo account: iscrizione, mercato dell'11ª (chiude lun 23/11 20:05), lega pubblica da Leghe → Admin.
 - Lun 23/11 sera Alex scrive a mano i risultati dell'11ª. Mar 24/11 18:30 (trig_01UtzL2kKz21n95LRYPwn9Zy): rapporto su referto FSGC, provvisorio FSGC e risultato a mano, partita per partita (anche se un risultato a mano non coincide col referto).

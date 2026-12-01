@@ -747,6 +747,8 @@ export async function traguardoInviti() {
   return error ? null : data;
 }
 /** Per la console (070): chi ha portato amici attivi, dal piu' avanti. */
+// futsal-15: chi ha portato amici al FantaFutsal (solo amministratori)
+export async function adminFutsalTraguardo() { return must(await sb.rpc('futsal_traguardo_elenco')) || []; }
 export async function adminTraguardoInviti() {
   if (!sb) return null;
   const { data, error } = await sb.rpc('traguardo_inviti_elenco');

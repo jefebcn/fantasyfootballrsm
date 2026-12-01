@@ -1363,7 +1363,8 @@ const rigaLega = (l) => `<a class="vr" href="#/futsal/lega/${l.id}">${icon(l.pub
 
 function schedaPubbliche(inv) {
   if (pubblicheFs === null) return `<p class="small muted fs-nota">Sto guardando quali leghe pubbliche ci sono…</p>`;
-  if (!pubblicheFs.length) return `<div class="a-card fs-hero"><h3>Per ora non c'è una lega pubblica aperta</h3><p class="small muted">Intanto puoi giocare con gli amici: crei una lega e mandi il link d'invito.</p><button class="a-btn sec" data-vleghe="private">Gioca con gli amici</button></div>`;
+  // senza leghe pubbliche la lega di tutti è la classifica generale (Alex, 01/12)
+  if (!pubblicheFs.length) return `<div class="a-card fs-hero fs-generale-pub"><h3>La classifica generale è già la lega pubblica</h3><p class="small muted">Ci sei dentro da solo appena fai la squadra, senza codice: sfidi tutti i giocatori del FantaFutsal e qui andranno i premi.</p><a class="a-btn" href="#/futsal/classifica/generale" style="text-decoration:none">Apri la classifica generale</a><button class="a-btn sec" data-vleghe="private">Gioca anche con gli amici</button></div>`;
   const carta = (l) => {
     const pieno = l.membri >= l.max_membri, premio = premioDi(l);
     return `<div class="a-card fs-pub${inv?.pubblica === l.id ? ' fs-invitato' : ''}">

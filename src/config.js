@@ -134,6 +134,7 @@ export const PERSONAGGI_ESEMPI = [
 export const PERSONAGGI_ATTIVI = {
   domagnano_9: 'giocatori/domagnano_9.webp', // Simone Nanni
   domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
+  academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
 };
 
 /**

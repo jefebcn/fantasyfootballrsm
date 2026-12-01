@@ -423,9 +423,11 @@ export function createClient(_url, _key, opts) {
               iscritto: p2.created_at || now(),
               ultimo_accesso: p2.created_at || now(), email_confermata: p2.created_at || now(),
               leghe: T('league_members').filter((m) => m.user_id === p2.id).length,
-              squadre: T('league_members').filter((m) => m.user_id === p2.id).length,
-              futsal_squadra: T('futsal_iscritti').find((x) => x.user_id === p2.id)?.squadra ?? null,
-              futsal_leghe: T('futsal_membri').filter((m) => m.user_id === p2.id).length })), error: null };
+              squadre: T('league_members').filter((m) => m.user_id === p2.id).length })), error: null };
+        }
+        if (name === 'admin_persone_giochi') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: (args.p_ids || []).slice(0, 200).map((id) => ({ id, futsal_squadra: T('futsal_iscritti').find((x) => x.user_id === id)?.squadra ?? null, futsal_leghe: T('futsal_membri').filter((m) => m.user_id === id).length })), error: null };
         }
         if (name === 'admin_giochi_conteggi') {
           if (!amministro()) throw new Error("Serve essere amministratore dell'app");

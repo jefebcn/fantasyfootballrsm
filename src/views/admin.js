@@ -851,6 +851,21 @@ function daConfermare(list) {
  * tasto: il database li rifiuterebbe tutti. Qui si nascondono soltanto i
  * tasti che non servono: a decidere resta il database.
  */
+/** A che gioco gioca (078, Alex 01/12): leghe del calcio, squadra e leghe del futsal. */
+function giochiDi(u) {
+  const calcio = `calcio: ${u.leghe ? plurale(u.leghe, 'lega', 'leghe') : 'nessuna lega'}`;
+  const futsal = u.futsal_squadra === undefined ? '' : u.futsal_squadra
+    ? ` · futsal: «${esc(u.futsal_squadra)}»${u.futsal_leghe ? `, ${plurale(u.futsal_leghe, 'lega', 'leghe')}` : ''}` : ' · futsal: no';
+  return calcio + futsal;
+}
+/** Quante persone per gioco, su tutti gli iscritti all'app. */
+function giochiConteggi(c) {
+  if (c === undefined) return '';
+  if (c === null) return '<p class="small muted">Per i numeri di calcio e futsal serve la SQL <b>078</b>.</p>';
+  const v = [['Iscritti', c.persone], ['Calcio', c.calcio], ['Futsal', c.futsal], ['Tutti e due', c.entrambi], ['Nessuno', c.nessuno]];
+  return `<div class="adm-giochi">${v.map(([k, n]) => `<span><b>${n ?? 0}</b>${k}</span>`).join('')}</div>
+    <p class="small muted" style="margin:-2px 2px 8px">Calcio = in almeno una lega del fantacalcio; futsal = ha la squadra del FantaFutsal.</p>`;
+}
 function persone(list) {
   if (!list) return `<p class="small muted">Sto cercando…</p>`;
   if (!list.length) return `<p class="small muted">Nessuno con questo nome${S.isOwner() ? ' o indirizzo' : ''}.</p>`;
@@ -858,13 +873,13 @@ function persone(list) {
   return `<div class="vlist">${list.map((u) => `<div class="adm-u">
     <div class="riga">
       <span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || 'e-mail non disponibile')}</span></span>
-      <span class="tag">${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
+      <span class="tag">${u.leghe ? '<i class="calcio">calcio</i>' : ''}${u.futsal_squadra ? '<i class="futsal">futsal</i>' : ''}${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
     </div>
     <div class="dati">
       <span>iscritto ${quando(u.iscritto)}</span>
       <span>ultimo accesso ${quando(u.ultimo_accesso)}</span>
       <span>${u.email_confermata ? 'e-mail confermata' : '<b>e-mail NON confermata</b>'}</span>
-      <span>${u.leghe} ${u.leghe === 1 ? 'lega' : 'leghe'}</span>
+      <span>${giochiDi(u)}</span>
     </div>
     ${u.id === prop ? '' : `<div class="azioni">
       <button class="chip" data-ruolo="is_judge:${esc(u.id)}:${u.is_judge ? 'off' : 'on'}">${u.is_judge ? 'Togli giudice' : 'Fai giudice'}</button>
@@ -1093,7 +1108,7 @@ export const adminConsole = {
     }
     else if (aTab === 'formazioni') corpo = formazioni(cache.formazioni ?? null);
     else if (aTab === 'persone') {
-      corpo = `${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
+      corpo = `${giochiConteggi(cache.giochi)}${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
         ${persone(cache.persone)}`;
     } else if (aTab === 'squadre') {
       corpo = `<input class="field-input" id="adm-cerca" placeholder="Cerca per squadra, fantallenatore o lega" value="${esc(cerca)}" autocomplete="off">
@@ -1140,6 +1155,11 @@ export const adminConsole = {
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
         if (aTab === 'persone' && cache.proprietario === undefined) { cache.proprietario = await S.proprietarioApp(); ctx.render(); }
         if (aTab === 'persone' && !cache.persone) { cache.persone = await S.adminPersone(cerca, 100); ctx.render(); }
+        if (aTab === 'persone' && cache.giochi === undefined) {
+          // senza la 078 la funzione non c'e': lo si dice, non e' un errore
+          try { cache.giochi = await S.adminGiochiConteggi(); } catch { cache.giochi = null; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.daConfermare === undefined) {
           // senza la 030 la funzione non c'e': lo si dice, non e' un errore
           try { cache.daConfermare = await S.adminDaConfermare(); } catch (e) { cache.daConfermare = /admin_da_confermare|function|schema cache/i.test(e.message || '') ? 'assente' : null; }

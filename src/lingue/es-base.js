@@ -42,6 +42,8 @@ export const BASE = {
   'Chi è?': '¿Quién es?',
   Profilo: 'Perfil',
   'Impostazioni avanzate': 'Ajustes avanzados',
+  'Sponsor e collaborazioni': 'Patrocinadores y colaboraciones',
+  'Per proporre uno sponsor, una collaborazione o chiedere informazioni': 'Para proponer un patrocinador, una colaboración o pedir información',
   Privacy: 'Privacidad',
   Termini: 'Términos',
   'Cancellare l\'account': 'Eliminar la cuenta',

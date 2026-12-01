@@ -5,6 +5,12 @@
 *{box-sizing:border-box}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+/* L'app non scorre di lato (Alex, 01/12: su iPhone la Home «si muove»).
+   Il rimbalzo era fermo solo in verticale: trascinando di lato tutta l'app
+   (barra in alto compresa) scivolava e mostrava una banda scura a destra.
+   Tutto sta in .app, fissa: la pagina sotto non ha niente da far scorrere.
+   Le righe che scorrono di lato (partite, esempi, negozio) restano libere. */
+html,body{overflow-x:hidden;overscroll-behavior:none}
 /* Nell'app si tocca, non si legge come un documento: una pressione lunga su
    una carta selezionava il testo (lente e maniglie di iOS, carta scurita).
    Restano selezionabili i campi e i codici da copiare. */
@@ -421,7 +427,7 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .a-appbar .ib{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:transparent;border:0;color:#fff;cursor:pointer}
 .a-appbar .ib .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--c-cartellino-500);border:2px solid #fff}
 
-.a-body{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.a-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
 .a-body.tight{padding-top:0}
 .a-card{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-card);padding:14px 16px}
 .a-card h3{font-size:var(--fs-h3);font-weight:700}

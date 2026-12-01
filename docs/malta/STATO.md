@@ -49,6 +49,7 @@ Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, ma
   - frasi fisse nel codice in `malta/testi/<percorso>.json` (coppie italiano → inglese applicate ai sorgenti nel build; controllo `node scripts/malta-testi.mjs`). Resta qualche ritocco a schermo in `avvio.js` (`FISSE`).
 - Pagine statiche (`privacy.html`, `termini.html`, `cancella-account.html`) generate dalle viste con `node scripts/genera-legali-malta.cjs` → `malta/pagine/`; `assistenza.html` a mano; `link.html` (Instagram di San Marino) tolta.
 - Spente nell'anteprima le sezioni solo di San Marino: video FSGC, Coppa Titano, shop (magliette e pagamento), pagina per i calciatori, gioco «Chi è?» (`SOLO_SM` in `avvio.js`, link nascosti in `tema.css`).
+- Dizionario `malta/en.json` completo (~1300 frasi, anche quelle che lo spagnolo aveva). Messaggi d'acquisto di `src/engine.js` tradotti in `malta/testi/engine.json` (solo testo, la logica non cambia). Giro largo: 0 frasi italiane (prima 492).
 - Backend finto: password salvata solo come impronta SHA-256; «Delete profile» funziona (toglie profilo, sue righe e leghe create). La prova controlla anche che non resti italiano a schermo.
 - **Sempre chiaro** (Alex): bianco anche col telefono in modalità scura (`applyTheme` fissato a `light` nel build, `data-theme` già in `avvio.js`, scelta del tema nascosta), barra di stato rossa, apertura dell'app bianca (manifest).
 - Stemmi **provvisori** (sigle, `malta/stemmi.py`): quelli veri solo col permesso MFA.

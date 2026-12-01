@@ -223,6 +223,7 @@ const DESC = 'FantaTitano Malta: free fantasy football on the Malta Premier Leag
 let html = await readFile(join(USCITA, 'index.html'), 'utf8');
 html = cambia(html, '<html lang="it">', '<html lang="en">', 'index.html');
 html = cambia(html, '<title>Fantatitano</title>', '<title>FantaTitano Malta</title>', 'index.html');
+html = cambia(html, "L'app ha bisogno di JavaScript.", 'The app needs JavaScript.', 'index.html');
 html = cambia(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${DESC}">`, 'index.html');
 html = cambia(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${DESC}">`, 'index.html');
 html = cambia(html, /<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="FantaTitano Malta — Fantasy Football of Malta League">', 'index.html');

@@ -568,6 +568,21 @@ function inviti(righe) {
     <p class="small muted" style="margin:0 2px">Attivo: arrivato dal link e ha confermato la formazione in 2 giornate diverse.</p>`;
 }
 
+/** Il traguardo inviti del FantaFutsal (futsal-15): 3 amici l'Aura del Titano (da sola), 10 la maglietta da consegnare. */
+function invitiFutsal(righe) {
+  const titolo = (dx) => `<div class="a-sec"><b>Traguardo inviti futsal</b><span>${dx}</span></div>`;
+  if (righe === undefined) return '';
+  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>futsal-15</b>.</p>`;
+  if (!righe.length) return `${titolo('3 aura · 10 maglietta')}<p class="small muted" style="margin:0 2px">Ancora nessun amico iscritto al futsal da un invito.</p>`;
+  const maglie = righe.filter((r) => r.attivi >= 10).length, aure = righe.filter((r) => r.attivi >= 3).length;
+  return `${titolo(maglie ? `${plurale(maglie, 'maglietta', 'magliette')} da consegnare` : aure ? `${plurale(aure, 'aura', 'aure')} del Titano` : 'nessuno ancora a 3 amici attivi')}
+    <div class="a-card adm-gioco adm-inv-fs"><table>
+      <thead><tr><th>Chi invita</th><th>Amici</th><th>Attivi</th></tr></thead>
+      <tbody>${righe.slice(0, 30).map((r) => `<tr><td>${esc(r.nome || '—')}${r.squadra ? ` <span class="muted">«${esc(r.squadra)}»</span>` : ''}${r.attivi >= 10 ? ' · <b>maglietta</b>' : r.attivi >= 3 ? ' · aura' : ''}</td><td>${r.amici}</td><td><b>${r.attivi}</b></td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:0 2px">Attivo: iscritto al futsal dal link e con la squadra in campo in almeno una giornata chiusa. A 3 l'Aura del Titano arriva da sola; a 10 la maglietta Fantatitano x SanderBV la consegni tu.</p>`;
+}
+
 function errori(lista) {
   const titolo = (dx) => `<div class="a-sec"><b>Errori sui telefoni</b><span>${dx}</span></div>`;
   if (lista === undefined) return '';
@@ -1129,7 +1144,7 @@ export const adminConsole = {
         <section class="d-kpi">${numeri(cache.numeri)}</section>
         <section class="d-acc">${accessi(cache.accessi)}</section>
         <section class="d-con">${consegne(cache.numeri)}</section>
-        <section class="d-gio">${gioco(cache.gioco)}${inviti(cache.inviti)}</section>
+        <section class="d-gio">${gioco(cache.gioco)}${inviti(cache.inviti)}${invitiFutsal(cache.invitiFs)}</section>
         <section class="d-err">${errori(cache.errori)}</section>
         <section class="d-isc">${andamento(cache.persone)}</section>
       </div>`;
@@ -1163,6 +1178,7 @@ export const adminConsole = {
         if (aTab === 'numeri' && cache.errori === undefined) { cache.errori = await S.caricaErrori(7); ctx.render(); }
         if (aTab === 'numeri' && cache.gioco === undefined) { cache.gioco = await S.adminGiocoConteggi(14); ctx.render(); }
         if (aTab === 'numeri' && cache.inviti === undefined) { cache.inviti = await S.adminTraguardoInviti(); ctx.render(); }
+        if (aTab === 'numeri' && cache.invitiFs === undefined) { cache.invitiFs = await S.adminFutsalTraguardo(); ctx.render(); }
         if (aTab === 'numeri' && cache.accessi === undefined) { cache.accessi = await S.adminAccessi(14); ctx.render(); }
         // l'andamento si disegna sull'elenco delle persone: la scheda dei
         // numeri lo chiede una volta e poi resta in cache come le altre

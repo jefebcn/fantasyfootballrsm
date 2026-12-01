@@ -987,17 +987,25 @@ const oggiISO = () => new Date().toISOString().slice(0, 10);
  * l'app dieci volte in un giorno vale uno. E' un numero piu' piccolo e piu'
  * difendibile — al primo controllo di uno sponsor serio, l'altro si sgonfia.
  */
-function rendiconto(id) {
-  const r = S.rendicontoSponsor(id);
+function rendiconto(x) {
+  const r = S.rendicontoSponsor(x.id);
   if (!r.viste && !r.tocchi) return '<span class="sp-conti muted">nessuna vista ancora registrata</span>';
-  const pct = r.ctr === null ? '—' : `${(r.ctr * 100).toFixed(1).replace('.', ',')}%`;
+  const pct = (c) => (c === null ? '—' : `${(c * 100).toFixed(1).replace('.', ',')}%`);
   const pl = (n, uno, molti) => `<b>${n}</b> ${n === 1 ? uno : molti}`;
-  return `<span class="sp-conti">${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct}
-    <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>`;
+  // PER POSTO (081): chi paga vuole sapere quale spazio rende. Il totale
+  // resta in cima, sotto la Home e la cornice della formazione.
+  const posto = (chiave, nome) => {
+    const p = S.rendicontoSponsor(x.id, chiave);
+    return `<span class="sp-conti sp-posto">${nome}: ${pl(p.viste, 'vista', 'viste')} · ${pl(p.tocchi, 'tocco', 'tocchi')} · ${pct(p.ctr)}
+      <span class="muted">(7 giorni: ${p.viste7} / ${p.tocchi7})</span></span>`;
+  };
+  return `<span class="sp-conti">Totale: ${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct(r.ctr)}
+    <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>
+    ${posto('home', 'Home')}${x.cornice || S.rendicontoSponsor(x.id, 'formazione').viste ? posto('formazione', 'Formazione') : ''}`;
 }
 function sponsor() {
   const elenco = S.sponsorTutti();
-  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '' };
+  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', cornice: false, colore: '', scritta: '' };
   const oggi = oggiISO();
   const stato = (x) => (!x.attivo ? ['spento', 'sos'] : x.dal > oggi ? ['programmato', ''] : x.al && x.al < oggi ? ['scaduto', 'sos'] : ['in corso', 'ok']);
   // A CHI APPARTIENE LO SPAZIO (021). Nell'elenco conta piu' di quello che
@@ -1005,14 +1013,14 @@ function sponsor() {
   // distinguono solo da qui.
   const elencoLeghe = cache.leghe || [];
   const nomeLega = (id) => elencoLeghe.find((l) => l.id === id)?.nome || 'una lega';
-  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.claim ? ` · ${x.claim}` : '');
+  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.cornice ? ' · Home + formazione' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
   return `<div class="adm-sp">
     ${elenco.length ? elenco.map((x) => { const [testo, cls] = stato(x); return `<div class="adm-u">
       <div class="riga">
         <div class="nm"><b>${esc(x.nome)}</b><span>${esc(dove(x))} · dal ${esc(x.dal)}${x.al ? ` al ${esc(x.al)}` : ' (senza scadenza)'}</span></div>
         <span class="tag"><i class="${cls}">${testo}</i></span>
       </div>
-      ${rendiconto(x.id)}
+      ${rendiconto(x)}
       ${S.isOwner() ? `<div class="azioni">
         <button class="chip" data-sp-mod="${esc(x.id)}">Modifica</button>
         <button class="chip" data-sp-del="${esc(x.id)}">Elimina</button>
@@ -1033,6 +1041,12 @@ function sponsor() {
       ${elencoLeghe.map((l) => `<option value="${esc(l.id)}"${b.lega === l.id ? ' selected' : ''}>Solo in ${esc(l.nome)}</option>`).join('')}
     </select>
     <p class="small muted" style="margin:4px 2px 0">Legato a una lega, lo vede solo chi ci gioca dentro — è quello che compra chi paga per la propria lega. «Tutta l'app» è il banner di sempre.</p>
+    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione</label>
+    <div class="sp-date">
+      <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
+      <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>
+    </div>
+    <p class="small muted" style="margin:4px 2px 0">La cornice ha la scritta sopra (o il nome, se manca), il nome sui lati e la riga sotto. Su un colore chiaro le scritte diventano nere: la scritta allora va scura. Viste e tocchi si contano a parte.</p>
     <label class="lbl"><input type="checkbox" id="sp-attivo" ${b.attivo ? 'checked' : ''}> Acceso</label>
     <div class="chips" style="margin-top:10px"><button class="a-btn" id="sp-salva">${b.id ? 'Salva le modifiche' : 'Aggiungi'}</button>
       ${b.id ? '<button class="chip" id="sp-annulla">Annulla</button>' : ''}</div>`
@@ -1300,8 +1314,9 @@ export const adminConsole = {
         const v = (id) => root.querySelector(id)?.value.trim() || '';
         const dati = { id: spBozza?.id, nome: v('#sp-nome'), claim: v('#sp-claim'), logo: v('#sp-logo'),
           link: v('#sp-link'), dal: v('#sp-dal') || oggiISO(), al: v('#sp-al'), attivo: !!root.querySelector('#sp-attivo')?.checked,
-          lega: v('#sp-lega') };
+          lega: v('#sp-lega'), cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta') };
         if (!dati.nome) { ctx.toast('Serve almeno il nome'); return; }
+        if (dati.colore && !/^#[0-9a-f]{6}$/i.test(dati.colore)) { ctx.toast('Il colore va scritto come #111111'); return; }
         if (dati.al && dati.al < dati.dal) { ctx.toast('La fine viene prima dell\'inizio'); return; }
         try { await S.salvaSponsor(dati); spBozza = null; ctx.toast('Salvato'); ctx.render(); }
         catch (err) { ctx.toast(err.message || 'Non è stato possibile salvare'); }

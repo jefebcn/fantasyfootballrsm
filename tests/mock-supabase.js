@@ -259,8 +259,13 @@ export function createClient(_url, _key, opts) {
           if (sp.lega_id && !T('league_members').some((m) => m.league_id === sp.lega_id && m.user_id === userId)) {
             return { data: null, error: null };
           }
-          let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi);
-          if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
+          // 081: il posto. La firma a due argomenti conta la Home; la cornice
+          // della formazione conta solo se lo sponsor l'ha accesa.
+          const posto = args.p_posto || 'home';
+          if (posto !== 'home' && posto !== 'formazione') throw new Error('posto sconosciuto: ' + posto);
+          if (posto === 'formazione' && !sp.cornice) return { data: null, error: null };
+          let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi && (x.posto || 'home') === posto);
+          if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, posto, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
           if (args.p_tipo === 'vista') riga.viste++; else riga.tocchi++;
           persisti(); return { data: null, error: null };
         }

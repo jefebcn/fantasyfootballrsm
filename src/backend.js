@@ -678,7 +678,9 @@ export async function impostaInterruttore(chiave, acceso, userId) {
 }
 
 // ---------------------------------------------------------------- sponsor
-const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.logo_url || '', link: r.link || '', dal: r.dal, al: r.al, attivo: r.attivo !== false, lega: r.lega_id || '' });
+const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.logo_url || '', link: r.link || '', dal: r.dal, al: r.al, attivo: r.attivo !== false, lega: r.lega_id || '',
+  // la cornice intorno al campo della formazione (081)
+  cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '' });
 /**
  * Gli sponsor che il database lascia vedere.
  *
@@ -693,6 +695,9 @@ export async function salvaSponsor(s, userId) {
     dal: s.dal, al: s.al || null, attivo: s.attivo !== false, creato_da: userId,
     // vuoto = tutta l'app: e' il comportamento di prima della 021
     lega_id: s.lega || null };
+  // Le colonne della 081 si mandano solo se servono: finche' la migrazione non
+  // e' applicata, uno sponsor senza cornice si salva come prima.
+  if (s.cornice || s.colore || s.scritta) Object.assign(riga, { cornice: !!s.cornice, colore: s.colore || null, scritta_url: s.scritta || null });
   if (s.id) return daRiga(must(await sb.from('sponsor').update(riga).eq('id', s.id).select().single()));
   return daRiga(must(await sb.from('sponsor').insert(riga).select().single()));
 }
@@ -707,13 +712,16 @@ export async function eliminaSponsor(id) { return must(await sb.from('sponsor').
  * La tabella non e' scrivibile da nessuno: si passa solo da questa funzione,
  * che dentro il database controlla il tipo e la finestra dello sponsor.
  */
-export function segnaSponsor(id, tipo) {
-  return sb.rpc('conta_sponsor', { p_sponsor: id, p_tipo: tipo }).then(() => true).catch(() => false);
+export function segnaSponsor(id, tipo, posto = 'home') {
+  // La Home passa dalla firma a due argomenti, che c'e' da prima della 081:
+  // cosi' conta anche se la migrazione non e' ancora applicata.
+  const args = posto === 'home' ? { p_sponsor: id, p_tipo: tipo } : { p_sponsor: id, p_tipo: tipo, p_posto: posto };
+  return sb.rpc('conta_sponsor', args).then(() => true).catch(() => false);
 }
 /** Il rendiconto, per la console: una riga per sponsor per giorno. */
 export async function caricaConteggiSponsor() {
   return must(await sb.from('sponsor_conteggi').select('*').order('giorno', { ascending: false }))
-    .map((r) => ({ sponsorId: r.sponsor_id, giorno: r.giorno, viste: r.viste || 0, tocchi: r.tocchi || 0 }));
+    .map((r) => ({ sponsorId: r.sponsor_id, giorno: r.giorno, posto: r.posto || 'home', viste: r.viste || 0, tocchi: r.tocchi || 0 }));
 }
 
 // ---------------------------------------------------------------- errori (022)

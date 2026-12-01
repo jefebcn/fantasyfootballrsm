@@ -192,6 +192,7 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sp-conti{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:var(--text)}
 .sp-conti b{font-weight:700}
 .sp-conti .muted,.sp-conti.muted{color:var(--text-muted);font-weight:400}
+.sp-conti.sp-posto{margin-top:1px;padding-left:10px;border-left:2px solid var(--border)}
 
 /* La stessa voce sulla schermata d'ingresso, dove il menu non esiste:
    una riga discreta sotto "Come funziona", non un bottone che compete con
@@ -284,6 +285,30 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spon-chev{color:var(--text-muted);display:grid;place-items:center}
 .spon:active{background:var(--surface-2)}
+/* La cornice dello sponsor intorno al campo della formazione (081): fasce
+   sopra e sotto (gli unici collegamenti), il nome sui lati. Il colore lo
+   sceglie lo sponsor; su un fondo chiaro le scritte diventano nere. */
+.spon-cornice{--sct:#fff;position:relative;margin:0 -4px;padding:0 20px;border-radius:18px;overflow:hidden;
+  background:var(--sc,#111);color:var(--sct);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.spon-cornice.chiaro{--sct:#111}
+.spon-cornice .pitch-wrap{margin:0}
+.spon-cornice .pitch{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.sc-alto,.sc-basso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 4px;
+  color:var(--sct);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sc-alto img{height:15px;width:auto;max-width:62%;object-fit:contain}
+.sc-alto b{font:400 19px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+.sc-tag{font:700 8px var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding:2px 6px;border-radius:999px;
+  border:1px solid currentColor;opacity:.7}
+.sc-basso{font:600 12px var(--font-body);min-width:0}
+.sc-basso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.sc-basso b{flex:none;font-weight:800;color:var(--c-lime)}
+.spon-cornice.chiaro .sc-basso b{color:inherit;text-decoration:underline}
+.sc-lato{position:absolute;top:36px;bottom:36px;width:20px;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;pointer-events:none;
+  font:400 11px/1 var(--font-display);letter-spacing:.32em;text-transform:uppercase;opacity:.55}
+.sc-lato.sx{left:0;transform:rotate(180deg)}
+.sc-lato.dx{right:0}
+.sc-alto:active,.sc-basso:active{opacity:.7}
 /* la giornata corrente in una lega a punti: tre numeri, nessun avversario */
 .mrow.punti{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:14px 12px}
 .mrow.punti .pblocco b{display:block;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}

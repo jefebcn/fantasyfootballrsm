@@ -1355,11 +1355,16 @@ export async function eliminaSponsor(id) { await remote.eliminaSponsor(id); awai
  */
 const VISTO_KEY = 'fcs:sponsor-visto';
 const visteDiSessione = new Set();
-export function contaSponsor(id, tipo) {
-  if (!id || (tipo !== 'vista' && tipo !== 'tocco')) return false;
+const POSTI_SPONSOR = new Set(['home', 'formazione']);
+export function contaSponsor(id, tipo, posto = 'home') {
+  if (!id || (tipo !== 'vista' && tipo !== 'tocco') || !POSTI_SPONSOR.has(posto)) return false;
   if (tipo === 'vista') {
     const oggi = now().toISOString().slice(0, 10);
-    const marchio = `${id}:${oggi}`;
+    // OGNI POSTO HA LA SUA VISTA (081): chi apre la Home e poi la formazione
+    // ha visto due spazi diversi. La Home tiene la chiave di prima (solo
+    // l'id), cosi' chi l'ha gia' vista oggi col codice vecchio non riconta.
+    const chiave = posto === 'home' ? id : `${id}@${posto}`;
+    const marchio = `${chiave}:${oggi}`;
     if (visteDiSessione.has(marchio)) return false;
     // GLI SPONSOR VISTI OGGI, NON L'ULTIMO. Prima qui c'era un marchio solo,
     // perche' lo sponsor in vetrina era uno per tutti. Dalla 021 ogni lega
@@ -1375,12 +1380,12 @@ export function contaSponsor(id, tipo) {
       const v = grezzo && grezzo.startsWith('{') ? JSON.parse(grezzo) : null;
       if (v && v.giorno === oggi && Array.isArray(v.ids)) visti = v;
     } catch { /* memoria illeggibile: si riparte da oggi */ }
-    if (visti.ids.includes(id)) return false;
+    if (visti.ids.includes(chiave)) return false;
     visteDiSessione.add(marchio);
-    visti.ids.push(id);
+    visti.ids.push(chiave);
     try { localStorage.setItem(VISTO_KEY, JSON.stringify(visti)); } catch { /* niente storage: basta l'insieme di sessione */ }
   }
-  remote.segnaSponsor(id, tipo);      // non si aspetta: e' un contatore, non un salvataggio
+  remote.segnaSponsor(id, tipo, posto);      // non si aspetta: e' un contatore, non un salvataggio
   return true;
 }
 
@@ -1396,13 +1401,14 @@ export async function caricaConteggiSponsor() {
  * I giorni senza righe non esistono nella tabella — nessuno li scrive — quindi
  * "giorni" conta i giorni in cui qualcosa e' successo, non quelli passati.
  */
-export function rendicontoSponsor(id) {
-  const righe = conteggi.filter((r) => r.sponsorId === id);
+export function rendicontoSponsor(id, posto) {
+  // Senza posto: il totale di tutti gli spazi. Con il posto (081): solo quello.
+  const righe = conteggi.filter((r) => r.sponsorId === id && (!posto || (r.posto || 'home') === posto));
   const somma = (rr, k) => rr.reduce((t, r) => t + (r[k] || 0), 0);
   const limite = new Date(now().getTime() - 7 * 86400000).toISOString().slice(0, 10);
   const ultimi = righe.filter((r) => r.giorno >= limite);
   const viste = somma(righe, 'viste');
-  return { viste, tocchi: somma(righe, 'tocchi'), giorni: righe.length,
+  return { viste, tocchi: somma(righe, 'tocchi'), giorni: new Set(righe.map((r) => r.giorno)).size,
     viste7: somma(ultimi, 'viste'), tocchi7: somma(ultimi, 'tocchi'),
     // La percentuale di tocco su zero viste non e' zero: non esiste.
     ctr: viste ? somma(righe, 'tocchi') / viste : null };

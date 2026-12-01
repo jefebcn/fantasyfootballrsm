@@ -12,7 +12,8 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_3ji0uoP5OW9LBzGhQ9QDSg_JoSJigHa
 // accendeva proprio.
 export const SUPABASE_JS = '/vendor/supabase-js.js';
 // Se la libreria non si carica entro questo tempo, l'app mostra l'errore.
-export const SUPABASE_TIMEOUT_MS = 8000;
+// 15 secondi (Alex, 1/12): con 4G debole 8 non bastavano a rinnovare la sessione.
+export const SUPABASE_TIMEOUT_MS = 15000;
 
 /**
  * Clerk: fornitore d'identità. Se la chiave è presente, l'accesso passa da Clerk

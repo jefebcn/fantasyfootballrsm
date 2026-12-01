@@ -248,4 +248,6 @@ export const SQUADRA = {
   'La {g}ª giornata è ancora in corso: la formazione della {n}ª si apre quando finisce': 'La fecha {g} todavía está en juego: la alineación de la fecha {n} se abre cuando termine',
   'Nella lega pubblica la formazione si consegna con la rosa completa: hai {ha} giocatori su {serve}. Completala dal Negozio.': 'En la liga pública la alineación se entrega con el plantel completo: tienes {ha} jugadores de {serve}. Complétalo en la Tienda.',
   '{nome} non è più nella tua rosa: sostituiscilo e conferma di nuovo': '{nome} ya no está en tu plantel: reemplázalo y confirma de nuevo',
+  // la cornice dello sponsor intorno al campo (081)
+  Scopri: 'Descubre',
 };

@@ -192,6 +192,7 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sp-conti{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:var(--text)}
 .sp-conti b{font-weight:700}
 .sp-conti .muted,.sp-conti.muted{color:var(--text-muted);font-weight:400}
+.sp-conti.sp-posto{margin-top:1px;padding-left:10px;border-left:2px solid var(--border)}
 
 /* La stessa voce sulla schermata d'ingresso, dove il menu non esiste:
    una riga discreta sotto "Come funziona", non un bottone che compete con
@@ -284,6 +285,42 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spon-chev{color:var(--text-muted);display:grid;place-items:center}
 .spon:active{background:var(--surface-2)}
+/* La cornice dello sponsor intorno al campo della formazione (081): fasce
+   sopra e sotto (gli unici collegamenti), il nome sui lati. Il colore lo
+   sceglie lo sponsor; su un fondo chiaro le scritte diventano nere. */
+.spon-cornice{--sct:#fff;position:relative;margin:0 -4px;padding:0 28px;border-radius:18px;overflow:hidden;
+  background:var(--sc,#111);color:var(--sct);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.spon-cornice.chiaro{--sct:#111}
+.spon-cornice .pitch-wrap{margin:0}
+.spon-cornice .pitch{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+/* la cornice stringe il campo: con cinque in fila i riquadri devono potersi
+   stringere anche loro (nome coi puntini), o l'ultimo esce dal campo */
+.spon-cornice .slot{min-width:0}
+.spon-cornice .slot b{max-width:100%}
+.sc-alto,.sc-basso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 4px;
+  color:var(--sct);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sc-alto img{height:15px;width:auto;max-width:62%;object-fit:contain}
+.sc-alto b{font:400 19px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+.sc-basso{font:600 12px var(--font-body);min-width:0}
+.sc-basso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.sc-basso b{flex:none;font-weight:800;color:var(--c-lime)}
+.spon-cornice.chiaro .sc-basso b{color:inherit;text-decoration:underline}
+.sc-lato{position:absolute;top:44px;bottom:44px;width:28px;display:flex;align-items:center;justify-content:space-between;
+  writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;pointer-events:none;
+  font:400 11px/1 var(--font-display);letter-spacing:.26em;text-transform:uppercase}
+.sc-lato i{font-style:normal;opacity:.5}
+.sc-vuoto{flex:none;height:44px}
+/* il prodotto a meta' lato: dritto, sulla cornice, e un po' dentro il campo.
+   Occhiali e giocatori non si toccano mai (Alex, 1/12): se a meta' c'e' un
+   giocatore, posaProdotti (sponsor-cornice.js) lo sposta poco piu' in la'. */
+.sc-ogg{position:absolute;top:calc(50% - 8px);z-index:2;width:38px;height:auto;transform:translateY(-50%);pointer-events:none;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+/* leggermente inclinati, ognuno verso il campo (Alex, 1/12) */
+.sc-ogg.sx{left:-4px;transform:translateY(-50%) rotate(-12deg)}
+.sc-ogg.dx{right:-4px;transform:translateY(-50%) rotate(12deg)}
+.sc-lato.sx{left:0;transform:rotate(180deg)}
+.sc-lato.dx{right:0}
+.sc-alto:active,.sc-basso:active{opacity:.7}
 /* la giornata corrente in una lega a punti: tre numeri, nessun avversario */
 .mrow.punti{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:14px 12px}
 .mrow.punti .pblocco b{display:block;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -755,9 +792,17 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
     linear-gradient(180deg,#34a463,#1f7f4a);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.18)}
 /* Linee: una sola sovrapposizione, cosi' non servono altri elementi nel DOM. */
-.pitch .campo{position:absolute;inset:0;pointer-events:none}
+/* width/height al 100%: un svg posizionato con inset:0 prende comunque la sua
+   altezza naturale (larghezza x 1,36), e quando il campo e' piu' alto (FM e
+   partita sotto ogni giocatore) la linea di fondo finiva sopra gli attaccanti,
+   che sembravano fuori dal campo (Alex, 1/12). */
+.pitch .campo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pitch .campo path,.pitch .campo circle,.pitch .campo rect{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.4;vector-effect:non-scaling-stroke}
 .line{display:flex;justify-content:space-evenly;align-items:flex-start;position:relative;z-index:1;padding:2px 0}
+/* Cinque centrocampisti: non tutti in fila, gli esterni un po' piu' avanti
+   (Alex, 1/12). La riga si apre ad arco e ognuno ha piu' aria. */
+.pitch .line[data-line="c"]:has(> :nth-child(5)) > :is(:nth-child(1),:nth-child(5)){margin-top:26px}
+.pitch .line[data-line="c"]:has(> :nth-child(5)) > :is(:nth-child(2),:nth-child(4)){margin-top:9px}
 /* La riga del portiere vuole piu' aria sopra. Le figure sono appoggiate in
    basso dentro un riquadro da 54px e possono arrivare a 81: sborda 27px, e
    sopra ce n'erano 20 fra il margine del campo e quello della riga. Mancavano

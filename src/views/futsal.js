@@ -315,8 +315,9 @@ export const futsalHome = {
       ${selettore('futsal')}
       ${srv.attivo && F.conclusa(F.GIORNATE) ? fineStagione(ids) : ''}
       ${nuovo ? `<div class="fs-benvenuto">${logoFs('grande')}<p>Il fanta del Campionato Sammarinese di Futsal</p></div>${comeSiGioca()}${iscrizione()}` : ''}
-      ${io || !srv.attivo ? `<a class="fs-banda" href="#/futsal/squadra">
-        <div class="fs-banda-top">${io ? crest({ color: io.colore, initials: io.iniziali }) : stemma('cailungo')}<div><b>${esc(io?.squadra || 'La mia squadra')}</b><span>${io ? `${posto(ids, giocate)} in classifica generale` : 'sul telefono'}</span></div>${icon('chev', 'ic sm')}</div></a>
+      ${io || !srv.attivo ? `<div class="fs-banda">
+        <a class="fs-banda-top" href="#/futsal/squadra">${io ? crest({ color: io.colore, initials: io.iniziali }) : stemma('cailungo')}<div><b>${esc(io?.squadra || 'La mia squadra')}</b><span>${io ? 'rosa e formazione' : 'sul telefono'}</span></div>${icon('chev', 'ic sm')}</a>
+        ${io && srv.attivo ? bandaLeghe(srv, posto(ids, giocate)) : ''}</div>
         ${rUltima ? bloccoUltima(ultima, rUltima, io ? ids : []) : ''}
         ${bloccoProssima(n, m, mia, b)}` : ''}
       ${!nuovo ? sec('Campionati principali') : ''}
@@ -348,8 +349,55 @@ export const futsalHome = {
     }
     root.querySelector('#fs-modifica-squadra')?.addEventListener('click', (e) => { e.preventDefault(); foglioSquadra(ctx); });
     root.querySelectorAll('[data-vai-leghe]').forEach((a) => a.addEventListener('click', () => { vistaLeghe = a.dataset.vaiLeghe; }));
+    // la lega pubblica nella testata (Alex, 01/12): se non ci sei, il tasto per entrarci
+    const srv = FS.stato();
+    if (srv.caricato && FS.io() && !mieLeghe(srv).some((l) => l.pubblica) && pubblicheFs === null && !chiedoPubbliche) {
+      chiedoPubbliche = true;
+      FS.leghePubbliche().then((l) => { pubblicheFs = l; }).catch(() => { pubblicheFs = []; })
+        .finally(() => { chiedoPubbliche = false; if (root.isConnected) ctx.render(); });
+    }
+    root.querySelector('[data-entra-pub-home]')?.addEventListener('click', async (e) => {
+      const b = e.currentTarget; b.disabled = true;
+      try { await FS.entraLegaPubblica(b.dataset.entraPubHome); pubblicheFs = null; ctx.toast('Sei nella lega pubblica'); ctx.render(); } catch (err) { ctx.toast(err.message); b.disabled = false; }
+    });
   },
 };
+
+/** Le leghe in cui sei (il server manda già solo quelle, ma meglio non fidarsi). */
+const mieLeghe = (srv) => srv.leghe.filter((l) => FS.membriDi(l.id).includes(FS.io()?.user_id));
+
+/** La tua posizione in una lega: somma dei punti dalla sua giornata, o scontri diretti. */
+function postoLega(l) {
+  const me = FS.io()?.user_id;
+  const membri = FS.membriDi(l.id);
+  if (l.tipo === 'testa') {
+    if (!l.avvio_giornata) return `${membri.length} squadre · da avviare`;
+    const { classifica } = classificaScontri(l.membri_avvio, calendarioTesta(l.membri_avvio, l.avvio_giornata), FS.punti, { mediaAlRiposo: true });
+    const r = classifica.find((x) => x.id === me);
+    return r ? `${r.posto}º su ${classifica.length}` : `${classifica.length} squadre`;
+  }
+  const gg = F.giocate().filter((g) => g >= dalla(l));
+  if (!gg.length) return `${membri.length} squadre · dalla ${dalla(l)}ª`;
+  const r = classificaSomma(membri, gg, FS.punti).find((x) => x.id === me);
+  return r ? `${r.posto}º su ${membri.length}` : `${membri.length} squadre`;
+}
+
+/**
+ * Sotto il nome della squadra (Alex, 01/12): la classifica generale e le leghe
+ * in cui sei, con la tua posizione; se non sei in una lega pubblica, il tasto
+ * per entrare in quella aperta.
+ */
+function bandaLeghe(srv, generale) {
+  const riga = (href, ic, nome, ev) => `<a class="fs-banda-riga" href="${href}">${icon(ic, 'ic sm')}<span>${esc(nome)}</span><b>${esc(ev)}</b></a>`;
+  const leghe = mieLeghe(srv).sort((a, b) => b.pubblica - a.pubblica);
+  const libera = !leghe.some((l) => l.pubblica) && Array.isArray(pubblicheFs) ? pubblicheFs.find((l) => !l.dentro && l.membri < l.max_membri) : null;
+  return `<div class="fs-banda-leghe">
+    ${riga('#/futsal/classifica/generale', 'globe', 'Classifica generale', generale)}
+    ${leghe.map((l) => riga(`#/futsal/lega/${l.id}`, l.pubblica ? 'globe' : l.tipo === 'testa' ? 'users' : 'cup', l.nome, postoLega(l))).join('')}
+    ${libera ? `<button class="a-btn fs-banda-entra" type="button" data-entra-pub-home="${esc(libera.id)}">Entra nella lega pubblica<small>${esc(libera.nome)} · ${libera.membri} ${libera.membri === 1 ? 'squadra' : 'squadre'}</small></button>`
+    : !leghe.length && Array.isArray(pubblicheFs) ? '<a class="fs-banda-riga" href="#/futsal/leghe" data-vai-leghe="private">' + icon('users', 'ic sm') + '<span>Non sei ancora in una lega</span><b>Gioca con gli amici</b></a>' : ''}
+  </div>`;
+}
 
 /**
  * La home, dopo la testata della squadra (Alex, 25/11): prima com'è andata

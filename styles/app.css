@@ -3010,7 +3010,13 @@ div.fs-slot2{cursor:default}
 .fs-intro .fs-link{grid-column:1 / -1}
 .fs-link{display:inline-flex;align-items:center;gap:2px;font:600 13px var(--font-body);color:var(--primary);text-decoration:none}
 .fs-banda{display:block;text-decoration:none;color:#fff;border-radius:var(--r-md);overflow:hidden;background:var(--fs-grad-banda);box-shadow:var(--sh-card)}
-.fs-banda-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.fs-banda-top{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;text-decoration:none}
+.fs-banda-leghe{display:flex;flex-direction:column;padding:0 14px 12px}
+.fs-banda-riga{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px}
+.fs-banda-riga span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(255,255,255,.85)}
+.fs-banda-riga b{font:800 14px var(--font-display);white-space:nowrap}
+.fs-banda-entra{margin-top:8px;width:100%;flex-direction:column;gap:2px;font-size:17px;padding:9px 12px;line-height:1.1}
+.fs-banda-entra small{font:600 11px var(--font-body);text-transform:none;letter-spacing:0;opacity:.9}
 .fs-banda-top>div{flex:1;display:flex;flex-direction:column;min-width:0}
 .fs-banda-top b{font:800 16px var(--font-display)}
 .fs-banda-top span{font-size:12px;color:rgba(255,255,255,.75)}

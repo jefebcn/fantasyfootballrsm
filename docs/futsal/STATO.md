@@ -12,7 +12,7 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 - Mercato e referti (25/11): il mercato riapre coi referti dell'ultima partita della giornata, il pomeriggio del giorno dopo, 11-22 h dopo la gara (Juvenes–Folgore 18 h); l'import parte ogni ora dall'orologio del database e ogni 20 min da 12 a 24 h dopo (PR #170). Per chi non ha ancora una squadra il mercato è sempre aperto, ai prezzi dell'ultima giornata pronta (futsal-14, PR #168, applicata il 25/11): al lancio la 12ª finisce giovedì 3/12 e chi si iscrive dal 1/12 compra subito per la 13ª.
 - Home (PR #169, provata da Alex): in alto la squadra (stemma, nome, posizione), poi «Ultima giornata» (punti, migliore, capitano) e «Prossima giornata» (chiusura, crediti, dove giocano i tuoi); «Nome e colore» in fondo.
 - Velocità: la FSGC non aggiorna il futsal in diretta (7ª: 0-0 segnaposto fino al referto, 11-22 h dopo); i siti di notizie escono il mattino dopo, non prima. Il finale la sera c'è solo sui social delle società.
-- Instagram @fantatitano.futsal via Buffer: coda piena (10) fino al 4/12. Foto: archivio Flickr FSGC su Drive, catalogo `catalogo-futsal.csv` (Drive id 1cxmXJ3_xL3Ghku4pCXWhIPXJq2KRit0X).
+- Instagram @fantatitano.futsal via Buffer: coda piena (10) fino al 4/12. Foto: archivio Flickr FSGC ricaricato da Alex su Drive il 01/12 (cartella 1PPzjY53v2vBVUUON_6HqQOGCHzgyFLEg → «Albums» 1PjpBH1bNmYZDd90cFko8sIfzl8M4VNdb → «Futsal - Giornata NN»; 13.862 foto, ognuna con il suo `.json`, per questo Drive ne conta ~27.700), catalogo: foglio Google «catalogo-futsal» 1qTfK3zrXtqrQoz_vlAWQRy9UgFD3FyuaqeIwLrMXxE8.
 
 ## Aperto / in corso
 - Alex prova il futsal dal suo account: iscrizione, mercato dell'11ª (chiude lun 23/11 20:05), lega pubblica da Leghe → Admin.
@@ -45,7 +45,7 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 ## Attenzione
 - Chiusura PROVVISORIA (`F.chiusura`): la prima giornata senza date FSGC chiude una settimana dopo la precedente, stessa ora; finisce anche in `futsal_lock`. Se il file SQL è già aggiornato nel commit, l'import non ricarica: la riga va messa a mano sul database.
 - Comandi per il PC di Alex (Windows, PowerShell): sempre completi, mai segnaposto; la cartella è `$env:USERPROFILE\Desktop\FOTO FSGC`.
-- Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 174 giocatori; `foto-squadre.json`): giornate 1ª, 2ª, 9ª, 10ª. Il campo `drive` punta alla vecchia «Albums» nel CESTINO (sparisce a fine dicembre): quando Alex ha riscaricato con `scripts/foto-flickr-futsal.sh` (Mac), ricalcolare gli id Drive e catalogare 3ª-8ª e 11ª.
+- Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 174 giocatori; `foto-squadre.json`): giornate 1ª, 2ª, 9ª, 10ª. Il campo `drive` punta alla vecchia «Albums» nel CESTINO: non usarlo, la foto si trova per titolo (`title = 'flickr_<id>.jpg' and trashed = false`, provato il 01/12 sull'archivio nuovo). Da catalogare: 3ª-8ª e 11ª.
 - Flickr dal cloud: il 30/11 gallery-dl scaricava anche le immagini (prima 429).
 - Buffer gratuito: max 10 in coda per canale. Referti FSGC 11-22 ore dopo la partita, di solito il pomeriggio dopo.
 - Prove browser in cloud: `prove/strumenti/servi-da-disco.cjs` (vedi docs/STATO.md); per il service worker serve https://app.local.

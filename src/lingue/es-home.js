@@ -297,4 +297,10 @@ export const HOME = {
   'Chi vince la lega': 'Quien gana la liga',
   'il primo della classifica della lega a fine campionato': 'el primero de la clasificación de la liga al final del campeonato',
   "la coppa nell'albo d'oro della lega": 'la copa en el palmarés de la liga',
+  // l'invito ai personaggi dei calciatori (082)
+  'Arrivano i personaggi dei calciatori': 'Llegan los personajes de los futbolistas',
+  'In arrivo: i personaggi dei calciatori': 'Muy pronto: los personajes de los futbolistas',
+  'I primi calciatori hanno il loro personaggio, col bordo lime. Giochi nel campionato? Puoi chiederlo anche tu, se ti va.': 'Los primeros futbolistas ya tienen su personaje, con el borde lima. ¿Juegas en el campeonato? Tú también puedes pedirlo, si te apetece.',
+  'Un personaggio a fumetto che somiglia al calciatore, solo per chi lo chiede e lo approva. Giochi nel campionato? Scopri come funziona.': 'Un personaje de cómic que se parece al futbolista, solo para quien lo pide y lo aprueba. ¿Juegas en el campeonato? Descubre cómo funciona.',
+  Nascondi: 'Ocultar',
 };

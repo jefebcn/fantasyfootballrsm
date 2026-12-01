@@ -250,4 +250,8 @@ export const SQUADRA = {
   '{nome} non è più nella tua rosa: sostituiscilo e conferma di nuovo': '{nome} ya no está en tu plantel: reemplázalo y confirma de nuevo',
   // la cornice dello sponsor intorno al campo (081)
   Scopri: 'Descubre',
+  // il personaggio somigliante sulla scheda (082)
+  "Il disegno l'ha approvato il calciatore": 'El dibujo lo aprobó el futbolista',
+  'Personaggio approvato dal calciatore': 'Personaje aprobado por el futbolista',
+  'Giochi qui? Il tuo personaggio': '¿Juegas aquí? Tu personaje',
 };

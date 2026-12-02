@@ -63,6 +63,7 @@ Finché quel sito è attivo, il pannello rimette i suoi record.
 | A | `@` | quello che mostra Vercel (di norma `76.76.21.21`) | uno solo: cancella gli altri A/AAAA su `@` |
 | CNAME | `www` | il valore **del tuo progetto** che mostra Vercel | non `cname.vercel-dns.com` a caso |
 | CNAME | `malta` | `69299d86677503a3.vercel-dns-016.com.` | FantaTitano Malta: progetto Vercel `fantatitano-malta` (`malta/README.md`) |
+| CNAME | `gibraltar` | `8fe8b640dfb7420f.vercel-dns-016.com.` | FantaTitano Gibraltar: progetto Vercel `fantatitano-gibraltar` (Root Directory `gibilterra`), messo il 2/12 |
 
 TTL: se te lo fa scegliere, mettilo basso (600 secondi) finché stai lavorando.
 

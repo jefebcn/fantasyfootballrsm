@@ -531,6 +531,33 @@ export function createClient(_url, _key, opts) {
             finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
           return { data: righe.filter((r) => chiusa || r.mio), error: null };
         }
+        // 087: Palleggi con Tito, con le stesse regole del database
+        if (name === 'natale_palleggi_via') {
+          const sf = T('natale_sfide').find((x) => x.sfida === 4);
+          if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+          if (new Date(sf.apre_at) > new Date()) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+          if (new Date(sf.chiude_at) <= new Date()) return { data: null, error: { message: 'La sfida è chiusa' } };
+          for (const x of T('natale_palleggi').filter((x) => x.user_id === userId && x.stato === 'in corso')) { x.stato = 'scartata'; x.motivo = 'lasciata a metà'; }
+          const r = { id: T('natale_palleggi').length + 1, user_id: userId, seme: Math.floor(Math.random() * 4294967296), via_at: now(), stato: 'in corso', palleggi: null, tocchi: null };
+          T('natale_palleggi').push(r); persisti();
+          return { data: [{ id: r.id, seme: r.seme, via_at: r.via_at }], error: null };
+        }
+        if (name === 'natale_palleggi_classifica') {
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const per = new Map();
+          for (const x of T('natale_palleggi').filter((x) => x.stato === 'valida' && x.palleggi > 0)) {
+            const m = per.get(x.user_id);
+            if (!m || x.palleggi > m.r.palleggi) per.set(x.user_id, { r: x, n: (m?.n || 0) + 1 }); else m.n++;
+          }
+          const righe = [...per].map(([u, { r, n }]) => ({ nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore', record: r.palleggi, fatto_at: r.fine_at, partite: n, mio: u === userId, partita: admin ? r.id : null }));
+          righe.sort((a, b) => b.record - a.record || a.fatto_at.localeCompare(b.fatto_at));
+          return { data: righe, error: null };
+        }
+        if (name === 'natale_palleggi_tocchi') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_admin) return { data: null, error: { message: 'Solo chi amministra l\'app' } };
+          const r = T('natale_palleggi').find((x) => x.id === args.p_id);
+          return { data: r ? [{ seme: r.seme, tocchi: r.tocchi, palleggi: r.palleggi, durata_ms: r.durata_ms, via_at: r.via_at, fine_at: r.fine_at }] : [], error: null };
+        }
         // 071: i pronostici, con gli stessi conti del database (solo giornate chiuse)
         if (name === 'pronostici_classifica' || name === 'pronostici_percentuali') {
           const chiusa = (n) => T('matchday_locks').some((k) => k.matchday === n && new Date(k.lock_at) <= new Date());
@@ -1065,5 +1092,23 @@ export function createClient(_url, _key, opts) {
     },
     channel() { const c = { on() { return c; }, subscribe() { return c; } }; return c; },
     removeChannel() {},
+    // la funzione Edge «palleggi» (087): rifà la partita col motore dell'app
+    functions: {
+      async invoke(nome, { body } = {}) {
+        if (nome !== 'palleggi') return { data: null, error: { message: `funzione sconosciuta ${nome}` } };
+        const P = await import('/src/palleggi.js');
+        const r = T('natale_palleggi').find((x) => x.id === body.id && x.user_id === userId);
+        if (!r) return { data: { errore: 'Partita sconosciuta' }, error: null };
+        if (r.stato !== 'in corso') return { data: { errore: 'Partita già chiusa: ne hai cominciata un\'altra?' }, error: null };
+        const v = P.rifai(r.seme, body.tocchi);
+        const passati = Date.now() - Date.parse(r.via_at);
+        Object.assign(r, { fine_at: now(), tocchi: body.tocchi, durata_ms: v.durata });
+        if (!v.ok) Object.assign(r, { stato: 'scartata', motivo: v.motivo });
+        else if (passati + 1000 < v.durata) Object.assign(r, { stato: 'scartata', motivo: 'più veloce dell\'orologio' });
+        else Object.assign(r, { stato: 'valida', palleggi: v.palleggi, motivo: null });
+        persisti();
+        return { data: { stato: r.stato, palleggi: r.stato === 'valida' ? r.palleggi : null, motivo: r.motivo }, error: null };
+      },
+    },
   };
 }

@@ -10,6 +10,7 @@ Aggiornato: 2026-12-02 · temi: coda Instagram futsal (duelli, foto giuste in al
 - Buffer futsal: coda piena 10/10 fino al 7/12, ogni foto controllata (giocatore giusto, originale Flickr 3k). Dettagli e foto usate in `docs/futsal/STATO.md`.
 
 ## Aperto / in corso
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): PR #255 (ramo `claude/natale-palleggi`), Tito in 5 pose nuove (Figma, `media/tito/palleggi/`); 087 applicata e funzione Edge `palleggi` pubblicata il 02/12 (prova nel database vero ok, in transazione annullata); merge dopo «ok merge». La prima partita vera dall'app si può fare solo dal 21/12 (o con un'apertura di prova per Alex). Fino al 21/12 resta «Sfida a sorpresa».
 - Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
 - Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
 - Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.

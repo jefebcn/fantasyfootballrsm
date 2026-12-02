@@ -41,3 +41,4 @@ export { coppa } from './coppa.js';
 export { pronostici } from './pronostici.js';
 export { settimana } from './settimana.js';
 export { futsalNatale } from './natale.js';
+export { futsalPalleggi } from './palleggi.js';

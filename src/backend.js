@@ -403,6 +403,23 @@ export async function nataleMiei(n) { return must(await sb.from('natale_pacchi')
 export async function nataleApri(n, reparto) { return must(await sb.rpc('natale_apri', { p_sfida: n, p_reparto: reparto })) || []; }
 export async function nataleScegli(n, reparto, carta) { return must(await sb.rpc('natale_scegli', { p_sfida: n, p_reparto: reparto, p_carta: carta })); }
 export async function nataleClassifica(n) { return must(await sb.rpc('natale_classifica', { p_sfida: n })) || []; }
+/**
+ * Palleggi con Tito (087): il via lo dà il database (seme e ora), i tocchi li
+ * controlla la funzione Edge «palleggi», che rifà la partita e salva i palleggi.
+ */
+export async function palleggiVia() { return (must(await sb.rpc('natale_palleggi_via')) || [])[0] || null; }
+export async function palleggiClassifica() { return must(await sb.rpc('natale_palleggi_classifica')) || []; }
+export async function palleggiTocchi(id) { return (must(await sb.rpc('natale_palleggi_tocchi', { p_id: id })) || [])[0] || null; }
+export async function palleggiFine(id, tocchi) {
+  const { data, error } = await sb.functions.invoke('palleggi', { body: { id, tocchi } });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context.json()).errore || msg; } catch { /* nessun corpo */ }
+    throw new Error(msg);
+  }
+  if (data?.errore) throw new Error(data.errore);
+  return data;
+}
 export async function messaggiLega(leagueId) { return must(await sb.from('lega_messaggi').select('id, member_id, testo, created_at').eq('league_id', leagueId).order('created_at', { ascending: false }).limit(50)); }
 export async function scriviMessaggio(leagueId, memberId, testo) { return must(await sb.from('lega_messaggi').insert({ league_id: leagueId, member_id: memberId, testo })); }
 export async function cancellaMessaggio(id) { return must(await sb.from('lega_messaggi').delete().eq('id', id)); }

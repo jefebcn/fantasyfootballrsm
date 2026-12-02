@@ -55,6 +55,13 @@ quindi una versione rotta era online da un pezzo quando il rosso arrivava.
 Le prove col browser restano in CI: servono un Chromium, e dieci minuti di
 attesa a ogni push non si mettono davanti a una distribuzione.
 
+**Si paga ogni minuto di build** (Alex, 02/12). Lo stesso controllo, prima
+di tutto, salta il deploy se dall'ultimo deploy riuscito non cambia niente di
+quello che va online (l'`ELENCO` di `scripts/costruisci.mjs` + i file del
+build): un commit solo di `docs/`, `prove/`, `supabase/` non ripubblica il
+sito. Le anteprime dei rami sono spente nel progetto Vercel: online va solo
+`main`.
+
 ## Che giornata si gioca
 
 Tre nozioni diverse, e tenerle separate è quello che evita il guasto in cui

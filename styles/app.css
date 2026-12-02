@@ -825,10 +825,12 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .slot .av .cap{position:absolute;top:-2px;left:-2px;width:19px;height:19px;border-radius:50%;background:var(--c-oro-400);color:var(--c-titano-900);font:800 10px var(--font-display);display:grid;place-items:center;border:2px solid #fff;z-index:2}
 /* Targhetta col nome, come sui campi delle formazioni: il testo bianco sul
    verde chiaro del prato stava a meno di 3 di contrasto. */
-/* Il voto in campo: sta appeso alla faccia, come sui campi delle app di
-   fantacalcio. Compare solo a giornata cominciata e solo per chi ha giocato. */
-.slot .fvc{position:absolute;top:-4px;right:-8px;z-index:2;font:700 10px var(--font-data);font-style:normal;
-  min-width:26px;text-align:center;padding:2px 4px;border-radius:8px;background:var(--c-titano-900);color:#fff;border:2px solid #fff}
+/* Il voto in campo: sotto il nome, dove prima della giornata c'e' la
+   fantamedia. Sopra il disegno copriva la faccia o un pezzo dei personaggi
+   piu' mossi (Alex, 02/12): qui non tocca mai il disegno. Compare solo a
+   giornata cominciata e solo per chi ha giocato. */
+.slot .fvc{font:700 10px/1 var(--font-data);font-style:normal;min-width:26px;text-align:center;padding:2px 5px;margin-top:-2px;
+  border-radius:6px;background:var(--c-titano-900);color:#fff;box-shadow:0 0 0 1.5px #fff;white-space:nowrap}
 .slot .fvc.sv{background:#5B6B7C}
 .slot .fvc.cap{background:var(--c-oro-500);color:var(--c-titano-900)}
 .br .fvc{font:700 12px var(--font-data);font-style:normal;color:var(--text);margin-left:auto;padding-left:8px}
@@ -2238,10 +2240,6 @@ button,a{-webkit-tap-highlight-color:transparent}
    niente dovrebbe stare sotto la targhetta, e li' c'e' il nome. */
 .ps .av.faccia .rl,.slot .av.faccia .rl{bottom:-5px;right:-11px}
 .ps .av.faccia .cap,.slot .av.faccia .cap{top:-2px;left:-4px}
-/* Il voto in diretta, sui disegni grandi, stava in alto a destra e copriva la
-   faccia (Alex, 02/12). Va in basso a sinistra, simmetrico al cerchietto del
-   ruolo: li' ci sono i piedi e il pallone, non la faccia. Piu' piccolo. */
-.slot .av.faccia .fvc{top:auto;right:auto;bottom:-5px;left:-13px;font-size:9.5px;min-width:22px;padding:1px 3px;border-width:1.5px;border-radius:7px}
 /* La C e la V del capitano sopra la figura (Alex, 27/11: «sono dietro il
    giocatore»): nel riquadro vengono prima del disegno e finivano sotto. */
 .ps .av.faccia .cap{z-index:2}

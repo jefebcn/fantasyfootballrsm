@@ -246,7 +246,7 @@ export const formazione = {
     // chi si e' appena mosso lampeggia un attimo: si vede dove e' finito
     const lampo = appena; appena = new Set();
     const slot = (id, role, i) => id
-      ? `<div class="slot${lampo.has(id) ? ' appena' : ''}" data-slot="${role}:${i}"><span class="av faccia">${d.captainId === id ? '<span class="cap">C</span>' : d.viceCaptainId === id ? '<span class="cap">V</span>' : ''}${avatar(P(id), S.clubsById.get(P(id).clubId))}${roleChip(role)}${voto(id)}${!locked && S.squalifica(id, n) ? `<span class="squal-x" title="${t('Squalificato')}">${t('SQ')}</span>` : ''}</span><b>${esc(P(id).lastName)}</b>${!locked ? `${fmChip(id)}${avvChip(id)}` : ''}</div>`
+      ? `<div class="slot${lampo.has(id) ? ' appena' : ''}" data-slot="${role}:${i}"><span class="av faccia">${d.captainId === id ? '<span class="cap">C</span>' : d.viceCaptainId === id ? '<span class="cap">V</span>' : ''}${avatar(P(id), S.clubsById.get(P(id).clubId))}${roleChip(role)}${!locked && S.squalifica(id, n) ? `<span class="squal-x" title="${t('Squalificato')}">${t('SQ')}</span>` : ''}</span><b>${esc(P(id).lastName)}</b>${!locked ? `${fmChip(id)}${avvChip(id)}` : voto(id)}</div>`
       : `<div class="slot vuoto" data-slot="${role}:${i}"><span class="av">+</span><b>${tronco(role)}</b></div>`;
     const line = (role) => `<div class="line" data-line="${role.toLowerCase()}">${s[role].map((id, i) => slot(id, role, i)).join('')}</div>`;
     const bench = Array.from({ length: 7 }, (_, i) => d.bench[i] || null);

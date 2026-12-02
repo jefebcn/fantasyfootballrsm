@@ -20,6 +20,15 @@ export const SFIDE = [
   { n: 4, nome: 'Sfida a sorpresa', sport: 'Si scopre il 21/12', premio: 'un buono Pepitos', da: '2026-12-21', a: '2026-12-24' },
 ];
 
+/**
+ * La sfida 4, PALLEGGI CON TITO (087): si scopre il 21/12 e chiude la vigilia
+ * alle 21. Prima di APRE il nome e il gioco non compaiono da nessuna parte.
+ */
+export const PALLEGGI = { nome: 'Palleggi con Tito', apre: '2026-12-20T23:00:00Z', chiude: '2026-12-24T20:00:00Z', href: '#/futsal/natale/palleggi' };
+export const palleggiScoperti = (ora = S.now().getTime()) => ora >= Date.parse(PALLEGGI.apre);
+/** Il calendario come si può mostrare adesso: la sorpresa si svela il 21/12. */
+export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => (s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s));
+
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */
 export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
 /** Il riquadro si vede dal 3/12 alle 12 (Alex, 02/12: «da domani da mezzogiorno, non adesso») a fine vigilia. */
@@ -31,6 +40,10 @@ export const nataleInCorso = (ora = S.now().getTime()) => ora >= DAL && ora < AL
 
 /** La riga sotto il titolo e il tasto, secondo il momento. */
 function stato(ora) {
+  if (palleggiScoperti(ora)) {
+    const fine = ora >= Date.parse(PALLEGGI.chiude);
+    return { nome: PALLEGGI.nome, href: PALLEGGI.href, riga: fine ? 'Sfida chiusa: guarda chi ha fatto il record' : 'Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21', tasto: fine ? 'Classifica' : 'Gioca' };
+  }
   const chiude = Date.parse(CHIUDE_REGALI);
   if (ora < chiude) return { riga: `3 pacchi, 3 carte a sorpresa in ognuno · chiude ${dateIt(CHIUDE_REGALI)} alle ${timeIt(CHIUDE_REGALI)}`, tasto: 'Apri i pacchi' };
   if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: 'Pacchi chiusi: contano i fantapunti della 13ª del futsal', tasto: 'Classifica' };
@@ -45,10 +58,11 @@ function stato(ora) {
 export function riquadroNatale(ora = S.now().getTime()) {
   if (!nataleInCorso(ora)) return '';
   const s = stato(ora);
-  return `<a class="nt-banda" href="#/futsal/natale" aria-label="Le 4 sfide di Natale: ${esc(SFIDE[0].nome)}">
+  const nome = s.nome || SFIDE[0].nome;
+  return `<a class="nt-banda" href="${s.href || '#/futsal/natale'}" aria-label="Le 4 sfide di Natale: ${esc(nome)}">
     <i class="nt-neve" aria-hidden="true"></i>
     ${pacco('nt-banda-pacco')}
-    <span class="nt-banda-t"><small>Le 4 sfide di Natale</small><b>${esc(SFIDE[0].nome)}</b><span>${esc(s.riga)}</span></span>
+    <span class="nt-banda-t"><small>Le 4 sfide di Natale</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
     <span class="nt-banda-go">${esc(s.tasto)}</span>
   </a>`;
 }

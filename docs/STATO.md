@@ -1,40 +1,33 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo foto futsal completo per giocatore, copia offline, prove CI più robuste, portieri visibili nel futsal
+Aggiornato: 2026-12-02 · temi: coda Instagram futsal (duelli, foto giuste in alta qualità), personaggi in ordine, Natale rimandato al 3/12, pronostici in pausa
 
 ## Dove siamo
-- App online su fantatitano.site e sulle app degli store; versione su main 4.2.433. Migrazioni su main fino alla 080 (e-mail di benvenuto, da un'altra chat) e futsal-15 (traguardo inviti con la maglietta, applicata il 01/12, PR #213). La 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata.
-- Foto futsal: Alex ha ricaricato su Drive tutto l'archivio Flickr FSGC (13.862 foto + i loro `.json`, per questo Drive ne conta ~27.700). Cartelle e foglio «catalogo-futsal» in `docs/futsal/STATO.md` (PR #219).
-- Catalogo per giocatore (PR #222): 14.647 foto delle giornate 1-12 guardate una per una, 6.877 con giocatori, 203/208 giocatori, 210 foto di squadra → `social/futsal/foto-giocatori.json` e `foto-squadre.json`. Pagina: https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. Copia offline in un file solo (47 MB, va anche senza JavaScript) mandata ad Alex in chat; si rifà con `scripts/foto-futsal/offline.py`.
-- Portieri futsal (PR #226, online il 01/12, dopo il messaggio di un portiere su Instagram): la Porta mostra i cognomi dei suoi portieri (testata, lista per comprare, distinta, elenco «I portieri»); ogni portiere ha la sua pagina con presenze in distinta, gol, cartellini e partite, senza prezzo. Le regole non cambiano: si compra sempre la Porta. Prova: `prove/futsal-portieri.cjs`.
-- Prove CI: se apt non raggiunge security.ubuntu.com (font di Playwright), Chromium si installa senza dipendenze e le prove partono lo stesso (`.github/workflows/prove.yml`).
+- Versione su main 4.2.464. Migrazioni fino alla 086 (Natale: Scarta i Regali apre il 3/12 alle 12, applicata).
+- Natale (PR #250): il riquadro delle sfide e i pacchi si aprono da soli il 3/12 alle 12 (`DAL` in `src/natale.js`, `natale_sfide.apre_at`). 6 pacchi aperti il 2/12 da 2 utenti sono rimasti.
+- Pronostici in pausa (PR #252): `PRONOSTICI = false` in `src/config.js` (niente tessera in Home, niente voce nel menu, pagina «arrivano a breve»). I dati restano nel database.
+- Personaggi (PR #244): nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli (`PERSONAGGI_IN_TESTA`); misure uniformi. Altre chat hanno aggiunto Montalti e Moretti.
+- Buffer futsal: coda piena 10/10 fino al 7/12, ogni foto controllata (giocatore giusto, originale Flickr 3k). Dettagli e foto usate in `docs/futsal/STATO.md`.
 
 ## Aperto / in corso
-- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): ramo `claude/natale-palleggi`, migrazione 087 + funzione Edge `palleggi` da applicare dopo «ok database», merge dopo «ok merge». Fino al 21/12 resta «Sfida a sorpresa».
-- Buffer: post del poker 6b0d38b3e88bd9210b37bcc0 (5/12) in attesa della decisione di Alex.
-- Premio della classifica generale ancora «in arrivo».
-- Catalogo foto: 66 partite viste dal modello leggero, possibili errori sparsi; se Alex segnala una partita, si rifà con il modello più preciso. Senza foto: Cecchetti (SG, portiere), Pelliccioni (TP, portiere), Guidi (Cosmos), Gatti (Domagnano), M. Zanotti (Libertas).
-- Personaggi: bozza del modulo approvata a schermate il 01/12 (banner «Vuoi il tuo personaggio?» + modulo, niente ancora nel codice; ramo `claude/personaggi-prova` con la 072 non applicata). Testo del consenso da far leggere a Elisa.
-- Legale sui premi: 7 domande in `legale/premi-regolamento-bozza.md`.
-- Dopo il lancio futsal: cancellare `.github/workflows/futsal-prova.yml`.
-- Per Alex, dal pannello: password rubate su Supabase Auth; backup fuori da GitHub; seconda chiave Buffer.
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): PR #255 (ramo `claude/natale-palleggi`), Tito in 5 pose nuove (Figma, `media/tito/palleggi/`); migrazione 087 + funzione Edge `palleggi` da applicare dopo «ok database», merge dopo «ok merge». Fino al 21/12 resta «Sfida a sorpresa».
+- Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
+- Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
+- Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.
+- Profilo: «Togli il mio personaggio» (non fatto).
+- Pronostici: riaccendere quando Alex lo dice (`PRONOSTICI = true`).
 
 ## Prossimo passo consigliato
-- Verificare che il futsal sia aperto a tutti (doveva aprirsi da solo il 01/12 alle 8) e poi cancellare `futsal-prova.yml`.
-- Gio 3/12, coi referti: riempire la coda Buffer; per il futsal la routine delle 9:47 prende le foto dal catalogo nuovo.
-- Album Flickr nuovi (13ª in poi): solo le giornate nuove nel catalogo, poi `salva.py` (ricetta in `docs/futsal/RICETTE.md`).
+- 3/12 dopo le 12: controllare che il riquadro di Natale compaia e che i pacchi si aprano.
+- 4/12 sera: il duello dell'8/12 (promemoria sopra), con anteprima ad Alex.
 
 ## Decisioni recenti di Alex ancora valide
-- Personaggi (01/12): stile come i disegni di Ambrosini, Nanni e Babboni (sfondo bianco, maglia della squadra, un tema). Modulo: in alto i personaggi da scorrere; solo nome, squadra, numero, Instagram, 18+, consenso; il codice da mandare in DM sta nella stessa schermata e «Invia e apri Instagram». Niente foto da caricare (le ha Alex), niente approvazione del disegno: verificato il codice, il personaggio entra nell'app. «Togli il mio personaggio» poi nel profilo personale di chi ha accettato. Il banner non deve più comparire a chi ha già risposto.
-- Portieri futsal: visibili per nome e con la loro pagina, ma si compra sempre la Porta (il referto non dice chi era in porta).
-- Traguardo inviti futsal: la maglietta si mostra («tanto non vale nulla»).
-- Social: titoli a due righe «|» per i big match; FantaFutsal solo con il kit futsal, mai viola/lime.
-- Premi in natura o buoni, mai denaro né sorteggi; niente annunci prima del legale.
-- Instagram: almeno 5 post e 4-5 storie a settimana; mai «fantatitano.site» nelle grafiche.
-- Merge solo dopo il suo «ok merge»; database solo dopo «ok database».
+- Social: duelli «giocatore contro giocatore» sì, post su dati curiosi («0 cartellini») no. Foto SEMPRE del giocatore nominato, in alta qualità, meglio con la faccia.
+- Giornate importanti (es. 3/12): un post e una storia (storia 30 minuti prima del post).
+- Personaggi: primo sempre l'ultimo aggiunto, poi Lisi e Prandelli; misure uguali.
+- Merge solo dopo «ok merge»; database solo dopo «ok database».
 
 ## Attenzione
-- Main si muove spesso (altre chat, import): prima del merge unire main, rilanciare `bump-sw.py` se la versione coincide, e controllare il guscio di `sw.js`. Il merge via API risponde 405 «Base branch was modified» quando main è cambiato.
-- Da qui non si rilancia un job CI né si avvia un workflow (403): serve una modifica vera, oppure il «Re-run» di Alex.
-- GitHub: solo `gh api` REST (niente `gh pr`). Unire solo con CI verde sull'ultima testa.
-- Flickr: senza User-Agent da browser risponde 429. L'artefatto non mostra immagini esterne: miniature a mosaico pubblicate come file.
+- Le prove di GitHub su una PR a volte partono con 15-45 minuti di ritardo o non partono: da qui `workflow_dispatch` dà 403. Un push vero (unire main + `bump-sw.py`) le fa partire.
+- Main si muove spesso (altre chat): prima del merge unire main e rialzare la versione se coincide.
+- Catalogo foto futsal: 3 foto attribuite al giocatore sbagliato e il n. 15 verde di Folgore–Pennarossa incerto (vedi `docs/futsal/STATO.md`).

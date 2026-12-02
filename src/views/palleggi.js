@@ -18,7 +18,7 @@ import * as remote from '../backend.js';
 import { esc, sec, dateIt, timeIt } from '../ui.js';
 import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
 import * as P from '../palleggi.js';
-import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, suono, muto, cambiaMuto, cardRecord } from '../palleggi-grafica.js';
+import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, effettoRegalo, effettoRecord, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
 
 export { cardRecord };
 
@@ -40,6 +40,8 @@ let ciclo = 0;
 let aggiorna = 0;
 
 const mio = () => st.classifica.find((r) => r.mio) || null;
+const puntiTesto = (n) => `${n} ${n === 1 ? 'punto' : 'punti'}`;
+const dettaglio = (v) => (v ? `${v.n} ${v.n === 1 ? 'palleggio' : 'palleggi'} · ${v.regali} ${v.regali === 1 ? 'regalo' : 'regali'}` : '');
 
 async function carica(ctx, forza = false) {
   const io = uid();
@@ -79,7 +81,7 @@ function avviaCiclo(ctx) {
   const passo = () => {
     ciclo = 0;
     const cv = document.getElementById('pl-campo');
-    if (!cv) return;                                   // si è cambiata pagina
+    if (!cv) { musicaStop(0.3); return; }            // si è cambiata pagina
     const now = performance.now();
     // il via: niente render (rifarebbe il campo proprio al primo fotogramma), solo Tito cambia posa
     if (pt.fase === 'conto' && now - pt.contoDa >= CONTO_MS) { pt.fase = 'gioco'; pt.start = pt.contoDa + CONTO_MS; posa('ginocchio'); }
@@ -87,11 +89,15 @@ function avviaCiclo(ctx) {
       while (pt.prossimo < pt.tocchi.length && now - pt.start >= pt.tocchi[pt.prossimo][0]) {
         const [t, dx, dy] = pt.tocchi[pt.prossimo++];
         const dopo = P.tocca(pt.s, t, dx, dy);
-        if (dopo) { pt.s = dopo; fx.anelli.push({ x: dx / 10, y: dy / 10, at: now, preso: true }); effettiTocco(dopo, now, 0, false); posa(dopo.y0 > 75 ? 'testa' : 'ginocchio', true); }
+        if (dopo) { pt.s = dopo; pt.v = dopo; fx.anelli.push({ x: dx / 10, y: dy / 10, at: now, preso: true }); effettiTocco(dopo, now, false); posa(dopo.y0 > 75 ? 'testa' : 'ginocchio', true); }
       }
     }
-    if ((pt.fase === 'gioco' || pt.fase === 'rivedi') && now - pt.start >= P.caduta(pt.s)) {
-      if (pt.fase === 'gioco') finePartita(ctx); else { pt.fase = 'rivisto'; ctx.render(); }
+    if (pt.fase === 'gioco' || pt.fase === 'rivedi') {
+      pt.ultimo = now;
+      guarda(now, Math.min(now - pt.start, P.caduta(pt.s)));
+      if (now - pt.start >= P.caduta(pt.s)) {
+        if (pt.fase === 'gioco') finePartita(ctx); else { pt.fase = 'rivisto'; ctx.render(); }
+      }
     }
     disegna(cv, now, pt, CONTO_MS);
     const vivo = ['attesa', 'conto', 'gioco', 'rivedi'].includes(pt.fase) || effettiVivi(now);
@@ -103,14 +109,17 @@ function avviaCiclo(ctx) {
 
 async function via(ctx) {
   if (!['pronto', 'fine', 'errore', 'rivisto'].includes(pt.fase)) return;
-  pt = { fase: 'attesa' }; ctx.render();
+  pt = { fase: 'attesa' };
+  musicaVia();   // subito, dentro il tocco sul tasto: dopo l'attesa il telefono non la farebbe partire
+  ctx.render();
   try {
     const v = await remote.palleggiVia();
     if (!v) throw new Error('Il via non è arrivato, riprova');
-    pt = { fase: 'conto', id: v.id, s: P.nuova(Number(v.seme)), tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0 };
+    const s = P.nuova(Number(v.seme));
+    pt = { fase: 'conto', id: v.id, s, v: s, regaliVisti: 0, tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0, recordDetto: false };
     suono('livello');
   } catch (e) {
-    pt = { fase: 'pronto' }; ctx.toast(e.message);
+    pt = { fase: 'pronto' }; musicaStop(0.3); ctx.toast(e.message);
   }
   ctx.render();
   // il campo tutto sullo schermo prima del via
@@ -122,24 +131,41 @@ function tocco(e, ctx) {
   e.preventDefault();
   const cv = e.currentTarget; const r = cv.getBoundingClientRect();
   const k = r.width / P.L;
-  // l'ora del tocco è quella del dito, non quella in cui arriva qui
+  // l'ora del tocco è quella del dito, ma mai prima dell'ultimo fotogramma
+  // disegnato: i regali che si sono visti prendere restano presi anche per il server
   const adesso = performance.now();
-  const now = e.timeStamp > 0 && Math.abs(adesso - e.timeStamp) < 500 ? e.timeStamp : adesso;
-  const t = Math.round(now - pt.start);
+  const dito = e.timeStamp > 0 && Math.abs(adesso - e.timeStamp) < 500 ? e.timeStamp : adesso;
+  const t = Math.ceil(Math.max(dito, pt.ultimo || 0) - pt.start);
   const dx = Math.round(((e.clientX - r.left) / k) * 10);
   const dy = Math.round((P.A - (e.clientY - r.top) / k) * 10);
   const dopo = P.tocca(pt.s, t, dx, dy);
   fx.anelli.push({ x: dx / 10, y: dy / 10, at: adesso, preso: !!dopo });
   if (dopo) {
     pt.s = dopo; pt.tocchi.push([t, dx, dy]);
-    effettiTocco(dopo, adesso, pt.prima || 0);
+    guarda(adesso, t);
+    effettiTocco(dopo, adesso);
     posa(dopo.y0 > 75 ? 'testa' : 'ginocchio', true);
   }
   avviaCiclo(ctx);
 }
 
+/**
+ * La partita come si vede adesso: i regali presi dall'ultimo tocco fino a t
+ * (P.avanza), coi loro effetti, e il «RECORD!» appena si supera il record.
+ */
+function guarda(now, t) {
+  const prima = pt.v || pt.s;
+  pt.v = P.avanza(pt.s, t);
+  if (pt.v.regali > (pt.regaliVisti || 0)) {
+    pt.regaliVisti = pt.v.regali;
+    effettoRegalo(prima.rx, prima.ry, now, pt.fase === 'gioco');   // dove stava il regalo preso
+  }
+  if (!pt.recordDetto && pt.prima > 0 && P.punti(pt.v) > pt.prima) { pt.recordDetto = true; effettoRecord(now); }
+}
+
 async function finePartita(ctx) {
   suono('fischio');
+  musicaStop();
   fx.scossa = { at: performance.now(), forza: 6 };
   pt.fase = 'invio'; ctx.render();
   await invia(ctx);
@@ -161,7 +187,8 @@ async function rivedi(ctx, id, nome) {
   try {
     const r = await remote.palleggiTocchi(id);
     if (!r?.tocchi) throw new Error('Tocchi non trovati');
-    pt = { fase: 'rivedi', s: P.nuova(Number(r.seme)), tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi };
+    const s = P.nuova(Number(r.seme));
+    pt = { fase: 'rivedi', s, v: s, regaliVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
     ctx.render();
     document.getElementById('pl-gioco')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   } catch (e) { ctx.toast(e.message); }
@@ -191,18 +218,18 @@ function sovrapposto() {
   const r = mio();
   const tasto = (t) => (chiusa() ? '<p class="pl-nota">La sfida è chiusa.</p>' : `<button class="pl-via" type="button" data-via>${t}</button>`);
   switch (pt.fase) {
-    case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo per rimandarlo su. Se lo prendi di lato va di traverso.</span>${r ? `<span class="pl-rec">Il tuo record: ${r.record}</span>` : ''}${tasto('Gioca')}</div>`;
+    case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo mentre scende, sotto la linea. Prendilo di lato per mandarlo sui regali 🎁 (+${P.REGALO}). Occhio al vento!</span>${r ? `<span class="pl-rec">Il tuo record: ${puntiTesto(r.record)}</span>` : ''}${tasto('Gioca')}</div>`;
     case 'attesa': return '<div class="pl-sopra"><span>Si parte…</span></div>';
-    case 'invio': return `<div class="pl-sopra"><b>${pt.s.n} ${pt.s.n === 1 ? 'palleggio' : 'palleggi'}</b><span>Controllo la partita…</span></div>`;
-    case 'errore': return `<div class="pl-sopra"><b>${pt.s.n} ${pt.s.n === 1 ? 'palleggio' : 'palleggi'}</b><span>Non sono riuscito a mandarla: ${esc(pt.errore || '')}</span><button class="pl-via" type="button" data-reinvia>Riprova a mandarla</button></div>`;
+    case 'invio': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>${dettaglio(pt.v)} · controllo la partita…</span></div>`;
+    case 'errore': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>Non sono riuscito a mandarla: ${esc(pt.errore || '')}</span><button class="pl-via" type="button" data-reinvia>Riprova a mandarla</button></div>`;
     case 'fine': {
       const e = pt.esito || {};
       if (e.stato !== 'valida') return `<div class="pl-sopra"><b>Partita non valida</b><span>${esc(e.motivo || '')}</span>${tasto('Rigioca')}</div>`;
       const nuovo = e.palleggi > (pt.prima || 0) && e.palleggi > 0;
-      return `<div class="pl-sopra${nuovo ? ' festa' : ''}"><small>${nuovo ? 'Nuovo record!' : `Record: ${r?.record ?? 0}`}</small><b>${e.palleggi} ${e.palleggi === 1 ? 'palleggio' : 'palleggi'}</b>
+      return `<div class="pl-sopra${nuovo ? ' festa' : ''}"><small>${nuovo ? 'Nuovo record!' : `Record: ${r?.record ?? 0}`}</small><b>${puntiTesto(e.palleggi)}</b><span>${dettaglio(pt.v)}</span>
         ${tasto('Rigioca')}${r ? '<button class="pl-cond" type="button" data-condividi>Condividi il record</button>' : ''}</div>`;
     }
-    case 'rivisto': return `<div class="pl-sopra"><b>${esc(pt.chi || '')}: ${pt.s.n}</b><span>Rivista dai tocchi salvati (record in classifica: ${pt.quanti ?? '–'}).</span><button class="pl-via" type="button" data-chiudi-rivedi>Chiudi</button></div>`;
+    case 'rivisto': return `<div class="pl-sopra"><b>${esc(pt.chi || '')}: ${P.punti(pt.v)}</b><span>Rivista dai tocchi salvati (record in classifica: ${pt.quanti ?? '–'}).</span><button class="pl-via" type="button" data-chiudi-rivedi>Chiudi</button></div>`;
     default: return '';
   }
 }
@@ -225,10 +252,11 @@ function classifica() {
 function regole() {
   return `${sec('Come si gioca')}
     <div class="a-card nt-card nt-regole">
-      <p><b>1.</b> Tocca il pallone per rimandarlo su. Se lo prendi di lato va di traverso e rimbalza sui bordi.</p>
-      <p><b>2.</b> Ogni 5 palleggi il pallone va più veloce. Se tocca terra la partita è finita.</p>
-      <p><b>3.</b> Partite illimitate dal 21 al 24 dicembre: conta il tuo record. A pari record vince chi l'ha fatto prima.</p>
-      <p><b>4.</b> Ogni partita la controlla il server dai tocchi: niente trucchi. Premio: ${esc(PREMIO)}.</p>
+      <p><b>1.</b> Tocca il pallone mentre scende, sotto la linea tratteggiata, per rimandarlo su. Se lo prendi di lato va di traverso e rimbalza sui bordi.</p>
+      <p><b>2.</b> Ogni palleggio vale 1 punto. Se il pallone passa su un regalo 🎁 sono ${P.REGALO} punti in più; un regalo non preso dopo ${P.VITA_REGALO} palleggi si sposta.</p>
+      <p><b>3.</b> Ogni 5 palleggi il pallone va più veloce e dal livello 4 soffia il vento di neve, che cambia verso. Se il pallone tocca terra la partita è finita.</p>
+      <p><b>4.</b> Partite illimitate dal 21 al 24 dicembre: conta il tuo record in punti. A pari record vince chi l'ha fatto prima.</p>
+      <p><b>5.</b> Ogni partita la controlla il server dai tocchi: niente trucchi. Premio: ${esc(PREMIO)}.</p>
       <p class="small muted">Gratis, basta un account. Si chiude il 24 dicembre alle 21.</p>
     </div>`;
 }
@@ -248,14 +276,14 @@ export const futsalPalleggi = {
         <a class="a-btn sec" href="#/futsal/natale">Le sfide di Natale</a></main>`;
     }
     const gioco = io && st.caricato && !st.errore;
-    const record = pt.s && pt.s.n > (pt.prima || 0) && pt.s.n > 0;
+    const record = pt.v && P.punti(pt.v) > (pt.prima || 0) && P.punti(pt.v) > 0;
     const tito = { gioco: 'ginocchio', rivedi: 'ginocchio', invio: record ? 'esulta' : 'deluso', errore: 'deluso', rivisto: 'esulta',
       fine: pt.esito?.stato === 'valida' && record ? 'esulta' : 'deluso' }[pt.fase] || 'pronto';
     return `<main class="a-body fs natale palleggi">
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 4 di 4 · Minigioco</small>
         <h1>Palleggi con Tito</h1>
-        <p>Tieni il pallone in aria più a lungo che puoi. Conta il record dal 21 al 24 dicembre.</p>
+        <p>Tieni il pallone in aria, prendi i regali, sfida il vento. Conta il record dal 21 al 24 dicembre.</p>
         <span class="nt-premio">In palio ${esc(PREMIO)}</span>
       </section>
       ${diProva ? '<div class="a-card nt-card pl-prova"><p class="small" style="margin:0"><b>Apertura di prova.</b> La vedi solo tu, che amministri l\'app: per gli altri fino al 21/12 è «Sfida a sorpresa». Le tue partite di prova non contano e dal 21/12 spariscono dalla classifica.</p></div>' : ''}
@@ -288,6 +316,7 @@ export const futsalPalleggi = {
     root.querySelector('[data-condividi]')?.addEventListener('click', () => condividi(ctx));
     root.querySelector('[data-audio]')?.addEventListener('click', (e) => {
       const zitto = cambiaMuto();
+      if (!zitto && ['attesa', 'conto', 'gioco'].includes(pt.fase)) musicaVia();
       e.currentTarget.textContent = zitto ? '🔇' : '🔊';
       e.currentTarget.setAttribute('aria-label', zitto ? 'Accendi i suoni' : 'Spegni i suoni');
     });

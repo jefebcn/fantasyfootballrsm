@@ -1109,7 +1109,7 @@ export function createClient(_url, _key, opts) {
         Object.assign(r, { fine_at: now(), tocchi: body.tocchi, durata_ms: v.durata });
         if (!v.ok) Object.assign(r, { stato: 'scartata', motivo: v.motivo });
         else if (passati + 1000 < v.durata) Object.assign(r, { stato: 'scartata', motivo: 'più veloce dell\'orologio' });
-        else Object.assign(r, { stato: 'valida', palleggi: v.palleggi, motivo: null });
+        else Object.assign(r, { stato: 'valida', palleggi: v.punti, motivo: null });   // i punti, come il server
         persisti();
         return { data: { stato: r.stato, palleggi: r.stato === 'valida' ? r.palleggi : null, motivo: r.motivo }, error: null };
       },

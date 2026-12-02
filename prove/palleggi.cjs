@@ -103,16 +103,23 @@ const OUT = process.env.USCITA || '/tmp';
   await w(400);
   await p.screenshot({ path: `${OUT}/palleggi-conto.png` });
   // una schermata a metà partita, mentre il giocatore automatico tocca
-  const [fatti] = await Promise.all([gioca(6), w(6500).then(() => p.screenshot({ path: `${OUT}/palleggi-gioco.png` }))]);
+  let musicaInGioco = null;
+  const [fatti] = await Promise.all([gioca(6), w(6500).then(async () => { await p.screenshot({ path: `${OUT}/palleggi-gioco.png` }); musicaInGioco = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica()); })]);
+  vero(musicaInGioco?.suona && musicaInGioco.t > 1, `durante la partita la musica non suona: ${JSON.stringify(musicaInGioco)}`);
   vero(fatti === 6, `il giocatore automatico ha fatto ${fatti} palleggi invece di 6`);
   await w(1500);
   let righe = (await db()).natale_palleggi;
-  vero(righe.length === 1 && righe[0].stato === 'valida' && righe[0].palleggi === 6, `nel database: ${JSON.stringify(righe.map((r) => [r.stato, r.palleggi, r.motivo]))}`);
+  // nel database i punti: 6 palleggi più 5 per ogni regalo preso per caso
+  const punti1 = righe[0]?.palleggi;
+  vero(righe.length === 1 && righe[0].stato === 'valida' && punti1 >= 6 && (punti1 - 6) % 5 === 0, `nel database: ${JSON.stringify(righe.map((r) => [r.stato, r.palleggi, r.motivo]))}`);
   vero(/Nuovo record/i.test(await testo()), 'dopo la prima partita manca «Nuovo record»');
+  await w(1000);
+  const musicaDopo = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica());
+  vero(!musicaDopo.suona, 'a partita finita la musica suona ancora');
   vero(!!(await p.$('[data-condividi]')), 'manca «Condividi il record»');
   await p.screenshot({ path: `${OUT}/palleggi-fine.png` });
   const cl = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));
-  vero(cl.length === 1 && /Alex/.test(cl[0]) && /6\s*$/.test(cl[0]), `classifica dopo la prima partita: ${cl}`);
+  vero(cl.length === 1 && /Alex/.test(cl[0]) && new RegExp(`${punti1}\\s*$`).test(cl[0]), `classifica dopo la prima partita: ${cl}`);
 
   // la card del record si disegna
   const card = await p.evaluate(async () => {
@@ -123,13 +130,15 @@ const OUT = process.env.USCITA || '/tmp';
   vero(card && card.length > 20000, `card del record di ${card ? card.length : 0} caratteri`);
   if (card) require('fs').writeFileSync(`${OUT}/palleggi-card.png`, Buffer.from(card, 'base64'));
 
-  // si rigioca: 3 palleggi non battono il record
+  // si rigioca: il record resta il migliore delle due
   await p.click('[data-via]');
   const ancora = await gioca(3);
   await w(1500);
   vero(ancora === 3, `seconda partita: ${ancora} palleggi`);
   const cl2 = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));
-  vero(/6\s*$/.test(cl2[0] || '') && /2 partite valide/.test(cl2[0] || ''), `dopo una partita peggiore il record cambia: ${cl2}`);
+  const punti2 = (await db()).natale_palleggi.filter((r) => r.stato === 'valida').at(-1)?.palleggi;
+  const record = Math.max(punti1, punti2);
+  vero(new RegExp(`${record}\\s*$`).test(cl2[0] || '') && /2 partite valide/.test(cl2[0] || ''), `dopo due partite (${punti1}, ${punti2}) la classifica dice: ${cl2}`);
 
   // 3. tocchi inventati: scartata
   const finta = await p.evaluate(async () => {
@@ -160,7 +169,7 @@ const OUT = process.env.USCITA || '/tmp';
   const fase = () => p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase);
   for (let i = 0; i < 60 && (await fase()) === 'rivedi'; i++) await w(500);
   const rivista = await testo();
-  vero(/Alex: 6/i.test(rivista), `la partita rivista non fa 6: ${rivista.slice(0, 300)}`);
+  vero(new RegExp(`Alex: ${record}`, 'i').test(rivista), `la partita rivista non fa ${record}: ${rivista.slice(0, 300)}`);
 
   const largo = await p.evaluate(() => document.documentElement.scrollWidth);
   vero(largo <= 375, `la pagina sborda: ${largo}px`);

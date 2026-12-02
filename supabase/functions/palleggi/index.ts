@@ -8,7 +8,8 @@
  * salva il risultato e controlla l'orologio del database.
  *
  * POST { id, tocchi: [[ms, x*10, y*10], ...] }  con il gettone di chi gioca.
- * Risponde { stato: 'valida' | 'scartata', palleggi, motivo }.
+ * Risponde { stato: 'valida' | 'scartata', palleggi, motivo }: «palleggi» sono
+ * i PUNTI (palleggi + regali × 5, dal 02/12 sera); la colonna ha tenuto il nome.
  *
  * Si pubblica con verify_jwt attivo (serve aver fatto l'accesso).
  */
@@ -42,9 +43,9 @@ Deno.serve(async (req) => {
     if (!p) return risposta({ errore: 'Partita sconosciuta' }, 404);
     if (p.stato !== 'in corso') return risposta({ errore: 'Partita già chiusa: ne hai cominciata un\'altra?' }, 409);
 
-    const r = tocchi ? rifai(Number(p.seme), tocchi) : { ok: false, palleggi: 0, durata: 0, motivo: 'tocchi mancanti' };
+    const r = tocchi ? rifai(Number(p.seme), tocchi) : { ok: false, palleggi: 0, regali: 0, punti: 0, durata: 0, motivo: 'tocchi mancanti' };
     const { data: fine, error: e2 } = await sb.rpc('natale_palleggi_chiudi', {
-      p_id: id, p_user: u.user.id, p_ok: r.ok, p_palleggi: r.palleggi, p_durata_ms: r.durata,
+      p_id: id, p_user: u.user.id, p_ok: r.ok, p_palleggi: r.punti, p_durata_ms: r.durata,
       p_tocchi: tocchi && tocchi.length <= MAX_TOCCHI ? tocchi : null, p_motivo: r.motivo || null,
     });
     if (e2) throw e2;

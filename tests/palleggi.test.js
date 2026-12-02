@@ -54,14 +54,14 @@ test('un tocco spostato o inventato fa scartare la partita', () => {
 
 test('niente tocchi più fitti di un dito, e niente tocchi a pallone caduto', () => {
   let s = P.nuova(3);
-  s = P.tocca(s, 200, 500, Math.round(P.posizione(s, 200).y * 10));
+  s = P.tocca(s, 400, 500, Math.round(P.posizione(s, 400).y * 10));
   assert.ok(s, 'il primo tocco al centro vale');
-  const p = P.posizione(s, 250);
-  assert.equal(P.tocca(s, 250, Math.round(p.x * 10), Math.round(p.y * 10)), null, '50 ms dopo il tocco prima');
+  const p = P.posizione(s, 450);
+  assert.equal(P.tocca(s, 450, Math.round(p.x * 10), Math.round(p.y * 10)), null, '50 ms dopo il tocco prima');
   const giu = Math.ceil(P.caduta(s)) + 10;
   const q = P.posizione(s, giu);
   assert.equal(P.tocca(s, giu, Math.round(q.x * 10), Math.round(q.y * 10)), null);
-  assert.equal(P.tocca(P.nuova(3), 200, 100, 100), null, 'lontano dal pallone');
+  assert.equal(P.tocca(P.nuova(3), 400, 100, 100), null, 'lontano dal pallone');
 });
 
 test('nessun tocco è il record di zero, e la velocità cresce coi palleggi', () => {
@@ -90,4 +90,44 @@ test('la pagina e la grafica si caricano (ogni import esiste)', async () => {
   assert.equal(typeof V.futsalPalleggi.render, 'function');
   assert.equal(typeof G.disegna, 'function');
   assert.equal(G.CAMPO > 0, true);
+});
+
+test('si tocca solo col pallone che scende e sotto la linea', () => {
+  const s0 = P.nuova(21);
+  const alto = P.posizione(s0, 150);   // appena partito: è ancora sopra la linea
+  assert.ok(alto.y > P.TETTO);
+  assert.equal(P.tocca(s0, 150, Math.round(alto.x * 10), Math.round(alto.y * 10)), null, 'sopra la linea');
+  const s1 = P.tocca(s0, 600, 500, Math.round(P.posizione(s0, 600).y * 10));
+  assert.ok(s1, 'sotto la linea, mentre scende');
+  const su = P.posizione(s1, 750);   // 150 ms dopo il tocco sale ancora
+  assert.ok(!P.scende(s1, 750));
+  assert.equal(P.tocca(s1, 750, Math.round(su.x * 10), Math.round(su.y * 10)), null, 'mentre sale');
+});
+
+test('il vento: niente fino al livello 4, poi soffia e cambia ogni 10 palleggi', () => {
+  assert.equal(P.vento(P.VENTO_DA - 1, 5), 0);
+  const v = [15, 25, 35, 45, 55].map((n) => P.vento(n, 777));
+  assert.ok(v.every((x) => x !== 0 && Math.abs(x) < 300), `vento ${v}`);
+  assert.equal(P.vento(15, 777), P.vento(24, 777), 'per 10 palleggi è lo stesso');
+  const versi = new Set([...Array(40)].map((_, i) => Math.sign(P.vento(15, i))));
+  assert.equal(versi.size, 2, 'soffia da tutte e due le parti');
+});
+
+test('i regali: il telefono (a ogni fotogramma) e il server (tutto insieme) ne contano gli stessi', () => {
+  let presi = 0;
+  for (let seme = 1; seme <= 40; seme++) {
+    const tocchi = gioca(seme, 40);
+    const r = P.rifai(seme, tocchi);
+    assert.equal(r.ok, true);
+    assert.equal(r.punti, r.palleggi + r.regali * P.REGALO);
+    // come il telefono: avanza a ogni fotogramma (16 ms), e al tocco riparte dallo stato del tocco
+    let s = P.nuova(seme), v = s, i = 0;
+    for (let t = 0; t <= r.durata + 16; t += 16) {
+      while (i < tocchi.length && tocchi[i][0] <= t) { s = P.tocca(s, ...tocchi[i]); v = s; i++; }
+      v = P.avanza(s, t);
+    }
+    assert.equal(v.regali, r.regali, `seme ${seme}`);
+    presi += r.regali;
+  }
+  assert.ok(presi > 0, 'in 40 partite almeno un regalo preso per caso');
 });

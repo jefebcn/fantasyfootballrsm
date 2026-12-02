@@ -72,7 +72,7 @@ function campo(cx, w, h, terra) {
 }
 
 /** Le luci di Natale appese in alto e la neve che scende: si muovono, quindi a ogni fotogramma. */
-function luciENeve(cx, w, h, terra, now) {
+function luciENeve(cx, w, h, terra, now, ax = 0) {
   const filo = (f) => h * 0.03 + Math.sin(f * Math.PI * 3) * h * 0.012 + h * 0.012;
   cx.strokeStyle = 'rgba(0,0,0,.55)'; cx.lineWidth = 1.5;
   cx.beginPath();
@@ -88,11 +88,56 @@ function luciENeve(cx, w, h, terra, now) {
   }
   cx.fillStyle = '#fff';
   for (let i = 0; i < 42; i++) {
-    const x = (((i * 37.7) % 100) / 100) * w + Math.sin(now / 1400 + i) * 7;
+    const deriva = ((((now / 1000) * ax * 0.35 * (1 + (i % 3) * 0.3)) % w) + w) % w;
+    const x = (((((i * 37.7) % 100) / 100) * w + Math.sin(now / 1400 + i) * 7 + deriva) % w);
     const y = ((i * 53.3 + now / (26 + (i % 5) * 9)) % (terra + 20)) - 10;
     cx.globalAlpha = 0.25 + (i % 4) * 0.12; cx.beginPath(); cx.arc(x, y, 1 + (i % 3) * 0.8, 0, Math.PI * 2); cx.fill();
   }
   cx.globalAlpha = 1;
+}
+
+/* ---------------------------------------------------------------- linea, regalo, vento */
+
+/** La linea tratteggiata: sopra non si tocca. */
+function linea(cx, w, y) {
+  cx.save();
+  cx.setLineDash([6, 6]); cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(255,255,255,.28)';
+  cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke();
+  cx.restore();
+}
+
+/** Il regalo in cielo: pacco rosso col nastro d'oro, che dondola e luccica. */
+function regaloInCielo(cx, x, y, r, now) {
+  const d = Math.sin(now / 300) * r * 0.12;
+  cx.save(); cx.translate(x, y + d); cx.rotate(Math.sin(now / 520) * 0.12);
+  const lato = r * 1.6;
+  cx.globalAlpha = 0.28 + 0.18 * Math.sin(now / 200); cx.fillStyle = ORO;
+  cx.beginPath(); cx.arc(0, 0, r * 1.5, 0, Math.PI * 2); cx.fill();
+  cx.globalAlpha = 1;
+  cx.fillStyle = ROSSO; cx.fillRect(-lato / 2, -lato / 2 + r * 0.25, lato, lato * 0.8);
+  cx.fillRect(-lato * 0.56, -lato / 2, lato * 1.12, r * 0.4);
+  cx.fillStyle = ORO; cx.fillRect(-r * 0.15, -lato / 2, r * 0.3, lato * 0.95);
+  cx.beginPath(); cx.ellipse(-r * 0.32, -lato / 2 - r * 0.12, r * 0.32, r * 0.2, -0.5, 0, Math.PI * 2); cx.ellipse(r * 0.32, -lato / 2 - r * 0.12, r * 0.32, r * 0.2, 0.5, 0, Math.PI * 2); cx.fill();
+  cx.lineWidth = 1.5; cx.strokeStyle = '#111'; cx.strokeRect(-lato / 2, -lato / 2 + r * 0.25, lato, lato * 0.8);
+  cx.restore();
+}
+
+/** Il segno del vento: freccia e scritta in alto, dal lato verso cui soffia. */
+function ventoSegno(cx, w, h, ax, now) {
+  const dx = ax > 0 ? 1 : -1;
+  const forte = Math.min(1, Math.abs(ax) / 160);
+  const y = w * 0.2, x = w * 0.15;   // in alto a sinistra, lontano dal numero dei punti
+  cx.save();
+  cx.globalAlpha = 0.85; cx.fillStyle = AZZURRO; cx.strokeStyle = AZZURRO; cx.lineWidth = 3; cx.lineCap = 'round';
+  const lung = w * (0.08 + forte * 0.08), sp = Math.sin(now / 160) * 3 * dx;
+  for (let i = 0; i < 3; i++) {
+    const yy = y + (i - 1) * 7, ll = lung * (i === 1 ? 1 : 0.7);
+    cx.beginPath(); cx.moveTo(x - (dx * ll) / 2 + sp, yy); cx.lineTo(x + (dx * ll) / 2 + sp, yy); cx.stroke();
+  }
+  cx.beginPath(); cx.moveTo(x + (dx * lung) / 2 + sp + dx * 8, y); cx.lineTo(x + (dx * lung) / 2 + sp - dx * 2, y - 8); cx.lineTo(x + (dx * lung) / 2 + sp - dx * 2, y + 8); cx.closePath(); cx.fill();
+  cx.font = `600 ${Math.round(w * 0.05)}px Teko, sans-serif`; cx.textAlign = 'center';
+  cx.fillText('VENTO', x, y + 22);
+  cx.restore();
 }
 
 /* ---------------------------------------------------------------- il pallone */
@@ -150,7 +195,13 @@ export function disegna(cv, now, pt, contoMs) {
   if (vs < 1) { cx.fillStyle = NOTTE; cx.fillRect(0, 0, cv.width, cv.height); }
   cx.drawImage(fondoPronto(w, h, dpr, terra), Math.round(ox * dpr), Math.round(oy * dpr));
   cx.setTransform(dpr, 0, 0, dpr, dpr * ox, dpr * oy);
-  luciENeve(cx, w, h, terra, now);
+  const vista = pt.v || pt.s;
+  luciENeve(cx, w, h, terra, now, pt.s && pt.fase !== 'pronto' ? pt.s.ax : 0);
+  if (pt.s && pt.fase !== 'pronto' && pt.fase !== 'attesa') {
+    linea(cx, w, sy(P.TETTO));
+    regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now);
+    if (pt.s.ax) ventoSegno(cx, w, h, pt.s.ax, now);
+  }
 
   // dov'è il pallone
   const fermo = pt.fase === 'pronto' || pt.fase === 'attesa' || pt.fase === 'conto' || !pt.s;
@@ -160,6 +211,7 @@ export function disegna(cv, now, pt, contoMs) {
   const p = fermo ? { x: P.L / 2, y: P.PARTENZA + Math.sin(now / 420) * 1.5 } : P.posizione(pt.s, t);
   const y = Math.max(p.y, 0);
   const n = fermo ? 0 : pt.s.n;
+  const punti = fermo ? 0 : P.punti(vista);
 
   // l'ombra sul campo: più piccola e chiara quando il pallone è alto
   const alto = Math.min(1, y / P.A);
@@ -206,8 +258,9 @@ export function disegna(cv, now, pt, contoMs) {
     scritta(cx, String(Math.max(1, resta)), w / 2, h * 0.42, ORO);
   } else if (!fermo) {
     cx.font = `600 ${Math.round(w * 0.24)}px Teko, 'Bebas Neue', sans-serif`;
-    scritta(cx, String(n), w / 2, w * 0.3, n >= 50 ? ROSSO : n >= 20 ? ORO : '#fff');
-    if (n >= 5) { cx.font = `600 ${Math.round(w * 0.06)}px Teko, sans-serif`; scritta(cx, `LIVELLO ${Math.floor(n / 5) + 1}`, w / 2, w * 0.37, 'rgba(255,255,255,.85)'); }
+    scritta(cx, String(punti), w / 2, w * 0.3, punti >= 80 ? ROSSO : punti >= 30 ? ORO : '#fff');
+    cx.font = `600 ${Math.round(w * 0.06)}px Teko, sans-serif`;
+    scritta(cx, `LIVELLO ${Math.floor(n / 5) + 1} · ${n} PALLEGGI · ${vista.regali} 🎁`, w / 2, w * 0.37, 'rgba(255,255,255,.85)');
   }
   // le scritte che salgono (livello, traguardi, record)
   for (let i = fx.scritte.length - 1; i >= 0; i--) {
@@ -231,22 +284,93 @@ function nota(f, da, dura, tipo = 'triangle', vol = 0.25) {
   o.connect(g).connect(audio.destination); o.start(da); o.stop(da + dura + 0.02);
   return o;
 }
+/** Il contesto audio: nasce al primo tocco (i telefoni lo vogliono da un gesto). */
+function contesto() {
+  audio ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+
 export function suono(tipo, n = 0) {
   if (muto) return;
   try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === 'suspended') audio.resume();
+    contesto();
     const t = audio.currentTime;
     if (tipo === 'toc') { const o = nota(300 + Math.min(n, 60) * 7, t, 0.12, 'triangle', 0.35); o.frequency.exponentialRampToValueAtTime(130, t + 0.1); }
     else if (tipo === 'livello') [523, 659, 784].forEach((f, i) => nota(f, t + i * 0.07, 0.14, 'square', 0.08));
+    else if (tipo === 'regalo') [1568, 1319, 1568, 2093].forEach((f, i) => nota(f, t + i * 0.06, 0.18, 'sine', 0.16));
     else if (tipo === 'record') [523, 659, 784, 1047, 1319].forEach((f, i) => nota(f, t + i * 0.08, 0.2, 'square', 0.09));
     else if (tipo === 'fischio') { for (const d of [0, 0.22]) { const o = nota(2600, t + d, 0.16, 'square', 0.06); o.frequency.setValueAtTime(2900, t + d + 0.05); } }
   } catch { /* niente audio: si gioca lo stesso */ }
 }
 
+/**
+ * LA MUSICA: «Keepy-Uppy Christmas» (Alex, 02/12), in sottofondo mentre si
+ * gioca. Parte dal tasto Gioca (un gesto: i telefoni non fanno partire
+ * l'audio da soli), gira in tondo, si abbassa piano a fine partita e la
+ * partita dopo riprende da dove era rimasta. Passa dal contesto audio con un
+ * volume suo: su iPhone il volume di un <audio> non si può cambiare.
+ * Il tasto dei suoni spegne anche lei.
+ */
+const MUSICA = './media/audio/keepy-uppy-christmas.mp3';
+const VOLUME_MUSICA = 0.45;
+let musica = null;   // { el, gain }
+
+function preparaMusica() {
+  if (musica) return musica;
+  const el = document.createElement('audio'); el.src = MUSICA;
+  el.loop = true; el.preload = 'auto';
+  let gain = null;
+  try {
+    const cx = contesto();
+    gain = cx.createGain(); gain.gain.value = 0;
+    cx.createMediaElementSource(el).connect(gain).connect(cx.destination);
+  } catch { el.volume = VOLUME_MUSICA; }   // senza contesto audio: il volume dell'elemento
+  musica = { el, gain };
+  return musica;
+}
+
+function sfuma(a, secondi) {
+  const { gain } = musica;
+  if (!gain) return;
+  const t = audio.currentTime;
+  gain.gain.cancelScheduledValues(t);
+  gain.gain.setValueAtTime(gain.gain.value, t);
+  gain.gain.linearRampToValueAtTime(a, t + secondi);
+}
+
+/** Dal tasto Gioca: la musica parte (o riprende) e sale piano. */
+export function musicaVia() {
+  if (muto) return;
+  try {
+    const m = preparaMusica();
+    clearTimeout(m.ferma);
+    const p = m.el.play();
+    if (p?.catch) p.catch(() => {});   // il telefono può dire di no: si gioca lo stesso
+    sfuma(VOLUME_MUSICA, 0.8);
+  } catch { /* niente musica */ }
+}
+
+/** A fine partita (o lasciando la pagina): scende piano e si ferma. */
+export function musicaStop(secondi = 1.4) {
+  if (!musica) return;
+  try {
+    sfuma(0, secondi);
+    clearTimeout(musica.ferma);
+    musica.ferma = setTimeout(() => musica.el.pause(), secondi * 1000 + 50);
+  } catch { /* niente */ }
+}
+
+/** Per le prove: la musica c'è e sta suonando? */
+export const statoMusica = () => (musica ? { suona: !musica.el.paused, t: musica.el.currentTime } : { suona: false, t: 0 });
+
+// cambiando app o scheda la musica si ferma (il gioco intanto si ferma da solo)
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) musicaStop(0.2); });
+
 export function cambiaMuto() {
   muto = !muto;
   try { localStorage.setItem('fcs:palleggi:muto', muto ? '1' : '0'); } catch { /* niente storage */ }
+  if (muto) musicaStop(0.3);
   return muto;
 }
 
@@ -254,16 +378,30 @@ export function cambiaMuto() {
  * Gli effetti di un palleggio: neve, schiacciata, suono, vibrazione e i
  * traguardi (record, 25, ogni 50, ogni livello). prima: il record di prima.
  */
-export function effettiTocco(s, now, prima, conSuoni = true) {
+export function effettiTocco(s, now, conSuoni = true) {
   const n = s.n;
   fx.schiaccia = now;
   for (let i = 0; i < 9; i++) fx.particelle.push({ x: s.x0, y: s.y0 - P.RAGGIO * 0.6, vx: (Math.random() - 0.5) * 70, vy: Math.random() * 40 - 10, r: 1.5 + Math.random() * 2.2, c: i % 3 ? '#fff' : ORO, at: now });
   if (!conSuoni) return;
   suono('toc', n);
   try { navigator.vibrate?.(12); } catch { /* niente vibrazione */ }
-  if (prima > 0 && n === prima + 1) { fx.scritte.push({ testo: 'RECORD!', c: ORO, grande: true, at: now }); fx.scossa = { at: now, forza: 8 }; suono('record'); }
-  else if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n}!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
+  if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
+  else if (n === P.VENTO_DA) { fx.scritte.push({ testo: 'ARRIVA IL VENTO!', c: AZZURRO, at: now }); suono('livello'); }
   else if (n % 5 === 0) { fx.scritte.push({ testo: `LIVELLO ${n / 5 + 1}`, c: '#fff', at: now }); suono('livello'); }
+}
+
+/** Un regalo preso: esplode in coriandoli d'oro e rossi, +REGALO punti. */
+export function effettoRegalo(x, y, now, conSuoni = true) {
+  for (let i = 0; i < 16; i++) fx.particelle.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 90 - 20, r: 2 + Math.random() * 2.5, c: i % 2 ? ORO : ROSSO, at: now });
+  fx.scritte.push({ testo: `+${P.REGALO} 🎁`, c: ORO, grande: true, at: now });
+  if (conSuoni) { suono('regalo'); try { navigator.vibrate?.([10, 40, 10]); } catch { /* niente */ } }
+}
+
+/** Il record superato durante la partita. */
+export function effettoRecord(now) {
+  fx.scritte.push({ testo: 'RECORD!', c: ORO, grande: true, at: now + 350 });
+  fx.scossa = { at: now, forza: 8 };
+  suono('record');
 }
 
 /* ---------------------------------------------------------------- la card */
@@ -307,7 +445,7 @@ export async function cardRecord(record, nome) {
   cx.fillStyle = '#fff'; cx.font = '600 150px Teko, "Bebas Neue", sans-serif'; cx.fillText('PALLEGGI CON TITO', W / 2, 540);
   // il numero
   cx.fillStyle = ROSSO; cx.font = `600 ${record >= 1000 ? 420 : 520}px Teko, "Bebas Neue", sans-serif`; cx.fillText(String(record), W / 2, 1060);
-  cx.fillStyle = '#fff'; cx.font = '600 90px Teko, "Bebas Neue", sans-serif'; cx.fillText(record === 1 ? 'PALLEGGIO' : 'PALLEGGI', W / 2, 1150);
+  cx.fillStyle = '#fff'; cx.font = '600 90px Teko, "Bebas Neue", sans-serif'; cx.fillText(record === 1 ? 'PUNTO' : 'PUNTI', W / 2, 1150);
   if (nome) { cx.fillStyle = '#D9D5C8'; cx.font = '600 44px Montserrat, sans-serif'; cx.fillText(nome.length > 28 ? `${nome.slice(0, 27)}…` : nome, W / 2, 1230); }
   cx.fillStyle = CARTA; cx.fillRect(0, H - 120, W, 120); cx.fillStyle = ROSSO; cx.fillRect(0, H - 132, W, 12);
   // Tito coi piedi sulla fascia chiara: la sua ombra cade lì

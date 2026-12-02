@@ -25,6 +25,7 @@ in modo deterministico: sono uguali per tutte le leghe e non serve caricarli.
 | `src/backend.js` · `src/config.js` | Adattatore Supabase (leghe, rose, formazioni, dato globale, realtime) e chiavi pubbliche |
 | `src/auth-clerk.js` | Identità via Clerk, **disattivata**: si accende valorizzando `CLERK_PUBLISHABLE_KEY` in `src/config.js` |
 | `src/views/pronostici.js` · `supabase/migrations/071-pronostici.sql` | Pronostici della giornata (1 X 2 e risultato esatto, anche senza lega): chiusi dal database col blocco della giornata, classifica e percentuali solo a giornata chiusa |
+| `src/views/natale.js` · `src/natale.js` · `supabase/migrations/085-natale.sql` | Le 4 sfide di Natale (3–24/12): pagina `#/futsal/natale` col tema del futsal, riquadro nelle home di calcio e futsal e nelle leghe; sfida 1 Scarta i Regali (3 pacchi, 3 carte estratte dal database una volta sola, una scelta per pacco, punti della 13ª del futsal) |
 | `src/views/onboarding.js` · `media/` | Presentazione al primo avvio su sfondo video (`media/intro.mp4`, facoltativo) |
 | `supabase/migrations/` | Migrazioni SQL; la 001 rende l'identità indipendente dal fornitore (Clerk o Supabase Auth) |
 | `supabase/schema.sql` | Tabelle, funzioni (`create_league`, `join_league`, lock formazioni, congelamento), trigger di log e policy RLS |

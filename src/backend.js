@@ -393,6 +393,16 @@ export async function pronosticiClassifica(risultati, lega = null, inCorso = nul
   return must(r) || [];
 }
 export async function pronosticiPercentuali(n) { return must(await sb.rpc('pronostici_percentuali', { p_giornata: n })) || []; }
+/**
+ * Le 4 sfide di Natale (085). I pacchi si leggono solo propri; si aprono e si
+ * sceglie solo con le funzioni del database, che estraggono le carte una
+ * volta sola e bloccano la scelta.
+ */
+export async function nataleSfida(n) { return must(await sb.from('natale_sfide').select('sfida, nome, apre_at, chiude_at').eq('sfida', n).maybeSingle()); }
+export async function nataleMiei(n) { return must(await sb.from('natale_pacchi').select('reparto, carte, scelta, scelto_at').eq('sfida', n)) || []; }
+export async function nataleApri(n, reparto) { return must(await sb.rpc('natale_apri', { p_sfida: n, p_reparto: reparto })) || []; }
+export async function nataleScegli(n, reparto, carta) { return must(await sb.rpc('natale_scegli', { p_sfida: n, p_reparto: reparto, p_carta: carta })); }
+export async function nataleClassifica(n) { return must(await sb.rpc('natale_classifica', { p_sfida: n })) || []; }
 export async function messaggiLega(leagueId) { return must(await sb.from('lega_messaggi').select('id, member_id, testo, created_at').eq('league_id', leagueId).order('created_at', { ascending: false }).limit(50)); }
 export async function scriviMessaggio(leagueId, memberId, testo) { return must(await sb.from('lega_messaggi').insert({ league_id: leagueId, member_id: memberId, testo })); }
 export async function cancellaMessaggio(id) { return must(await sb.from('lega_messaggi').delete().eq('id', id)); }

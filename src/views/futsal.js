@@ -20,6 +20,7 @@ import * as FB from './futsal-benvenuto.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
+import { riquadroNatale } from '../natale.js';
 
 /**
  * Lo stemma di una squadra del FantaFutsal. Con l'AURA DEL TITANO (3 amici
@@ -328,6 +329,7 @@ export const futsalHome = {
     return `<main class="a-body fs">
       ${nuovo && !FB.visto() ? FB.benvenutoHtml() : ''}
       ${selettore('futsal')}
+      ${riquadroNatale()}
       ${srv.attivo && F.conclusa(F.GIORNATE) ? fineStagione(ids) : ''}
       ${nuovo ? `<div class="fs-benvenuto">${logoFs('grande')}<p>Il fanta del Campionato Sammarinese di Futsal</p></div>${comeSiGioca()}${iscrizione()}` : ''}
       ${io || !srv.attivo ? `<div class="fs-banda">

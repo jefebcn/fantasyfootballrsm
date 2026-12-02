@@ -16,6 +16,7 @@ import { COPPA_CALENDARIO, COPPA_REFERTI } from '../coppa-dati.js';
 import { chiusuraTurno, turnoAperto, turnoConcluso } from '../coppa-fanta.js';
 import { marcatori } from './live.js';
 import { etichettaLive } from '../live.js';
+import { riquadroNatale } from '../natale.js';
 
 const RULES = [
   ['Art. 7.4', 'Rigore parato', 'Vale +3,0 al portiere e −3,0 al tiratore. Sul palo o fuori: −3,0 al tiratore e nessun bonus al portiere.'],
@@ -754,6 +755,7 @@ export const dashboard = {
       ${copertina(me, row, ph)}
       ${invitoPersonaggio()}
       ${invitoNegozio()}
+      ${/* Le 4 sfide di Natale (085), dal 2 al 24/12: sotto gli inviti, sopra la giornata */ riquadroNatale()}
       ${giornata}
       ${direttaCampionato()}
       ${/* l'avviso del tavolino sta gia' nella card, accanto al tasto */ giornata.includes('href="#/rosa/formazione"') ? '' : daConsegnare()}

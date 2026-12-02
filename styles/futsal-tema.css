@@ -324,3 +324,102 @@ a.vr.fs-portiere{text-decoration:none;color:inherit}
 @media (prefers-reduced-motion:reduce){.fsb-palla .mi{animation:none}}
 .fs-rivedi{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .fs-rivedi>span{flex:1;display:flex;flex-direction:column}
+
+/* ==========================================================================
+   Le 4 sfide di Natale (085, src/natale.js e src/views/natale.js).
+   Colori del futsal (carta, inchiostro, rosso-arancio) con oro e neve.
+   Il riquadro .nt-banda compare anche nella home del calcio: per questo i
+   colori sono scritti per esteso e non presi dalle variabili del tema.
+   ========================================================================== */
+.nt-banda{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:14px 14px 14px 10px;background:#111;color:#F2F0E9;text-decoration:none;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);border-left:6px solid #FF4B2B}
+.nt-banda-pacco{flex:0 0 64px;width:64px;height:64px;position:relative;z-index:1}
+.nt-banda-t{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}
+.nt-banda-t small{font:600 11px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8B931}
+.nt-banda-t b{font:600 30px/1 Teko,'Bebas Neue',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:2px 0 3px}
+.nt-banda-t span{font:500 12px/1.35 Montserrat,system-ui,sans-serif;color:#D9D5C8}
+.nt-banda-go{position:relative;z-index:1;flex:0 0 auto;background:#FF4B2B;color:#fff;font:600 17px/1 Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px 7px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.nt-neve{position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#fff .9px,transparent 1.4px);
+  background-size:38px 38px,23px 23px;background-position:0 0,11px 7px;animation:nt-neve 14s linear infinite}
+@keyframes nt-neve{to{background-position:0 380px,11px 237px}}
+.nt-pacco{display:inline-flex;flex-direction:column;align-items:center}
+.nt-pacco svg{width:100%;height:100%;overflow:visible}
+.nt-banda-pacco svg .nt-fiocco{transform-origin:60px 34px;animation:nt-dondola 2.6s ease-in-out infinite}
+@keyframes nt-dondola{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (max-width:380px){.nt-banda-go{display:none}.nt-banda-t b{font-size:26px}}
+
+/* la pagina */
+.natale .nt-testa{position:relative;overflow:hidden;background:#111;color:#F2F0E9;padding:20px 16px 18px;margin:6px 0 12px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.natale .nt-testa small{position:relative;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E8B931}
+.natale .nt-testa h1{position:relative;margin:6px 0 4px;font:600 50px/.9 Teko,sans-serif;text-transform:uppercase;color:#fff}
+.natale .nt-testa p{position:relative;margin:0 0 12px;font:500 14px/1.4 Montserrat,sans-serif;color:#D9D5C8;max-width:34ch}
+.natale .nt-premio{position:relative;display:inline-block;background:#FF4B2B;color:#fff;font:600 18px/1 Teko,sans-serif;text-transform:uppercase;padding:8px 12px 6px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.natale .nt-card{border-radius:0}
+.nt-pacchi{display:flex;flex-direction:column;gap:12px}
+.nt-blocco{background:#fff;border:2px solid #111;padding:12px}
+.nt-blocco h3{margin:0 0 10px;font:600 26px/1 Teko,sans-serif;text-transform:uppercase}
+.nt-blocco h3 span{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.1em;color:#FF4B2B;vertical-align:middle;margin-left:6px}
+.nt-blocco.chiuso{padding:0;border:0;background:transparent}
+.nt-apri{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;background:#fff;border:2px dashed #111;cursor:pointer;color:#111;text-align:left}
+.nt-apri:disabled{cursor:default;opacity:.6}
+.nt-apri .nt-pacco{flex:0 0 84px}
+.nt-apri .nt-pacco svg{width:84px;height:84px}
+.nt-apri .nt-pacco b{font:600 22px/1 Teko,sans-serif;text-transform:uppercase;margin-top:2px}
+.nt-apri-t{font:600 22px/1 Teko,sans-serif;text-transform:uppercase;color:#FF4B2B}
+.nt-apri:not(:disabled):hover .nt-pacco svg,.nt-apri:not(:disabled):focus-visible .nt-pacco svg{animation:nt-scuoti .5s ease-in-out}
+.nt-apri.scarta .nt-pacco svg{animation:nt-scuoti .25s ease-in-out infinite}
+.nt-apri.scarta .nt-coperchio,.nt-apri.scarta .nt-fiocco{transition:transform .6s cubic-bezier(.3,1.6,.6,1);transform:translateY(-22px) rotate(-14deg);transform-origin:60px 40px}
+@keyframes nt-scuoti{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.nt-carte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nt-carte.uno{grid-template-columns:minmax(0,1fr);max-width:200px}
+.nt-carta{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;background:#F2F0E9;border:2px solid #111;color:#111;text-align:center;font:inherit;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+button.nt-carta{cursor:pointer}
+.nt-carta.on{background:#111;color:#fff;border-color:#111;box-shadow:inset 0 0 0 3px #E8B931}
+.nt-carta.on .nt-club,.nt-carta.on .nt-num span{color:#D9D5C8}
+.nt-carta.off{opacity:.45}
+.nt-carta.entra{animation:nt-entra .5s cubic-bezier(.2,1.4,.5,1) both;animation-delay:calc(var(--i) * 120ms)}
+@keyframes nt-entra{from{opacity:0;transform:translateY(24px) rotateY(80deg) scale(.8)}to{opacity:1;transform:none}}
+.nt-carta b{font:600 17px/1 Teko,sans-serif;text-transform:uppercase;max-width:100%}
+.nt-ruolo{font:600 9.5px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#FF4B2B}
+.nt-club{font:500 10.5px/1.25 Montserrat,sans-serif;color:#555}
+.nt-stemma{width:46px;height:auto;margin-bottom:2px}
+.nt-maglia{display:block;width:44px;height:44px}
+.nt-maglia svg{width:100%;height:100%}
+.nt-num{display:flex;justify-content:center;gap:10px;margin-top:3px;width:100%}
+.nt-num span{display:flex;flex-direction:column;font:500 9px/1.1 Montserrat,sans-serif;color:#555;text-transform:uppercase;letter-spacing:.03em}
+.nt-num b{font:600 17px/1 Teko,sans-serif;color:inherit}
+.nt-carta.on .nt-num b{color:#fff}
+.nt-punti{margin-top:4px;background:#FF4B2B;color:#fff;font:600 16px/1 Teko,sans-serif;padding:4px 8px 2px}
+.nt-tieni{display:block;width:100%;margin-top:10px;padding:12px;background:#FF4B2B;color:#fff;border:0;font:600 21px/1 Teko,sans-serif;text-transform:uppercase;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.nt-tieni:disabled{background:#CFCBBF;color:#555;cursor:default}
+.nt-nota{margin:6px 2px 0;color:#555}
+.nt-altre{margin:8px 0 0;color:#555}
+.nt-pronta{display:flex;flex-direction:column;background:#FF4B2B;color:#fff;padding:12px 14px;margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.nt-pronta small{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.nt-pronta b{font:600 36px/1 Teko,sans-serif;text-transform:uppercase;margin:4px 0 2px}
+.nt-pronta span{font:500 12.5px/1.35 Montserrat,sans-serif}
+.nt-class{padding:4px 0}
+.nt-riga{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #E3DFD3}
+.nt-riga:last-child{border-bottom:0}
+.nt-riga.mio{background:#FFF1EC}
+.nt-pos{flex:0 0 30px;font:600 20px/1 Teko,sans-serif}
+.nt-nome{flex:1;min-width:0;display:flex;flex-direction:column}
+.nt-nome b{font:600 14px/1.2 Montserrat,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-nome small{font:500 11px/1.3 Montserrat,sans-serif;color:#555}
+.nt-tot{font:600 24px/1 Teko,sans-serif}
+.nt-regole p{margin:0 0 8px;font:500 13.5px/1.45 Montserrat,sans-serif}
+.nt-regole p:last-child{margin:0}
+.nt-cal{display:flex;flex-direction:column;gap:6px}
+.nt-sf{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3DFD3;padding:9px 12px}
+.nt-sf.ora{border-color:#111;box-shadow:inset 6px 0 0 #FF4B2B}
+.nt-sf-n{flex:0 0 30px;height:30px;display:grid;place-items:center;background:#111;color:#fff;font:600 20px/1 Teko,sans-serif}
+.nt-sf.ora .nt-sf-n{background:#FF4B2B}
+.nt-sf-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.nt-sf-t b{font:600 20px/1 Teko,sans-serif;text-transform:uppercase}
+.nt-sf-t small{font:500 11px/1.3 Montserrat,sans-serif;color:#555}
+.nt-sf-p{font:600 12px/1.2 Montserrat,sans-serif;color:#111;text-align:right;max-width:9em}
+.nt-sf.sorpresa .nt-sf-t b::after{content:" ?";color:#FF4B2B}
+@media (prefers-reduced-motion:reduce){.nt-neve,.nt-banda-pacco svg .nt-fiocco,.nt-carta.entra,.nt-apri .nt-pacco svg{animation:none!important}}

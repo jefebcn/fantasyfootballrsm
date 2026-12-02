@@ -40,3 +40,4 @@ export { shop } from './shop.js';
 export { coppa } from './coppa.js';
 export { pronostici } from './pronostici.js';
 export { settimana } from './settimana.js';
+export { futsalNatale } from './natale.js';

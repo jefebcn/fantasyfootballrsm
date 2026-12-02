@@ -12,12 +12,18 @@
  *
  * Fino al 21/12 la pagina non dice niente del gioco («Sfida a sorpresa»).
  * Chi amministra l'app può rivedere le partite record dalla classifica.
+ *
+ * Dal tasto Gioca il campo va a tutto schermo (pt.pieno), senza testata né
+ * menu, e ci resta anche a partita finita per rigiocare subito; «Torna alla
+ * classifica» lo rimette nella pagina (Alex, 02/12 sera). Le vibrazioni
+ * passano da src/nativo.js: nell'app iPhone vibra anche l'iPhone.
  */
 import * as S from '../state.js';
 import * as remote from '../backend.js';
 import { esc, sec, dateIt, timeIt } from '../ui.js';
 import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
 import * as P from '../palleggi.js';
+import { vibra } from '../nativo.js';
 import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, effettoRegalo, effettoRecord, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
 
 export { cardRecord };
@@ -27,6 +33,8 @@ const ora = () => S.now().getTime();
 const chiusa = () => ora() >= Date.parse(PALLEGGI.chiude);
 const PREMIO = SFIDE[3].premio;
 const CONTO_MS = 2400;
+/** Tutto schermo: la pagina sotto non scorre. */
+const bloccaPagina = (si) => document.documentElement.classList.toggle('pl-pieno', si);
 
 let st = { per: null, caricato: false, errore: null, classifica: [] };
 let caricando = false;
@@ -81,7 +89,7 @@ function avviaCiclo(ctx) {
   const passo = () => {
     ciclo = 0;
     const cv = document.getElementById('pl-campo');
-    if (!cv) { musicaStop(0.3); return; }            // si è cambiata pagina
+    if (!cv) { musicaStop(0.3); pt.pieno = false; bloccaPagina(false); return; }   // si è cambiata pagina
     const now = performance.now();
     // il via: niente render (rifarebbe il campo proprio al primo fotogramma), solo Tito cambia posa
     if (pt.fase === 'conto' && now - pt.contoDa >= CONTO_MS) { pt.fase = 'gioco'; pt.start = pt.contoDa + CONTO_MS; posa('ginocchio'); }
@@ -109,20 +117,20 @@ function avviaCiclo(ctx) {
 
 async function via(ctx) {
   if (!['pronto', 'fine', 'errore', 'rivisto'].includes(pt.fase)) return;
-  pt = { fase: 'attesa' };
+  pt = { fase: 'attesa', pieno: true };
   musicaVia();   // subito, dentro il tocco sul tasto: dopo l'attesa il telefono non la farebbe partire
   ctx.render();
   try {
     const v = await remote.palleggiVia();
     if (!v) throw new Error('Il via non è arrivato, riprova');
     const s = P.nuova(Number(v.seme));
-    pt = { fase: 'conto', id: v.id, s, v: s, regaliVisti: 0, tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0, recordDetto: false };
+    pt = { fase: 'conto', pieno: true, id: v.id, s, v: s, regaliVisti: 0, tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0, recordDetto: false };
     suono('livello');
   } catch (e) {
     pt = { fase: 'pronto' }; musicaStop(0.3); ctx.toast(e.message);
   }
   ctx.render();
-  // il campo tutto sullo schermo prima del via
+  // sotto il tutto schermo la pagina si mette sul campo: a partita finita lo si ritrova lì
   if (pt.fase === 'conto') document.getElementById('pl-gioco')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
@@ -165,6 +173,7 @@ function guarda(now, t) {
 
 async function finePartita(ctx) {
   suono('fischio');
+  vibra('errore');
   musicaStop();
   fx.scossa = { at: performance.now(), forza: 6 };
   pt.fase = 'invio'; ctx.render();
@@ -188,7 +197,7 @@ async function rivedi(ctx, id, nome) {
     const r = await remote.palleggiTocchi(id);
     if (!r?.tocchi) throw new Error('Tocchi non trovati');
     const s = P.nuova(Number(r.seme));
-    pt = { fase: 'rivedi', s, v: s, regaliVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
+    pt = { fase: 'rivedi', pieno: true, s, v: s, regaliVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
     ctx.render();
     document.getElementById('pl-gioco')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   } catch (e) { ctx.toast(e.message); }
@@ -216,18 +225,19 @@ async function condividi(ctx) {
 
 function sovrapposto() {
   const r = mio();
+  const esci = pt.pieno ? '<button class="pl-cond" type="button" data-esci>Torna alla classifica</button>' : '';
   const tasto = (t) => (chiusa() ? '<p class="pl-nota">La sfida è chiusa.</p>' : `<button class="pl-via" type="button" data-via>${t}</button>`);
   switch (pt.fase) {
     case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo mentre scende, sotto la linea. Prendilo di lato per mandarlo sui regali 🎁 (+${P.REGALO}). Occhio al vento!</span>${r ? `<span class="pl-rec">Il tuo record: ${puntiTesto(r.record)}</span>` : ''}${tasto('Gioca')}</div>`;
     case 'attesa': return '<div class="pl-sopra"><span>Si parte…</span></div>';
     case 'invio': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>${dettaglio(pt.v)} · controllo la partita…</span></div>`;
-    case 'errore': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>Non sono riuscito a mandarla: ${esc(pt.errore || '')}</span><button class="pl-via" type="button" data-reinvia>Riprova a mandarla</button></div>`;
+    case 'errore': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>Non sono riuscito a mandarla: ${esc(pt.errore || '')}</span><button class="pl-via" type="button" data-reinvia>Riprova a mandarla</button>${esci}</div>`;
     case 'fine': {
       const e = pt.esito || {};
-      if (e.stato !== 'valida') return `<div class="pl-sopra"><b>Partita non valida</b><span>${esc(e.motivo || '')}</span>${tasto('Rigioca')}</div>`;
+      if (e.stato !== 'valida') return `<div class="pl-sopra"><b>Partita non valida</b><span>${esc(e.motivo || '')}</span>${tasto('Rigioca')}${esci}</div>`;
       const nuovo = e.palleggi > (pt.prima || 0) && e.palleggi > 0;
       return `<div class="pl-sopra${nuovo ? ' festa' : ''}"><small>${nuovo ? 'Nuovo record!' : `Record: ${r?.record ?? 0}`}</small><b>${puntiTesto(e.palleggi)}</b><span>${dettaglio(pt.v)}</span>
-        ${tasto('Rigioca')}${r ? '<button class="pl-cond" type="button" data-condividi>Condividi il record</button>' : ''}</div>`;
+        ${tasto('Rigioca')}${r ? '<button class="pl-cond" type="button" data-condividi>Condividi il record</button>' : ''}${esci}</div>`;
     }
     case 'rivisto': return `<div class="pl-sopra"><b>${esc(pt.chi || '')}: ${P.punti(pt.v)}</b><span>Rivista dai tocchi salvati (record in classifica: ${pt.quanti ?? '–'}).</span><button class="pl-via" type="button" data-chiudi-rivedi>Chiudi</button></div>`;
     default: return '';
@@ -276,10 +286,11 @@ export const futsalPalleggi = {
         <a class="a-btn sec" href="#/futsal/natale">Le sfide di Natale</a></main>`;
     }
     const gioco = io && st.caricato && !st.errore;
+    const pieno = gioco && pt.pieno && pt.fase !== 'pronto';
     const record = pt.v && P.punti(pt.v) > (pt.prima || 0) && P.punti(pt.v) > 0;
     const tito = { gioco: 'ginocchio', rivedi: 'ginocchio', invio: record ? 'esulta' : 'deluso', errore: 'deluso', rivisto: 'esulta',
       fine: pt.esito?.stato === 'valida' && record ? 'esulta' : 'deluso' }[pt.fase] || 'pronto';
-    return `<main class="a-body fs natale palleggi">
+    return `<main class="a-body fs natale palleggi${pieno ? ' pieno' : ''}">
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 4 di 4 · Minigioco</small>
         <h1>Palleggi con Tito</h1>
@@ -290,7 +301,8 @@ export const futsalPalleggi = {
       ${!io ? '<div class="a-card nt-card"><p style="margin:0 0 10px">Per giocare serve un account, gratis.</p><a class="a-btn" href="#/login">Entra</a></div>' : ''}
       ${io && st.errore ? `<div class="a-card nt-card"><p class="small" style="margin:0">Non riesco a caricare la sfida: ${esc(st.errore)}</p><button class="a-btn sec" type="button" data-riprova style="margin-top:10px">Riprova</button></div>` : ''}
       ${io && !st.caricato ? '<div class="a-card nt-card"><p class="small muted" style="margin:0">Carico la sfida…</p></div>' : ''}
-      ${gioco ? `<div class="pl-gioco" id="pl-gioco">
+      ${gioco ? `<div class="pl-fondo" aria-hidden="true"><span class="pl-gira">Meglio col telefono in verticale</span></div>
+      <div class="pl-gioco" id="pl-gioco">
         <canvas id="pl-campo" class="pl-campo" aria-label="Il campo: tocca il pallone"></canvas>
         <img class="pl-tito" src="./media/tito/palleggi/${tito}.webp" alt="" width="132" height="152" decoding="async">
         <button class="pl-audio" type="button" data-audio aria-label="${muto ? 'Accendi i suoni' : 'Spegni i suoni'}">${muto ? '🔇' : '🔊'}</button>
@@ -303,6 +315,7 @@ export const futsalPalleggi = {
   },
   mount(root, ctx) {
     carica(ctx);
+    bloccaPagina(!!root.querySelector('.palleggi.pieno'));
     root.querySelector('[data-riprova]')?.addEventListener('click', () => carica(ctx, true));
     const cv = root.querySelector('#pl-campo');
     if (cv) {
@@ -320,6 +333,7 @@ export const futsalPalleggi = {
       e.currentTarget.textContent = zitto ? '🔇' : '🔊';
       e.currentTarget.setAttribute('aria-label', zitto ? 'Accendi i suoni' : 'Spegni i suoni');
     });
+    root.querySelector('[data-esci]')?.addEventListener('click', () => { pt.pieno = false; ctx.render(); });
     root.querySelector('[data-chiudi-rivedi]')?.addEventListener('click', () => { pt = { fase: 'pronto' }; ctx.render(); });
     root.querySelectorAll('[data-rivedi]').forEach((b) => b.addEventListener('click', () => rivedi(ctx, Number(b.dataset.rivedi), b.dataset.chi)));
     // la classifica dal vivo: ogni 30 secondi, finché si resta sulla pagina e non si gioca
@@ -332,6 +346,6 @@ export const futsalPalleggi = {
 };
 
 /** Per le prove: si riparte da zero. */
-export function azzera() { st = { per: null, caricato: false, errore: null, classifica: [] }; pt = { fase: 'pronto' }; caricando = false; azzeraEffetti(); }
+export function azzera() { st = { per: null, caricato: false, errore: null, classifica: [] }; pt = { fase: 'pronto' }; caricando = false; azzeraEffetti(); bloccaPagina(false); }
 /** Per le prove: la partita come la vede il gioco. */
 export const statoPartita = () => pt;

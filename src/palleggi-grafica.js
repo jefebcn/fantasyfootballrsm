@@ -12,6 +12,7 @@
  * (shadowBlur): sui telefoni lenti fanno perdere fotogrammi.
  */
 import * as P from './palleggi.js';
+import { vibra } from './nativo.js';   // nell'app iPhone vibra l'iPhone, altrove dove il browser la sa fare
 
 export const NOTTE = '#111111', CARTA = '#F2F0E9', ROSSO = '#FF4B2B', ORO = '#E8B931';
 const VERDE = '#3DDC84', AZZURRO = '#4FA3FF';
@@ -384,7 +385,7 @@ export function effettiTocco(s, now, conSuoni = true) {
   for (let i = 0; i < 9; i++) fx.particelle.push({ x: s.x0, y: s.y0 - P.RAGGIO * 0.6, vx: (Math.random() - 0.5) * 70, vy: Math.random() * 40 - 10, r: 1.5 + Math.random() * 2.2, c: i % 3 ? '#fff' : ORO, at: now });
   if (!conSuoni) return;
   suono('toc', n);
-  try { navigator.vibrate?.(12); } catch { /* niente vibrazione */ }
+  vibra('leggera');
   if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
   else if (n === P.VENTO_DA) { fx.scritte.push({ testo: 'ARRIVA IL VENTO!', c: AZZURRO, at: now }); suono('livello'); }
   else if (n % 5 === 0) { fx.scritte.push({ testo: `LIVELLO ${n / 5 + 1}`, c: '#fff', at: now }); suono('livello'); }
@@ -394,7 +395,7 @@ export function effettiTocco(s, now, conSuoni = true) {
 export function effettoRegalo(x, y, now, conSuoni = true) {
   for (let i = 0; i < 16; i++) fx.particelle.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 90 - 20, r: 2 + Math.random() * 2.5, c: i % 2 ? ORO : ROSSO, at: now });
   fx.scritte.push({ testo: `+${P.REGALO} 🎁`, c: ORO, grande: true, at: now });
-  if (conSuoni) { suono('regalo'); try { navigator.vibrate?.([10, 40, 10]); } catch { /* niente */ } }
+  if (conSuoni) { suono('regalo'); vibra('media'); }
 }
 
 /** Il record superato durante la partita. */

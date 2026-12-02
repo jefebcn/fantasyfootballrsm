@@ -649,6 +649,27 @@ export async function respingiAdesione(id) {
 export async function ritiraAdesione(id) {
   return must(await sb.from('adesioni_giocatori').update({ ritirato_at: new Date().toISOString() }).eq('id', id));
 }
+/**
+ * Il personaggio nel profilo (084). mieiPersonaggi: le richieste del proprio
+ * account, null se la 084 non c'e' ancora (il profilo allora tace).
+ * collegaPersonaggio: { ok, id } o { ok: false, motivo }.
+ */
+export async function mieiPersonaggi() {
+  const { data, error } = await sb.rpc('miei_personaggi');
+  if (error) return null;
+  return data || [];
+}
+const nonAncora = (m) => (/function|schema cache|does not exist/i.test(m) ? 'Non è ancora attivo: riprova fra qualche giorno' : m);
+export async function collegaPersonaggio(codice) {
+  const { data, error } = await sb.rpc('collega_personaggio', { p_codice: codice });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
+export async function ritiraPersonaggio(id) {
+  const { data, error } = await sb.rpc('ritira_personaggio', { p_id: id });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
 /** Il registro dei passaggi, con le impronte (044). Solo chi amministra. */
 export async function caricaRegistro() {
   const { data, error } = await sb.from('consensi_registro').select('id, adesione_id, evento, chi, quando, impronta_prec, impronta, dati').order('id', { ascending: true }).limit(5000);

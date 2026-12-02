@@ -1,5 +1,6 @@
 import * as S from '../state.js';
 import { ORIGINI } from '../origine.js';
+import { PERSONAGGI_ATTIVI } from '../config.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
 
@@ -752,6 +753,8 @@ function resto(adesioni, stato, ordine) {
       <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
       <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(S.nomeVero(legato).lastName)} ${esc(S.nomeVero(legato).firstName)}` : ''}</span>
       ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
+      ${st === 'ritirato' && /^Personaggio/.test(a.nota || '') && PERSONAGGI_ATTIVI[a.player_id]
+    ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da PERSONAGGI_ATTIVI (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : ''}
       ${scegli}
       <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
     </div>`;

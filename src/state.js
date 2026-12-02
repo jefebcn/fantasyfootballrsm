@@ -1217,6 +1217,10 @@ export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione:
 export const VERSIONE_PERSONAGGIO = 'p1 · 01/12/2026';
 export const inviaPersonaggio = (dati) => remote.inviaPersonaggio({ ...dati, versione: VERSIONE_PERSONAGGIO });
 export const nuovoCodice = () => remote.nuovoCodice();
+// il personaggio nel profilo (084): solo con l'accesso fatto
+export const mieiPersonaggi = async () => (remote.isConfigured() && currentUser() ? remote.mieiPersonaggi() : null);
+export const collegaPersonaggio = (codice) => remote.collegaPersonaggio(codice);
+export const ritiraPersonaggio = (id) => remote.ritiraPersonaggio(id);
 export const caricaAdesioni = () => remote.caricaAdesioni();
 export const segnaAdesioneLetta = (id) => remote.segnaAdesioneLetta(id);
 export async function verificaAdesione(a, come, playerId, file) {
@@ -1237,7 +1241,8 @@ export async function ritiraAdesione(a) {
   await remote.ritiraAdesione(a.id);
   if (a.player_id) {
     aderenti.delete(a.player_id);
-    if (a.scelta === 'aderisco' && !esclusi.includes(a.player_id)) await escludiGiocatore(a.player_id, `ritiro #${a.id}`);
+    // chi ritira il personaggio (082) torna all'avatar di sempre, non diventa «Giocatore»
+    if (a.scelta === 'aderisco' && !/^Personaggio/.test(a.nota || '') && !esclusi.includes(a.player_id)) await escludiGiocatore(a.player_id, `ritiro #${a.id}`);
   }
   notify();
 }

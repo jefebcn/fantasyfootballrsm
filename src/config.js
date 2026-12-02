@@ -142,19 +142,29 @@ export const PERSONAGGI_ATTIVI = {
   domagnano_14: 'giocatori/domagnano_14.webp', // Mattia Fusco (FT-9WTE, 02/12)
   sangiovanni_8: 'giocatori/sangiovanni_8.webp', // Simone Osmani (FT-ZLCR, 02/12)
 };
+/** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
+export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];
 /**
  * Gli esempi da far vedere (banner in Home e pagina #/personaggio): ogni
  * personaggio LIVE ci entra da solo (Alex, 02/12: «quando viene aggiunto un
- * personaggio aggiungilo anche nella lista»), dopo quelli col nome e prima
- * dei disegni senza nome. Meglio scriverlo anche in PERSONAGGI_ESEMPI con id,
- * nome e numero di maglia: se manca, esce col cognome del listone.
+ * personaggio aggiungilo anche nella lista»). Ordine (Alex, 02/12): primo
+ * l'ultimo aggiunto (l'ultima riga di PERSONAGGI_ATTIVI), poi quelli di
+ * PERSONAGGI_IN_TESTA, poi gli altri col nome, in fondo i disegni senza nome.
+ * Meglio scriverlo anche in PERSONAGGI_ESEMPI con id, nome e numero di maglia:
+ * se manca, esce col cognome del listone. `stretto`: i file di giocatori/ sono
+ * scontornati a filo del disegno e nel riquadro vanno staccati dai bordi.
  */
 export function esempiPersonaggi(cognome = () => '') {
   const gia = new Set(PERSONAGGI_ESEMPI.map((e) => e.id).filter(Boolean));
   const nuovi = Object.entries(PERSONAGGI_ATTIVI).filter(([id]) => !gia.has(id))
     .map(([id, file]) => ({ id, file, nome: cognome(id) || undefined }));
-  const conNome = PERSONAGGI_ESEMPI.filter((e) => e.nome);
-  return [...conNome, ...nuovi, ...PERSONAGGI_ESEMPI.filter((e) => !e.nome)];
+  const conNome = [...PERSONAGGI_ESEMPI.filter((e) => e.nome), ...nuovi];
+  const ultimo = Object.keys(PERSONAGGI_ATTIVI).at(-1);
+  const testa = [ultimo, ...PERSONAGGI_IN_TESTA.filter((id) => id !== ultimo)]
+    .map((id) => conNome.find((e) => e.id === id)).filter(Boolean);
+  const resto = conNome.filter((e) => !testa.includes(e));
+  return [...testa, ...resto, ...PERSONAGGI_ESEMPI.filter((e) => !e.nome)]
+    .map((e) => ({ ...e, stretto: e.file.startsWith('giocatori/') }));
 }
 
 /**

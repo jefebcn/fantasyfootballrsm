@@ -430,11 +430,8 @@ a.nt-sf .nt-sf-t b::after{content:" ›";color:#FF4B2B}
    volte la larghezza, con sopra i messaggi e Tito in un angolo. */
 .palleggi .pl-gioco{position:relative;width:100%;max-width:min(420px,calc((100dvh - 190px) / 1.76));margin:0 auto 14px;aspect-ratio:100/176;background:#111;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .palleggi .pl-campo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-.palleggi .pl-tito{position:absolute;right:2%;bottom:1.5%;width:30%;height:auto;pointer-events:none;transform-origin:50% 100%}
-.palleggi .pl-tito.salta{animation:pl-salta .28s ease-out}
-@keyframes pl-salta{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-7%) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+.palleggi .pl-tito{position:absolute;right:2%;bottom:1.5%;width:30%;height:auto;pointer-events:none;transform-origin:50% 100%;will-change:transform}
 .palleggi .pl-audio{position:absolute;top:8%;right:8px;z-index:2;appearance:none;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:16px;line-height:1;width:34px;height:34px;border-radius:50%;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.palleggi .pl-tito.salta{animation:none}}
 .palleggi .pl-sopra{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#F2F0E9;background:rgba(17,17,17,.82);padding:16px 14px;border:2px solid #FF4B2B}
 .palleggi .pl-sopra b{font:600 34px/1 Teko,sans-serif;text-transform:uppercase;color:#fff}
 .palleggi .pl-sopra small{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8B931}

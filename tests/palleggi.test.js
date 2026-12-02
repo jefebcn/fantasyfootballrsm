@@ -83,3 +83,11 @@ test('il pallone resta nel campo', () => {
     assert.ok(p.y <= P.A, `y=${p.y}`);
   }
 });
+
+test('la pagina e la grafica si caricano (ogni import esiste)', async () => {
+  const V = await import('../src/views/palleggi.js');
+  const G = await import('../src/palleggi-grafica.js');
+  assert.equal(typeof V.futsalPalleggi.render, 'function');
+  assert.equal(typeof G.disegna, 'function');
+  assert.equal(G.CAMPO > 0, true);
+});

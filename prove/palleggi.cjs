@@ -92,7 +92,8 @@ const OUT = process.env.USCITA || '/tmp';
   await p.click('[data-via]');
   await w(400);
   await p.screenshot({ path: `${OUT}/palleggi-conto.png` });
-  const fatti = await gioca(6);
+  // una schermata a metà partita, mentre il giocatore automatico tocca
+  const [fatti] = await Promise.all([gioca(6), w(6500).then(() => p.screenshot({ path: `${OUT}/palleggi-gioco.png` }))]);
   vero(fatti === 6, `il giocatore automatico ha fatto ${fatti} palleggi invece di 6`);
   await w(1500);
   let righe = (await db()).natale_palleggi;

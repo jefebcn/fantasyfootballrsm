@@ -119,6 +119,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'domagnano_23', file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
   { id: 'academy_5', file: 'giocatori/academy_5.webp', nome: 'Ciacci', numero: 26 },
   { id: 'cosmos_13', file: 'giocatori/cosmos_13.webp', nome: 'Lisi', numero: 7 },
+  { id: 'domagnano_5', file: 'giocatori/domagnano_5.webp', nome: 'Perazzini', numero: 27 },
+  { id: 'trefiori_24', file: 'giocatori/trefiori_24.webp', nome: 'Prandelli', numero: 9 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -133,6 +135,8 @@ export const PERSONAGGI_ATTIVI = {
   domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
   academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
   cosmos_13: 'giocatori/cosmos_13.webp', // Davide Lisi (FT-X2HC, 02/12)
+  domagnano_5: 'giocatori/domagnano_5.webp', // Diego Perazzini (FT-ET7M, 02/12)
+  trefiori_24: 'giocatori/trefiori_24.webp', // Matteo Prandelli (FT-5ZY4, 02/12)
 };
 /**
  * Gli esempi da far vedere (banner in Home e pagina #/personaggio): ogni

@@ -276,7 +276,7 @@ export function htmlStoria(storia, modello = modelloPer(storia), radice = '../..
   const risultato = `<div class="ris">${tondo(storia.casa)}<b>${gc}<i>–</i>${go}</b>${tondo(storia.ospite)}</div>`;
   const chips = fatti.map((x) => `<div class="fatto"><b>${esc(x.valore)}</b><span>${esc(x.testo)}</span></div>`).join('');
   const testa = `<div class="testa"><img src="${radice}/media/logo-mask.png" alt=""><span>Fantatitano</span><em>${storia.g}ª giornata</em></div>`;
-  const piede = `<div class="piede">Il fantacalcio del Campionato Sammarinese · <b>link in bio</b></div>`;
+  const piede = `<div class="piede">Il fantacalcio del campionato del Titano · <b>link in bio</b></div>`;
   const giocatore = (cls) => `<canvas class="gioc ${cls}" data-src="${radice}/social/gol/giocatori/${posaPer(storia)}.png" data-colore="${storia.squadra.color}"></canvas>`;
   const ruolo = storia.ruolo ? ` · ${{ P: 'portiere', D: 'difensore', C: 'centrocampista', A: 'attaccante' }[storia.ruolo]}` : '';
   let corpo, figura = '';

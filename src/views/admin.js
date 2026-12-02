@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { ORIGINI } from '../origine.js';
 import { PERSONAGGI_ATTIVI } from '../config.js';
+import { suggerisciEmail } from '../email-refusi.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
 
@@ -855,6 +856,7 @@ function daConfermare(list) {
       <div class="riga"><span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || '')}</span></span>
         <span class="tag"><i class="sos">da confermare</i></span></div>
       <div class="dati"><span>iscritto ${quando(u.iscritto)}</span><span>ultima mail ${quando(u.mail_inviata)}</span></div>
+      ${suggerisciEmail(u.email) ? `<p class="small refuso-mail">E-mail scritta male? Forse <b>${esc(suggerisciEmail(u.email))}</b>: a questo indirizzo non arriva niente. «Conferma io» lo fa entrare lo stesso, con l'e-mail come l'ha scritta.</p>` : ''}
       <div class="azioni"><button class="chip" data-conferma="${esc(u.id)}" data-mail="${esc(u.email || '')}">Conferma io</button></div>
     </div>`).join('')}</div>
     <p class="small muted">«Conferma io» attiva l'account senza la mail di conferma e gli scrive che può entrare con la sua e-mail e la sua password, senza crearne un altro.</p>

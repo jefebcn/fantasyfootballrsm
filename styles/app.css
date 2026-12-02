@@ -2096,6 +2096,11 @@ button,a{-webkit-tap-highlight-color:transparent}
   background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .auth2 .avviso.err{background:rgba(206,59,59,.35)}
 .auth2 .avviso .ic{flex:none;margin-top:1px}
+.auth2 .avviso.refuso{background:rgba(217,154,0,.32)}
+.auth2 .avviso.refuso .scelte{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.auth2 .avviso.refuso button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;
+  padding:6px 13px;font:700 12.5px var(--font-body);cursor:pointer}
+.auth2 .avviso.refuso button[data-refuso="si"]{background:#fff;color:#111;border-color:#fff}
 
 /* Il pannello «controlla la posta» eredita il fondo scuro. */
 .auth2 .auth-sent{display:block;font:800 17px var(--font-display);color:#fff;margin-bottom:4px}
@@ -3908,3 +3913,6 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .mcard .score.live small{display:flex;align-items:center;font:700 11px var(--font-body);letter-spacing:.02em;color:var(--text-muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .pill.live{box-shadow:0 0 0 2px #E5322D,0 2px 6px rgba(0,0,0,.2)}
 .l-sub .live-dot{margin-right:6px}
+
+/* Console › Da confermare: l'indirizzo che sembra scritto male. */
+.adm-u .refuso-mail{margin:6px 0 0;color:var(--c-oro-500,#D99A00)}

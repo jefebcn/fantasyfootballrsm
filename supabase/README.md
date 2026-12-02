@@ -493,7 +493,7 @@ Letto da `/auth/v1/settings` e dalle API REST del progetto:
 | Tabelle dello schema | 11 su 11 presenti | niente |
 | Accesso con e-mail | attivo | niente |
 | Nuove registrazioni | aperte | niente |
-| **Conferma e-mail** | **accesa** (`mailer_autoconfirm: false`) | spegnerla, vedi §1 |
+| Conferma e-mail | **spenta** dal 02/12/2026 (`mailer_autoconfirm: true`): troppe conferme a mano dalla console, 60 da ottobre | niente; all'iscrizione l'app chiede «Intendevi …?» sugli indirizzi scritti male (`src/email-refusi.js`) |
 | **Google** | **spento** | configurarlo, vedi §3 |
 | **Apple** | **spento** | configurarlo, vedi §3 — voluto, serve l'Apple Developer Program (99 $/anno) |
 | Indirizzi di ritorno | non leggibili via API | verificarli a mano, vedi §2 |
@@ -518,7 +518,7 @@ I pulsanti social compaiono solo se il provider è attivo sul progetto.
 ### 1. Password — consigliata per il pilota
 **Authentication → Sign In / Providers → Email**
 - *Enable Email provider*: acceso
-- **"Confirm email": SPENTO**
+- **"Confirm email": SPENTO** (fatto il 02/12/2026; nel pannello nuovo sta nel riquadro «User Signups» in cima alla pagina dei provider, non dentro «Email»)
 
 Con la conferma spenta, chi crea l'account entra subito, senza ricevere nessuna e-mail.
 È la strada che evita ogni problema di recapito. Per una lega chiusa va bene: per entrare

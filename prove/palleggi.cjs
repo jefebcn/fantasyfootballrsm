@@ -99,9 +99,17 @@ const OUT = process.env.USCITA || '/tmp';
       requestAnimationFrame(passo);
     });
   }, quanti);
+  await p.evaluate(() => { window.__vibra = []; navigator.vibrate = (q) => { window.__vibra.push(q); return true; }; });
   await p.click('[data-via]');
   await w(400);
   await p.screenshot({ path: `${OUT}/palleggi-conto.png` });
+  // dal tasto Gioca il campo è a tutto schermo: niente testata né menu sopra, la pagina non scorre
+  const pieno = await p.evaluate(() => {
+    const r = document.getElementById('pl-gioco').getBoundingClientRect();
+    const sotto = document.elementFromPoint(innerWidth / 2, innerHeight - 5);
+    return { area: (r.width * r.height) / (innerWidth * innerHeight), top: r.top, blocca: document.documentElement.classList.contains('pl-pieno'), sotto: !!sotto?.closest('.pl-gioco, .pl-fondo') };
+  });
+  vero(pieno.area > 0.85 && pieno.top >= 0 && pieno.blocca && pieno.sotto, `a tutto schermo: ${JSON.stringify(pieno)}`);
   // una schermata a metà partita, mentre il giocatore automatico tocca
   let musicaInGioco = null;
   const [fatti] = await Promise.all([gioca(6), w(6500).then(async () => { await p.screenshot({ path: `${OUT}/palleggi-gioco.png` }); musicaInGioco = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica()); })]);
@@ -117,7 +125,15 @@ const OUT = process.env.USCITA || '/tmp';
   const musicaDopo = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica());
   vero(!musicaDopo.suona, 'a partita finita la musica suona ancora');
   vero(!!(await p.$('[data-condividi]')), 'manca «Condividi il record»');
+  const vibrazioni = await p.evaluate(() => window.__vibra);
+  // una leggera a ogni palleggio, una per regalo, e la caduta
+  vero(vibrazioni.filter((q) => q === 12).length === 6 && JSON.stringify(vibrazioni.at(-1)) === '[40,50,40]', `vibrazioni: ${JSON.stringify(vibrazioni)}`);
   await p.screenshot({ path: `${OUT}/palleggi-fine.png` });
+  // a partita finita resta a tutto schermo (si rigioca subito); «Torna alla classifica» lo rimette nella pagina
+  vero(!!(await p.$('.palleggi.pieno')), 'a partita finita il tutto schermo si chiude da solo');
+  await p.click('[data-esci]'); await w(300);
+  vero(!(await p.$('.palleggi.pieno')) && !(await p.evaluate(() => document.documentElement.classList.contains('pl-pieno'))), '«Torna alla classifica» non chiude il tutto schermo');
+  vero(/Nuovo record/i.test(await testo()), 'tornati nella pagina il risultato non si vede più');
   const cl = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));
   vero(cl.length === 1 && /Alex/.test(cl[0]) && new RegExp(`${punti1}\\s*$`).test(cl[0]), `classifica dopo la prima partita: ${cl}`);
 

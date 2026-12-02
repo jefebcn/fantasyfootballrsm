@@ -429,6 +429,16 @@ a.nt-sf .nt-sf-t b::after{content:" ›";color:#FF4B2B}
 /* Palleggi con Tito (sfida di Natale 4, 087): il campo è un canvas alto 1,6
    volte la larghezza, con sopra i messaggi e Tito in un angolo. */
 .palleggi .pl-gioco{position:relative;width:100%;max-width:min(420px,calc((100dvh - 190px) / 1.76));margin:0 auto 14px;aspect-ratio:100/176;background:#111;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* tutto schermo dal tasto Gioca: il campo in verticale, appoggiato in basso sopra la barra di casa e sotto la
+   tacca; sui telefoni lunghi lo spazio in più è cielo, in alto;
+   in orizzontale resta in verticale, più piccolo, con un invito a girare il telefono */
+html.pl-pieno,html.pl-pieno body{overflow:hidden;overscroll-behavior:none}
+html.pl-pieno .toast{z-index:1002}
+.palleggi .pl-fondo{display:none}
+.palleggi.pieno .pl-fondo{display:block;position:fixed;inset:0;z-index:1000;background:linear-gradient(to top,#111 env(safe-area-inset-bottom,0px),#07072A 0);touch-action:none}
+.palleggi.pieno .pl-gioco{--pl-w:min(100vw,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) / 1.76));position:fixed;z-index:1001;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);width:var(--pl-w);height:calc(var(--pl-w) * 1.76);max-width:none;margin:0 auto;touch-action:none}
+.palleggi .pl-gira{display:none}
+@media (orientation:landscape) and (max-height:540px){.palleggi.pieno .pl-gira{display:block;position:absolute;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:28vw;font:600 12px/1.35 Montserrat,sans-serif;color:#D9D5C8}}
 .palleggi .pl-campo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .palleggi .pl-tito{position:absolute;right:2%;bottom:1.5%;width:30%;height:auto;pointer-events:none;transform-origin:50% 100%;will-change:transform}
 .palleggi .pl-audio{position:absolute;top:8%;right:8px;z-index:2;appearance:none;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:16px;line-height:1;width:34px;height:34px;border-radius:50%;cursor:pointer}

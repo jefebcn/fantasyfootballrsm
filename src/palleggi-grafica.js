@@ -12,6 +12,8 @@
  * (shadowBlur): sui telefoni lenti fanno perdere fotogrammi.
  */
 import * as P from './palleggi.js';
+import { vibra } from './nativo.js';
+import { luna, scena, scenaViva } from './palleggi-scena.js';   // nell'app iPhone vibra l'iPhone, altrove dove il browser la sa fare
 
 export const NOTTE = '#111111', CARTA = '#F2F0E9', ROSSO = '#FF4B2B', ORO = '#E8B931';
 const VERDE = '#3DDC84', AZZURRO = '#4FA3FF';
@@ -21,7 +23,7 @@ const LUCI = [ROSSO, ORO, VERDE, AZZURRO, '#fff'];
 
 /** Gli effetti: solo grafica, il motore non li vede. */
 export const fx = { particelle: [], scritte: [], anelli: [], schiaccia: 0, scossa: { at: 0, forza: 0 }, scia: [] };
-export const effettiVivi = (now) => fx.anelli.length > 0 || fx.particelle.length > 0 || fx.scritte.length > 0 || now - fx.scossa.at < 400;
+export const effettiVivi = (now) => fx.anelli.length > 0 || fx.particelle.length > 0 || fx.scritte.length > 0 || now - fx.scossa.at < 400 || scenaViva(now);
 export function azzeraEffetti() { fx.particelle.length = 0; fx.scritte.length = 0; fx.anelli.length = 0; fx.scia.length = 0; }
 
 /* ---------------------------------------------------------------- il fondo */
@@ -45,6 +47,7 @@ function fondoPronto(w, h, dpr, terra) {
   const g = cx.createLinearGradient(0, 0, 0, terra);
   g.addColorStop(0, '#07072A'); g.addColorStop(0.55, '#14125A'); g.addColorStop(1, '#3A1590');
   cx.fillStyle = g; cx.fillRect(0, 0, w, terra);
+  luna(cx, w);   // dietro al Titano
   if (foto) {
     const lw = w * 1.75, lh = lw * (foto.naturalHeight / foto.naturalWidth);
     cx.drawImage(foto, (w - lw) / 2, terra - lh + 2, lw, lh);
@@ -197,6 +200,7 @@ export function disegna(cv, now, pt, contoMs) {
   cx.setTransform(dpr, 0, 0, dpr, dpr * ox, dpr * oy);
   const vista = pt.v || pt.s;
   luciENeve(cx, w, h, terra, now, pt.s && pt.fase !== 'pronto' ? pt.s.ax : 0);
+  scena(cx, w, h, terra, now);   // slitta e scenette: dietro a regalo e pallone
   if (pt.s && pt.fase !== 'pronto' && pt.fase !== 'attesa') {
     linea(cx, w, sy(P.TETTO));
     regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now);
@@ -384,7 +388,7 @@ export function effettiTocco(s, now, conSuoni = true) {
   for (let i = 0; i < 9; i++) fx.particelle.push({ x: s.x0, y: s.y0 - P.RAGGIO * 0.6, vx: (Math.random() - 0.5) * 70, vy: Math.random() * 40 - 10, r: 1.5 + Math.random() * 2.2, c: i % 3 ? '#fff' : ORO, at: now });
   if (!conSuoni) return;
   suono('toc', n);
-  try { navigator.vibrate?.(12); } catch { /* niente vibrazione */ }
+  vibra('leggera');
   if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
   else if (n === P.VENTO_DA) { fx.scritte.push({ testo: 'ARRIVA IL VENTO!', c: AZZURRO, at: now }); suono('livello'); }
   else if (n % 5 === 0) { fx.scritte.push({ testo: `LIVELLO ${n / 5 + 1}`, c: '#fff', at: now }); suono('livello'); }
@@ -394,7 +398,7 @@ export function effettiTocco(s, now, conSuoni = true) {
 export function effettoRegalo(x, y, now, conSuoni = true) {
   for (let i = 0; i < 16; i++) fx.particelle.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 90 - 20, r: 2 + Math.random() * 2.5, c: i % 2 ? ORO : ROSSO, at: now });
   fx.scritte.push({ testo: `+${P.REGALO} 🎁`, c: ORO, grande: true, at: now });
-  if (conSuoni) { suono('regalo'); try { navigator.vibrate?.([10, 40, 10]); } catch { /* niente */ } }
+  if (conSuoni) { suono('regalo'); vibra('media'); }
 }
 
 /** Il record superato durante la partita. */

@@ -11,6 +11,7 @@
  */
 import * as S from './state.js';
 import { esc, dateIt, timeIt } from './ui.js';
+import { futsalPerTutti } from './lancio-futsal.js';
 
 export const SFIDE = [
   { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08' },
@@ -25,7 +26,8 @@ export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
 const DAL = Date.parse('2026-12-02T11:00:00Z');
 const AL = Date.parse('2026-12-24T23:00:00Z');
 
-export const nataleInCorso = (ora = S.now().getTime()) => ora >= DAL && ora < AL;
+// solo dove il futsal di San Marino è aperto a tutti: non sul sito di Malta
+export const nataleInCorso = (ora = S.now().getTime()) => ora >= DAL && ora < AL && futsalPerTutti(ora);
 
 /** La riga sotto il titolo e il tasto, secondo il momento. */
 function stato(ora) {

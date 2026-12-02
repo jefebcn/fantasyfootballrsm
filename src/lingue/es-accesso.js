@@ -394,4 +394,7 @@ export const ACCESSO = {
   'Salvo…': 'Guardando…',
   'Fatto: d\'ora in poi entri con la nuova password': 'Listo: desde ahora entras con la nueva contraseña',
   'Password aggiornata': 'Contraseña actualizada',
+  'Intendevi <b>{email}</b>?': '¿Querías decir <b>{email}</b>?',
+  'Sì, correggi': 'Sí, corrígela',
+  'No, è giusta': 'No, está bien',
 };

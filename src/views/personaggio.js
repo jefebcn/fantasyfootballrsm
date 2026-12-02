@@ -47,7 +47,7 @@ function esempi() {
   // fino a tre stanno tutti in vista: al centro e senza puntini
   const pochi = PERSONAGGI_ESEMPI.length <= 3;
   return `<div class="pg-giro${pochi ? ' pochi' : ''}" id="pg-giro">
-      ${PERSONAGGI_ESEMPI.map((e) => `<figure class="pg-es"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="${esc(e.nome ? `Il personaggio di ${e.nome}` : 'Un personaggio di esempio')}" width="104" height="128" loading="lazy" decoding="async">${e.nome
+      ${PERSONAGGI_ESEMPI.map((e) => `<figure class="pg-es${e.stretto ? ' stretto' : ''}"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="${esc(e.nome ? `Il personaggio di ${e.nome}` : 'Un personaggio di esempio')}" width="104" height="128" loading="lazy" decoding="async">${e.nome
     ? `<figcaption>${esc(e.nome)}${e.numero ? ` <span>${esc(e.numero)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}
     </div>
     ${pochi ? '' : `<div class="pg-punti" aria-hidden="true">${PERSONAGGI_ESEMPI.map((_, i) => `<i${i < 3 ? ' class="on"' : ''}></i>`).join('')}</div>`}`;

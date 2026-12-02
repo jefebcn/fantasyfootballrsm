@@ -56,7 +56,11 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(riga && riga.scelta === 'aderisco' && riga.sponsor === true && riga.maggiorenne === false && riga.genitore === 'Anna Rossi'
     && riga.instagram === '@mariorossi' && riga.codice === codice && /^v1/.test(riga.versione || ''),
   `nel database: scelta, sponsor, genitore, Instagram, codice e versione (${JSON.stringify(riga && { s: riga.sponsor, m: riga.maggiorenne, ig: riga.instagram, v: riga.versione })})`);
-  await p.reload({ waitUntil: 'load' }); await w(900);
+  // si aspetta il codice, non un tempo fisso: su CI 900 ms dopo il ricarico a
+  // volte l'app non aveva ancora disegnato la pagina (KO su un commit che non
+  // toccava niente qui, ok sul precedente)
+  await p.reload({ waitUntil: 'load' });
+  await p.waitForFunction((c) => document.getElementById('ad-codice')?.textContent === c, codice, { timeout: 8000 }).catch(() => {});
   et((await p.evaluate(() => document.getElementById('ad-codice')?.textContent || '')) === codice, 'riaprendo la pagina il codice c\'è ancora');
 
   // --- LA CONSOLE: verificare

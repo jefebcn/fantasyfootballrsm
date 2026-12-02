@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { esc, icon } from '../ui.js';
 import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
+import { SQUADRE as SQUADRE_FUTSAL } from '../futsal.js';
 
 /**
  * «VUOI IL TUO PERSONAGGIO?» (Alex, 01/12). Aperta anche senza account: il
@@ -82,6 +83,8 @@ export const personaggio = {
     if (r?.codice) return fatto(r);
     codice = codice || S.nuovoCodice();
     const club = S.base.clubs.slice().sort((a, b) => a.name.localeCompare(b.name));
+    // il futsal ha le sue squadre: si scrive «Futsal» nel nome, cosi' in console si distinguono (Alex, 02/12)
+    const futsal = SQUADRE_FUTSAL.map((q) => q.nome).sort((a, b) => a.localeCompare(b));
     return `<main class="a-body">
       <div class="a-card testo pg-testa">
         ${esempi()}
@@ -93,7 +96,11 @@ export const personaggio = {
           <label class="lbl" for="pg-nome">Nome e cognome</label>
           <input class="field-input" id="pg-nome" maxlength="80" autocomplete="name" required>
           <label class="lbl" for="pg-squadra">Squadra</label>
-          <select class="field-input" id="pg-squadra"><option value="">Scegli la squadra</option>${club.map((c) => `<option>${esc(c.name)}</option>`).join('')}</select>
+          <select class="field-input" id="pg-squadra"><option value="">Scegli la squadra</option>
+            <optgroup label="Calcio a 11">${club.map((c) => `<option>${esc(c.name)}</option>`).join('')}</optgroup>
+            <optgroup label="Futsal">${futsal.map((n) => `<option>${esc(n)} Futsal</option>`).join('')}</optgroup>
+          </select>
+          <span class="small" id="pg-futsal" hidden><b>I personaggi del futsal arrivano la prossima settimana:</b> manda pure il modulo, ti disegniamo con la maglia della tua squadra di futsal.</span>
           <label class="lbl" for="pg-numero">Numero di maglia</label>
           <input class="field-input" id="pg-numero" inputmode="numeric" maxlength="2" autocomplete="off">
           <label class="lbl" for="pg-ig">Il tuo profilo Instagram</label>
@@ -144,6 +151,7 @@ export const personaggio = {
       const v = (sel) => f.querySelector(sel);
       const eta = v('input[name="pg-eta"]:checked')?.value;
       v('#pg-eta-nota').classList.toggle('pg-avviso', eta === 'no');
+      v('#pg-futsal').hidden = !/ Futsal$/.test(v('#pg-squadra').value);
       const dati = { nome: v('#pg-nome').value.trim().replace(/\s+/g, ' '), squadra: v('#pg-squadra').value,
         numero: v('#pg-numero').value.replace(/\D/g, ''),
         instagram: v('#pg-ig').value.trim().replace(/^@+/, '').replace(/^(.+)$/, '@$1') };

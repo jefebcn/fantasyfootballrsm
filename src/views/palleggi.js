@@ -24,6 +24,7 @@ import { esc, sec, dateIt, timeIt } from '../ui.js';
 import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
 import * as P from '../palleggi.js';
 import { vibra } from '../nativo.js';
+import { caricaScena } from '../palleggi-scena.js';
 import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, effettoRegalo, effettoRecord, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
 
 export { cardRecord };
@@ -81,6 +82,7 @@ function posa(nome, salta = false) {
 let posePronte = false;
 function caricaPose() {
   if (posePronte) return; posePronte = true;
+  caricaScena();
   for (const n of ['pronto', 'ginocchio', 'testa', 'esulta', 'deluso']) { const i = new Image(); i.src = `./media/tito/palleggi/${n}.webp`; }
 }
 

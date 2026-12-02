@@ -92,6 +92,15 @@ test('la pagina e la grafica si caricano (ogni import esiste)', async () => {
   assert.equal(G.CAMPO > 0, true);
 });
 
+test('la scena sullo sfondo: il modulo si carica e le sue immagini ci sono', async () => {
+  const Sc = await import('../src/palleggi-scena.js');
+  assert.equal(typeof Sc.scena, 'function');
+  assert.equal(Sc.scenaViva(0), false, 'all\'inizio non si muove niente');
+  for (const n of ['slitta', 'ufo', 'pupazzo', 'pinguino']) {
+    assert.ok(readFileSync(new URL(`../media/natale/palleggi/${n}.webp`, import.meta.url)).length > 1000, n);
+  }
+});
+
 test('si tocca solo col pallone che scende e sotto la linea', () => {
   const s0 = P.nuova(21);
   const alto = P.posizione(s0, 150);   // appena partito: è ancora sopra la linea

@@ -21,7 +21,7 @@ import * as F from '../futsal.js';
 import { CLUBS } from '../data.js';
 import { esc, fmt, sec, dateIt, timeIt } from '../ui.js';
 import { magliaFs } from '../futsal-grafica.js';
-import { SFIDE, CHIUDE_REGALI, pacco } from '../natale.js';
+import { SFIDE, CHIUDE_REGALI, pacco, sfideOra, palleggiScoperti, PALLEGGI } from '../natale.js';
 
 const SFIDA = 1;
 const GIORNATA = 13;
@@ -156,12 +156,13 @@ function classifica() {
 function calendario() {
   const oggi = S.now().getTime();
   return `${sec('Le 4 sfide')}
-    <div class="nt-cal">${SFIDE.map((s) => {
+    <div class="nt-cal">${sfideOra(oggi).map((s) => {
       const ora = oggi >= Date.parse(`${s.da}T00:00:00+01:00`) && oggi < Date.parse(`${s.a}T23:59:59+01:00`);
       const g = (d) => Number(d.slice(8));
-      return `<div class="nt-sf${ora ? ' ora' : ''}${s.n === 4 ? ' sorpresa' : ''}"><span class="nt-sf-n">${s.n}</span>
+      const tag = s.href ? 'a' : 'div';
+      return `<${tag} class="nt-sf${ora ? ' ora' : ''}${s.n === 4 && !s.href ? ' sorpresa' : ''}"${s.href ? ` href="${s.href}"` : ''}><span class="nt-sf-n">${s.n}</span>
         <span class="nt-sf-t"><b>${esc(s.nome)}</b><small>${g(s.da)}–${g(s.a)} dicembre · ${esc(s.sport)}</small></span>
-        <span class="nt-sf-p">${esc(s.premio)}</span></div>`;
+        <span class="nt-sf-p">${esc(s.premio)}</span></${tag}>`;
     }).join('')}</div>
     <p class="nt-nota small">Un vincitore per sfida, due nella Coppia di Natale. I premi li consegniamo tutti alla fine dell'evento.</p>`;
 }
@@ -185,6 +186,7 @@ export const futsalNatale = {
     if (st.per !== io) { st = { per: null, caricato: false, errore: null, sfida: null, pacchi: new Map(), classifica: null }; scelta.clear(); }
     const fatti = REPARTI.filter(([r]) => st.pacchi.get(r)?.scelta).length;
     const html = `<main class="a-body fs natale">
+      ${palleggiScoperti() ? `<a class="nt-banda" href="${PALLEGGI.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco')}<span class="nt-banda-t"><small>Sfida 4 di 4</small><b>${esc(PALLEGGI.nome)}</b><span>Il minigioco di Natale: conta il record</span></span><span class="nt-banda-go">Gioca</span></a>` : ''}
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 1 di 4 · Futsal</small>
         <h1>Scarta i Regali</h1>

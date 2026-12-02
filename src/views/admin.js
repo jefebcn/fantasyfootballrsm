@@ -1,5 +1,7 @@
 import * as S from '../state.js';
 import { ORIGINI } from '../origine.js';
+import { PERSONAGGI_ATTIVI } from '../config.js';
+import { suggerisciEmail } from '../email-refusi.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
 
@@ -736,12 +738,16 @@ function resto(adesioni, stato, ordine) {
     const st = stato(a);
     const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
     const legato = a.player_id && S.playersById.get(a.player_id);
-    const tags = [a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
+    // del futsal: squadra «… Futsal» dal modulo, o giocatore del futsal (id «f…») segnato a mano (Rossini, 02/12)
+    const futsal = / Futsal$/.test(a.squadra || '') || /^f\d+$/.test(a.player_id || '');
+    const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
       a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
       a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : ''].filter(Boolean);
     const memo = scelti.get(String(a.id)) || {};
     const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
-    const scegli = st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
+    const scegli = st === 'attesa' && futsal ? `<span class="small"><b>Futsal:</b> la verifica si apre con i personaggi del futsal (prossima settimana). Il codice tienilo da parte.</span>
+      <div class="azioni"><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
+      : st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
       `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}</select>
       <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
       <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
@@ -752,6 +758,8 @@ function resto(adesioni, stato, ordine) {
       <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
       <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(S.nomeVero(legato).lastName)} ${esc(S.nomeVero(legato).firstName)}` : ''}</span>
       ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
+      ${st === 'ritirato' && /^Personaggio/.test(a.nota || '') && PERSONAGGI_ATTIVI[a.player_id]
+    ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da PERSONAGGI_ATTIVI (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : ''}
       ${scegli}
       <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
     </div>`;
@@ -852,6 +860,7 @@ function daConfermare(list) {
       <div class="riga"><span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || '')}</span></span>
         <span class="tag"><i class="sos">da confermare</i></span></div>
       <div class="dati"><span>iscritto ${quando(u.iscritto)}</span><span>ultima mail ${quando(u.mail_inviata)}</span></div>
+      ${suggerisciEmail(u.email) ? `<p class="small refuso-mail">E-mail scritta male? Forse <b>${esc(suggerisciEmail(u.email))}</b>: a questo indirizzo non arriva niente. «Conferma io» lo fa entrare lo stesso, con l'e-mail come l'ha scritta.</p>` : ''}
       <div class="azioni"><button class="chip" data-conferma="${esc(u.id)}" data-mail="${esc(u.email || '')}">Conferma io</button></div>
     </div>`).join('')}</div>
     <p class="small muted">«Conferma io» attiva l'account senza la mail di conferma e gli scrive che può entrare con la sua e-mail e la sua password, senza crearne un altro.</p>
@@ -958,7 +967,7 @@ function legheFutsal(list) {
   if (!list.length) return `${testa}<p class="small muted">Nessuna lega del futsal, per ora.</p>`;
   const private_ = list.filter((l) => !l.pubblica).length;
   const creatori = new Set(list.map((l) => l.creatore || '—')).size;
-  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : 'in attesa dell\'avvio') : `punti dalla ${l.dalla_giornata || 1}ª`);
+  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : `parte dalla ${l.dalla_giornata || 1}ª`) : `punti dalla ${l.dalla_giornata || 1}ª`);
   return `${testa}<p class="small muted adm-fs-conti">${plur(private_, 'privata', 'private')} · ${plur(list.length - private_, 'pubblica', 'pubbliche')} · create da ${plur(creatori, 'persona', 'persone')}</p>
     <div class="vlist adm-fs-leghe">${list.map((l) => {
     const premio = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];

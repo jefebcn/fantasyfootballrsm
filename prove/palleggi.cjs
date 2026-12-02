@@ -1,0 +1,180 @@
+// Palleggi con Tito, la 4ª sfida di Natale (#/futsal/natale/palleggi, migrazione 087).
+//
+// 1. Prima del 21/12 è una sorpresa: né la pagina né il calendario né il
+//    riquadro dicono «Palleggi».
+// 2. Dal 21/12: si gioca (un giocatore automatico tocca il pallone), la
+//    partita la conta il «server» (il finto database rifà i tocchi col
+//    motore), il record entra in classifica e si può rigiocare.
+// 3. Tocchi inventati: la partita è scartata e il record non cambia.
+// 4. Chi amministra rivede la partita record dai tocchi salvati.
+// Schermate a 375 di larghezza, senza sbordare.
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:4173';
+const OUT = process.env.USCITA || '/tmp';
+(async () => {
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
+  const ko = [];
+  const vero = (c, m) => { if (!c) ko.push(m); };
+  const ctx = await b.newContext({ viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => {
+    window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
+    localStorage.setItem('fcs:auth', 'supabase');
+    if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'system' }));
+    localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
+    // l'ora finta la sceglie la prova (prova:ora), di base il 3/12 alle 13
+    const Vero = Date; const salto = Date.parse(localStorage.getItem('prova:ora') || '2026-12-03T12:00:00Z') - Vero.now();
+    // eslint-disable-next-line no-global-assign
+    Date = class extends Vero { constructor(...a) { super(...(a.length ? a : [Vero.now() + salto])); } static now() { return Vero.now() + salto; } };
+  });
+  const p = await ctx.newPage(); p.on('dialog', (d) => d.accept());
+  const err = []; p.on('pageerror', (e) => err.push(e.message));
+  const w = (ms = 500) => p.waitForTimeout(ms);
+  const db = () => p.evaluate(() => JSON.parse(localStorage.getItem('fcs:mock')).tables);
+  const scrivi = (fn, arg) => p.evaluate(({ fn, arg }) => {
+    const s = JSON.parse(localStorage.getItem('fcs:mock'));
+    new Function('s', 'arg', fn)(s, arg);
+    localStorage.setItem('fcs:mock', JSON.stringify(s));
+  }, { fn, arg });
+  const testo = () => p.evaluate(() => document.body.innerText);
+
+  await p.goto(`${BASE}/#/`, { waitUntil: 'load' }); await w(1200);
+  await p.click('[data-tab="up"]'); await w(250);
+  await p.fill('#email', 'palleggi@e.it'); await p.fill('#name', 'Alex'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1400);
+  await scrivi(`s.tables.natale_sfide = [
+    { sfida: 1, nome: 'Scarta i Regali', apre_at: '2026-12-03T11:00:00Z', chiude_at: '2026-12-07T19:05:00Z' },
+    { sfida: 4, nome: 'Palleggi con Tito', apre_at: '2026-12-20T23:00:00Z', chiude_at: '2026-12-24T20:00:00Z' }];
+    s.tables.natale_gruppo = []; s.tables.natale_pacchi = []; s.tables.natale_palleggi = [];`);
+  await p.reload({ waitUntil: 'load' }); await w(1200);
+
+  // 1. prima del 21/12: sorpresa
+  for (const h of ['#/futsal/natale', '#/futsal/natale/palleggi', '#/futsal']) {
+    await p.evaluate((x) => { location.hash = x; }, h); await w(1300);
+    const t = await testo();
+    vero(!/palleggi/i.test(t), `il 3/12 ${h} nomina i Palleggi`);
+  }
+  await p.evaluate(() => { location.hash = '#/futsal/natale/palleggi'; }); await w(800);
+  vero(/Sfida a sorpresa/i.test(await testo()), 'il 3/12 la pagina della sfida 4 non dice «Sfida a sorpresa»');
+  vero(!(await p.$('#pl-campo')), 'il 3/12 il campo da gioco si vede');
+  const via = await p.evaluate(async () => { const r = await import('/src/backend.js'); try { await r.palleggiVia(); return 'partita'; } catch (e) { return e.message; } });
+  vero(/non è ancora aperta/.test(via), `il 3/12 il via passa: ${via}`);
+
+  // 1b. chi amministra l'app la prova prima (088): partite segnate «prova», che non contano
+  await scrivi(`s.tables.profiles.find((x) => x.display_name === 'Alex').is_admin = true;`);
+  await p.reload({ waitUntil: 'load' }); await w(1500);
+  vero(/Apertura di prova/i.test(await testo()) && !!(await p.$('[data-via]')), 'il 3/12 chi amministra non vede il gioco di prova');
+  const prova = await p.evaluate(async () => { const r = await import('/src/backend.js'); const v = await r.palleggiVia(); await new Promise((ok) => setTimeout(ok, 1300)); return r.palleggiFine(v.id, []); });
+  vero(prova?.stato === 'valida', `partita di prova: ${JSON.stringify(prova)}`);
+  vero((await db()).natale_palleggi.every((r) => r.prova), 'la partita di prova non è segnata «prova»');
+  await scrivi(`s.tables.profiles.find((x) => x.display_name === 'Alex').is_admin = false; s.tables.natale_palleggi = [];`);
+  await p.reload({ waitUntil: 'load' }); await w(800);
+
+  // 2. il 22/12: si gioca
+  await p.evaluate(() => { localStorage.setItem('prova:ora', '2026-12-22T17:00:00Z'); location.hash = '#/futsal'; });
+  await p.reload({ waitUntil: 'load' }); await w(1600);
+  vero(!!(await p.$('a.nt-banda[href="#/futsal/natale/palleggi"]')), 'il 22/12 il riquadro nella home del futsal non porta ai Palleggi');
+  await p.evaluate(() => { location.hash = '#/futsal/natale'; }); await w(1300);
+  vero(!!(await p.$('a.nt-sf[href="#/futsal/natale/palleggi"]')), 'il 22/12 il calendario non porta ai Palleggi');
+  await p.evaluate(() => { location.hash = '#/futsal/natale/palleggi'; }); await w(1500);
+  vero(!!(await p.$('#pl-campo')) && !!(await p.$('[data-via]')), 'il 22/12 manca il campo o il tasto Gioca');
+  await p.screenshot({ path: `${OUT}/palleggi-pronto.png` });
+
+  // un giocatore automatico: tocca il pallone quando scende sotto y=40, per `quanti` palleggi
+  const gioca = (quanti) => p.evaluate(async (quanti) => {
+    const V = await import('/src/views/palleggi.js'); const P = await import('/src/palleggi.js');
+    return new Promise((ok) => {
+      const passo = () => {
+        const pt = V.statoPartita();
+        if (pt.fase !== 'gioco' && pt.fase !== 'conto') return ok(pt.s ? pt.s.n : -1);
+        if (pt.fase === 'gioco' && pt.s.n < quanti) {
+          const t = performance.now() - pt.start; const q = P.posizione(pt.s, t);
+          const scende = pt.s.vy - (pt.s.g * (t - pt.s.t0)) / 1000 < 0;
+          if (scende && q.y < 40) {
+            const cv = document.getElementById('pl-campo');   // il campo si ridisegna: va ripreso ogni volta
+            const r = cv.getBoundingClientRect(); const k = r.width / P.L;
+            cv.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: r.left + q.x * k, clientY: r.top + (P.A - q.y) * k }));
+          }
+        }
+        requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    });
+  }, quanti);
+  await p.click('[data-via]');
+  await w(400);
+  await p.screenshot({ path: `${OUT}/palleggi-conto.png` });
+  // una schermata a metà partita, mentre il giocatore automatico tocca
+  const [fatti] = await Promise.all([gioca(6), w(6500).then(() => p.screenshot({ path: `${OUT}/palleggi-gioco.png` }))]);
+  vero(fatti === 6, `il giocatore automatico ha fatto ${fatti} palleggi invece di 6`);
+  await w(1500);
+  let righe = (await db()).natale_palleggi;
+  vero(righe.length === 1 && righe[0].stato === 'valida' && righe[0].palleggi === 6, `nel database: ${JSON.stringify(righe.map((r) => [r.stato, r.palleggi, r.motivo]))}`);
+  vero(/Nuovo record/i.test(await testo()), 'dopo la prima partita manca «Nuovo record»');
+  vero(!!(await p.$('[data-condividi]')), 'manca «Condividi il record»');
+  await p.screenshot({ path: `${OUT}/palleggi-fine.png` });
+  const cl = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));
+  vero(cl.length === 1 && /Alex/.test(cl[0]) && /6\s*$/.test(cl[0]), `classifica dopo la prima partita: ${cl}`);
+
+  // la card del record si disegna
+  const card = await p.evaluate(async () => {
+    const V = await import('/src/views/palleggi.js'); const blob = await V.cardRecord(6, 'Alex');
+    if (!blob) return null;
+    const b = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s);
+  });
+  vero(card && card.length > 20000, `card del record di ${card ? card.length : 0} caratteri`);
+  if (card) require('fs').writeFileSync(`${OUT}/palleggi-card.png`, Buffer.from(card, 'base64'));
+
+  // si rigioca: 3 palleggi non battono il record
+  await p.click('[data-via]');
+  const ancora = await gioca(3);
+  await w(1500);
+  vero(ancora === 3, `seconda partita: ${ancora} palleggi`);
+  const cl2 = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));
+  vero(/6\s*$/.test(cl2[0] || '') && /2 partite valide/.test(cl2[0] || ''), `dopo una partita peggiore il record cambia: ${cl2}`);
+
+  // 3. tocchi inventati: scartata
+  const finta = await p.evaluate(async () => {
+    const r = await import('/src/backend.js');
+    const v = await r.palleggiVia();
+    return r.palleggiFine(v.id, [[300, 500, 1150], [700, 500, 900], [1100, 500, 600]]);
+  });
+  vero(finta?.stato === 'scartata', `tocchi inventati: ${JSON.stringify(finta)}`);
+  // e una partita lasciata a metà si chiude da sola alla successiva
+  const doppia = await p.evaluate(async () => {
+    const r = await import('/src/backend.js');
+    const a = await r.palleggiVia(); await r.palleggiVia();
+    try { await r.palleggiFine(a.id, []); return 'accettata'; } catch (e) { return e.message; }
+  });
+  vero(/già chiusa/.test(doppia), `due partite insieme: ${doppia}`);
+  righe = (await db()).natale_palleggi;
+  vero(righe.filter((r) => r.stato === 'valida').length === 2, `partite valide: ${righe.filter((r) => r.stato === 'valida').length}`);
+
+  // 4. chi amministra rivede la partita record
+  await scrivi(`const me = s.tables.profiles.find((x) => x.display_name === 'Alex'); me.is_admin = true;
+    s.tables.profiles.push({ id: 'bea', display_name: 'Bea' });
+    s.tables.natale_palleggi.push({ id: 99, user_id: 'bea', seme: 1, via_at: '2026-12-22T16:00:00Z', fine_at: '2026-12-22T16:01:00Z', stato: 'valida', palleggi: 4, tocchi: [], durata_ms: 1 });`);
+  await p.reload({ waitUntil: 'load' }); await w(1600);
+  const nomi = await p.$$eval('.nt-riga .nt-nome b', (x) => x.map((e) => e.textContent));
+  vero(nomi.join() === 'Alex,Bea', `classifica con Bea: ${nomi}`);
+  await p.click('[data-rivedi]'); await w(300);
+  vero((await p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase)) === 'rivedi', 'Rivedi non parte');
+  const fase = () => p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase);
+  for (let i = 0; i < 60 && (await fase()) === 'rivedi'; i++) await w(500);
+  const rivista = await testo();
+  vero(/Alex: 6/i.test(rivista), `la partita rivista non fa 6: ${rivista.slice(0, 300)}`);
+
+  const largo = await p.evaluate(() => document.documentElement.scrollWidth);
+  vero(largo <= 375, `la pagina sborda: ${largo}px`);
+  await p.screenshot({ path: `${OUT}/palleggi-classifica.png`, fullPage: true });
+
+  // 5. dopo la chiusura niente tasto Gioca, e il via non passa
+  await p.evaluate(() => { localStorage.setItem('prova:ora', '2026-12-24T20:30:00Z'); });
+  await p.reload({ waitUntil: 'load' }); await w(1600);
+  vero(!(await p.$("[data-via]")) && /chiusa/i.test(await testo()), 'a sfida chiusa si può ancora giocare');
+  const tardi = await p.evaluate(async () => { const r = await import('/src/backend.js'); try { await r.palleggiVia(); return 'partita'; } catch (e) { return e.message; } });
+  vero(/chiusa/.test(tardi), `a sfida chiusa il via passa: ${tardi}`);
+
+  vero(err.length === 0, `errori nella pagina: ${err.join(' | ')}`);
+  await b.close();
+  if (ko.length) { console.log('KO\n - ' + ko.join('\n - ')); process.exit(1); }
+  console.log('OK palleggi');
+})();

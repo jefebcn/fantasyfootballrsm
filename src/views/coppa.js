@@ -34,7 +34,7 @@ const club = (id) => S.clubsById.get(id);
 const nomeClub = (id) => club(id)?.name || id;
 const quando = (d) => `${dateIt(d)} alle ${timeIt(d)}`;
 /** «sui quarti di andata», «sulle semifinali di ritorno», «sulla finale» della Coppa Titano. */
-const sulTurno = (t) => `${/^Quarti/.test(t.nome) ? 'sui' : /^Semifinali/.test(t.nome) ? 'sulle' : 'sulla'} ${t.nome.toLowerCase()} della Coppa Titano`;
+const sulTurno = (t) => `${/^Quarti/.test(t.nome) ? 'sui' : /^Semifinali/.test(t.nome) ? 'sulle' : 'sulla'} ${t.nome.toLowerCase()} di coppa`;
 
 // ---------------------------------------------------------------- il modello
 export function modello() {
@@ -175,9 +175,9 @@ function laTuaCoppa(m) {
   const testi = {
     'non iscritto': ['Non sei in coppa', 'Alla coppa si entrava con la formazione dei quarti di andata. Ci vediamo alla prossima edizione.'],
     gironi: [`Girone ${esc(d?.girone?.nome || '')} · ${riga ? `${riga.posto}° posto su ${d.girone.classifica.length}` : ''}`, `${riga ? `${riga.punti} punti, ${fmt(riga.fatti)} fantapunti fatti. ` : ''}Passano ${c.formato.tabellone === 8 ? 'ai quarti' : 'in semifinale'} i primi ${c.formato.passano}${c.formato.gironi > 1 ? ' di ogni girone' : ''}.`],
-    quarti: [`Sei ai quarti contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, 'Gara secca sulle semifinali di andata della Coppa Titano.'],
-    semifinale: [d?.attesa ? 'Sei in semifinale' : `Sei in semifinale contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, d?.attesa ? 'L\'avversaria esce dagli altri quarti. Gara secca sulle semifinali di ritorno della Coppa Titano.' : 'Gara secca sulle semifinali di ritorno della Coppa Titano.'],
-    finale: [d?.attesa ? 'Sei in finale' : `Sei in finale contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, d?.attesa ? 'L\'avversaria esce dall\'altra semifinale. Gara secca sulla finale della Coppa Titano.' : 'Gara secca sulla finale della Coppa Titano.'],
+    quarti: [`Sei ai quarti contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, 'Gara secca sulle semifinali di andata di coppa.'],
+    semifinale: [d?.attesa ? 'Sei in semifinale' : `Sei in semifinale contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, d?.attesa ? 'L\'avversaria esce dagli altri quarti. Gara secca sulle semifinali di ritorno di coppa.' : 'Gara secca sulle semifinali di ritorno di coppa.'],
+    finale: [d?.attesa ? 'Sei in finale' : `Sei in finale contro ${d?.avversario ? nomeSq(d.avversario) : ''}`, d?.attesa ? 'L\'avversaria esce dall\'altra semifinale. Gara secca sulla finale di coppa.' : 'Gara secca sulla finale di coppa.'],
     campione: ['Hai vinto la Coppa Fantatitano', c.finale ? `Finale ${fmt(c.finale.gare[0][0])} – ${fmt(c.finale.gare[0][1])}` : ''],
     fuori: [`Sei fuori: ${esc(d?.dove || '')}`, d?.avversario ? `Ti ha eliminato ${nomeSq(d.avversario)}.` : riga ? `Hai chiuso ${riga.posto}° con ${riga.punti} punti.` : ''],
   }[d?.stato] || ['', ''];
@@ -330,7 +330,7 @@ function testata(m, iscritto) {
     ? `<p class="cf-top-stato si">${icon('check', 'ic sm')}<span>Sei dentro con <b>${nomeSq(io())}</b>${mioG && m.prov.formato.gironi > 1 ? ` · per ora nel girone ${esc(mioG.nome)}` : ''}</span></p>`
     : `<p class="cf-top-stato">Schiera qui sotto 5 giocatori e una riserva per entrare: è gratis e non tocca la rosa della tua lega.</p>`;
   return `<div class="a-card cf-top">
-    <div class="cf-top-su"><span class="cf-top-ico">${icon('coppa')}</span><div><span class="cf-top-k">Sulla Coppa Titano vera</span><h2>${NOME}</h2></div></div>
+    <div class="cf-top-su"><span class="cf-top-ico">${icon('coppa')}</span><div><span class="cf-top-k">Sulle partite di coppa</span><h2>${NOME}</h2></div></div>
     <p class="cf-top-chiude">${icon('clock', 'ic sm')}<span>Chiude ${m.primo ? quando(m.primo) : 'al primo turno'}${manca ? ` · <b>${manca}</b>` : ''}</span></p>
     ${f ? `<div class="cf-stat">${stat(m.totale, 'squadre')}${stat(f.gironi, f.gironi === 1 ? 'girone' : 'gironi')}${stat(f.tabellone, f.tabellone === 8 ? 'ai quarti' : 'in semifinale')}</div>` : ''}
     ${stato}</div>`;
@@ -355,7 +355,7 @@ function sezioneGironi(gironi, c, m, conTab) {
 export function disegna(m = modello()) {
   const { st, c } = m;
   if (!st.caricato) return `<main class="a-body">${empty('Carico la coppa…')}</main>`;
-  if (!st.attivo) return `<main class="a-body">${empty(`La ${NOME} sta per partire: i quarti della Coppa Titano si giocano mercoledì 25 novembre.`)}</main>`;
+  if (!st.attivo) return `<main class="a-body">${empty(`La ${NOME} sta per partire: i quarti di coppa si giocano mercoledì 25 novembre.`)}</main>`;
   if (st.errore) return `<main class="a-body">${empty(`Non riesco a caricare la coppa: ${esc(st.errore)}`)}</main>`;
   const gironi = c?.gironi || [];
   const conTab = c?.tabellone?.length;
@@ -376,16 +376,16 @@ function regole() {
   const righe = TURNI.map((t) => {
     const c = chiusuraTurno(cal(), t.n);
     const partite = partiteDelTurno(cal(), t.n).length;
-    return `<p><b>${t.fanta}</b> · ${sulTurno(t)} · ${c ? `${quando(c)}, ${partite === 1 ? '1 partita' : `${partite} partite`}` : 'data non ancora decisa dalla FSGC'}</p>`;
+    return `<p><b>${t.fanta}</b> · ${sulTurno(t)} · ${c ? `${quando(c)}, ${partite === 1 ? '1 partita' : `${partite} partite`}` : 'data non ancora decisa'}</p>`;
   }).join('');
   return `${sec('Come funziona')}<div class="a-card fs-fasi cf-regole">
-    <p>Si gioca solo sulle partite della Coppa Titano vera: i fantapunti vengono dai voti delle partite di coppa, non dal campionato. Una coppa sola per tutti, con una formazione a parte: non serve la rosa della lega.</p>
+    <p>Si gioca solo sulle partite di coppa vere: i fantapunti vengono dai voti delle partite di coppa, non dal campionato. Una coppa sola per tutti, con una formazione a parte: non serve la rosa della lega.</p>
     ${righe}
     <p class="small muted">Gironi: 2 sfide a testa, 3 punti a chi fa più fantapunti, 1 a testa in parità; a pari punti conta la differenza fra fantapunti fatti e subiti, poi i fatti. Con 16 squadre o più 4 gironi e passano le prime 2 di ognuno; da 8 a 15 2 gironi e passano le prime 4: in tutti e due i casi 8 squadre ai quarti. Quarti, semifinali e finale in gara secca: a pari fantapunti passa chi era meglio piazzato nel girone. Il sorteggio è uno solo, alla chiusura dei quarti, ed è uguale su tutti i telefoni. Per completare i gironi giocano anche squadre dell'app, finché gli iscritti non bastano a riempirli.</p></div>`;
 }
 
 export const coppa = {
-  title: NOME, appbar: 'back', testata: () => NOME, sub: () => 'Si gioca sulla Coppa Titano',
+  title: NOME, appbar: 'back', testata: () => NOME, sub: () => 'Si gioca sulle partite di coppa',
   render() { return disegna(); },
   mount(root, ctx) {
     if (!finto && !CS.stato().caricato) {

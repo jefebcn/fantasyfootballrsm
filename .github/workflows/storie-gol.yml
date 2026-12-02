@@ -4,6 +4,9 @@
 # e a ogni gol fa la storia; scripts/pubblica-storia.mjs la mette su Instagram.
 # Con --avvisa il gol diventa anche una notifica per chi ha il marcatore fra
 # i titolari (052): parte anche quando STORIE_GOL e' in prova, non se e' «off».
+# Con --live punteggio e referto parziale vanno in partite_live (083): l'app
+# ne fa risultati e fantapunti provvisori in diretta. Anche questo si ferma
+# solo con STORIE_GOL «off».
 #
 # L'INTERRUTTORE e' la variabile del repository STORIE_GOL (Settings → Secrets
 # and variables → Actions → Variables):
@@ -98,7 +101,7 @@ jobs:
           SUPABASE_FUNCTIONS_URL: ${{ secrets.SUPABASE_FUNCTIONS_URL }}
           PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
           PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
-        run: python3 scripts/gol-in-diretta.py --uscita diretta --dati-db --pubblica --avvisa --foto --anche-vecchi --ogni 15 --per ${{ steps.finestra.outputs.per }}
+        run: python3 scripts/gol-in-diretta.py --uscita diretta --dati-db --pubblica --avvisa --live --foto --anche-vecchi --ogni 15 --per ${{ steps.finestra.outputs.per }}
 
       - name: Le storie fatte
         if: always() && steps.finestra.outputs.si == 'si'

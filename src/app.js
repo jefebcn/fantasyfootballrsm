@@ -7,6 +7,7 @@ import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { VERSIONE } from './versione.js';
+import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
 import { futsalAttivo, leggiInterruttore, selettore, menuFutsal, formazioneMancante, maskFs, COLORE_BARRA } from './views/futsal.js';
 import { logoFs, caricaFs } from './futsal-grafica.js';
@@ -24,7 +25,7 @@ const ROUTES = [
   ['classifica', views.classifica], ['voti', views.voti], ['voti/:n', views.voti],
   ['live/:id', views.live], ['formazione/:id', views.formazioneDi], ['formazione/:id/:n', views.formazioneDi], ['formazioni', views.formazioniTutte], ['formazioni/:n', views.formazioniTutte], ['listone', views.listone], ['negozio', views.negozio], ['giocatore/:id', views.giocatore],
   ['confronto/:a', views.confronto], ['confronto/:a/:b', views.confronto],
-  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['consenso/:id', views.attestato],
+  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['personaggio', views.personaggio], ['consenso/:id', views.attestato],
   ['admin', views.adminGiornata], ['admin/partita/:id', views.adminPartita], ['admin/contestazioni', views.adminContestazioni],
   ['admin/congela', views.adminCongela], ['admin/console', views.adminConsole], ['admin/registro', views.adminRegistro], ['mercato', views.mercato], ['asta', views.asta],
   // Il futsal (FUTSAL.md): nascosto finche' non si accende con ?futsal=1, vedi gate()
@@ -32,6 +33,8 @@ const ROUTES = [
   ['futsal/formazione', views.futsalFormazione], ['futsal/formazione/:n', views.futsalFormazione], ['futsal/giornata', views.futsalGiornata], ['futsal/giornata/:n', views.futsalGiornata],
   ['futsal/statistiche', views.futsalStatistiche], ['futsal/giocatore/:id', views.futsalGiocatore], ['futsal/listone', views.futsalListone], ['futsal/regolamento', views.futsalRegolamento], ['futsal/benvenuto', views.futsalBenvenuto],
   ['futsal/classifica', views.futsalClassifica], ['futsal/classifica/:vista', views.futsalClassifica], ['futsal/coppa', views.futsalCoppa], ['futsal/leghe', views.futsalLeghe], ['futsal/lega/:id', views.futsalLega],
+  // Le 4 sfide di Natale (085): la pagina dell'evento, coi colori del futsal
+  ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi],
   ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['shop', views.shop],
   // La Coppa Fantatitano (src/views/coppa.js): sulle sole partite della Coppa Titano vera
   ['coppa', views.coppa],
@@ -261,7 +264,7 @@ function drawer() {
     <div class="d-sec"><span class="chip">Il gioco</span></div>
     ${voce('#/futsal', 'home', 'Home futsal')}${voce('#/futsal/squadra', 'squadra', 'La mia squadra', 'rosa, schema e mercato')}${voce('#/futsal/regolamento', 'regolamento', 'Regolamento', 'rosa, schemi, mercato e punti')}
     <div class="d-sec"><span class="chip">Competizioni</span></div>
-    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa Titano')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
+    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa FantaFutsal')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
     <div class="d-sec"><span class="chip">Partite e giocatori</span></div>
     ${voce('#/futsal/giornata', 'calendario', 'Calendario e voti')}${voce('#/futsal/statistiche', 'statistiche', 'Statistiche', 'giocatori, porte e squadre')}
     <div class="d-sec"><span class="chip">Altro</span></div>
@@ -283,7 +286,7 @@ function drawer() {
       : `<a class="a-btn" href="#/rosa/formazione" style="text-decoration:none">${icon('shirt', 'ic sm')}${t('Schiera la formazione')}</a>`;
   })()}</div>` : ''}
     ${vociInstalla()}
-    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata'))}
+    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${pronosticiAttivi() ? item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata')) : ''}
     ${item('#/gestione', { l: 'impostazioni' }, t('Gestione lega'), t('tutte le sezioni'))}${item('#/squadra', { l: 'la-mia-squadra' }, t('La mia squadra'), t('stemma, maglia e nomi'))}${/* Lo shop (Alex, 12/11) */ item('#/shop', 'cart', t('Shop'), t('il top Fantatitano'))}
     ${/* Le impostazioni erano l'ultima riga del menu, senza icona, sotto due
           schermate di voci: Alex, l'8 ottobre, non le ha trovate. Stanno qui,
@@ -328,7 +331,7 @@ const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/
 // privacy.html e termini.html, vedi scripts/genera-legali.cjs).
 // e la pagina per i calciatori (041): chi chiede di non comparire non deve
 // prima farsi un account
-const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori'];
+const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori', 'personaggio'];
 let invitoAccompagnato = false;
 function gate(path) {
   if (SEMPRE.includes(path)) return null;
@@ -633,11 +636,11 @@ function seguiAltezza() {
 function avvisaReferti() {
   const n = S.prendiAvvisoCambiati();
   const partite = (k) => (k === 1 ? t('una partita') : t('{n} partite', { n: k }));
-  const cambiati = n ? t('Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
+  const cambiati = n ? t('Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
   const a = S.prendiAvvisoReferti();
   if (!a) { if (cambiati) toast(cambiati); return; }
   const g = a.giornate.length === 1 ? t('giornata {n}', { n: a.giornate[0] }) : t('giornate {n}', { n: a.giornate.join(', ') });
-  toast(t('Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
+  toast(t('Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
 }
 
 async function boot() {

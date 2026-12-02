@@ -393,6 +393,33 @@ export async function pronosticiClassifica(risultati, lega = null, inCorso = nul
   return must(r) || [];
 }
 export async function pronosticiPercentuali(n) { return must(await sb.rpc('pronostici_percentuali', { p_giornata: n })) || []; }
+/**
+ * Le 4 sfide di Natale (085). I pacchi si leggono solo propri; si aprono e si
+ * sceglie solo con le funzioni del database, che estraggono le carte una
+ * volta sola e bloccano la scelta.
+ */
+export async function nataleSfida(n) { return must(await sb.from('natale_sfide').select('sfida, nome, apre_at, chiude_at').eq('sfida', n).maybeSingle()); }
+export async function nataleMiei(n) { return must(await sb.from('natale_pacchi').select('reparto, carte, scelta, scelto_at').eq('sfida', n)) || []; }
+export async function nataleApri(n, reparto) { return must(await sb.rpc('natale_apri', { p_sfida: n, p_reparto: reparto })) || []; }
+export async function nataleScegli(n, reparto, carta) { return must(await sb.rpc('natale_scegli', { p_sfida: n, p_reparto: reparto, p_carta: carta })); }
+export async function nataleClassifica(n) { return must(await sb.rpc('natale_classifica', { p_sfida: n })) || []; }
+/**
+ * Palleggi con Tito (087): il via lo dà il database (seme e ora), i tocchi li
+ * controlla la funzione Edge «palleggi», che rifà la partita e salva i palleggi.
+ */
+export async function palleggiVia() { return (must(await sb.rpc('natale_palleggi_via')) || [])[0] || null; }
+export async function palleggiClassifica() { return must(await sb.rpc('natale_palleggi_classifica')) || []; }
+export async function palleggiTocchi(id) { return (must(await sb.rpc('natale_palleggi_tocchi', { p_id: id })) || [])[0] || null; }
+export async function palleggiFine(id, tocchi) {
+  const { data, error } = await sb.functions.invoke('palleggi', { body: { id, tocchi } });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context.json()).errore || msg; } catch { /* nessun corpo */ }
+    throw new Error(msg);
+  }
+  if (data?.errore) throw new Error(data.errore);
+  return data;
+}
 export async function messaggiLega(leagueId) { return must(await sb.from('lega_messaggi').select('id, member_id, testo, created_at').eq('league_id', leagueId).order('created_at', { ascending: false }).limit(50)); }
 export async function scriviMessaggio(leagueId, memberId, testo) { return must(await sb.from('lega_messaggi').insert({ league_id: leagueId, member_id: memberId, testo })); }
 export async function cancellaMessaggio(id) { return must(await sb.from('lega_messaggi').delete().eq('id', id)); }
@@ -589,6 +616,21 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
   }
   throw new Error('Non è stato possibile inviare: riprova fra poco');
 }
+/**
+ * «Vuoi il tuo personaggio?» (082). Il codice lo vede il calciatore PRIMA di
+ * inviare (lo manda in DM appena si apre Instagram), quindi si scrive quello:
+ * se per caso e' gia' preso (indice unico) risponde { preso: true } e la
+ * pagina ne mostra un altro.
+ */
+export async function inviaPersonaggio({ nome, squadra, numero, instagram, versione, codice }) {
+  const { error } = await sb.from('adesioni_giocatori').insert({
+    nome, squadra: squadra || null, scelta: 'aderisco', nota: `Personaggio · maglia ${numero}`,
+    maggiorenne: true, instagram: instagram || null, versione, codice,
+  });
+  if (!error) return { codice };
+  if (error.code === '23505') return { preso: true };
+  throw new Error(/adesioni_giocatori|relation|schema cache|consensi_testi|foreign key/i.test(error.message) ? 'Il modulo non è ancora attivo: riprova fra qualche giorno' : error.message);
+}
 /** Le richieste arrivate, per la console. null se la 041 non c'e'. */
 export async function caricaAdesioni() {
   const base = 'id, nome, squadra, scelta, contatto, nota, letta, created_at';
@@ -634,6 +676,27 @@ export async function respingiAdesione(id) {
 export async function ritiraAdesione(id) {
   return must(await sb.from('adesioni_giocatori').update({ ritirato_at: new Date().toISOString() }).eq('id', id));
 }
+/**
+ * Il personaggio nel profilo (084). mieiPersonaggi: le richieste del proprio
+ * account, null se la 084 non c'e' ancora (il profilo allora tace).
+ * collegaPersonaggio: { ok, id } o { ok: false, motivo }.
+ */
+export async function mieiPersonaggi() {
+  const { data, error } = await sb.rpc('miei_personaggi');
+  if (error) return null;
+  return data || [];
+}
+const nonAncora = (m) => (/function|schema cache|does not exist/i.test(m) ? 'Non è ancora attivo: riprova fra qualche giorno' : m);
+export async function collegaPersonaggio(codice) {
+  const { data, error } = await sb.rpc('collega_personaggio', { p_codice: codice });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
+export async function ritiraPersonaggio(id) {
+  const { data, error } = await sb.rpc('ritira_personaggio', { p_id: id });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
 /** Il registro dei passaggi, con le impronte (044). Solo chi amministra. */
 export async function caricaRegistro() {
   const { data, error } = await sb.from('consensi_registro').select('id, adesione_id, evento, chi, quando, impronta_prec, impronta, dati').order('id', { ascending: true }).limit(5000);
@@ -666,6 +729,17 @@ export async function caricaConteggiBanner() {
   const { data, error } = await sb.from('banner_conteggi').select('giorno, evento, n');
   if (error) return null;
   return data || [];
+}
+/**
+ * Le partite del campionato in diretta (083): le righe dell'ultimo giorno e
+ * mezzo. null se la tabella non c'e' ancora o la rete non risponde: l'app va
+ * avanti con la diretta che aveva (all'apertura, nessuna).
+ */
+export async function caricaLive() {
+  if (!sb) return null;
+  const dal = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const { data, error } = await sb.from('partite_live').select('giornata, casa, ospite, gc, go, stato, referto, aggiornato_at').gte('aggiornato_at', dal);
+  return error || !Array.isArray(data) ? null : data;
 }
 /** I giocatori col bollino «Ha aderito» (044). Senza la 044: nessuno. */
 export async function caricaAderenti() {

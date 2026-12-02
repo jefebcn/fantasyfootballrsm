@@ -1,36 +1,37 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo foto futsal completo per giocatore, copia offline, prove CI più robuste
+Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardoni), personaggi Montalti e Moretti, fonti dati alternative, coda Instagram futsal, Natale dal 3/12
 
 ## Dove siamo
-- App online su fantatitano.site e sulle app degli store; versione su main 4.2.432. Migrazioni su main fino alla 080 (e-mail di benvenuto, da un'altra chat) e futsal-15 (traguardo inviti con la maglietta, applicata il 01/12, PR #213). La 072 dei personaggi resta sul ramo `claude/personaggi-prova`, NON applicata.
-- Foto futsal: Alex ha ricaricato su Drive tutto l'archivio Flickr FSGC (13.862 foto + i loro `.json`, per questo Drive ne conta ~27.700). Cartelle e foglio «catalogo-futsal» in `docs/futsal/STATO.md` (PR #219).
-- Catalogo per giocatore (PR #222): 14.647 foto delle giornate 1-12 guardate una per una, 6.877 con giocatori, 203/208 giocatori, 210 foto di squadra → `social/futsal/foto-giocatori.json` e `foto-squadre.json`. Pagina: https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. Copia offline in un file solo (47 MB, va anche senza JavaScript) mandata ad Alex in chat; si rifà con `scripts/foto-futsal/offline.py`.
-- Prove CI: se apt non raggiunge security.ubuntu.com (font di Playwright), Chromium si installa senza dipendenze e le prove partono lo stesso (`.github/workflows/prove.yml`).
+- Versione su main 4.2.464 (o più, gli import la alzano). Migrazioni fino alla 086 (Natale: Scarta i Regali apre il 3/12 alle 12, applicata).
+- FSGC: nell'app e nei social niente nomi della federazione (PR #251): «Coppa FantaFutsal», «campionato del Titano», «referti ufficiali», titoli dei video senza il nome della competizione (`senzaCompetizione` in `src/video.js`).
+- Mail con PDF di presentazione spedita all'Associazione Sammarinese Calciatori (3 destinatari); risposta a Nardoni preparata come bozza Gmail, la spedisce Alex.
+- Personaggi attivi: 14 (ultimi Montalti `cailungo_7` e Moretti `trefiori_11`, PR #253, file nel bucket). Nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli.
+- Fonti dati: nessun fornitore ha i dati ufficiali FSGC su licenza; API-Football copre il campionato ma Alex l'ha scartato («non va bene, lasciamola stare»). Sofascore non dà dati a terzi, Flashscore vieta l'uso commerciale, futsal solo FSGC.
+- Pronostici in pausa (`PRONOSTICI = false` in `src/config.js`). Buffer futsal: coda 10/10 fino al 7/12 (`docs/futsal/STATO.md`).
 
 ## Aperto / in corso
-- Buffer: post del poker 6b0d38b3e88bd9210b37bcc0 (5/12) in attesa della decisione di Alex.
-- Premio della classifica generale ancora «in arrivo».
-- Catalogo foto: 66 partite viste dal modello leggero, possibili errori sparsi; se Alex segnala una partita, si rifà con il modello più preciso. Senza foto: Cecchetti (SG, portiere), Pelliccioni (TP, portiere), Guidi (Cosmos), Gatti (Domagnano), M. Zanotti (Libertas).
-- Personaggi: stile da decidere; consenso v2 da far leggere a Elisa.
-- Legale sui premi: 7 domande in `legale/premi-regolamento-bozza.md`.
-- Dopo il lancio futsal: cancellare `.github/workflows/futsal-prova.yml`.
-- Per Alex, dal pannello: password rubate su Supabase Auth; backup fuori da GitHub; seconda chiave Buffer.
+- Risposte di ASC e Nardoni: se arrivano, leggerle con Alex prima di cambiare altro.
+- Personaggi del FUTSAL promessi «la prossima settimana» (dal 7/12): il modulo ha già le squadre «… Futsal»; mancano i personaggi nelle pagine del futsal (`avatar()` con gli id `f…`) e la verifica in console (oggi rimandata con una nota). Primo: Nicolas Rossini (`f88`, FT-VUN2, legato a mano).
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Da fare: una partita vera di Alex dal telefono.
+- Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
+- Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
+- Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.
+- Profilo: «Togli il mio personaggio» (non fatto). Instagram: bio e vecchie didascalie col nome FSGC (Alex decide se con Claude in Chrome).
+- Pronostici: riaccendere quando Alex lo dice (`PRONOSTICI = true`).
+- Chiave API-Football ancora salvata nell'ambiente «Default» (Network secrets): Alex può toglierla.
 
 ## Prossimo passo consigliato
-- Verificare che il futsal sia aperto a tutti (doveva aprirsi da solo il 01/12 alle 8) e poi cancellare `futsal-prova.yml`.
-- Gio 3/12, coi referti: riempire la coda Buffer; per il futsal la routine delle 9:47 prende le foto dal catalogo nuovo.
-- Album Flickr nuovi (13ª in poi): solo le giornate nuove nel catalogo, poi `salva.py` (ricetta in `docs/futsal/RICETTE.md`).
+- 3/12 dopo le 12: controllare che il riquadro di Natale compaia e che i pacchi si aprano.
+- 4/12 sera: il duello dell'8/12, con anteprima ad Alex.
 
 ## Decisioni recenti di Alex ancora valide
-- Traguardo inviti futsal: la maglietta si mostra («tanto non vale nulla»).
-- Social: titoli a due righe «|» per i big match; FantaFutsal solo con il kit futsal, mai viola/lime.
-- Premi in natura o buoni, mai denaro né sorteggi; niente annunci prima del legale.
-- Instagram: almeno 5 post e 4-5 storie a settimana; mai «fantatitano.site» nelle grafiche.
-- Merge solo dopo il suo «ok merge»; database solo dopo «ok database».
+- Nomi: «campionato del Titano», «Coppa FantaFutsal», «referti ufficiali»; squadre col solo nome del paese, nessun marchio FSGC. Nessuna provocazione verso la FSGC.
+- Personaggi solo con consenso scritto verificato; colori «un po' più vivi come gli altri»; primo l'ultimo aggiunto, poi Lisi e Prandelli.
+- Social: duelli giocatore contro giocatore sì, dati curiosi no; foto SEMPRE del giocatore nominato, in alta qualità.
+- Merge solo dopo «ok merge»; database solo dopo «ok database»; caricamenti nel bucket dopo «ok carica».
 
 ## Attenzione
-- Main si muove spesso (altre chat, import): prima del merge unire main, rilanciare `bump-sw.py` se la versione coincide, e controllare il guscio di `sw.js`. Il merge via API risponde 405 «Base branch was modified» quando main è cambiato.
-- Da qui non si rilancia un job CI né si avvia un workflow (403): serve una modifica vera, oppure il «Re-run» di Alex.
-- GitHub: solo `gh api` REST (niente `gh pr`). Unire solo con CI verde sull'ultima testa.
-- Flickr: senza User-Agent da browser risponde 429. L'artefatto non mostra immagini esterne: miniature a mosaico pubblicate come file.
+- Le prove di GitHub su una PR a volte partono con 15-60 minuti di ritardo; da qui `workflow_dispatch` dà 403. Aspettare con un ciclo in background.
+- Main si muove spesso (altre chat): prima del merge unire main e rialzare la versione se coincide.
+- Catalogo foto futsal: 3 foto attribuite al giocatore sbagliato e il n. 15 verde di Folgore–Pennarossa incerto.

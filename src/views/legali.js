@@ -115,7 +115,7 @@ export const privacy = {
     rigaDove(),
     ['Per quanto:', 'finché la tua squadra esiste in una lega. Eliminata la lega o il tuo profilo, i dati vanno via con loro. Il registro delle modifiche ai voti resta finché resta la lega, in forma anonima rispetto a chi non ne fa più parte.'],
     ['Gli ordini dello shop:', 'restano finché servono a consegnarli e per quanto chiede la legge sulle vendite; se cancelli l\'account se ne vanno con lui.'],
-    'Il listone, il calendario e i tabellini del campionato non sono dati personali tuoi: arrivano dai referti pubblici della FSGC.',
+    'Il listone, il calendario e i tabellini del campionato non sono dati personali tuoi: sono dati statistici ricavati dai referti pubblici della FSGC.',
     '<b>Se giochi nel campionato:</b> nome e prestazioni dei calciatori compaiono per descrivere le partite. Dalla pagina <a href="#/giocatori">Per i calciatori</a> (fantatitano.site/#/giocatori) puoi dirci che sei d\'accordo, anche per iniziative con sponsor (una scelta a parte, facoltativa), oppure chiedere di non comparire: diventi «Giocatore», con ruolo e squadra. Per quel «sì» la base è il tuo consenso, che puoi ritirare quando vuoi; sotto i 18 anni serve anche un genitore. Vale solo dopo che abbiamo verificato che sei tu, con un codice che ci mandi dal tuo Instagram o che ci conferma la tua società.',
     '<b>Cosa teniamo di quella richiesta:</b> la scelta, nome, squadra, il profilo Instagram se lo dai, se sei maggiorenne (e il nome del genitore), un contatto se lo lasci, data e ora, l\'indirizzo IP e il tipo di dispositivo da cui hai inviato, la versione del testo che hai letto, come l\'abbiamo verificata e lo screenshot del messaggio di verifica. Ogni passaggio (invio, verifica, ritiro) resta in un registro che non si modifica. Serve a dimostrare, se qualcuno lo chiede, che il consenso c\'è ed è tuo. Lo legge solo chi gestisce l\'app. Lo teniamo finché il consenso vale e per 2 anni dopo un ritiro.',
   ])}
@@ -153,9 +153,8 @@ export const termini = {
     'Per il momento non è affiliato alla FSGC né alle società del campionato, e non ne rappresenta le posizioni.',
   ])}
       ${blocco('Di chi è l\'app', [
-    // Alex, 24/11: la domanda e' a nome suo, l'app la gestisce la societa' (TITOLARE):
-    // finche' non c'e' una licenza trascritta o una cessione, il testo non dice di chi e'
-    // il marchio. Alla registrazione: «marchio registrato» e ® al posto di ™.
+    // Alex, 24/11: la domanda e' a nome suo. Dal 02/12 e' anche lui il titolare
+    // (TITOLARE). Alla registrazione: «marchio registrato» e ® al posto di ™.
     'FANTATITANO™ è un marchio depositato a San Marino (domanda n. SM-M-202600154 del 6 novembre 2026).',
     'Il codice, la grafica, le illustrazioni e i testi dell\'app appartengono a chi gestisce l\'app: tutti i diritti sono riservati. Non si possono copiare, ripubblicare o riusare, in tutto o in parte, senza un permesso scritto.',
     // Alex, 1/12: niente estrazione automatica dei dati; i dati civetta (scripts/civette.mjs) servono a dimostrarla.
@@ -217,7 +216,7 @@ export const cancella = {
   render() {
     return `<main class="a-body">
       ${blocco('Di quale app si parla', [
-    `Questa pagina riguarda <b>Fantatitano</b> — il fantacalcio sul Campionato Sammarinese, all'indirizzo <b>fantatitano.site</b>${titolareCompilato() ? `, pubblicata da ${esc(TITOLARE.nome)}` : ''}.`,
+    `Questa pagina riguarda <b>Fantatitano</b> — il fantacalcio sul campionato del Titano, all'indirizzo <b>fantatitano.site</b>${titolareCompilato() ? `, pubblicata da ${esc(TITOLARE.nome)}` : ''}.`,
     'Vale per l\'account con cui entri nell\'app: e-mail e nome che hai scelto.',
   ])}
       ${blocco('Dall\'app, e basta un minuto', [
@@ -301,7 +300,7 @@ export const licenze = {
   render() {
     return `<main class="a-body">
       ${blocco('I dati del campionato', [
-    'Calendario, risultati, tabellini e anagrafiche degli atleti vengono dai referti pubblici della <b>FSGC</b>, la Federazione Sammarinese Giuoco Calcio. Sono pubblicati da lei e qui vengono solo riorganizzati.',
+    'Calendario, risultati, tabellini e anagrafiche degli atleti sono usati come <b>dati statistici</b>: fatti pubblici delle partite (chi ha giocato, chi ha segnato, i cartellini) ricavati dai referti pubblicati dalla <b>FSGC</b>, la Federazione Sammarinese Giuoco Calcio, e qui solo riorganizzati e contati.',
     'Nomi delle società e degli atleti compaiono solo a scopo descrittivo e informativo, per dire chi ha giocato e come, come fanno giornali e siti di statistiche. Fantatitano per il momento non è affiliato alla FSGC né alle società del campionato, non ne usa loghi o stemmi e non ne rappresenta le posizioni.',
     'Se la FSGC, una società o un atleta ha osservazioni su come questi dati compaiono nell\'app, può scriverci: ne terremo conto.',
   ])}

@@ -5,6 +5,12 @@
 *{box-sizing:border-box}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+/* L'app non scorre di lato (Alex, 01/12: su iPhone la Home «si muove»).
+   Il rimbalzo era fermo solo in verticale: trascinando di lato tutta l'app
+   (barra in alto compresa) scivolava e mostrava una banda scura a destra.
+   Tutto sta in .app, fissa: la pagina sotto non ha niente da far scorrere.
+   Le righe che scorrono di lato (partite, esempi, negozio) restano libere. */
+html,body{overflow-x:hidden;overscroll-behavior:none}
 /* Nell'app si tocca, non si legge come un documento: una pressione lunga su
    una carta selezionava il testo (lente e maniglie di iOS, carta scurita).
    Restano selezionabili i campi e i codici da copiare. */
@@ -300,6 +306,9 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sc-alto,.sc-basso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 4px;
   color:var(--sct);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .sc-alto img{height:15px;width:auto;max-width:62%;object-fit:contain}
+/* la scritta caricata e' quella chiara (bianca): su una cornice chiara
+   diventa nera, come le altre scritte (loghi a una tinta, Pepitos 2/12) */
+.spon-cornice.chiaro .sc-alto img{filter:brightness(0)}
 .sc-alto b{font:400 19px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
 .sc-basso{font:600 12px var(--font-body);min-width:0}
 .sc-basso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
@@ -421,7 +430,7 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .a-appbar .ib{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:transparent;border:0;color:#fff;cursor:pointer}
 .a-appbar .ib .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--c-cartellino-500);border:2px solid #fff}
 
-.a-body{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.a-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
 .a-body.tight{padding-top:0}
 .a-card{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-card);padding:14px 16px}
 .a-card h3{font-size:var(--fs-h3);font-weight:700}
@@ -816,10 +825,12 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .slot .av .cap{position:absolute;top:-2px;left:-2px;width:19px;height:19px;border-radius:50%;background:var(--c-oro-400);color:var(--c-titano-900);font:800 10px var(--font-display);display:grid;place-items:center;border:2px solid #fff;z-index:2}
 /* Targhetta col nome, come sui campi delle formazioni: il testo bianco sul
    verde chiaro del prato stava a meno di 3 di contrasto. */
-/* Il voto in campo: sta appeso alla faccia, come sui campi delle app di
-   fantacalcio. Compare solo a giornata cominciata e solo per chi ha giocato. */
-.slot .fvc{position:absolute;top:-4px;right:-8px;z-index:2;font:700 10px var(--font-data);font-style:normal;
-  min-width:26px;text-align:center;padding:2px 4px;border-radius:8px;background:var(--c-titano-900);color:#fff;border:2px solid #fff}
+/* Il voto in campo: sotto il nome, dove prima della giornata c'e' la
+   fantamedia. Sopra il disegno copriva la faccia o un pezzo dei personaggi
+   piu' mossi (Alex, 02/12): qui non tocca mai il disegno. Compare solo a
+   giornata cominciata e solo per chi ha giocato. */
+.slot .fvc{font:700 10px/1 var(--font-data);font-style:normal;min-width:26px;text-align:center;padding:2px 5px;margin-top:-2px;
+  border-radius:6px;background:var(--c-titano-900);color:#fff;box-shadow:0 0 0 1.5px #fff;white-space:nowrap}
 .slot .fvc.sv{background:#5B6B7C}
 .slot .fvc.cap{background:var(--c-oro-500);color:var(--c-titano-900)}
 .br .fvc{font:700 12px var(--font-data);font-style:normal;color:var(--text);margin-left:auto;padding-left:8px}
@@ -2090,6 +2101,11 @@ button,a{-webkit-tap-highlight-color:transparent}
   background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .auth2 .avviso.err{background:rgba(206,59,59,.35)}
 .auth2 .avviso .ic{flex:none;margin-top:1px}
+.auth2 .avviso.refuso{background:rgba(217,154,0,.32)}
+.auth2 .avviso.refuso .scelte{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.auth2 .avviso.refuso button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;
+  padding:6px 13px;font:700 12.5px var(--font-body);cursor:pointer}
+.auth2 .avviso.refuso button[data-refuso="si"]{background:#fff;color:#111;border-color:#fff}
 
 /* Il pannello «controlla la posta» eredita il fondo scuro. */
 .auth2 .auth-sent{display:block;font:800 17px var(--font-display);color:#fff;margin-bottom:4px}
@@ -2279,6 +2295,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pf-et:first-child{margin-top:0}
 .pf-pen{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;flex:none;
   background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+/* «Il tuo personaggio» nel profilo (084) */
+.pf-pg{display:grid;gap:4px;padding:12px 14px;margin:0 0 10px;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.08))}
+.pf-pg>b{font-size:15px}
+.pf-pg>b span{font-weight:500;color:var(--text-muted)}
+.pf-pg-st{font-size:13px;font-weight:600}
+.pf-pg.via .pf-pg-st{color:var(--text-muted)}
+.pf-pg .a-btn{margin-top:6px}
+.pf-pg-az{display:flex;gap:8px}
+.pf-pg-az .a-btn{flex:1}
+.pf-pg-msg{color:var(--negative-ink,var(--negative));font-weight:600}
 .sw{width:42px;height:24px;border-radius:999px;background:var(--border-strong);position:relative;flex:none;transition:background .15s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
   box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
@@ -2485,19 +2511,20 @@ button,a,.chip,[data-compra],[data-vendi]{touch-action:manipulation}
 .moduli.spenti .chip{opacity:.55;pointer-events:none}
 .moduli.spenti .chip.on{opacity:1}
 /* La richiesta gentile delle push (dashboard, sotto la formazione) */
-.chiedi-push,.invito-calc{display:flex;gap:12px;align-items:flex-start}
-.chiedi-push .cp-ico,.invito-calc .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
-.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic{width:18px;height:18px}
-.chiedi-push .cp-txt,.invito-calc .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.chiedi-push .cp-txt b,.invito-calc .cp-txt b{font-family:var(--font-display);font-size:15px}
-.chiedi-push .cp-passi,.invito-calc .cp-passi{margin:4px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
-.chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
-.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span{font-size:13px;color:var(--text-muted)}
-.chiedi-push .cp-btn,.invito-calc .cp-btn{display:flex;gap:8px;margin-top:8px}
+.chiedi-push,.invito-calc,.invito-pg{display:flex;gap:12px;align-items:flex-start}
+.chiedi-push .cp-ico,.invito-calc .cp-ico,.invito-pg .cp-ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c-titano-600);color:#fff}
+.chiedi-push .cp-ico .ic,.invito-calc .cp-ico .ic,.invito-pg .cp-ico .ic{width:18px;height:18px}
+.chiedi-push .cp-txt,.invito-calc .cp-txt,.invito-pg .cp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.chiedi-push .cp-txt b,.invito-calc .cp-txt b,.invito-pg .cp-txt b{font-family:var(--font-display);font-size:15px}
+.chiedi-push .cp-passi,.invito-calc .cp-passi,.invito-pg .cp-passi{margin:4px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
+.chiedi-push .cp-passi b,.chiedi-push .cp-txt span b,.invito-calc .cp-passi b,.invito-calc .cp-txt span b,.invito-pg .cp-passi b,.invito-pg .cp-txt span b{font-family:inherit;font-size:inherit;font-weight:700}
+.chiedi-push .cp-txt>span,.invito-calc .cp-txt>span,.invito-pg .cp-txt>span{font-size:13px;color:var(--text-muted)}
+.chiedi-push .cp-btn,.invito-calc .cp-btn,.invito-pg .cp-btn{display:flex;gap:8px;margin-top:8px}
 .chiedi-push.fs .cp-ico{background:#FF4B2B}
 /* futsal nel browser Android: il consiglio della schermata Home (Alex, 01/12) */
 .chiedi-push .cp-txt>span.cp-home{margin-top:4px;padding:8px 10px;border-radius:10px;background:var(--surface-2,rgba(0,0,0,.05));color:var(--text);font-size:12.5px;line-height:1.4}
-.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
+.chiedi-push .cp-btn .a-btn,.invito-calc .cp-btn .a-btn,.invito-pg .cp-btn .a-btn{height:40px;font-size:12px;flex:1}
+.invito-pg .cp-btn .a-btn:not(.sec):not(.danger):not(.ghost){background:var(--c-viola,#4B06FC);color:#fff}
 /* Classifica a punti: la riga si tocca e porta alla formazione (#/formazione/:id) */
 a.crow{color:inherit;text-decoration:none}
 a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
@@ -2763,9 +2790,35 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .ades-azioni{display:flex;gap:8px}
 .ades-azioni .a-btn{flex:1;text-decoration:none;font-size:12px}
 .mono{font-family:var(--font-data)}
+/* I riquadri dentro il <form> non sono figli diretti di .a-body e ne
+   perdevano lo spazio: stavano attaccati uno all'altro (Alex, 01/12) */
+#ades,.pg-form{display:flex;flex-direction:column;gap:12px}
+/* «Vuoi il tuo personaggio?» (082): esempi da scorrere, codice prima dell'invio */
+.pg-giro{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:2px -16px 6px;padding:0 16px 6px;scrollbar-width:none}
+.pg-giro::-webkit-scrollbar{display:none}
+.pg-giro.pochi{justify-content:center;gap:14px;margin-bottom:12px}
+.pg-giro.pochi .pg-es img{width:140px;height:172px}
+.pg-es{margin:0;flex:none;scroll-snap-align:start;text-align:center}
+.pg-es img{width:104px;height:128px;object-fit:contain;border-radius:14px;background:#fff;display:block}
+/* i disegni scontornati a filo (giocatori/) toccavano il bordo e sembravano piu' grandi degli altri (Alex, 02/12) */
+.pg-es.stretto img{padding:11px 9px 6px;box-sizing:border-box}
+.pg-giro.pochi .pg-es.stretto img{padding:15px 12px 8px}
+.pg-es figcaption{font:500 13px var(--font-display);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+.pg-es figcaption span{color:var(--text-muted)}
+.pg-punti{display:flex;gap:5px;justify-content:center;margin:0 0 12px}
+.pg-punti i{width:6px;height:6px;border-radius:50%;background:var(--border-strong)}
+.pg-punti i.on{background:var(--primary)}
+.pg-avviso{color:var(--negative-ink, #e5484d)}
+.pg-cod{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.pg-cod p{margin:0;line-height:1.45}
+.pg-invia{margin-top:12px;width:100%;text-decoration:none}
+.pg-invia[aria-disabled="true"]{opacity:.45}
+.invito-pg .cp-ico.pg-mini{width:56px;height:64px;border-radius:14px;overflow:hidden;background:#fff}
+.invito-pg .pg-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.invito-pg .cp-btn a.a-btn{text-decoration:none}
 /* Banner in Home per i calciatori, e il bollino sulla scheda (044) */
-.invito-calc .cp-ico.cp-logo{background:var(--c-titano-700, #21397F)}
-.invito-calc .cp-logo .logo{width:24px;height:24px}
+.invito-calc .cp-ico.cp-logo,.invito-pg .cp-ico.cp-logo{background:var(--c-titano-700, #21397F)}
+.invito-calc .cp-logo .logo,.invito-pg .cp-logo .logo{width:24px;height:24px}
 .aderito{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--font-display);color:var(--positive-ink);background:var(--positive-soft);border-radius:999px;padding:3px 10px}
 .aderito .ic{width:12px;height:12px}
 /* La console: le richieste dei calciatori */
@@ -2773,6 +2826,7 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .adm-ades:first-child{border-top:0}
 .adm-ades .riga1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .adm-ades .tags{display:flex;flex-wrap:wrap;gap:5px}
+.adm-ades .pg-togli{color:var(--negative);font-weight:600}
 .adm-ades .tags span{font-size:11.5px;border:1px solid var(--border);border-radius:6px;padding:1px 6px;color:var(--text-muted)}
 .adm-ades .azioni{display:flex;flex-wrap:wrap;gap:6px}
 .stato-ades{font:700 11px var(--font-display);padding:3px 8px;border-radius:999px;white-space:nowrap}
@@ -3635,6 +3689,17 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .a-hero.foto{--cielo:36px}
 .a-hero.foto .sfondo img{object-position:center 30%}
 .a-hero{gap:10px;padding:12px 16px 14px}
+/* Alex, 02/12 (screenshot, tema chiaro di notte): dietro i numeri un blu
+   «sovrastava» l'altro con una riga netta. Il gradiente aveva una fermata
+   fissa (+140px sotto la foto) e una all'80%: con la copertina bassa l'80%
+   cadeva prima e il colore saltava. Ora le fermate vanno sempre in ordine
+   (max), e anche col tema chiaro la copertina sfuma nel fondo della pagina,
+   sotto i bottoni, invece di finire con uno stacco netto. */
+.a-hero.foto{padding-bottom:40px;
+  background:linear-gradient(180deg,#2B45B5 0,#2B45B5 calc(var(--cielo) + var(--fh) - 10px),#3A5FD0 calc(var(--cielo) + var(--fh) + 110px),#4558E0 max(80%,calc(var(--cielo) + var(--fh) + 170px)),#5340E6 100%)}
+.a-hero.foto.notte{background:linear-gradient(180deg,#14287A 0,#14287A calc(var(--cielo) + var(--fh) - 10px),#2A3FB0 calc(var(--cielo) + var(--fh) + 110px),#3E48D2 max(80%,calc(var(--cielo) + var(--fh) + 170px)),#5340E6 100%)}
+.a-hero.foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 45%,transparent) 50%,color-mix(in srgb,var(--bg) 85%,transparent) 80%,var(--bg) 100%)}
 :root[data-theme="dark"] .a-hero.foto{padding-bottom:22px}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .a-hero.foto{padding-bottom:22px} }
 .a-hero .hero-io{display:flex;align-items:flex-end;gap:12px;min-width:0}
@@ -3851,3 +3916,22 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 @keyframes fs-aura-respira{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes fs-scintilla{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.fs-aura::before,.fs-aura::after,.fs-scintilla{animation:none}}
+
+/* ---- LA DIRETTA (083, Alex 01/12): partite del campionato in corso ----
+   Il puntino rosso pulsa finche' si gioca; il numero resta quello della
+   FSGC adesso. Sulle pastiglie dei voti un bordo rosso: quel voto cambia
+   ancora, conta quello del referto. */
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E5322D;margin-right:5px;vertical-align:middle;box-shadow:0 0 0 0 rgba(229,50,45,.6);animation:live-pulsa 1.6s ease-out infinite}
+@keyframes live-pulsa{0%{box-shadow:0 0 0 0 rgba(229,50,45,.55)}70%{box-shadow:0 0 0 7px rgba(229,50,45,0)}100%{box-shadow:0 0 0 0 rgba(229,50,45,0)}}
+@media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+.real .rr .sc.live,.daygroup .rr .sc.live{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;color:var(--text)}
+.real .rr .sc.live small,.daygroup .rr .sc.live small{font:700 9px var(--font-body);letter-spacing:.1em;color:#E5322D;margin-top:2px;display:flex;align-items:center}
+.real .rr .sc.live.finale small,.daygroup .rr .sc.live.finale small{color:var(--text-muted)}
+.real.diretta .rr span:not(.sc){white-space:normal}
+.mcard .score.live{display:flex;flex-direction:column;align-items:center;line-height:1}
+.mcard .score.live small{display:flex;align-items:center;font:700 11px var(--font-body);letter-spacing:.02em;color:var(--text-muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.pill.live{box-shadow:0 0 0 2px #E5322D,0 2px 6px rgba(0,0,0,.2)}
+.l-sub .live-dot{margin-right:6px}
+
+/* Console › Da confermare: l'indirizzo che sembra scritto male. */
+.adm-u .refuso-mail{margin:6px 0 0;color:var(--c-oro-500,#D99A00)}

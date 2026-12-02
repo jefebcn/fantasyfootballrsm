@@ -167,7 +167,7 @@ export const gioco = {
       ? `<div class="a-card ce-mistero ce-perso"><span class="ce-sagoma" aria-hidden="true">?</span><div><b>${t('Non l\'hai indovinato')}</b><p>${t('Sei tentativi finiti. Vuoi sapere chi era?')}</p><button class="a-btn sec" data-rivela>${t('Rivela il giocatore')}</button></div></div>`
       : finito
       ? `<div class="a-card ce-rivela">${avatarGrande(mistero, club)}<div><span class="small muted">${vinto ? t('Indovinato in {n}', { n: tentativi.length }) : t('Era lui')}</span><b>${esc(mistero.firstName)} ${esc(mistero.lastName)}</b><span>${esc(club?.name || '')}</span></div></div>`
-      : `<div class="a-card ce-mistero"><span class="ce-sagoma" aria-hidden="true">?</span><p>${t('Un giocatore del Campionato Sammarinese. Scrivi un nome o sceglilo dalla lista: per squadra, ruolo, età, quotazione, presenze e gol ti dico quanto ci sei vicino.')}</p></div>`;
+      : `<div class="a-card ce-mistero"><span class="ce-sagoma" aria-hidden="true">?</span><p>${t('Un giocatore del campionato del Titano. Scrivi un nome o sceglilo dalla lista: per squadra, ruolo, età, quotazione, presenze e gol ti dico quanto ci sei vicino.')}</p></div>`;
     const griglia = righe.length ? `<div class="ce-griglia" role="table" aria-label="${t('I tuoi tentativi')}">
       <div class="ce-riga ce-intesta" role="row"><span></span>${Object.values(NOMI).map((n) => `<span role="columnheader">${t(n)}</span>`).join('')}</div>
       ${righe.map(({ p, r }) => `<div class="ce-riga" role="row"><span class="ce-chi">${esc(p.lastName)}</span>${r.map(cella).join('')}</div>`).join('')}

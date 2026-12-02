@@ -2,13 +2,14 @@ import * as S from '../state.js';
 import { esc, icon, pic, t, lingua } from '../ui.js';
 import { tintaLeggibile } from '../colore.js';
 import { applyTheme } from '../app.js';
-import { CONTATTO, LINGUE } from '../config.js';
+import { CONTATTO, LINGUE, INVITO_PERSONAGGIO, PERSONAGGI_ATTIVI } from '../config.js';
 import * as AV from '../notifiche.js';
 import { VERSIONE } from '../versione.js';
 import * as diagnostica from '../diagnostica.js';
 import { scaricaMieiDati } from '../miei-dati.js';
 import { misure } from '../schermo.js';
 import { apriNuovaPassword } from './nuova-password.js';
+import { ricordaPersonaggio } from './personaggio.js';
 
 const row = (ic, title, sub, action = '', cls = '') => `<button class="setting ${cls}" ${action ? `data-act="${action}"` : 'disabled style="cursor:default"'}><i class="ico${typeof ic === 'object' ? ' illus' : ''}">${typeof ic === 'object' ? pic(ic.m, 'menu') : icon(ic)}</i><span class="txt"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${action ? icon('chev', 'ic sm chev') : ''}</button>`;
 /**
@@ -88,6 +89,99 @@ function apriAvvisi(ctx) {
   riallinea();
 }
 
+/**
+ * «Il tuo personaggio» (084, Alex 02/12). Il testo del consenso promette il
+ * ritiro «dal tuo profilo nell'app»: qui. Le richieste mandate con l'accesso
+ * fatto sono gia' dell'account; quella mandata da questo telefono senza
+ * accesso si collega da sola; quella mandata altrove (il link nelle storie
+ * apre il browser di Instagram) si collega scrivendo il codice FT-XXXX.
+ * Il ritiro scrive la data; togliere il disegno dall'app resta un passo di
+ * chi amministra (la console lo segnala), entro i 7 giorni promessi.
+ */
+let pers = null;          // le mie richieste; null finche' non arrivano, o senza la 084
+let persDi = null;        // di quale account sono
+let persConferma = null;  // la richiesta per cui si sta chiedendo «sei sicuro?»
+const provati = new Set(); // codici di questo telefono gia' tentati: uno sbagliato non si ritenta a ogni visita
+const dataBreve = (d) => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+const viva = (a) => !a.ritirato_at && a.stato !== 'respinto';
+function statoPers(a) {
+  if (a.ritirato_at) return `Ritirato il ${dataBreve(a.ritirato_at)}`;
+  if (a.stato === 'verificato') return PERSONAGGI_ATTIVI[a.player_id] ? 'Attivo: è nell\'app al posto dell\'avatar' : 'Verificato: lo stiamo disegnando';
+  if (a.stato === 'respinto') return 'Non siamo riusciti a verificarla';
+  return 'In attesa di verifica: manda il codice a @fantatitano su Instagram';
+}
+function persSotto() {
+  const l = pers || [];
+  const a = l.find(viva) || l[0];
+  return a ? statoPers(a) : 'Chiedilo, o collega la richiesta che hai già mandato';
+}
+async function caricaPers() {
+  const io = S.currentUser()?.id || null;
+  if (!io || persDi === io) return false;
+  const lista = await S.mieiPersonaggi().catch(() => null);
+  if (!lista) return false;
+  pers = lista; persDi = io;
+  const mio = ricordaPersonaggio();
+  if (mio?.codice && !mio.inCorso && !provati.has(mio.codice) && !lista.some((a) => a.codice === mio.codice)) {
+    provati.add(mio.codice);
+    const r = await S.collegaPersonaggio(mio.codice).catch(() => null);
+    if (r?.ok) pers = (await S.mieiPersonaggi().catch(() => null)) || pers;
+  }
+  return true;
+}
+function apriPersonaggio(ctx, dopo) {
+  const disegna = (msg = '') => {
+    const lista = pers || [];
+    const vive = lista.filter(viva);
+    ctx.sheet(`<h3>Il tuo personaggio</h3>
+      ${lista.map((a) => `<div class="pf-pg${a.ritirato_at ? ' via' : ''}">
+          <b>${esc(a.nome)}${a.squadra ? ` <span>· ${esc(a.squadra)}</span>` : ''}</b>
+          <span class="pf-pg-st">${esc(statoPers(a))}</span>
+          <span class="small muted">Codice <b class="mono">${esc(a.codice || '—')}</b> · inviata il ${dataBreve(a.created_at)}</span>
+          ${a.ritirato_at ? '' : persConferma === a.id
+    ? `<p class="auth-hint">Entro 7 giorni il personaggio sparisce dall'app e torna l'avatar di sempre. Per riaverlo serve una richiesta nuova.</p>
+             <div class="pf-pg-az"><button class="a-btn danger" data-pg="ritira-si" data-id="${a.id}">Sì, ritiralo</button><button class="a-btn sec" data-pg="annulla">Annulla</button></div>`
+    : `<button class="a-btn sec" data-pg="ritira" data-id="${a.id}">Ritira il personaggio</button>`}
+        </div>`).join('')}
+      ${vive.length ? '' : `${lista.length ? '' : '<p class="auth-hint">Giochi nel campionato del Titano? Ti disegniamo un personaggio a fumetto che ti somiglia, con la maglia della tua squadra. Gratis.</p>'}
+        <a class="a-btn" href="#/personaggio">${lista.length ? 'Fai una richiesta nuova' : 'Chiedi il tuo personaggio'}</a>
+        <label class="lbl" for="pg-cod" style="margin-top:16px">L'hai già chiesto dal link, senza accesso? Scrivi il codice che hai ricevuto</label>
+        <input class="field-input mono" id="pg-cod" placeholder="FT-XXXX" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        ${msg ? `<p class="auth-hint pf-pg-msg" role="alert">${esc(msg)}</p>` : ''}
+        <button class="a-btn sec" data-pg="collega" style="margin-top:10px">Collega la richiesta</button>`}
+      <p class="auth-hint">Ritirarlo non costa niente e non ha conseguenze. Puoi farlo anche scrivendo a @fantatitano su Instagram o a support@fantatitano.site.</p>`);
+    const sh = document.getElementById('sheet');
+    sh.onclick = async (e) => {
+      const b = e.target.closest('[data-pg]'); if (!b) return;
+      const v = b.dataset.pg; const id = Number(b.dataset.id);
+      if (v === 'ritira') { persConferma = id; disegna(); return; }
+      if (v === 'annulla') { persConferma = null; disegna(); return; }
+      b.disabled = true;
+      if (v === 'ritira-si') {
+        try {
+          const q = await S.ritiraPersonaggio(id);
+          pers = pers.map((a) => (a.id === id ? { ...a, ritirato_at: q || new Date().toISOString() } : a));
+          persConferma = null; disegna(); dopo();
+          ctx.toast('Ritirato: entro 7 giorni torna l\'avatar di sempre');
+        } catch (err) { b.disabled = false; ctx.toast(err.message || 'Non è stato possibile ritirarlo: riprova'); }
+        return;
+      }
+      if (v === 'collega') {
+        const c = document.getElementById('pg-cod')?.value || '';
+        if (!c.trim()) { b.disabled = false; disegna('Scrivi il codice che hai ricevuto, tipo FT-AB12'); return; }
+        try {
+          const r = await S.collegaPersonaggio(c);
+          if (!r?.ok) { disegna(r?.motivo || 'Codice non trovato'); return; }
+          pers = (await S.mieiPersonaggi().catch(() => null)) || pers;
+          disegna(); dopo(); ctx.toast('Richiesta collegata al tuo account');
+        } catch (err) { disegna(err.message || 'Non è stato possibile collegarla: riprova'); }
+      }
+    };
+  };
+  persConferma = null;
+  disegna();
+}
+
 const group = (title, inner) => `<section class="group"><h3>${title}</h3>${inner}</section>`;
 
 /** Il sottotitolo della riga nel profilo: guarda la preferenza e il permesso,
@@ -135,6 +229,10 @@ export const impostazioni = {
       ${CONTATTO ? row('star', 'Sponsor e collaborazioni', 'Per proporre uno sponsor, una collaborazione o chiedere informazioni', 'collabora') : ''}
       ${row('gear', 'Impostazioni avanzate', 'Tema, lega, server e diagnostica', 'avanzate')}`);
 
+    // la riga resta anche a invito spento: chi ha una richiesta deve poterla ritirare
+    const personaggio = u && (INVITO_PERSONAGGIO || pers?.length)
+      ? group('Personaggio', row('shirt', 'Il tuo personaggio', persSotto(), 'personaggio')) : '';
+
     const conto = group('Account', `
       ${row('shield', 'Privacy e dati', 'Cosa salva l\'app, chi lo vede, come si cancella', 'privacy')}
       ${row('down', 'Scarica i tuoi dati', 'Un file con account, squadra, rosa e formazioni', 'esporta')}
@@ -147,7 +245,7 @@ export const impostazioni = {
       ${row('out', 'Esci', 'Torni alla schermata di accesso', 'logout', 'danger')}
       ${row('trash', 'Cancella il profilo', 'Via account, squadre, rose e formazioni. Non si torna indietro', 'elimina-profilo', 'danger')}`);
 
-    return `<main class="a-body">${testa}${generale}${conto}
+    return `<main class="a-body">${testa}${generale}${personaggio}${conto}
       <p class="auth-foot">Versione ${VERSIONE} · motore ${S.rules().engineVersion}<br>FANTATITANO™ · marchio depositato</p></main>`;
   },
 
@@ -156,6 +254,12 @@ export const impostazioni = {
       ctx.sheet(`<h3>${title}</h3><label class="lbl" for="pv">${label}</label><input class="field-input" id="pv" ${attrs}>${nota ? `<p class="auth-hint" style="margin:8px 0 0">${nota}</p>` : ''}<button class="a-btn" id="pv-save" style="margin-top:12px">Salva</button>`);
       document.getElementById('pv-save').onclick = () => onSave(document.getElementById('pv').value.trim());
     };
+    // le richieste del personaggio arrivano dopo: si aggiorna solo il sottotitolo
+    const aggiornaPers = () => {
+      const r = root.querySelector('[data-act="personaggio"] .txt span');
+      if (r) r.textContent = persSotto(); else if (pers?.length && root.querySelector('.pf-testa')) ctx.render(); // la stessa mount serve anche le avanzate
+    };
+    caricaPers().then((nuove) => { if (nuove) aggiornaPers(); });
     root.querySelector('main').addEventListener('click', async (e) => {
       // button[data-theme] e non [data-theme]: applyTheme() scrive data-theme
       // sull'<html>, quindi closest('[data-theme]') risaliva fino alla radice
@@ -169,6 +273,7 @@ export const impostazioni = {
       const a = e.target.closest('[data-act]'); if (!a) return;
       const act = a.dataset.act;
       if (act === 'logout') { await S.signOut(); ctx.go('login'); return; }
+      if (act === 'personaggio') { apriPersonaggio(ctx, aggiornaPers); return; }
       if (act === 'avanzate') { ctx.go('impostazioni/avanzate'); return; }
       if (act === 'guida') { ctx.go('guida'); return; }
       if (act === 'sfondo') { S.store.set({ sfondoFoto: !S.store.get().sfondoFoto }); ctx.render(); return; }
@@ -323,15 +428,15 @@ export const impostazioni = {
         const mancanti = S.gareDaCaricare();
         if (!mancanti.length) { ctx.toast('I referti sono già tutti in lega'); return; }
         const gio = S.giornateDi(mancanti);
-        if (!confirm(`Caricare in lega i referti FSGC di ${mancanti.length === 1 ? 'una partita' : `${mancanti.length} partite`} (${gio.length === 1 ? `giornata ${gio[0]}` : `giornate ${gio.join(', ')}`})? Formazioni, marcatori, assist e cartellini veri.`)) return;
+        if (!confirm(`Caricare in lega i referti ufficiali di ${mancanti.length === 1 ? 'una partita' : `${mancanti.length} partite`} (${gio.length === 1 ? `giornata ${gio[0]}` : `giornate ${gio.join(', ')}`})? Formazioni, marcatori, assist e cartellini veri.`)) return;
         try { const e = await S.caricaRefertiMancanti(); ctx.toast(`Caricati: ${e.eventi} eventi, ${e.presenze} presenze`); } catch (err) { ctx.toast(err.message); }
         return;
       }
       if (act === 'riallinea') {
         const gare = S.refertiDaAggiornare();
-        if (!gare.length) { ctx.toast('In lega i referti sono già come quelli FSGC'); return; }
+        if (!gare.length) { ctx.toast('In lega i referti sono già come quelli ufficiali'); return; }
         const nomi = gare.map((id) => { const m = S.match(id); return `${m.matchday}ª ${S.clubsById.get(m.homeClubId)?.name || m.homeClubId}–${S.clubsById.get(m.awayClubId)?.name || m.awayClubId}`; });
-        if (!confirm(`La FSGC ha completato il referto di ${gare.length === 1 ? 'una partita' : `${gare.length} partite`}:\n${nomi.join('\n')}\n\nRiscriverle in lega col referto? Eventuali modifiche fatte a mano su queste partite si perdono.`)) return;
+        if (!confirm(`È stato completato il referto di ${gare.length === 1 ? 'una partita' : `${gare.length} partite`}:\n${nomi.join('\n')}\n\nRiscriverle in lega col referto? Eventuali modifiche fatte a mano su queste partite si perdono.`)) return;
         try { const e = await S.aggiornaReferti(); ctx.toast(`Aggiornate ${e.gare.length === 1 ? 'una partita' : `${e.gare.length} partite`}: ${e.presenze} presenze, ${e.eventi} eventi`); } catch (err) { ctx.toast(err.message); }
         return;
       }
@@ -363,14 +468,14 @@ export const avanzate = {
       ${row({ m: 'voti' }, 'Inserisci eventi', `Giornata ${S.currentMatchday()}`, 'admin')}
       ${row({ m: 'statistiche' }, 'Carica i referti mancanti', 'Succede da solo all\'apertura: qui si forza a mano', 'seed')}
       ${(() => { const n = S.refertiDaAggiornare().length; return row({ m: 'statistiche' }, 'Aggiorna i referti cambiati',
-    n ? `${n === 1 ? 'Una partita diversa' : `${n} partite diverse`} dal referto FSGC` : 'In lega come nei referti FSGC', 'riallinea'); })()}`) : '';
+    n ? `${n === 1 ? 'Una partita diversa' : `${n} partite diverse`} dal referto ufficiale` : 'In lega come nei referti ufficiali', 'riallinea'); })()}`) : '';
 
     // Le righe tecniche (server, diagnostica, misure) le vede solo chi
     // amministra l'app: Alex, 13/10, non vuole in vetrina che server si usa.
     const tecnico = S.isAdmin();
     const data = group('Dati', `
       ${row({ m: 'quotazioni' }, 'Da dove vengono i dati', 'Lega, formazioni e voti sul nostro server; listone e calendario generati dall\'app')}
-      ${row('shield', 'Atleti e società', 'Nomi e risultati dai referti pubblici della FSGC: i dettagli in Licenze', 'licenze')}
+      ${row('shield', 'Atleti e società', 'Nomi e statistiche dai referti pubblici: i dettagli in Licenze', 'licenze')}
       ${S.isLeagueAdmin() ? row('clock', 'Calendario dei lock',
     S.lockDaSistemare() === 0 ? 'Allineato: il server chiude le formazioni quando le chiude l\'app'
       : `${S.lockDaSistemare()} giornate da allineare — toccami`, 'lock-cal',

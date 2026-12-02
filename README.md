@@ -25,6 +25,7 @@ in modo deterministico: sono uguali per tutte le leghe e non serve caricarli.
 | `src/backend.js` · `src/config.js` | Adattatore Supabase (leghe, rose, formazioni, dato globale, realtime) e chiavi pubbliche |
 | `src/auth-clerk.js` | Identità via Clerk, **disattivata**: si accende valorizzando `CLERK_PUBLISHABLE_KEY` in `src/config.js` |
 | `src/views/pronostici.js` · `supabase/migrations/071-pronostici.sql` | Pronostici della giornata (1 X 2 e risultato esatto, anche senza lega): chiusi dal database col blocco della giornata, classifica e percentuali solo a giornata chiusa |
+| `src/views/natale.js` · `src/natale.js` · `supabase/migrations/085-natale.sql` | Le 4 sfide di Natale (3–24/12): pagina `#/futsal/natale` col tema del futsal, riquadro nelle home di calcio e futsal e nelle leghe; sfida 1 Scarta i Regali (3 pacchi, 3 carte estratte dal database una volta sola, una scelta per pacco, punti della 13ª del futsal) |
 | `src/views/onboarding.js` · `media/` | Presentazione al primo avvio su sfondo video (`media/intro.mp4`, facoltativo) |
 | `supabase/migrations/` | Migrazioni SQL; la 001 rende l'identità indipendente dal fornitore (Clerk o Supabase Auth) |
 | `supabase/schema.sql` | Tabelle, funzioni (`create_league`, `join_league`, lock formazioni, congelamento), trigger di log e policy RLS |
@@ -54,6 +55,13 @@ l'ignoreCommand risponde a «devo ignorare questo commit?»: uscita 0 = ignora
 quindi una versione rotta era online da un pezzo quando il rosso arrivava.
 Le prove col browser restano in CI: servono un Chromium, e dieci minuti di
 attesa a ogni push non si mettono davanti a una distribuzione.
+
+**Si paga ogni minuto di build** (Alex, 02/12). Lo stesso controllo, prima
+di tutto, salta il deploy se dall'ultimo deploy riuscito non cambia niente di
+quello che va online (l'`ELENCO` di `scripts/costruisci.mjs` + i file del
+build): un commit solo di `docs/`, `prove/`, `supabase/` non ripubblica il
+sito. Le anteprime dei rami sono spente nel progetto Vercel: online va solo
+`main`.
 
 ## Che giornata si gioca
 
@@ -142,8 +150,8 @@ conferma digitata · registro modifiche.
 
 ## Chi lo fa
 
-Progetto di **Alex Conti**, che lo cura e ne decide le scelte. Gestito da
-Mediterranean Digital Solutions Ltd (Malta), che è il titolare del trattamento:
+Progetto di **Alex Conti**, che lo cura e ne decide le scelte, ed è anche il titolare del
+trattamento (dal 02/12/2026, a San Marino; prima era Mediterranean Digital Solutions Ltd, Malta):
 i dati completi stanno in `src/config.js` ed escono nelle pagine legali dell'app.
 
 ## Riferimenti

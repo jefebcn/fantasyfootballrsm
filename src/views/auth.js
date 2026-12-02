@@ -2,6 +2,7 @@ import * as S from '../state.js';
 import { esc, icon, logo, marchio, t } from '../ui.js';
 import { ETA_MINIMA } from '../config.js';
 import { erroreRegole } from '../password.js';
+import { suggerisciEmail } from '../email-refusi.js';
 
 let tab = 'in';            // 'in' | 'up' | 'link'
 let pending = null;        // { email, kind: 'confirm' | 'link' }
@@ -12,6 +13,8 @@ let emailGia = null;        // l'e-mail che ha gia' un account: la si rimette in
 // schermata: prima ogni «password non corretta» svuotava anche l'e-mail (e il
 // nome all'iscrizione), e si ricominciava da capo. La password no: si riscrive.
 let scritti = {};
+// L'e-mail per cui si e' risposto «No, è giusta» a «Intendevi …?».
+let refusoOk = null;
 
 let pendingTab = null;
 /** Consente a un'altra vista di aprire l'accesso già sulla scheda giusta. */
@@ -95,6 +98,13 @@ export const login = {
         try { await S.resetPassword(email); scritti = { email }; notice = { kind: 'ok', text: t('Link mandato a {email}. Aprilo e scegli subito la password nuova: l\'app te la chiede appena entri. Il link vale una volta sola.', { email }) }; ctx.render(); } catch (err) { fail(err); }
         return;
       }
+      const rf = e.target.closest('[data-refuso]');
+      if (rf) {
+        const box = rf.closest('.refuso'); const campoEmail = root.querySelector('#email');
+        if (campoEmail) { if (rf.dataset.refuso === 'si') campoEmail.value = box.dataset.proposta; else refusoOk = campoEmail.value.trim(); }
+        box.remove(); root.querySelector('#primary')?.click();
+        return;
+      }
       if (!e.target.closest('#primary') || busy) return;
 
       if (pending) {                                       // verifica del codice a 6 cifre
@@ -105,6 +115,10 @@ export const login = {
       }
       const email = val('#email');
       if (!valid(email)) { fail(new Error('Inserisci un\'e-mail valida.')); return; }
+      // gmail.con, gnail.com, icloud.it: la mail non arriverebbe mai. Si chiede
+      // prima di creare l'account, senza ridisegnare (la password resta scritta).
+      const proposta = tab !== 'in' && refusoOk !== email ? suggerisciEmail(email) : null;
+      if (proposta) { mostraRefuso(root, proposta); return; }
       // «Ricorda la mia e-mail» fa esattamente quello che dice: niente password salvate.
       try {
         const spunta = root.querySelector('#ricorda');
@@ -140,6 +154,18 @@ export const login = {
     root.querySelector('main').addEventListener('keydown', (e) => { if (e.key === 'Enter') root.querySelector('#primary')?.click(); });
   },
 };
+
+/** «Intendevi …?» sotto il campo dell'e-mail: «Sì» corregge e va avanti, «No» va avanti com'era. */
+function mostraRefuso(root, proposta) {
+  root.querySelector('.refuso')?.remove();
+  const campo = root.querySelector('#email')?.closest('.campo');
+  if (!campo) return;
+  const box = document.createElement('div');
+  box.className = 'avviso refuso'; box.setAttribute('role', 'alert'); box.dataset.proposta = proposta;
+  box.innerHTML = `${icon('warn', 'ic sm')}<span>${t('Intendevi <b>{email}</b>?', { email: esc(proposta) })}
+    <span class="scelte"><button type="button" data-refuso="si">${t('Sì, correggi')}</button><button type="button" data-refuso="no">${t('No, è giusta')}</button></span></span>`;
+  campo.after(box);
+}
 
 const PROVIDER = { google: ['google', 'Continua con Google'], apple: ['apple', 'Continua con Apple'] };
 function socialBlock() {

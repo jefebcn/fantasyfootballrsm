@@ -87,6 +87,8 @@ function builder(table) {
           // come Supabase: al massimo max_rows righe per richiesta (1000), il
           // resto non arriva e nessuno lo dice. Le prove possono abbassarlo.
           data = data.slice(0, globalThis.__MAX_RIGHE__ ?? 1000); }
+        // 085: dei pacchi di Natale si leggono solo i propri (RLS)
+        if (op === 'select' && table === 'natale_pacchi') data = data.filter((r) => r.user_id === userId);
         if (op === 'insert') { const list = (Array.isArray(payload) ? payload : [payload]).map(withDefaults); guardFrozen(table, list); if (table === 'adesioni_giocatori') list.forEach((r) => sigillo(r, null)); if (table === 'prove_consenso') list.forEach((r) => { r.id = T('prove_consenso').length + 1; r.impronta = Math.random().toString(16).slice(2).padEnd(64, '0'); r.caricata_at = now(); r.caricata_da = userId; }); rows.push(...list); data = list.map(expand); }
         if (op === 'upsert' && table === 'profiles') globalThis.__mockProfiloScritto = true;
         if (op === 'upsert') { const list = (Array.isArray(payload) ? payload : [payload]); guardFrozen(table, list); for (const r of list) { const i = rows.findIndex((x) => pk.every((k) => x[k] === r[k])); if (i >= 0) rows[i] = { ...rows[i], ...r }; else rows.push(withDefaults(r)); } data = list; }
@@ -109,6 +111,7 @@ function sigillo(r, prima) {
   if (!prima) {
     r.id = T('adesioni_giocatori').length + 1;
     Object.assign(r, { created_at: now(), ip: '127.0.0.1', dispositivo: (typeof navigator !== 'undefined' && navigator.userAgent) || 'prova', stato: r.stato || 'attesa' });
+    r.utente = userId || null; // 084: l'account lo scrive il database, non il telefono
   } else if (r.stato === 'verificato' && prima.stato !== 'verificato') { r.verificato_at = now(); r.verificato_da = userId; }
   const ev = !prima ? 'inviata' : (r.ritirato_at && !prima.ritirato_at) ? 'ritirata'
     : (r.stato === 'verificato' && prima.stato !== 'verificato') ? 'verificata' : (r.stato === 'respinto' && prima.stato !== 'respinto') ? 'respinta' : null;
@@ -225,6 +228,28 @@ export function createClient(_url, _key, opts) {
             localStorage.setItem(CHIAVE, JSON.stringify(salv));
           } catch { /* quota */ }
           return { data: null, error: null };
+        }
+        // 084: il personaggio nel profilo, come le funzioni vere
+        if (name === 'miei_personaggi' || name === 'collega_personaggio' || name === 'ritira_personaggio') {
+          if (!userId) throw new Error('permission denied for function ' + name);
+          const pg = (r) => /^Personaggio/.test(r.nota || '');
+          if (name === 'miei_personaggi') {
+            return { data: T('adesioni_giocatori').filter((r) => pg(r) && r.utente === userId).slice().reverse()
+              .map(({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at }) => ({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at: ritirato_at || null })), error: null };
+          }
+          if (name === 'collega_personaggio') {
+            let c = String(args.p_codice || '').replace(/\s/g, '').toUpperCase(); if (/^[A-Z0-9]{4}$/.test(c)) c = 'FT-' + c;
+            const r = T('adesioni_giocatori').find((x) => pg(x) && x.codice === c);
+            if (!r) return { data: { ok: false, motivo: 'Nessuna richiesta del personaggio con questo codice' }, error: null };
+            if (r.utente === userId) return { data: { ok: true, id: r.id }, error: null };
+            if (r.utente) return { data: { ok: false, motivo: 'Questa richiesta è già collegata a un altro account' }, error: null };
+            if (r.ritirato_at) return { data: { ok: false, motivo: 'Questa richiesta è già stata ritirata' }, error: null };
+            r.utente = userId; persisti(); return { data: { ok: true, id: r.id }, error: null };
+          }
+          const r = T('adesioni_giocatori').find((x) => pg(x) && x.id === args.p_id && x.utente === userId && !x.ritirato_at);
+          if (!r) throw new Error('Non c\'è una richiesta tua da ritirare');
+          const prima = { ...r }; r.ritirato_at = now(); sigillo(r, prima); persisti();
+          return { data: r.ritirato_at, error: null };
         }
         if (name === 'verifica_registro') return { data: { righe: T('consensi_registro').length, integro: true, prima_rotta: null }, error: null };
         // Il contatore dello sponsor (018) sta PRIMA del controllo
@@ -477,6 +502,65 @@ export function createClient(_url, _key, opts) {
           if (!r) T('gioco_partite').push({ user_id: userId, giorno: g, tentativi: t, vinto: !!args.p_vinto });
           else if (t >= r.tentativi) { r.tentativi = t; r.vinto = r.vinto || !!args.p_vinto; }
           persisti(); return { data: null, error: null };
+        }
+        // 085: le sfide di Natale, con le stesse regole del database
+        if (name === 'natale_apri' || name === 'natale_scegli' || name === 'natale_classifica') {
+          const sf = T('natale_sfide').find((x) => x.sfida === args.p_sfida);
+          const chiusa = sf && new Date(sf.chiude_at) <= new Date();
+          const mio = (r) => T('natale_pacchi').find((x) => x.user_id === userId && x.sfida === args.p_sfida && x.reparto === r);
+          if (name === 'natale_apri') {
+            const c = mio(args.p_reparto); if (c) return { data: c.carte, error: null };
+            if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+            if (new Date(sf.apre_at) > new Date()) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            const g = T('natale_gruppo').filter((x) => x.sfida === args.p_sfida && x.reparto === args.p_reparto).map((x) => x.carta).sort(() => Math.random() - 0.5).slice(0, 3);
+            if (g.length !== 3) return { data: null, error: { message: 'Pacco vuoto' } };
+            T('natale_pacchi').push({ user_id: userId, sfida: args.p_sfida, reparto: args.p_reparto, carte: g, scelta: null, aperto_at: now(), scelto_at: null });
+            persisti(); return { data: g, error: null };
+          }
+          if (name === 'natale_scegli') {
+            const c = mio(args.p_reparto);
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            if (!c || c.scelta || !c.carte.includes(args.p_carta)) return { data: null, error: { message: 'Scelta non valida o già fatta' } };
+            c.scelta = args.p_carta; c.scelto_at = now(); persisti(); return { data: null, error: null };
+          }
+          const per = new Map();
+          for (const p of T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && x.scelta)) (per.get(p.user_id) || per.set(p.user_id, []).get(p.user_id)).push(p);
+          const righe = [...per].filter(([, ps]) => ps.length === 3).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
+            porta: ps.find((x) => x.reparto === 'P').scelta, difesa: ps.find((x) => x.reparto === 'D').scelta, attacco: ps.find((x) => x.reparto === 'A').scelta,
+            finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
+          return { data: righe.filter((r) => chiusa || r.mio), error: null };
+        }
+        // 087: Palleggi con Tito, con le stesse regole del database
+        if (name === 'natale_palleggi_via') {
+          const sf = T('natale_sfide').find((x) => x.sfida === 4);
+          if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const prova = new Date(sf.apre_at) > new Date();
+          if (prova && !admin) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+          if (new Date(sf.chiude_at) <= new Date()) return { data: null, error: { message: 'La sfida è chiusa' } };
+          for (const x of T('natale_palleggi').filter((x) => x.user_id === userId && x.stato === 'in corso')) { x.stato = 'scartata'; x.motivo = 'lasciata a metà'; }
+          const r = { id: T('natale_palleggi').length + 1, user_id: userId, seme: Math.floor(Math.random() * 4294967296), via_at: now(), stato: 'in corso', palleggi: null, tocchi: null, prova };
+          T('natale_palleggi').push(r); persisti();
+          return { data: [{ id: r.id, seme: r.seme, via_at: r.via_at }], error: null };
+        }
+        if (name === 'natale_palleggi_classifica') {
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const per = new Map();
+          const sf4 = T('natale_sfide').find((x) => x.sfida === 4);
+          const prima = sf4 && new Date(sf4.apre_at) > new Date();
+          for (const x of T('natale_palleggi').filter((x) => x.stato === 'valida' && x.palleggi > 0 && (!x.prova || (admin && prima)))) {
+            const m = per.get(x.user_id);
+            if (!m || x.palleggi > m.r.palleggi) per.set(x.user_id, { r: x, n: (m?.n || 0) + 1 }); else m.n++;
+          }
+          const righe = [...per].map(([u, { r, n }]) => ({ nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore', record: r.palleggi, fatto_at: r.fine_at, partite: n, mio: u === userId, partita: admin ? r.id : null }));
+          righe.sort((a, b) => b.record - a.record || a.fatto_at.localeCompare(b.fatto_at));
+          return { data: righe, error: null };
+        }
+        if (name === 'natale_palleggi_tocchi') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_admin) return { data: null, error: { message: 'Solo chi amministra l\'app' } };
+          const r = T('natale_palleggi').find((x) => x.id === args.p_id);
+          return { data: r ? [{ seme: r.seme, tocchi: r.tocchi, palleggi: r.palleggi, durata_ms: r.durata_ms, via_at: r.via_at, fine_at: r.fine_at }] : [], error: null };
         }
         // 071: i pronostici, con gli stessi conti del database (solo giornate chiuse)
         if (name === 'pronostici_classifica' || name === 'pronostici_percentuali') {
@@ -1012,5 +1096,23 @@ export function createClient(_url, _key, opts) {
     },
     channel() { const c = { on() { return c; }, subscribe() { return c; } }; return c; },
     removeChannel() {},
+    // la funzione Edge «palleggi» (087): rifà la partita col motore dell'app
+    functions: {
+      async invoke(nome, { body } = {}) {
+        if (nome !== 'palleggi') return { data: null, error: { message: `funzione sconosciuta ${nome}` } };
+        const P = await import('/src/palleggi.js');
+        const r = T('natale_palleggi').find((x) => x.id === body.id && x.user_id === userId);
+        if (!r) return { data: { errore: 'Partita sconosciuta' }, error: null };
+        if (r.stato !== 'in corso') return { data: { errore: 'Partita già chiusa: ne hai cominciata un\'altra?' }, error: null };
+        const v = P.rifai(r.seme, body.tocchi);
+        const passati = Date.now() - Date.parse(r.via_at);
+        Object.assign(r, { fine_at: now(), tocchi: body.tocchi, durata_ms: v.durata });
+        if (!v.ok) Object.assign(r, { stato: 'scartata', motivo: v.motivo });
+        else if (passati + 1000 < v.durata) Object.assign(r, { stato: 'scartata', motivo: 'più veloce dell\'orologio' });
+        else Object.assign(r, { stato: 'valida', palleggi: v.palleggi, motivo: null });
+        persisti();
+        return { data: { stato: r.stato, palleggi: r.stato === 'valida' ? r.palleggi : null, motivo: r.motivo }, error: null };
+      },
+    },
   };
 }

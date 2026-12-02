@@ -65,7 +65,7 @@ const SLIDES = [
     title: 'Si gioca<br><em>gratis</em>',
     points: [
       ['users', 'Con i tuoi amici', 'Crei una lega, fate l\'asta con 500 crediti e ogni settimana sfidi gli altri. Senza un gruppo c\'è la lega pubblica: la rosa la compri subito.'],
-      ['coppa', 'Non solo campionato', 'La Coppa Fantatitano si gioca sulle partite della Coppa Titano, con i gironi e poi l\'eliminazione diretta.'],
+      ['coppa', 'Non solo campionato', 'La Coppa Fantatitano si gioca sulle partite di coppa, con i gironi e poi l\'eliminazione diretta.'],
       ['star', 'Niente da pagare', 'Nessun abbonamento e nessun acquisto per vincere: contano solo la tua squadra e i voti del referto.'],
     ],
   },

@@ -20,6 +20,7 @@ import * as FB from './futsal-benvenuto.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
+import { riquadroNatale } from '../natale.js';
 
 /**
  * Lo stemma di una squadra del FantaFutsal. Con l'AURA DEL TITANO (3 amici
@@ -120,13 +121,13 @@ function daPreparare() {
 /** Lo stato del mercato per la giornata n (§ 13.7). */
 function mercato(n) {
   const c = F.chiusura(n);
-  if (!c) return { aperto: false, stato: 'chiuso', testo: 'Date non ancora fissate dalla FSGC' };
+  if (!c) return { aperto: false, stato: 'chiuso', testo: 'Date non ancora fissate' };
   const provvisoria = F.chiusuraProvvisoria(n);
   // una chiusura provvisoria passata senza date vere: non si sta giocando, la FSGC è in ritardo
   if (c.getTime() <= Date.now()) {
     // dopo l'ultima giornata non c'è più niente da giocare: lo si dice, invece di «si gioca»
     if (n >= F.GIORNATE && F.conclusa(n)) return { aperto: false, stato: 'chiuso', fine: true, testo: 'Stagione finita: ci vediamo alla prossima' };
-    return { aperto: false, stato: 'chiuso', testo: provvisoria ? 'Date non ancora fissate dalla FSGC' : `Chiuso ${quando(c)}: ${n >= F.GIORNATE ? 'ultima giornata' : 'si gioca'}` };
+    return { aperto: false, stato: 'chiuso', testo: provvisoria ? 'Date non ancora fissate' : `Chiuso ${quando(c)}: ${n >= F.GIORNATE ? 'ultima giornata' : 'si gioca'}` };
   }
   if (!V.quotazioniPronte(n)) {
     // la prima rosa si compra sempre, ai prezzi di oggi (Alex, 25/11: dal lancio
@@ -134,7 +135,7 @@ function mercato(n) {
     if (!inVigore(n - 1)) return { aperto: true, stato: 'aperto', provvisorio: true, testo: `Si chiude ${traQuanto(c)} · prezzi provvisori fino ai referti della ${n - 1}ª` };
     return { aperto: false, stato: 'attesa', testo: `Riapre con i referti della ${n - 1}ª${quandoReferti(n - 1) ? `, di solito ${quandoReferti(n - 1)} nel pomeriggio` : ''}` };
   }
-  return { aperto: true, stato: 'aperto', testo: `Si chiude ${traQuanto(c)}${provvisoria ? ' (data provvisoria: la FSGC non ha ancora fissato le partite)' : ''}` };
+  return { aperto: true, stato: 'aperto', testo: `Si chiude ${traQuanto(c)}${provvisoria ? ' (data provvisoria: le partite non hanno ancora una data ufficiale)' : ''}` };
 }
 
 /**
@@ -159,7 +160,7 @@ function attesa(n, riga) {
   if (F.riposa(n).includes(club)) return { breve: 'R', testo: 'riposa · a fine giornata prende la media' };
   const p = F.PARTITE.find((x) => x.g === n && (x.casa === club || x.ospite === club));
   if (p?.quando && new Date(p.quando).getTime() > Date.now()) return { breve: timeIt(p.quando), testo: `gioca ${dateIt(p.quando)} alle ${timeIt(p.quando)} · voto col referto` };
-  return { breve: '…', testo: 'voto in arrivo col referto FSGC' };
+  return { breve: '…', testo: 'voto in arrivo col referto ufficiale' };
 }
 /** Quante partite della giornata n aspettano ancora il referto. */
 const senzaReferto = (n) => F.PARTITE.filter((p) => p.g === n && !F.referto(n, p.casa)).length;
@@ -168,7 +169,7 @@ const senzaReferto = (n) => F.PARTITE.filter((p) => p.g === n && !F.referto(n, p
 function primaGiornata(n, m) {
   if (!m.provvisorio) return '';
   const giorno = quandoReferti(n - 1);
-  return `<div class="a-card fs-hero"><h3>La tua prima giornata è la ${n}ª</h3><p class="small muted">La ${n - 1}ª si sta ancora giocando: compri ai prezzi di oggi. Coi referti della FSGC, di solito il pomeriggio del giorno dopo l'ultima partita${giorno ? ` (${giorno})` : ''}, i prezzi cambiano; fino alla chiusura la prima rosa si rifà gratis quante volte vuoi.</p></div>`;
+  return `<div class="a-card fs-hero"><h3>La tua prima giornata è la ${n}ª</h3><p class="small muted">La ${n - 1}ª si sta ancora giocando: compri ai prezzi di oggi. Coi referti ufficiali, di solito il pomeriggio del giorno dopo l'ultima partita${giorno ? ` (${giorno})` : ''}, i prezzi cambiano; fino alla chiusura la prima rosa si rifà gratis quante volte vuoi.</p></div>`;
 }
 
 // ---------------------------------------------------------------- la squadra, sul server o sul telefono
@@ -238,10 +239,10 @@ function montaIscrizione(root, ctx) {
 
 /** Il gioco in quattro passi, come schermate di benvenuto. */
 const comeSiGioca = () => `<div class="fs-intro">
-  ${[['shirt', 'Crea la tua squadra', `${R.budget} crediti per comprare la Porta di una squadra e 8 giocatori veri del campionato sammarinese: 4 difensori e 4 attaccanti.`],
-    ['users', 'Sfida gli altri', 'Classifica generale, campionato dei tifosi, le tre Serie, la Coppa Titano e le leghe con gli amici: tutte con la stessa squadra.'],
+  ${[['shirt', 'Crea la tua squadra', `${R.budget} crediti per comprare la Porta di una squadra e 8 giocatori veri del futsal di San Marino: 4 difensori e 4 attaccanti.`],
+    ['users', 'Sfida gli altri', 'Classifica generale, campionato dei tifosi, le tre Serie, la Coppa FantaFutsal e le leghe con gli amici: tutte con la stessa squadra.'],
     ['edit', 'Gestisci la rosa', 'Ogni giornata scegli schema, chi va in campo, sesto uomo e capitano. Tra una giornata e l\'altra compri e vendi.'],
-    ['votes', 'Punti dai referti', 'I punti arrivano dai referti ufficiali FSGC: convocazioni, risultato, gol e cartellini. Le quotazioni salgono e scendono con le prestazioni.']]
+    ['votes', 'Punti dai referti', 'I punti arrivano dai referti ufficiali: convocazioni, risultato, gol e cartellini. Le quotazioni salgono e scendono con le prestazioni.']]
     .map(([ic, t, d], i) => `<div class="fs-passo"><i>${i + 1}</i>${icon(ic)}<b>${t}</b><p>${d}</p></div>`).join('')}
   <a class="fs-link" href="#/futsal/regolamento">Il regolamento completo ${icon('chev', 'ic sm')}</a></div>`;
 
@@ -308,7 +309,7 @@ export const futsalBenvenuto = {
   mount(root, ctx) { FB.montaBenvenuto(root, (finito) => { if (finito && !FS.io()) versoIscrizione = true; ctx.go('futsal'); }); },
 };
 export const futsalHome = {
-  title: 'Futsal', appbar: 'futsal', sub: () => 'Campionato di San Marino',
+  title: 'Futsal', appbar: 'futsal', sub: () => 'Futsal di San Marino',
   render() {
     const srv = FS.stato();
     const io = FS.io();
@@ -328,8 +329,9 @@ export const futsalHome = {
     return `<main class="a-body fs">
       ${nuovo && !FB.visto() ? FB.benvenutoHtml() : ''}
       ${selettore('futsal')}
+      ${riquadroNatale()}
       ${srv.attivo && F.conclusa(F.GIORNATE) ? fineStagione(ids) : ''}
-      ${nuovo ? `<div class="fs-benvenuto">${logoFs('grande')}<p>Il fanta del Campionato Sammarinese di Futsal</p></div>${comeSiGioca()}${iscrizione()}` : ''}
+      ${nuovo ? `<div class="fs-benvenuto">${logoFs('grande')}<p>Il fanta del futsal di San Marino</p></div>${comeSiGioca()}${iscrizione()}` : ''}
       ${io || !srv.attivo ? `<div class="fs-banda">
         <a class="fs-banda-top" href="#/futsal/squadra">${io ? stemmaSq(io) : stemma('cailungo')}<div><b>${esc(io?.squadra || 'La mia squadra')}</b><span>${io ? 'rosa e formazione' : 'sul telefono'}</span></div>${icon('chev', 'ic sm')}</a>
         ${io && srv.attivo ? bandaLeghe(srv, posto(ids, giocate)) : ''}</div>
@@ -340,7 +342,7 @@ export const futsalHome = {
         <a class="vr" href="#/futsal/classifica/generale">${icon('globe')}<span class="nm"><b>Generale</b><span>tutte le squadre · dalla 1ª</span></span><span class="ev">${srv.attivo ? posto(ids, giocate) : ''}</span>${icon('chev', 'ic sm')}</a>
         ${cuore ? `<a class="vr" href="#/futsal/classifica/tifosi-${cuore}">${stemma(cuore)}<span class="nm"><b>Tifosi ${esc(nomeSq(cuore))}</b><span>chi ha la tua squadra del cuore</span></span><span class="ev">${posto(tifosi, giocate)}</span>${icon('chev', 'ic sm')}</a>` : ''}
         <a class="vr" href="#/futsal/classifica/${serieOra.id}">${icon('flag')}<span class="nm"><b>${serieOra.nome}</b><span>giornate ${serieOra.da}–${serieOra.a} · classifica a parte</span></span><span class="ev">${srv.attivo ? posto(ids, giornateSerie(serieOra).filter((g) => giocate.includes(g))) : ''}</span>${icon('chev', 'ic sm')}</a>
-        <a class="vr" href="#/futsal/coppa">${icon('cup')}<span class="nm"><b>Coppa Titano</b><span>gironi dalla ${COPPA.preliminari[0]}ª, finale alla ${COPPA.finale}ª</span></span><span class="ev"></span>${icon('chev', 'ic sm')}</a>
+        <a class="vr" href="#/futsal/coppa">${icon('cup')}<span class="nm"><b>Coppa FantaFutsal</b><span>gironi dalla ${COPPA.preliminari[0]}ª, finale alla ${COPPA.finale}ª</span></span><span class="ev"></span>${icon('chev', 'ic sm')}</a>
       </div>
       ${sec('I miei campionati')}
       ${FS.invitoInSospeso() ? `<a class="a-card fs-hero fs-invitato" href="#/futsal/leghe" style="text-decoration:none;color:inherit"><h3>Hai un invito in una lega</h3><p class="small muted">Tocca per entrare con la tua squadra.</p></a>` : ''}
@@ -384,7 +386,7 @@ function postoLega(l) {
   const me = FS.io()?.user_id;
   const membri = FS.membriDi(l.id);
   if (l.tipo === 'testa') {
-    if (!l.avvio_giornata) return `${membri.length} squadre · da avviare`;
+    if (!l.avvio_giornata) { const pt = partenzaTesta(l); return `${membri.length} squadre · ${pt ? `parte dalla ${pt.g}ª` : 'da avviare'}`; }
     const { classifica } = classificaScontri(l.membri_avvio, calendarioTesta(l.membri_avvio, l.avvio_giornata), FS.punti, { mediaAlRiposo: true });
     const r = classifica.find((x) => x.id === me);
     return r ? `${r.posto}º su ${classifica.length}` : `${classifica.length} squadre`;
@@ -409,7 +411,7 @@ function postoLega(l) {
  */
 export const PREMIO_MAGLIETTA = 'la maglietta Fantatitano x SanderBV';
 let tragFs, tragDi;     // tragFs: undefined = da chiedere, null = il database non lo sa ancora; tragDi: di chi è (cambio di account)
-const testoInvito = () => `Gioca con me al FantaFutsal, il fanta gratis del Campionato Sammarinese di Futsal: fai la tua squadra con 70 crediti e sfidiamoci 👉 ${FS.linkAmici()}`;
+const testoInvito = () => `Gioca con me al FantaFutsal, il fanta gratis del futsal di San Marino: fai la tua squadra con 70 crediti e sfidiamoci 👉 ${FS.linkAmici()}`;
 function cartaInviti(io) {
   const { amici = 0, attivi = 0, aura = 3, maglietta = 10 } = tragFs || {};
   const conAura = attivi >= aura, conMaglia = attivi >= maglietta;
@@ -504,7 +506,7 @@ function fineStagione(ids) {
   const coppaV = coppa(ids.filter((id) => FS.inVigore(COPPA.preliminari[0], id)), (g, id) => (F.conclusa(g) ? FS.punti(g, id) : null)).campione;
   const riga = (titolo, id, nota = '') => (id ? `<div class="vr">${stemmaSq(squadraDi(id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(id).squadra)}</b><span>${titolo}${nota}</span></span></div>` : '');
   return `<div class="a-card fs-hero fs-albo"><span class="chip">Stagione finita</span><h3>L'albo d'oro del FantaFutsal</h3></div>
-    <div class="a-card fs-list">${riga('Campione · classifica Generale', generale?.id, generale ? ` · ${fmt(generale.totale)} punti` : '')}${riga('Coppa Titano', coppaV)}${SERIE.map((x) => riga(x.nome, primo(giornateSerie(x))?.id)).join('')}</div>`;
+    <div class="a-card fs-list">${riga('Campione · classifica Generale', generale?.id, generale ? ` · ${fmt(generale.totale)} punti` : '')}${riga('Coppa FantaFutsal', coppaV)}${SERIE.map((x) => riga(x.nome, primo(giornateSerie(x))?.id)).join('')}</div>`;
 }
 
 /** I leader della giornata: i migliori per punti e per plusvalenza. */
@@ -737,7 +739,7 @@ function risultati(n) {
   const pan = panchinaB(b).map((id) => { const x = r?.righe.find((y) => y.id === id && (y.posto === 'S' || y.posto === 'B')); return cartellino(`${F.giocatore(id)?.ruolo}:x`, id, n, { sesto: id === b.sesto, peso: id === b.sesto ? '6°' : x?.usato ? '↑' : '½', riga: x, modificabile: false }); }).join('');
   return `<main class="a-body fs">
     <div class="fs-cruscotto"><span><b>${n}ª</b>giornata</span><span class="fs-merc chiuso"><b>Chiuso</b>mercato</span><span><b>${r ? fmt(r.totale) : '–'}</b>${mancano ? 'parziali' : 'fantapunti'}</span><span><b>${b.schema}</b>schema</span></div>
-    <p class="small muted fs-nota">${r ? `${mancano ? `Punti parziali: ${mancano === 1 ? 'manca 1 partita' : `mancano ${mancano} partite`}. ` : ''}I punti dai referti FSGC. R = riposa, prende la media${mancano ? ' a fine giornata' : ''}.` : 'La giornata è chiusa: i punti arrivano con i referti FSGC, di solito il giorno dopo.'}</p>
+    <p class="small muted fs-nota">${r ? `${mancano ? `Punti parziali: ${mancano === 1 ? 'manca 1 partita' : `mancano ${mancano} partite`}. ` : ''}I punti dai referti ufficiali. R = riposa, prende la media${mancano ? ' a fine giornata' : ''}.` : 'La giornata è chiusa: i punti arrivano con i referti ufficiali, di solito il giorno dopo.'}</p>
     ${cornice(`<div class="fs-campo">${CAMPO}
       <div class="fs-linea">${linea('A', s.A)}</div><div class="fs-linea">${linea('D', s.D)}</div>
       <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true, riga: r?.righe[0], modificabile: false })}</div></div>`, Stato.sponsorDiTuttaLApp(), 'futsal')}
@@ -932,7 +934,7 @@ function elencoPortieri(club) {
     const x = sp2.get(g.id);
     const ev = [x.gol && `${x.gol} gol`, x.amm && `${x.amm} amm.`, x.esp && `${x.esp} esp.`].filter(Boolean).join(' · ');
     return `<a class="vr fs-dist fs-portiere" href="${profilo(g.id)}"><span class="fs-dist-n">${esc(g.numero ?? '')}</span><span class="nm"><b>${esc(g.cognome)} ${esc(g.nome)}</b><span>${x.presenze} ${x.presenze === 1 ? 'presenza' : 'presenze'} in distinta${ev ? ` · ${ev}` : ''}</span></span><span class="ev"></span><span class="fv sv">›</span></a>`;
-  }).join('')}</div><p class="small muted fs-nota">Il referto FSGC non dice chi era in porta: i punti vanno alla Porta, i gol e i cartellini di ogni portiere contano per la Porta.</p>`;
+  }).join('')}</div><p class="small muted fs-nota">Il referto ufficiale non dice chi era in porta: i punti vanno alla Porta, i gol e i cartellini di ogni portiere contano per la Porta.</p>`;
 }
 
 /** La pagina di un portiere: non si compra da solo (fa parte della Porta), ma ha le sue partite. */
@@ -959,11 +961,11 @@ function profiloPortiere(g) {
         <div class="fs-mod-top">${maglietta(club, g.numero, 'grande', g.cognome)}<div><small>${esc(g.nome)}</small><b>${esc(g.cognome)}</b><span>Portiere · ${esc(nomeSq(club))}</span></div></div>
         <div class="fs-mod-num"><span><b>${x.presenze}</b>presenze</span><span><b>${x.gol}</b>gol</span><span><b>${x.amm}</b>amm.</span><span><b>${x.esp}</b>esp.</span></div>
       </div>
-      <a class="a-card fs-porta-link" href="${profilo(V.idPorta(club))}">${maglietta(club, 'P')}<span><b>Fa parte della Porta ${esc(nomeSq(club))}</b><small>Nel FantaFutsal si compra la Porta della squadra: prende i gol subiti e anche i gol e i cartellini di ${esc(nomiPortieri(club))}. Il referto FSGC non dice chi era in porta.</small></span><i>›</i></a>
+      <a class="a-card fs-porta-link" href="${profilo(V.idPorta(club))}">${maglietta(club, 'P')}<span><b>Fa parte della Porta ${esc(nomeSq(club))}</b><small>Nel FantaFutsal si compra la Porta della squadra: prende i gol subiti e anche i gol e i cartellini di ${esc(nomiPortieri(club))}. Il referto ufficiale non dice chi era in porta.</small></span><i>›</i></a>
       ${sec('Prossime partite', `<a href="#/futsal/giornata">Calendario</a>`)}
       <div class="a-card fs-prossime">${prossime.map((p) => { const casa = p.casa === club; const o = casa ? p.ospite : p.casa; return `<div><small>${p.quando ? `${dateIt(p.quando)}` : `${p.g}ª`}</small><small>${p.quando ? timeIt(p.quando) : ''}</small>${stemma(o)}<b>${casa ? 'vs' : '@'} ${esc(nomeSq(o))}</b></div>`; }).join('') || '<p class="small muted">Nessuna partita in calendario.</p>'}</div>
       ${sec('Partite')}
-      <p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto FSGC.</p>
+      <p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto ufficiale.</p>
       <div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>
     </main>`;
 }
@@ -999,7 +1001,7 @@ export const futsalGiocatore = {
       const contro = p ? (p.casa === club ? `vs ${nomeSq(p.ospite)}` : `@ ${nomeSq(p.casa)}`) : 'riposa';
       const ris = p && p.gc != null ? ` ${p.gc}–${p.go}` : '';
       const a = attesa(t.g, { club, voto: v });
-      const motivo = a ? a.testo : v.motivo === 'non in distinta' ? 'non convocato: non è nella distinta FSGC' : v.motivo;
+      const motivo = a ? a.testo : v.motivo === 'non in distinta' ? 'non convocato: non è nella distinta ufficiale' : v.motivo;
       const voci = v.sv ? motivo : v.voci.map((y) => `${y.etichetta} ${y.valore > 0 ? '+' : ''}${fmt(y.valore)}`).join(' · ');
       const pl = t.g > V.VALORI.base ? V.plus(id, t.g) : null;
       const apri = p && F.referto(t.g, p.casa) ? ` data-partita="${t.g}|${p.casa}"` : '';
@@ -1020,7 +1022,7 @@ export const futsalGiocatore = {
       ${sec('Quotazione')}<div class="a-card">${linea}<p class="small muted" style="margin:6px 0 0">Si muove dopo ogni giornata: sale se fa più punti di quanti ne promette il suo prezzo, scende se ne fa meno.</p></div>
       ${porta ? (() => { const q = sp().get(club); return `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${q.subiti}</b>gol subiti</span><span><b>${q.inviolate}</b>inviolate</span><span><b>${q.v}-${q.n}-${q.p}</b>V-N-P</span></div>${elencoPortieri(club)}`; })()
     : `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${x.gol}</b>gol</span><span><b>${x.amm}</b>ammonizioni</span><span><b>${x.esp}</b>espulsioni</span><span><b>${x.autogol + x.rs}</b>autogol e rigori sbagliati</span></div>`}`
-    : `<p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto FSGC.</p><div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>`}
+    : `<p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto ufficiale.</p><div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>`}
     </main>`;
   },
   mount(root, ctx) {
@@ -1062,7 +1064,7 @@ export const futsalStatistiche = {
       const cl = F.classificaReale();
       corpo = `<div class="fs-tab-wrap"><table class="fs-tab"><thead><tr><th class="fs-tab-n">#</th><th class="fs-tab-g">Squadra</th><th>PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th><th title="fantapunti a partita lasciati ai difensori avversari">vs D</th><th title="fantapunti a partita lasciati agli attaccanti avversari">vs A</th></tr></thead>
         <tbody>${cl.map((x, i) => `<tr><td class="fs-tab-n">${i + 1}</td><td class="fs-tab-g"><a href="${profilo(V.idPorta(x.id))}">${stemma(x.id)}<span><b>${esc(nomeSq(x.id))}</b></span></a></td><td class="on">${x.punti}</td><td>${x.g}</td><td>${x.v}</td><td>${x.n}</td><td>${x.p}</td><td>${x.gf}</td><td>${x.gs}</td><td>${x.dr > 0 ? '+' : ''}${x.dr}</td><td>${fmt(x.controD)}</td><td>${fmt(x.controA)}</td></tr>`).join('')}</tbody></table></div>
-        <p class="small muted fs-nota">La classifica vera del campionato FSGC. <b>vs D</b> e <b>vs A</b>: quanti fantapunti a partita fanno contro questa squadra i difensori e gli attaccanti avversari. Più è alto, più conviene schierare chi la affronta.</p>`;
+        <p class="small muted fs-nota">La classifica vera del campionato. <b>vs D</b> e <b>vs A</b>: quanti fantapunti a partita fanno contro questa squadra i difensori e gli attaccanti avversari. Più è alto, più conviene schierare chi la affronta.</p>`;
     } else {
       const giocate = F.giocate();
       const ult = giocate.at(-1);
@@ -1126,7 +1128,7 @@ function apriPartita(n, casa, evid, ctx) {
   if (!p) return;
   const dentro = evid && F.referto(n, casa)?.distinte.some((d) => d.includes(evid));
   ctx.sheet(`<h3>${n}ª giornata · ${esc(nomeSq(p.casa))} ${p.gc ?? ''}–${p.go ?? ''} ${esc(nomeSq(p.ospite))}</h3>
-    <p class="sheet-sub">${p.quando ? `${dateIt(p.quando)} alle ${timeIt(p.quando)} · ` : ''}le distinte del referto FSGC.${evid && !dentro ? ` <b>${esc(nomeId(evid))} non è in nessuna delle due: non era convocato.</b>` : ''}</p>
+    <p class="sheet-sub">${p.quando ? `${dateIt(p.quando)} alle ${timeIt(p.quando)} · ` : ''}le distinte del referto ufficiale.${evid && !dentro ? ` <b>${esc(nomeId(evid))} non è in nessuna delle due: non era convocato.</b>` : ''}</p>
     <div class="fs-list fs-distinte">${distinte(n, casa, evid)}</div>`);
 }
 
@@ -1185,7 +1187,7 @@ function foglioRisultato(p, ctx) {
   const am = FS.aMano(p);
   const campo = (id, sq, v) => `<label><span>${esc(nomeSq(sq))}</span><input class="field-input" id="${id}" type="number" inputmode="numeric" min="0" max="99" value="${v ?? ''}"></label>`;
   ctx.sheet(`<div class="fs-modale"><h3>${p.g}ª giornata · risultato a mano</h3>
-    <p class="sheet-sub">Il finale pubblicato dalle società. Lo vedono tutti con «voti in arrivo» finché non arriva il referto FSGC; i punti arrivano solo dal referto.</p>
+    <p class="sheet-sub">Il finale pubblicato dalle società. Lo vedono tutti con «voti in arrivo» finché non arriva il referto ufficiale; i punti arrivano solo dal referto.</p>
     <div class="fs-a-mano-ris">${campo('fs-am-gc', p.casa, am?.gc)}<b>–</b>${campo('fs-am-go', p.ospite, am?.go)}</div>
     <button class="a-btn big" id="fs-am-salva">Salva</button>${am ? '<button class="a-btn sec" id="fs-am-togli">Togli il risultato</button>' : ''}</div>`);
   const sh = document.getElementById('sheet');
@@ -1216,7 +1218,7 @@ export const futsalRegolamento = {
       <div class="fs-benvenuto">${logoFs('grande')}<p>Regolamento 2026/27</p></div>
       <a class="a-card fs-rivedi" href="#/futsal/benvenuto">${icon('play')}<span><b>Rivedi il benvenuto</b><span class="small muted">come si gioca, in sei schermate</span></span>${icon('chev', 'ic sm')}</a>
       <div class="a-card"><p class="rule-art">IN BREVE</p>
-        <p>Il FantaFutsal è il fanta del <b>Campionato Sammarinese di Futsal</b>: compri una rosa di giocatori veri con i crediti, ogni giornata scegli chi va in campo e fai punti con quello che dicono i <b>referti ufficiali FSGC</b>.</p>
+        <p>Il FantaFutsal è il fanta del <b>futsal di San Marino</b>: compri una rosa di giocatori veri con i crediti, ogni giornata scegli chi va in campo e fai punti con quello che dicono i <b>referti ufficiali</b>.</p>
         <p>Funziona così: quotazioni che salgono e scendono, mercato tra una giornata e l'altra, sesto uomo e panchina che contano, campionati principali per tutti e leghe con gli amici.</p></div>
       ${cap('1 · Creazione della squadra', `<p>Con un account (lo stesso del calcio) hai una squadra. Hai <b>${R.budget} crediti</b> per comprare:</p>
         <table>${row('1 Porta', 'la porta di una squadra')}${row('4 Difensori', 'Centrali e Laterali')}${row('4 Attaccanti', 'Pivot e Universali')}</table>
@@ -1230,7 +1232,7 @@ export const futsalRegolamento = {
         <p><b>Cambio automatico.</b> Se uno in campo non è convocato, entra al 100% il primo della panchina del suo ruolo che ha giocato (il sesto uomo conta già per intero). La giornata si chiude tutta insieme, quindi i cambi li fa l'app. L'ordine della panchina lo scegli tu: tocca un panchinaro e «Primo in panchina».</p>
         <p>La squadra si cambia fino a <b>10 minuti prima della prima partita</b> della giornata. <b>Resta da una giornata all'altra</b>: se non tocchi niente gioca quella di prima.</p>`)}
       ${cap('4 · Punteggio dei giocatori', `<table><tr><th>Evento</th><th></th></tr>${row('Convocato (in distinta)', fmt(R.voto))}${row('La sua squadra vince / perde', `${s(R.esito.vittoria)} / ${fmt(R.esito.sconfitta)}`)}${row('Gol (anche su rigore)', s(R.gol))}${row('Autogol', fmt(R.autogol))}${row('Ammonizione', fmt(R.ammonizione))}${row('Espulsione', fmt(R.espulsione))}${row('Rigore sbagliato', fmt(R.rigoreSbagliato))}</table>
-        <p><b>Convocato</b> vuol dire nell'elenco della partita sul referto. La FSGC non registra chi entra in campo né i cambi, quindi il voto lo prende ogni convocato. Assist e rigori parati non contano: il referto non li riporta.</p>`)}
+        <p><b>Convocato</b> vuol dire nell'elenco della partita sul referto. Il referto non registra chi entra in campo né i cambi, quindi il voto lo prende ogni convocato. Assist e rigori parati non contano: il referto non li riporta.</p>`)}
       ${cap('5 · Punteggio della Porta', `<table>${row('Voto', fmt(R.voto))}${row('La squadra vince / perde', `${s(R.esito.vittoria)} / ${fmt(R.esito.sconfitta)}`)}${row('Ogni gol subito', fmt(R.golSubito))}${row('Nessun gol subito', s(R.portaInviolata))}${row('Eventi dei suoi portieri', 'come i giocatori')}</table>`)}
       ${cap('6 · Mercato', `<p>Il mercato è <b>aperto tra una giornata e l'altra</b>: apre quando arrivano i referti dell'ultima partita della giornata (di solito il pomeriggio del giorno dopo) e chiude 10 minuti prima della prima partita della successiva. Mentre aspetta i referti puoi cambiare schema, titolari e capitano, ma non comprare o vendere. Chi fa la <b>prima rosa</b> invece compra sempre, fino alla chiusura, ai prezzi del momento.</p>
         <table>${row('Prima rosa', 'cambi illimitati e gratis')}${row('Cambi gratis a giornata', R.cambiGratis)}${row('Ogni cambio in più', `−${R.malusCambio} punto`)}</table>
@@ -1240,9 +1242,9 @@ export const futsalRegolamento = {
         <p>Le plusvalenze e minusvalenze dei giocatori che hai in rosa <b>si sommano ai tuoi crediti</b>: comprare bene prima che salgano ti dà spazio per comprare meglio.</p>`)}
       ${cap('8 · Riposo e partite rinviate', `<p>Ogni giornata una squadra riposa. I suoi giocatori e la sua Porta prendono la <b>loro media</b> delle giornate giocate, senza fascia da capitano e senza variazione di quotazione. Lo stesso per una partita rinviata o senza referto dopo tre giorni.</p>`)}
       ${cap('9 · Campionati', `<p>Con la stessa squadra giochi in tutti, senza fare niente:</p>
-        <table>${row('Generale', 'somma dei punti di tutte le giornate')}${row('Tifosi', 'chi ha la stessa squadra del cuore')}${SERIE.map((x) => row(x.nome, `giornate ${x.da}–${x.a}`)).join('')}${row('Coppa Titano', `gironi e tabellone, ${COPPA.preliminari[0]}ª–${COPPA.finale}ª`)}</table>
+        <table>${row('Generale', 'somma dei punti di tutte le giornate')}${row('Tifosi', 'chi ha la stessa squadra del cuore')}${SERIE.map((x) => row(x.nome, `giornate ${x.da}–${x.a}`)).join('')}${row('Coppa FantaFutsal', `gironi e tabellone, ${COPPA.preliminari[0]}ª–${COPPA.finale}ª`)}</table>
         <p>Le <b>Serie</b> sono campionati a tappe: ognuna ha la sua classifica, che riparte da zero. A parità conta la media per giornata, poi la giornata migliore.</p>
-        <p><b>Coppa Titano.</b> Il sorteggio si fa alla chiusura della ${COPPA.preliminari[0]}ª: entra chi ha una squadra, servono almeno 8 iscritti. Gironi con 3 punti a vittoria e 1 a testa in parità; a parità di punti conta la differenza fra fantapunti fatti e subiti, poi i fantapunti fatti. Poi eliminazione diretta con andata e ritorno (passa chi fa più fantapunti in totale) e finale secca. Da 24 iscritti in su prima ci sono i preliminari: due gironi, 4 sfide ciascuno, passano i primi 8 di ogni girone (i primi 16 da 50 iscritti in su).</p>
+        <p><b>Coppa FantaFutsal.</b> Il sorteggio si fa alla chiusura della ${COPPA.preliminari[0]}ª: entra chi ha una squadra, servono almeno 8 iscritti. Gironi con 3 punti a vittoria e 1 a testa in parità; a parità di punti conta la differenza fra fantapunti fatti e subiti, poi i fantapunti fatti. Poi eliminazione diretta con andata e ritorno (passa chi fa più fantapunti in totale) e finale secca. Da 24 iscritti in su prima ci sono i preliminari: due gironi, 4 sfide ciascuno, passano i primi 8 di ogni girone (i primi 16 da 50 iscritti in su).</p>
         <p><b>Leghe con gli amici.</b> Una lega è un gruppo con la sua classifica: <b>a somma</b> (conta dalla giornata in cui nasce la lega) o <b>testa a testa</b> (ogni giornata contro un altro del gruppo, 3 punti a chi fa di più). Con un numero dispari, chi resta fuori affronta la media del gruppo. Si entra col codice o col link «Invita».</p>
         <p><b>Leghe pubbliche.</b> Aperte a tutti, senza codice: si entra dall'elenco con la squadra che hai già e vince chi fa più punti dalla giornata in cui la lega è nata.</p>`)}
       ${cap('10 · Arrivare a stagione iniziata', `<p>Ci si iscrive quando si vuole: si parte con ${R.budget} crediti e alle quotazioni del momento. Le giornate già giocate valgono 0 punti in classifica generale, ma le Serie e le leghe nuove ripartono da zero.</p>`)}
@@ -1354,7 +1356,7 @@ function miaCoppa(c, ammessi) {
   const me = mioId(); if (!me) return '';
   const carta = (chip, titolo, testo = '', righe = '') => `<div class="a-card fs-hero fs-mia-coppa"><span class="chip">${chip}</span><h3>${titolo}</h3>${testo ? `<p class="small muted">${testo}</p>` : ''}${righe ? `<div class="fs-list">${righe}</div>` : ''}</div>`;
   if (!ammessi.includes(me)) return carta('La tua coppa', 'Quest\'anno non sei in coppa', `Il sorteggio si è fatto alla chiusura della ${COPPA.preliminari[0]}ª: entrano le squadre iscritte e con la rosa in quel momento. Restano la classifica generale, le tre Serie e le leghe con gli amici.`);
-  if (c.campione === me) return carta('La tua coppa', 'Hai vinto la Coppa Titano!', 'Il tuo nome resta nell\'albo d\'oro della stagione.');
+  if (c.campione === me) return carta('La tua coppa', 'Hai vinto la Coppa FantaFutsal!', 'Il tuo nome resta nell\'albo d\'oro della stagione.');
   const mie = (partite) => partite.flatMap((p) => p.sfide.filter((s) => s.a === me || s.b === me).map((s) => ({ ...s, giornata: p.giornata })));
   const righe = (lista) => lista.map((s) => sfidaHtml(s, { sotto: `${s.giornata}ª giornata`, evidenzia: false })).join('');
   const avversario = (s) => (s.a === me ? s.b : s.a);
@@ -1393,7 +1395,7 @@ function miaCoppa(c, ammessi) {
 }
 
 export const futsalCoppa = {
-  title: 'Coppa futsal', appbar: 'futsal', sub: () => 'Coppa Titano',
+  title: 'Coppa futsal', appbar: 'futsal', sub: () => 'Coppa FantaFutsal',
   render() {
     const srv = FS.stato();
     if (!srv.caricato) return `<main class="a-body fs">${caricaFs('Carico la coppa…')}</main>`;
@@ -1409,7 +1411,7 @@ export const futsalCoppa = {
     if (prima) {
       return `<main class="a-body fs">
         ${sezPremi()}
-        <div class="a-card fs-hero"><span class="chip">Coppa Titano · si parte con la ${COPPA.preliminari[0]}ª</span>
+        <div class="a-card fs-hero"><span class="chip">Coppa FantaFutsal · si parte con la ${COPPA.preliminari[0]}ª</span>
           <h3>${formato ? `Con ${ammessi.length} iscritti: ${descr[formato.nome]}` : `Servono almeno 8 iscritti: ora sono ${ammessi.length}`}</h3>
           <p class="small muted">Il sorteggio si fa alla chiusura della ${COPPA.preliminari[0]}ª giornata${inizio ? ` (${quando(inizio)})` : ''}: partecipa chi è iscritto in quel momento. Nessuna squadra in più: conta quella della giornata. Finale alla ${COPPA.finale}ª.</p></div>
         ${sec('Le fasi')}
@@ -1423,7 +1425,7 @@ export const futsalCoppa = {
     const mioPrima = (lista) => [...lista].sort((a, b) => (b.classifica.some((r) => r.id === me) ? 1 : 0) - (a.classifica.some((r) => r.id === me) ? 1 : 0));
     const finale = c.tabellone.find((t) => t.nome === 'Finale')?.sfide[0];
     const campione = c.campione ? (() => { const s = squadraDi(c.campione), f = finale; const vinto = f && (f.a === c.campione ? [f.gare[0][0], f.gare[0][1], f.b] : [f.gare[0][1], f.gare[0][0], f.a]);
-      return `<div class="a-card fs-hero fs-campione"><span class="chip">${icon('cup', 'ic sm')} Campione della Coppa Titano</span><div class="fs-campione-sq">${stemmaSq(s, 'fs-crest')}<h3>${esc(s.squadra)}</h3></div>${vinto ? `<p class="small muted">In finale ha battuto ${nomeH(vinto[2])}, ${fmt(vinto[0])} a ${fmt(vinto[1])}.</p>` : ''}</div>`; })() : '';
+      return `<div class="a-card fs-hero fs-campione"><span class="chip">${icon('cup', 'ic sm')} Campione della Coppa FantaFutsal</span><div class="fs-campione-sq">${stemmaSq(s, 'fs-crest')}<h3>${esc(s.squadra)}</h3></div>${vinto ? `<p class="small muted">In finale ha battuto ${nomeH(vinto[2])}, ${fmt(vinto[0])} a ${fmt(vinto[1])}.</p>` : ''}</div>`; })() : '';
     const tabellone = c.tabellone.length ? `${sec('Tabellone')}${c.tabellone.map((t) => `${sec(t.nome, t.giornate.map((g) => `${g}ª`).join(' e '))}<div class="a-card fs-list">${t.sfide.map((s) => {
       const somma = (i) => (s.gare.every((x) => x[i] != null) ? s.gare.reduce((x, y) => x + y[i], 0) : null);
       const due = s.gare.length > 1 && s.gare.some((x) => x[0] != null);
@@ -1463,6 +1465,19 @@ let chiedoPubbliche = false;
 const tipoLega = (l) => (l.pubblica ? 'lega pubblica' : l.tipo === 'testa' ? 'testa a testa' : 'a somma di punti');
 const premioDi = (l) => (l.premi || []).find((p) => Number(p.posto) === 1)?.premio || '';
 const dalla = (l) => l.dalla_giornata || 1;
+/**
+ * Quando parte da sola una testa a testa non ancora avviata (futsal-16): alla
+ * chiusura della prima giornata, da quella da cui conta, che non ha ancora chiuso.
+ * Il server la avvia entro 5 minuti dalla chiusura, se ha almeno due squadre.
+ */
+function partenzaTesta(l) {
+  for (let g = dalla(l); g < dalla(l) + 40; g++) {
+    const c = F.chiusura(g);
+    if (!c) return null;
+    if (c.getTime() > Date.now()) return { g, quando: c };
+  }
+  return null;
+}
 const rigaLega = (l) => `<a class="vr" href="#/futsal/lega/${l.id}">${icon(l.pubblica ? 'globe' : l.tipo === 'testa' ? 'users' : 'cup')}<span class="nm"><b>${esc(l.nome)}</b><span>${tipoLega(l)} · ${FS.membriDi(l.id).length} squadre</span></span><span class="ev"></span>${icon('chev', 'ic sm')}</a>`;
 
 function schedaPubbliche(inv) {
@@ -1488,7 +1503,7 @@ function schedaPrivate(srv, inv) {
     ${sec('Crea una lega con gli amici')}
     <div class="a-card fs-form"><input class="field-input" id="fs-lnome" placeholder="Nome della lega" maxlength="40" autocomplete="off">
       <div class="seg seg-cls" id="fs-ltipo"><button data-tipo="somma" class="on">A somma</button><button data-tipo="testa">Testa a testa</button></div>
-      <p class="small muted">A somma: vince chi fa più punti dalla giornata in cui nasce la lega. Testa a testa: ogni giornata contro un altro del gruppo, 3 punti a chi fa di più; il calendario si fissa quando la avvii, e da lì non entra più nessuno.</p>
+      <p class="small muted">A somma: vince chi fa più punti dalla giornata in cui nasce la lega. Testa a testa: ogni giornata contro un altro del gruppo, 3 punti a chi fa di più; il calendario si fissa da solo quando chiude la prima giornata (o prima, se la avvii tu), e da lì non entra più nessuno.</p>
       <button class="a-btn" id="fs-crea">Crea</button></div>
     ${sec('Unisciti con un codice')}
     <div class="a-card fs-form"><input class="field-input" id="fs-codice" placeholder="Codice (es. F3A9C1)" maxlength="8" autocomplete="off" style="text-transform:uppercase" value="${esc(inv?.codice || '')}"><button class="a-btn sec" id="fs-entra">Unisciti</button></div>`;
@@ -1573,7 +1588,9 @@ export const futsalLega = {
       corpo = `${!giornate.length ? `<p class="small muted fs-nota">La classifica parte dalla ${dalla(l)}ª giornata: i punti arrivano con i referti.</p>` : ''}
         <div class="a-card fs-list fs-classifica">${classificaSomma(membri, giornate, FS.punti).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('')}</div>`;
     } else if (!l.avvio_giornata) {
-      corpo = `<div class="a-card fs-hero"><h3>Il calendario non è ancora fissato</h3><p class="small muted">Quando ci sono tutti, ${mia ? 'avvia la lega' : 'chi l\'ha creata la avvia'}: gli scontri partono dalla prossima giornata aperta e chi arriva dopo non entra più.</p>${mia ? '<button class="a-btn" id="fs-avvia">Avvia la lega</button>' : ''}</div>
+      const pt = partenzaTesta(l);
+      const due = membri.length < 2 ? ' Servono almeno due squadre: con una sola aspetta la giornata dopo.' : '';
+      corpo = `<div class="a-card fs-hero"><h3>${pt ? `Parte da sola alla ${pt.g}ª giornata` : 'Il calendario non è ancora fissato'}</h3><p class="small muted">${pt ? `Il calendario degli scontri si fissa ${dateIt(pt.quando.toISOString())} alle ${timeIt(pt.quando.toISOString())}, quando chiude la ${pt.g}ª: dentro chi c'è in quel momento, poi non entra più nessuno.${due}` : 'Gli scontri partono dalla prossima giornata aperta e chi arriva dopo non entra più.'}${mia ? ' Se ci sono già tutti, puoi avviarla adesso.' : ''}</p>${mia ? '<button class="a-btn sec" id="fs-avvia">Avvia adesso</button>' : ''}</div>
         <div class="a-card fs-list">${membri.map((id) => rigaSquadra(id, '')).join('')}</div>`;
     } else {
       const turni = calendarioTesta(l.membri_avvio, l.avvio_giornata);
@@ -1603,7 +1620,7 @@ export const futsalLega = {
       const l = FS.stato().leghe.find((x) => x.id === ctx.params.id); if (!l) return;
       const link = FS.linkInvito(l);
       const text = l.pubblica
-        ? `Entra con me nella lega pubblica "${l.nome}" del FantaFutsal, il fanta del futsal sammarinese: è aperta a tutti, ti basta iscriverti — ${link}`
+        ? `Entra con me nella lega pubblica "${l.nome}" del FantaFutsal, il fanta del futsal di San Marino: è aperta a tutti, ti basta iscriverti — ${link}`
         : `Entra nella mia lega "${l.nome}" del FantaFutsal con il codice ${l.codice} — ${link}`;
       if (navigator.share) { try { await navigator.share({ text }); } catch { /* annullato */ } } else { try { await navigator.clipboard?.writeText(text); ctx.toast('Invito copiato: incollalo dove vuoi'); } catch { ctx.toast(text); } }
     });

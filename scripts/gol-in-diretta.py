@@ -18,6 +18,11 @@ Con --dati-db i dati del database (aderenti, possesso) si rileggono ogni mezz'or
 Con --avvisa ogni gol nuovo (non gli autogol) diventa anche una notifica per
 chi ha il marcatore fra i titolari (052, Alex 04/11).
 
+Con --live quello che si legge (punteggio, titolari, eventi, cambi) va anche
+nella tabella partite_live (083, Alex 01/12): l'app ne fa i risultati e i
+fantapunti provvisori in diretta. Si scrive solo quando qualcosa cambia, e
+solo per le partite del campionato (fsgc.calendario() legge quello).
+
 OGNI GOL DELLA GIORNATA HA LA SUA STORIA (Alex, 20/11: «le storie dei gol
 valgono come eccezione, bisogna pubblicare ogni storia relativa a ogni gol»):
 sono fuori dal limite di una storia al giorno. Se Instagram rifiuta una
@@ -83,6 +88,43 @@ def avvisa_gol(tag, giocatore, giornata, minuto):
         return f'AVVISO ERRORE {tag}: {e}'
 
 
+def url_supabase():
+    """L'indirizzo del database: lo stesso dell'app (src/config.js), o SUPABASE_URL."""
+    import os, re
+    u = ''.join(os.environ.get('SUPABASE_URL', '').split())
+    if u:
+        return u.rstrip('/')
+    m = re.search(r"SUPABASE_URL\s*=\s*'([^']+)'", (RADICE / 'src' / 'config.js').read_text())
+    return m.group(1).rstrip('/') if m else ''
+
+
+def riga_live(c, t):
+    """La riga di partite_live (083) per una partita: quello che la FSGC dice adesso."""
+    return {'giornata': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'gc': c['gc'], 'go': c['go'],
+            'stato': 'finished' if t.get('stato') == 'finished' else 'live',
+            'referto': {'titolari': t.get('titolari') or [[], []], 'eventi': t.get('eventi') or [],
+                        'cambi': t.get('cambi') or []}}
+
+
+def scrivi_live(riga):
+    """La scrive (o la aggiorna) con la chiave di servizio. Torna la riga da stampare."""
+    import os, urllib.request
+    chiave = ''.join(os.environ.get('SUPABASE_SERVICE_KEY', '').split())
+    url = url_supabase()
+    tag = f"{riga['giornata']}-{riga['casa']}-{riga['ospite']}"
+    if not chiave or not url:
+        return f'LIVE saltata {tag}: SUPABASE_SERVICE_KEY mancante'
+    corpo = json.dumps({**riga, 'aggiornato_at': datetime.now().astimezone().isoformat()}).encode()
+    req = urllib.request.Request(f'{url}/rest/v1/partite_live?on_conflict=giornata,casa,ospite', data=corpo, method='POST',
+                                 headers={'apikey': chiave, 'authorization': f'Bearer {chiave}', 'content-type': 'application/json',
+                                          'prefer': 'resolution=merge-duplicates,return=minimal'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return f"LIVE {tag} {riga['gc']}-{riga['go']} {riga['stato']} ({len(riga['referto']['eventi'])} eventi) {r.status}"
+    except Exception as e:
+        return f'LIVE ERRORE {tag}: {e}'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--uscita', default=str(RADICE / 'social' / 'gol' / 'diretta'))
@@ -92,6 +134,7 @@ def main():
     ap.add_argument('--dati-db', action='store_true', help='rilegge aderenti e possesso dal database (scripts/dati-storie.mjs)')
     ap.add_argument('--pubblica', action='store_true')
     ap.add_argument('--avvisa', action='store_true', help='notifica il gol a chi ha il marcatore fra i titolari (052)')
+    ap.add_argument('--live', action='store_true', help='scrive punteggio e referto parziale in partite_live (083), per l\'app')
     ap.add_argument('--per', type=int, default=0, help='secondi, poi esce: su GitHub il turno dopo prende il posto')
     ap.add_argument('--foto', action='store_true', help='storie con la foto FSGC del marcatore o della squadra (scripts/foto_gol.py)')
     a = ap.parse_args()
@@ -157,6 +200,17 @@ def main():
             except Exception as e:
                 dice('ERRORE', chiave, e)
                 continue
+            # La diretta nell'app (083): solo se e' cambiato qualcosa dall'ultima
+            # scrittura, e mai prima del calcio d'inizio (la pagina dice 0-0 e
+            # le probabili non sono titolari).
+            if a.live and (t.get('stato') in ('live', 'finished') or ora >= quando(c)) and c['gc'] is not None:
+                riga = riga_live(c, t)
+                firma = json.dumps(riga, sort_keys=True)
+                if stato.setdefault('live', {}).get(chiave) != firma:
+                    esito = scrivi_live(riga)
+                    dice(esito)
+                    if not esito.startswith(('LIVE ERRORE', 'LIVE saltata')):
+                        stato['live'][chiave] = firma
             ref = {'g': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'arbitro': t.get('arbitro'),
                    'titolari': t.get('titolari'), 'eventi': t['eventi'], 'cambi': t.get('cambi', [])}
             # CHI e' un gol: l'n-esimo della sua squadra in quella partita. Non

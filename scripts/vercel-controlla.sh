@@ -28,6 +28,30 @@ cd "$(dirname "$0")/.."
 procedi() { echo "==> prove passate: il deploy puo' partire"; exit 1; }
 ferma()   { echo "::error::$1"; echo "==> IL DEPLOY NON PARTE: resta online la versione di prima"; exit 0; }
 
+# PRIMA DI TUTTO: e' cambiato qualcosa di quello che va online? (Alex, 02/12:
+# Vercel si fa pagare ogni minuto di build, e un commit che tocca solo
+# docs/, prove/, social/ o supabase/ ripubblicava il sito identico.)
+# ONLINE = l'ELENCO di scripts/costruisci.mjs (lo controlla
+# tests/vercel-controlla.test.js) + quello che decide come si costruisce.
+# Il confronto e' con l'ultimo deploy riuscito (VERCEL_GIT_PREVIOUS_SHA):
+# i commit saltati si sommano, niente si perde. Se manca, se e' lo stesso
+# commit (un "Redeploy" a mano, per esempio dopo aver cambiato una variabile)
+# o se non e' nella copia di Vercel, si va avanti come sempre.
+ONLINE=(
+  index.html privacy.html termini.html cancella-account.html assistenza.html link.html
+  manifest.webmanifest sw.js robots.txt sitemap.xml
+  .well-known src styles media icons vendor design/tokens
+  vercel.json .vercelignore package.json package-lock.json
+  scripts/costruisci.mjs scripts/widget-dati.mjs scripts/civette.mjs scripts/vercel-controlla.sh
+)
+prima="${VERCEL_GIT_PREVIOUS_SHA:-}"
+if [ -n "$prima" ] && git cat-file -e "$prima^{commit}" 2>/dev/null \
+   && [ "$(git rev-parse "$prima")" != "$(git rev-parse HEAD)" ] \
+   && git diff --quiet "$prima" HEAD -- "${ONLINE[@]}"; then
+  echo "==> dall'ultimo deploy (${prima:0:7}) non cambia niente di quello che va online: deploy saltato"
+  exit 0
+fi
+
 # Su Vercel l'ignoreCommand gira prima dell'installazione: le dipendenze qui
 # non ci sono ancora. PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD perche' i browser
 # servono alle prove col browser, che qui non girano: sono 150 MB per niente.

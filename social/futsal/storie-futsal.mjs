@@ -204,7 +204,7 @@ export function htmlRisultato(f, base) {
   </div>
   <div class="gol"><div>${perGiocatore(f.gol[0])}</div><div>${perGiocatore(f.gol[1])}</div></div>
   ${f.migliore ? `<div class="mig"><div><small>Il migliore in campo</small><b>${esc(f.migliore.chi)}</b><span>${esc(f.migliore.club)}</span></div><strong>${esc(virgola(f.migliore.voto))}</strong></div>` : ''}
-  ${piede('Dati: referto FSGC')}${fine}`;
+  ${piede('Dati: referti ufficiali')}${fine}`;
 }
 
 export function htmlGiornata(f, base) {
@@ -212,5 +212,5 @@ export function htmlGiornata(f, base) {
   <div class="tit"><small>${f.g}ª giornata</small><b>I migliori</b></div>
   <div class="carta top">${f.top.map((x, i) => `<div class="riga"><i>${i + 1}</i>${stemmaImg(base, x.club)}<div><b>${esc(x.chi)}</b><span>${esc(x.nomeClub)}</span></div><strong>${esc(virgola(x.voto))}</strong></div>`).join('')}</div>
   <div class="dopo"><b>${esc(f.dopo.titolo)}</b><span>${esc(f.dopo.sotto)}</span></div>
-  ${piede('Fantavoti dai referti FSGC')}${fine}`;
+  ${piede('Fantavoti dai referti ufficiali')}${fine}`;
 }

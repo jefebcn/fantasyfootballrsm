@@ -14,6 +14,7 @@ const OUT = process.env.USCITA || '/tmp';
   const ctx = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   await ctx.addInitScript(() => {
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
+    window.__PRONOSTICI__ = true; // in pausa in produzione (config.js, PRONOSTICI)
     localStorage.setItem('fcs:auth', 'supabase');
     if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'system' }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));

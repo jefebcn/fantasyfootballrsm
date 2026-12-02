@@ -19,7 +19,7 @@
  */
 import { transform } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,6 +42,7 @@ function cambia(testo, da, a, dove) {
 }
 const J = (x) => JSON.stringify(x);
 const TESTI = await tabelle(); // scritte fisse di San Marino tradotte (gibilterra/testi/, scripts/gibilterra-testi.mjs)
+const TESTI_ES = await tabelle('testi-es'); // le stesse in spagnolo (gibilterra/testi-es/)
 const GIA_SCRITTI = new Set(['src/app.js']);
 for (const f of ['src/data.js', 'src/lingua.js', 'src/lancio-futsal.js', 'src/config.js']) if (TESTI[f]) throw new Error(`gibilterra/testi: ${f} lo riscrive gia' il build, traduci li'`);
 
@@ -117,7 +118,7 @@ await scrivi('src/data.js', await comprimi(data));
 // --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura, barra di stato rossa
 let app = traduci('src/app.js', await readFile(join(RADICE, 'src', 'app.js'), 'utf8'), TESTI);
 app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
-app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#C8102E' : '#C8102E'", 'src/app.js');
+app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#DA000C' : '#DA000C'", 'src/app.js');
 await scrivi('src/app.js', await comprimi(app));
 
 // --- inglese, sempre: il dizionario e' gibilterra/en.json (chiavi = frasi italiane dell'app)
@@ -140,6 +141,8 @@ await scrivi('src/lancio-futsal.js', await comprimi(lancio));
 let config = await readFile(join(RADICE, 'src', 'config.js'), 'utf8');
 config = cambia(config, 'export const INVITO_PERSONAGGIO = true;', 'export const INVITO_PERSONAGGIO = false;', 'src/config.js');
 config = cambia(config, /export const PERSONAGGI_ATTIVI = \{[\s\S]*?\n\};/, 'export const PERSONAGGI_ATTIVI = {};', 'src/config.js');
+// due lingue (Alex, 2/12: «aggiungi anche la lingua spagnola»): inglese e spagnolo
+config = cambia(config, /export const LINGUE = \[.*?\];/, "export const LINGUE = [['en', 'English'], ['es', 'Español']];", 'src/config.js');
 await scrivi('src/config.js', await comprimi(config));
 
 // --- avvio, backend finto, colori
@@ -221,6 +224,34 @@ for (const f of (await readdir(join(SITO, 'pagine'))).filter((x) => x.endsWith('
 await rm(join(USCITA, 'link.html'), { force: true }); // link per Instagram di San Marino
 await scrivi('styles/gibilterra.css', await comprimi(await readFile(join(SITO, 'tema.css'), 'utf8'), 'css'));
 
+// --- spagnolo (Alex, 2/12): una seconda copia del codice in src-es/, con le frasi fisse e il
+// dizionario in spagnolo. src/gibilterra-carica.js carica l'una o l'altra secondo la lingua scelta
+// (fcs:prefs.lingua); cambiare lingua in Impostazioni ricarica l'app, come a San Marino. Regolamento
+// e pagine legali restano in inglese (lo dice la nota in Impostazioni).
+await rm(join(USCITA, 'src-es'), { recursive: true, force: true });
+await cp(join(USCITA, 'src'), join(USCITA, 'src-es'), { recursive: true });
+const scriviEs = async (rel, testo) => scrivi(rel.replace(/^src\//, 'src-es/'), testo);
+let appEs = traduci('src/app.js', await readFile(join(RADICE, 'src', 'app.js'), 'utf8'), TESTI_ES);
+appEs = cambia(appEs, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js (es)');
+appEs = cambia(appEs, "'#0A3E60' : '#1B84C6'", "'#DA000C' : '#DA000C'", 'src/app.js (es)');
+await scriviEs('src/app.js', await comprimi(appEs));
+for (const rel of Object.keys(TESTI_ES)) {
+  if (rel === 'src/app.js') continue;
+  if (!TESTI[rel]) throw new Error(`gibilterra/testi-es: ${rel} non ha la versione inglese in gibilterra/testi`);
+  await scriviEs(rel, await comprimi(traduci(rel, await readFile(join(RADICE, rel), 'utf8'), TESTI_ES)));
+}
+let linguaEs = await readFile(join(RADICE, 'src', 'lingua.js'), 'utf8');
+linguaEs = cambia(linguaEs, 'function scelta() {', "function scelta() {\n  return 'es';", 'src/lingua.js (es)');
+await scriviEs('src/lingua.js', await comprimi(linguaEs));
+await scriviEs('src/lingue/es.js', await comprimi(`export const ES = ${await readFile(join(SITO, 'es.json'), 'utf8')};`));
+await scrivi('src/gibilterra-carica.js', await comprimi(`// FantaTitano Gibraltar: inglese (src/) o spagnolo (src-es/), secondo la lingua scelta
+let l = 'en';
+try { l = JSON.parse(localStorage.getItem('fcs:prefs') || '{}').lingua || 'en'; } catch { /* senza memoria: inglese */ }
+// il backend finto importa data.js (e quindi lingua.js): anche lui dalla copia della lingua giusta
+if (l === 'es') window.__SUPABASE_JS__ = '/src-es/gibilterra-mock.js';
+import(l === 'es' ? '../src-es/app.js' : './app.js');
+`));
+
 // --- immagini: la Rocca al posto del Titano, stemmi provvisori (gibilterra/stemmi.py)
 for (const f of ['sfondo-titano.jpg', 'sfondo-titano-notte.jpg']) await copyFile(join(SITO, 'media', 'sfondo-rocca.jpg'), join(USCITA, 'media', f));
 // login e video della presentazione di Gibilterra (come Malta: «non identico a San Marino»)
@@ -231,6 +262,7 @@ for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-m
 const DESC = 'FantaTitano Gibraltar: free fantasy football on the Gibraltar Football League. Ratings come from the official match reports.';
 let html = await readFile(join(USCITA, 'index.html'), 'utf8');
 html = cambia(html, '<html lang="it">', '<html lang="en">', 'index.html');
+html = cambia(html, '<script type="module" src="src/app.js"></script>', '<script type="module" src="src/gibilterra-carica.js"></script>', 'index.html');
 html = cambia(html, '<title>Fantatitano</title>', '<title>FantaTitano Gibraltar</title>', 'index.html');
 html = cambia(html, "L'app ha bisogno di JavaScript.", 'The app needs JavaScript.', 'index.html');
 html = cambia(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${DESC}">`, 'index.html');
@@ -239,13 +271,13 @@ html = cambia(html, /<meta property="og:title" content="[^"]*">/, '<meta propert
 html = cambia(html, /<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="FantaTitano Gibraltar">', 'index.html');
 html = cambia(html, '<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">', 'index.html');
 html = cambia(html, /https:\/\/fantatitano\.site\//g, 'https://gibraltar.fantatitano.site/', 'index.html');
-html = cambia(html, '<meta name="theme-color" content="#1B84C6">', '<meta name="theme-color" content="#C8102E">', 'index.html');
+html = cambia(html, '<meta name="theme-color" content="#1B84C6">', '<meta name="theme-color" content="#DA000C">', 'index.html');
 html = cambia(html, '<link rel="stylesheet" href="styles/futsal-tema.css">',
   '<link rel="stylesheet" href="styles/futsal-tema.css">\n  <link rel="stylesheet" href="styles/gibilterra.css">\n  <meta name="robots" content="noindex">\n  <script src="src/gibilterra-avvio.js"></script>', 'index.html');
 await scrivi('index.html', html);
 
 const manifest = await json(join(USCITA, 'manifest.webmanifest'));
-Object.assign(manifest, { name: 'FantaTitano Gibraltar', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#C8102E', background_color: '#FFFFFF' });
+Object.assign(manifest, { name: 'FantaTitano Gibraltar', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#DA000C', background_color: '#FFFFFF' });
 await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });

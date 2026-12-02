@@ -13,7 +13,7 @@ Dear Sir or Madam,
 
 My name is Alex Conti and I run FantaTitano, a free fantasy football game built on the Campionato Sammarinese in San Marino. Since September more than 350 fans have signed up, with over 2,000 line-ups submitted.
 
-We would like to bring the same game to the Gibraltar Football League. Fans would build a squad of real GFL players and score points every round from the official match reports published on gibraltarfa.com. It is free to play and in English, on web, iPhone and Android. As far as we know, there is no fantasy game for the GFL today.
+We would like to bring the same game to the Gibraltar Football League. Fans would build a squad of real GFL players and score points every round from the official match reports published on gibraltarfa.com. It is free to play, in English and Spanish, on web, iPhone and Android. As far as we know, there is no fantasy game for the GFL today.
 
 A working preview is already online at https://gibraltar.fantatitano.site, with this season's fixtures, the 58 matches played so far and the players of all eleven clubs. I attach a one-page summary.
 

@@ -30,7 +30,7 @@ const guscio = (titolo, descrizione, corpo, dove) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${titolo} · FantaTitano Gibraltar</title>
 <meta name="description" content="${descrizione}">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="#DA000C">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="design/tokens/tokens.css">

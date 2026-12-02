@@ -1,12 +1,13 @@
-/* Vestito di Gibilterra (solo prova): rosso e bianco della bandiera, oro della chiave, il castello */
+/* Vestito di Gibilterra (solo prova): i colori della bandiera (Flags of the World): rosso #DA000C,
+   bianco, oro della chiave #F8D80E (al posto del lime di San Marino), il castello */
 :root, :root[data-theme] {
-  --c-titano-100:#FCEBED; --c-titano-200:#F6C6CD; --c-titano-300:#EC8D9A; --c-titano-400:#DE4558;
-  --c-titano-500:#C8102E; --c-titano-600:#A00C24; --c-titano-700:#76091B; --c-titano-800:#45050F; --c-titano-900:#28030A;
-  --c-lime:#FFFFFF; --c-lime-600:#ECECEC; --c-viola:#C8102E; --c-viola-700:#A00C24;
-  --primary:#C8102E; --primary-hover:#A00C24; --primary-soft:#FCEBED; --primary-ink:#A80D26; --on-primary:#FFFFFF;
-  --grad-header: linear-gradient(180deg, #DE4558 0%, #C8102E 100%);
-  --grad-hero: linear-gradient(180deg, #C8102E 0%, #A00C24 58%, #45050F 100%);
-  --stato-congelato:#A00C24;
+  --c-titano-100:#FDE9EA; --c-titano-200:#F9C2C5; --c-titano-300:#F0858B; --c-titano-400:#E4404A;
+  --c-titano-500:#DA000C; --c-titano-600:#B0000A; --c-titano-700:#820008; --c-titano-800:#4A0005; --c-titano-900:#2A0003;
+  --c-lime:#F8D80E; --c-lime-600:#DDBE00; --c-viola:#DA000C; --c-viola-700:#B0000A;
+  --primary:#DA000C; --primary-hover:#B0000A; --primary-soft:#FDE9EA; --primary-ink:#B8000A; --on-primary:#FFFFFF;
+  --grad-header: linear-gradient(180deg, #E4404A 0%, #DA000C 100%);
+  --grad-hero: linear-gradient(180deg, #DA000C 0%, #B0000A 58%, #4A0005 100%);
+  --stato-congelato:#B0000A;
 }
 .logo { -webkit-mask: var(--croce) center/contain no-repeat !important; mask: var(--croce) center/contain no-repeat !important; }
 :root { --croce: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Cpath d='M10 94 V52 H90 V94 H59 V79 A9 9 0 0 0 41 79 V94 Z'/%3E%3Cpath d='M13 52 V29 H17 V23 H22 V29 H26 V23 H31 V29 H35 V52 Z'/%3E%3Cpath d='M65 52 V29 H69 V23 H74 V29 H78 V23 H83 V29 H87 V52 Z'/%3E%3Cpath d='M37 52 V17 H40 V10 H45 V17 H48 V10 H52 V17 H55 V10 H60 V17 H63 V52 Z'/%3E%3C/g%3E%3C/svg%3E"); }
@@ -14,12 +15,12 @@
 .mt-marchio .mt-riga { display:flex; align-items:center; gap:8px; }
 .mt-marchio .mt-croce { width:1.05em; height:1.05em; background:#fff; -webkit-mask:var(--croce) center/contain no-repeat; mask:var(--croce) center/contain no-repeat; }
 .mt-marchio .mt-nome { font-family:'Anton',Impact,sans-serif; font-size:1em; letter-spacing:.01em; color:#fff; }
-.mt-marchio .mt-nome b { color:#F3C300; font-weight:400; }
+.mt-marchio .mt-nome b { color:#F8D80E; font-weight:400; }
 .mt-marchio .mt-motto { white-space:nowrap; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.3em; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.92; }
 .sport-sw { display:none !important; }
-.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#880B21 0,#880B21 calc(var(--cielo) + var(--fh) - 10px),#BB0F2A calc(100% - 170px),#C8102E calc(100% - 120px),color-mix(in srgb,#C8102E 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#C8102E 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
-.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#AE1430 0,#C98A8E calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
-.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(142,14,30,0) 0%,rgba(142,14,30,0) 58%,rgba(142,14,30,.55) 82%,#880B21 100%) !important; }
+.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#8E0008 0,#8E0008 calc(var(--cielo) + var(--fh) - 10px),#C9000B calc(100% - 170px),#DA000C calc(100% - 120px),color-mix(in srgb,#DA000C 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#DA000C 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
+.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#B4000B 0,#C98A8E calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
+.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(142,14,30,0) 0%,rgba(142,14,30,0) 58%,rgba(142,14,30,.55) 82%,#8E0008 100%) !important; }
 .a-hero.foto .sfondo img { filter:none !important; }
 
 /* l'avviso dell'anteprima (gibilterra/avvio.js) */

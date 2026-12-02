@@ -104,6 +104,30 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(malta.size === 0, `niente Malta a schermo (${[...malta].slice(0, 6).map(([s, d]) => `${d}: «${s.slice(0, 70)}»`).join(' | ')})`);
   if (process.env.ITALIANO) console.log(JSON.stringify([...italiano], null, 1));
   if (process.env.MANCANTI) console.log('frasi senza inglese:', JSON.stringify(await p.evaluate(() => window.__mancanti || []), null, 1));
+  // spagnolo (Alex, 2/12): stessa app in src-es/, si sceglie in Impostazioni (qui direttamente nelle preferenze)
+  await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('fcs:prefs') || '{}'); pr.lingua = 'es'; localStorage.setItem('fcs:prefs', JSON.stringify(pr)); });
+  await p.goto('http://gibilterra.local/#/'); await p.reload(); await w(1500);
+  et(await p.evaluate(() => document.documentElement.lang) === 'es', 'in spagnolo la pagina e\' in spagnolo');
+  const IT_ES = new RegExp(IT.source.replace('|una|', '|'), 'i');
+  const italianoEs = new Map(); const ingleseEs = new Map(); let spagnolo = 0;
+  const EN = /(^|[^a-z'-])(the|your|round|squad|line-up|players?|league|credits|points|fixtures|settings|close|save|cancel)(?=$|[^a-z'-])/i;
+  for (const r of ['', 'rosa', 'rosa/formazione', 'calendario', 'classifica', 'voti', 'formazioni', 'listone', 'negozio', 'impostazioni', 'leghe', 'lega', 'mercato', 'squadra', 'guida']) {
+    await p.evaluate((h) => { location.hash = '#/' + h; }, r); await w(900);
+    const testi = await p.evaluate(() => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const s = n.nodeValue.trim(); if (s && !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(n.parentElement?.tagName)) out.push(s); } return out; });
+    if (['', 'listone', 'calendario', 'impostazioni'].includes(r)) await foto(`6-es-${r || 'home'}`);
+    spagnolo += testi.filter((s) => /\b(jornada|plantilla|alineación|clasificación|portero)\b/i.test(s)).length;
+    for (const s of testi) { if (IT_ES.test(s) && !italianoEs.has(s)) italianoEs.set(s, r); if (EN.test(s) && !/FantaTitano|Gibraltar Football League|Rock United|Rock Friends/.test(s) && !ingleseEs.has(s)) ingleseEs.set(s, r); }
+  }
+  et(spagnolo > 5, `in spagnolo si vede lo spagnolo di Spagna (jornada, plantilla, portero: ${spagnolo} scritte)`);
+  et(italianoEs.size === 0, `in spagnolo niente italiano (${[...italianoEs].slice(0, 6).map(([s, d]) => `#/${d}: «${s.slice(0, 60)}»`).join(' | ')})`);
+  if (process.env.MANCANTI) console.log('in spagnolo, frasi passate a t() senza voce:', JSON.stringify(await p.evaluate(() => window.__mancanti || []), null, 1));
+  // le frasi fisse tradotte nel codice arrivano a t() gia' in spagnolo: conta solo quelle rimaste in italiano
+  const mancantiEs = (await p.evaluate(() => window.__mancanti || [])).filter((x) => IT_ES.test(x));
+  et(mancantiEs.length === 0, `in spagnolo nessuna frase italiana senza traduzione (${mancantiEs.slice(0, 5).join(' | ')})`);
+  if (process.env.INGLESE) console.log('inglese in spagnolo:', JSON.stringify([...ingleseEs], null, 1));
+  await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('fcs:prefs') || '{}'); pr.lingua = 'en'; localStorage.setItem('fcs:prefs', JSON.stringify(pr)); });
+  await p.reload(); await w(1000);
   // «Delete profile» funziona anche senza server: via il profilo e le sue squadre
   await p.goto('http://gibilterra.local/#/impostazioni'); await w(1200);
   await p.click('[data-act="elimina-profilo"]').catch(() => {}); await w(600);

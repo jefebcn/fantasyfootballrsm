@@ -17,7 +17,8 @@
   try {
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://anteprima.invalid', key: 'anteprima-anteprima-anteprima' }));
-    if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ guidaVista: true, lingua: 'en' }));
+    // lingua iniziale: spagnolo se il telefono e' in spagnolo, altrimenti inglese (si cambia in Settings)
+    if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ guidaVista: true, lingua: /^es\b/i.test(navigator.language || '') ? 'es' : 'en' }));
     // La lega pubblica dell'anteprima (Alex, 1/12): c'e' gia' per tutti, si entra dalla scheda
     // «Public» senza codice e la rosa si fa dal negozio, come nella lega pubblica di San Marino.
     // I prezzi del negozio (tabella quotazioni del backend finto) li scrive il build dal listone
@@ -42,7 +43,9 @@
   } catch { /* senza memoria l'app parte lo stesso */ }
 
   let MARCHIO = '<span class="mt-marchio"><span class="mt-riga"><span class="mt-croce"></span><span class="mt-nome">FANTA<b>TITANO</b></span></span><span class="mt-motto">Fantasy Football of Gibraltar League</span></span>';
-  let GG = { lun: 'Mon', mar: 'Tue', mer: 'Wed', gio: 'Thu', ven: 'Fri', sab: 'Sat', dom: 'Sun' };
+  let ES = false;
+  try { ES = JSON.parse(localStorage.getItem('fcs:prefs') || '{}').lingua === 'es'; } catch { /* inglese */ }
+  let GG = ES ? { lun: 'lun', mar: 'mar', mer: 'mié', gio: 'jue', ven: 'vie', sab: 'sáb', dom: 'dom' } : { lun: 'Mon', mar: 'Tue', mer: 'Wed', gio: 'Thu', ven: 'Fri', sab: 'Sat', dom: 'Sun' };
   // Pagine che San Marino scrive senza t() (src/views/lega.js, formazioni.js): testo intero del nodo.
   let FISSE = {
     'Gestione lega': 'League', 'La tua lega · Partecipanti · Rose': 'Your league · Members · Squads',
@@ -61,7 +64,24 @@
     'Quelle della': 'Line-ups for round', 'si vedono da': 'show from',
     ', quando si chiude la consegna: prima restano segrete, così nessuno copia.': ', when line-ups close: until then they stay secret, so nobody copies.'
   };
-  let SEGNAPOSTO = { 'Scrivi alla lega…': 'Write to the league…', 'Messaggio alla lega': 'Message to the league', 'Cancella il messaggio': 'Delete the message', 'Rimuovi': 'Remove' };
+  if (ES) FISSE = {
+    'Gestione lega': 'Liga', 'La tua lega · Partecipanti · Rose': 'Tu liga · Participantes · Plantillas',
+    'Bacheca': 'Tablón', 'solo chi è nella lega': 'solo para miembros', 'Invia': 'Enviar', 'Carico…': 'Cargando…',
+    'Nessun messaggio: scrivi il primo.': 'Aún no hay mensajes: escribe el primero.', 'Cancella': 'Borrar',
+    'Partecipanti': 'Participantes', 'Aperta a tutti, senza codice': 'Abierta a todos, sin código', 'Invita': 'Invitar',
+    'Codice invito': 'Código de invitación', 'Rose': 'Plantillas', 'Togli admin': 'Quitar admin', 'Fai admin': 'Hacer admin',
+    'Genera le rose': 'Generar plantillas', 'Rigenera le rose': 'Regenerar plantillas', 'Modifica rose': 'Editar plantillas',
+    'tocca un giocatore per rimuoverlo': 'toca un jugador para quitarlo', 'Elimina la lega': 'Eliminar la liga',
+    "solo chi l'ha creata": 'solo quien la creó', 'tu': 'tú',
+    "Il draft assegna 25 giocatori a testa (3P 8D 8C 6A) per quotazione, entro 500 crediti. Poi correggi ogni rosa a mano, o inseriscila tutta a mano dopo l'asta.":
+      'El draft da 25 jugadores a cada uno (3 POR, 8 DEF, 8 MED, 6 DEL) por precio, con 500 créditos. Luego corrige cada plantilla a mano, o métela entera a mano después de la subasta.',
+    'Le formazioni di tutti': 'Las alineaciones de todos',
+    'Nessuna giornata ancora chiusa: le formazioni di tutti si vedono dal lock della prima.': 'Aún no se ha cerrado ninguna jornada: las alineaciones de todos se ven desde el cierre de la primera.',
+    'Nessuna giornata ancora chiusa per questa lega: le formazioni degli altri si vedono dal lock della prima.': 'Aún no se ha cerrado ninguna jornada en esta liga: las alineaciones de los demás se ven desde el cierre de la primera.',
+    'Quelle della': 'Las de la jornada', 'si vedono da': 'se ven desde',
+    ', quando si chiude la consegna: prima restano segrete, così nessuno copia.': ', cuando se cierran las alineaciones: hasta entonces son secretas, así nadie copia.'
+  };
+  let SEGNAPOSTO = ES ? { 'Scrivi alla lega…': 'Escribe a la liga…', 'Messaggio alla lega': 'Mensaje a la liga', 'Cancella il messaggio': 'Borrar el mensaje', 'Rimuovi': 'Quitar' } : { 'Scrivi alla lega…': 'Write to the league…', 'Messaggio alla lega': 'Message to the league', 'Cancella il messaggio': 'Delete the message', 'Rimuovi': 'Remove' };
   function marchio() {
     document.querySelectorAll('i.marchio:not([data-mt])').forEach(function (i) {
       i.setAttribute('data-mt', '1');
@@ -77,12 +97,16 @@
       const s = v.trim(); let x;
       if (FISSE[s]) x = v.replace(s, FISSE[s]);
       else {
-        x = v.replace(/\b(lun|mar|mer|gio|ven|sab|dom) (\d)/g, function (m, g, d) { return GG[g] + ' ' + d; })
-          .replace('Voto Titano', 'Gibraltar Rating').replace(/^Calcio$/, 'Football')
+        x = v.replace(/\b(lun|mar|mer|gio|ven|sab|dom) (\d)/g, function (m, g, d) { return GG[g] + ' ' + d; });
+        if (ES) x = x.replace('Voto Titano', 'Nota Gibraltar').replace(/^Calcio$/, 'Fútbol')
+          .replace(/^(\d+) partecipanti · rose assegnate$/, '$1 participantes · plantillas listas').replace(/^(\d+) partecipanti · in attesa delle rose$/, '$1 participantes · esperando plantillas').replace(/^1 participantes/, '1 participante')
+          .replace(/^rosa (\d+)\/25 · (\d+) credit[io]$/, 'plantilla $1/25 · $2 créditos').replace(/ · fantallenatore$/, ' · entrenador')
+          .replace(/^(\w{3} \d+\/\d+) alle (\d)/, '$1 a las $2').replace(/^(\d+) · crediti (\d+)$/, '$1 · créditos $2');
+        else x = x.replace('Voto Titano', 'Gibraltar Rating').replace(/^Calcio$/, 'Football')
           .replace(/^(\d+) partecipanti · rose assegnate$/, '$1 members · squads set').replace(/^(\d+) partecipanti · in attesa delle rose$/, '$1 members · waiting for squads').replace(/^1 members/, '1 member')
           .replace(/^rosa (\d+)\/25 · (\d+) credit[io]$/, 'squad $1/25 · $2 credits').replace(/ · fantallenatore$/, ' · manager')
           .replace(/^(\w{3} \d+\/\d+) alle (\d)/, '$1 at $2').replace(/^(\d+) · crediti (\d+)$/, '$1 · credits $2');
-        if (/^\d+ª$/.test(s) && n.parentNode && n.parentNode.previousSibling && /round $/.test(n.parentNode.previousSibling.nodeValue || '')) x = s.slice(0, -1);
+        if (!ES && /^\d+ª$/.test(s) && n.parentNode && n.parentNode.previousSibling && /round $/.test(n.parentNode.previousSibling.nodeValue || '')) x = s.slice(0, -1);
       }
       if (x !== v) n.nodeValue = x;
     }
@@ -94,7 +118,7 @@
     if (sessionStorage.getItem('mt:avviso') || !document.querySelector('.a-nav')) return; // solo dentro l'app: sul login coprirebbe i tasti
     let a = document.createElement('div');
     a.className = 'mt-avviso';
-    a.textContent = 'Preview · your games stay on this device · player roles and prices are provisional';
+    a.textContent = ES ? 'Vista previa · tus partidas se guardan en este dispositivo · posiciones y precios provisionales' : 'Preview · your games stay on this device · player roles and prices are provisional';
     a.onclick = function () { a.remove(); };
     document.body.appendChild(a);
     try { sessionStorage.setItem('mt:avviso', '1'); } catch { /* niente */ }

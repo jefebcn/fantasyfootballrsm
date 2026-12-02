@@ -93,7 +93,7 @@ export const BASE = {
   'Regole del gioco': 'Reglas del juego',
   Classifiche: 'Clasificaciones',
   'Coppa Fantatitano': 'Copa Fantatitano',
-  'sulla Coppa Titano': 'sobre la Copa Titano',
+  'sulle partite di coppa': 'sobre los partidos de copa',
   'In campo': 'En la cancha',
   'Formazioni di tutti': 'Alineaciones de todos',
   'dalla chiusura di ogni giornata': 'desde el cierre de cada fecha',
@@ -160,8 +160,8 @@ export const BASE = {
   '{n} partite': '{n} partidos',
   'giornata {n}': 'fecha {n}',
   'giornate {n}': 'fechas {n}',
-  'Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati': 'Actas FSGC completas: {partite} para actualizar en Ajustes avanzados → Juez de Datos',
-  'Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi': 'Actas FSGC: {partite} en la liga ({giornate}) · {eventi} eventos',
+  'Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati': 'Actas oficiales completas: {partite} para actualizar en Ajustes avanzados → Juez de Datos',
+  'Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi': 'Actas oficiales: {partite} en la liga ({giornate}) · {eventi} eventos',
 
   // la richiesta delle notifiche (src/views/chiedi-avvisi.js)
   'Vuoi le notifiche di Fantatitano?': '¿Quieres las notificaciones de Fantatitano?',

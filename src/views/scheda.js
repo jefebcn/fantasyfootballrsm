@@ -74,7 +74,7 @@ function testo(d) {
   const risultato = d.sfida
     ? `${d.squadra} ${d.sfida.gf}–${d.sfida.gs} ${d.sfida.avversaria}`
     : t('{squadra}: {p} fantapunti', { squadra: d.squadra, p: d.punti });
-  return t('{risultato} nella {n}ª giornata di Fantatitano, il fantacalcio gratis del Campionato Sammarinese. Gioca con me: {link}',
+  return t('{risultato} nella {n}ª giornata di Fantatitano, il fantacalcio gratis del campionato del Titano. Gioca con me: {link}',
     { risultato, n: d.giornata, link: S.linkInvito() });
 }
 

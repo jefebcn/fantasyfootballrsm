@@ -49,9 +49,9 @@ const coloreACaso = () => COLORI_SQUADRA[Math.floor(Math.random() * COLORI_SQUAD
 /** Tre punti su cosa rende diverso il Voto Titano: la schermata senza lega era vuota. */
 function comeFunziona() {
   const punti = [
-    ['voti', 'Niente pagelle', 'Il voto nasce dagli eventi del referto FSGC, non dal giudizio di un giornalista.'],
+    ['voti', 'Niente pagelle', 'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.'],
     ['probabili', 'Una giornata per settimana', 'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.'],
-    ['quotazioni', 'Rosa da 25', 'Listone del campionato sammarinese e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).'],
+    ['quotazioni', 'Rosa da 25', 'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).'],
   ];
   return sec(t('Come funziona')) + `<div class="a-card howto">${punti.map(([ic, tit, d]) => `<div class="how"><i>${pic(ic, 'menu')}</i><span><b>${t(tit)}</b><span>${t(d)}</span></span></div>`).join('')}</div>`;
 }
@@ -104,7 +104,7 @@ function elencoPubbliche(inCima, quanteMie = 0) {
     // Quella in cui sei gia' non e' spenta: si tocca e ci entri a giocare.
     return `<button class="pubcard${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : `data-pubblica="${l.id}"`} ${!l.dentro && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
         <span class="pc-txt">
-          <span class="pc-sotto"><i>${t('Campionato sammarinese')}</i></span>
+          <span class="pc-sotto"><i>${t('Campionato del Titano')}</i></span>
           <b class="pc-nome">${esc(l.name)}</b>
           <span class="pc-pills">
             <span class="pc-pill">${t('{membri} squadre · {budget} cr.', { membri: `${l.membri}${l.max_membri < 1000 ? `/${l.max_membri}` : ''}`, budget: l.budget })}</span>

@@ -338,7 +338,7 @@ a.vr.fs-portiere{text-decoration:none;color:inherit}
 .nt-banda-t small{font:600 11px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8B931}
 .nt-banda-t b{font:600 30px/1 Teko,'Bebas Neue',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:2px 0 3px}
 .nt-banda-t span{font:500 12px/1.35 Montserrat,system-ui,sans-serif;color:#D9D5C8}
-.nt-banda-go{position:relative;z-index:1;flex:0 0 auto;background:#FF4B2B;color:#fff;font:600 17px/1 Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px 7px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.nt-banda-go{position:relative;z-index:1;flex:0 0 auto;background:#FF4B2B;color:#fff;font:700 20px/1 Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px 7px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .nt-neve{position:absolute;inset:0;pointer-events:none;opacity:.35;
   background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#fff .9px,transparent 1.4px);
   background-size:38px 38px,23px 23px;background-position:0 0,11px 7px;animation:nt-neve 14s linear infinite}

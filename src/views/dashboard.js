@@ -753,9 +753,9 @@ export const dashboard = {
     return `<main class="a-body home">
       <div id="install-slot"></div>
       ${copertina(me, row, ph)}
-      ${/* Le 4 sfide di Natale (085), dal 2 al 24/12 */ riquadroNatale()}
       ${invitoPersonaggio()}
       ${invitoNegozio()}
+      ${/* Le 4 sfide di Natale (085), dal 2 al 24/12: sotto gli inviti, sopra la giornata */ riquadroNatale()}
       ${giornata}
       ${direttaCampionato()}
       ${/* l'avviso del tavolino sta gia' nella card, accanto al tasto */ giornata.includes('href="#/rosa/formazione"') ? '' : daConsegnare()}

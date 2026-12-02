@@ -153,9 +153,8 @@ export const termini = {
     'Per il momento non è affiliato alla FSGC né alle società del campionato, e non ne rappresenta le posizioni.',
   ])}
       ${blocco('Di chi è l\'app', [
-    // Alex, 24/11: la domanda e' a nome suo, l'app la gestisce la societa' (TITOLARE):
-    // finche' non c'e' una licenza trascritta o una cessione, il testo non dice di chi e'
-    // il marchio. Alla registrazione: «marchio registrato» e ® al posto di ™.
+    // Alex, 24/11: la domanda e' a nome suo. Dal 02/12 e' anche lui il titolare
+    // (TITOLARE). Alla registrazione: «marchio registrato» e ® al posto di ™.
     'FANTATITANO™ è un marchio depositato a San Marino (domanda n. SM-M-202600154 del 6 novembre 2026).',
     'Il codice, la grafica, le illustrazioni e i testi dell\'app appartengono a chi gestisce l\'app: tutti i diritti sono riservati. Non si possono copiare, ripubblicare o riusare, in tutto o in parte, senza un permesso scritto.',
     // Alex, 1/12: niente estrazione automatica dei dati; i dati civetta (scripts/civette.mjs) servono a dimostrarla.

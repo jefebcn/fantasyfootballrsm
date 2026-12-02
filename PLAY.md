@@ -47,7 +47,7 @@ che si puo' scrivere solo dopo, perche' quel valore lo produce Play.
   completa — Google l'ha resa obbligatoria e senza quella non si pubblica — e
   **con che nome** l'account è intestato, perché quel nome si vede nello Store
   e l'informativa dell'app dichiara come titolare del trattamento
-  Mediterranean Digital Solutions Ltd: se l'account è personale, le due cose
+  Alex Conti (dal 02/12): se l'account è intestato a una società, le due cose
   raccontano storie diverse a chi legge.
 - Il **dominio** che serve l'app: `fantatitano.site` — **fatto**, punta a
   Vercel con HTTPS e il dominio nudo è quello primario (vedi lo stato qui

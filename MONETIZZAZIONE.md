@@ -284,9 +284,9 @@ In ordine, e sono tutte cose piccole:
 ## 6. Le cose legali da sistemare prima del primo euro
 
 - **Chi fattura allo sponsor.** L'informativa dichiara come titolare del
-  trattamento Mediterranean Digital Solutions Ltd. Se a incassare è un'altra
-  entità — o una persona fisica — le due cose vanno allineate prima di
-  firmare, non dopo.
+  trattamento Alex Conti, persona fisica a San Marino (dal 02/12). Se a
+  incassare è un'altra entità — una società — le due cose vanno allineate
+  prima di firmare, non dopo.
 - **Il concorso a premi**: `legale/montepremi-bozza.md`, da chiudere prima di
   annunciare il montepremi dentro lo Store (policy di Play compresa).
 - **La fatturazione di Google Play.** Ora che l'app passa dallo Store come

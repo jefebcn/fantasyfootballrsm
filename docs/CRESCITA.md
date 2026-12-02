@@ -7,8 +7,9 @@ Alex. Lo stato giorno per giorno sta in `docs/STATO.md`; qui c'è il piano.
 
 ## Decisioni di Alex (25/11)
 
-- **Chi organizza:** la sua società (in app il titolare è Mediterranean
-  Digital Solutions Ltd, `TITOLARE` in `src/config.js`).
+- **Chi organizza:** la sua società (decisione del 25/11). Dal 02/12 il
+  titolare del trattamento in app è Alex Conti, a San Marino (`TITOLARE` in
+  `src/config.js`): prima dei premi veri, organizzatore e titolare vanno allineati.
 - **Chi offre i premi, per ora:** due progetti di Alex.
   - **SanderBV** (sanderbv.it, progetto Vercel `sander`): l'app per trovare
     con chi giocare a beach volley, con partite vicino a te, tornei e

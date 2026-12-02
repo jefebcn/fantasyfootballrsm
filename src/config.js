@@ -44,28 +44,24 @@ export const CONTATTO = 'support@fantatitano.site';
  * che la gente legge per fidarsi.
  */
 export const TITOLARE = {
-  nome: 'Mediterranean Digital Solutions Ltd',
+  // Alex, 02/12: titolare e' lui, a San Marino (ha lui marchio e nome di
+  // Fantatitano). Prima era Mediterranean Digital Solutions Ltd, a Malta.
+  nome: 'Alex Conti',
   /**
-   * Chi rappresenta la societa'. NON e' il titolare del trattamento: quello
-   * resta la societa', ed e' una distinzione giuridica, non una formalita'.
-   * Qui va la persona che la rappresenta, e in pagina esce attaccata al nome:
-   * "<societa'>, rappresentata da <nome>".
+   * Se un giorno il titolare tornasse una societa': la persona che la
+   * rappresenta, attaccata al nome ("<societa'>, rappresentata da <nome>").
+   * Con una persona fisica resta vuoto.
    */
-  rappresentante: '',   // Alex, 13/10: il suo nome non va in pagina; per il GDPR basta la societa'
-  sede: 'Level 3, Tower Business Centre, Tower Road, Sliema SLM 1603',
-  paese: 'Malta',
-  // Due identificativi diversi, ed etichettarli conta: prima il campo era uno
-  // solo e si chiamava "codiceOperatore", che in pagina usciva come "cod.
-  // operatore <numero>" — un'etichetta sbagliata su un documento che la gente
-  // legge per fidarsi.
-  registrazioneFiscale: 'VAT MT28491034',        // partita IVA maltese
-  licenza: 'MBR C 98450',                        // numero nel registro delle imprese
-  email: 'info@mediterraneandigital.mt',         // per le richieste sui dati
+  rappresentante: '',
+  sede: 'Via Consiglio dei Sessanta 153, 47891 Dogana',
+  paese: 'San Marino',
+  // Identificativi di una societa' (partita IVA, registro delle imprese): con
+  // una persona fisica restano vuoti e la riga del titolare li salta.
+  registrazioneFiscale: '',
+  licenza: '',
+  email: 'support@fantatitano.site',   // per le richieste sui dati (Alex, 02/12)
   telefono: '',         // Alex, 13/10: niente telefono in pagina, per i contatti basta l'e-mail
-  // Vuota e resta vuota: la PEC e' un'istituzione italiana, una societa'
-  // maltese non ce l'ha. Il campo non si tocca — e' rimasto perche' se un
-  // giorno il titolare fosse italiano tornerebbe utile. Vuoto, la riga del
-  // titolare lo salta e non lascia separatori appesi.
+  // La PEC e' un'istituzione italiana: qui resta vuota, la riga la salta.
   pec: '',
   /**
    * Il titolare sta dentro lo Spazio economico europeo?
@@ -73,23 +69,22 @@ export const TITOLARE = {
    * Non e' un dettaglio formale: decide se esiste un trasferimento da
    * dichiarare. I dati stanno su server nell'Unione; se chi li amministra sta
    * dentro, non escono e non c'e' niente da giustificare. Se sta fuori, li
-   * guarda da fuori, e quello e' un trasferimento che vuole un meccanismo.
+   * guarda da fuori, e l'informativa deve dire su che cosa si regge.
    *
-   * Con la societa' di Dubai era false, e l'informativa lo diceva con un
-   * avviso in cima: il Paese non aveva una decisione di adeguatezza europea,
-   * quindi serviva un meccanismo — clausole contrattuali tipo o altro — e
-   * l'app non puo' inventarselo. Con Malta e' true e il problema non esiste.
+   * San Marino e' fuori dallo SEE e senza decisione di adeguatezza europea:
+   * false, con la frase qui sotto (Alex, 02/12: da far rileggere a un legale).
    */
-  dentroSEE: true,
-  /** Se dentroSEE e' false: con quale meccanismo i dati escono dallo SEE.
-   *  La scrive chi risponde legalmente, non l'app. */
-  trasferimenti: '',
-  /** Rappresentante nello SEE (art. 27 GDPR). Serve a chi NON e' stabilito
-   *  nell'Unione: con un titolare maltese non si applica. */
+  dentroSEE: false,
+  /** Se dentroSEE e' false: su che cosa si regge l'accesso da fuori dallo SEE.
+   *  Esce in Privacy dopo «... quindi li amministra da fuori.» */
+  trasferimenti: 'San Marino ha una legge sulla protezione dei dati allineata al GDPR (Legge 21 dicembre 2018 n. 171) e un\'autorità di controllo propria. '
+    + 'I dati restano sui server nell\'Unione: da San Marino ci si accede solo per gestire l\'app (assistenza, verifiche, correzioni), con un accesso protetto e riservato al titolare, '
+    + 'e non vengono copiati altrove né venduti. Per chi vive nell\'Unione valgono tutti i diritti del GDPR descritti qui sotto.',
+  /** Rappresentante nello SEE (art. 27 GDPR), se nominato. */
   rappresentanteUE: '',
 };
 /** Data dell'ultima revisione dei testi legali, in ISO. */
-export const LEGALI_AGGIORNATE = '2026-12-01';
+export const LEGALI_AGGIORNATE = '2026-12-02';
 /**
  * «Accedi con Apple» SUL SITO (nell'app iPhone va da solo, col foglio nativo).
  * Il giro web di Supabase vuole il «Secret Key (for OAuth)» del provider

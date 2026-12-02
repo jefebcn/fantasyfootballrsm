@@ -21,8 +21,8 @@ const gruppo = (r) => sql.match(new RegExp(`select 1, '${r}', unnest\\(array\\[(
     localStorage.setItem('fcs:auth', 'supabase');
     if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'system' }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
-    // il riquadro si vede dal 2 al 24 dicembre: la prova si mette al 3/12
-    const Vero = Date; const salto = Date.parse('2026-12-03T10:00:00Z') - Vero.now();
+    // il riquadro si vede dal 3/12 alle 12 al 24 dicembre: la prova si mette al 3/12 alle 13
+    const Vero = Date; const salto = Date.parse('2026-12-03T12:00:00Z') - Vero.now();
     // eslint-disable-next-line no-global-assign
     Date = class extends Vero { constructor(...a) { super(...(a.length ? a : [Vero.now() + salto])); } static now() { return Vero.now() + salto; } };
   });
@@ -41,7 +41,7 @@ const gruppo = (r) => sql.match(new RegExp(`select 1, '${r}', unnest\\(array\\[(
   await p.click('[data-tab="up"]'); await w(250);
   await p.fill('#email', 'natale@e.it'); await p.fill('#name', 'Alex'); await p.fill('#password', 'password123'); await p.click('#primary'); await w(1400);
   vero(gruppo('P').length === 14 && gruppo('D').length === 18 && gruppo('A').length === 18, 'il gruppo della migrazione: 14 porte, 18 difensori, 18 attaccanti');
-  await scrivi(`s.tables.natale_sfide = [{ sfida: 1, nome: 'Scarta i Regali', apre_at: '2026-12-02T12:00:00Z', chiude_at: '2026-12-07T19:05:00Z' }];
+  await scrivi(`s.tables.natale_sfide = [{ sfida: 1, nome: 'Scarta i Regali', apre_at: '2026-12-03T11:00:00Z', chiude_at: '2026-12-07T19:05:00Z' }];
     s.tables.natale_gruppo = []; s.tables.natale_pacchi = [];
     for (const [r, l] of Object.entries(arg)) for (const c of l) s.tables.natale_gruppo.push({ sfida: 1, reparto: r, carta: c });`, { P: gruppo('P'), D: gruppo('D'), A: gruppo('A') });
   await p.evaluate(() => { location.hash = '#/leghe'; }); await p.reload({ waitUntil: 'load' }); await w(1500);

@@ -125,6 +125,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'sangiovanni_8', file: 'giocatori/sangiovanni_8.webp', nome: 'Osmani', numero: 55 },
   { id: 'juvenes_2', file: 'giocatori/juvenes_2.webp', nome: 'Colella', numero: 1 },
   { id: 'faetano_14', file: 'giocatori/faetano_14.webp', nome: 'Elia', numero: 26 },
+  { id: 'lafiorita_22', file: 'giocatori/lafiorita_22.webp', nome: 'Bonetti', numero: 9 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -145,6 +146,7 @@ export const PERSONAGGI_ATTIVI = {
   sangiovanni_8: 'giocatori/sangiovanni_8.webp', // Simone Osmani (FT-ZLCR, 02/12)
   juvenes_2: 'giocatori/juvenes_2.webp', // Rocco Colella (FT-TRKR, 02/12)
   faetano_14: 'giocatori/faetano_14.webp', // Giuseppe Elia (FT-E5R8, 02/12)
+  lafiorita_22: 'giocatori/lafiorita_22.webp', // Matthias Bonetti (FT-LD52, 02/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

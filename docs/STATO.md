@@ -12,6 +12,7 @@ Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardon
 
 ## Aperto / in corso
 - Risposte di ASC e Nardoni: se arrivano, leggerle con Alex prima di cambiare altro.
+- Personaggi del FUTSAL promessi «la prossima settimana» (dal 7/12): il modulo ha già le squadre «… Futsal»; mancano i personaggi nelle pagine del futsal (`avatar()` con gli id `f…`) e la verifica in console (oggi rimandata con una nota). Primo: Nicolas Rossini (`f88`, FT-VUN2, legato a mano).
 - Chat separata «Natale sfida 4: gioco a sorpresa (21-24/12)»: propone 2-3 giochi ad Alex e aspetta la scelta.
 - Promemoria 4/12 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello dell'8/12, Abbruciati (Folgore n. 15) contro il miglior Fiorentino; un solo createPost.
 - Controllo 7/12 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?

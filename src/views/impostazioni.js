@@ -143,7 +143,7 @@ function apriPersonaggio(ctx, dopo) {
              <div class="pf-pg-az"><button class="a-btn danger" data-pg="ritira-si" data-id="${a.id}">Sì, ritiralo</button><button class="a-btn sec" data-pg="annulla">Annulla</button></div>`
     : `<button class="a-btn sec" data-pg="ritira" data-id="${a.id}">Ritira il personaggio</button>`}
         </div>`).join('')}
-      ${vive.length ? '' : `${lista.length ? '' : '<p class="auth-hint">Giochi nel Campionato Sammarinese? Ti disegniamo un personaggio a fumetto che ti somiglia, con la maglia della tua squadra. Gratis.</p>'}
+      ${vive.length ? '' : `${lista.length ? '' : '<p class="auth-hint">Giochi nel campionato del Titano? Ti disegniamo un personaggio a fumetto che ti somiglia, con la maglia della tua squadra. Gratis.</p>'}
         <a class="a-btn" href="#/personaggio">${lista.length ? 'Fai una richiesta nuova' : 'Chiedi il tuo personaggio'}</a>
         <label class="lbl" for="pg-cod" style="margin-top:16px">L'hai già chiesto dal link, senza accesso? Scrivi il codice che hai ricevuto</label>
         <input class="field-input mono" id="pg-cod" placeholder="FT-XXXX" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false">
@@ -428,15 +428,15 @@ export const impostazioni = {
         const mancanti = S.gareDaCaricare();
         if (!mancanti.length) { ctx.toast('I referti sono già tutti in lega'); return; }
         const gio = S.giornateDi(mancanti);
-        if (!confirm(`Caricare in lega i referti FSGC di ${mancanti.length === 1 ? 'una partita' : `${mancanti.length} partite`} (${gio.length === 1 ? `giornata ${gio[0]}` : `giornate ${gio.join(', ')}`})? Formazioni, marcatori, assist e cartellini veri.`)) return;
+        if (!confirm(`Caricare in lega i referti ufficiali di ${mancanti.length === 1 ? 'una partita' : `${mancanti.length} partite`} (${gio.length === 1 ? `giornata ${gio[0]}` : `giornate ${gio.join(', ')}`})? Formazioni, marcatori, assist e cartellini veri.`)) return;
         try { const e = await S.caricaRefertiMancanti(); ctx.toast(`Caricati: ${e.eventi} eventi, ${e.presenze} presenze`); } catch (err) { ctx.toast(err.message); }
         return;
       }
       if (act === 'riallinea') {
         const gare = S.refertiDaAggiornare();
-        if (!gare.length) { ctx.toast('In lega i referti sono già come quelli FSGC'); return; }
+        if (!gare.length) { ctx.toast('In lega i referti sono già come quelli ufficiali'); return; }
         const nomi = gare.map((id) => { const m = S.match(id); return `${m.matchday}ª ${S.clubsById.get(m.homeClubId)?.name || m.homeClubId}–${S.clubsById.get(m.awayClubId)?.name || m.awayClubId}`; });
-        if (!confirm(`La FSGC ha completato il referto di ${gare.length === 1 ? 'una partita' : `${gare.length} partite`}:\n${nomi.join('\n')}\n\nRiscriverle in lega col referto? Eventuali modifiche fatte a mano su queste partite si perdono.`)) return;
+        if (!confirm(`È stato completato il referto di ${gare.length === 1 ? 'una partita' : `${gare.length} partite`}:\n${nomi.join('\n')}\n\nRiscriverle in lega col referto? Eventuali modifiche fatte a mano su queste partite si perdono.`)) return;
         try { const e = await S.aggiornaReferti(); ctx.toast(`Aggiornate ${e.gare.length === 1 ? 'una partita' : `${e.gare.length} partite`}: ${e.presenze} presenze, ${e.eventi} eventi`); } catch (err) { ctx.toast(err.message); }
         return;
       }
@@ -468,14 +468,14 @@ export const avanzate = {
       ${row({ m: 'voti' }, 'Inserisci eventi', `Giornata ${S.currentMatchday()}`, 'admin')}
       ${row({ m: 'statistiche' }, 'Carica i referti mancanti', 'Succede da solo all\'apertura: qui si forza a mano', 'seed')}
       ${(() => { const n = S.refertiDaAggiornare().length; return row({ m: 'statistiche' }, 'Aggiorna i referti cambiati',
-    n ? `${n === 1 ? 'Una partita diversa' : `${n} partite diverse`} dal referto FSGC` : 'In lega come nei referti FSGC', 'riallinea'); })()}`) : '';
+    n ? `${n === 1 ? 'Una partita diversa' : `${n} partite diverse`} dal referto ufficiale` : 'In lega come nei referti ufficiali', 'riallinea'); })()}`) : '';
 
     // Le righe tecniche (server, diagnostica, misure) le vede solo chi
     // amministra l'app: Alex, 13/10, non vuole in vetrina che server si usa.
     const tecnico = S.isAdmin();
     const data = group('Dati', `
       ${row({ m: 'quotazioni' }, 'Da dove vengono i dati', 'Lega, formazioni e voti sul nostro server; listone e calendario generati dall\'app')}
-      ${row('shield', 'Atleti e società', 'Nomi e risultati dai referti pubblici della FSGC: i dettagli in Licenze', 'licenze')}
+      ${row('shield', 'Atleti e società', 'Nomi e statistiche dai referti pubblici: i dettagli in Licenze', 'licenze')}
       ${S.isLeagueAdmin() ? row('clock', 'Calendario dei lock',
     S.lockDaSistemare() === 0 ? 'Allineato: il server chiude le formazioni quando le chiude l\'app'
       : `${S.lockDaSistemare()} giornate da allineare — toccami`, 'lock-cal',

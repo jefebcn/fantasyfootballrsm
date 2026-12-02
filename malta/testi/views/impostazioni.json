@@ -83,7 +83,7 @@
   ["'Entra in una lega', 'Crea la tua oppure usa un codice invito'", "'Join a league', 'Create your own or use an invite code'"],
   ["group('Dati',", "group('Data',"],
   ["'Da dove vengono i dati', 'Lega, formazioni e voti sul nostro server; listone e calendario generati dall\\'app'", "'Where the data comes from', 'League, line-ups and ratings saved on this device; player list and fixtures built into the app'"],
-  ["'Atleti e società', 'Nomi e risultati dai referti pubblici della FSGC: i dettagli in Licenze'", "'Players and clubs', 'Names and results from the official MFA match reports: details in Licences'"],
+  ["'Atleti e società', 'Nomi e statistiche dai referti pubblici: i dettagli in Licenze'", "'Players and clubs', 'Names and results from the official MFA match reports: details in Licences'"],
   ["'Allineato: il server chiude le formazioni quando le chiude l\\'app'", "'In sync: line-ups lock exactly when the app says'"],
   ["`${S.lockDaSistemare()} giornate da allineare — toccami`", "`${S.lockDaSistemare()} rounds to sync — tap me`"]
 ]

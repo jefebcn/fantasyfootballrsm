@@ -263,7 +263,7 @@ function drawer() {
     <div class="d-sec"><span class="chip">Il gioco</span></div>
     ${voce('#/futsal', 'home', 'Home futsal')}${voce('#/futsal/squadra', 'squadra', 'La mia squadra', 'rosa, schema e mercato')}${voce('#/futsal/regolamento', 'regolamento', 'Regolamento', 'rosa, schemi, mercato e punti')}
     <div class="d-sec"><span class="chip">Competizioni</span></div>
-    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa Titano')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
+    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa FantaFutsal')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
     <div class="d-sec"><span class="chip">Partite e giocatori</span></div>
     ${voce('#/futsal/giornata', 'calendario', 'Calendario e voti')}${voce('#/futsal/statistiche', 'statistiche', 'Statistiche', 'giocatori, porte e squadre')}
     <div class="d-sec"><span class="chip">Altro</span></div>
@@ -635,11 +635,11 @@ function seguiAltezza() {
 function avvisaReferti() {
   const n = S.prendiAvvisoCambiati();
   const partite = (k) => (k === 1 ? t('una partita') : t('{n} partite', { n: k }));
-  const cambiati = n ? t('Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
+  const cambiati = n ? t('Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
   const a = S.prendiAvvisoReferti();
   if (!a) { if (cambiati) toast(cambiati); return; }
   const g = a.giornate.length === 1 ? t('giornata {n}', { n: a.giornate[0] }) : t('giornate {n}', { n: a.giornate.join(', ') });
-  toast(t('Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
+  toast(t('Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
 }
 
 async function boot() {

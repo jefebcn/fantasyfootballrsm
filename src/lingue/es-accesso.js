@@ -128,7 +128,7 @@ export const ACCESSO = {
   'Con i tuoi amici': 'Con tus amigos',
   'Crei una lega, fate l\'asta con 500 crediti e ogni settimana sfidi gli altri. Senza un gruppo c\'è la lega pubblica: la rosa la compri subito.': 'Creas una liga, hacen la subasta con 500 créditos y cada semana desafías a los demás. Si no tienes grupo, está la liga pública: el plantel lo compras al instante.',
   'Non solo campionato': 'No solo el campeonato',
-  'La Coppa Fantatitano si gioca sulle partite della Coppa Titano, con i gironi e poi l\'eliminazione diretta.': 'La Copa Fantatitano se juega con los partidos de la Copa Titano, con grupos y después eliminación directa.',
+  'La Coppa Fantatitano si gioca sulle partite di coppa, con i gironi e poi l\'eliminazione diretta.': 'La Copa Fantatitano se juega con los partidos de copa, con grupos y después eliminación directa.',
   'Niente da pagare': 'Nada que pagar',
   'Nessun abbonamento e nessun acquisto per vincere: contano solo la tua squadra e i voti del referto.': 'Sin suscripciones ni compras para ganar: solo cuentan tu equipo y los votos del acta.',
   'Hai tempo fino al martedì per contestare un evento. Alle 20:00 la giornata diventa definitiva e non si tocca più.':
@@ -232,14 +232,14 @@ export const ACCESSO = {
   'Colori e stemma si scelgono dopo, in «La mia squadra».':
     'Los colores y el escudo se eligen después, en «Mi equipo».',
   'Niente pagelle': 'Sin notas de periodistas',
-  'Il voto nasce dagli eventi del referto FSGC, non dal giudizio di un giornalista.':
-    'El puntaje nace de los eventos del acta de la FSGC, no de la opinión de un periodista.',
+  'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.':
+    'El puntaje nace de los eventos del acta oficial, no de la opinión de un periodista.',
   'Una giornata per settimana': 'Una fecha por semana',
   'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.':
     'Se entrega la alineación antes de las 15 del día del primer partido, normalmente el viernes. El martes la fecha se cierra.',
   'Rosa da 25': 'Plantel de 25',
-  'Listone del campionato sammarinese e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
-    'Listado del campeonato sanmarinense y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
+  'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
+    'Listado del campeonato del Titano y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
   '<b>Come funziona una lega pubblica.</b> Ci entra chiunque, senza codice. I giocatori non sono esclusivi: possono stare nella rosa di tutti, altrimenti dal ventesimo iscritto non resterebbero più portieri. Non ci sono scontri diretti: ogni giornata i tuoi fantapunti si sommano, e vince chi ne ha di più. La rosa si compra dal negozio fino alla prima giornata di ognuno, poi resta quella per la stagione.':
     '<b>Cómo funciona una liga pública.</b> Entra cualquiera, sin código. Los jugadores no son exclusivos: pueden estar en el plantel de todos; si no, a partir del inscrito número veinte ya no quedarían arqueros. No hay duelos directos: en cada fecha tus fantapuntos se suman, y gana quien tenga más. El plantel se compra en la tienda hasta la primera fecha de cada uno, y después queda ese para toda la temporada.',
   'Nome della lega': 'Nombre de la liga',
@@ -258,7 +258,7 @@ export const ACCESSO = {
   'Gioca': 'Jugar',
   'Al completo': 'Completa',
   'Entra': 'Entrar',
-  'Campionato sammarinese': 'Campeonato sanmarinense',
+  'Campionato del Titano': 'Campeonato del Titano',
   '{membri} squadre · {budget} cr.': '{membri} equipos · {budget} cr.',
   'In palio: {premio}': 'En juego: {premio}',
   'Entra in una lega aperta': 'Entra en una liga abierta',

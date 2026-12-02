@@ -2795,6 +2795,9 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .pg-giro.pochi .pg-es img{width:140px;height:172px}
 .pg-es{margin:0;flex:none;scroll-snap-align:start;text-align:center}
 .pg-es img{width:104px;height:128px;object-fit:contain;border-radius:14px;background:#fff;display:block}
+/* i disegni scontornati a filo (giocatori/) toccavano il bordo e sembravano piu' grandi degli altri (Alex, 02/12) */
+.pg-es.stretto img{padding:11px 9px 6px;box-sizing:border-box}
+.pg-giro.pochi .pg-es.stretto img{padding:15px 12px 8px}
 .pg-es figcaption{font:500 13px var(--font-display);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
 .pg-es figcaption span{color:var(--text-muted)}
 .pg-punti{display:flex;gap:5px;justify-content:center;margin:0 0 12px}

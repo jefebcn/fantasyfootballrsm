@@ -85,7 +85,12 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await p.click('#pg-invia', { force: true }); await w(400);
     et(await p.evaluate(() => location.hash === '#/personaggio') && ctx.pages().length === 1, 'modulo incompleto: Instagram non si apre');
 
-    await p.fill('#pg-nome', 'Daniele Babboni'); await p.selectOption('#pg-squadra', { index: 1 });
+    // le squadre del futsal hanno «Futsal» nel nome e l'avviso «la prossima settimana»
+    et(await p.evaluate(() => document.querySelectorAll('#pg-squadra optgroup[label="Futsal"] option').length === 15), 'le 15 squadre del futsal nel modulo');
+    await p.selectOption('#pg-squadra', 'Fiorentino Futsal'); await w(200);
+    et(await p.evaluate(() => !document.querySelector('#pg-futsal').hidden), 'squadra di futsal: si vede l\'avviso');
+    await p.fill('#pg-nome', 'Daniele Babboni'); await p.selectOption('#pg-squadra', { index: 1 }); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-futsal').hidden), 'squadra di calcio: niente avviso del futsal');
     await p.fill('#pg-numero', '9'); await p.fill('#pg-ig', 'danieleb');
     await p.check('input[name="pg-eta"][value="no"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
     et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'sotto i 18 anni non si invia');

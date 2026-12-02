@@ -14,6 +14,7 @@
 import * as S from '../state.js';
 import * as remote from '../backend.js';
 import { esc, sec, stemmaClub, dateIt, timeIt, t } from '../ui.js';
+import { pronosticiAttivi } from '../config.js';
 
 const chiave = (n, c, o) => `${n}:${c}:${o}`;
 const segnoDi = (gc, go) => (gc > go ? '1' : gc < go ? '2' : 'X');
@@ -167,7 +168,7 @@ export const pronostici = {
   sub: () => { const a = aperta(); return a ? t('Giornata {n} · chiude {quando}', { n: a.n, quando: `${dateIt(a.lockAt)} ${timeIt(a.lockAt)}` }) : t('1 X 2 sulle partite del campionato'); },
   render() {
     if (st.per !== uid()) st = { per: null, caricato: false, attivo: true, miei: new Map() };
-    if (st.caricato && !st.attivo) return `<main class="a-body"><div class="a-card"><p>${t('I pronostici arrivano a breve.')}</p></div></main>`;
+    if (!pronosticiAttivi() || (st.caricato && !st.attivo)) return `<main class="a-body"><div class="a-card"><p>${t('I pronostici arrivano a breve.')}</p></div></main>`;
     const a = aperta(); const chiusa = ultimaChiusa();
     const gare = a ? S.matchesOf(a.n) : [];
     const fatti = a ? gare.filter((m) => st.miei.has(chiave(a.n, m.homeClubId, m.awayClubId))).length : 0;
@@ -180,6 +181,7 @@ export const pronostici = {
     </main>`;
   },
   mount(root, ctx) {
+    if (!pronosticiAttivi()) return;
     carica(ctx);
     const a = aperta(); if (!a) return;
     const gare = new Map(S.matchesOf(a.n).map((m) => [String(m.id), m]));

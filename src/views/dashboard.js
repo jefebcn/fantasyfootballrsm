@@ -347,7 +347,7 @@ function invitoPersonaggio() {
   return `<div class="a-card invito-pg">
     <i class="cp-ico pg-mini"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="" width="56" height="64" decoding="async"></i>
     <div class="cp-txt"><b>${t('Vuoi il tuo personaggio?')}</b>
-      <span>${t('Giochi nel campionato sammarinese? Ti disegniamo un personaggio che ti somiglia, con la maglia della tua squadra.')}</span>
+      <span>${t('Giochi nel campionato del Titano? Ti disegniamo un personaggio che ti somiglia, con la maglia della tua squadra.')}</span>
       <div class="cp-btn"><a class="a-btn" href="#/personaggio" data-pg="si">${t('Lo voglio')}</a><button class="a-btn sec" data-pg="no">${t('Non gioco')}</button></div>
     </div>
   </div>`;
@@ -358,7 +358,7 @@ function invitoCalciatori() {
   try { if (localStorage.getItem('ft.adesione')) return ''; } catch { /* niente */ }
   return `<div class="a-card invito-calc">
     <i class="cp-ico cp-logo">${logo()}</i>
-    <div class="cp-txt"><b>${t('Giochi nel campionato sammarinese?')}</b>
+    <div class="cp-txt"><b>${t('Giochi nel campionato del Titano?')}</b>
       <span>${t('Allora sei già nel listone di Fantatitano, con nome e statistiche. Dicci se ti va bene comparire, oppure se preferisci di no: bastano due minuti.')}</span>
       <div class="cp-btn"><button class="a-btn" data-calc="si">${t('Ci gioco')}</button><button class="a-btn sec" data-calc="no">${t('Non gioco')}</button></div>
     </div>
@@ -488,7 +488,7 @@ function daCalcolare(ph, bloccato = null) {
   if (!q) return '';
   return sec(t('Da calcolare'), t('{n}ª giornata', { n: q.giornata })) + `<div class="mcard">
     <p class="mnota">${q.presto
-    ? t('Si calcola da {giorno} alle {ora}: prima la FSGC completa i referti, con cambi e cartellini', { giorno: dateIt(q.da), ora: timeIt(q.da) })
+    ? t('Si calcola da {giorno} alle {ora}: prima vengono completati i referti, con cambi e cartellini', { giorno: dateIt(q.da), ora: timeIt(q.da) })
     : q.pronta
       ? t('Tutte le {n} partite hanno gli eventi: da qui i punteggi diventano definitivi', { n: q.partite })
       : t('Mancano gli eventi di {n} partite su {tot}', { n: q.mancanti, tot: q.partite })}</p>

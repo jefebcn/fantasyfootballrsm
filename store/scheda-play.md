@@ -27,13 +27,13 @@ Fantatitano
 ## Descrizione breve
 
 ```
-Il fantacalcio del Campionato Sammarinese: asta, formazione e Voto Titano.
+Il fantacalcio del campionato del Titano: asta, formazione e Voto Titano.
 ```
 
 ## Descrizione lunga
 
 ```
-Fantatitano è il fantacalcio del Campionato Sammarinese. Sedici squadre vere, i giocatori veri, e una lega fra amici che dura tutta la stagione.
+Fantatitano è il fantacalcio del campionato del Titano. Sedici squadre vere, i giocatori veri, e una lega fra amici che dura tutta la stagione.
 
 IL VOTO LO SCRIVE LA PARTITA
 Niente pagelle e niente opinioni. Il voto di ogni giocatore parte da 6,0 e si muove con quello che c'è nel referto della gara: gol, assist, porta inviolata, cartellini, rigori, l'esito della squadra. Il conto resta in chiaro, riga per riga, e puoi vedere da dove nasce ogni decimo.
@@ -45,7 +45,7 @@ SE UN DATO È SBAGLIATO, SI CONTESTA
 Hai tempo fino al martedì per segnalare un evento che non torna. Alle 20:00 la giornata si congela e non si tocca più: da quel momento la classifica è definitiva, per tutti.
 
 C'È ANCHE IL FANTAFUTSAL
-Lo stesso gioco sul campionato di futsal di San Marino: compri la rosa con i crediti, schieri cinque giocatori con il sesto uomo, segui i punti dai referti e giochi in classifica generale, nelle leghe con gli amici e nella Coppa Titano.
+Lo stesso gioco sul campionato di futsal di San Marino: compri la rosa con i crediti, schieri cinque giocatori con il sesto uomo, segui i punti dai referti e giochi in classifica generale, nelle leghe con gli amici e nella Coppa FantaFutsal.
 
 DENTRO L'APP
 • Asta iniziale a crediti, e il mercato degli svincolati a stagione aperta

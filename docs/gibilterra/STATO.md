@@ -7,6 +7,7 @@ Aggiornato: 2026-12-02 · tema: anteprima costruita sul modello di Malta (`gibil
 - Stessa regola di Malta: file solo nuovi, San Marino e Malta non si toccano (`src/engine.js` così com'è).
 - **Anche in spagnolo** (Alex, 2/12). Spagnolo di Spagna (jornada, portero, plantilla), diverso da quello sudamericano di San Marino. Lingua iniziale dal telefono, poi Settings → Idioma/Language. Regolamento e pagine legali restano in inglese (lo dice una nota).
 - **Colori della bandiera** dentro l'app (Alex, 2/12): rosso #DA000C, bianco, oro della chiave #F8D80E al posto del lime di San Marino (valori di Flags of the World; i Pantone ufficiali 485C/143C sono poco diversi).
+- **Home in giallo** (Alex, 2/12): la fascia sotto la Rocca è oro (#F8D80E) con scritte scure; la barra in alto resta rossa.
 
 ## Proposte da confermare con Alex
 - Nome **FantaTitano Gibraltar**, motto «Fantasy Football of Gibraltar League», indirizzo **gibraltar.fantatitano.site** (cartella `gibilterra/`).

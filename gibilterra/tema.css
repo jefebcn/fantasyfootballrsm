@@ -18,9 +18,18 @@
 .mt-marchio .mt-nome b { color:#F8D80E; font-weight:400; }
 .mt-marchio .mt-motto { white-space:nowrap; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.3em; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.92; }
 .sport-sw { display:none !important; }
-.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#8E0008 0,#8E0008 calc(var(--cielo) + var(--fh) - 10px),#C9000B calc(100% - 170px),#DA000C calc(100% - 120px),color-mix(in srgb,#DA000C 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#DA000C 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
-.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#B4000B 0,#C98A8E calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
-.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(142,14,30,0) 0%,rgba(142,14,30,0) 58%,rgba(142,14,30,.55) 82%,#8E0008 100%) !important; }
+/* Home: la fascia sotto la Rocca in oro (Alex, 2/12: «cambia il rosso in home con giallo»), scritte scure */
+.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; color:#1A1A1A; background:linear-gradient(180deg,#E9C400 0,#E9C400 calc(var(--cielo) + var(--fh) - 10px),#F2CF06 calc(100% - 170px),#F8D80E calc(100% - 120px),color-mix(in srgb,#F8D80E 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#F8D80E 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
+.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#F8D80E 0,#F6E7A0 calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
+.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(233,196,0,0) 0%,rgba(233,196,0,0) 58%,rgba(233,196,0,.55) 82%,#E9C400 100%) !important; }
+.a-hero.foto h2 { text-shadow:0 1px 8px rgba(255,255,255,.45); }
+.a-hero.foto .a-stats { background:rgba(255,255,255,.28); border-color:rgba(0,0,0,.12); }
+.a-hero.foto .a-stats div+div { border-left-color:rgba(0,0,0,.14); }
+.a-hero.foto .a-stats span { color:rgba(26,26,26,.72); }
+.a-hero.foto .hero-azioni a { color:#1A1A1A; background:rgba(255,255,255,.35); border-color:rgba(0,0,0,.14); }
+.a-hero.foto .hero-azioni a:active { background:rgba(255,255,255,.55); }
+.home .a-hero.foto .hero-marchio { color:#1A1A1A; border-color:rgba(0,0,0,.35); }
+.home .a-hero.foto .hero-marchio .logo { background:#DA000C; }
 .a-hero.foto .sfondo img { filter:none !important; }
 
 /* l'avviso dell'anteprima (gibilterra/avvio.js) */

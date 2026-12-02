@@ -21,8 +21,8 @@ const gruppo = (r) => sql.match(new RegExp(`select 1, '${r}', unnest\\(array\\[(
     localStorage.setItem('fcs:auth', 'supabase');
     if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'system' }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
-    // il riquadro si vede dal 2 al 24 dicembre: la prova si mette al 3/12
-    const Vero = Date; const salto = Date.parse('2026-12-03T10:00:00Z') - Vero.now();
+    // il riquadro si vede dal 3/12 alle 12 al 24 dicembre: la prova si mette al 3/12 alle 13
+    const Vero = Date; const salto = Date.parse('2026-12-03T12:00:00Z') - Vero.now();
     // eslint-disable-next-line no-global-assign
     Date = class extends Vero { constructor(...a) { super(...(a.length ? a : [Vero.now() + salto])); } static now() { return Vero.now() + salto; } };
   });

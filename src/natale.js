@@ -22,8 +22,8 @@ export const SFIDE = [
 
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */
 export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
-/** Il riquadro si vede dal 2/12 a fine vigilia. */
-const DAL = Date.parse('2026-12-02T11:00:00Z');
+/** Il riquadro si vede dal 3/12 alle 12 (Alex, 02/12: «da domani da mezzogiorno, non adesso») a fine vigilia. */
+const DAL = Date.parse('2026-12-03T11:00:00Z');
 const AL = Date.parse('2026-12-24T23:00:00Z');
 
 // solo dove il futsal di San Marino è aperto a tutti: non sul sito di Malta

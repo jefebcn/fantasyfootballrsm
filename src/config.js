@@ -112,6 +112,16 @@ export const INVITO_CALCIATORI = false;
  * pubblico. Il nome sotto l'esempio solo per chi ha detto di si'.
  */
 export const INVITO_PERSONAGGIO = true;
+
+/**
+ * I pronostici 1 X 2 della giornata (071). In pausa (Alex, 02/12:
+ * «disabilita temporaneamente la parte dei pronostici»): niente tessera in
+ * Home, niente voce nel menu, la pagina #/pronostici dice che arrivano a
+ * breve. I dati restano nel database: tornano mettendo true. Le prove li
+ * accendono con window.__PRONOSTICI__.
+ */
+export const PRONOSTICI = false;
+export const pronosticiAttivi = () => PRONOSTICI || (typeof window !== 'undefined' && window.__PRONOSTICI__ === true);
 export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
 export const PERSONAGGI_ESEMPI = [
   { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },

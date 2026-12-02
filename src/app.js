@@ -7,6 +7,7 @@ import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { VERSIONE } from './versione.js';
+import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
 import { futsalAttivo, leggiInterruttore, selettore, menuFutsal, formazioneMancante, maskFs, COLORE_BARRA } from './views/futsal.js';
 import { logoFs, caricaFs } from './futsal-grafica.js';
@@ -285,7 +286,7 @@ function drawer() {
       : `<a class="a-btn" href="#/rosa/formazione" style="text-decoration:none">${icon('shirt', 'ic sm')}${t('Schiera la formazione')}</a>`;
   })()}</div>` : ''}
     ${vociInstalla()}
-    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata'))}
+    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${pronosticiAttivi() ? item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata')) : ''}
     ${item('#/gestione', { l: 'impostazioni' }, t('Gestione lega'), t('tutte le sezioni'))}${item('#/squadra', { l: 'la-mia-squadra' }, t('La mia squadra'), t('stemma, maglia e nomi'))}${/* Lo shop (Alex, 12/11) */ item('#/shop', 'cart', t('Shop'), t('il top Fantatitano'))}
     ${/* Le impostazioni erano l'ultima riga del menu, senza icona, sotto due
           schermate di voci: Alex, l'8 ottobre, non le ha trovate. Stanno qui,

@@ -115,14 +115,15 @@ export const INVITO_PERSONAGGIO = true;
 export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
 export const PERSONAGGI_ESEMPI = [
   { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
-  { id: 'domagnano_9', file: 'esempi/nanni.webp', nome: 'Nanni', numero: 31 },
-  { id: 'domagnano_23', file: 'esempi/babboni.webp', nome: 'Babboni', numero: 9 },
+  { id: 'domagnano_9', file: 'giocatori/domagnano_9.webp', nome: 'Nanni', numero: 31 },
+  { id: 'domagnano_23', file: 'giocatori/domagnano_23.webp', nome: 'Babboni', numero: 9 },
   { id: 'academy_5', file: 'giocatori/academy_5.webp', nome: 'Ciacci', numero: 26 },
   { id: 'cosmos_13', file: 'giocatori/cosmos_13.webp', nome: 'Lisi', numero: 7 },
   { id: 'domagnano_5', file: 'giocatori/domagnano_5.webp', nome: 'Perazzini', numero: 27 },
   { id: 'trefiori_24', file: 'giocatori/trefiori_24.webp', nome: 'Prandelli', numero: 9 },
   { id: 'domagnano_14', file: 'giocatori/domagnano_14.webp', nome: 'Fusco', numero: 21 },
   { id: 'sangiovanni_8', file: 'giocatori/sangiovanni_8.webp', nome: 'Osmani', numero: 55 },
+  { id: 'juvenes_2', file: 'giocatori/juvenes_2.webp', nome: 'Colella', numero: 1 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -141,6 +142,7 @@ export const PERSONAGGI_ATTIVI = {
   trefiori_24: 'giocatori/trefiori_24.webp', // Matteo Prandelli (FT-5ZY4, 02/12)
   domagnano_14: 'giocatori/domagnano_14.webp', // Mattia Fusco (FT-9WTE, 02/12)
   sangiovanni_8: 'giocatori/sangiovanni_8.webp', // Simone Osmani (FT-ZLCR, 02/12)
+  juvenes_2: 'giocatori/juvenes_2.webp', // Rocco Colella (FT-TRKR, 02/12)
 };
 /**
  * Gli esempi da far vedere (banner in Home e pagina #/personaggio): ogni

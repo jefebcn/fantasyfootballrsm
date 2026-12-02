@@ -43,7 +43,7 @@ function cambia(testo, da, a, dove) {
 const J = (x) => JSON.stringify(x);
 const TESTI = await tabelle(); // scritte fisse di San Marino tradotte (gibilterra/testi/, scripts/gibilterra-testi.mjs)
 const GIA_SCRITTI = new Set(['src/app.js']);
-for (const f of ['src/data.js', 'src/lingua.js', 'src/lancio-futsal.js']) if (TESTI[f]) throw new Error(`gibilterra/testi: ${f} lo riscrive gia' il build, traduci li'`);
+for (const f of ['src/data.js', 'src/lingua.js', 'src/lancio-futsal.js', 'src/config.js']) if (TESTI[f]) throw new Error(`gibilterra/testi: ${f} lo riscrive gia' il build, traduci li'`);
 
 const squadre = (await json(join(DATI, 'squadre.json'))).squadre;
 const giocatori = (await json(join(DATI, 'giocatori.json'))).giocatori;
@@ -134,6 +134,13 @@ let lancio = await readFile(join(RADICE, 'src', 'lancio-futsal.js'), 'utf8');
 lancio = cambia(lancio, /da: Date\.parse\('[^']+'\)/, 'da: Infinity', 'src/lancio-futsal.js');
 lancio = cambia(lancio, /a: Date\.parse\('[^']+'\)/, 'a: Infinity', 'src/lancio-futsal.js');
 await scrivi('src/lancio-futsal.js', await comprimi(lancio));
+
+// --- niente personaggi di San Marino: ne' il banner «Vuoi il tuo personaggio?» ne' i disegni
+// dei giocatori che hanno detto si' (stanno su Supabase, e l'anteprima non esce dal sito)
+let config = await readFile(join(RADICE, 'src', 'config.js'), 'utf8');
+config = cambia(config, 'export const INVITO_PERSONAGGIO = true;', 'export const INVITO_PERSONAGGIO = false;', 'src/config.js');
+config = cambia(config, /export const PERSONAGGI_ATTIVI = \{[\s\S]*?\n\};/, 'export const PERSONAGGI_ATTIVI = {};', 'src/config.js');
+await scrivi('src/config.js', await comprimi(config));
 
 // --- avvio, backend finto, colori
 // i prezzi del negozio della lega pubblica: il backend finto li legge dalla tabella quotazioni

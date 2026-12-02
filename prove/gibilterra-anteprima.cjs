@@ -90,7 +90,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
       document.querySelectorAll('[placeholder],[aria-label],[title]').forEach((e) => ['placeholder', 'aria-label', 'title'].forEach((a) => { const v = e.getAttribute(a); if (v) out.push(v); }));
       return out;
     });
-    for (const s of testi) { if (IT.test(s) && !italiano.has(s)) italiano.set(s, dove); if (/Malt[ae]|\bMFA\b|Valletta/.test(s) && !/Mediterranean Digital|Applicable law/.test(s) && !malta.has(s)) malta.set(s, dove); }
+    for (const s of testi) { if (IT.test(s) && !italiano.has(s)) italiano.set(s, dove); if (/Malt[ae]|\bMFA\b|Valletta/.test(s) && !malta.has(s)) malta.set(s, dove); }
   };
   const giocatore = await p.evaluate(() => (document.querySelector('[data-vendi]') || {}).dataset?.vendi || 'lincoln_1');
   for (const r of ['', 'rosa', 'rosa/formazione', 'calendario', 'classifica', 'voti', 'formazioni', 'listone', 'negozio', `giocatore/${giocatore}`, `confronto/${giocatore}`,

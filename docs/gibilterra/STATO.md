@@ -27,7 +27,8 @@ Aggiornato: 2026-12-02 · tema: anteprima costruita sul modello di Malta (`gibil
 - Stesso giocatore con due codici (Neo Meijer Persson 23190 = 22898): `STESSO` nello script.
 - Squadre con nomi diversi fra pagine (FC/FCB Magpies, Mons Calpe FC/SC, St Joseph's / St. Joseph's): mappa `SQUADRE`.
 - Stadio: nei referti non c'è; Wikipedia dice Europa Sports Park, la GFA parla di Europa Point Stadium: nell'app si scrive solo «Gibraltar».
-- Società titolare nelle pagine legali: quella di Malta (giusto, non è un residuo); autorità privacy per gli utenti di Gibilterra: GRA.
+- Pagine legali: titolare e legge sono quelli di `src/config.js` (ora Alex, San Marino); autorità privacy per gli utenti di Gibilterra: GRA. Dopo un cambio a `config.js` o a `gibilterra/viste/legali.js`: `node scripts/genera-legali-gibilterra.cjs`.
+- Ogni cambio fatto a Malta (`malta/`, `costruisci-malta.mjs`) va riportato qui a mano: diff di `malta/` convertito Malta→Gibraltar e `git apply`.
 
 ## Anteprima: `gibilterra/`, `scripts/costruisci-gibilterra.mjs`
 Copia del build di Malta con i dati di Gibilterra. Prova `node prove/gibilterra-anteprima.cjs`: 19/19 (inglese, castello, listone e calendario di Gibilterra, lega pubblica, negozio, voti, niente italiano e niente «Malta» a schermo, nessun errore). 300 giocatori nel listone (P 37, D 90, C 93, A 80).

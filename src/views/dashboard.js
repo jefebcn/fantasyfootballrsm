@@ -7,7 +7,7 @@ import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
 import { partitaDiOggi } from './gioco.js';
-import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
+import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi, pronosticiAttivi } from '../config.js';
 import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
 import { eNotte } from '../sole.js';
@@ -283,7 +283,7 @@ function giocaAnche() {
     tessere.push({ cls: 'cf-home', href: '#/coppa', ico: icon('coppa'), nome: t('Coppa'), stato });
   }
   const n = S.giornataDaSchierare(); const md = S.matchday(n);
-  if (md && S.now() < new Date(md.lockAt)) tessere.push({ cls: 'pr-home', href: '#/pronostici', ico: icon('star'), nome: t('Pronostici'), stato: t('giornata {n}', { n }), nuova: true });
+  if (pronosticiAttivi() && md && S.now() < new Date(md.lockAt)) tessere.push({ cls: 'pr-home', href: '#/pronostici', ico: icon('star'), nome: t('Pronostici'), stato: t('giornata {n}', { n }), nuova: true });
   const g = partitaDiOggi();
   if (g) {
     const stato = !g.finito ? (g.tentativi ? t('Continua') : t('Gioca')) : g.vinto ? t('Indovinato in {n}', { n: g.tentativi }) : t('Non indovinato');

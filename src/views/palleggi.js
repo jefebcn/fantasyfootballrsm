@@ -18,7 +18,7 @@ import * as remote from '../backend.js';
 import { esc, sec, dateIt, timeIt } from '../ui.js';
 import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
 import * as P from '../palleggi.js';
-import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, suono, muto, cambiaMuto, cardRecord } from '../palleggi-grafica.js';
+import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
 
 export { cardRecord };
 
@@ -79,7 +79,7 @@ function avviaCiclo(ctx) {
   const passo = () => {
     ciclo = 0;
     const cv = document.getElementById('pl-campo');
-    if (!cv) return;                                   // si è cambiata pagina
+    if (!cv) { musicaStop(0.3); return; }            // si è cambiata pagina
     const now = performance.now();
     // il via: niente render (rifarebbe il campo proprio al primo fotogramma), solo Tito cambia posa
     if (pt.fase === 'conto' && now - pt.contoDa >= CONTO_MS) { pt.fase = 'gioco'; pt.start = pt.contoDa + CONTO_MS; posa('ginocchio'); }
@@ -103,14 +103,16 @@ function avviaCiclo(ctx) {
 
 async function via(ctx) {
   if (!['pronto', 'fine', 'errore', 'rivisto'].includes(pt.fase)) return;
-  pt = { fase: 'attesa' }; ctx.render();
+  pt = { fase: 'attesa' };
+  musicaVia();   // subito, dentro il tocco sul tasto: dopo l'attesa il telefono non la farebbe partire
+  ctx.render();
   try {
     const v = await remote.palleggiVia();
     if (!v) throw new Error('Il via non è arrivato, riprova');
     pt = { fase: 'conto', id: v.id, s: P.nuova(Number(v.seme)), tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0 };
     suono('livello');
   } catch (e) {
-    pt = { fase: 'pronto' }; ctx.toast(e.message);
+    pt = { fase: 'pronto' }; musicaStop(0.3); ctx.toast(e.message);
   }
   ctx.render();
   // il campo tutto sullo schermo prima del via
@@ -140,6 +142,7 @@ function tocco(e, ctx) {
 
 async function finePartita(ctx) {
   suono('fischio');
+  musicaStop();
   fx.scossa = { at: performance.now(), forza: 6 };
   pt.fase = 'invio'; ctx.render();
   await invia(ctx);
@@ -288,6 +291,7 @@ export const futsalPalleggi = {
     root.querySelector('[data-condividi]')?.addEventListener('click', () => condividi(ctx));
     root.querySelector('[data-audio]')?.addEventListener('click', (e) => {
       const zitto = cambiaMuto();
+      if (!zitto && ['attesa', 'conto', 'gioco'].includes(pt.fase)) musicaVia();
       e.currentTarget.textContent = zitto ? '🔇' : '🔊';
       e.currentTarget.setAttribute('aria-label', zitto ? 'Accendi i suoni' : 'Spegni i suoni');
     });

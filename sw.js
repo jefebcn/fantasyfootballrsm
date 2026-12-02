@@ -1,5 +1,5 @@
 /* Service worker — shell in cache, aggiornamento in background. */
-const VERSION = 'fcs-v4.2.467';
+const VERSION = 'fcs-v4.2.468';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './styles/app.css', './styles/futsal-tema.css', './styles/logo.css', './styles/font.css', './design/tokens/tokens.css',
   // I caratteri stanno in casa: nella cache ci vanno, se no senza rete si vede
@@ -90,9 +90,9 @@ self.addEventListener('fetch', (e) => {
 
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  // Media: Safari li chiede a pezzi (Range) e la Cache API rifiuta le risposte 206.
+  // Media (anche la musica dei Palleggi): Safari li chiede a pezzi (Range) e la Cache API rifiuta le risposte 206.
   // Passano direttamente alla rete, senza cache.
-  if (e.request.headers.has('range') || /\.(mp4|webm|mov|m4v)$/i.test(url.pathname)) return;
+  if (e.request.headers.has('range') || /\.(mp4|webm|mov|m4v|mp3|m4a|wav)$/i.test(url.pathname)) return;
   // Le notizie sono dati freschi, non guscio: prima la rete, e se manca si usa
   // l'ultima copia. Senza questo, stale-while-revalidate servirebbe notizie vecchie.
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) {

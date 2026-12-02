@@ -103,12 +103,17 @@ const OUT = process.env.USCITA || '/tmp';
   await w(400);
   await p.screenshot({ path: `${OUT}/palleggi-conto.png` });
   // una schermata a metà partita, mentre il giocatore automatico tocca
-  const [fatti] = await Promise.all([gioca(6), w(6500).then(() => p.screenshot({ path: `${OUT}/palleggi-gioco.png` }))]);
+  let musicaInGioco = null;
+  const [fatti] = await Promise.all([gioca(6), w(6500).then(async () => { await p.screenshot({ path: `${OUT}/palleggi-gioco.png` }); musicaInGioco = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica()); })]);
+  vero(musicaInGioco?.suona && musicaInGioco.t > 1, `durante la partita la musica non suona: ${JSON.stringify(musicaInGioco)}`);
   vero(fatti === 6, `il giocatore automatico ha fatto ${fatti} palleggi invece di 6`);
   await w(1500);
   let righe = (await db()).natale_palleggi;
   vero(righe.length === 1 && righe[0].stato === 'valida' && righe[0].palleggi === 6, `nel database: ${JSON.stringify(righe.map((r) => [r.stato, r.palleggi, r.motivo]))}`);
   vero(/Nuovo record/i.test(await testo()), 'dopo la prima partita manca «Nuovo record»');
+  await w(1000);
+  const musicaDopo = await p.evaluate(async () => (await import('/src/palleggi-grafica.js')).statoMusica());
+  vero(!musicaDopo.suona, 'a partita finita la musica suona ancora');
   vero(!!(await p.$('[data-condividi]')), 'manca «Condividi il record»');
   await p.screenshot({ path: `${OUT}/palleggi-fine.png` });
   const cl = await p.$$eval('.nt-riga', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')));

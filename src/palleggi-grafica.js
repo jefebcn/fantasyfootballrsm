@@ -231,11 +231,17 @@ function nota(f, da, dura, tipo = 'triangle', vol = 0.25) {
   o.connect(g).connect(audio.destination); o.start(da); o.stop(da + dura + 0.02);
   return o;
 }
+/** Il contesto audio: nasce al primo tocco (i telefoni lo vogliono da un gesto). */
+function contesto() {
+  audio ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+
 export function suono(tipo, n = 0) {
   if (muto) return;
   try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === 'suspended') audio.resume();
+    contesto();
     const t = audio.currentTime;
     if (tipo === 'toc') { const o = nota(300 + Math.min(n, 60) * 7, t, 0.12, 'triangle', 0.35); o.frequency.exponentialRampToValueAtTime(130, t + 0.1); }
     else if (tipo === 'livello') [523, 659, 784].forEach((f, i) => nota(f, t + i * 0.07, 0.14, 'square', 0.08));
@@ -244,9 +250,73 @@ export function suono(tipo, n = 0) {
   } catch { /* niente audio: si gioca lo stesso */ }
 }
 
+/**
+ * LA MUSICA: «Keepy-Uppy Christmas» (Alex, 02/12), in sottofondo mentre si
+ * gioca. Parte dal tasto Gioca (un gesto: i telefoni non fanno partire
+ * l'audio da soli), gira in tondo, si abbassa piano a fine partita e la
+ * partita dopo riprende da dove era rimasta. Passa dal contesto audio con un
+ * volume suo: su iPhone il volume di un <audio> non si può cambiare.
+ * Il tasto dei suoni spegne anche lei.
+ */
+const MUSICA = './media/audio/keepy-uppy-christmas.mp3';
+const VOLUME_MUSICA = 0.45;
+let musica = null;   // { el, gain }
+
+function preparaMusica() {
+  if (musica) return musica;
+  const el = document.createElement('audio'); el.src = MUSICA;
+  el.loop = true; el.preload = 'auto';
+  let gain = null;
+  try {
+    const cx = contesto();
+    gain = cx.createGain(); gain.gain.value = 0;
+    cx.createMediaElementSource(el).connect(gain).connect(cx.destination);
+  } catch { el.volume = VOLUME_MUSICA; }   // senza contesto audio: il volume dell'elemento
+  musica = { el, gain };
+  return musica;
+}
+
+function sfuma(a, secondi) {
+  const { gain } = musica;
+  if (!gain) return;
+  const t = audio.currentTime;
+  gain.gain.cancelScheduledValues(t);
+  gain.gain.setValueAtTime(gain.gain.value, t);
+  gain.gain.linearRampToValueAtTime(a, t + secondi);
+}
+
+/** Dal tasto Gioca: la musica parte (o riprende) e sale piano. */
+export function musicaVia() {
+  if (muto) return;
+  try {
+    const m = preparaMusica();
+    clearTimeout(m.ferma);
+    const p = m.el.play();
+    if (p?.catch) p.catch(() => {});   // il telefono può dire di no: si gioca lo stesso
+    sfuma(VOLUME_MUSICA, 0.8);
+  } catch { /* niente musica */ }
+}
+
+/** A fine partita (o lasciando la pagina): scende piano e si ferma. */
+export function musicaStop(secondi = 1.4) {
+  if (!musica) return;
+  try {
+    sfuma(0, secondi);
+    clearTimeout(musica.ferma);
+    musica.ferma = setTimeout(() => musica.el.pause(), secondi * 1000 + 50);
+  } catch { /* niente */ }
+}
+
+/** Per le prove: la musica c'è e sta suonando? */
+export const statoMusica = () => (musica ? { suona: !musica.el.paused, t: musica.el.currentTime } : { suona: false, t: 0 });
+
+// cambiando app o scheda la musica si ferma (il gioco intanto si ferma da solo)
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) musicaStop(0.2); });
+
 export function cambiaMuto() {
   muto = !muto;
   try { localStorage.setItem('fcs:palleggi:muto', muto ? '1' : '0'); } catch { /* niente storage */ }
+  if (muto) musicaStop(0.3);
   return muto;
 }
 

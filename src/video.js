@@ -23,8 +23,12 @@ export const videoGiornata = (partite) => partite.map((m) => ({ m, v: videoDi(m)
  *  video, non la giornata della lega: il campionato va avanti anche se
  *  l'amministratore non ha ancora caricato i risultati. */
 export const giornateConVideo = () => [...new Set(PARTITE.map((r) => r[0]))].sort((a, b) => b - a);
-/** Video del canale non legati a una partita (sondaggi, Coppa Titano). */
-export const altriVideo = () => VIDEO_CANALE.map(([id, titolo, quando]) => ({ id, titolo, quando }));
+/** Video del canale non legati a una partita (sondaggi, coppa). Il titolo
+ *  di YouTube comincia col nome della competizione e la stagione: nell'app
+ *  quel nome non compare (marchio della FSGC, Alex 02/12), resta solo il
+ *  resto, per esempio «Andata dei Quarti | HL Folgore - Virtus 0-1». */
+export const senzaCompetizione = (titolo) => titolo.replace(/^\s*(coppa titano|campionato sammarinese|super ?coppa[^,|]*?|bkt[^,|]*?)\s*(\d{4}[-/]\d{2,4})?\s*[,|:-]?\s*/i, '') || titolo;
+export const altriVideo = () => VIDEO_CANALE.map(([id, titolo, quando]) => ({ id, titolo: senzaCompetizione(titolo), quando }));
 export const urlCanale = `https://www.youtube.com/channel/${CANALE}`;
 /** Pagina del video su YouTube, per chi preferisce aprirlo di la'. */
 export const urlVideo = (id) => `https://www.youtube.com/watch?v=${id}`;

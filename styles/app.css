@@ -306,6 +306,9 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .sc-alto,.sc-basso{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 4px;
   color:var(--sct);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .sc-alto img{height:15px;width:auto;max-width:62%;object-fit:contain}
+/* la scritta caricata e' quella chiara (bianca): su una cornice chiara
+   diventa nera, come le altre scritte (loghi a una tinta, Pepitos 2/12) */
+.spon-cornice.chiaro .sc-alto img{filter:brightness(0)}
 .sc-alto b{font:400 19px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
 .sc-basso{font:600 12px var(--font-body);min-width:0}
 .sc-basso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}

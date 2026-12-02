@@ -1,0 +1,21 @@
+[
+  ["titolo: 'La tua squadra',", "titolo: 'Tu equipo',"],
+  ["'Poi c\\'è la tua squadra. La sistemi quando vuoi, anche dopo.'", "'Luego está tu equipo. Arréglalo cuando quieras, incluso más tarde.'"],
+  ["'Il nome', 'Si sceglie quando entri in una lega: una lega, una squadra.'", "'El nombre', 'Lo eliges al unirte a una liga: una liga, un equipo.'"],
+  ["'Stemma, maglia e copertina', 'Si cambiano quando vuoi da «La mia squadra». C\\'è anche il mio personaggio!'", "'Escudo, camiseta y portada', 'Cámbialos cuando quieras desde “Mi equipo”. ¡Mi personaje también está ahí!'"],
+  ["titolo: 'I giocatori',", "titolo: 'Los jugadores',"],
+  ["'Infine i giocatori: 25, veri, del campionato.'", "'Por último, los jugadores: 25 de verdad de la liga.'"],
+  ["'Li compri subito nel Negozio, con i crediti della lega.'", "'Los fichas al instante en la Tienda, con los créditos de la liga.'"],
+  ["'Si fa l\\'asta, 500 crediti a testa. Poi il mercato degli svincolati.'", "'Hacéis una subasta, 500 créditos cada uno. Después, el mercado de agentes libres.'"],
+  ["'Ogni settimana', 'Schieri la formazione entro le 15 del giorno della prima partita.'", "'Cada semana', 'Haz tu alineación antes de las 15:00 del día del primer partido.'"],
+  ["titolo: 'Mettimi sulla Home',", "titolo: 'Ponme en tu pantalla de inicio',"],
+  ["frase: 'Ultima cosa: mettimi sulla Home. Così mi apri con un tocco e ti avviso io.'", "frase: 'Una última cosa: ponme en tu pantalla de inicio. Así me abres con un toque y puedo avisarte.'"],
+  ["'1 · Tocca Condividi'", "'1 · Toca Compartir'"],
+  ["'2 · «Aggiungi alla schermata Home»', 'Scorri l\\'elenco che si apre e toccalo.'", "'2 · “Añadir a pantalla de inicio”', 'Desplázate por la lista que se abre y tócala.'"],
+  ["'3 · Tocca «Aggiungi»', 'In alto a destra. Fatto: sono sulla Home.'", "'3 · Toca “Añadir”', 'Arriba a la derecha. Listo: ya estoy en tu pantalla de inicio.'"],
+  ["'Sei dentro un\\'altra app: apri fantatitano.site in Safari o in Chrome, lì trovi la voce.'", "'Estás dentro de otra app: abre gibraltar.fantatitano.site en Safari o Chrome, allí encontrarás la opción.'"],
+  ["'Se la voce non c\\'è, apri fantatitano.site in Safari o in Chrome.'", "'Si no aparece la opción, abre gibraltar.fantatitano.site en Safari o Chrome.'"],
+  ["'1 · Tocca i tre puntini', 'In alto a destra, nella barra di Chrome.'", "'1 · Toca los tres puntos', 'Arriba a la derecha, en la barra de Chrome.'"],
+  ["'2 · «Aggiungi a schermata Home»', 'Oppure «Installa app»: è la stessa cosa.'", "'2 · “Añadir a pantalla de inicio”', 'O “Instalar aplicación”: es lo mismo.'"],
+  ["'3 · Tocca «Installa»', 'Fatto: mi trovi fra le app del telefono.'", "'3 · Toca “Instalar”', 'Listo: me encontrarás entre las apps de tu móvil.'"]
+]

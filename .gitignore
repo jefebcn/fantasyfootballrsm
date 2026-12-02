@@ -20,3 +20,4 @@ pubblico/
 
 # archivio di lavoro dell'importatore futsal, come quello del calcio
 data/futsal-tabellini.json
+.cache/

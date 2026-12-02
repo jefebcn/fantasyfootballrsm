@@ -1,0 +1,9 @@
+[
+  ["name: 'Fantatitano', shortName: 'Fantatitano'", "name: 'FantaTitano Gibraltar', shortName: 'FantaTitano'"],
+  ["'Incolla il link d\\'invito del gruppo WhatsApp (chat.whatsapp.com/…) o Telegram (t.me/…)'", "'Pega el enlace de invitación del grupo de WhatsApp (chat.whatsapp.com/…) o de Telegram (t.me/…)'"],
+  ["'Non fai parte di questa lega'", "'No estás en esta liga'"],
+  ["throw new Error('Nessuna lega')", "throw new Error('No league')"],
+  ["`Giocatore ${ordineEsclusi", "`Jugador ${ordineEsclusi"],
+  ["'squalificato dal giudice sportivo'", "'sancionado por el juez disciplinario'"],
+  ["`espulso alla ${n - 1}ª giornata`", "`expulsado en la jornada ${n - 1}`"]
+]

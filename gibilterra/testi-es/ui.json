@@ -1,0 +1,15 @@
+[
+  ["aria-label=\"Fantatitano\"", "aria-label=\"FantaTitano Gibraltar\""],
+  ["'Autogol'", "'Gol en propia puerta'"],
+  ["'2ª ammonizione'", "'Doble amarilla'"],
+  ["'Rosso diretto'", "'Roja directa'"],
+  ["'Rigore parato'", "'Penalti parado'"],
+  ["'Rigore procurato'", "'Penalti provocado'"],
+  ["'Rigore causato'", "'Penalti cometido'"],
+  ["'Assist da fermo'", "'Asistencia a balón parado'"],
+  ["<span class=\"fv sv\">S.V.</span>", "<span class=\"fv sv\">NR</span>"],
+  ["<em>art. 4 / 10</em></span><span>S.V.</span>", "<em>art. 4 / 10</em></span><span>NR</span>"],
+  ["'Reclutatore d\\'oro'", "'Reclutador de oro'"],
+  ["'Reclutatore d\\'argento'", "'Reclutador de plata'"],
+  ["'Reclutatore'", "'Reclutador'"]
+]

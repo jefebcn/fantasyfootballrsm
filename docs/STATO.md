@@ -13,11 +13,12 @@ Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardon
 ## Aperto / in corso
 - Risposte di ASC e Nardoni: se arrivano, leggerle con Alex prima di cambiare altro.
 - Personaggi del FUTSAL promessi «la prossima settimana» (dal 7/12): il modulo ha già le squadre «… Futsal»; mancano i personaggi nelle pagine del futsal (`avatar()` con gli id `f…`) e la verifica in console (oggi rimandata con una nota). Primo: Nicolas Rossini (`f88`, FT-VUN2, legato a mano).
-- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): PR #255 (ramo `claude/natale-palleggi`), Tito in 5 pose nuove (Figma, `media/tito/palleggi/`); 087 applicata e funzione Edge `palleggi` pubblicata il 02/12 (prova nel database vero ok, in transazione annullata); unita (PR #255). La prima partita vera dall'app si può fare solo dal 21/12 (o con un'apertura di prova per Alex). Fino al 21/12 resta «Sfida a sorpresa».
-- Promemoria 4/12 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello dell'8/12, Abbruciati (Folgore n. 15) contro il miglior Fiorentino; un solo createPost.
-- Controllo 7/12 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
-- Consenso di Mattia Zanni (San Giovanni, FT-MTPW) «Da verificare»: solo con lo screenshot del codice dal suo profilo.
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Da fare: una partita vera di Alex dal telefono.
+- Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
+- Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
+- Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.
 - Profilo: «Togli il mio personaggio» (non fatto). Instagram: bio e vecchie didascalie col nome FSGC (Alex decide se con Claude in Chrome).
+- Pronostici: riaccendere quando Alex lo dice (`PRONOSTICI = true`).
 - Chiave API-Football ancora salvata nell'ambiente «Default» (Network secrets): Alex può toglierla.
 
 ## Prossimo passo consigliato

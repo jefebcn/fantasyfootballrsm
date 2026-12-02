@@ -58,6 +58,16 @@ const OUT = process.env.USCITA || '/tmp';
   const via = await p.evaluate(async () => { const r = await import('/src/backend.js'); try { await r.palleggiVia(); return 'partita'; } catch (e) { return e.message; } });
   vero(/non è ancora aperta/.test(via), `il 3/12 il via passa: ${via}`);
 
+  // 1b. chi amministra l'app la prova prima (088): partite segnate «prova», che non contano
+  await scrivi(`s.tables.profiles.find((x) => x.display_name === 'Alex').is_admin = true;`);
+  await p.reload({ waitUntil: 'load' }); await w(1500);
+  vero(/Apertura di prova/i.test(await testo()) && !!(await p.$('[data-via]')), 'il 3/12 chi amministra non vede il gioco di prova');
+  const prova = await p.evaluate(async () => { const r = await import('/src/backend.js'); const v = await r.palleggiVia(); await new Promise((ok) => setTimeout(ok, 1300)); return r.palleggiFine(v.id, []); });
+  vero(prova?.stato === 'valida', `partita di prova: ${JSON.stringify(prova)}`);
+  vero((await db()).natale_palleggi.every((r) => r.prova), 'la partita di prova non è segnata «prova»');
+  await scrivi(`s.tables.profiles.find((x) => x.display_name === 'Alex').is_admin = false; s.tables.natale_palleggi = [];`);
+  await p.reload({ waitUntil: 'load' }); await w(800);
+
   // 2. il 22/12: si gioca
   await p.evaluate(() => { localStorage.setItem('prova:ora', '2026-12-22T17:00:00Z'); location.hash = '#/futsal'; });
   await p.reload({ waitUntil: 'load' }); await w(1600);

@@ -240,7 +240,9 @@ export const futsalPalleggi = {
     const io = uid();
     if (st.per !== io) st = { per: null, caricato: false, errore: null, classifica: [] };
     // prima del 21/12 la sfida è una sorpresa: niente nome, niente gioco
-    if (!palleggiScoperti()) {
+    // chi amministra l'app la prova anche prima (088): le sue partite non contano
+    const diProva = !palleggiScoperti() && S.isAdmin();
+    if (!palleggiScoperti() && !diProva) {
       return `<main class="a-body fs natale palleggi"><section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 4 di 4</small><h1>Sfida a sorpresa</h1><p>Si scopre il 21 dicembre.</p><span class="nt-premio">In palio ${esc(PREMIO)}</span></section>
         <a class="a-btn sec" href="#/futsal/natale">Le sfide di Natale</a></main>`;
@@ -256,6 +258,7 @@ export const futsalPalleggi = {
         <p>Tieni il pallone in aria più a lungo che puoi. Conta il record dal 21 al 24 dicembre.</p>
         <span class="nt-premio">In palio ${esc(PREMIO)}</span>
       </section>
+      ${diProva ? '<div class="a-card nt-card pl-prova"><p class="small" style="margin:0"><b>Apertura di prova.</b> La vedi solo tu, che amministri l\'app: per gli altri fino al 21/12 è «Sfida a sorpresa». Le tue partite di prova non contano e dal 21/12 spariscono dalla classifica.</p></div>' : ''}
       ${!io ? '<div class="a-card nt-card"><p style="margin:0 0 10px">Per giocare serve un account, gratis.</p><a class="a-btn" href="#/login">Entra</a></div>' : ''}
       ${io && st.errore ? `<div class="a-card nt-card"><p class="small" style="margin:0">Non riesco a caricare la sfida: ${esc(st.errore)}</p><button class="a-btn sec" type="button" data-riprova style="margin-top:10px">Riprova</button></div>` : ''}
       ${io && !st.caricato ? '<div class="a-card nt-card"><p class="small muted" style="margin:0">Carico la sfida…</p></div>' : ''}

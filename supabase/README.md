@@ -667,6 +667,12 @@ un nome vero non vede quel campo.
   campionato in corso (punteggio, titolari, eventi, cambi) scritta solo dal turno dei gol
   (`scripts/gol-in-diretta.py --live`, chiave di servizio); la leggono tutti. L'app ne fa i
   fantapunti provvisori «se finisse adesso» (`src/live.js`), solo da vedere: conta il referto.
+- **Personaggio nel profilo** (084, da applicare): `adesioni_giocatori.utente`, scritto dal
+  database (`current_user_id`) per chi manda il modulo con l'accesso; chi l'ha mandato senza
+  lo collega dal Profilo col codice (`collega_personaggio`, 10 codici sbagliati al giorno);
+  `miei_personaggi()` e `ritira_personaggio(id)` per il tasto «Ritira». Il ritiro finisce nel
+  registro (044) con l'account; togliere il disegno da `PERSONAGGI_ATTIVI` resta a mano (la
+  console lo segnala).
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

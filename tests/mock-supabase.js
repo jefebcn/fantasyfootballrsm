@@ -109,6 +109,7 @@ function sigillo(r, prima) {
   if (!prima) {
     r.id = T('adesioni_giocatori').length + 1;
     Object.assign(r, { created_at: now(), ip: '127.0.0.1', dispositivo: (typeof navigator !== 'undefined' && navigator.userAgent) || 'prova', stato: r.stato || 'attesa' });
+    r.utente = userId || null; // 084: l'account lo scrive il database, non il telefono
   } else if (r.stato === 'verificato' && prima.stato !== 'verificato') { r.verificato_at = now(); r.verificato_da = userId; }
   const ev = !prima ? 'inviata' : (r.ritirato_at && !prima.ritirato_at) ? 'ritirata'
     : (r.stato === 'verificato' && prima.stato !== 'verificato') ? 'verificata' : (r.stato === 'respinto' && prima.stato !== 'respinto') ? 'respinta' : null;
@@ -225,6 +226,28 @@ export function createClient(_url, _key, opts) {
             localStorage.setItem(CHIAVE, JSON.stringify(salv));
           } catch { /* quota */ }
           return { data: null, error: null };
+        }
+        // 084: il personaggio nel profilo, come le funzioni vere
+        if (name === 'miei_personaggi' || name === 'collega_personaggio' || name === 'ritira_personaggio') {
+          if (!userId) throw new Error('permission denied for function ' + name);
+          const pg = (r) => /^Personaggio/.test(r.nota || '');
+          if (name === 'miei_personaggi') {
+            return { data: T('adesioni_giocatori').filter((r) => pg(r) && r.utente === userId).slice().reverse()
+              .map(({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at }) => ({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at: ritirato_at || null })), error: null };
+          }
+          if (name === 'collega_personaggio') {
+            let c = String(args.p_codice || '').replace(/\s/g, '').toUpperCase(); if (/^[A-Z0-9]{4}$/.test(c)) c = 'FT-' + c;
+            const r = T('adesioni_giocatori').find((x) => pg(x) && x.codice === c);
+            if (!r) return { data: { ok: false, motivo: 'Nessuna richiesta del personaggio con questo codice' }, error: null };
+            if (r.utente === userId) return { data: { ok: true, id: r.id }, error: null };
+            if (r.utente) return { data: { ok: false, motivo: 'Questa richiesta è già collegata a un altro account' }, error: null };
+            if (r.ritirato_at) return { data: { ok: false, motivo: 'Questa richiesta è già stata ritirata' }, error: null };
+            r.utente = userId; persisti(); return { data: { ok: true, id: r.id }, error: null };
+          }
+          const r = T('adesioni_giocatori').find((x) => pg(x) && x.id === args.p_id && x.utente === userId && !x.ritirato_at);
+          if (!r) throw new Error('Non c\'è una richiesta tua da ritirare');
+          const prima = { ...r }; r.ritirato_at = now(); sigillo(r, prima); persisti();
+          return { data: r.ritirato_at, error: null };
         }
         if (name === 'verifica_registro') return { data: { righe: T('consensi_registro').length, integro: true, prima_rotta: null }, error: null };
         // Il contatore dello sponsor (018) sta PRIMA del controllo

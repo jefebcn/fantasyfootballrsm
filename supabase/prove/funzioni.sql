@@ -2471,6 +2471,95 @@ select pg_temp.esige('una riga ritoccata rompe la catena e si sa quale',
   (select not integro and prima_rotta is not null from public.verifica_registro()));
 reset role;
 select set_config('request.jwt.claims', '', false);
+-- 084: il personaggio nel profilo. Chi manda il modulo con l'accesso e'
+-- collegato da solo; chi l'ha mandato senza lo collega col codice; solo il
+-- proprio account lo ritira, e il registro sa chi.
+set role anon;
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione)
+  values ('Senza Accesso', 'Virtus', 'aderisco', 'Personaggio · maglia 9', true, 'FT-PG01', 'p1 · 01/12/2026');
+reset role;
+select pg_temp.entra('user_pub2');
+set role authenticated;
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione)
+  values ('Con Accesso', 'Virtus', 'aderisco', 'Personaggio · maglia 10', true, 'FT-PG02', 'p1 · 01/12/2026');
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione, utente)
+  values ('Si Intesta', 'Virtus', 'aderisco', 'Personaggio · maglia 11', true, 'FT-PG03', 'p1 · 01/12/2026', 'user_pub3');
+select pg_temp.esige('chi manda il modulo con l''accesso e'' collegato da solo, e l''account lo scrive il database',
+  (select string_agg(codice, ',' order by codice) from public.miei_personaggi()) = 'FT-PG02,FT-PG03');
+reset role;
+select pg_temp.esige('senza accesso la richiesta non e'' di nessuno',
+  (select utente is null from public.adesioni_giocatori where codice = 'FT-PG01'));
+select pg_temp.entra('user_pub3');
+set role authenticated;
+select pg_temp.esige('la richiesta di un altro account non si prende col codice',
+  (select not (r ->> 'ok')::boolean and r ->> 'motivo' like '%altro account%' from public.collega_personaggio('FT-PG02') r));
+select pg_temp.esige('col codice (anche scritto senza FT- e minuscolo) la richiesta diventa mia',
+  (select (r ->> 'ok')::boolean from public.collega_personaggio(' pg01 ') r));
+select pg_temp.esige('e il profilo la vede', (select string_agg(codice, ',') from public.miei_personaggi()) = 'FT-PG01');
+select pg_temp.esige('ricollegarla e'' innocuo', (select (r ->> 'ok')::boolean from public.collega_personaggio('FT-PG01') r));
+reset role;
+select id as pg01 from public.adesioni_giocatori where codice = 'FT-PG01' \gset
+select pg_temp.entra('user_pub2');
+set role authenticated;
+do $$ begin
+  perform public.ritira_personaggio((select id from public.adesioni_giocatori where false) );
+  raise exception 'FALLITA: senza una richiesta non si ritira niente';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza una richiesta non si ritira niente (%)', sqlerrm;
+end $$;
+select set_config('prova.pg01', :'pg01', false);
+do $$ begin
+  perform public.ritira_personaggio(current_setting('prova.pg01')::bigint);
+  raise exception 'FALLITA: il personaggio di un altro non doveva potersi ritirare';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  il personaggio di un altro non si ritira (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub3');
+select pg_temp.esige('il mio lo ritiro dal profilo', public.ritira_personaggio(:pg01) is not null);
+select pg_temp.esige('e il profilo lo vede ritirato', (select ritirato_at is not null from public.miei_personaggi() where id = :pg01));
+do $$ begin
+  perform public.ritira_personaggio(current_setting('prova.pg01')::bigint);
+  raise exception 'FALLITA: un ritiro non doveva potersi rifare';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  il ritiro ha una data sola (%)', sqlerrm;
+end $$;
+-- chi prova a indovinare i codici si ferma a dieci
+select public.collega_personaggio('FT-ZZ0' || n) from generate_series(0, 8) n;
+do $$ begin
+  perform public.collega_personaggio('FT-ZZZZ');
+  raise exception 'FALLITA: dopo dieci codici sbagliati doveva fermarsi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  dieci codici sbagliati al giorno e basta (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('il registro sa che l''ha ritirato quell''account',
+  (select string_agg(r.evento || ':' || coalesce(r.chi, '-'), ',' order by r.id) from public.consensi_registro r
+     where r.adesione_id = :pg01) = 'inviata:-,ritirata:user_pub3');
+select pg_temp.entra('user_pub1');
+set role authenticated;
+do $$ begin
+  update public.adesioni_giocatori set utente = 'user_pub1' where codice = 'FT-PG02';
+  raise exception 'FALLITA: una richiesta collegata non doveva cambiare account';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  una richiesta collegata non cambia account, nemmeno da chi amministra (%)', sqlerrm;
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.miei_personaggi();
+  raise exception 'FALLITA: senza account non si leggono richieste';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account niente richieste (%)', sqlerrm;
+end $$;
+reset role;
+delete from public.personaggio_tentativi;
 select set_config('request.headers', '', false);
 alter table public.consensi_registro disable trigger registro_intoccabile;
 delete from public.consensi_registro;

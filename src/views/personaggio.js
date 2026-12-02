@@ -11,7 +11,9 @@ import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
  *  - il codice si vede PRIMA di inviare, e «Invia» apre Instagram: chi
  *    manda il modulo sa gia' che cosa scrivere e a chi;
  *  - in alto gli esempi da scorrere, per far vedere che il prodotto e' buono.
- * Toglierlo («ritira») andra' nel profilo di chi ha accettato.
+ * Toglierlo («ritira») sta nel profilo (084, src/views/impostazioni.js):
+ * con l'accesso fatto la richiesta e' gia' dell'account, senza si collega
+ * col codice che si legge qui sotto.
  *
  * Il testo del consenso e' la «p1» della 082: se cambia qui, cambia anche li'
  * (e diventa p2 appena qualcuno l'ha firmato).
@@ -65,6 +67,9 @@ function fatto(r) {
         <button class="a-btn sec" type="button" id="pg-copia">Copia il codice</button>
       </div>
       <p class="small muted">Appena verifichiamo che sei tu, il tuo personaggio entra nell'app al posto dell'avatar di sempre.</p>
+      <p class="small muted">${S.currentUser()
+    ? 'La richiesta è collegata al tuo account: la trovi nel Profilo, alla voce «Il tuo personaggio», dove puoi anche ritirarla.'
+    : 'Usi l\'app? Nel Profilo, alla voce «Il tuo personaggio», scrivi questo codice: la richiesta diventa tua e da lì puoi ritirarla quando vuoi.'}</p>
     </div>
     <button class="a-btn sec" type="button" id="pg-nuova" style="width:100%">Fai un'altra richiesta</button>
   </main>`;

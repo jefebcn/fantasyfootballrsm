@@ -1,0 +1,17 @@
+[
+ ["sub: () => 'Formazione'", "sub: () => 'Line-up'"],
+ ["<p>Squadra non trovata in questa lega.</p>", "<p>Team not found in this league.</p>"],
+ ["<span class=\"chip\">la tua</span>", "<span class=\"chip\">yours</span>"],
+ ["`La tua formazione della ${prossima.number}ª la vedono gli altri` : `Quella della ${prossima.number}ª si vede`} da ${dateIt(prossima.lockAt)} alle ${timeIt(prossima.lockAt)}, quando si chiude la consegna: prima resta segreta, così nessuno copia.", "`The others see your round ${prossima.number} line-up` : `The round ${prossima.number} line-up is visible`} from ${dateIt(prossima.lockAt)} at ${timeIt(prossima.lockAt)}, when line-ups close: until then it stays secret, so nobody copies."],
+ ["<p>Nessuna giornata ancora chiusa per questa lega: le formazioni degli altri si vedono dal lock della prima.</p>", "<p>No round has closed yet in this league: the others’ line-ups show from the first lock.</p>"],
+ [">La tua formazione</a>", ">Your line-up</a>"],
+ ["aria-label=\"Giornata ${prima}\">", "aria-label=\"Round ${prima}\">"],
+ ["<b>Giornata ${n}</b>", "<b>Round ${n}</b>"],
+ ["aria-label=\"Giornata ${dopo}\">", "aria-label=\"Round ${dopo}\">"],
+ ["<b>Nessuna formazione consegnata per la ${n}ª.</b><span>Senza consegna la giornata vale zero fantapunti (art. 8.4).</span>", "<b>No line-up submitted for round ${n}.</b><span>Without a line-up the round is worth zero fantasy points (art. 8.4).</span>"],
+ ["`Fantapunti finora <small>· ${daGiocare === 1 ? '1 deve ancora giocare' : `${daGiocare} devono ancora giocare`}</small>` : 'Fantapunti'", "`Fantasy points so far <small>· ${daGiocare === 1 ? '1 still to play' : `${daGiocare} still to play`}</small>` : 'Fantasy points'"],
+ ["` · consegnata ${dateIt(salvata.submittedAt)} alle ${timeIt(salvata.submittedAt)}`", "` · submitted ${dateIt(salvata.submittedAt)} at ${timeIt(salvata.submittedAt)}`"],
+ ["<span>Consegnata come ${esc(", "<span>Submitted as ${esc("],
+ [": dopo, nel listone, un giocatore ha cambiato ruolo e oggi i ruoli fanno ${nonTorna(salvata)}. Vale la formazione com'era quando è stata consegnata.", ": later a player changed role in the player list and today the roles make ${nonTorna(salvata)}. The line-up counts as it was when submitted."],
+ ["<b>Panchina</b><span>ordine di ingresso</span>", "<b>Bench</b><span>order of entry</span>"]
+]

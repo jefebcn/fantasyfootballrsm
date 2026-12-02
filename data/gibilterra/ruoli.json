@@ -1,0 +1,1912 @@
+{
+"fonte": "Transfermarkt (ruoli, valori) + GFA (giocatori dei referti)",
+"regola": "P portiere; D difensori e terzini; C centrocampisti (anche trequartisti); A punte e ali",
+"a_mano": {
+"22563": "C",
+"10481": "A",
+"21270": "C",
+"1632": "D",
+"21664": "C",
+"9371": "D",
+"7193": "C",
+"22833": "D"
+},
+"fonti_a_mano": {
+"22563": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/william-sandford/profil/spieler/637843",
+"testo": "William Sandford · Europa Point FC · DM"
+},
+"10481": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/omar-salah/profil/spieler/670382",
+"testo": "Omar Salah · Lynx FC · LW"
+},
+"21270": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/ben-seaton/profil/spieler/1185359",
+"testo": "Ben Seaton · Lions Gibraltar FC · AM"
+},
+"1632": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/aymen-mouelhi/profil/spieler/253055",
+"testo": "Aymen Mouelhi · Europa FC · CB"
+},
+"21664": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/harvey-welch/profil/spieler/1286647",
+"testo": "Harvey Welch · FC Hound Dogs · CM"
+},
+"9371": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/aiden-holmes/profil/spieler/1598454",
+"testo": "Aiden Holmes · FC Hound Dogs U18 · Defender"
+},
+"7193": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/kaylan-franco/profil/spieler/632814",
+"testo": "Kaylan Franco · FC College 1975 · CM"
+},
+"22833": {
+"testata": "Transfermarkt (ricerca giocatore, 02/12/2026)",
+"url": "https://www.transfermarkt.com/oluwasegun-olalere/profil/spieler/768621",
+"testo": "Oluwasegun Olalere · Without Club (TM non aggiornato) · CB"
+}
+},
+"abbina_a_mano": {
+"9238": "https://www.transfermarkt.com/matt-clenahan/profil/spieler/606260"
+},
+"giocatori": {
+"9238": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "1996-02-11"
+},
+"3824": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 100000.0,
+"nascita": "2001-02-10"
+},
+"3560": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 50000.0,
+"nascita": "2001-11-09"
+},
+"1224": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "2002-02-24"
+},
+"21196": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "1996-04-29"
+},
+"3955": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": null,
+"nascita": "2006-01-23"
+},
+"3108": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 100000.0,
+"nascita": "1997-12-16"
+},
+"20355": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 100000.0,
+"nascita": "2003-06-17"
+},
+"20625": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 75000.0,
+"nascita": "1997-11-13"
+},
+"21062": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2000-01-06"
+},
+"7826": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": null,
+"nascita": "2009-08-10"
+},
+"22855": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 50000.0,
+"nascita": "2003-09-15"
+},
+"22804": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2000-02-19"
+},
+"8430": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 10000.0,
+"nascita": "1988-02-04"
+},
+"22850": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 75000.0,
+"nascita": "2002-01-01"
+},
+"22203": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "2001-02-24"
+},
+"4006": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "2006-01-17"
+},
+"22023": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "2002-05-09"
+},
+"22546": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "2007-11-17"
+},
+"22964": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 50000.0,
+"nascita": "1994-06-22"
+},
+"2537": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 10000.0,
+"nascita": "1993-02-26"
+},
+"2521": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 25000.0,
+"nascita": "1998-07-19"
+},
+"22911": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 10000.0,
+"nascita": "2007-10-28"
+},
+"22938": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 50000.0,
+"nascita": "1998-05-25"
+},
+"22806": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "2006-03-25"
+},
+"3549": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 25000.0,
+"nascita": "2008-05-07"
+},
+"22347": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2005-01-28"
+},
+"20622": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2000-07-23"
+},
+"22805": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "1998-08-26"
+},
+"10275": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "1994-12-24"
+},
+"22620": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "2002-05-19"
+},
+"22996": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 125000.0,
+"nascita": "2004-03-19"
+},
+"22840": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2006-01-01"
+},
+"22838": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "1998-07-26"
+},
+"3857": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 75000.0,
+"nascita": "2004-06-28"
+},
+"1576": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "1998-04-20"
+},
+"22231": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 100000.0,
+"nascita": "2004-10-17"
+},
+"1421": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 50000.0,
+"nascita": "2005-02-26"
+},
+"22999": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": null,
+"nascita": "2007-10-19"
+},
+"1515": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 50000.0,
+"nascita": "2004-03-18"
+},
+"20943": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 100000.0,
+"nascita": "2005-04-16"
+},
+"1484": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 75000.0,
+"nascita": "2006-02-27"
+},
+"1530": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 50000.0,
+"nascita": "2002-02-15"
+},
+"1482": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 100000.0,
+"nascita": "2006-07-31"
+},
+"22837": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 100000.0,
+"nascita": "2002-06-11"
+},
+"22847": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 100000.0,
+"nascita": "2002-10-05"
+},
+"22841": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2004-02-14"
+},
+"22839": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2006-04-27"
+},
+"1824": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "1998-06-28"
+},
+"9299": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "1992-09-23"
+},
+"1525": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 25000.0,
+"nascita": "2003-05-05"
+},
+"1527": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "2003-11-27"
+},
+"1429": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "2004-11-04"
+},
+"1552": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "2000-12-25"
+},
+"1206": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 25000.0,
+"nascita": "2004-09-27"
+},
+"14275": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 50000.0,
+"nascita": "2003-04-22"
+},
+"2612": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 25000.0,
+"nascita": "1995-02-03"
+},
+"1540": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 10000.0,
+"nascita": "2001-08-24"
+},
+"4442": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 10000.0,
+"nascita": "2004-12-19"
+},
+"3859": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "2004-03-15"
+},
+"22968": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "2003-03-27"
+},
+"14855": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "2005-11-16"
+},
+"7744": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2005-05-07"
+},
+"1754": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "1998-02-26"
+},
+"22899": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "2001-09-22"
+},
+"1514": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "2004-03-18"
+},
+"22898": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "2006-03-10"
+},
+"4887": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1999-09-21"
+},
+"7024": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 25000.0,
+"nascita": "1998-10-14"
+},
+"4580": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 10000.0,
+"nascita": "1999-05-10"
+},
+"20777": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 25000.0,
+"nascita": "2002-03-16"
+},
+"1622": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 25000.0,
+"nascita": "2006-06-03"
+},
+"22582": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 10000.0,
+"nascita": "2003-03-30"
+},
+"22585": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2002-05-16"
+},
+"1347": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 75000.0,
+"nascita": "2004-01-29"
+},
+"22681": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 100000.0,
+"nascita": "2005-02-02"
+},
+"22914": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 75000.0,
+"nascita": "2006-01-22"
+},
+"22939": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2004-11-22"
+},
+"3970": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2005-09-25"
+},
+"23014": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": null,
+"nascita": "2007-01-30"
+},
+"20058": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 50000.0,
+"nascita": "1997-07-30"
+},
+"22207": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 25000.0,
+"nascita": "2006-11-21"
+},
+"22951": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 10000.0,
+"nascita": "2003-09-24"
+},
+"22908": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 150000.0,
+"nascita": "2002-03-24"
+},
+"6805": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "1988-04-16"
+},
+"23012": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": null,
+"nascita": "2026-09-18"
+},
+"22916": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "2006-09-24"
+},
+"4623": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "2003-07-25"
+},
+"3932": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "2003-01-02"
+},
+"22957": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": null,
+"nascita": "2007-05-23"
+},
+"1485": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 25000.0,
+"nascita": "2006-01-15"
+},
+"22912": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 25000.0,
+"nascita": "2002-06-04"
+},
+"21317": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 50000.0,
+"nascita": "1999-06-27"
+},
+"21352": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 10000.0,
+"nascita": "1998-10-20"
+},
+"22913": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 150000.0,
+"nascita": "2002-05-11"
+},
+"23015": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2005-01-16"
+},
+"3966": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2005-08-04"
+},
+"3765": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 150000.0,
+"nascita": "2000-11-17"
+},
+"1166": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2007-03-09"
+},
+"3660": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 100000.0,
+"nascita": "2000-11-30"
+},
+"1638": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 150000.0,
+"nascita": "1997-03-29"
+},
+"22219": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 125000.0,
+"nascita": "2001-10-27"
+},
+"7721": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "1997-09-03"
+},
+"22848": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "1996-04-08"
+},
+"1173": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 100000.0,
+"nascita": "2007-05-16"
+},
+"21267": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 125000.0,
+"nascita": "2000-06-13"
+},
+"21493": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "1993-11-11"
+},
+"22224": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 100000.0,
+"nascita": "2005-02-17"
+},
+"22817": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 75000.0,
+"nascita": "2002-04-02"
+},
+"1410": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2005-06-09"
+},
+"9721": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2003-02-14"
+},
+"21278": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 75000.0,
+"nascita": "1996-10-26"
+},
+"21323": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 25000.0,
+"nascita": "2004-06-19"
+},
+"20843": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 75000.0,
+"nascita": "2004-08-13"
+},
+"7742": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 25000.0,
+"nascita": "2006-02-14"
+},
+"20447": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 75000.0,
+"nascita": "2004-10-25"
+},
+"2301": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 50000.0,
+"nascita": "1998-05-08"
+},
+"22816": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2007-01-05"
+},
+"1793": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "1991-10-26"
+},
+"22765": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "2004-08-28"
+},
+"4889": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "1992-02-19"
+},
+"22764": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1989-04-28"
+},
+"21343": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 25000.0,
+"nascita": "2001-11-03"
+},
+"1551": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 50000.0,
+"nascita": "2000-12-07"
+},
+"1270": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 10000.0,
+"nascita": "2003-08-26"
+},
+"3060": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 10000.0,
+"nascita": "1994-09-20"
+},
+"22201": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 50000.0,
+"nascita": "1998-11-29"
+},
+"3654": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": null,
+"nascita": "1999-03-15"
+},
+"1504": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2005-12-29"
+},
+"22792": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 75000.0,
+"nascita": "2003-09-14"
+},
+"22991": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 75000.0,
+"nascita": "1996-03-04"
+},
+"4342": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2008-06-01"
+},
+"2235": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 50000.0,
+"nascita": "1997-08-03"
+},
+"22929": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "1998-05-31"
+},
+"1544": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2001-05-28"
+},
+"1749": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 200000.0,
+"nascita": "1998-01-20"
+},
+"1151": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 100000.0,
+"nascita": "1998-12-22"
+},
+"1563": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 75000.0,
+"nascita": "2000-06-23"
+},
+"1053": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 75000.0,
+"nascita": "1995-09-16"
+},
+"1272": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 100000.0,
+"nascita": "2002-09-28"
+},
+"22800": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 25000.0,
+"nascita": "2003-01-16"
+},
+"22802": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 100000.0,
+"nascita": "2000-11-18"
+},
+"22962": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 100000.0,
+"nascita": "2003-11-16"
+},
+"1022": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "1981-09-29"
+},
+"1052": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "1986-11-13"
+},
+"23013": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": null,
+"nascita": "2008-04-19"
+},
+"22812": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "1995-04-23"
+},
+"21072": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 50000.0,
+"nascita": "1999-07-20"
+},
+"21924": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 250000.0,
+"nascita": "1998-01-05"
+},
+"2892": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "1992-07-21"
+},
+"22801": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "1989-09-07"
+},
+"7847": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "1998-11-19"
+},
+"23011": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "2006-02-20"
+},
+"22836": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 25000.0,
+"nascita": "2005-08-18"
+},
+"1163": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "2007-09-26"
+},
+"21714": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "1998-01-30"
+},
+"22223": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 150000.0,
+"nascita": "1997-07-25"
+},
+"22905": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "2001-04-03"
+},
+"22266": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 25000.0,
+"nascita": "1994-04-25"
+},
+"22829": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 100000.0,
+"nascita": "1999-04-14"
+},
+"22342": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "2002-05-29"
+},
+"9817": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "1995-07-12"
+},
+"20436": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1990-09-18"
+},
+"1562": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 75000.0,
+"nascita": "2000-11-23"
+},
+"1269": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 125000.0,
+"nascita": "2003-03-09"
+},
+"11173": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 50000.0,
+"nascita": "1996-02-28"
+},
+"21118": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2000-01-13"
+},
+"22128": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 150000.0,
+"nascita": "2001-05-17"
+},
+"22159": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "1997-08-05"
+},
+"21726": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2004-06-19"
+},
+"23089": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 125000.0,
+"nascita": "2002-04-04"
+},
+"22896": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "2005-08-07"
+},
+"20797": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 75000.0,
+"nascita": "1994-04-08"
+},
+"22849": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 125000.0,
+"nascita": "1996-05-12"
+},
+"21707": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 150000.0,
+"nascita": "1998-12-16"
+},
+"22793": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 100000.0,
+"nascita": "2001-09-18"
+},
+"22885": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 75000.0,
+"nascita": "2001-03-15"
+},
+"22843": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "2000-06-19"
+},
+"20642": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "1992-07-05"
+},
+"22584": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "2005-07-23"
+},
+"3954": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "2006-09-03"
+},
+"22575": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2005-03-03"
+},
+"21750": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 100000.0,
+"nascita": "1998-12-06"
+},
+"23158": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 75000.0,
+"nascita": "2000-02-05"
+},
+"22794": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "2003-01-25"
+},
+"10138": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "1995-11-30"
+},
+"22466": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 75000.0,
+"nascita": "2000-07-18"
+},
+"5726": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "1990-09-16"
+},
+"22555": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "2002-01-05"
+},
+"21275": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 10000.0,
+"nascita": "1989-07-11"
+},
+"21818": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1987-05-27"
+},
+"22795": {
+"ruolo": "A",
+"posizione": "Second Striker",
+"valore": 75000.0,
+"nascita": "1999-02-16"
+},
+"1633": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 10000.0,
+"nascita": "1992-04-30"
+},
+"22820": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2003-03-07"
+},
+"1753": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 75000.0,
+"nascita": "1998-07-02"
+},
+"6870": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "1996-05-06"
+},
+"21722": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 125000.0,
+"nascita": "2001-09-10"
+},
+"21833": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 25000.0,
+"nascita": "2005-07-26"
+},
+"22788": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 75000.0,
+"nascita": "2002-07-10"
+},
+"6885": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "1992-04-25"
+},
+"21191": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 75000.0,
+"nascita": "1995-04-04"
+},
+"7766": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "1996-02-07"
+},
+"22915": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 25000.0,
+"nascita": "2006-06-09"
+},
+"22797": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 125000.0,
+"nascita": "1998-09-20"
+},
+"1629": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 50000.0,
+"nascita": "1996-05-27"
+},
+"22922": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "2008-03-31"
+},
+"20457": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "2003-04-25"
+},
+"14875": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 75000.0,
+"nascita": "2001-11-25"
+},
+"3826": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 50000.0,
+"nascita": "2001-10-08"
+},
+"20788": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "1991-03-28"
+},
+"22807": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": null,
+"nascita": "2026-08-20"
+},
+"22148": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 10000.0,
+"nascita": "1999-08-24"
+},
+"4866": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "1992-03-21"
+},
+"1533": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 75000.0,
+"nascita": "2002-12-27"
+},
+"20481": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2001-03-10"
+},
+"22918": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 100000.0,
+"nascita": "2004-03-31"
+},
+"1524": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "2003-08-28"
+},
+"20448": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1992-10-08"
+},
+"10685": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 10000.0,
+"nascita": "2004-05-11"
+},
+"1495": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 10000.0,
+"nascita": "2007-12-22"
+},
+"22901": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "2003-01-12"
+},
+"21212": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 75000.0,
+"nascita": "1998-11-07"
+},
+"22529": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2003-07-18"
+},
+"10403": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 10000.0,
+"nascita": "1996-05-20"
+},
+"3695": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 10000.0,
+"nascita": "1999-10-10"
+},
+"22786": {
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": 10000.0,
+"nascita": "2002-08-08"
+},
+"3207": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "1997-11-14"
+},
+"1169": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 50000.0,
+"nascita": "2007-06-23"
+},
+"1387": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "2007-10-07"
+},
+"22831": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "2002-01-19"
+},
+"3888": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 50000.0,
+"nascita": "2003-10-15"
+},
+"21272": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 150000.0,
+"nascita": "1997-12-27"
+},
+"22140": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 275000.0,
+"nascita": "2002-06-05"
+},
+"23183": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "1990-06-06"
+},
+"22978": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "2003-02-25"
+},
+"10237": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "1999-04-06"
+},
+"22131": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 75000.0,
+"nascita": "1995-05-05"
+},
+"22241": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "1990-04-04"
+},
+"22766": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 10000.0,
+"nascita": "1998-02-04"
+},
+"21777": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "1993-11-10"
+},
+"6702": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "1986-09-17"
+},
+"22813": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": null,
+"nascita": "2026-07-01"
+},
+"22343": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 50000.0,
+"nascita": "1995-02-17"
+},
+"21704": {
+"ruolo": "D",
+"posizione": "Left-Back",
+"valore": 25000.0,
+"nascita": "1995-03-22"
+},
+"22825": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 75000.0,
+"nascita": "1999-06-21"
+},
+"9200": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "1991-12-28"
+},
+"22803": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 50000.0,
+"nascita": "2005-10-19"
+},
+"22789": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 75000.0,
+"nascita": "2000-04-10"
+},
+"22110": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 75000.0,
+"nascita": "2005-07-24"
+},
+"6391": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 25000.0,
+"nascita": "1991-08-07"
+},
+"20435": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "2001-09-21"
+},
+"19884": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 125000.0,
+"nascita": "1999-01-18"
+},
+"22614": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 150000.0,
+"nascita": "1996-07-23"
+},
+"22917": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 25000.0,
+"nascita": "2005-01-17"
+},
+"20716": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 150000.0,
+"nascita": "1999-04-30"
+},
+"9314": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 50000.0,
+"nascita": "2005-03-27"
+},
+"22844": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "1996-10-23"
+},
+"8227": {
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": null,
+"nascita": "2008-12-06"
+},
+"22900": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2005-07-11"
+},
+"22264": {
+"ruolo": "A",
+"posizione": "Left Winger",
+"valore": 100000.0,
+"nascita": "2003-03-08"
+},
+"22162": {
+"ruolo": "C",
+"posizione": "Right Midfield",
+"valore": 25000.0,
+"nascita": "2000-07-07"
+},
+"6807": {
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 100000.0,
+"nascita": "1994-05-04"
+},
+"5685": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "1999-05-30"
+},
+"22884": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 25000.0,
+"nascita": "2004-09-19"
+},
+"9835": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 25000.0,
+"nascita": "1992-02-27"
+},
+"19984": {
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 10000.0,
+"nascita": "1991-02-06"
+},
+"21198": {
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "1989-03-01"
+},
+"11355": {
+"ruolo": "C",
+"posizione": "Left Midfield",
+"valore": 10000.0,
+"nascita": "1984-10-27"
+},
+"22112": {
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2000-07-07"
+}
+},
+"nuovi": [
+{
+"squadra": "europa",
+"nome": "Borja",
+"cognome": "Fernández",
+"numero": "44",
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 50000.0,
+"nascita": "1995-08-16"
+},
+{
+"squadra": "europa",
+"nome": "Jacob",
+"cognome": "Fowler",
+"numero": null,
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": null,
+"nascita": "2006-01-28"
+},
+{
+"squadra": "europa-point",
+"nome": "Taylor",
+"cognome": "Kalinins",
+"numero": "17",
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": null,
+"nascita": "2026-08-02"
+},
+{
+"squadra": "europa-point",
+"nome": "Javier",
+"cognome": "Martinez",
+"numero": "24",
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": 10000.0,
+"nascita": "2006-09-13"
+},
+{
+"squadra": "europa-point",
+"nome": "Wataru",
+"cognome": "Yamamoto",
+"numero": "10",
+"ruolo": "A",
+"posizione": "Centre-Forward",
+"valore": null,
+"nascita": "2026-10-01"
+},
+{
+"squadra": "magpies",
+"nome": "Thomas",
+"cognome": "Recagno",
+"numero": "12",
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "2007-09-11"
+},
+{
+"squadra": "glacis-united",
+"nome": "Tom",
+"cognome": "Pochin",
+"numero": null,
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": null,
+"nascita": "2007-01-15"
+},
+{
+"squadra": "glacis-united",
+"nome": "Kevan",
+"cognome": "Gonzalez",
+"numero": null,
+"ruolo": "C",
+"posizione": "Defensive Midfield",
+"valore": 25000.0,
+"nascita": "2005-10-19"
+},
+{
+"squadra": "glacis-united",
+"nome": "Sean",
+"cognome": "Oyibo James",
+"numero": null,
+"ruolo": "A",
+"posizione": "Right Winger",
+"valore": null,
+"nascita": "2003-01-02"
+},
+{
+"squadra": "lions-gibraltar",
+"nome": "",
+"cognome": "Nando",
+"numero": "25",
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 75000.0,
+"nascita": "1999-06-01"
+},
+{
+"squadra": "lions-gibraltar",
+"nome": "Nathaniel",
+"cognome": "Nwosu",
+"numero": null,
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "2006-01-10"
+},
+{
+"squadra": "lions-gibraltar",
+"nome": "Pape",
+"cognome": "Ly",
+"numero": "18",
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "2003-07-27"
+},
+{
+"squadra": "lynx",
+"nome": "Leon",
+"cognome": "Avellano",
+"numero": null,
+"ruolo": "D",
+"posizione": "Right-Back",
+"valore": 10000.0,
+"nascita": "2004-04-25"
+},
+{
+"squadra": "mons-calpe",
+"nome": "Mohamed",
+"cognome": "El Yousfi",
+"numero": "1",
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": null,
+"nascita": "1991-01-18"
+},
+{
+"squadra": "mons-calpe",
+"nome": "Olly",
+"cognome": "Wright",
+"numero": "5",
+"ruolo": "C",
+"posizione": "Central Midfield",
+"valore": 10000.0,
+"nascita": "2001-05-08"
+},
+{
+"squadra": "st-josephs",
+"nome": "Gonzalo",
+"cognome": "Paz",
+"numero": "30",
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 25000.0,
+"nascita": "1996-05-29"
+},
+{
+"squadra": "st-josephs",
+"nome": "Álex",
+"cognome": "Cortijo",
+"numero": "20",
+"ruolo": "D",
+"posizione": "Centre-Back",
+"valore": 50000.0,
+"nascita": "1996-11-13"
+}
+],
+"senza_ruolo": [
+{
+"id": 10140,
+"squadra": "St Joseph's",
+"giocatore": "Juan Manuel Gonzalez Perez",
+"numero": "22",
+"minuti": 745
+},
+{
+"id": 21063,
+"squadra": "Mons Calpe",
+"giocatore": "Jesus Ayala Sanchez",
+"numero": "7",
+"minuti": 622
+},
+{
+"id": 5461,
+"squadra": "Lincoln Red Imps",
+"giocatore": "Bernardo Lopes",
+"numero": "6",
+"minuti": 601
+},
+{
+"id": 22886,
+"squadra": "St Joseph's",
+"giocatore": "Alejandro Beltran",
+"numero": "20",
+"minuti": 369
+},
+{
+"id": 22770,
+"squadra": "Lynx",
+"giocatore": "Francisco Romero Jerez",
+"numero": "10",
+"minuti": 131
+},
+{
+"id": 21577,
+"squadra": "Glacis United",
+"giocatore": "Isaac Donko",
+"numero": "25",
+"minuti": 90
+},
+{
+"id": 22525,
+"squadra": "Lynx",
+"giocatore": "Yannick A Nwatsock Ziem",
+"numero": "6",
+"minuti": 90
+},
+{
+"id": 8307,
+"squadra": "College 1975",
+"giocatore": "Elijah Bolanos",
+"numero": "25",
+"minuti": 10
+},
+{
+"id": 22150,
+"squadra": "Hound Dogs",
+"giocatore": "Mohamed Dafallah",
+"numero": "7",
+"minuti": 9
+}
+]
+}

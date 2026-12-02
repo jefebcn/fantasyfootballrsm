@@ -535,17 +535,21 @@ export function createClient(_url, _key, opts) {
         if (name === 'natale_palleggi_via') {
           const sf = T('natale_sfide').find((x) => x.sfida === 4);
           if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
-          if (new Date(sf.apre_at) > new Date()) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const prova = new Date(sf.apre_at) > new Date();
+          if (prova && !admin) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
           if (new Date(sf.chiude_at) <= new Date()) return { data: null, error: { message: 'La sfida è chiusa' } };
           for (const x of T('natale_palleggi').filter((x) => x.user_id === userId && x.stato === 'in corso')) { x.stato = 'scartata'; x.motivo = 'lasciata a metà'; }
-          const r = { id: T('natale_palleggi').length + 1, user_id: userId, seme: Math.floor(Math.random() * 4294967296), via_at: now(), stato: 'in corso', palleggi: null, tocchi: null };
+          const r = { id: T('natale_palleggi').length + 1, user_id: userId, seme: Math.floor(Math.random() * 4294967296), via_at: now(), stato: 'in corso', palleggi: null, tocchi: null, prova };
           T('natale_palleggi').push(r); persisti();
           return { data: [{ id: r.id, seme: r.seme, via_at: r.via_at }], error: null };
         }
         if (name === 'natale_palleggi_classifica') {
           const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
           const per = new Map();
-          for (const x of T('natale_palleggi').filter((x) => x.stato === 'valida' && x.palleggi > 0)) {
+          const sf4 = T('natale_sfide').find((x) => x.sfida === 4);
+          const prima = sf4 && new Date(sf4.apre_at) > new Date();
+          for (const x of T('natale_palleggi').filter((x) => x.stato === 'valida' && x.palleggi > 0 && (!x.prova || (admin && prima)))) {
             const m = per.get(x.user_id);
             if (!m || x.palleggi > m.r.palleggi) per.set(x.user_id, { r: x, n: (m?.n || 0) + 1 }); else m.n++;
           }

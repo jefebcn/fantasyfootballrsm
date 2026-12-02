@@ -3,10 +3,33 @@
 Si spediscono da contiale2001@gmail.com, come per Malta, **dopo** che gibraltar.fantatitano.site è online
 (PR unita, progetto Vercel `fantatitano-gibraltar` con Root Directory `gibilterra`, CNAME `gibraltar` su GoDaddy).
 Numeri: solo quelli veri (al 1/12: più di 350 iscritti, più di 2.000 formazioni) da ricontrollare il giorno dell'invio.
-Indirizzi: GFA `info@gibraltarfa.com` (piè di pagina di gibraltarfa.com). Gli altri vanno presi dalle pagine
-contatti delle testate il giorno dell'invio e scritti qui con la fonte; niente indirizzi indovinati.
+Allegato: `docs/gibilterra/FantaTitano-Gibraltar-one-pager.pdf` (`node scripts/gibilterra-one-pager.cjs`).
 
-## 1. Gibraltar FA (info@gibraltarfa.com)
+## Indirizzi (letti il 2/12/2026 dalle pagine indicate; niente indovinati)
+| Chi | Indirizzo | Fonte | Quando |
+|---|---|---|---|
+| GFA, generale | info@gibraltarfa.com | gibraltarfa.com/contact | 1° giro (mail 1) |
+| GFA, stampa | press.office@gibraltarfa.com | gibraltarfa.com/contact | 1° giro, in cc |
+| GFA, calcio maschile | mensfootball@gibraltarfa.com | gibraltarfa.com/contact | 1° giro, in cc |
+| GBC News (anche sport) | news@gbc.gi | gbc.gi/contact | 1° giro (mail 2) |
+| Gibraltar Chronicle | news@chronicle.gi | chronicle.gi/contact-us | 1° giro (mail 2) |
+| GSLA (ente dello sport) | info@gsla.gi | gsla.gi/contact-us | 2° giro |
+| Gibraltar Tourist Board | marketing@gibraltar.gov.gi | visitgibraltar.gi/contact-us | 2° giro |
+| Lincoln Red Imps | info@lincolnredimpsfc.co.uk | lincolnredimps.gi | club (mail 3) |
+| Europa FC | club.secretary@europafc.gi | gibraltarfa.com/about/clubdirectory | club |
+| St Joseph's FC | info@stjosephsfcgib.com | clubdirectory GFA | club |
+| Mons Calpe SC | secretary@vamons.com | clubdirectory GFA | club |
+| College 1975 | college1975fc@hotmail.com | clubdirectory GFA | club |
+| Europa Point FC | info@europapointfc.com | clubdirectory GFA | club |
+| FC Hound Dogs | fchounddogs@gmail.com | clubdirectory GFA | club |
+| Lynx FC | lynxfc@mail.com | clubdirectory GFA | club |
+| FC Magpies | info@fcmagpies.com | clubdirectory GFA | club |
+| Lions Gibraltar, Glacis United | solo indirizzi personali nella clubdirectory | — | dopo la GFA, si decide con Alex |
+
+Non trovati: Gibraltar Panorama (panorama.gi fuori dalla rete della sessione), Olive Press Gibraltar (sito giù / anti-bot),
+Rock Radio, YGTV (solo modulo), stampa del Governo e Ministero dello Sport.
+
+## 1. Gibraltar FA (info@gibraltarfa.com, cc press.office@ e mensfootball@)
 Oggetto: FantaTitano Gibraltar: a free fantasy game for the Gibraltar Football League
 
 Dear Sir or Madam,
@@ -26,7 +49,7 @@ Alex Conti
 Founder, FantaTitano
 support@fantatitano.site · https://gibraltar.fantatitano.site
 
-## 2. Testate e giornalisti (GBC Sport, Gibraltar Chronicle, ...)
+## 2. Testate (news@gbc.gi, news@chronicle.gi)
 Oggetto: A free fantasy game for the Gibraltar Football League: preview
 
 Dear Sir or Madam,

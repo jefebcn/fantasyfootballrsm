@@ -10,6 +10,7 @@ Aggiornato: 2026-12-01 · temi: traguardo inviti futsal (futsal-15), catalogo fo
 - Prove CI: se apt non raggiunge security.ubuntu.com (font di Playwright), Chromium si installa senza dipendenze e le prove partono lo stesso (`.github/workflows/prove.yml`).
 
 ## Aperto / in corso
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): ramo `claude/natale-palleggi`, migrazione 087 + funzione Edge `palleggi` da applicare dopo «ok database», merge dopo «ok merge». Fino al 21/12 resta «Sfida a sorpresa».
 - Buffer: post del poker 6b0d38b3e88bd9210b37bcc0 (5/12) in attesa della decisione di Alex.
 - Premio della classifica generale ancora «in arrivo».
 - Catalogo foto: 66 partite viste dal modello leggero, possibili errori sparsi; se Alex segnala una partita, si rifà con il modello più preciso. Senza foto: Cecchetti (SG, portiere), Pelliccioni (TP, portiere), Guidi (Cosmos), Gatti (Domagnano), M. Zanotti (Libertas).

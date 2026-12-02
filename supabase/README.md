@@ -673,6 +673,12 @@ un nome vero non vede quel campo.
   `miei_personaggi()` e `ritira_personaggio(id)` per il tasto «Ritira». Il ritiro finisce nel
   registro (044) con l'account; togliere il disegno da `PERSONAGGI_ATTIVI` resta a mano (la
   console lo segnala).
+- **Le 4 sfide di Natale** (085, applicata il 02/12): `natale_sfide` (date), `natale_gruppo`
+  (le carte di ogni reparto), `natale_pacchi` (ognuno legge solo i suoi). Si scrive solo con
+  `natale_apri(sfida, reparto)`, che estrae 3 carte a caso una volta sola, e
+  `natale_scegli(sfida, reparto, carta)`, una volta e prima di `chiude_at`.
+  `natale_classifica(sfida)` dà nomi e carte degli altri solo a sfida chiusa; i punti li fa
+  l'app (`src/views/natale.js`) col motore del futsal. Per ora c'è la sfida 1, Scarta i Regali.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

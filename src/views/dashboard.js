@@ -16,6 +16,7 @@ import { COPPA_CALENDARIO, COPPA_REFERTI } from '../coppa-dati.js';
 import { chiusuraTurno, turnoAperto, turnoConcluso } from '../coppa-fanta.js';
 import { marcatori } from './live.js';
 import { etichettaLive } from '../live.js';
+import { riquadroNatale } from '../natale.js';
 
 const RULES = [
   ['Art. 7.4', 'Rigore parato', 'Vale +3,0 al portiere e −3,0 al tiratore. Sul palo o fuori: −3,0 al tiratore e nessun bonus al portiere.'],
@@ -752,6 +753,7 @@ export const dashboard = {
     return `<main class="a-body home">
       <div id="install-slot"></div>
       ${copertina(me, row, ph)}
+      ${/* Le 4 sfide di Natale (085), dal 2 al 24/12 */ riquadroNatale()}
       ${invitoPersonaggio()}
       ${invitoNegozio()}
       ${giornata}

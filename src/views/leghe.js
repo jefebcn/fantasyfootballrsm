@@ -2,6 +2,7 @@ import * as S from '../state.js';
 import { esc, premioHtml, icon, crest, logo, pic, sec, t } from '../ui.js';
 import { COLORI_SQUADRA } from '../colore.js';
 import * as AV from '../notifiche.js';
+import { riquadroNatale } from '../natale.js';
 
 
 let form = 'none'; // 'create' | 'join' | 'pubblica'
@@ -208,6 +209,7 @@ export const leghe = {
     // che hai davanti si legge due volte.
     ? t('Per giocare serve una lega. Ce n\'è una aperta a tutti: entri e giochi, senza codice e senza aspettare nessuno.')
     : t('Per giocare serve una lega: creala tu e invita gli altri con un codice, oppure entra in una che esiste già.')}</p></div>`}
+      ${/* le sfide di Natale non chiedono una lega (085) */ mine.length ? '' : riquadroNatale()}
       ${schede(vistaAttuale(mine))}
       ${vistaAttuale(mine) === 'pubbliche' ? elencoPubbliche(!mine.length, mine.length)
     : vistaAttuale(mine) === 'admin' ? schedaAdmin(mine, cur)

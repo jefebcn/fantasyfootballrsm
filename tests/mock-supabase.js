@@ -87,6 +87,8 @@ function builder(table) {
           // come Supabase: al massimo max_rows righe per richiesta (1000), il
           // resto non arriva e nessuno lo dice. Le prove possono abbassarlo.
           data = data.slice(0, globalThis.__MAX_RIGHE__ ?? 1000); }
+        // 085: dei pacchi di Natale si leggono solo i propri (RLS)
+        if (op === 'select' && table === 'natale_pacchi') data = data.filter((r) => r.user_id === userId);
         if (op === 'insert') { const list = (Array.isArray(payload) ? payload : [payload]).map(withDefaults); guardFrozen(table, list); if (table === 'adesioni_giocatori') list.forEach((r) => sigillo(r, null)); if (table === 'prove_consenso') list.forEach((r) => { r.id = T('prove_consenso').length + 1; r.impronta = Math.random().toString(16).slice(2).padEnd(64, '0'); r.caricata_at = now(); r.caricata_da = userId; }); rows.push(...list); data = list.map(expand); }
         if (op === 'upsert' && table === 'profiles') globalThis.__mockProfiloScritto = true;
         if (op === 'upsert') { const list = (Array.isArray(payload) ? payload : [payload]); guardFrozen(table, list); for (const r of list) { const i = rows.findIndex((x) => pk.every((k) => x[k] === r[k])); if (i >= 0) rows[i] = { ...rows[i], ...r }; else rows.push(withDefaults(r)); } data = list; }
@@ -500,6 +502,34 @@ export function createClient(_url, _key, opts) {
           if (!r) T('gioco_partite').push({ user_id: userId, giorno: g, tentativi: t, vinto: !!args.p_vinto });
           else if (t >= r.tentativi) { r.tentativi = t; r.vinto = r.vinto || !!args.p_vinto; }
           persisti(); return { data: null, error: null };
+        }
+        // 085: le sfide di Natale, con le stesse regole del database
+        if (name === 'natale_apri' || name === 'natale_scegli' || name === 'natale_classifica') {
+          const sf = T('natale_sfide').find((x) => x.sfida === args.p_sfida);
+          const chiusa = sf && new Date(sf.chiude_at) <= new Date();
+          const mio = (r) => T('natale_pacchi').find((x) => x.user_id === userId && x.sfida === args.p_sfida && x.reparto === r);
+          if (name === 'natale_apri') {
+            const c = mio(args.p_reparto); if (c) return { data: c.carte, error: null };
+            if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+            if (new Date(sf.apre_at) > new Date()) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            const g = T('natale_gruppo').filter((x) => x.sfida === args.p_sfida && x.reparto === args.p_reparto).map((x) => x.carta).sort(() => Math.random() - 0.5).slice(0, 3);
+            if (g.length !== 3) return { data: null, error: { message: 'Pacco vuoto' } };
+            T('natale_pacchi').push({ user_id: userId, sfida: args.p_sfida, reparto: args.p_reparto, carte: g, scelta: null, aperto_at: now(), scelto_at: null });
+            persisti(); return { data: g, error: null };
+          }
+          if (name === 'natale_scegli') {
+            const c = mio(args.p_reparto);
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            if (!c || c.scelta || !c.carte.includes(args.p_carta)) return { data: null, error: { message: 'Scelta non valida o già fatta' } };
+            c.scelta = args.p_carta; c.scelto_at = now(); persisti(); return { data: null, error: null };
+          }
+          const per = new Map();
+          for (const p of T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && x.scelta)) (per.get(p.user_id) || per.set(p.user_id, []).get(p.user_id)).push(p);
+          const righe = [...per].filter(([, ps]) => ps.length === 3).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
+            porta: ps.find((x) => x.reparto === 'P').scelta, difesa: ps.find((x) => x.reparto === 'D').scelta, attacco: ps.find((x) => x.reparto === 'A').scelta,
+            finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
+          return { data: righe.filter((r) => chiusa || r.mio), error: null };
         }
         // 071: i pronostici, con gli stessi conti del database (solo giornate chiuse)
         if (name === 'pronostici_classifica' || name === 'pronostici_percentuali') {

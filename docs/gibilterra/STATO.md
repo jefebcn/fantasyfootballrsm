@@ -1,49 +1,39 @@
-# Stato – FantaTitano Gibilterra (studio)
+# Stato – FantaTitano Gibraltar
 
-Aggiornato: 2026-12-01 · tema: fattibilità del fantacalcio sulla Gibraltar Football League (GFL). Solo ricerca: nessun codice, nessun contatto con GFA o club.
+Aggiornato: 2026-12-02 · tema: anteprima costruita sul modello di Malta (`gibilterra/`), in attesa di «ok merge», sito online e mail
 
-## Campionato 2026/27
-- **11 squadre** (Manchester 62 ha chiuso a maggio per la licenza): Lincoln Red Imps, St Joseph's, FC Magpies (sul sito anche «FCB Magpies»), Glacis United, Mons Calpe, Lions Gibraltar, Europa, Europa Point, Lynx, College 1975, Hound Dogs.
-- Andata e ritorno (20 partite a squadra, una squadra riposa ogni turno), poi Championship Group (prime 6, sola andata) e Challenge Group (5). Dal 21/8/2026 al 25/4/2027 (Wikipedia, rimanda all'annuncio GFA del 3/8/2026).
-- Al 29/11: 58 partite giocate (11 turni). Si gioca ven–dom, a volte a metà settimana. Tutte nello stesso stadio (Europa Point, ~2.000 posti).
+## Decisioni di Alex (2/12)
+- «Creiamo la sezione per Gibilterra come per Malta», con video iniziale e foto proprie, tutto in inglese, giocatori e club veri. Poi mail (solo dopo la conferma finale di Alex).
+- Stessa regola di Malta: file solo nuovi, San Marino e Malta non si toccano (`src/engine.js` così com'è).
 
-## Fonte dati: sito GFA (dati COMET), verificata il 1/12
-- Pagine pubbliche: `https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567` (classifica, ultimi risultati, prossime partite), `/matches` (58 link ai report), `/match-report/<slug>-<idCOMET>`, `/player/<slug>-<id>`. Gli id (3395567, 3398118, …) sono quelli COMET.
-- Nel report: marcatori con minuto, `(pen.)` per il rigore segnato, `(o.g.)` per l'autogol (nella colonna della squadra che ne beneficia; classe `text-white`), 11 titolari e panchina con numero, `(GK)` e `(C)`, cambi con giocatore entrato e minuto, icone pallone/autogol (`ball-red`)/giallo/rosso sul giocatore.
-- **Mancano:** assist, rigore sbagliato, rigore parato, minuto dei cartellini. Doppio giallo = giallo + rosso sullo stesso giocatore (6 casi). Il ruolo D/C/A c'è nella scheda giocatore solo per 8 su 313 (i nazionali).
-- API dell'app «Gibraltar Football» (`de.analyticom.cometlive.gfa`): **non verificata**. `comet.gibraltarfa.com` è il pannello COMET riservato (login). Indovinare indirizzi non documentati è stato bloccato in sessione: per provarla serve il permesso di Alex o, meglio, chiederla a GFA.
+## Proposte da confermare con Alex
+- Nome **FantaTitano Gibraltar**, motto «Fantasy Football of Gibraltar League», indirizzo **gibraltar.fantatitano.site** (cartella `gibilterra/`).
+- Marchio: **castello a tre torri** della bandiera (al posto della croce di Malta) + «FANTA» bianco e «TITANO» **oro** (la chiave della bandiera), rosso #C8102E. Il logo sammarinese non si tocca.
+- Nomi locali: «Gibraltar Rating», «FantaGibraltar Cup», «King of the Rock», «Legend of the Rock». «Rock Cup» no: è la coppa vera della GFA.
+- Video (`gibilterra/media/intro.mp4`, Veo 3.1 lite, 0,24 $) e immagini (flux-3, ~0,10 $) generati: la Rocca in pixel art, il login col campo sotto la Rocca. Nel video la Rocca è poco somigliante e sui calzoncini c'è un piccolo marchio sportivo: da rifare se Alex vuole.
 
-## Controllo su 58 partite (21/8–29/11)
-- Righe marcatori = risultato in 112/116 lati; icone sul giocatore = risultato in 108/116.
-- 10 gol con marcatore «N/A» (anche su rigore). 11 distinte con meno di 11 titolari (soprattutto agosto–settembre: 5, 9, 10 nomi).
-- **Partite perfette** (gol tornano, marcatori noti, 11+11): **45/58**; agosto 3/9, settembre 10/15, ottobre 16/17, novembre 16/17. Da ottobre i referti sono quasi sempre completi.
-- 484 cambi, 166 gialli, 12 rossi, 10 rigori, 6 autogol, 313 giocatori in distinta.
+## Fonte dati: sito GFA (dati COMET), import `scripts/importa-gfa.py`
+- Calendario ufficiale con le GW: notizia GFA del 3/8/2026 (22 GW di stagione regolare; poi Championship Group 6 squadre e Challenge Group 5, squadre ancora da decidere, fino al 25/4; spareggi a maggio).
+- Referti `/competitions/gibraltar-football-league-26-27-3395567/match-report/...`, schede `/player/<slug>-<id>`, classifica dalla pagina del campionato. Cache in `.cache/gfa/` (ignorata da git).
+- Al 2/12: 110 partite, 58 giocate, **51 coi gol che tornano**; 7 hanno marcatori «N/A» nella fonte (restano senza giocatore, avviso). 311 giocatori.
+- **Mancano** assist, rigori sbagliati e parati, minuto dei cartellini: nel regolamento inglese «not scored».
+- Ruoli: Transfermarkt (`data/gibilterra/transfermarkt.json`, kader delle 11 squadre letti il 2/12) → `scripts/gibilterra-ruoli.py` → `ruoli.json`: 269 agganciati, 8 a mano dalla ricerca giocatori di Transfermarkt (con link in `fonti_a_mano`), 17 solo nelle rose. **9 senza ruolo** (Gonzalez Perez, Ayala Sanchez, B. Lopes, A. Beltran, Romero Jerez, Donko, Nwatsock, Bolanos, Dafallah): non entrano nel listone finché non c'è una fonte.
 
 ## Trappole
-- **Minuti del secondo tempo +45**: un gol al 57' è scritto «102 min.», il recupero «135 +2 min.» (= 90+2). Nessun evento fra 46 e 90 in 58 partite: minuto reale = scritto − 45 se > 90.
-- Nomi: «COGNOME Nome» nei marcatori e nei cambi, solo cognome in distinta: lavorare sull'id del link `/player/…-<id>`.
-- Autogol: colonna della squadra avvantaggiata, icona sul giocatore nell'altra distinta.
-- Nomi squadra diversi fra pagine (FC/FCB Magpies).
+- Col nome «Mozilla» nell'intestazione il sito GFA chiude la connessione; «Python-urllib» dà 403. Lo script usa `fantatitano-import/1.0`.
+- Minuti del secondo tempo scritti +45 («102 min.» = 57'): lo script li corregge.
+- GW1 e GW3 scambiate nel calendario ufficiale: `giornata` = ordine in cui si gioca, `gw` = numero ufficiale.
+- Panchina della fonte a volte incompleta: chi entra senza essere in panchina si cerca nelle altre distinte e si aggiunge (avviso).
+- Stesso giocatore con due codici (Neo Meijer Persson 23190 = 22898): `STESSO` nello script.
+- Squadre con nomi diversi fra pagine (FC/FCB Magpies, Mons Calpe FC/SC, St Joseph's / St. Joseph's): mappa `SQUADRE`.
+- Stadio: nei referti non c'è; Wikipedia dice Europa Sports Park, la GFA parla di Europa Point Stadium: nell'app si scrive solo «Gibraltar».
+- Società titolare nelle pagine legali: quella di Malta (giusto, non è un residuo); autorità privacy per gli utenti di Gibilterra: GRA.
 
-## Fonti alternative per gli assist (non trovate finora)
-Gibraltar Chronicle (chronicle.gi) racconta alcune partite e a volte nomina chi ha servito il gol, ma non sistematicamente; GBC Sport non dà schede. Sportradar/Sofascore coprono il campionato ma non sono fonti da copiare. → Come Malta: **assist e rigori parati non contano** finché GFA non li dà.
+## Anteprima: `gibilterra/`, `scripts/costruisci-gibilterra.mjs`
+Copia del build di Malta con i dati di Gibilterra. Prova `node prove/gibilterra-anteprima.cjs`: 19/19 (inglese, castello, listone e calendario di Gibilterra, lega pubblica, negozio, voti, niente italiano e niente «Malta» a schermo, nessun errore). 300 giocatori nel listone (P 37, D 90, C 93, A 80).
 
-## Confronto con Malta
-| | Malta | Gibilterra |
-|---|---|---|
-| Fonte | API JSON MFA (COMET) | pagine HTML GFA (COMET); API app non verificata |
-| Completezza | 84/84 | 45/58 (agosto–settembre bucati) |
-| Assist / rig. parati | no / no | no / no |
-| Rigore sbagliato, minuto cartellini | sì / sì | no / no |
-| Ruoli | Transfermarkt + a mano | come Malta (8/313 dal sito) |
-| Squadre, giornate | 12, Opening/Closing | 11, 20 turni + gruppi, fino ad aprile |
-| Pubblico | ~540.000 abitanti | ~34.000 abitanti, poche centinaia allo stadio |
-
-## Raccomandazione
-**Si parte con condizioni**: tecnicamente fattibile con lo stesso motore (import da HTML, più fragile di Malta), ma pubblico molto piccolo. Ha senso solo come terzo campionato a costo quasi zero, riusando l'anteprima di Malta, e con GFA d'accordo (dati più completi o API). Lancio possibile: girone di ritorno o Championship Group (primavera 2027).
-
-## Prossimo passo (solo su «vai avanti» di Alex)
-1. `scripts/importa-gfa.py` (solo lettura, a ritmo lento) → `data/gibilterra/`, con `--controlla` come Malta.
-2. Ruoli: rose Transfermarkt incollate da Alex + a mano.
-3. Anteprima `gibilterra/` sul modello `malta/`, file solo nuovi; San Marino e Malta non si toccano.
-4. Mail a GFA solo dopo l'anteprima e col via di Alex.
+## Prossimo passo
+1. «ok merge» di Alex sulla PR.
+2. Progetto Vercel `fantatitano-gibraltar` (Root Directory `gibilterra`) e CNAME `gibraltar` su GoDaddy (`DNS.md`).
+3. Mail (`docs/gibilterra/MAIL.md`): GFA per prima, poi testate; una pagina di presentazione come per Malta. Solo col via di Alex.
+4. Ruoli dei 9 mancanti (testate locali o UEFA.com, sempre con fonte).

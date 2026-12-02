@@ -1,0 +1,50 @@
+{
+ "fonte": "Gibraltar FA (gibraltarfa.com, dati COMET)",
+ "competizione": "Gibraltar Football League 2026/27",
+ "squadre": [
+  {
+   "id": "college-1975",
+   "nome": "College 1975"
+  },
+  {
+   "id": "europa",
+   "nome": "Europa"
+  },
+  {
+   "id": "europa-point",
+   "nome": "Europa Point"
+  },
+  {
+   "id": "glacis-united",
+   "nome": "Glacis United"
+  },
+  {
+   "id": "hound-dogs",
+   "nome": "Hound Dogs"
+  },
+  {
+   "id": "lincoln-red-imps",
+   "nome": "Lincoln Red Imps"
+  },
+  {
+   "id": "lions-gibraltar",
+   "nome": "Lions Gibraltar"
+  },
+  {
+   "id": "lynx",
+   "nome": "Lynx"
+  },
+  {
+   "id": "magpies",
+   "nome": "Magpies"
+  },
+  {
+   "id": "mons-calpe",
+   "nome": "Mons Calpe"
+  },
+  {
+   "id": "st-josephs",
+   "nome": "St Joseph's"
+  }
+ ]
+}

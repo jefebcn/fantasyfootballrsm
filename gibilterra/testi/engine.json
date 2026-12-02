@@ -1,0 +1,38 @@
+[
+ [
+  "if (!player) return ['Giocatore sconosciuto'];",
+  "if (!player) return ['Unknown player'];"
+ ],
+ [
+  "'Il prezzo è almeno 1 credito, intero'",
+  "'The price is a whole number, at least 1 credit'"
+ ],
+ [
+  "err.push('Già in un\\'altra rosa');",
+  "err.push('Already in another squad');"
+ ],
+ [
+  "err.push('Fuori dal campionato');",
+  "err.push('No longer in the league');"
+ ],
+ [
+  "`${roleName(player.role)}: già ${perRuolo[player.role]}/${serve[player.role]}`",
+  "`${({ P: 'Goalkeepers', D: 'Defenders', C: 'Midfielders', A: 'Forwards' })[player.role]}: already ${perRuolo[player.role]}/${serve[player.role]}`"
+ ],
+ [
+  "err.push('Già in questa rosa');",
+  "err.push('Already in this squad');"
+ ],
+ [
+  "`Già ${dallaSocieta} da ${player.clubId}: il tetto è ${rules.maxPerClub}`",
+  "`Already ${dallaSocieta} from ${player.clubId}: the limit is ${rules.maxPerClub}`"
+ ],
+ [
+  "`Crediti: ne servono ${prezzo}, ce ne sono ${crediti}`",
+  "`Credits: ${prezzo} needed, ${crediti} available`"
+ ],
+ [
+  "`Restano ${restano} crediti per ${vuote} caselle: servono almeno ${vuote}`",
+  "`${restano} credits left for ${vuote} empty places: at least ${vuote} needed`"
+ ]
+]

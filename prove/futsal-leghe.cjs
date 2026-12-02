@@ -203,7 +203,7 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   await p.fill('#fs-codice', 'zzzzzz'); await p.click('#fs-entra'); await w(500);
   et(/non trovato/i.test(await toast()), 'C7 codice sbagliato: «Codice non trovato»');
   await p.fill('#fs-codice', codTesta.toLowerCase()); await p.click('#fs-entra'); await w(1200);
-  et(!(await p.$('#fs-avvia')) && /chi l'ha creata la avvia/i.test(await testo()), 'C8 nella testa a testa (codice in minuscolo) Marco non può avviare');
+  et(!(await p.$('#fs-avvia')) && /Parte da sola alla \d+ª giornata|non è ancora fissato/i.test(await testo()), 'C8 nella testa a testa (codice in minuscolo) Marco non può avviare, e sa quando parte da sola');
   await vai('#/futsal/leghe', 900); await scheda('pubbliche');
   et(!(await p.$('[data-vleghe="admin"]')), 'C9 Marco non amministra: niente scheda Admin');
   await foto('marco-leghe-pubbliche');

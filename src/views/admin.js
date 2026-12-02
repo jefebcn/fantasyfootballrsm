@@ -958,7 +958,7 @@ function legheFutsal(list) {
   if (!list.length) return `${testa}<p class="small muted">Nessuna lega del futsal, per ora.</p>`;
   const private_ = list.filter((l) => !l.pubblica).length;
   const creatori = new Set(list.map((l) => l.creatore || '—')).size;
-  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : 'in attesa dell\'avvio') : `punti dalla ${l.dalla_giornata || 1}ª`);
+  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : `parte dalla ${l.dalla_giornata || 1}ª`) : `punti dalla ${l.dalla_giornata || 1}ª`);
   return `${testa}<p class="small muted adm-fs-conti">${plur(private_, 'privata', 'private')} · ${plur(list.length - private_, 'pubblica', 'pubbliche')} · create da ${plur(creatori, 'persona', 'persone')}</p>
     <div class="vlist adm-fs-leghe">${list.map((l) => {
     const premio = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];

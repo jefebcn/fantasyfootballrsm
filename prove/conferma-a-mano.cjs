@@ -71,7 +71,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.click('[data-atab="leghe"]'); await p.waitForSelector('.adm-fs-leghe', { timeout: 10000 }).catch(() => {});
   const fs = await p.evaluate(() => ({ conti: document.querySelector('.adm-fs-conti')?.innerText || '', righe: [...document.querySelectorAll('.adm-fs-leghe .adm-u')].map((x) => x.innerText.replace(/\s+/g, ' ')), testo: document.querySelector('main')?.innerText || '' }));
   et(/FantaFutsal/i.test(fs.testo) && /2 leghe/i.test(fs.testo) && /2 private · 0 pubbliche · create da 1 persona/.test(fs.conti), `Leghe: il futsal con quante private e chi le crea («${fs.conti}»)`);
-  et(fs.righe.length === 2 && /^Amici del Multieventi/.test(fs.righe[0]) && /creata da Alex \(«MagicTrip»\)/.test(fs.righe[0]) && /privata/i.test(fs.righe[0]) && /testa a testa/.test(fs.righe[0]) && /in attesa dell'avvio/.test(fs.righe[0]), `la testa a testa: creatore, privata, da avviare (${fs.righe[0]})`);
+  et(fs.righe.length === 2 && /^Amici del Multieventi/.test(fs.righe[0]) && /creata da Alex \(«MagicTrip»\)/.test(fs.righe[0]) && /privata/i.test(fs.righe[0]) && /testa a testa/.test(fs.righe[0]) && /parte dalla \d+ª/.test(fs.righe[0]), `la testa a testa: creatore, privata, da avviare (${fs.righe[0]})`);
   et(/^Ufficio/.test(fs.righe[1] || '') && /a somma di punti/.test(fs.righe[1]) && /punti dalla 13ª/.test(fs.righe[1]) && /in palio: una pizza/.test(fs.righe[1]), `la lega a somma: dalla 13ª, col premio (${fs.righe[1]})`);
   et(/Fantacalcio/i.test(fs.testo), 'sotto restano le leghe del Fantacalcio');
   await p.screenshot({ path: require('path').join(process.env.USCITA || '/tmp', 'admin-leghe-futsal.png') });

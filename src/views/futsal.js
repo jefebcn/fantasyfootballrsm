@@ -384,7 +384,7 @@ function postoLega(l) {
   const me = FS.io()?.user_id;
   const membri = FS.membriDi(l.id);
   if (l.tipo === 'testa') {
-    if (!l.avvio_giornata) return `${membri.length} squadre · da avviare`;
+    if (!l.avvio_giornata) { const pt = partenzaTesta(l); return `${membri.length} squadre · ${pt ? `parte dalla ${pt.g}ª` : 'da avviare'}`; }
     const { classifica } = classificaScontri(l.membri_avvio, calendarioTesta(l.membri_avvio, l.avvio_giornata), FS.punti, { mediaAlRiposo: true });
     const r = classifica.find((x) => x.id === me);
     return r ? `${r.posto}º su ${classifica.length}` : `${classifica.length} squadre`;
@@ -1463,6 +1463,19 @@ let chiedoPubbliche = false;
 const tipoLega = (l) => (l.pubblica ? 'lega pubblica' : l.tipo === 'testa' ? 'testa a testa' : 'a somma di punti');
 const premioDi = (l) => (l.premi || []).find((p) => Number(p.posto) === 1)?.premio || '';
 const dalla = (l) => l.dalla_giornata || 1;
+/**
+ * Quando parte da sola una testa a testa non ancora avviata (futsal-16): alla
+ * chiusura della prima giornata, da quella da cui conta, che non ha ancora chiuso.
+ * Il server la avvia entro 5 minuti dalla chiusura, se ha almeno due squadre.
+ */
+function partenzaTesta(l) {
+  for (let g = dalla(l); g < dalla(l) + 40; g++) {
+    const c = F.chiusura(g);
+    if (!c) return null;
+    if (c.getTime() > Date.now()) return { g, quando: c };
+  }
+  return null;
+}
 const rigaLega = (l) => `<a class="vr" href="#/futsal/lega/${l.id}">${icon(l.pubblica ? 'globe' : l.tipo === 'testa' ? 'users' : 'cup')}<span class="nm"><b>${esc(l.nome)}</b><span>${tipoLega(l)} · ${FS.membriDi(l.id).length} squadre</span></span><span class="ev"></span>${icon('chev', 'ic sm')}</a>`;
 
 function schedaPubbliche(inv) {
@@ -1488,7 +1501,7 @@ function schedaPrivate(srv, inv) {
     ${sec('Crea una lega con gli amici')}
     <div class="a-card fs-form"><input class="field-input" id="fs-lnome" placeholder="Nome della lega" maxlength="40" autocomplete="off">
       <div class="seg seg-cls" id="fs-ltipo"><button data-tipo="somma" class="on">A somma</button><button data-tipo="testa">Testa a testa</button></div>
-      <p class="small muted">A somma: vince chi fa più punti dalla giornata in cui nasce la lega. Testa a testa: ogni giornata contro un altro del gruppo, 3 punti a chi fa di più; il calendario si fissa quando la avvii, e da lì non entra più nessuno.</p>
+      <p class="small muted">A somma: vince chi fa più punti dalla giornata in cui nasce la lega. Testa a testa: ogni giornata contro un altro del gruppo, 3 punti a chi fa di più; il calendario si fissa da solo quando chiude la prima giornata (o prima, se la avvii tu), e da lì non entra più nessuno.</p>
       <button class="a-btn" id="fs-crea">Crea</button></div>
     ${sec('Unisciti con un codice')}
     <div class="a-card fs-form"><input class="field-input" id="fs-codice" placeholder="Codice (es. F3A9C1)" maxlength="8" autocomplete="off" style="text-transform:uppercase" value="${esc(inv?.codice || '')}"><button class="a-btn sec" id="fs-entra">Unisciti</button></div>`;
@@ -1573,7 +1586,9 @@ export const futsalLega = {
       corpo = `${!giornate.length ? `<p class="small muted fs-nota">La classifica parte dalla ${dalla(l)}ª giornata: i punti arrivano con i referti.</p>` : ''}
         <div class="a-card fs-list fs-classifica">${classificaSomma(membri, giornate, FS.punti).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('')}</div>`;
     } else if (!l.avvio_giornata) {
-      corpo = `<div class="a-card fs-hero"><h3>Il calendario non è ancora fissato</h3><p class="small muted">Quando ci sono tutti, ${mia ? 'avvia la lega' : 'chi l\'ha creata la avvia'}: gli scontri partono dalla prossima giornata aperta e chi arriva dopo non entra più.</p>${mia ? '<button class="a-btn" id="fs-avvia">Avvia la lega</button>' : ''}</div>
+      const pt = partenzaTesta(l);
+      const due = membri.length < 2 ? ' Servono almeno due squadre: con una sola aspetta la giornata dopo.' : '';
+      corpo = `<div class="a-card fs-hero"><h3>${pt ? `Parte da sola alla ${pt.g}ª giornata` : 'Il calendario non è ancora fissato'}</h3><p class="small muted">${pt ? `Il calendario degli scontri si fissa ${dateIt(pt.quando.toISOString())} alle ${timeIt(pt.quando.toISOString())}, quando chiude la ${pt.g}ª: dentro chi c'è in quel momento, poi non entra più nessuno.${due}` : 'Gli scontri partono dalla prossima giornata aperta e chi arriva dopo non entra più.'}${mia ? ' Se ci sono già tutti, puoi avviarla adesso.' : ''}</p>${mia ? '<button class="a-btn sec" id="fs-avvia">Avvia adesso</button>' : ''}</div>
         <div class="a-card fs-list">${membri.map((id) => rigaSquadra(id, '')).join('')}</div>`;
     } else {
       const turni = calendarioTesta(l.membri_avvio, l.avvio_giornata);

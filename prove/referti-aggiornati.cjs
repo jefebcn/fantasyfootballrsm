@@ -71,9 +71,9 @@ const conta = (p, gara) => p.evaluate((gara) => {
   }, { gara, aMano, inPiu, congelata });
   const freddaPrima = await conta(p, congelata);
   await p.reload({ waitUntil: 'load' });
-  await p.waitForFunction(() => /Referti FSGC/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  await p.waitForFunction(() => /Referti ufficiali/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   const avviso = await p.evaluate(() => document.getElementById('toast')?.textContent || '');
-  et(/Referti FSGC: una partita in lega \(giornata 4\)/.test(avviso), `quella mai toccata si aggiorna da sola e lo dice («${avviso}»)`);
+  et(/Referti ufficiali: una partita in lega \(giornata 4\)/.test(avviso), `quella mai toccata si aggiorna da sola e lo dice («${avviso}»)`);
   et(/2 partite da aggiornare/.test(avviso), `le altre due il Giudice se le sente dire («${avviso}»)`);
   const sola = await conta(p, gara);
   et(sola.presenze === intera.presenze && sola.eventi === intera.eventi, `la partita torna com'e' nel referto, senza doppioni (${sola.presenze} presenze, ${sola.eventi} eventi)`);
@@ -85,7 +85,7 @@ const conta = (p, gara) => p.evaluate((gara) => {
   await p.evaluate(() => { location.hash = '#/impostazioni/avanzate'; });
   await p.waitForSelector('[data-act="riallinea"]');
   const sotto = await p.$eval('[data-act="riallinea"]', (x) => x.innerText);
-  et(/2 partite diverse dal referto FSGC/i.test(sotto), `in Impostazioni avanzate c'e' la riga col conto («${sotto.replace(/\s+/g, ' ')}»)`);
+  et(/2 partite diverse dal referto ufficiale/i.test(sotto), `in Impostazioni avanzate c'e' la riga col conto («${sotto.replace(/\s+/g, ' ')}»)`);
   await p.click('[data-act="riallinea"]');
   await p.waitForFunction(() => /Aggiornate/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   et(domande.some((d) => /modifiche fatte a mano/.test(d) && /4ª/.test(d)), 'prima di riscrivere chiede, e dice quale partita e cosa si perde');
@@ -99,7 +99,7 @@ const conta = (p, gara) => p.evaluate((gara) => {
   et(resto === 0, `dopo, niente piu' da aggiornare (${resto})`);
   et(fredda.presenze === freddaPrima.presenze && fredda.eventi === freddaPrima.eventi, `la congelata resta com'era (${fredda.presenze} presenze, ${fredda.eventi} eventi)`);
   const ora = await p.$eval('[data-act="riallinea"]', (x) => x.innerText).catch(() => '');
-  et(/In lega come nei referti FSGC/.test(ora), `e la riga lo dice («${ora.replace(/\s+/g, ' ')}»)`);
+  et(/In lega come nei referti ufficiali/.test(ora), `e la riga lo dice («${ora.replace(/\s+/g, ' ')}»)`);
 
   // una correzione a mano dalla schermata del Giudice segna la partita
   await p.evaluate(async (gara) => {

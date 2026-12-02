@@ -149,6 +149,8 @@ export const PERSONAGGI_ATTIVI = {
   faetano_14: 'giocatori/faetano_14.webp', // Giuseppe Elia (FT-E5R8, 02/12)
   lafiorita_22: 'giocatori/lafiorita_22.webp', // Matthias Bonetti (FT-LD52, 02/12)
   virtus_12: 'giocatori/virtus_12.webp', // Armando Amati (FT-TG4L, 02/12)
+  cailungo_7: 'giocatori/cailungo_7.webp', // Davide Montalti (FT-DB6V, 02/12)
+  trefiori_11: 'giocatori/trefiori_11.webp', // Diego Moretti (FT-Q6FK, 02/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

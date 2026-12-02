@@ -7,11 +7,15 @@
  * nome del fornitore e l'indirizzo del progetto; nei dati del titolare nome
  * e telefono di Alex. Qui si guarda che a un iscritto qualunque non arrivi
  * niente di questo, e che a chi amministra le righe tecniche restino.
+ *
+ * Alex, 02/12: il titolare del trattamento e' lui, col suo nome, a San Marino
+ * (src/config.js, TITOLARE): il nome in Privacy e Termini e' voluto. Il
+ * telefono invece resta fuori.
  */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4173';
 const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
-const SPIE = /supabase|mock\.supabase\.co|Alex Conti|2133 4567/i;
+const SPIE = /supabase|mock\.supabase\.co|2133 4567/i;
 
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
@@ -46,7 +50,7 @@ const SPIE = /supabase|mock\.supabase\.co|Alex Conti|2133 4567/i;
   for (const h of ['#/privacy', '#/archiviazione', '#/licenze', '#/termini']) {
     const t = await testo(h);
     const m = t.match(SPIE);
-    et(!m, `${h}: niente fornitore, indirizzo del server o dati personali di Alex${m ? ` («${m[0]}»)` : ''}`);
+    et(!m, `${h}: niente fornitore, indirizzo del server o telefono di Alex${m ? ` («${m[0]}»)` : ''}`);
   }
 
   // chi amministra le righe tecniche le ha ancora

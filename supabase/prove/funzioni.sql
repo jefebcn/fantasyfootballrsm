@@ -3041,4 +3041,32 @@ end $$;
 reset role;
 select set_config('request.jwt.claims', '', false);
 
+-- ---------------------------------------------------------------- 090: chi elimina la lega
+-- Nella privata la elimina anche un admin che non l'ha creata; un
+-- fantallenatore no. La pubblica solo chi l'ha creata.
+select pg_temp.entra('user_alex');
+select public.create_league('Lega da chiudere','LDC','Alex FC','#1B84C6','AFC') as lega90 \gset
+select pg_temp.entra('user_bea');
+select public.join_league((select invite_code from public.leagues where id = :'lega90'), 'Borgo FC', '#27ae60', 'BFC');
+select pg_temp.entra('user_cip');
+select public.join_league((select invite_code from public.leagues where id = :'lega90'), 'Cip FC', '#e67e22', 'CFC');
+update public.league_members set role = 'admin' where league_id = :'lega90' and user_id = 'user_bea';
+set role authenticated;
+select pg_temp.entra('user_cip');
+delete from public.leagues where id = :'lega90';
+select pg_temp.esige('un fantallenatore non elimina la lega', exists (select 1 from public.leagues where id = :'lega90'));
+select pg_temp.entra('user_bea');
+delete from public.leagues where id = :'lega90';
+select pg_temp.esige('un admin che non l''ha creata elimina la lega privata', not exists (select 1 from public.leagues where id = :'lega90'));
+reset role;
+select pg_temp.esige('e le squadre se ne vanno con lei', (select count(*) from public.league_members where league_id = :'lega90') = 0);
+insert into public.leagues (name, short_name, created_by, pubblica, classifica) values ('Pubblica 90', 'P90', 'user_alex', true, 'punti') returning id as pub90 \gset
+insert into public.league_members (league_id, user_id, role, team_name) values (:'pub90', 'user_bea', 'admin', 'Borgo FC');
+set role authenticated;
+select pg_temp.entra('user_bea');
+delete from public.leagues where id = :'pub90';
+select pg_temp.esige('nella pubblica un admin che non l''ha creata non la elimina', exists (select 1 from public.leagues where id = :'pub90'));
+reset role;
+select set_config('request.jwt.claims', '', false);
+
 select 'tutte le prove sulle funzioni sono passate' as esito;

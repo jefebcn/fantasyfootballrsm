@@ -575,10 +575,13 @@ export async function salvaRegole(patch) {
   await loadAll(); notify();
 }
 
-/** Solo chi ha creato la lega può eliminarla (regola sul server, non qui). */
-export const soPossoEliminareLega = () => !!base.league.createdBy && base.league.createdBy === currentUser()?.id;
+/** Elimina la lega chi l'ha creata e, nelle private, ogni admin (Alex 03/12,
+ *  regola sul server nella 090). La pubblica resta a chi l'ha creata. */
+export const soPossoEliminareLega = () => (!!base.league.createdBy && base.league.createdBy === currentUser()?.id)
+  || (me()?.role === 'admin' && !base.league.pubblica);
 /** Vale anche per una lega diversa da quella aperta: serve all'elenco. */
 export const laHoCreataIo = (l) => !!l?.created_by && l.created_by === currentUser()?.id;
+export const possoEliminare = (l) => laHoCreataIo(l) || (l?.myRole === 'admin' && !l?.pubblica);
 
 export async function deleteLeague(id = base.league.id) {
   if (!id) throw new Error('Nessuna lega');

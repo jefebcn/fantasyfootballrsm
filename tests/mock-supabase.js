@@ -94,7 +94,7 @@ function builder(table) {
         if (op === 'upsert') { const list = (Array.isArray(payload) ? payload : [payload]); guardFrozen(table, list); for (const r of list) { const i = rows.findIndex((x) => pk.every((k) => x[k] === r[k])); if (i >= 0) rows[i] = { ...rows[i], ...r }; else rows.push(withDefaults(r)); } data = list; }
         if (op === 'upsert' && table === 'lineups') inAvanti(Array.isArray(payload) ? payload : [payload]);
         if (op === 'update') { data = []; for (const r of rows) if (filters.every((f) => f(r))) { const prima = { ...r }; Object.assign(r, payload); if (table === 'adesioni_giocatori') sigillo(r, prima); data.push(expand(r)); } }
-        if (op === 'delete') { const del = apply(rows); guardFrozen(table, del); tables[table] = rows.filter((r) => !del.includes(r)); data = del; }
+        if (op === 'delete') { let del = apply(rows); if (table === 'leagues') del = del.filter((l) => l.created_by === userId || (!l.pubblica && T('league_members').some((m) => m.league_id === l.id && m.user_id === userId && m.role === 'admin'))); /* 090: RLS, le righe non permesse restano senza errore */ guardFrozen(table, del); tables[table] = rows.filter((r) => !del.includes(r)); data = del; }
         if (single || maybe) data = data[0] || null;
         if (single && !data) throw new Error('no rows');
         if (op !== 'select') persisti();

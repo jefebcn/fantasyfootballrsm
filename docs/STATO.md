@@ -1,9 +1,9 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-03 notte · temi: nuovi mercati (Montenegro, Moldavia, Hong Kong: ricerca e mail), copertina chiara sfumata (PR #256, 4.2.468), Natale dal 3/12
+Aggiornato: 2026-12-03 pomeriggio · temi: Palleggi con Tito (mondi e carte abilità #262, pacco regalo cartoon #273, 4.2.485), nuovi mercati, Natale dal 3/12
 
 ## Dove siamo
-- Versione su main 4.2.464 (o più, gli import la alzano). Migrazioni fino alla 089 (089: `admin_natale`, quante persone giocano ai giochi di Natale, nel pannello admin → Attività, solo proprietario, applicata).
+- Versione su main 4.2.485 (o più, gli import la alzano). Migrazioni fino alla 089 (089: `admin_natale`, quante persone giocano ai giochi di Natale, nel pannello admin → Attività, solo proprietario, applicata).
 - FSGC: nell'app e nei social niente nomi della federazione (PR #251): «Coppa FantaFutsal», «campionato del Titano», «referti ufficiali», titoli dei video senza il nome della competizione (`senzaCompetizione` in `src/video.js`).
 - Mail con PDF di presentazione spedita all'Associazione Sammarinese Calciatori (3 destinatari); risposta a Nardoni preparata come bozza Gmail, la spedisce Alex.
 - Personaggi attivi: 18 (ultimi Ronci `sangiovanni_3`, FT-2A8N, e Ruocco `murata_20`, FT-876V, 03/12; il file di Ruocco va nel bucket dopo «ok carica»). Nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli.
@@ -15,7 +15,7 @@ Aggiornato: 2026-12-03 notte · temi: nuovi mercati (Montenegro, Moldavia, Hong 
 - FantaTitano Malta: Malta Sport (editor Francalanza) farà un articolo, chiamata proposta per il 7 o l'8/12; club e MFA in attesa; colori nuovi blu notte e rosso (PR #265). Dettagli in `docs/malta/STATO.md`.
 - Risposte di ASC e Nardoni, e di federazioni/club di Montenegro, Moldavia e Hong Kong: se arrivano, leggerle con Alex prima di rispondere. Moldavia: nessun lancio pubblico senza permesso scritto FMF (i dati statistici sono riservati alla federazione).
 - Personaggi del FUTSAL promessi «la prossima settimana» (dal 7/12): il modulo ha già le squadre «… Futsal»; mancano i personaggi nelle pagine del futsal (`avatar()` con gli id `f…`) e la verifica in console (oggi rimandata con una nota). Primo: Nicolas Rossini (`f88`, FT-VUN2, legato a mano).
-- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Classifica in PUNTI (colonna `palleggi`), motore v2 (PR #258), tutto schermo e scenette (PR #259, `src/palleggi-scena.js`). 03/12: mondi e carte abilità (ogni 15 palleggi, 8 abilità, 5 panorami HD Figma in `media/natale/palleggi/mondi/`, scelta nei tocchi come [indice] rifatta dal server): PR #262; dopo il merge RIPUBBLICARE la funzione `palleggi`, se no le partite oltre 15 palleggi vengono scartate.
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Classifica in PUNTI (colonna `palleggi`), motore v2 (#258), tutto schermo e scenette (#259). Mondi e carte abilità ogni 15 palleggi (8 abilità, 5 panorami HD in `media/natale/palleggi/mondi/`, carta scelta nei tocchi come [indice], rifatta dal server): #262 unita, funzione `palleggi` ripubblicata (v3). Pacco regalo in cielo cartoon da Figma (`regalo.webp`, `regalo-oro.webp` con «Regali d'oro»): #273, online in 4.2.485. Si aspetta il giudizio di Alex dopo la prova dal telefono.
 - Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
 - Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
 - Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.
@@ -36,6 +36,6 @@ Aggiornato: 2026-12-03 notte · temi: nuovi mercati (Montenegro, Moldavia, Hong 
 - Merge solo dopo «ok merge»; database solo dopo «ok database»; caricamenti nel bucket dopo «ok carica».
 
 ## Attenzione
-- Le prove di GitHub su una PR a volte partono con 15-60 minuti di ritardo; da qui `workflow_dispatch` dà 403. Aspettare con un ciclo in background.
+- Le prove di GitHub su una PR a volte partono con 15-60 minuti di ritardo; da qui `workflow_dispatch` e `rerun-failed-jobs` danno 403. Aspettare con un ciclo in background; per rifarle dopo un timeout casuale unire main (cambio vero), mai commit vuoti.
 - Main si muove spesso (altre chat): prima del merge unire main e rialzare la versione se coincide.
 - Catalogo foto futsal: 3 foto attribuite al giocatore sbagliato e il n. 15 verde di Folgore–Pennarossa incerto.

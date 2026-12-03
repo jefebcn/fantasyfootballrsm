@@ -1,5 +1,6 @@
 /** Spagnolo: le parti comuni — barra in basso, menu, ruoli, parole di tutti i giorni. */
 export const BASE = {
+  Chiudi: 'Cerrar',
   // ruoli (src/ui.js, ROLE_NAME)
   Portieri: 'Arqueros',
   Difensori: 'Defensores',

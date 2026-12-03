@@ -138,6 +138,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'lafiorita_22', file: 'giocatori/lafiorita_22.webp', nome: 'Bonetti', numero: 9 },
   { id: 'virtus_12', file: 'giocatori/virtus_12.webp', nome: 'Amati', numero: 21 },
   { id: 'faetano_8', file: 'giocatori/faetano_8.webp', nome: 'Di Palma', numero: 22 },
+  { id: 'fiorentino_14', file: 'giocatori/fiorentino_14.webp', nome: 'Azzurro', numero: 99 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -163,6 +164,7 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_7: 'giocatori/cailungo_7.webp', // Davide Montalti (FT-DB6V, 02/12)
   trefiori_11: 'giocatori/trefiori_11.webp', // Diego Moretti (FT-Q6FK, 02/12)
   faetano_8: 'giocatori/faetano_8.webp', // Ciro Di Palma (FT-HJ8E, 02/12)
+  fiorentino_14: 'giocatori/fiorentino_14.webp', // Antonio Azzurro (FT-B6BZ, 03/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

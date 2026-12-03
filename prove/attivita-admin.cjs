@@ -48,9 +48,10 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await att(400);
     const d = await p.evaluate(() => ({
       righe: document.querySelectorAll('.adm-giorni tbody tr').length,
-      sezioni: [...document.querySelectorAll('.adm-att .adm-barre')][0]?.textContent || '',
+      sezioni: [...document.querySelectorAll('.adm-att .a-sec')].find((x) => /Sezioni più aperte/.test(x.textContent))?.nextElementSibling?.textContent || '',
       ore: document.querySelectorAll('.adm-graf.ore .col').length,
       prov: [...document.querySelectorAll('.adm-att .a-sec')].find((x) => /Da dove arrivano/.test(x.textContent))?.nextElementSibling?.textContent || '',
+      natale: [...document.querySelectorAll('.adm-att .a-sec')].find((x) => /Giochi di Natale/.test(x.textContent))?.parentElement?.textContent || '',
       largo: document.documentElement.scrollWidth <= innerWidth + 1,
     }));
     et(d.righe === 14, `${w}: 14 giorni nella tabella (${d.righe})`);
@@ -60,6 +61,8 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const prov = (await mock()).tables.provenienza || [];
     et(prov.length === 1 && prov[0].sito_at && !prov[0].app_ios_at, `${w}: dal browser si segna «sito» (${JSON.stringify(prov)})`);
     et(/App Store/.test(d.prov) && /Sito nel browser/.test(d.prov), `${w}: «Da dove arrivano» con App Store e sito`);
+    et(/Hanno giocato/.test(d.natale) && /Scarta i Regali/.test(d.natale) && /11 pacchi aperti/.test(d.natale) && /Palleggi con Tito/.test(d.natale) && /apre il/.test(d.natale),
+      `${w}: «Giochi di Natale» con le sfide, i pacchi e chi apre più avanti (089)`);
     et(d.largo, `${w}: niente scorrimento di lato della pagina`);
     const adminContato = ((await mock()).tables.uso_sezioni || []).some((x) => x.sezione.startsWith('admin'));
     et(!adminContato, `${w}: le schermate dell'admin non si contano`);

@@ -51,7 +51,7 @@ let caricando = false;
  * fase: pronto | attesa | conto | gioco | scelta | invio | fine | errore | rivedi
  */
 let pt = { fase: 'pronto' };
-let ciclo = 0;
+let ciclo = 0, sveglia = 0;   // il fotogramma che aspetta, e da fermo il controllo che lo richiede
 let aggiorna = 0;
 
 const mio = () => st.classifica.find((r) => r.mio) || null;
@@ -92,7 +92,14 @@ function caricaPose() {
   for (const n of ['pronto', 'ginocchio', 'testa', 'esulta', 'deluso']) { const i = new Image(); i.src = `./media/tito/palleggi/${n}.webp`; }
 }
 
+/**
+ * Da fermo il campo non si ridisegna: un fotogramma sul canvas nuovo e poi solo
+ * un controllo ogni mezzo secondo (prima, 8 fotogrammi al secondo di panorama e
+ * neve rendevano lenta tutta la pagina sui telefoni).
+ */
+let ultimoCampo = null;
 function avviaCiclo(ctx) {
+  if (sveglia) { clearTimeout(sveglia); sveglia = 0; }   // da fermo si riparte subito
   if (ciclo) return;
   const passo = () => {
     ciclo = 0;
@@ -122,10 +129,10 @@ function avviaCiclo(ctx) {
         if (pt.fase === 'gioco') finePartita(ctx); else { pt.fase = 'rivisto'; ctx.render(); }
       }
     }
-    disegna(cv, now, pt, CONTO_MS);
     const vivo = ['attesa', 'conto', 'gioco', 'scelta', 'rivedi'].includes(pt.fase) || effettiVivi(now);
-    // da fermo basta qualche fotogramma al secondo per la neve
-    ciclo = vivo ? requestAnimationFrame(passo) : setTimeout(() => { ciclo = requestAnimationFrame(passo); }, 120);
+    if (pt.fase !== 'pronto' && (vivo || cv !== ultimoCampo)) { disegna(cv, now, pt, CONTO_MS); ultimoCampo = cv; }
+    if (vivo) ciclo = requestAnimationFrame(passo);
+    else sveglia = setTimeout(() => { sveglia = 0; if (!ciclo) ciclo = requestAnimationFrame(passo); }, 500);
   };
   ciclo = requestAnimationFrame(passo);
 }
@@ -133,6 +140,7 @@ function avviaCiclo(ctx) {
 async function via(ctx) {
   if (!['pronto', 'fine', 'errore', 'rivisto'].includes(pt.fase)) return;
   pt = { fase: 'attesa', pieno: true };
+  caricaPose();   // panorami, scenette e pose: solo adesso, non sulla schermata prima del via
   musicaVia();   // subito, dentro il tocco sul tasto: dopo l'attesa il telefono non la farebbe partire
   ctx.render();
   try {
@@ -348,7 +356,7 @@ export const futsalPalleggi = {
       ${io && st.errore ? `<div class="a-card nt-card"><p class="small" style="margin:0">Non riesco a caricare la sfida: ${esc(st.errore)}</p><button class="a-btn sec" type="button" data-riprova style="margin-top:10px">Riprova</button></div>` : ''}
       ${io && !st.caricato ? '<div class="a-card nt-card"><p class="small muted" style="margin:0">Carico la sfida…</p></div>' : ''}
       ${gioco ? `<div class="pl-fondo" aria-hidden="true"><span class="pl-gira">Meglio col telefono in verticale</span></div>
-      <div class="pl-gioco" id="pl-gioco">
+      <div class="pl-gioco${pt.fase === 'pronto' ? ' fermo' : ''}" id="pl-gioco">
         <canvas id="pl-campo" class="pl-campo" aria-label="Il campo: tocca il pallone"></canvas>
         <img class="pl-tito" src="./media/tito/palleggi/${tito}.webp" alt="" width="132" height="152" decoding="async">
         <button class="pl-audio" type="button" data-audio aria-label="${muto ? 'Accendi i suoni' : 'Spegni i suoni'}">${muto ? '🔇' : '🔊'}</button>
@@ -365,7 +373,7 @@ export const futsalPalleggi = {
     root.querySelector('[data-riprova]')?.addEventListener('click', () => carica(ctx, true));
     const cv = root.querySelector('#pl-campo');
     if (cv) {
-      caricaPose();
+      if (pt.fase !== 'pronto') caricaPose();
       cv.addEventListener('pointerdown', (e) => tocco(e, ctx));
       cv.addEventListener('touchstart', (e) => { if (pt.fase === 'gioco') e.preventDefault(); }, { passive: false });
       avviaCiclo(ctx);

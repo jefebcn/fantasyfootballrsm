@@ -110,10 +110,16 @@ if (typeof window !== 'undefined') {
   addEventListener('hashchange', () => { if (daAggiornare) aggiornaInSilenzio(); });
   setInterval(() => { if (daAggiornare && Date.now() - ultimoTocco > 60 * 1000) aggiornaInSilenzio(); }, 15 * 1000);
 }
-export function sheet(html) {
+/**
+ * Il foglio dal basso. `{ chiudi: true }` aggiunge la X in alto a sinistra, che
+ * resta in vista anche scorrendo: nei fogli lunghi (i cambi della formazione)
+ * per chiudere bisognava risalire o toccare il fondo scuro (Alex, 03/12).
+ */
+export function sheet(html, { chiudi = false } = {}) {
   const sc = document.getElementById('sheet-scrim'), sh = document.getElementById('sheet');
-  if (!html) { sc.classList.remove('on'); sh.classList.remove('on'); sh.innerHTML = ''; return; }
-  sh.innerHTML = `<div class="handle"></div>${html}`; sc.classList.add('on'); sh.classList.add('on');
+  if (!html) { sc.classList.remove('on'); sh.classList.remove('on', 'con-x'); sh.innerHTML = ''; return; }
+  const x = chiudi ? `<div class="sheet-barra"><button class="sheet-x" data-sheet-chiudi aria-label="${t('Chiudi')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>` : '';
+  sh.innerHTML = `${x}<div class="handle"></div>${html}`; sh.classList.toggle('con-x', chiudi); sc.classList.add('on'); sh.classList.add('on');
   // Da nascosto (display:none) il foglio si tiene lo scorrimento del foglio
   // di prima: un foglio nuovo si apriva a meta', senza la sua intestazione.
   sh.scrollTop = 0;
@@ -452,7 +458,7 @@ document.addEventListener('click', (e) => {
   const sw = e.target.closest('[data-switch]'); if (sw) { drawerOpen = false; S.switchLeague(sw.dataset.switch).then(() => go('')).catch((err) => toast(err?.message || t('Nessuna connessione al server.'))); return; }
   if (e.target.closest('[data-back]')) { e.preventDefault(); if (history.length > 1) history.back(); else go(''); return; }
   const tg = e.target.closest('.vr[data-toggle]'); if (tg) { const vb = tg.nextElementSibling; if (vb?.classList.contains('vb')) vb.classList.toggle('on'); return; }
-  if (e.target.id === 'sheet-scrim') sheet(null);
+  if (e.target.id === 'sheet-scrim' || e.target.closest('[data-sheet-chiudi]')) sheet(null);
 });
 /**
  * Dove la richiesta di sistema c'e', si apre quella. Dove non c'e' — iPhone,

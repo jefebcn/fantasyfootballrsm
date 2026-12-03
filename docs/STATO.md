@@ -1,6 +1,6 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardoni), personaggi Montalti e Moretti, fonti dati alternative, coda Instagram futsal, Natale dal 3/12
+Aggiornato: 2026-12-03 notte · temi: nuovi mercati (Montenegro, Moldavia, Hong Kong: ricerca e mail), copertina chiara sfumata (PR #256, 4.2.468), Natale dal 3/12
 
 ## Dove siamo
 - Versione su main 4.2.464 (o più, gli import la alzano). Migrazioni fino alla 086 (Natale: Scarta i Regali apre il 3/12 alle 12, applicata).
@@ -8,12 +8,13 @@ Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardon
 - Mail con PDF di presentazione spedita all'Associazione Sammarinese Calciatori (3 destinatari); risposta a Nardoni preparata come bozza Gmail, la spedisce Alex.
 - Personaggi attivi: 14 (ultimi Montalti `cailungo_7` e Moretti `trefiori_11`, PR #253, file nel bucket). Nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli.
 - Fonti dati: nessun fornitore ha i dati ufficiali FSGC su licenza; API-Football copre il campionato ma Alex l'ha scartato («non va bene, lasciamola stare»). Sofascore non dà dati a terzi, Flashscore vieta l'uso commerciale, futsal solo FSGC.
+- Nuovi mercati: ricerca fatta (7 paesi; Futsal Serie A rimandata). Scelti Montenegro (1. CFL), Moldavia (Super Liga), Hong Kong (HKPL): dati delle partite letti e controllati con prototipi. Il 02/12 mail in inglese con one-pager PDF (San Marino + Malta + Gibilterra + numeri del paese) a FSCG (marketing Kotri, cc press), FMF (fmf@fmf.md), HKFA (media@hkfa.com) e a 16 club (6 Moldavia, 10 Hong Kong). One-pager e prototipi NON salvati nel repo (Alex).
 - Pronostici in pausa (`PRONOSTICI = false` in `src/config.js`). Buffer futsal: coda 10/10 fino al 7/12 (`docs/futsal/STATO.md`).
 
 ## Aperto / in corso
-- Risposte di ASC e Nardoni: se arrivano, leggerle con Alex prima di cambiare altro.
+- Risposte di ASC e Nardoni, e di federazioni/club di Montenegro, Moldavia e Hong Kong: se arrivano, leggerle con Alex prima di rispondere. Moldavia: nessun lancio pubblico senza permesso scritto FMF (i dati statistici sono riservati alla federazione).
 - Personaggi del FUTSAL promessi «la prossima settimana» (dal 7/12): il modulo ha già le squadre «… Futsal»; mancano i personaggi nelle pagine del futsal (`avatar()` con gli id `f…`) e la verifica in console (oggi rimandata con una nota). Primo: Nicolas Rossini (`f88`, FT-VUN2, legato a mano).
-- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Musica «Keepy-Uppy Christmas» (fatta da Alex con Suno) in `media/audio/`, parte col tasto Gioca. Dopo la prima prova di Alex («molto basic e molto easy», 02/12 sera): tocco solo col pallone che scende e sotto la linea, regali +5, vento dal livello 4, classifica in PUNTI (colonna `palleggi` = punti). PR #258 unita e funzione `palleggi` ripubblicata (v2, motore nuovo); Alex: «migliorato molto». Poi tutto schermo dal tasto Gioca (resta a fine partita, «Torna alla classifica» esce), campo appoggiato in basso, in orizzontale resta verticale, vibrazione da `src/nativo.js` (anche nell'app iPhone), luna, slitta di Babbo Natale e scenette sullo sfondo (`src/palleggi-scena.js`, immagini Figma in `media/natale/palleggi/`): PR #259.
+- Natale, sfida 4 «Palleggi con Tito» (21-24/12, chiude il 24 alle 21, classifica dal vivo, partite illimitate; Alex 02/12): unita (PR #255), 087 e 088 applicate, funzione Edge `palleggi` pubblicata. Apertura di prova per chi amministra prima del 21/12 (PR #257, partite `prova` che non contano). Fino al 21/12 per gli altri resta «Sfida a sorpresa». Classifica in PUNTI (colonna `palleggi`), motore v2 (PR #258), tutto schermo e scenette (PR #259, `src/palleggi-scena.js`).
 - Promemoria del 4/12 alle 20:00Z (trig_01L2XP6uoV24cxBTga6njKji): duello per l'8/12, Abbruciati (Folgore n. 15, foto 55631443026) contro il miglior Fiorentino dopo il referto; un solo createPost per l'8/12 alle 13:00Z se c'è posto.
 - Controllo del 7/12 alle 19:20Z (trig_01KyUazyr54VS6KZJZAFFT84): le leghe testa a testa sono partite?
 - Consenso di Mattia Zanni (San Giovanni, maglia 99, codice FT-MTPW): «Da verificare», nessun DM arrivato; Alex gli scrive. Verificare solo con lo screenshot del codice dal suo profilo.
@@ -24,11 +25,13 @@ Aggiornato: 2026-12-02 sera · temi: tutela dopo le mail FSGC (nomi, ASC, Nardon
 ## Prossimo passo consigliato
 - 3/12 dopo le 12: controllare che il riquadro di Natale compaia e che i pacchi si aprano.
 - 4/12 sera: il duello dell'8/12, con anteprima ad Alex.
+- Mercati: se nessuno risponde entro ~10 giorni, un solo sollecito; poi, se Alex vuole, salvare one-pager e import in `docs/mercati/` come per Gibilterra.
 
 ## Decisioni recenti di Alex ancora valide
 - Nomi: «campionato del Titano», «Coppa FantaFutsal», «referti ufficiali»; squadre col solo nome del paese, nessun marchio FSGC. Nessuna provocazione verso la FSGC.
 - Personaggi solo con consenso scritto verificato; colori «un po' più vivi come gli altri»; primo l'ultimo aggiunto, poi Lisi e Prandelli.
 - Social: duelli giocatore contro giocatore sì, dati curiosi no; foto SEMPRE del giocatore nominato, in alta qualità.
+- Mercati: Futsal Serie A «più avanti»; per ora solo Montenegro, Moldavia, Hong Kong.
 - Merge solo dopo «ok merge»; database solo dopo «ok database»; caricamenti nel bucket dopo «ok carica».
 
 ## Attenzione

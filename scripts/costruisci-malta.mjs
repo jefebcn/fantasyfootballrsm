@@ -112,10 +112,10 @@ data = cambia(data, /export const VENUES = \[.*?\];/, `export const VENUES = ${J
 data = cambia(data, /export const SEASON_START = new Date\('[^']+'\)/, `export const SEASON_START = new Date('${calendario[0][3]}')`, 'src/data.js');
 await scrivi('src/data.js', await comprimi(data));
 
-// --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura, barra di stato rossa
+// --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura; barra di stato blu notte come l'intestazione (Alex, 3/12)
 let app = traduci('src/app.js', await readFile(join(RADICE, 'src', 'app.js'), 'utf8'), TESTI);
 app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
-app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#CF142B' : '#CF142B'", 'src/app.js');
+app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#0B1E3B' : '#0B1E3B'", 'src/app.js');
 await scrivi('src/app.js', await comprimi(app));
 
 // --- inglese, sempre: il dizionario e' malta/en.json (chiavi = frasi italiane dell'app)
@@ -237,13 +237,13 @@ html = cambia(html, /<meta property="og:title" content="[^"]*">/, '<meta propert
 html = cambia(html, /<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="FantaTitano Malta">', 'index.html');
 html = cambia(html, '<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">', 'index.html');
 html = cambia(html, /https:\/\/fantatitano\.site\//g, 'https://malta.fantatitano.site/', 'index.html');
-html = cambia(html, '<meta name="theme-color" content="#1B84C6">', '<meta name="theme-color" content="#CF142B">', 'index.html');
+html = cambia(html, '<meta name="theme-color" content="#1B84C6">', '<meta name="theme-color" content="#0B1E3B">', 'index.html');
 html = cambia(html, '<link rel="stylesheet" href="styles/futsal-tema.css">',
   '<link rel="stylesheet" href="styles/futsal-tema.css">\n  <link rel="stylesheet" href="styles/malta.css">\n  <meta name="robots" content="noindex">\n  <script src="src/malta-avvio.js"></script>', 'index.html');
 await scrivi('index.html', html);
 
 const manifest = await json(join(USCITA, 'manifest.webmanifest'));
-Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#CF142B', background_color: '#FFFFFF' });
+Object.assign(manifest, { name: 'FantaTitano Malta', short_name: 'FantaTitano', description: DESC, lang: 'en', theme_color: '#0B1E3B', background_color: '#FFFFFF' });
 await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });

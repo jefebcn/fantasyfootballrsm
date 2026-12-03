@@ -28,6 +28,9 @@ const CLUB = new Map(STAGIONE.clubs.map((c) => [c.id, c]));
 const clubDi = (pid) => GIOCATORI.get(pid)?.clubId || pid.replace(/_\d+$/, '');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/** Alex 03/12: una riga piccola in fondo a ogni contenuto, per pararsi. */
+const NOTA = 'Contenuto a fini statistici e informativi · dati dai referti ufficiali';
+
 /**
  * I gol di un referto in ordine di minuto. Il referto li elenca dal piu'
  * recente; l'autogol vale per l'altra squadra; l'assist e' l'evento «assist»
@@ -276,7 +279,7 @@ export function htmlStoria(storia, modello = modelloPer(storia), radice = '../..
   const risultato = `<div class="ris">${tondo(storia.casa)}<b>${gc}<i>–</i>${go}</b>${tondo(storia.ospite)}</div>`;
   const chips = fatti.map((x) => `<div class="fatto"><b>${esc(x.valore)}</b><span>${esc(x.testo)}</span></div>`).join('');
   const testa = `<div class="testa"><img src="${radice}/media/logo-mask.png" alt=""><span>Fantatitano</span><em>${storia.g}ª giornata</em></div>`;
-  const piede = `<div class="piede">Il fantacalcio del campionato del Titano · <b>link in bio</b></div>`;
+  const piede = `<div class="piede">Il fantacalcio del campionato del Titano · <b>link in bio</b><small>${NOTA}</small></div>`;
   const giocatore = (cls) => `<canvas class="gioc ${cls}" data-src="${radice}/social/gol/giocatori/${posaPer(storia)}.png" data-colore="${storia.squadra.color}"></canvas>`;
   const ruolo = storia.ruolo ? ` · ${{ P: 'portiere', D: 'difensore', C: 'centrocampista', A: 'attaccante' }[storia.ruolo]}` : '';
   let corpo, figura = '';
@@ -354,7 +357,7 @@ body{font-family:Lato,sans-serif;color:#fff;background:#04173B;position:relative
 .colore{margin-top:600px;padding:34px 40px 44px;border-radius:50px;background:var(--c);color:var(--t);text-align:center;box-shadow:14px 14px 0 #D9F51F}
 .colore h1{font:400 170px/.9 Anton}.colore h2{font:400 84px/1 Anton;text-transform:uppercase}
 .min2{display:inline-block;margin-top:20px;padding:10px 30px;border-radius:999px;background:#04173B;color:#D9F51F;font:400 56px/1 Anton}
-.piede{text-align:center;font:700 30px Lato;opacity:.9;text-shadow:0 2px 10px rgba(0,0,0,.6)}.piede b{color:#D9F51F}
+.piede{text-align:center;font:700 30px Lato;opacity:.9;text-shadow:0 2px 10px rgba(0,0,0,.6)}.piede b{color:#D9F51F}.piede small{display:block;margin-top:10px;font:400 22px Lato;opacity:.75}
 </style></head><body><img class="sfondo" src="${radice}/social/gol/sfondi/${sfondo}.jpg" alt="">${tinta}<div class="velo"></div>${figura}
 <div class="wrap">${testa}${corpo}${piede}</div>${RIDIPINGI}</body></html>`;
 }
@@ -419,6 +422,7 @@ h2{font:400 ${grande}px/.95 Anton;color:#D9F51F;margin-top:4px}
 .stemma.pic{width:44px;height:48px;object-fit:contain;vertical-align:middle;margin:0 12px}
 .pill{align-self:center;margin-top:16px;background:#4B06FC;border-radius:999px;padding:16px 40px;font:400 44px/1 Anton;text-transform:uppercase}
 .piede{display:flex;justify-content:space-between;margin-top:22px;font:700 26px Lato;color:#9692AA}
+.nota{margin-top:10px;font:400 22px Lato;color:#6F6B85}
 </style></head><body><img class="foto" src="${esc(src)}" alt=""><div class="velo"></div>
 <div class="testa"><img src="${radice}/media/logo-mask.png" alt=""><span>FANTA<i>TITANO</i></span></div>
 <div class="giu"><div class="eti">${storia.g}ª giornata · ${storia.minuto}'</div>
@@ -428,7 +432,7 @@ h2{font:400 ${grande}px/.95 Anton;color:#D9F51F;margin-top:4px}
 <div class="riga"><span>${chi}</span><b>${storia.minuto}'</b></div>
 ${righe.map((x) => `<div class="riga"><span>${esc(maiusc(x.testo))}</span><b>${esc(x.valore)}</b></div>`).join('\n')}
 ${fanta ? `<div class="pill">In rosa in ${esc(fanta.valore)} squadre Fantatitano</div>` : ''}
-<div class="piede"><span>Foto ${esc(foto.credito)}</span><span>Link in bio</span></div></div>
+<div class="piede"><span>Foto ${esc(foto.credito)}</span><span>Link in bio</span></div><div class="nota">${NOTA}</div></div>
 <script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }

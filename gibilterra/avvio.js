@@ -55,7 +55,7 @@
     'Codice invito': 'Invite code', 'Rose': 'Squads', 'Togli admin': 'Remove admin', 'Fai admin': 'Make admin',
     'Genera le rose': 'Generate squads', 'Rigenera le rose': 'Regenerate squads', 'Modifica rose': 'Edit squads',
     'tocca un giocatore per rimuoverlo': 'tap a player to remove them', 'Elimina la lega': 'Delete the league',
-    "solo chi l'ha creata": 'only its creator', 'tu': 'you',
+    "solo chi l'ha creata": 'only its creator', 'solo gli admin': 'admins only', 'tu': 'you',
     "Il draft assegna 25 giocatori a testa (3P 8D 8C 6A) per quotazione, entro 500 crediti. Poi correggi ogni rosa a mano, o inseriscila tutta a mano dopo l'asta.":
       'The draft gives everyone 25 players (3 GK, 8 DEF, 8 MID, 6 FWD) by price, within 500 credits. Then fix each squad by hand, or enter it all by hand after the auction.',
     'Le formazioni di tutti': "Everyone's line-ups",
@@ -72,7 +72,7 @@
     'Codice invito': 'Código de invitación', 'Rose': 'Plantillas', 'Togli admin': 'Quitar admin', 'Fai admin': 'Hacer admin',
     'Genera le rose': 'Generar plantillas', 'Rigenera le rose': 'Regenerar plantillas', 'Modifica rose': 'Editar plantillas',
     'tocca un giocatore per rimuoverlo': 'toca un jugador para quitarlo', 'Elimina la lega': 'Eliminar la liga',
-    "solo chi l'ha creata": 'solo quien la creó', 'tu': 'tú',
+    "solo chi l'ha creata": 'solo quien la creó', 'solo gli admin': 'solo los admin', 'tu': 'tú',
     "Il draft assegna 25 giocatori a testa (3P 8D 8C 6A) per quotazione, entro 500 crediti. Poi correggi ogni rosa a mano, o inseriscila tutta a mano dopo l'asta.":
       'El draft da 25 jugadores a cada uno (3 POR, 8 DEF, 8 MED, 6 DEL) por precio, con 500 créditos. Luego corrige cada plantilla a mano, o métela entera a mano después de la subasta.',
     'Le formazioni di tutti': 'Las alineaciones de todos',

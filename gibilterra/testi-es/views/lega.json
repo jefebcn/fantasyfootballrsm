@@ -37,7 +37,7 @@
   ["/25 · crediti ${m.credits}</span>", "/25 · créditos ${m.credits}</span>"],
   [" · pagato ${r.pricePaid}</span>", " · pagado ${r.pricePaid}</span>"],
   ["<b>Aggiungi giocatore</b>", "<b>Añadir jugador</b>"],
-  ["sec('Elimina la lega', 'solo chi l\\'ha creata')", "sec('Eliminar la liga', 'solo su creador')"],
+  ["sec('Elimina la lega', S.legaPubblica() ? 'solo chi l\\'ha creata' : 'solo gli admin')", "sec('Eliminar la liga', S.legaPubblica() ? 'solo su creador' : 'solo los admin')"],
   ["<p class=\"small\">Eliminare <b>${esc(L.name)}</b> cancella per sempre squadre, rose, formazioni e contestazioni di tutti. Non si torna indietro.</p>", "<p class=\"small\">Eliminar <b>${esc(L.name)}</b> borra de forma permanente los equipos, plantillas, alineaciones y reclamaciones de todos. No se puede deshacer.</p>"],
   ["id=\"elimina\">Elimina la lega</button>", "id=\"elimina\">Eliminar la liga</button>"],
   ["<h3>Chat del gruppo</h3><p class=\"small muted\">Incolla il link d'invito del gruppo WhatsApp (in WhatsApp: info del gruppo › Invita tramite link) o di Telegram. Lo vede solo chi è nella lega. Lascia vuoto per toglierlo.</p>", "<h3>Chat del grupo</h3><p class=\"small muted\">Pega el enlace de invitación de tu grupo de WhatsApp (en WhatsApp: info del grupo › Invitar mediante enlace) o de Telegram. Solo los miembros de la liga pueden verlo. Déjalo vacío para quitarlo.</p>"],

@@ -9,8 +9,8 @@
  *   node scripts/storie-futsal.mjs --prima vecchio.js --uscita /tmp/s --prova
  *   node scripts/storie-futsal.mjs --anteprima 11     tutte le storie della 11ª, senza pubblicare
  *
- * La lancia scripts/importa-in-giro.sh subito dopo un push riuscito, cosi'
- * la storia esce solo quando i dati sono gia' nell'app.
+ * Alex 03/12: l'import NON la lancia piu' (storie automatiche del futsal
+ * tolte). Resta per le anteprime a mano.
  *
  * STORIE_FUTSAL (variabile del repository): 'off' spegne tutto, 'prova' le
  * fotografa senza pubblicarle; vuota o 'on' pubblica. Il doppione lo ferma la

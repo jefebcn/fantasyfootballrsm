@@ -267,6 +267,11 @@ export const HOME = {
   "Provvisoria: {f} partite finite su {g}. Può cambiare fino all'ultima.": 'Provisional: {f} partidos terminados de {g}. Puede cambiar hasta el último.',
   '3-4-3 · totale {v}': '3-4-3 · total {v}',
   'I migliori fantavoti della giornata per ruolo, fra le partite finite. A pari voto conta chi ha segnato di più, poi chi ha giocato di più.': 'Los mejores fantavotos de la fecha por posición, entre los partidos terminados. Con el mismo voto cuenta quien marcó más y luego quien jugó más.',
+  "Come si sceglie l'MVP": 'Cómo se elige el MVP',
+  "In ogni partita finita l'MVP è chi ha il fantavoto più alto fra chi ha giocato: uno per partita.": 'En cada partido terminado el MVP es quien tiene el fantavoto más alto entre los que jugaron: uno por partido.',
+  'A pari fantavoto vince chi ha segnato più gol, poi chi ha giocato più minuti.': 'Con el mismo fantavoto gana quien marcó más goles y luego quien jugó más minutos.',
+  "Nel campo qui sopra gli MVP hanno l'aura dorata. Non tutti ci entrano: la squadra prende i voti più alti della giornata per ruolo, e l'MVP di una partita con voti bassi può restarne fuori.": 'En el campo de arriba los MVP tienen el aura dorada. No todos entran: el equipo toma los votos más altos de la fecha por posición, y el MVP de un partido con votos bajos puede quedar fuera.',
+  "L'aura resta sul loro personaggio in tutta l'app fino all'inizio della giornata dopo.": 'El aura se queda en su personaje en toda la app hasta que empieza la fecha siguiente.',
   // pronostici: la serie e la classifica live
   'Giornata {n} in corso: la classifica si aggiorna a ogni risultato.': 'Fecha {n} en curso: la clasificación se actualiza con cada resultado.',
   'La tua serie: {f} {n} di fila': 'Tu racha: {f} {n} seguidas',

@@ -355,7 +355,7 @@ export const formazione = {
     const fuori = (r) => M.tribuna(d, rosterIds).filter((x) => !r || ruoloDi(x) === r).sort(r ? perFm : perRuolo);
 
     const apri = (html) => {
-      ctx.sheet(html);
+      ctx.sheet(html, { chiudi: true });
       document.getElementById('sheet').onclick = (ev) => { const tasto = ev.target.closest('[data-m]'); if (tasto && !tasto.disabled) esegui(tasto.dataset); };
     };
     /** Il titolare nel posto `i` del ruolo `r`: fascia, e chi entra al posto suo. */

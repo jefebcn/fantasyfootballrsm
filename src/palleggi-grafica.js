@@ -52,7 +52,7 @@ function caricaFoto(i) {
   return f && f.complete && f.naturalWidth ? f : null;
 }
 /** Il panorama del mondo i e quello dopo, così al cambio è già pronto. */
-export function caricaMondi(i = 0) { caricaFoto(i % MONDI.length); caricaFoto((i + 1) % MONDI.length); }
+export function caricaMondi(i = 0) { caricaFoto(i % MONDI.length); caricaFoto((i + 1) % MONDI.length); pacco(false); pacco(true); }
 
 const fondi = new Map();   // chiave → canvas
 
@@ -139,8 +139,20 @@ function linea(cx, w, y) {
   cx.restore();
 }
 
-/** Il regalo in cielo: pacco rosso col nastro d'oro, che dondola e luccica. */
-function regaloInCielo(cx, x, y, r, now, calamita = 0) {
+/**
+ * I pacchi del regalo in cielo, cartoon (Figma, 03/12): rosso, o d'oro con
+ * l'abilità «Regali d'oro». Finché non sono caricati si disegna il pacco col codice.
+ */
+const pacchi = {};
+function pacco(oro) {
+  const nome = oro ? 'regalo-oro' : 'regalo';
+  if (!pacchi[nome] && typeof Image === 'function') { pacchi[nome] = new Image(); pacchi[nome].src = `./media/natale/palleggi/${nome}.webp`; }
+  const i = pacchi[nome];
+  return i && i.complete && i.naturalWidth ? i : null;
+}
+
+/** Il regalo in cielo: il pacco che dondola e luccica. */
+function regaloInCielo(cx, x, y, r, now, calamita = 0, oro = false) {
   const d = Math.sin(now / 300) * r * 0.12;
   if (calamita) {   // fin dove il pallone lo prende
     cx.save(); cx.setLineDash([4, 5]); cx.lineDashOffset = -now / 60; cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(232,185,49,.55)';
@@ -151,7 +163,14 @@ function regaloInCielo(cx, x, y, r, now, calamita = 0) {
   cx.globalAlpha = 0.28 + 0.18 * Math.sin(now / 200); cx.fillStyle = ORO;
   cx.beginPath(); cx.arc(0, 0, r * 1.5, 0, Math.PI * 2); cx.fill();
   cx.globalAlpha = 1;
-  cx.fillStyle = ROSSO; cx.fillRect(-lato / 2, -lato / 2 + r * 0.25, lato, lato * 0.8);
+  const img = pacco(oro);
+  if (img) {
+    const alto = r * 2.5, largo = alto * (img.naturalWidth / img.naturalHeight);
+    cx.drawImage(img, -largo / 2, -alto / 2, largo, alto);
+    cx.restore();
+    return;
+  }
+  cx.fillStyle = oro ? ORO : ROSSO; cx.fillRect(-lato / 2, -lato / 2 + r * 0.25, lato, lato * 0.8);
   cx.fillRect(-lato * 0.56, -lato / 2, lato * 1.12, r * 0.4);
   cx.fillStyle = ORO; cx.fillRect(-r * 0.15, -lato / 2, r * 0.3, lato * 0.95);
   cx.beginPath(); cx.ellipse(-r * 0.32, -lato / 2 - r * 0.12, r * 0.32, r * 0.2, -0.5, 0, Math.PI * 2); cx.ellipse(r * 0.32, -lato / 2 - r * 0.12, r * 0.32, r * 0.2, 0.5, 0, Math.PI * 2); cx.fill();
@@ -244,7 +263,7 @@ export function disegna(cv, now, pt, contoMs) {
   scena(cx, w, h, terra, now);   // slitta e scenette: dietro a regalo e pallone
   if (inCampo) {
     linea(cx, w, sy(P.tetto(vista)));
-    regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now, vista.ab.calamita ? P.raggioRegalo(vista) * k : 0);
+    regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now, vista.ab.calamita ? P.raggioRegalo(vista) * k : 0, vista.ab.oro > 0);
     if (vista.ax) ventoSegno(cx, w, h, vista.ax, now);
   }
 

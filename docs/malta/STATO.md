@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-03 · tema: mail ai club per le foto, risposta di Malta Sport (articolo e chiamata), press kit con i personaggi
+Aggiornato: 2026-12-03 sera · temi: risposta a Malta Sport (articolo e chiamata), press kit con i personaggi, colori nuovi (blu notte), struttura del campionato
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -15,6 +15,8 @@ Aggiornato: 2026-12-03 · tema: mail ai club per le foto, risposta di Malta Spor
 - Rosso che scende nel bianco **sfumato**, senza stacco (Alex). Coppa: **FantaMalta Cup** (nessun gioco con questo nome trovato in rete). Classifica generale come a San Marino.
 - App sugli store: Apple chiede di non fare app separate per luoghi o squadre diverse (regola 4.3, rischio rifiuto). Proposta: la stessa app Fantatitano con scelta del campionato e scheda in inglese «FantaTitano Malta»; il dominio nuovo non cambierebbe nulla. Decisione di Alex da prendere.
 - Errori di battitura: il DNS non ha `*.fantatitano.site`, quindi un sottodominio sbagliato dà «sito non trovato», non apre Fantatitano.
+- **Colori (3/12, proposta A)**: blu notte #0B1E3B in alto (intestazione, home, barra di stato, manifest), rosso della bandiera su tasti e dettagli; croce di «Malta Rating» rossa (#EF2B43); bordo rosso a «Set your line-up». Tutto in `malta/tema.css` e `scripts/costruisci-malta.mjs`. Scartate: rosso e oro, blu mare.
+- **Campionato: restano le 12 squadre della Premier League** (Alex, 3/12). Sotto ci sono Challenge League (16), National League 1 (11) e 2 (14); Gozo ha un campionato suo (12). Nessuna funzione nuova per ora (Alex: «al momento è difficile aggiungerle»).
 - Immagine della home: `malta/media/sfondo-valletta.jpg` (La Valletta dal mare, stesso stile del Titano, 1200×509). Manca la versione notte.
 
 ## Regole per non toccare San Marino

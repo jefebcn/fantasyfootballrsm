@@ -1,11 +1,13 @@
-/* Vestito maltese (solo prova): rosso e bianco della bandiera, argento della croce */
+/* Vestito maltese: blu notte in alto, rosso e bianco della bandiera sui tasti, argento della croce */
 :root, :root[data-theme] {
   --c-titano-100:#FDECEE; --c-titano-200:#F8C9CF; --c-titano-300:#F0919C; --c-titano-400:#E5485A;
   --c-titano-500:#CF142B; --c-titano-600:#A90F22; --c-titano-700:#7E0B19; --c-titano-800:#4A0610; --c-titano-900:#2A030A;
   --c-lime:#FFFFFF; --c-lime-600:#ECECEC; --c-viola:#CF142B; --c-viola-700:#A90F22;
   --primary:#CF142B; --primary-hover:#A90F22; --primary-soft:#FDECEE; --primary-ink:#B0101F; --on-primary:#FFFFFF;
-  --grad-header: linear-gradient(180deg, #E5485A 0%, #CF142B 100%);
-  --grad-hero: linear-gradient(180deg, #CF142B 0%, #A90F22 58%, #4A0610 100%);
+  /* blu notte in alto, rosso sui tasti e nei dettagli (Alex, 3/12: proposta A) */
+  --bg:#EEF1F6; --surface-2:#F6F8FB; --border:#DCE2EC; --accent:#CF142B;
+  --grad-header: linear-gradient(180deg, #16325E 0%, #0B1E3B 100%);
+  --grad-hero: linear-gradient(180deg, #16325E 0%, #0B1E3B 100%);
   --stato-congelato:#A90F22;
 }
 .logo { -webkit-mask: var(--croce) center/contain no-repeat !important; mask: var(--croce) center/contain no-repeat !important; }
@@ -17,9 +19,11 @@
 .mt-marchio .mt-nome b { color:#EF2B43; font-weight:400; }
 .mt-marchio .mt-motto { white-space:nowrap; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.3em; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.92; }
 .sport-sw { display:none !important; }
-.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#8E0E1E 0,#8E0E1E calc(var(--cielo) + var(--fh) - 10px),#C21329 calc(100% - 170px),#CF142B calc(100% - 120px),color-mix(in srgb,#CF142B 72%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#CF142B 30%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
-.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#B5162B 0,#C98A8E calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
-.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(142,14,30,0) 0%,rgba(142,14,30,0) 58%,rgba(142,14,30,.55) 82%,#8E0E1E 100%) !important; }
+.a-hero.foto, .a-hero.foto.notte { padding-bottom:56px !important; background:linear-gradient(180deg,#0B1E3B 0,#0B1E3B calc(var(--cielo) + var(--fh) - 10px),#10284D calc(100% - 170px),#16325E calc(100% - 120px),color-mix(in srgb,#16325E 60%,var(--bg)) calc(100% - 72px),color-mix(in srgb,#16325E 22%,var(--bg)) calc(100% - 30px),var(--bg) 100%) !important; }
+.a-hero.foto .sfondo, .a-hero.foto.notte .sfondo { background:linear-gradient(180deg,#0B1E3B 0,#41608F calc(var(--cielo) * .55),#9DB7D6 var(--cielo)) !important; }
+.a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(11,30,59,0) 0%,rgba(11,30,59,0) 58%,rgba(11,30,59,.55) 82%,#0B1E3B 100%) !important; }
+/* «Set your line-up» e' bianco su carta bianca: bordo rosso perche' si stacchi (Alex, 3/12) */
+.home .a-btn.tito { border:2px solid #CF142B; }
 .a-hero.foto .sfondo img { filter:none !important; }
 
 /* l'avviso dell'anteprima (malta/avvio.js) */

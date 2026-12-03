@@ -75,9 +75,11 @@ export const PARTITE = [
   [10, "lafiorita", "trepenne", "_Nubug-ajPk", "2026-11-30"],
   [10, "libertas", "domagnano", "O632KfADVEI", "2026-11-30"],
   [10, "virtus", "cailungo", "bu_DownqTLo", "2026-11-30"],
+  [11, "cailungo", "cosmos", "HDGlncm26tI", "2026-12-03"],
   [11, "domagnano", "academy", "CNh4YniFjsA", "2026-12-03"],
   [11, "faetano", "folgore", "_IKwsLiwD5o", "2026-12-03"],
   [11, "murata", "fiorentino", "ktrMf5mFZW0", "2026-12-03"],
+  [11, "pennarossa", "lafiorita", "QOdC1hXAX1I", "2026-12-03"],
   [11, "sangiovanni", "juvenes", "KRDzie1ZzJw", "2026-12-03"],
 ];
 export const VIDEO_CANALE = [

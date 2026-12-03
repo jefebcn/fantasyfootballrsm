@@ -285,7 +285,7 @@ export const ACCESSO = {
   'Esci dalla lega': 'Salir de la liga',
   'Tocca una lega per entrarci. Il tasto a destra {azione}.':
     'Toca una liga para entrar. El botón de la derecha {azione}.',
-  'elimina quelle che hai creato tu ed esce dalle altre': 'elimina las que creaste tú y te saca de las demás',
+  'elimina quelle di cui sei admin ed esce dalle altre': 'elimina las que administras y te saca de las demás',
   'ti fa uscire dalla lega': 'te saca de la liga',
   'Crea una lega pubblica': 'Crear una liga pública',
   'Aperta a tutti, senza codice: ognuno si fa la sua rosa e vince chi fa più punti':

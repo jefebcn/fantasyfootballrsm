@@ -37,7 +37,7 @@
   ["/25 · crediti ${m.credits}</span>", "/25 · credits ${m.credits}</span>"],
   [" · pagato ${r.pricePaid}</span>", " · paid ${r.pricePaid}</span>"],
   ["<b>Aggiungi giocatore</b>", "<b>Add player</b>"],
-  ["sec('Elimina la lega', 'solo chi l\\'ha creata')", "sec('Delete the league', 'only its creator')"],
+  ["sec('Elimina la lega', S.legaPubblica() ? 'solo chi l\\'ha creata' : 'solo gli admin')", "sec('Delete the league', S.legaPubblica() ? 'only its creator' : 'admins only')"],
   ["<p class=\"small\">Eliminare <b>${esc(L.name)}</b> cancella per sempre squadre, rose, formazioni e contestazioni di tutti. Non si torna indietro.</p>", "<p class=\"small\">Deleting <b>${esc(L.name)}</b> permanently removes everyone’s teams, squads, line-ups and disputes. This cannot be undone.</p>"],
   ["id=\"elimina\">Elimina la lega</button>", "id=\"elimina\">Delete the league</button>"],
   ["<h3>Chat del gruppo</h3><p class=\"small muted\">Incolla il link d'invito del gruppo WhatsApp (in WhatsApp: info del gruppo › Invita tramite link) o di Telegram. Lo vede solo chi è nella lega. Lascia vuoto per toglierlo.</p>", "<h3>Group chat</h3><p class=\"small muted\">Paste the invite link of your WhatsApp group (in WhatsApp: group info › Invite via link) or Telegram group. Only league members can see it. Leave empty to remove it.</p>"],

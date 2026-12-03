@@ -154,13 +154,13 @@ function schede(v) {
 function righeMie(lista, cur, titolo) {
   if (!lista.length) return '';
   return `<div class="vlist"><div class="vhead">${titolo} <span>${lista.length}</span></div>${lista.map((l) => {
-    const mia = S.laHoCreataIo(l);
+    const mia = S.possoEliminare(l);
     return `<div class="lgrow">
       <button class="vr" data-league="${l.id}">${crest({ color: l.id === cur ? 'var(--primary)' : 'var(--c-pietra-400)', initials: (l.short_name || l.name).slice(0, 2).toUpperCase() }, 'sm')}<span class="nm"><b>${esc(l.name)}</b><span>${t('{ruolo} · {stato} · codice {codice}', { ruolo: l.myRole === 'admin' ? t('admin') : t('fantallenatore'), stato: l.started ? t('in corso') : t('in attesa delle rose'), codice: esc(l.invite_code) })}</span></span><span class="ev"></span><span class="fv" style="font-size:12px">${l.id === cur ? icon('check', 'ic sm') : ''}</span></button>
       <button class="lgvia" data-via="${mia ? 'elimina' : 'esci'}:${l.id}" aria-label="${mia ? t('Elimina {lega}', { lega: esc(l.name) }) : t('Esci da {lega}', { lega: esc(l.name) })}" title="${mia ? t('Elimina la lega') : t('Esci dalla lega')}">${icon(mia ? 'trash' : 'exit', 'ic sm')}</button>
     </div>`;
   }).join('')}</div>
-  <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una lega per entrarci. Il tasto a destra {azione}.', { azione: lista.some((l) => S.laHoCreataIo(l)) ? t('elimina quelle che hai creato tu ed esce dalle altre') : t('ti fa uscire dalla lega') })}</p>`;
+  <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una lega per entrarci. Il tasto a destra {azione}.', { azione: lista.some((l) => S.possoEliminare(l)) ? t('elimina quelle di cui sei admin ed esce dalle altre') : t('ti fa uscire dalla lega') })}</p>`;
 }
 const cartaPubblica = () => (S.isAdmin() ? `<button class="startcard larga${form === 'pubblica' ? ' on' : ''}" data-form="pubblica">${pic('trofei', 'lega')}<b>${t('Crea una lega pubblica')}</b><span>${t('Aperta a tutti, senza codice: ognuno si fa la sua rosa e vince chi fa più punti')}</span></button>` : '');
 /** Private: le leghe fra amici, e i riquadri per crearne una o entrare col codice. */

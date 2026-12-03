@@ -307,7 +307,7 @@ export async function reclutatiDi(userIds) {
 
 // ---------------------------------------------------------------- leghe
 export async function myLeagues(userId) {
-  const rows = must(await sb.from('league_members').select('role, league:leagues!league_members_league_id_fkey(id, name, short_name, invite_code, started, rules, created_at, created_by)').eq('user_id', userId));
+  const rows = must(await sb.from('league_members').select('role, league:leagues!league_members_league_id_fkey(id, name, short_name, invite_code, started, rules, created_at, created_by, pubblica)').eq('user_id', userId));
   return rows.filter((r) => r.league).map((r) => ({ ...r.league, myRole: r.role }));
 }
 export async function createLeague(name, shortName, teamName, color, initials) { return must(await sb.rpc('create_league', { p_name: name, p_short: shortName, p_team: teamName, p_color: color, p_initials: initials })); }

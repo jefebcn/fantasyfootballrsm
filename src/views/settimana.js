@@ -30,6 +30,22 @@ function mvpDiOgniPartita(n) {
   return righe ? `<div class="a-sec"><b>${t('MVP di ogni partita')}</b><span>${t('il fantavoto più alto')}</span></div><div class="a-card sds-lista">${righe}</div>` : '';
 }
 
+/**
+ * Come si sceglie l'MVP, in fondo alla pagina (Alex, 03/12: «spiega come viene
+ * selezionato l'MVP»). Le regole sono quelle di mvpPartite e migliore in
+ * src/state.js: se cambiano li', va cambiato anche questo testo.
+ */
+function comeSiSceglieMvp() {
+  const righe = [
+    t("In ogni partita finita l'MVP è chi ha il fantavoto più alto fra chi ha giocato: uno per partita."),
+    t('A pari fantavoto vince chi ha segnato più gol, poi chi ha giocato più minuti.'),
+    t("Nel campo qui sopra gli MVP hanno l'aura dorata. Non tutti ci entrano: la squadra prende i voti più alti della giornata per ruolo, e l'MVP di una partita con voti bassi può restarne fuori."),
+    t("L'aura resta sul loro personaggio in tutta l'app fino all'inizio della giornata dopo."),
+  ];
+  return `<div class="a-sec"><b>${t("Come si sceglie l'MVP")}</b></div>
+    <div class="a-card sds-come"><ul>${righe.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`;
+}
+
 export const settimana = {
   title: 'Squadra della settimana',
   sub: ({ params }) => t('Giornata {n}', { n: params.n || S.currentMatchday() }),
@@ -55,6 +71,7 @@ export const settimana = {
       <div class="field fd-campo sds-campo"><span class="sds-cc"></span><span class="sds-area"></span><span class="sds-area-p"></span><span class="sds-lunetta"></span>${campo(sds)}</div>
       ${mvpDiOgniPartita(n)}
       <p class="small muted" style="margin:12px 2px">${t('I migliori fantavoti della giornata per ruolo, fra le partite finite. A pari voto conta chi ha segnato di più, poi chi ha giocato di più.')}</p>
+      ${comeSiSceglieMvp()}
     </main>`;
   },
   mount(root, ctx) {

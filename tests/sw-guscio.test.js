@@ -36,3 +36,13 @@ test('se l\'app non parte c\'e\' la riparazione', () => {
   assert.match(html, /__fcsPartita/);
   assert.match(readFileSync(join(radice, 'src/app.js'), 'utf8'), /window\.__fcsPartita = true/);
 });
+
+test('le impronte del guscio le scrive la costruzione, nel repository restano vuote', () => {
+  // scripts/costruisci.mjs cerca questa riga esatta e ci mette le impronte dei
+  // file pubblicati: se cambia, la costruzione si ferma (meglio che un telefono
+  // che riscarica sempre tutto senza che nessuno se ne accorga).
+  assert.match(sw, /^const IMPRONTE = \{\};$/m);
+  assert.match(readFileSync(join(radice, 'scripts/costruisci.mjs'), 'utf8'), /const IMPRONTE = \{\};/);
+  // si copia da una versione vecchia solo se l'impronta e' la stessa
+  assert.match(sw, /headers\.get\(ETICHETTA\) === imp/);
+});

@@ -1,5 +1,5 @@
 /* Service worker — shell in cache, aggiornamento in background. */
-const VERSION = 'fcs-v4.2.478';
+const VERSION = 'fcs-v4.2.479';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './styles/app.css', './styles/futsal-tema.css', './styles/logo.css', './styles/font.css', './design/tokens/tokens.css',
   // I caratteri stanno in casa: nella cache ci vanno, se no senza rete si vede
@@ -40,12 +40,53 @@ const SHELL = [
  * versione del service worker finiva per riempirsi dei file VECCHI: il numero
  * di versione cambiava ma l'app restava quella di prima.
  */
+/**
+ * SOLO I FILE CAMBIATI (Alex, 03/12: «l'app lagga, la home non carica bene»).
+ * La versione cambia anche piu' volte al giorno (un import, una correzione), e
+ * a ogni versione il telefono riscaricava tutti i 3 MB del guscio proprio
+ * mentre la home chiedeva i dati. Adesso ogni file ha un'impronta del suo
+ * contenuto, scritta qui sotto da scripts/costruisci.mjs al momento della
+ * pubblicazione (nel repository l'elenco e' vuoto, e senza impronte si
+ * riscarica tutto come prima). Se la versione vecchia ha lo stesso file con la
+ * stessa impronta lo si copia da li'; si scarica solo quello che e' cambiato.
+ * L'impronta si ricalcola sul file scaricato: se non torna (una copia vecchia
+ * per strada) il file entra lo stesso ma senza etichetta, e la volta dopo si
+ * riscarica. Cosi' la regola di prima resta vera: il guscio di una versione e'
+ * tutto di quella versione.
+ */
+const IMPRONTE = {};
+const ETICHETTA = 'x-fcs-impronta';
+async function impronta(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  return Array.from(h.slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function daVersioniVecchie(u, imp) {
+  for (const k of await caches.keys()) {
+    if (k === VERSION || !/^fcs-v[\d.]+$/.test(k)) continue;
+    const r = await (await caches.open(k)).match(u);
+    if (r && r.headers.get(ETICHETTA) === imp) return r;
+  }
+  return null;
+}
+async function prendi(c, u) {
+  const imp = IMPRONTE[u];
+  if (imp) {
+    const vecchio = await daVersioniVecchie(u, imp);
+    if (vecchio) return c.put(u, vecchio);
+  }
+  const r = await fetch(new Request(u, { cache: 'reload' }));
+  if (!r.ok) return null;
+  if (!imp) return c.put(u, r);
+  const buf = await r.arrayBuffer();
+  const h = new Headers(r.headers);
+  h.delete('content-encoding'); h.delete('content-length');   // il corpo qui e' gia' decompresso
+  if ((await impronta(buf)) === imp) h.set(ETICHETTA, imp);
+  return c.put(u, new Response(buf, { status: r.status, statusText: r.statusText, headers: h }));
+}
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(
-    SHELL.map((u) => fetch(new Request(u, { cache: 'reload' }))
-      .then((r) => (r.ok ? c.put(u, r) : null))
-      .catch(() => null)),
-  )).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION)
+    .then((c) => Promise.all(SHELL.map((u) => prendi(c, u).catch(() => null))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== VERSION + '-ext' && k !== VERSION + '-api').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -97,14 +138,17 @@ self.addEventListener('fetch', (e) => {
   // l'ultima copia. Senza questo, stale-while-revalidate servirebbe notizie vecchie.
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) {
     e.respondWith(caches.open(VERSION + '-api').then(async (c) => {
-      try { const r = await fetch(e.request); if (r.status === 200) await c.put(e.request, r.clone()).catch(() => null); return r; }
+      try { const r = await fetch(e.request); if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).catch(() => null)); return r; }
       catch { return (await c.match(e.request)) || new Response('{"notizie":[]}', { headers: { 'content-type': 'application/json' } }); }
     }));
     return;
   }
-  // font e risorse esterne: rete, con fallback cache
+  // font e risorse esterne: rete, con fallback cache.
+  // La copia in cache si scrive DOPO aver dato la risposta alla pagina
+  // (e.waitUntil): prima ogni richiesta, anche quelle a Supabase, aspettava la
+  // scrittura in cache prima di arrivare all'app (Alex, 03/12: «l'app lagga»).
   if (url.origin !== location.origin) {
-    e.respondWith(caches.open(VERSION + '-ext').then(async (c) => { try { const r = await fetch(e.request); if (r.status === 200) await c.put(e.request, r.clone()).catch(() => null); return r; } catch { return (await c.match(e.request)) || Response.error(); } }));
+    e.respondWith(caches.open(VERSION + '-ext').then(async (c) => { try { const r = await fetch(e.request); if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).catch(() => null)); return r; } catch { return (await c.match(e.request)) || Response.error(); } }));
     return;
   }
   // Guscio: dalla cache di QUESTA versione, e basta.
@@ -122,7 +166,7 @@ self.addEventListener('fetch', (e) => {
     if (cached) return cached;
     try {
       const r = await fetch(e.request);
-      if (r.status === 200) await c.put(e.request, r.clone()).catch(() => null);
+      if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).catch(() => null));
       return r;
     } catch {
       return (e.request.mode === 'navigate' && (await c.match('./index.html'))) || Response.error();

@@ -1051,9 +1051,14 @@ export async function aggiornaReferti(base, userId, gare) {
 }
 
 // ---------------------------------------------------------------- realtime
-let channel = null;
+let channel = null; let canaleDi;
 export function subscribe(leagueId, onChange) {
+  // loadAll passa di qui a ogni ricarica: se la lega e' la stessa il canale
+  // aperto va gia' bene, e chiuderlo e riaprirlo ogni volta costava una
+  // riconnessione e qualche modifica persa nel mezzo (Alex, 03/12).
+  if (channel && canaleDi === (leagueId || null)) return;
   if (channel) { sb.removeChannel(channel); channel = null; }
+  canaleDi = leagueId || null;
   channel = sb.channel('fcs');
   for (const t of ['match_overrides', 'match_events', 'match_appearances', 'matchday_status']) channel.on('postgres_changes', { event: '*', schema: 'public', table: t }, () => onChange('global'));
   if (leagueId) for (const t of ['lineups', 'rosters', 'league_members', 'contestazioni']) channel.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: `league_id=eq.${leagueId}` }, () => onChange('league'));

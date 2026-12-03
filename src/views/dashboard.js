@@ -17,6 +17,7 @@ import { chiusuraTurno, turnoAperto, turnoConcluso } from '../coppa-fanta.js';
 import { marcatori } from './live.js';
 import { etichettaLive } from '../live.js';
 import { riquadroNatale } from '../natale.js';
+let mostraInstalla = null;   // l'ascoltatore di «installable» della home, uno solo
 
 const RULES = [
   ['Art. 7.4', 'Rigore parato', 'Vale +3,0 al portiere e −3,0 al tiratore. Sul palo o fuori: −3,0 al tiratore e nessun bonus al portiere.'],
@@ -813,6 +814,9 @@ export const dashboard = {
       if (ok) ok.onclick = async () => { const p = window.__installPrompt; if (!p) return; p.prompt(); await p.userChoice; window.__installPrompt = null; slot.innerHTML = ''; };
       slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
     };
+    // uno solo in tutto: a ogni ridisegno della home se ne aggiungeva un altro (03/12)
+    document.removeEventListener('installable', mostraInstalla);
+    mostraInstalla = show;
     show(); document.addEventListener('installable', show, { once: true });
     root.querySelector('[data-shop-nascondi]')?.addEventListener('click', (e) => {
       try { const v = JSON.parse(localStorage.getItem('fcs:shop')) || {}; v.nascosto = Date.now(); localStorage.setItem('fcs:shop', JSON.stringify(v)); } catch { /* privato: sparisce fino al prossimo giro */ }

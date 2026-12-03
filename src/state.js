@@ -261,8 +261,44 @@ async function loadAll() {
     finally { lockInCorso = false; }
   }
 }
-let timer = null;
-function debounced() { clearTimeout(timer); timer = setTimeout(() => refresh(), 400); }
+/*
+ * LE MODIFICHE IN DIRETTA (Alex, 03/12: «l'app a volte lagga»). Ogni gol,
+ * presenza o correzione scritta nel database arriva a tutti i telefoni aperti.
+ * Prima, dopo 400 ms, ognuno ricaricava TUTTO (leghe, sponsor, mercato: una
+ * quindicina di richieste) e ridisegnava la pagina: di domenica, con le partite
+ * in corso, succedeva di continuo.
+ * Adesso: si aspettano 3 secondi, cosi' una raffica di modifiche fa un giro
+ * solo; con l'app in secondo piano non si scarica niente, si recupera quando
+ * torna davanti; e una modifica delle partite ('global') ricarica solo i dati
+ * delle partite. Le modifiche della lega (formazioni, rose) rifanno tutto.
+ */
+export const ATTESA_DIRETTA = 3000;
+let timer = null; let daRicaricare = null;
+function debounced(tipo) {
+  daRicaricare = daRicaricare === 'league' || tipo !== 'global' ? 'league' : 'global';
+  if (typeof document !== 'undefined' && document.hidden) return;   // la recupera visibilitychange
+  clearTimeout(timer); timer = setTimeout(scaricaModifiche, ATTESA_DIRETTA);
+}
+function scaricaModifiche() {
+  const tipo = daRicaricare; daRicaricare = null;
+  if (tipo === 'global') return aggiornaPartite();
+  if (tipo) return refresh();
+  return null;
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && daRicaricare) { clearTimeout(timer); timer = setTimeout(scaricaModifiche, 300); }
+  });
+}
+/** Solo i dati delle partite (eventi, presenze, correzioni, stato delle giornate). */
+async function aggiornaPartite() {
+  if (!ready || !user || !prof) return;
+  try { g = await remote.loadGlobal(prof.is_judge); } catch (e) {
+    if (!transitorio(e)) onError(e);
+    return;
+  }
+  notify();
+}
 /*
  * IL TELEFONO CHE SI RISVEGLIA (Alex, 29/11: «tocco la notifica, si apre
  * l'app e dà sempre errore server»). Una notifica riporta su l'app dopo ore:

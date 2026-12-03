@@ -3,7 +3,7 @@
 Aggiornato: 2026-12-03 notte · temi: nuovi mercati (Montenegro, Moldavia, Hong Kong: ricerca e mail), copertina chiara sfumata (PR #256, 4.2.468), Natale dal 3/12
 
 ## Dove siamo
-- Versione su main 4.2.464 (o più, gli import la alzano). Migrazioni fino alla 086 (Natale: Scarta i Regali apre il 3/12 alle 12, applicata).
+- Versione su main 4.2.464 (o più, gli import la alzano). Migrazioni fino alla 089 (089: `admin_natale`, quante persone giocano ai giochi di Natale, nel pannello admin → Attività, solo proprietario).
 - FSGC: nell'app e nei social niente nomi della federazione (PR #251): «Coppa FantaFutsal», «campionato del Titano», «referti ufficiali», titoli dei video senza il nome della competizione (`senzaCompetizione` in `src/video.js`).
 - Mail con PDF di presentazione spedita all'Associazione Sammarinese Calciatori (3 destinatari); risposta a Nardoni preparata come bozza Gmail, la spedisce Alex.
 - Personaggi attivi: 16 (ultimi Di Palma `faetano_8` e Azzurro `fiorentino_14`, FT-B6BZ, 03/12; il file di Azzurro va nel bucket dopo «ok carica»). Nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli.

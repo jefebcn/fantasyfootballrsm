@@ -661,6 +661,14 @@ export function createClient(_url, _key, opts) {
             solo_sito: v.filter((x) => !x.app_ios_at && !x.app_android_at).length,
             iscritti_da: { sette: { sito: v.length }, trenta: { sito: v.length }, tutti: { sito: v.length } } }, error: null };
         }
+        if (name === 'admin_natale') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const oggi = new Date().toISOString().slice(0, 10);
+          return { data: { iscritti: T('profiles').length, persone: 4, oggi: 3,
+            sfide: [{ sfida: 1, nome: 'Scarta i Regali', apre_at: '2026-12-03T11:00:00Z', chiude_at: '2099-12-07T19:05:00Z', persone: 4, oggi: 3, pacchi: 11, scelte: 8 },
+              { sfida: 4, nome: 'Palleggi con Tito', apre_at: '2099-12-20T23:00:00Z', chiude_at: '2099-12-24T20:00:00Z', persone: 0, oggi: 0, pacchi: 0, scelte: 0, partite: 0, record: null }],
+            giorni: [{ giorno: oggi, persone: 3 }] }, error: null };
+        }
         if (name === 'admin_attivita') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
           const n = Math.max(7, Math.min(Number(args.p_giorni) || 14, 60));

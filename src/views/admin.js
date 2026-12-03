@@ -407,6 +407,8 @@ function attivita(r) {
   return `<div class="adm-att">
     <div class="adm-numeri">${kpi.map(([e, v, s]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? '—'}</b><span class="sotto">${esc(s)}</span></div>`).join('')}</div>
 
+    ${natale(r.natale)}
+
     <div class="a-sec"><b>Giorno per giorno</b><span>persone diverse per cosa</span></div>
     <div class="a-card adm-gioco adm-giorni"><table>
       <thead><tr><th>Giorno</th>${COSE.map(([, e]) => `<th>${e}</th>`).join('')}</tr></thead>
@@ -435,6 +437,34 @@ function attivita(r) {
     <div class="a-card adm-graf ore">${ore.map((v, h) => `<span class="col" title="${h}:00 · ${v}"><i style="height:${Math.round((v / maxOra) * 100)}%"></i><small>${h % 6 === 0 ? `${h}` : ''}</small>${v ? `<b>${v}</b>` : ''}</span>`).join('')}</div>
     <p class="small muted" style="margin:-4px 2px 0">Calcio e futsal insieme; l'ora è quella dell'ultimo salvataggio di ogni formazione.</p>
   </div>`;
+}
+
+/**
+ * I giochi di Natale (089, Alex 03/12: «un dato della gente che gioca ai
+ * giochi di Natale»). Persone diverse per sfida, di oggi e in tutto; le
+ * partite di prova di chi amministra non contano. Solo totali, mai nomi.
+ */
+function natale(n) {
+  if (n === undefined) return '';
+  if (!n) return `<div class="a-sec"><b>Giochi di Natale</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>089</b>.</p>`;
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const ora = Date.now();
+  const stato = (x) => (Date.parse(x.apre_at) > ora ? `apre il ${dateIt(x.apre_at)}` : x.chiude_at && Date.parse(x.chiude_at) < ora ? 'chiusa' : 'aperta');
+  const dettaglio = (x) => (x.sfida === 4
+    ? `${plurale(x.partite || 0, 'partita', 'partite')}${x.record ? ` · record ${x.record}` : ''}`
+    : `${plurale(x.pacchi || 0, 'pacco aperto', 'pacchi aperti')} · ${plurale(x.scelte || 0, 'carta scelta', 'carte scelte')}`);
+  const giorni = n.giorni || [];
+  const max = Math.max(1, ...giorni.map((g) => g.persone));
+  return `<div class="a-sec"><b>Giochi di Natale</b><span>persone diverse, prove escluse</span></div>
+    <div class="adm-numeri">${[
+      ['Hanno giocato', n.persone, `${pc(n.persone || 0, n.iscritti)} degli iscritti`],
+      ['Oggi', n.oggi, 'persone diverse'],
+    ].map(([e, v, s2]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? 0}</b><span class="sotto">${esc(s2)}</span></div>`).join('')}</div>
+    ${(n.sfide || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Sfida</th><th>Persone</th><th>Oggi</th></tr></thead>
+      <tbody>${n.sfide.map((x) => `<tr><td>${esc(x.nome)}<br><small class="muted">${esc(stato(x))} · ${esc(dettaglio(x))}</small></td><td><b>${x.persone || 0}</b></td><td>${x.oggi || 0}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${giorni.length ? `<div class="a-card adm-barre">${giorni.map((g) => `<div class="riga"><span class="nm">${esc(dateIt(`${g.giorno}T12:00:00`))}</span>
+      <span class="barra"><i style="width:${Math.round((g.persone / max) * 100)}%"></i></span><b>${g.persone}</b><small></small></div>`).join('')}</div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuno ha giocato.</p>'}`;
 }
 
 /**
@@ -1219,8 +1249,8 @@ export const adminConsole = {
         if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
           caricoAttivita = true;
           try {
-            const [att, prov] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null)]);
-            cache.attivita = att && { ...att, provenienza: prov };
+            const [att, prov, nat] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null)]);
+            cache.attivita = att && { ...att, provenienza: prov, natale: nat };
           } finally { caricoAttivita = false; }
           ctx.render();
         }

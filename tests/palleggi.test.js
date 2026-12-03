@@ -170,7 +170,7 @@ test('la scena sullo sfondo: il modulo si carica e le sue immagini ci sono', asy
   const Sc = await import('../src/palleggi-scena.js');
   assert.equal(typeof Sc.scena, 'function');
   assert.equal(Sc.scenaViva(0), false, 'all\'inizio non si muove niente');
-  for (const n of ['slitta', 'ufo', 'pupazzo', 'pinguino']) {
+  for (const n of ['slitta', 'ufo', 'pupazzo', 'pinguino', 'regalo', 'regalo-oro']) {
     assert.ok(readFileSync(new URL(`../media/natale/palleggi/${n}.webp`, import.meta.url)).length > 1000, n);
   }
   // i panorami dei mondi, in HD

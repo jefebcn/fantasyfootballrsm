@@ -7,7 +7,9 @@
  * palleggi li conta il server, non il telefono. Poi natale_palleggi_chiudi
  * salva il risultato e controlla l'orologio del database.
  *
- * POST { id, tocchi: [[ms, x*10, y*10], ...] }  con il gettone di chi gioca.
+ * POST { id, tocchi: [[ms, x*10, y*10], ..., [carta], ...] }  con il gettone di
+ * chi gioca: [carta] è l'indice della carta abilità scelta entrando in un
+ * mondo nuovo (dal 03/12), che il motore controlla come i tocchi.
  * Risponde { stato: 'valida' | 'scartata', palleggi, motivo }: «palleggi» sono
  * i PUNTI (palleggi + regali × 5, dal 02/12 sera); la colonna ha tenuto il nome.
  *

@@ -86,8 +86,8 @@ const OUT = process.env.USCITA || '/tmp';
         const pt = V.statoPartita();
         if (pt.fase !== 'gioco' && pt.fase !== 'conto') return ok(pt.s ? pt.s.n : -1);
         if (pt.fase === 'gioco' && pt.s.n < quanti) {
-          const t = performance.now() - pt.start; const q = P.posizione(pt.s, t);
-          const scende = pt.s.vy - (pt.s.g * (t - pt.s.t0)) / 1000 < 0;
+          const t = performance.now() - pt.start; const v = pt.v || pt.s; const q = P.posizione(v, t);
+          const scende = P.scende(v, t);
           if (scende && q.y < 40) {
             const cv = document.getElementById('pl-campo');   // il campo si ridisegna: va ripreso ogni volta
             const r = cv.getBoundingClientRect(); const k = r.width / P.L;
@@ -156,6 +156,26 @@ const OUT = process.env.USCITA || '/tmp';
   const record = Math.max(punti1, punti2);
   vero(new RegExp(`${record}\\s*$`).test(cl2[0] || '') && /2 partite valide/.test(cl2[0] || ''), `dopo due partite (${punti1}, ${punti2}) la classifica dice: ${cl2}`);
 
+  // 2b. i mondi: a 15 palleggi il gioco si ferma, escono 3 carte, se ne sceglie una e si va avanti
+  await p.click('[data-via]');
+  const al15 = await gioca(20);
+  const scelta = await p.evaluate(async () => { const pt = (await import('/src/views/palleggi.js')).statoPartita(); return { fase: pt.fase, carte: pt.s.carte }; });
+  vero(al15 === 15 && scelta.fase === 'scelta' && scelta.carte?.length === 3, `a 15 palleggi niente carte: ${al15} ${JSON.stringify(scelta)}`);
+  vero((await p.$$('[data-carta]')).length === 3 && /Scegli un'abilità/i.test(await testo()), 'le 3 carte non si vedono');
+  await w(1000);   // in pausa il pallone sta fermo
+  vero((await p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase)) === 'scelta', 'la pausa non tiene');
+  await p.screenshot({ path: `${OUT}/palleggi-carte.png` });
+  const presa = scelta.carte[1];
+  await p.click('[data-carta="1"]');
+  await w(500);
+  await p.screenshot({ path: `${OUT}/palleggi-mondo2.png` });
+  const al20 = await gioca(20);
+  await w(1500);
+  vero(al20 === 20, `dopo la carta: ${al20} palleggi`);
+  const terza = (await db()).natale_palleggi.filter((r) => r.stato === 'valida').at(-1);
+  vero(terza?.palleggi >= 20 && terza.tocchi.some((k) => k.length === 1 && k[0] === 1), `la partita con la carta (${presa}) nel database: ${JSON.stringify([terza?.palleggi, terza?.motivo])}`);
+  const record3 = Math.max(record, terza?.palleggi || 0);
+
   // 3. tocchi inventati: scartata
   const finta = await p.evaluate(async () => {
     const r = await import('/src/backend.js');
@@ -171,7 +191,7 @@ const OUT = process.env.USCITA || '/tmp';
   });
   vero(/già chiusa/.test(doppia), `due partite insieme: ${doppia}`);
   righe = (await db()).natale_palleggi;
-  vero(righe.filter((r) => r.stato === 'valida').length === 2, `partite valide: ${righe.filter((r) => r.stato === 'valida').length}`);
+  vero(righe.filter((r) => r.stato === 'valida').length === 3, `partite valide: ${righe.filter((r) => r.stato === 'valida').length}`);
 
   // 4. chi amministra rivede la partita record
   await scrivi(`const me = s.tables.profiles.find((x) => x.display_name === 'Alex'); me.is_admin = true;
@@ -183,9 +203,9 @@ const OUT = process.env.USCITA || '/tmp';
   await p.click('[data-rivedi]'); await w(300);
   vero((await p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase)) === 'rivedi', 'Rivedi non parte');
   const fase = () => p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase);
-  for (let i = 0; i < 60 && (await fase()) === 'rivedi'; i++) await w(500);
+  for (let i = 0; i < 150 && (await fase()) === 'rivedi'; i++) await w(500);   // la partita coi mondi dura di più
   const rivista = await testo();
-  vero(new RegExp(`Alex: ${record}`, 'i').test(rivista), `la partita rivista non fa ${record}: ${rivista.slice(0, 300)}`);
+  vero(new RegExp(`Alex: ${record3}`, 'i').test(rivista), `la partita rivista non fa ${record3}: ${rivista.slice(0, 300)}`);
 
   const largo = await p.evaluate(() => document.documentElement.scrollWidth);
   vero(largo <= 375, `la pagina sborda: ${largo}px`);

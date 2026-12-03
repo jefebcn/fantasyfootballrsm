@@ -450,6 +450,18 @@ html.pl-pieno .toast{z-index:1002}
 .palleggi .pl-sopra.festa{border-color:#E8B931}
 .palleggi .pl-sopra.festa b{color:#E8B931;font-size:46px}
 .palleggi .pl-via{appearance:none;border:0;background:#FF4B2B;color:#fff;font:600 24px/1 Teko,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:11px 22px 8px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.palleggi .pl-scelta{left:8px;right:8px;padding:14px 10px;border-color:#E8B931;background:rgba(17,17,17,.88)}
+.palleggi .pl-carte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.palleggi .pl-carta{appearance:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:150px;padding:12px 6px 10px;background:linear-gradient(180deg,#2A1670,#14125A);border:2px solid #E8B931;color:#F2F0E9;cursor:pointer;touch-action:manipulation;animation:pl-carta .35s ease-out both}
+.palleggi .pl-carta:nth-child(2){animation-delay:.08s}.palleggi .pl-carta:nth-child(3){animation-delay:.16s}
+.palleggi .pl-carta:active{transform:scale(.96);background:#3A1590}
+.palleggi .pl-carta i{font-style:normal;font-size:34px;line-height:1}
+.palleggi .pl-sopra .pl-carta b{font:600 20px/1 Teko,sans-serif;color:#E8B931}
+.palleggi .pl-sopra .pl-carta span{font:500 11px/1.3 Montserrat,sans-serif;color:#F2F0E9}
+.palleggi .pl-carta em{font:700 10px/1 Montserrat,sans-serif;font-style:normal;color:#3DDC84;margin-top:auto}
+.palleggi .pl-sopra .pl-pausa{font-size:11px;color:#9A96A8}
+@keyframes pl-carta{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.palleggi .pl-carta{animation:none}}
 .palleggi .pl-cond{appearance:none;border:2px solid #F2F0E9;background:transparent;color:#F2F0E9;font:600 13px/1 Montserrat,sans-serif;padding:9px 12px;cursor:pointer}
 .palleggi .pl-nota{margin:0;font:500 13px/1.4 Montserrat,sans-serif;color:#D9D5C8}
 .palleggi .pl-rivedi{appearance:none;border:1px solid #111;background:#fff;font:600 11px/1 Montserrat,sans-serif;padding:6px 8px;cursor:pointer}

@@ -22,51 +22,81 @@ export const CAMPO = 16;
 const LUCI = [ROSSO, ORO, VERDE, AZZURRO, '#fff'];
 
 /** Gli effetti: solo grafica, il motore non li vede. */
-export const fx = { particelle: [], scritte: [], anelli: [], schiaccia: 0, scossa: { at: 0, forza: 0 }, scia: [] };
-export const effettiVivi = (now) => fx.anelli.length > 0 || fx.particelle.length > 0 || fx.scritte.length > 0 || now - fx.scossa.at < 400 || scenaViva(now);
-export function azzeraEffetti() { fx.particelle.length = 0; fx.scritte.length = 0; fx.anelli.length = 0; fx.scia.length = 0; }
+export const fx = { particelle: [], scritte: [], anelli: [], schiaccia: 0, scossa: { at: 0, forza: 0 }, scia: [], mondo: { m: 0, da: 0, at: -1e9 } };
+const DISSOLVENZA = 900;   // ms: il panorama vecchio sfuma nel nuovo
+export const effettiVivi = (now) => fx.anelli.length > 0 || fx.particelle.length > 0 || fx.scritte.length > 0 || now - fx.scossa.at < 400 || now - fx.mondo.at < DISSOLVENZA || scenaViva(now);
+export function azzeraEffetti() { fx.particelle.length = 0; fx.scritte.length = 0; fx.anelli.length = 0; fx.scia.length = 0; fx.mondo = { m: 0, da: 0, at: -1e9 }; }
 
 /* ---------------------------------------------------------------- il fondo */
 
-let titano = null;
-let fondo = null;   // { cv, chiave }
-
-function caricaTitano() {
-  if (!titano && typeof Image === 'function') { titano = new Image(); titano.src = './media/sfondo-titano-notte.jpg'; }
-  return titano && titano.complete && titano.naturalWidth ? titano : null;
+/**
+ * I mondi (Alex, 03/12): ogni P.OGNI_MONDO palleggi cambiano panorama, cielo e
+ * pavimento; dopo il quinto si ricomincia. I panorami sono in HD (1792 px,
+ * più larghi di come li disegna il telefono: mai ingranditi), generati con
+ * Figma il 03/12 e caricati uno alla volta: il prossimo mentre si gioca questo.
+ */
+export const MONDI = [
+  { nome: 'Il Titano', foto: 'titano', cielo: ['#051042', '#14125A', '#3A1590'], campo: ['#E9DFC8', CARTA], righe: 'rgba(150,120,80,.18)' },
+  { nome: 'Il Borgo', foto: 'borgo', cielo: ['#120D4D', '#1B1260', '#2B1A78'], campo: ['#D9CDB8', '#EFE6D6'], righe: 'rgba(120,100,80,.22)' },
+  { nome: 'Il bosco innevato', foto: 'bosco', cielo: ['#011C39', '#012846', '#023A5C'], campo: ['#E3EEF8', '#FFFFFF'], righe: 'rgba(80,120,160,.18)' },
+  { nome: 'L\'aurora', foto: 'aurora', cielo: ['#111733', '#1A2140', '#2A3350'], campo: ['#3A3566', '#5A5490'], righe: 'rgba(255,255,255,.12)' },
+  { nome: 'Il villaggio di Babbo Natale', foto: 'villaggio', cielo: ['#090B3A', '#110E46', '#1B1252'], campo: ['#F1E3CF', '#FBF4E8'], righe: 'rgba(170,60,50,.16)' },
+];
+/** Il mondo da disegnare dopo n palleggi. */
+export const quale = (n) => P.mondo(n) % MONDI.length;
+const foto = {};
+function caricaFoto(i) {
+  const nome = MONDI[i].foto;
+  if (!foto[nome] && typeof Image === 'function') { foto[nome] = new Image(); foto[nome].src = `./media/natale/palleggi/mondi/${nome}.webp`; }
+  const f = foto[nome];
+  return f && f.complete && f.naturalWidth ? f : null;
 }
+/** Il panorama del mondo i e quello dopo, così al cambio è già pronto. */
+export function caricaMondi(i = 0) { caricaFoto(i % MONDI.length); caricaFoto((i + 1) % MONDI.length); }
 
-/** Cielo, Titano e campo, disegnati una volta per misura del campo. */
-function fondoPronto(w, h, dpr, terra) {
-  const foto = caricaTitano();
-  const chiave = `${w}x${h}@${dpr}:${foto ? 1 : 0}`;
-  if (fondo?.chiave === chiave) return fondo.cv;
+const fondi = new Map();   // chiave → canvas
+
+/** Cielo, panorama e campo di un mondo, disegnati una volta per misura del campo. */
+function fondoPronto(w, h, dpr, terra, m = 0) {
+  const mo = MONDI[m];
+  const f = caricaFoto(m);
+  const chiave = `${m}:${w}x${h}@${dpr}:${f ? 1 : 0}`;
+  if (fondi.has(chiave)) return fondi.get(chiave);
   const cv = document.createElement('canvas');
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   const cx = cv.getContext('2d'); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.imageSmoothingQuality = 'high';
   const g = cx.createLinearGradient(0, 0, 0, terra);
-  g.addColorStop(0, '#07072A'); g.addColorStop(0.55, '#14125A'); g.addColorStop(1, '#3A1590');
+  g.addColorStop(0, mo.cielo[0]); g.addColorStop(0.55, mo.cielo[1]); g.addColorStop(1, mo.cielo[2]);
   cx.fillStyle = g; cx.fillRect(0, 0, w, terra);
-  luna(cx, w);   // dietro al Titano
-  if (foto) {
-    const lw = w * 1.75, lh = lw * (foto.naturalHeight / foto.naturalWidth);
-    cx.drawImage(foto, (w - lw) / 2, terra - lh + 2, lw, lh);
-    // la parte alta della foto è cielo: si scioglie nel cielo disegnato
-    const s = cx.createLinearGradient(0, terra - lh, 0, terra - lh * 0.55);
-    s.addColorStop(0, '#14125A'); s.addColorStop(1, 'rgba(20,18,90,0)');
-    cx.fillStyle = s; cx.fillRect(0, terra - lh, w, lh * 0.45 + 1);
+  if (m === 0) luna(cx, w);   // dietro al Titano
+  if (f) {
+    const lw = w * 1.75, lh = lw * (f.naturalHeight / f.naturalWidth);
+    // la parte alta del panorama è cielo: diventa trasparente e si scioglie
+    // nel cielo disegnato, senza la riga dove comincia la foto
+    const tmp = document.createElement('canvas');
+    tmp.width = cv.width; tmp.height = Math.round(lh * dpr) + 2;
+    const tx = tmp.getContext('2d'); tx.imageSmoothingQuality = 'high';
+    tx.drawImage(f, ((w - lw) / 2) * dpr, 0, lw * dpr, lh * dpr);
+    const s = tx.createLinearGradient(0, 0, 0, lh * 0.45 * dpr);
+    s.addColorStop(0, 'rgba(0,0,0,0)'); s.addColorStop(1, '#000');
+    tx.globalCompositeOperation = 'destination-in';
+    tx.fillStyle = s; tx.fillRect(0, 0, tmp.width, tmp.height);
+    cx.drawImage(tmp, 0, terra - lh + 2, w, tmp.height / dpr);
   }
-  campo(cx, w, h, terra);
-  fondo = { cv, chiave };
+  campo(cx, w, h, terra, mo);
+  // bastano gli ultimi fondi: quello di adesso e quello di prima, per la dissolvenza
+  if (fondi.size >= 3) fondi.delete(fondi.keys().next().value);
+  fondi.set(chiave, cv);
   return cv;
 }
 
-function campo(cx, w, h, terra) {
-  // il parquet chiaro del futsal, in prospettiva
+function campo(cx, w, h, terra, mo = MONDI[0]) {
+  // il pavimento, in prospettiva: parquet, pietra, neve, … secondo il mondo
   const g = cx.createLinearGradient(0, terra, 0, h);
-  g.addColorStop(0, '#E9DFC8'); g.addColorStop(1, CARTA);
+  g.addColorStop(0, mo.campo[0]); g.addColorStop(1, mo.campo[1]);
   cx.fillStyle = g; cx.fillRect(0, terra, w, h - terra);
-  cx.strokeStyle = 'rgba(150,120,80,.18)'; cx.lineWidth = 1;
+  cx.strokeStyle = mo.righe; cx.lineWidth = 1;
   for (let i = 1; i < 5; i++) { const y = terra + (h - terra) * (i / 5) ** 1.4; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke(); }
   for (let i = -6; i <= 6; i++) { cx.beginPath(); cx.moveTo(w / 2 + i * w * 0.09, terra); cx.lineTo(w / 2 + i * w * 0.2, h); cx.stroke(); }
   cx.strokeStyle = ROSSO; cx.lineWidth = 2;
@@ -110,8 +140,12 @@ function linea(cx, w, y) {
 }
 
 /** Il regalo in cielo: pacco rosso col nastro d'oro, che dondola e luccica. */
-function regaloInCielo(cx, x, y, r, now) {
+function regaloInCielo(cx, x, y, r, now, calamita = 0) {
   const d = Math.sin(now / 300) * r * 0.12;
+  if (calamita) {   // fin dove il pallone lo prende
+    cx.save(); cx.setLineDash([4, 5]); cx.lineDashOffset = -now / 60; cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(232,185,49,.55)';
+    cx.beginPath(); cx.arc(x, y + d, calamita, 0, Math.PI * 2); cx.stroke(); cx.restore();
+  }
   cx.save(); cx.translate(x, y + d); cx.rotate(Math.sin(now / 520) * 0.12);
   const lato = r * 1.6;
   cx.globalAlpha = 0.28 + 0.18 * Math.sin(now / 200); cx.fillStyle = ORO;
@@ -196,31 +230,40 @@ export function disegna(cv, now, pt, contoMs) {
   const oy = vs < 1 ? (Math.random() - 0.5) * fx.scossa.forza * (1 - vs) : 0;
   cx.setTransform(1, 0, 0, 1, 0, 0);
   if (vs < 1) { cx.fillStyle = NOTTE; cx.fillRect(0, 0, cv.width, cv.height); }
-  cx.drawImage(fondoPronto(w, h, dpr, terra), Math.round(ox * dpr), Math.round(oy * dpr));
-  cx.setTransform(dpr, 0, 0, dpr, dpr * ox, dpr * oy);
   const vista = pt.v || pt.s;
-  luciENeve(cx, w, h, terra, now, pt.s && pt.fase !== 'pronto' ? pt.s.ax : 0);
+  const inCampo = pt.s && pt.fase !== 'pronto' && pt.fase !== 'attesa';
+  // il mondo: al cambio il panorama vecchio sfuma nel nuovo
+  const m = inCampo ? quale(vista.n) : 0;
+  if (m !== fx.mondo.m) { fx.mondo = { m, da: fx.mondo.m, at: now }; caricaMondi(m); }
+  const dv = (now - fx.mondo.at) / DISSOLVENZA;
+  if (dv < 1) { cx.drawImage(fondoPronto(w, h, dpr, terra, fx.mondo.da), Math.round(ox * dpr), Math.round(oy * dpr)); cx.globalAlpha = Math.max(0, dv); }
+  cx.drawImage(fondoPronto(w, h, dpr, terra, m), Math.round(ox * dpr), Math.round(oy * dpr));
+  cx.globalAlpha = 1;
+  cx.setTransform(dpr, 0, 0, dpr, dpr * ox, dpr * oy);
+  luciENeve(cx, w, h, terra, now, inCampo ? vista.ax : 0);
   scena(cx, w, h, terra, now);   // slitta e scenette: dietro a regalo e pallone
-  if (pt.s && pt.fase !== 'pronto' && pt.fase !== 'attesa') {
-    linea(cx, w, sy(P.TETTO));
-    regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now);
-    if (pt.s.ax) ventoSegno(cx, w, h, pt.s.ax, now);
+  if (inCampo) {
+    linea(cx, w, sy(P.tetto(vista)));
+    regaloInCielo(cx, vista.rx * k, sy(vista.ry), P.RAGGIO_REGALO * k, now, vista.ab.calamita ? P.raggioRegalo(vista) * k : 0);
+    if (vista.ax) ventoSegno(cx, w, h, vista.ax, now);
   }
 
-  // dov'è il pallone
+  // dov'è il pallone (vista: dopo i regali presi e gli scudi usati)
   const fermo = pt.fase === 'pronto' || pt.fase === 'attesa' || pt.fase === 'conto' || !pt.s;
   let t = 0;
-  if (pt.fase === 'gioco' || pt.fase === 'rivedi') t = Math.min(now - pt.start, P.caduta(pt.s));
-  else if (!fermo) t = P.caduta(pt.s);
-  const p = fermo ? { x: P.L / 2, y: P.PARTENZA + Math.sin(now / 420) * 1.5 } : P.posizione(pt.s, t);
+  if (pt.fase === 'gioco' || pt.fase === 'rivedi') t = Math.min(now - pt.start, P.caduta(vista));
+  else if (pt.fase === 'scelta') t = vista.t0;   // fermo durante la scelta delle carte
+  else if (!fermo) t = P.caduta(vista);
+  const p = fermo ? { x: P.L / 2, y: P.PARTENZA + Math.sin(now / 420) * 1.5 } : P.posizione(vista, t);
   const y = Math.max(p.y, 0);
-  const n = fermo ? 0 : pt.s.n;
+  const n = fermo ? 0 : vista.n;
   const punti = fermo ? 0 : P.punti(vista);
+  const R = fermo ? P.RAGGIO : vista.r;
 
   // l'ombra sul campo: più piccola e chiara quando il pallone è alto
   const alto = Math.min(1, y / P.A);
   cx.fillStyle = `rgba(40,20,10,${0.32 - alto * 0.22})`;
-  cx.beginPath(); cx.ellipse(p.x * k, terra + 5, P.RAGGIO * k * (1.15 - alto * 0.6), 3.5, 0, 0, Math.PI * 2); cx.fill();
+  cx.beginPath(); cx.ellipse(p.x * k, terra + 5, R * k * (1.15 - alto * 0.6), 3.5, 0, 0, Math.PI * 2); cx.fill();
 
   // la scia quando va veloce
   fx.scia.push(p.x * k, sy(y)); if (fx.scia.length > 14) fx.scia.splice(0, 2);
@@ -228,13 +271,13 @@ export function disegna(cv, now, pt, contoMs) {
     cx.fillStyle = n >= 30 ? ROSSO : ORO;
     for (let i = 0; i < fx.scia.length; i += 2) {
       const f = i / fx.scia.length;
-      cx.globalAlpha = f * 0.22; cx.beginPath(); cx.arc(fx.scia[i], fx.scia[i + 1], P.RAGGIO * k * (0.5 + f * 0.5), 0, Math.PI * 2); cx.fill();
+      cx.globalAlpha = f * 0.22; cx.beginPath(); cx.arc(fx.scia[i], fx.scia[i + 1], R * k * (0.5 + f * 0.5), 0, Math.PI * 2); cx.fill();
     }
     cx.globalAlpha = 1;
   }
 
   const vsch = (now - fx.schiaccia) / 120;
-  pallone(cx, p.x * k, sy(y), P.RAGGIO * k, (p.x / P.RAGGIO) * 0.9 + n * 0.7 + (fermo ? 0 : t / 260), vsch < 1 ? 1 - vsch : 0);
+  pallone(cx, p.x * k, sy(y), R * k, (p.x / P.RAGGIO) * 0.9 + n * 0.7 + (fermo ? 0 : t / 260), vsch < 1 ? 1 - vsch : 0);
 
   // i cerchi dei tocchi
   cx.lineWidth = 3;
@@ -264,15 +307,19 @@ export function disegna(cv, now, pt, contoMs) {
     cx.font = `600 ${Math.round(w * 0.24)}px Teko, 'Bebas Neue', sans-serif`;
     scritta(cx, String(punti), w / 2, w * 0.3, punti >= 80 ? ROSSO : punti >= 30 ? ORO : '#fff');
     cx.font = `600 ${Math.round(w * 0.06)}px Teko, sans-serif`;
-    scritta(cx, `LIVELLO ${Math.floor(n / 5) + 1} · ${n} PALLEGGI · ${vista.regali} 🎁`, w / 2, w * 0.37, 'rgba(255,255,255,.85)');
+    scritta(cx, `MONDO ${P.mondo(n) + 1} · ${n} PALLEGGI · ${vista.regali} 🎁`, w / 2, w * 0.37, 'rgba(255,255,255,.85)');
+    // le abilità prese, col numero quando contano (scudi rimasti, palleggi doppi rimasti)
+    const ab = P.ABILITA.filter((a) => vista.ab[a.id] > 0).map((a) => `${a.emoji}${vista.ab[a.id] > 1 ? vista.ab[a.id] : ''}`).join('  ');
+    if (ab) { cx.font = `600 ${Math.round(w * 0.055)}px Teko, sans-serif`; scritta(cx, ab, w / 2, w * 0.44, '#fff'); }
   }
   // le scritte che salgono (livello, traguardi, record)
   for (let i = fx.scritte.length - 1; i >= 0; i--) {
     const q = fx.scritte[i]; const v = (now - q.at) / 1100;
     if (v >= 1) { fx.scritte.splice(i, 1); continue; }
+    if (v < 0) continue;   // parte tra poco
     cx.globalAlpha = v < 0.7 ? 1 : (1 - v) / 0.3;
     cx.font = `600 ${Math.round(w * (q.grande ? 0.16 : 0.09) * (1 + Math.min(v, 0.15)))}px Teko, sans-serif`;
-    scritta(cx, q.testo, w / 2, h * 0.5 - v * h * 0.12, q.c);
+    scritta(cx, q.testo, w / 2, h * (0.5 + (q.giu || 0)) - v * h * 0.12, q.c);
   }
   cx.globalAlpha = 1;
 }
@@ -389,16 +436,32 @@ export function effettiTocco(s, now, conSuoni = true) {
   if (!conSuoni) return;
   suono('toc', n);
   vibra('leggera');
-  if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
+  if (n % P.OGNI_MONDO === 0) { fx.scossa = { at: now, forza: 8 }; suono('record'); }   // le carte: la scritta del mondo arriva dopo la scelta
+  else if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
   else if (n === P.VENTO_DA) { fx.scritte.push({ testo: 'ARRIVA IL VENTO!', c: AZZURRO, at: now }); suono('livello'); }
   else if (n % 5 === 0) { fx.scritte.push({ testo: `LIVELLO ${n / 5 + 1}`, c: '#fff', at: now }); suono('livello'); }
 }
 
 /** Un regalo preso: esplode in coriandoli d'oro e rossi, +REGALO punti. */
-export function effettoRegalo(x, y, now, conSuoni = true) {
+export function effettoRegalo(x, y, now, conSuoni = true, valore = P.REGALO) {
   for (let i = 0; i < 16; i++) fx.particelle.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 90 - 20, r: 2 + Math.random() * 2.5, c: i % 2 ? ORO : ROSSO, at: now });
-  fx.scritte.push({ testo: `+${P.REGALO} 🎁`, c: ORO, grande: true, at: now });
+  fx.scritte.push({ testo: `+${valore} 🎁`, c: ORO, grande: true, at: now });
   if (conSuoni) { suono('regalo'); vibra('media'); }
+}
+
+/** Lo scudo di neve ha salvato il pallone a terra (x in unità). */
+export function effettoScudo(x, now, conSuoni = true) {
+  for (let i = 0; i < 18; i++) fx.particelle.push({ x, y: 2, vx: (Math.random() - 0.5) * 140, vy: 40 + Math.random() * 80, r: 2 + Math.random() * 2.5, c: i % 3 ? '#fff' : AZZURRO, at: now });
+  fx.scritte.push({ testo: 'SALVATO! 🛡️', c: AZZURRO, grande: true, at: now });
+  fx.scossa = { at: now, forza: 6 };
+  if (conSuoni) { suono('regalo'); vibra('media'); }
+}
+
+/** Il mondo nuovo e la carta presa, dopo la scelta. */
+export function effettoMondo(n, carta, now) {
+  fx.scritte.push({ testo: `MONDO ${P.mondo(n) + 1}`, c: '#fff', grande: true, at: now });
+  if (carta) fx.scritte.push({ testo: `${carta.emoji} ${carta.nome.toUpperCase()}`, c: ORO, giu: 0.08, at: now + 250 });
+  suono('livello');
 }
 
 /** Il record superato durante la partita. */
@@ -419,7 +482,7 @@ export async function cardRecord(record, nome) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const cx = cv.getContext('2d');
   if (document.fonts?.load) await Promise.all(['100px Anton', '600 100px Teko', '600 40px Montserrat'].map((f) => document.fonts.load(f).catch(() => null)));
-  const [corona, tito, monte] = await Promise.all([immagine('media/email/corona.png'), immagine('media/tito/palleggi/esulta.webp'), immagine('media/sfondo-titano-notte.jpg')]);
+  const [corona, tito, monte] = await Promise.all([immagine('media/email/corona.png'), immagine('media/tito/palleggi/esulta.webp'), immagine('media/natale/palleggi/mondi/titano.webp')]);
   // il cielo e il Titano di notte, come nel gioco
   const cielo = cx.createLinearGradient(0, 0, 0, H - 132);
   cielo.addColorStop(0, '#07072A'); cielo.addColorStop(0.6, '#14125A'); cielo.addColorStop(1, '#3A1590');

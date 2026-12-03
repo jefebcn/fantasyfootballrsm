@@ -170,6 +170,8 @@ main{position:absolute;left:70px;right:70px;top:180px;bottom:190px;display:flex;
 .cta b{font:700 64px/1 Teko;text-transform:uppercase}
 .cta b em{font-style:normal;color:#FF4B2B}
 .cta span{font:700 24px/1 Lato;color:#666}
+/* Alex 03/12: una riga piccola in fondo a ogni contenuto, per pararsi */
+.nota{margin-top:-18px;font:400 22px/1.2 Lato;color:#888}
 /* la foto: in alto a tutta larghezza, scura dove ci sono logo e titolo, poi sfuma nella carta */
 .foto{position:absolute;left:0;top:0;width:1080px;height:1040px;object-fit:cover;background:#111}
 .velo{position:absolute;left:0;top:0;width:1080px;height:1041px;background:linear-gradient(180deg,rgba(17,17,17,.5) 0,rgba(17,17,17,.1) 22%,rgba(17,17,17,.15) 45%,rgba(17,17,17,.65) 72%,rgba(17,17,17,.7) 86%,#F2F0E9 100%)}
@@ -185,7 +187,8 @@ const logo = '<div class="logo"><b>Fanta<em>futsal</em></b></div>';
 const apri = (f, base) => (f.foto
   ? `<img class="foto" src="${base}/social/futsal/foto/${encodeURIComponent(f.foto.id)}.jpg" alt=""><div class="velo"></div><div class="cred">${esc(f.foto.credito)}</div><main class="conFoto">`
   : '<main>');
-const piede = (sotto) => `<div class="cta"><b>Gioca gratis · <em>Link in bio</em></b><span>${esc(sotto)}</span></div>`;
+const NOTA = 'Contenuto a fini statistici e informativi';
+const piede = (sotto) => `<div class="cta"><b>Gioca gratis · <em>Link in bio</em></b><span>${esc(sotto)}</span></div><div class="nota">${NOTA}</div>`;
 const stemmaImg = (base, id) => `<img src="${base}/media/stemmi/${encodeURIComponent(id)}.webp" alt="">`;
 /** I gol di una squadra raggruppati per giocatore: «Oddone D. 2' 8' 41'». */
 function perGiocatore(gs) {

@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-01 · tema: anteprima tutta in inglese, tutti i ruoli dei giocatori, presentazione e cartella stampa spedite
+Aggiornato: 2026-12-03 · tema: mail ai club per le foto, risposta di Malta Sport (articolo e chiamata), press kit con i personaggi
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -56,16 +56,19 @@ Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, ma
 - Ingresso diverso da San Marino (Alex): sfondo del login `malta/media/sfondo-accesso.jpg` e video della presentazione `malta/media/intro.mp4` (generati, 0,07 $ + 0,24 $). Presentazione in inglese senza futsal (date del lancio futsal spente nel build) e senza link all'App Store.
 Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora descrivono l'anteprima); blocco 10' prima della prima partita; **classifica per fasi**; spegnere davvero futsal e notizie (Coppa, shop, video ora solo nascosti); altri trasferimenti fra rose e referti (→ `abbina_a_mano`).
 
-## Contatti con Malta (1/12)
-- Presentazione A4 per MFA e cartella stampa A4 in inglese (artifact «FantaTitano Malta – One-pager», PDF dal canvas). Numeri veri al 1/12: 350+ iscritti, 195 squadre nella lega pubblica, 2.000+ formazioni, 18 leghe private; 1.000 scritto come obiettivo, non come risultato.
-- Spedite il 1/12 da contiale2001@gmail.com: MFA (info@, cc marketing@) con la presentazione; maltafootball.com, Times of Malta, Malta Sport, Malta Sports Journalists con la presentazione; Newsbook e Malta FPA con la cartella stampa.
-- Mancano: Malta Independent (indirizzo solo nel browser, independent.com.mt/contactus), TVM (solo modulo), i club (dopo la risposta MFA).
-- Venerdì 4/12 alle 10 un controllo pianificato legge risposte e rimbalzi e prepara le bozze di risposta (da spedire solo col sì di Alex).
+## Contatti con Malta (aggiornato 3/12)
+- 1/12, da contiale2001@gmail.com: MFA (info@, cc marketing@) e maltafootball.com, Times of Malta, Malta Sport, Malta Sports Journalists con la presentazione A4; Newsbook e Malta FPA con la cartella stampa. Mancano Malta Independent (solo modulo web) e TVM (solo modulo).
+- 2/12: 10 club (balzanfc, birkirkarafc, florianafc, gzirafc, hamrunfc, hiberniansfc, marsaxlokkfc, mostafc, sliemafc, vallettafc, tutti @mfa.com.mt) con la presentazione: permesso di usare le loro foto delle partite con credito, solo ritagliate, tolte a richiesta, e nome del fotografo. Birżebbuġa e Żabbar solo Facebook (non scritti).
+- **Malta Sport risponde (3/12)**: Chris Francalanza, editor (christopher.francalanza@gmail.com, thread Gmail 1a23b0d8ad418866), scriverà un articolo e vuole una chiamata. Risposto il 3/12 con il press kit nuovo: chiamata lunedì 7 o martedì 8 dicembre, o quando dice lui (venerdì Alex non può).
+- Press kit nuovo (allegato alla mail inviata, non nel repo): numeri al 3/12 (380+ iscritti, 210 squadre nella lega pubblica, 2.000+ formazioni) e riquadro «Real players, drawn as characters» con i personaggi veri di Prandelli e Babboni. A Malta niente volti dei giocatori senza la loro approvazione (Alex).
+- **Instagram @fantatitano.malta: si apre solo se un club concede le foto** (Alex, 2/12): senza foto vere del campionato non si parte. Archivio foto MFA tipo Flickr: non esiste; IMAGO non pubblica i prezzi.
+- Fotografo Domenic Aquilina: niente mail trovata; DM a @malta_falcon dall'Instagram di Fantatitano San Marino (lo fa Alex, testo in inglese già pronto). DM a @maltafa1900 solo come sollecito l'8-9/12 se l'MFA non risponde per mail.
+- Venerdì 4/12 alle 10 un controllo pianificato (trig_01WDtm8MZE6ZUfquJYyB2zkE) legge risposte e rimbalzi (anche Francalanza) e prepara le bozze (da spedire solo col sì di Alex).
 - Se Alex vede ancora italiano sul telefono, prima di cercare nel codice: versione in memoria vecchia (service worker). Si chiude e si riapre l'app, o si ricarica la pagina.
 
 ## Campionato 2026/27
 12 squadre. Opening Round: girone unico di 11 giornate, poi Top 6 / Bottom 6 (5 giornate, fino a metà dicembre). Closing Round: si riparte da zero punti, stesso schema (data d'inizio da trovare). Poi spareggi. Si gioca venerdì–lunedì, a volte a metà settimana. **Lancio consigliato: inizio del Closing Round.**
 
 ## Prossimo passo
-1. Presentazione di una pagina in inglese (solo numeri veri).
-2. Mail a MFA e Malta Premier League: permesso per dati e stemmi; se chiedono soldi, lo dicono loro.
+1. Leggere le risposte del controllo del 4/12; con Francalanza fissare la chiamata e preparare ad Alex una scaletta (cosa dire: gioco gratuito, voti dai referti MFA, lancio al Closing Round, permesso MFA chiesto, niente volti senza approvazione).
+2. Se un club concede le foto: aprire @fantatitano.malta. Se l'MFA tace: sollecito l'8-9/12 (mail o DM @maltafa1900).

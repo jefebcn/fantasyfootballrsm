@@ -13,6 +13,12 @@
  * Fino al 21/12 la pagina non dice niente del gioco («Sfida a sorpresa»).
  * Chi amministra l'app può rivedere le partite record dalla classifica.
  *
+ * MONDI E CARTE (Alex, 03/12): ogni P.OGNI_MONDO palleggi cambia il
+ * panorama e il gioco si ferma (fase «scelta»): escono 3 carte abilità e se
+ * ne tocca una. La scelta va nei tocchi come [indice] e il server la rifà.
+ * Durante la scelta il tempo della partita è fermo: pt.start si sposta in
+ * avanti di quanto è durata la pausa.
+ *
  * Dal tasto Gioca il campo va a tutto schermo (pt.pieno), senza testata né
  * menu, e ci resta anche a partita finita per rigiocare subito; «Torna alla
  * classifica» lo rimette nella pagina (Alex, 02/12 sera). Le vibrazioni
@@ -25,7 +31,7 @@ import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
 import * as P from '../palleggi.js';
 import { vibra } from '../nativo.js';
 import { caricaScena } from '../palleggi-scena.js';
-import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, effettoRegalo, effettoRecord, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
+import { fx, disegna, effettiVivi, azzeraEffetti, effettiTocco, effettoRegalo, effettoRecord, effettoScudo, effettoMondo, caricaMondi, MONDI, quale, suono, muto, cambiaMuto, musicaVia, musicaStop, cardRecord } from '../palleggi-grafica.js';
 
 export { cardRecord };
 
@@ -42,7 +48,7 @@ let caricando = false;
 /**
  * La partita in corso (o l'ultima), fuori dal render: il ciclo dei fotogrammi
  * la legge e disegna sul canvas, senza rifare la pagina.
- * fase: pronto | attesa | conto | gioco | invio | fine | errore | rivedi
+ * fase: pronto | attesa | conto | gioco | scelta | invio | fine | errore | rivedi
  */
 let pt = { fase: 'pronto' };
 let ciclo = 0;
@@ -82,7 +88,7 @@ function posa(nome, salta = false) {
 let posePronte = false;
 function caricaPose() {
   if (posePronte) return; posePronte = true;
-  caricaScena();
+  caricaScena(); caricaMondi(0);
   for (const n of ['pronto', 'ginocchio', 'testa', 'esulta', 'deluso']) { const i = new Image(); i.src = `./media/tito/palleggi/${n}.webp`; }
 }
 
@@ -96,7 +102,14 @@ function avviaCiclo(ctx) {
     // il via: niente render (rifarebbe il campo proprio al primo fotogramma), solo Tito cambia posa
     if (pt.fase === 'conto' && now - pt.contoDa >= CONTO_MS) { pt.fase = 'gioco'; pt.start = pt.contoDa + CONTO_MS; posa('ginocchio'); }
     if (pt.fase === 'rivedi') {
-      while (pt.prossimo < pt.tocchi.length && now - pt.start >= pt.tocchi[pt.prossimo][0]) {
+      while (pt.prossimo < pt.tocchi.length && (pt.tocchi[pt.prossimo].length === 1 || now - pt.start >= pt.tocchi[pt.prossimo][0])) {
+        if (pt.tocchi[pt.prossimo].length === 1) {   // la carta scelta: nel rivedi niente pausa
+          const i = pt.tocchi[pt.prossimo++][0];
+          const carta = P.ABILITA.find((a) => a.id === pt.s.carte?.[i]);
+          const dopo = P.scegli(pt.s, i);
+          if (dopo) { pt.s = dopo; pt.v = dopo; effettoMondo(dopo.n, carta, now); }
+          continue;
+        }
         const [t, dx, dy] = pt.tocchi[pt.prossimo++];
         const dopo = P.tocca(pt.s, t, dx, dy);
         if (dopo) { pt.s = dopo; pt.v = dopo; fx.anelli.push({ x: dx / 10, y: dy / 10, at: now, preso: true }); effettiTocco(dopo, now, false); posa(dopo.y0 > 75 ? 'testa' : 'ginocchio', true); }
@@ -104,13 +117,13 @@ function avviaCiclo(ctx) {
     }
     if (pt.fase === 'gioco' || pt.fase === 'rivedi') {
       pt.ultimo = now;
-      guarda(now, Math.min(now - pt.start, P.caduta(pt.s)));
-      if (now - pt.start >= P.caduta(pt.s)) {
+      guarda(now, now - pt.start);
+      if (now - pt.start >= P.caduta(pt.v)) {   // pt.v: dopo gli scudi di neve usati
         if (pt.fase === 'gioco') finePartita(ctx); else { pt.fase = 'rivisto'; ctx.render(); }
       }
     }
     disegna(cv, now, pt, CONTO_MS);
-    const vivo = ['attesa', 'conto', 'gioco', 'rivedi'].includes(pt.fase) || effettiVivi(now);
+    const vivo = ['attesa', 'conto', 'gioco', 'scelta', 'rivedi'].includes(pt.fase) || effettiVivi(now);
     // da fermo basta qualche fotogramma al secondo per la neve
     ciclo = vivo ? requestAnimationFrame(passo) : setTimeout(() => { ciclo = requestAnimationFrame(passo); }, 120);
   };
@@ -126,7 +139,7 @@ async function via(ctx) {
     const v = await remote.palleggiVia();
     if (!v) throw new Error('Il via non è arrivato, riprova');
     const s = P.nuova(Number(v.seme));
-    pt = { fase: 'conto', pieno: true, id: v.id, s, v: s, regaliVisti: 0, tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0, recordDetto: false };
+    pt = { fase: 'conto', pieno: true, id: v.id, s, v: s, regaliVisti: 0, salvatiVisti: 0, tocchi: [], contoDa: performance.now(), prima: mio()?.record || 0, recordDetto: false };
     suono('livello');
   } catch (e) {
     pt = { fase: 'pronto' }; musicaStop(0.3); ctx.toast(e.message);
@@ -155,8 +168,25 @@ function tocco(e, ctx) {
     guarda(adesso, t);
     effettiTocco(dopo, adesso);
     posa(dopo.y0 > 75 ? 'testa' : 'ginocchio', true);
+    if (dopo.carte) { pt.fase = 'scelta'; pt.pausaDa = adesso; ctx.render(); }   // mondo nuovo: si sceglie la carta
   }
   avviaCiclo(ctx);
+}
+
+/** La carta toccata: l'abilità entra in gioco e il pallone riparte da dov'era. */
+function scegliCarta(i, ctx) {
+  if (pt.fase !== 'scelta') return;
+  const carta = P.ABILITA.find((a) => a.id === pt.s.carte[i]);
+  const dopo = P.scegli(pt.s, i);
+  if (!dopo) return;
+  const now = performance.now();
+  pt.s = dopo; pt.v = dopo; pt.tocchi.push([i]);
+  pt.start += now - pt.pausaDa;   // il tempo della partita era fermo
+  pt.ultimo = now;
+  pt.fase = 'gioco';
+  effettoMondo(dopo.n, carta, now);
+  vibra('media');
+  ctx.render();
 }
 
 /**
@@ -168,7 +198,11 @@ function guarda(now, t) {
   pt.v = P.avanza(pt.s, t);
   if (pt.v.regali > (pt.regaliVisti || 0)) {
     pt.regaliVisti = pt.v.regali;
-    effettoRegalo(prima.rx, prima.ry, now, pt.fase === 'gioco');   // dove stava il regalo preso
+    effettoRegalo(prima.rx, prima.ry, now, pt.fase === 'gioco', P.valoreRegalo(prima));   // dove stava il regalo preso
+  }
+  if (pt.v.salvati > (pt.salvatiVisti || 0)) {
+    pt.salvatiVisti = pt.v.salvati;
+    effettoScudo(pt.v.x0, now, pt.fase === 'gioco');
   }
   if (!pt.recordDetto && pt.prima > 0 && P.punti(pt.v) > pt.prima) { pt.recordDetto = true; effettoRecord(now); }
 }
@@ -199,7 +233,7 @@ async function rivedi(ctx, id, nome) {
     const r = await remote.palleggiTocchi(id);
     if (!r?.tocchi) throw new Error('Tocchi non trovati');
     const s = P.nuova(Number(r.seme));
-    pt = { fase: 'rivedi', pieno: true, s, v: s, regaliVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
+    pt = { fase: 'rivedi', pieno: true, s, v: s, regaliVisti: 0, salvatiVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
     ctx.render();
     document.getElementById('pl-gioco')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   } catch (e) { ctx.toast(e.message); }
@@ -230,8 +264,17 @@ function sovrapposto() {
   const esci = pt.pieno ? '<button class="pl-cond" type="button" data-esci>Torna alla classifica</button>' : '';
   const tasto = (t) => (chiusa() ? '<p class="pl-nota">La sfida è chiusa.</p>' : `<button class="pl-via" type="button" data-via>${t}</button>`);
   switch (pt.fase) {
-    case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo mentre scende, sotto la linea. Prendilo di lato per mandarlo sui regali 🎁 (+${P.REGALO}). Occhio al vento!</span>${r ? `<span class="pl-rec">Il tuo record: ${puntiTesto(r.record)}</span>` : ''}${tasto('Gioca')}</div>`;
+    case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo mentre scende, sotto la linea. Prendilo di lato per mandarlo sui regali 🎁 (+${P.REGALO}). Ogni ${P.OGNI_MONDO} palleggi cambi mondo e scegli un'abilità.</span>${r ? `<span class="pl-rec">Il tuo record: ${puntiTesto(r.record)}</span>` : ''}${tasto('Gioca')}</div>`;
     case 'attesa': return '<div class="pl-sopra"><span>Si parte…</span></div>';
+    case 'scelta': {
+      const mo = MONDI[quale(pt.s.n)];
+      return `<div class="pl-sopra pl-scelta"><small>Mondo ${P.mondo(pt.s.n) + 1} · ${esc(mo.nome)}</small><b>Scegli un'abilità</b>
+        <div class="pl-carte">${pt.s.carte.map((id, i) => {
+          const a = P.ABILITA.find((x) => x.id === id);
+          const ce = pt.s.ab[id] ? `<em>hai già ${id === 'doppi' ? `${pt.s.ab[id]} palleggi` : `×${pt.s.ab[id]}`}</em>` : '';
+          return `<button class="pl-carta" type="button" data-carta="${i}"><i aria-hidden="true">${a.emoji}</i><b>${esc(a.nome)}</b><span>${esc(a.testo)}</span>${ce}</button>`;
+        }).join('')}</div><span class="pl-pausa">Il gioco è in pausa</span></div>`;
+    }
     case 'invio': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>${dettaglio(pt.v)} · controllo la partita…</span></div>`;
     case 'errore': return `<div class="pl-sopra"><b>${puntiTesto(P.punti(pt.v))}</b><span>Non sono riuscito a mandarla: ${esc(pt.errore || '')}</span><button class="pl-via" type="button" data-reinvia>Riprova a mandarla</button>${esci}</div>`;
     case 'fine': {
@@ -266,9 +309,10 @@ function regole() {
     <div class="a-card nt-card nt-regole">
       <p><b>1.</b> Tocca il pallone mentre scende, sotto la linea tratteggiata, per rimandarlo su. Se lo prendi di lato va di traverso e rimbalza sui bordi.</p>
       <p><b>2.</b> Ogni palleggio vale 1 punto. Se il pallone passa su un regalo 🎁 sono ${P.REGALO} punti in più; un regalo non preso dopo ${P.VITA_REGALO} palleggi si sposta.</p>
-      <p><b>3.</b> Ogni 5 palleggi il pallone va più veloce e dal livello 4 soffia il vento di neve, che cambia verso. Se il pallone tocca terra la partita è finita.</p>
-      <p><b>4.</b> Partite illimitate dal 21 al 24 dicembre: conta il tuo record in punti. A pari record vince chi l'ha fatto prima.</p>
-      <p><b>5.</b> Ogni partita la controlla il server dai tocchi: niente trucchi. Premio: ${esc(PREMIO)}.</p>
+      <p><b>3.</b> Ogni 5 palleggi il pallone va più veloce e dopo ${P.VENTO_DA} palleggi soffia il vento di neve, che cambia verso. Se il pallone tocca terra la partita è finita.</p>
+      <p><b>4.</b> Ogni ${P.OGNI_MONDO} palleggi cambi mondo (Titano, Borgo, bosco innevato, aurora, villaggio di Babbo Natale) e il gioco si ferma: escono 3 abilità e ne scegli una. Le abilità si sommano: pallone grande, gravità lunare, regali d'oro, calamita, scudo di neve, antivento, linea più alta, punti doppi.</p>
+      <p><b>5.</b> Partite illimitate dal 21 al 24 dicembre: conta il tuo record in punti. A pari record vince chi l'ha fatto prima.</p>
+      <p><b>6.</b> Ogni partita la controlla il server dai tocchi: niente trucchi. Premio: ${esc(PREMIO)}.</p>
       <p class="small muted">Gratis, basta un account. Si chiude il 24 dicembre alle 21.</p>
     </div>`;
 }
@@ -290,13 +334,13 @@ export const futsalPalleggi = {
     const gioco = io && st.caricato && !st.errore;
     const pieno = gioco && pt.pieno && pt.fase !== 'pronto';
     const record = pt.v && P.punti(pt.v) > (pt.prima || 0) && P.punti(pt.v) > 0;
-    const tito = { gioco: 'ginocchio', rivedi: 'ginocchio', invio: record ? 'esulta' : 'deluso', errore: 'deluso', rivisto: 'esulta',
+    const tito = { gioco: 'ginocchio', scelta: 'esulta', rivedi: 'ginocchio', invio: record ? 'esulta' : 'deluso', errore: 'deluso', rivisto: 'esulta',
       fine: pt.esito?.stato === 'valida' && record ? 'esulta' : 'deluso' }[pt.fase] || 'pronto';
     return `<main class="a-body fs natale palleggi${pieno ? ' pieno' : ''}">
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 4 di 4 · Minigioco</small>
         <h1>Palleggi con Tito</h1>
-        <p>Tieni il pallone in aria, prendi i regali, sfida il vento. Conta il record dal 21 al 24 dicembre.</p>
+        <p>Tieni il pallone in aria, attraversa i mondi, scegli le abilità. Conta il record dal 21 al 24 dicembre.</p>
         <span class="nt-premio">In palio ${esc(PREMIO)}</span>
       </section>
       ${diProva ? '<div class="a-card nt-card pl-prova"><p class="small" style="margin:0"><b>Apertura di prova.</b> La vedi solo tu, che amministri l\'app: per gli altri fino al 21/12 è «Sfida a sorpresa». Le tue partite di prova non contano e dal 21/12 spariscono dalla classifica.</p></div>' : ''}
@@ -327,6 +371,7 @@ export const futsalPalleggi = {
       avviaCiclo(ctx);
     }
     root.querySelector('[data-via]')?.addEventListener('click', () => via(ctx));
+    root.querySelectorAll('[data-carta]').forEach((b) => b.addEventListener('click', () => scegliCarta(Number(b.dataset.carta), ctx)));
     root.querySelector('[data-reinvia]')?.addEventListener('click', () => { pt.fase = 'invio'; ctx.render(); invia(ctx); });
     root.querySelector('[data-condividi]')?.addEventListener('click', () => condividi(ctx));
     root.querySelector('[data-audio]')?.addEventListener('click', (e) => {

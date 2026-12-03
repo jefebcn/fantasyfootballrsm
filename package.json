@@ -15,6 +15,7 @@
   "devDependencies": {
     "@capacitor/cli": "8.5.2",
     "@supabase/supabase-js": "^2.58.0",
+    "@vercel/speed-insights": "^2.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.1.0",
     "playwright": "^1.56.0",

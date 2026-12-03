@@ -24,6 +24,8 @@
 .a-hero.foto .sfondo i, .a-hero.foto.notte .sfondo i { background:linear-gradient(180deg,rgba(11,30,59,0) 0%,rgba(11,30,59,0) 58%,rgba(11,30,59,.55) 82%,#0B1E3B 100%) !important; }
 /* «Set your line-up» e' bianco su carta bianca: bordo rosso perche' si stacchi (Alex, 3/12) */
 .home .a-btn.tito { border:2px solid #CF142B; }
+/* la croce accanto a «Malta Rating» in rosso (Alex, 3/12), lo stesso rosso di TITANO nel marchio */
+.home .a-hero .hero-marchio .logo { background-color:#EF2B43 !important; }
 .a-hero.foto .sfondo img { filter:none !important; }
 
 /* l'avviso dell'anteprima (malta/avvio.js) */

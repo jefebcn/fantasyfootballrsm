@@ -144,6 +144,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'faetano_25', file: 'giocatori/faetano_25.webp', nome: 'Rivas', numero: 7 },
   { id: 'libertas_5', file: 'giocatori/libertas_5.webp', nome: 'De Biagi', numero: 28 },
   { id: 'cailungo_20', file: 'giocatori/cailungo_20.webp', nome: 'Costa', numero: 70 },
+  { id: 'academy_11', file: 'giocatori/academy_11.webp', nome: 'Forcellini', numero: 2 },
+  { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -175,6 +177,8 @@ export const PERSONAGGI_ATTIVI = {
   faetano_25: 'giocatori/faetano_25.webp', // Juan David Rivas (FT-A727, 03/12)
   libertas_5: 'giocatori/libertas_5.webp', // Alex De Biagi (FT-X9SZ, 03/12)
   cailungo_20: 'giocatori/cailungo_20.webp', // Emanuele Costa (FT-RNSD, 03/12)
+  academy_11: 'giocatori/academy_11.webp', // Samuele Forcellini (FT-68L9, 04/12)
+  folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

@@ -822,8 +822,11 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
    sopra ce n'erano 20 fra il margine del campo e quello della riga. Mancavano
    sette pixel, ed era la mano alzata del portiere a pagarli. Si vedeva solo
    con certi personaggi — 115 su 130 sono alti abbastanza, gli altri no — e
-   questo e' il motivo per cui a volte c'era e a volte no. */
-.line:first-child{padding-top:12px}
+   questo e' il motivo per cui a volte c'era e a volte no.
+   first-of-type e non first-child: nel campo il primo figlio e' l'svg delle
+   linee, e con first-child la regola non scattava mai (portiere fuori dal
+   bordo, Alex 04/12). */
+.line:first-of-type{padding-top:12px}
 .slot{display:flex;flex-direction:column;align-items:center;gap:5px;width:74px;position:relative;cursor:pointer}
 .slot .av{width:50px;height:54px;border-radius:0;background:transparent;box-shadow:none;display:grid;place-items:center;position:relative}
 .slot .av .rl{position:absolute;bottom:2px;right:-2px;width:19px;height:19px;font-size:9.5px;border:2px solid #fff}

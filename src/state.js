@@ -1007,7 +1007,10 @@ function programmaLive() {
 export function giornataAperta() {
   return memo('aperta', () => {
     for (const md of base.matchdays) if (now() < new Date(md.lockAt)) return md.number;
-    return 30;
+    // passati tutti i lock: l'ultima giornata che c'e'. Era 30 fisso, giusto per
+    // San Marino; Malta ne ha meno, e a stagione finita l'app cercava la 29ª,
+    // che non esiste, e si fermava su una pagina bianca (04/12).
+    return base.matchdays.at(-1)?.number ?? 30;
   });
 }
 /**

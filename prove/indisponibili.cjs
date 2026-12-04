@@ -60,17 +60,19 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   // 2. il calciatore si segna fuori da #/fuori
   await p.evaluate(() => { location.hash = '#/fuori'; }); await w(900);
-  await p.fill('#fu-codice', 'FT-ZZ99'); await p.click('#fu button[type=submit]'); await toast(/non trovato/);
+  await p.fill('#fu-codice', 'FT-ZZ99'); await p.click('#fu [data-quante="1"]'); await toast(/non trovato/);
   const nessuno = await p.evaluate(async (id) => { const S = await import('/src/state.js'); return S.fuori(id); }, g.calciatore);
   et(nessuno === null, 'un codice sbagliato non segna nessuno');
-  await p.fill('#fu-codice', 'ab12'); await p.click('#fu button[type=submit]'); await w(900);
+  await p.fill('#fu-codice', 'ab12'); await p.click('#fu [data-quante="1"]'); await w(900);
   const fatto = await p.evaluate(() => document.querySelector('main')?.innerText || '');
   const suo = await p.evaluate(async (id) => { const S = await import('/src/state.js'); return S.fuori(id); }, g.calciatore);
   et(/Fatto/.test(fatto) && suo?.tipo === 'inf', `col suo codice si segna infortunato (${JSON.stringify(suo)})`);
 
   // 3. «ci sono di nuovo»
   await p.click('#fu-ancora'); await w(500);
-  await p.fill('#fu-codice', 'FT-AB12'); await p.selectOption('#fu-quante', '0'); await p.click('#fu button[type=submit]'); await w(900);
+  const ricordato = await p.inputValue('#fu-codice');
+  et(ricordato === 'AB12', `il codice resta per la volta dopo (${ricordato})`);
+  await p.click('#fu [data-quante="0"]'); await w(900);
   const tornato = await p.evaluate(async (id) => { const S = await import('/src/state.js'); return S.fuori(id); }, g.calciatore);
   et(tornato === null, '«ci sono di nuovo» toglie la sua segnalazione');
   const resta = await p.evaluate(async (id) => { const S = await import('/src/state.js'); return !!S.fuori(id); }, g.rotto);

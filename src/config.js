@@ -148,6 +148,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
   { id: 'murata_2', file: 'giocatori/murata_2.webp', nome: 'Olivieri', numero: 99 },
   { id: 'cailungo_8', file: 'giocatori/cailungo_8.webp', nome: 'Grieco', numero: 22 },
+  { id: 'trepenne_8', file: 'giocatori/trepenne_8.webp', nome: 'Ruiz', numero: 33 },
+  { id: 'sangiovanni_26', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -183,6 +185,8 @@ export const PERSONAGGI_ATTIVI = {
   folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
   murata_2: 'giocatori/murata_2.webp', // Alberto Olivieri (FT-T5RT, 04/12)
   cailungo_8: 'giocatori/cailungo_8.webp', // Cristian Grieco (FT-3FT7, 04/12)
+  trepenne_8: 'giocatori/trepenne_8.webp', // Brian Joel Ruiz (FT-AK2Z, 04/12)
+  sangiovanni_26: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

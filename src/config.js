@@ -150,6 +150,12 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cailungo_8', file: 'giocatori/cailungo_8.webp', nome: 'Grieco', numero: 22 },
   { id: 'trepenne_8', file: 'giocatori/trepenne_8.webp', nome: 'Ruiz', numero: 33 },
   { id: 'sangiovanni_26', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
+  { id: 'juvenes_10', file: 'giocatori/juvenes_10.webp', nome: 'Calp', numero: 32 },
+  { id: 'domagnano_6', file: 'giocatori/domagnano_6.webp', nome: 'Guglielmi', numero: 41 },
+  { id: 'sangiovanni_22', file: 'giocatori/sangiovanni_22.webp', nome: 'Klyvchuk', numero: 7 },
+  { id: 'cailungo_13', file: 'giocatori/cailungo_13.webp', nome: 'Persichilli', numero: 11 },
+  { id: 'cailungo_1', file: 'giocatori/cailungo_1.webp', nome: 'Tordella', numero: 71 },
+  { id: 'faetano_21', file: 'giocatori/faetano_21.webp', nome: 'Ulizio', numero: 5 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -187,6 +193,12 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_8: 'giocatori/cailungo_8.webp', // Cristian Grieco (FT-3FT7, 04/12)
   trepenne_8: 'giocatori/trepenne_8.webp', // Brian Joel Ruiz (FT-AK2Z, 04/12)
   sangiovanni_26: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12)
+  juvenes_10: 'giocatori/juvenes_10.webp', // Santiago Tomas Calp (FT-PUNY, 04/12)
+  domagnano_6: 'giocatori/domagnano_6.webp', // Filippo Guglielmi (FT-VHNR, 04/12)
+  sangiovanni_22: 'giocatori/sangiovanni_22.webp', // Denys Klyvchuk (FT-XS89, 04/12)
+  cailungo_13: 'giocatori/cailungo_13.webp', // Lorenzo Persichilli (FT-PTW7, 04/12)
+  cailungo_1: 'giocatori/cailungo_1.webp', // Manuel Tordella (FT-CHQ4, 04/12)
+  faetano_21: 'giocatori/faetano_21.webp', // Andrea Ulizio (FT-CLY2, 04/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

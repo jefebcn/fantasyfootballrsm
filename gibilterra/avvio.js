@@ -10,7 +10,7 @@
   document.documentElement.setAttribute('data-theme', 'light');
   // Sezioni solo di San Marino (video FSGC, Coppa Titano, shop con pagamento, pagina per i
   // calciatori, gioco «Chi è?»): nell'anteprima non ci sono. I collegamenti li nasconde tema.css.
-  const SOLO_SM = /^#\/(video|coppa|shop|giocatori|gioco|personaggio)(\/|$)/;
+  const SOLO_SM = /^#\/(video|coppa|shop|giocatori|gioco|personaggio|fuori)(\/|$)/;
   const via = function () { if (SOLO_SM.test(location.hash)) location.replace('#/'); };
   via();
   addEventListener('hashchange', via);

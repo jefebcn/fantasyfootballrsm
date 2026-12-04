@@ -591,6 +591,27 @@ export async function togliSqualifica(playerId, matchday) {
   return must(await sb.from('squalifiche').delete().eq('player_id', playerId).eq('matchday', matchday));
 }
 /**
+ * Gli indisponibili (091): infortunati e fuori, giornata per giornata.
+ * Senza la 091 la tabella non c'e': nessun bollino, come prima.
+ */
+export async function caricaIndisponibili() {
+  const { data, error } = await sb.from('indisponibili').select('player_id, matchday, motivo, nota, fonte');
+  if (error) return [];
+  return (data || []).map((r) => ({ playerId: r.player_id, matchday: r.matchday, motivo: r.motivo, nota: r.nota || '', fonte: r.fonte }));
+}
+export async function scriviIndisponibile(playerId, matchday, motivo, nota, userId) {
+  return must(await sb.from('indisponibili').upsert({ player_id: playerId, matchday, motivo, nota: nota || null, fonte: 'admin', created_by: userId }));
+}
+export async function togliIndisponibile(playerId, matchday) {
+  return must(await sb.from('indisponibili').delete().eq('player_id', playerId).eq('matchday', matchday));
+}
+/** Il calciatore si segna fuori col codice del personaggio (091), anche senza account. */
+export async function segnalaAssenza(codice, dal, giornate, motivo) {
+  const { data, error } = await sb.rpc('segnala_assenza', { p_codice: codice, p_dal: dal, p_giornate: giornate, p_motivo: motivo });
+  if (error) throw new Error(/segnala_assenza|function|schema cache/i.test(error.message || '') ? 'La segnalazione non è ancora attiva: scrivici su Instagram' : error.message);
+  return data;
+}
+/**
  * La pagina #/giocatori (041, 044): scrive chiunque, anche senza account.
  * Il codice di verifica lo sceglie il telefono: e' solo un'etichetta per
  * ritrovare la richiesta quando arriva il DM, non un segreto. Se per caso e'

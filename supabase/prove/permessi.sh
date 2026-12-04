@@ -83,6 +83,11 @@ APERTE="$APERTE giocatori_aderenti"
 # si conta anche senza account (la pagina #/giocatori si apre dalla storia).
 # Come conta_sponsor: pochi tipi, nessun ritorno, un tetto al giorno.
 APERTE="$APERTE conta_banner"
+# E segnala_assenza (091): il calciatore si segna infortunato da #/fuori anche
+# senza account (il link arriva dalle storie). Scrive solo righe sue, e solo
+# col codice FT-XXXX di un personaggio VERIFICATO; i codici sbagliati hanno
+# un tetto (30 all'ora per gli anonimi) e la tabella l'anonimo non la scrive.
+APERTE="$APERTE segnala_assenza"
 # Su una riga sola, con uno spazio davanti e dietro: il confronto piu' sotto
 # cerca " nome " e i ritorni a capo dell'elenco lo facevano fallire per gli
 # ultimi di ogni riga. Preso dal guardiano stesso alla prima corsa, che e' il
@@ -146,6 +151,14 @@ for pr in select insert update delete; do
     ok "l'anonimo non ha $pr sui conteggi del banner"
   else
     ko "l'anonimo ha $pr su banner_conteggi: i numeri si scrivono a mano"
+  fi
+done
+
+for pr in insert update delete; do
+  if [ "$(V "select has_table_privilege('anon','public.indisponibili','$pr')")" = f ]; then
+    ok "l'anonimo non ha $pr sugli indisponibili (passa solo da segnala_assenza)"
+  else
+    ko "l'anonimo ha $pr su indisponibili: chiunque segnerebbe fuori chiunque"
   fi
 done
 

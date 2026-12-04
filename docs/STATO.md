@@ -1,6 +1,6 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-03 sera · temi: app più leggera (PR #266), X nei fogli della formazione (PR #271), personaggi (Rivas nuovo, Elia e Di Palma ridisegnati, PR #275), storia dei personaggi per il 4/12, Palleggi con Tito (#262, #273), De Biagi (#281), Costa
+Aggiornato: 2026-12-04 mattina · temi: leghe private eliminabili da ogni admin (PR #276, migrazione 090), giochi di Natale nel pannello admin (#270, 089), personaggi Azzurro, Ronci e Ruocco (#268, #269, #272), storie automatiche del futsal tolte (#267), coda Buffer futsal del 4/12 (#283); dalla sera del 3/12 (altre chat): app più leggera (#266), X nei fogli (#271), personaggi (#275, #281), Palleggi (#262, #273)
 
 ## Dove siamo
 - Versione su main 4.2.495 (o più, gli import la alzano). PR #266: il service worker riscarica solo i file cambiati (impronte SHA-256 scritte da `scripts/costruisci.mjs` in `IMPRONTE` di `sw.js`), la diretta ricarica solo le partite ogni 3 s e mai con l'app in sottofondo, luce dell'MVP senza animazione pesante. PR #271: X in alto a sinistra nei fogli della formazione (`sheet(html, { chiudi: true })`). Migrazioni fino alla 090 (089: `admin_natale`, giochi di Natale nel pannello admin; 090: nelle leghe private elimina la lega anche un admin, non solo chi l'ha creata, la pubblica resta al creatore; tutte e due applicate).
@@ -9,7 +9,7 @@ Aggiornato: 2026-12-03 sera · temi: app più leggera (PR #266), X nei fogli del
 - Personaggi attivi: 21 (ultimi Juan David Rivas `faetano_25`, FT-A727, Alex De Biagi `libertas_5`, FT-X9SZ, ed Emanuele Costa `cailungo_20`, FT-RNSD, 03/12). Elia e Di Palma ridisegnati tutti gialli (03/12: la divisa vecchia era uguale a quella di altre squadre); disegni vecchi di Babboni e Nanni tolti dal bucket. Nel carosello primo l'ultimo aggiunto, poi Lisi e Prandelli.
 - Fonti dati: nessun fornitore ha i dati ufficiali FSGC su licenza; API-Football copre il campionato ma Alex l'ha scartato («non va bene, lasciamola stare»). Sofascore non dà dati a terzi, Flashscore vieta l'uso commerciale, futsal solo FSGC.
 - Nuovi mercati: ricerca fatta (7 paesi; Futsal Serie A rimandata). Scelti Montenegro (1. CFL), Moldavia (Super Liga), Hong Kong (HKPL): dati delle partite letti e controllati con prototipi. Il 02/12 mail in inglese con one-pager PDF (San Marino + Malta + Gibilterra + numeri del paese) a FSCG (marketing Kotri, cc press), FMF (fmf@fmf.md), HKFA (media@hkfa.com) e a 16 club (6 Moldavia, 10 Hong Kong). One-pager e prototipi NON salvati nel repo (Alex).
-- Pronostici in pausa (`PRONOSTICI = false` in `src/config.js`). Buffer futsal: coda 10/10 fino al 7/12 (`docs/futsal/STATO.md`).
+- Pronostici in pausa (`PRONOSTICI = false` in `src/config.js`). Buffer futsal: coda 10/10 fino al 10/12 (`docs/futsal/STATO.md`; il post dell'8/12 alle 13:00Z resta per il duello). Pannello admin → Attività: sezione «Giochi di Natale» (persone che giocano, per sfida e giorno per giorno).
 
 ## Aperto / in corso
 - FantaTitano Malta: Malta Sport (editor Francalanza) farà un articolo, chiamata proposta per il 7 o l'8/12; club e MFA in attesa; colori nuovi blu notte e rosso (PR #265). Dettagli in `docs/malta/STATO.md`.
@@ -38,6 +38,7 @@ Aggiornato: 2026-12-03 sera · temi: app più leggera (PR #266), X nei fogli del
 - Merge solo dopo «ok merge»; database solo dopo «ok database»; caricamenti nel bucket dopo «ok carica».
 
 ## Attenzione
+- Vercel: «Canceled»/«Ignored» su main o sulle anteprime è il deploy saltato di proposito (il commit non tocca niente che va online, `scripts/vercel-controlla.sh`), non un errore. «Error» sulle anteprime di Malta/Gibilterra di solito è una frase italiana cambiata in `src/` e non aggiornata in `malta/` o `gibilterra/`.
 - Le prove di GitHub su una PR a volte partono con 15-60 minuti di ritardo; da qui `workflow_dispatch` e `rerun-failed-jobs` danno 403. Aspettare con un ciclo in background; per rifarle dopo un timeout casuale unire main (cambio vero), mai commit vuoti.
 - Main si muove spesso (altre chat): prima del merge unire main e rialzare la versione se coincide.
 - Catalogo foto futsal: 3 foto attribuite al giocatore sbagliato e il n. 15 verde di Folgore–Pennarossa incerto.

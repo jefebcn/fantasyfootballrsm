@@ -156,6 +156,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cailungo_13', file: 'giocatori/cailungo_13.webp', nome: 'Persichilli', numero: 11 },
   { id: 'cailungo_1', file: 'giocatori/cailungo_1.webp', nome: 'Tordella', numero: 71 },
   { id: 'faetano_21', file: 'giocatori/faetano_21.webp', nome: 'Ulizio', numero: 5 },
+  { id: 'faetano_4', file: 'giocatori/faetano_4.webp', nome: 'Tugliani', numero: 4 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -199,6 +200,7 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_13: 'giocatori/cailungo_13.webp', // Lorenzo Persichilli (FT-PTW7, 04/12)
   cailungo_1: 'giocatori/cailungo_1.webp', // Manuel Tordella (FT-CHQ4, 04/12)
   faetano_21: 'giocatori/faetano_21.webp', // Andrea Ulizio (FT-CLY2, 04/12)
+  faetano_4: 'giocatori/faetano_4.webp', // Samuele Tugliani (FT-HVXT, 04/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

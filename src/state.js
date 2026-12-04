@@ -140,6 +140,7 @@ async function loadAll() {
   const finestreP = remote.caricaFinestre().catch(() => []);
   const esclusiP = remote.caricaEsclusi().catch(() => []);
   const squalificheP = remote.caricaSqualifiche().catch(() => []);
+  const indisponibiliP = remote.caricaIndisponibili().catch(() => []);
   const aderentiP = remote.caricaAderenti().catch(() => []);
   const liveP = remote.caricaLive().catch(() => null);
   prof = (await remote.ensureProfile(user)) || { id: user.id, display_name: user.email, is_judge: false };
@@ -200,6 +201,7 @@ async function loadAll() {
   esclusi = await esclusiP;
   applicaNomi();
   squalifiche = await squalificheP;
+  indisponibili = await indisponibiliP;
   aderenti = new Set(await aderentiP);
   diretta = mappaLive(await liveP);
   programmaLive();
@@ -1005,7 +1007,10 @@ function programmaLive() {
 export function giornataAperta() {
   return memo('aperta', () => {
     for (const md of base.matchdays) if (now() < new Date(md.lockAt)) return md.number;
-    return 30;
+    // passati tutti i lock: l'ultima giornata che c'e'. Era 30 fisso, giusto per
+    // San Marino; Malta ne ha meno, e a stagione finita l'app cercava la 29ª,
+    // che non esiste, e si fermava su una pagina bianca (04/12).
+    return base.matchdays.at(-1)?.number ?? 30;
   });
 }
 /**
@@ -1242,6 +1247,48 @@ export async function scriviSqualifica(playerId, n, squalificato, nota = '') {
 export async function togliSqualifica(playerId, n) {
   await remote.togliSqualifica(playerId, n);
   squalifiche = squalifiche.filter((q) => !(q.playerId === playerId && q.matchday === n)); notify();
+}
+/*
+ * GLI INDISPONIBILI (091): infortunati e fuori. Nessuno li pubblica (il
+ * referto dice chi ha giocato, mai perche' e' uscito): li segna chi
+ * amministra, o il calciatore stesso col codice del personaggio (#/fuori).
+ */
+let indisponibili = [];
+/** null se c'e', altrimenti { motivo, nota, fonte }. */
+export function indisponibile(playerId, n = giornataDaSchierare()) {
+  if (!playerId || !n) return null;
+  const r = indisponibili.find((q) => q.playerId === playerId && q.matchday === n);
+  return r ? { motivo: r.motivo, nota: r.nota, fonte: r.fonte } : null;
+}
+/**
+ * Chi non gioca la giornata, per il bollino: prima la squalifica, poi
+ * l'indisponibilita'. { tipo: 'sq'|'inf'|'out', etichetta, sigla, motivo } o null.
+ */
+export function fuori(playerId, n = giornataDaSchierare()) {
+  const sq = squalifica(playerId, n);
+  if (sq) return { tipo: 'sq', etichetta: 'SQUALIFICATO', sigla: 'SQ', motivo: sq.motivo };
+  const ind = indisponibile(playerId, n);
+  if (!ind) return null;
+  return ind.motivo === 'infortunato'
+    ? { tipo: 'inf', etichetta: 'INFORTUNATO', sigla: 'INF', motivo: ind.nota || 'infortunato' }
+    : { tipo: 'out', etichetta: 'INDISPONIBILE', sigla: 'OUT', motivo: ind.nota || 'indisponibile' };
+}
+/** Gli indisponibili di una giornata, per il pannello. */
+export const indisponibiliDi = (n) => indisponibili.filter((q) => q.matchday === n);
+export async function scriviIndisponibile(playerId, n, motivo = 'infortunato', nota = '') {
+  await remote.scriviIndisponibile(playerId, n, motivo, nota, user.id);
+  indisponibili = [...indisponibili.filter((q) => !(q.playerId === playerId && q.matchday === n)), { playerId, matchday: n, motivo, nota, fonte: 'admin' }];
+  notify();
+}
+export async function togliIndisponibile(playerId, n) {
+  await remote.togliIndisponibile(playerId, n);
+  indisponibili = indisponibili.filter((q) => !(q.playerId === playerId && q.matchday === n)); notify();
+}
+export async function segnalaAssenza(codice, dal, giornate, motivo) {
+  const r = await remote.segnalaAssenza(codice, dal, giornate, motivo);
+  // il bollino si vede subito anche a chi l'ha appena mandata
+  if (r?.ok) { indisponibili = await remote.caricaIndisponibili().catch(() => indisponibili); notify(); }
+  return r;
 }
 /*
  * IL CONSENSO DEI CALCIATORI (041, 044). La richiesta la scrive chiunque da

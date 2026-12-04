@@ -23,12 +23,15 @@ export const adminGiornata = {
       ${open.length ? `<a class="warn info" href="#/admin/contestazioni" style="text-decoration:none">${icon('flag', 'ic sm')}<span><b>${open.length} contestazioni aperte</b> · scadenza mar 18:00</span></a>` : ''}
       ${st === 'frozen' ? `<div class="warn info">${icon('lock', 'ic sm')}<span>Giornata ${n} congelata: nessuna modifica possibile (art. 9.2).</span></div>` : `<a class="a-btn" href="#/admin/congela" style="text-decoration:none">${icon('lock', 'ic sm')}Vai al congelamento</a>`}
       ${squalificatiCard()}
+      ${indisponibiliCard()}
       <div class="chips" style="justify-content:center"><a class="chip" href="#/admin/registro" style="text-decoration:none">Registro modifiche</a><a class="chip" href="#/voti/${n}" style="text-decoration:none">Vista pubblica</a></div>
     </main>`;
   },
   mount(root, ctx) {
     const inp = root.querySelector('#sq-cerca');
     if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') { cercaSq = inp.value; ctx.render(); } };
+    const inpInd = root.querySelector('#ind-cerca');
+    if (inpInd) inpInd.onkeydown = (e) => { if (e.key === 'Enter') { cercaInd = inpInd.value; ctx.render(); } };
     root.querySelector('main').addEventListener('click', async (e) => {
       const n = S.giornataDaSchierare();
       const add = e.target.closest('[data-sq-add]');
@@ -42,6 +45,26 @@ export const adminGiornata = {
         add.disabled = true;
         try { for (let i = 0; i < k; i++) await S.scriviSqualifica(p.id, n + i, true, nota.trim()); cercaSq = ''; ctx.toast('Squalifica segnata'); ctx.render(); }
         catch (err) { ctx.toast(/squalifiche|relation|schema cache/i.test(err.message || '') ? 'Prima va eseguita la 042 nell\'SQL Editor' : (err.message || 'Non è stato possibile')); add.disabled = false; }
+        return;
+      }
+      const indAdd = e.target.closest('[data-ind-add]');
+      if (indAdd) {
+        const p = S.playersById.get(indAdd.dataset.indAdd); if (!p) return;
+        const quante = prompt(`${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName} infortunato: per quante giornate, a partire dalla ${n}ª?`, '1');
+        if (quante === null) return;
+        const k = Math.max(1, Math.min(10, parseInt(quante, 10) || 1));
+        const nota = prompt('Nota (si vede passando sul bollino; vuota = «infortunato»)', '');
+        if (nota === null) return;
+        indAdd.disabled = true;
+        try { for (let i = 0; i < k; i++) await S.scriviIndisponibile(p.id, n + i, 'infortunato', nota.trim()); cercaInd = ''; ctx.toast('Segnato infortunato'); ctx.render(); }
+        catch (err) { ctx.toast(/indisponibili|relation|schema cache/i.test(err.message || '') ? 'Prima va eseguita la 091 nell\'SQL Editor' : (err.message || 'Non è stato possibile')); indAdd.disabled = false; }
+        return;
+      }
+      const indVia = e.target.closest('[data-ind-via]');
+      if (indVia) {
+        indVia.disabled = true;
+        try { await S.togliIndisponibile(indVia.dataset.indVia, n); ctx.toast('Bollino tolto'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); indVia.disabled = false; }
         return;
       }
       const via = e.target.closest('[data-sq-via]');
@@ -80,6 +103,29 @@ function squalificatiCard() {
       ${x.annullata ? `<button class="chip" data-sq-via="${esc(x.playerId)}|scritta">Rimetti</button>` : `<button class="chip" data-sq-via="${esc(x.playerId)}|${x.manuale ? 'scritta' : 'calcolata'}">Togli</button>`}</div>`).join('')}</div>` : '<p class="small muted" style="margin:0 0 8px">Nessuno, per ora.</p>'}
     <input class="field-input" id="sq-cerca" placeholder="Cerca un giocatore e premi Invio" value="${esc(cercaSq)}" autocomplete="off">
     ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${nome(p.id)}</b> <span class="small muted">${club(p.id)}</span></span><button class="chip" data-sq-add="${esc(p.id)}">Squalifica</button></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+/**
+ * GLI INDISPONIBILI DELLA PROSSIMA GIORNATA (091). Infortuni e assenze non li
+ * pubblica nessuno: li segni tu quando li sai, o li segna il calciatore da
+ * #/fuori col codice del personaggio. Il bollino si vede come quello delle
+ * squalifiche, e i post (formazione consigliata, consigli) li saltano.
+ */
+let cercaInd = '';
+function indisponibiliCard() {
+  const n = S.giornataDaSchierare(); if (!n) return '';
+  const lista = S.indisponibiliDi(n);
+  const nome = (id) => { const p = S.playersById.get(id); return p ? `${esc(S.nomeVero(p).firstName)} ${esc(S.nomeVero(p).lastName)}` : esc(id); };
+  const club = (id) => esc(S.clubsById.get(S.playersById.get(id)?.clubId)?.name || '');
+  const q = cercaInd.trim().toLowerCase();
+  const trovati = q.length < 2 ? [] : S.base.players.filter((p) => !p.doppioneDi && `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}`.toLowerCase().includes(q)).slice(0, 8);
+  return `<div class="a-card">
+    <b>Infortunati e fuori per la ${n}ª giornata</b>
+    <span class="small muted" style="display:block;margin:2px 0 8px">Il referto non dice chi è infortunato: segnalalo tu, o lo fa il calciatore col codice del personaggio da fantatitano.site/#/fuori. Il bollino si vede in Rosa e in Formazione, e i post li saltano.</span>
+    ${lista.length ? `<div class="vlist">${lista.map((x) => `<div class="adm-u"><span><b>${nome(x.playerId)}</b> <span class="small muted">${club(x.playerId)} · ${esc(x.nota || x.motivo)}${x.fonte === 'giocatore' ? ' · dal giocatore' : ''}</span></span><button class="chip" data-ind-via="${esc(x.playerId)}">Togli</button></div>`).join('')}</div>` : '<p class="small muted" style="margin:0 0 8px">Nessuno, per ora.</p>'}
+    <input class="field-input" id="ind-cerca" placeholder="Cerca un giocatore e premi Invio" value="${esc(cercaInd)}" autocomplete="off">
+    ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${nome(p.id)}</b> <span class="small muted">${club(p.id)}</span></span><button class="chip" data-ind-add="${esc(p.id)}">Infortunato</button></div>`).join('')}</div>` : ''}
   </div>`;
 }
 

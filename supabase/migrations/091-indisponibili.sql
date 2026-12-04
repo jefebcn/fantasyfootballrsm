@@ -64,7 +64,7 @@ begin
   if (select count(*) from public.personaggio_tentativi t
         where t.utente = chi
           and t.quando > now() - case when io is null then interval '1 hour' else interval '1 day' end)
-     >= case when io is null then 30 else 10 end then
+     >= (case when io is null then 30 else 10 end) then  -- tra parentesi: il THEN del case chiuderebbe l'IF
     raise exception 'Troppi codici sbagliati: riprova più tardi, o scrivici su Instagram';
   end if;
   select * into a from public.adesioni_giocatori g

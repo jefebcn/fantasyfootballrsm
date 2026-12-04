@@ -995,17 +995,21 @@ function programmaLive() {
   }, LIVE_OGNI);
 }
 
+const ultimaGiornata = () => base.matchdays.at(-1)?.number ?? 30;
+
 /**
  * La prima giornata che si chiude nel futuro: quella su cui si puo' ancora
  * agire. Viene dal CALENDARIO e da nient'altro, e per questo non si pianta.
  *
- * Campionato finito, nessun lock nel futuro: si resta sulla trentesima, e le
- * schermate diranno onestamente che e' chiusa.
+ * Campionato finito, nessun lock nel futuro: si resta sull'ultima giornata
+ * del calendario (la 30ª a San Marino), e le schermate diranno onestamente
+ * che e' chiusa. Non un 30 fisso: Malta ha solo le giornate gia' pubblicate
+ * dalla MFA, e passata l'ultima l'app restava ferma sul caricamento (04/12).
  */
 export function giornataAperta() {
   return memo('aperta', () => {
     for (const md of base.matchdays) if (now() < new Date(md.lockAt)) return md.number;
-    return 30;
+    return ultimaGiornata();
   });
 }
 /**
@@ -1029,7 +1033,7 @@ export function primaGiornata() {
     const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
     if (!nata || Number.isNaN(+nata)) return 1;
     for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
-    return 30;
+    return ultimaGiornata();
   });
 }
 

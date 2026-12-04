@@ -229,7 +229,11 @@ for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-m
 const DESC = 'FantaTitano Malta: free fantasy football on the Malta Premier League. Ratings come from the official match reports.';
 let html = await readFile(join(USCITA, 'index.html'), 'utf8');
 html = cambia(html, '<html lang="it">', '<html lang="en">', 'index.html');
-html = cambia(html, '<title>Fantatitano</title>', '<title>FantaTitano Malta</title>', 'index.html');
+html = cambia(html, /<title>[^<]*<\/title>/, '<title>FantaTitano Malta</title>', 'index.html');
+// il blocco per i motori di ricerca e' di San Marino: indirizzo, nome e testo in italiano
+// (i commenti dell'HTML qui sono gia' tolti: si cerca il contenuto)
+html = cambia(html, /\s*<link rel="canonical"[^>]*>\s*<script type="application\/ld\+json">[^<]*<\/script>/, '', 'index.html');
+html = cambia(html, /(<div id="app" aria-live="polite">)[\s\S]*?<\/div>\s*<\/div>/, '$1</div>', 'index.html');
 html = cambia(html, "L'app ha bisogno di JavaScript.", 'The app needs JavaScript.', 'index.html');
 html = cambia(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${DESC}">`, 'index.html');
 html = cambia(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${DESC}">`, 'index.html');

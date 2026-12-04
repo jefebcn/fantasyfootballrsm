@@ -16,6 +16,7 @@ import { formazioneInSospeso } from './views/formazione.js';
 import { iconeLancio } from './lancio-futsal.js';
 
 const root = document.getElementById('app');
+const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
 let current = null; // { view, params }
 let drawerOpen = false;
 
@@ -420,6 +421,8 @@ export function render() {
   if (prevPath !== undefined) { const m = root.querySelector('.a-body'); if (m) scrollMemo[prevPath] = m.scrollTop; }
   current = { view, params, path };
   document.title = `${t(view.title)} · Fantatitano`;
+  // all'ingresso (chi non e' entrato, e Google) il titolo intero di index.html
+  if (['login', 'benvenuto'].includes(path)) document.title = TITOLO_SITO;
   sport(path, prevPath);
   // senza barra in basso e' il corpo a dover stare sopra la tacca del telefono:
   // con la barra ci pensa lei, e sommarli lascerebbe un vuoto in fondo.

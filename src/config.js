@@ -146,6 +146,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cailungo_20', file: 'giocatori/cailungo_20.webp', nome: 'Costa', numero: 70 },
   { id: 'academy_11', file: 'giocatori/academy_11.webp', nome: 'Forcellini', numero: 2 },
   { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
+  { id: 'murata_2', file: 'giocatori/murata_2.webp', nome: 'Olivieri', numero: 99 },
+  { id: 'cailungo_8', file: 'giocatori/cailungo_8.webp', nome: 'Grieco', numero: 22 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -179,6 +181,8 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_20: 'giocatori/cailungo_20.webp', // Emanuele Costa (FT-RNSD, 03/12)
   academy_11: 'giocatori/academy_11.webp', // Samuele Forcellini (FT-68L9, 04/12)
   folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
+  murata_2: 'giocatori/murata_2.webp', // Alberto Olivieri (FT-T5RT, 04/12)
+  cailungo_8: 'giocatori/cailungo_8.webp', // Cristian Grieco (FT-3FT7, 04/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

@@ -42,7 +42,7 @@ condivisione nativa, link che aprono l'app.
 | Bundle ID | `site.fantatitano.app` |
 | SKU (codice interno, lo vedi solo tu) | `fantatitano-ios` |
 | Lingua principale | Italiano |
-| Versione / build | `1.0` / `1` |
+| Versione / build | `1.2` / `3` (04/12; prima 1.0/1 e 1.1/2) |
 
 ---
 

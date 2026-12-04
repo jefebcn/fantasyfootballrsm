@@ -518,4 +518,4 @@ export const REFERTI = [
   {g:12,casa:"trefiori",ospite:"juvenes",distinte:[["f163", "f222", "f179", "f81", "f1236", "f1237", "f91", "f271", "f78", "f699", "f16", "f1239", "f1238", "f3"], ["f1218", "f190", "f39", "f334", "f965", "f244", "f146", "f241"]],eventi:[["f1238", 58, "goal"], ["f244", 56, "goal"], ["f699", 51, "goal"], ["f965", 45, "yellow"], ["f91", 32, "goal"], ["f1238", 27, "goal"], ["f190", 25, "yellow"], ["f1238", 12, "goal"]]},
   {g:12,casa:"trepenne",ospite:"cosmos",distinte:[["f1230", "f307", "f1229", "f149", "f199", "f1042", "f198", "f223", "f398", "f302", "f495"], ["f184", "f106", "f234", "f358", "f967", "f1206", "f467", "f362", "f248", "f956"]],eventi:[["f467", 61, "goal"], ["f184", 56, "red"], ["f184", 53, "yellow"], ["f956", 51, "yellow"], ["f1230", 48, "goal"], ["f149", 31, "goal"]]},
 ];
-export const PROVVISORI = {};
+export const PROVVISORI = {"12:fiorentino:libertas":[]};

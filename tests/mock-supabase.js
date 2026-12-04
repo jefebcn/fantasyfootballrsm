@@ -63,7 +63,7 @@ function builder(table) {
         // __MOCK_RETE_GIU__: il telefono è senza rete, le scritture delle formazioni non arrivano
         if (table === 'lineups' && op !== 'select' && typeof window !== 'undefined' && window.__MOCK_RETE_GIU__) { res({ data: null, error: { message: 'TypeError: Load failed' } }); return; }
         let data = null; const rows = T(table);
-        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
+        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], indisponibili: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
         const withDefaults = (r) => ({ id: uid(), created_at: now(), ...r });
         // __MOCK_SESSIONE_PERSA__: il token e' scaduto e la rete non l'ha
         // rinnovato, le richieste partono come anonimo. Come Supabase vero: i
@@ -228,6 +228,22 @@ export function createClient(_url, _key, opts) {
             localStorage.setItem(CHIAVE, JSON.stringify(salv));
           } catch { /* quota */ }
           return { data: null, error: null };
+        }
+        // 091: il calciatore si segna fuori col codice del personaggio, anche senza account
+        if (name === 'segnala_assenza') {
+          let cod = String(args.p_codice || '').replace(/\s/g, '').toUpperCase();
+          if (/^[A-Z0-9]{4}$/.test(cod)) cod = 'FT-' + cod;
+          const a = T('adesioni_giocatori').find((r) => r.codice === cod && /^Personaggio/.test(r.nota || '') && r.stato === 'verificato' && r.player_id && !r.ritirato_at);
+          if (!a) return { data: { ok: false, motivo: 'Codice non trovato, o personaggio non ancora verificato' }, error: null };
+          const k = Math.max(0, Math.min(args.p_giornate ?? 1, 5));
+          const righe = T('indisponibili');
+          if (k === 0) {
+            for (let i = righe.length - 1; i >= 0; i--) if (righe[i].player_id === a.player_id && righe[i].matchday >= args.p_dal && righe[i].fonte === 'giocatore') righe.splice(i, 1);
+          } else {
+            for (let g = args.p_dal; g < args.p_dal + k; g++) if (!righe.some((r) => r.player_id === a.player_id && r.matchday === g))
+              righe.push({ player_id: a.player_id, matchday: g, motivo: args.p_motivo === 'indisponibile' ? 'indisponibile' : 'infortunato', nota: 'segnalato dal giocatore', fonte: 'giocatore' });
+          }
+          persisti(); return { data: { ok: true, player_id: a.player_id, giornate: k }, error: null };
         }
         // 084: il personaggio nel profilo, come le funzioni vere
         if (name === 'miei_personaggi' || name === 'collega_personaggio' || name === 'ritira_personaggio') {

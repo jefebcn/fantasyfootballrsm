@@ -105,7 +105,7 @@ const provati = new Set(); // codici di questo telefono gia' tentati: uno sbagli
 const dataBreve = (d) => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
 const viva = (a) => !a.ritirato_at && a.stato !== 'respinto';
 function statoPers(a) {
-  if (a.ritirato_at) return `Ritirato il ${dataBreve(a.ritirato_at)}`;
+  if (a.ritirato_at) return `Richiesta annullata il ${dataBreve(a.ritirato_at)}`;
   if (a.stato === 'verificato') return PERSONAGGI_ATTIVI[a.player_id] ? 'Attivo: è nell\'app al posto dell\'avatar' : 'Verificato: lo stiamo disegnando';
   if (a.stato === 'respinto') return 'Non siamo riusciti a verificarla';
   return 'In attesa di verifica: manda il codice a @fantatitano su Instagram';
@@ -138,10 +138,12 @@ function apriPersonaggio(ctx, dopo) {
           <b>${esc(a.nome)}${a.squadra ? ` <span>· ${esc(a.squadra)}</span>` : ''}</b>
           <span class="pf-pg-st">${esc(statoPers(a))}</span>
           <span class="small muted">Codice <b class="mono">${esc(a.codice || '—')}</b> · inviata il ${dataBreve(a.created_at)}</span>
+          ${!a.ritirato_at && a.stato === 'verificato' && PERSONAGGI_ATTIVI[a.player_id]
+    ? `<a class="a-btn" href="#/giocatore/${esc(a.player_id)}">Guarda il tuo personaggio</a>` : ''}
           ${a.ritirato_at ? '' : persConferma === a.id
-    ? `<p class="auth-hint">Entro 7 giorni il personaggio sparisce dall'app e torna l'avatar di sempre. Per riaverlo serve una richiesta nuova.</p>
-             <div class="pf-pg-az"><button class="a-btn danger" data-pg="ritira-si" data-id="${a.id}">Sì, ritiralo</button><button class="a-btn sec" data-pg="annulla">Annulla</button></div>`
-    : `<button class="a-btn sec" data-pg="ritira" data-id="${a.id}">Ritira il personaggio</button>`}
+    ? `<p class="auth-hint">Vuoi davvero annullarla? Entro 7 giorni il personaggio sparisce dall'app e torna l'avatar di sempre. Per riaverlo serve una richiesta nuova.</p>
+             <div class="pf-pg-az"><button class="a-btn danger" data-pg="ritira-si" data-id="${a.id}">Sì, annulla la richiesta</button><button class="a-btn sec" data-pg="tieni">No, la tengo</button></div>`
+    : `<button class="a-btn sec" data-pg="ritira" data-id="${a.id}">Annulla la richiesta</button>`}
         </div>`).join('')}
       ${vive.length ? '' : `${lista.length ? '' : '<p class="auth-hint">Giochi nel campionato del Titano? Ti disegniamo un personaggio a fumetto che ti somiglia, con la maglia della tua squadra. Gratis.</p>'}
         <a class="a-btn" href="#/personaggio">${lista.length ? 'Fai una richiesta nuova' : 'Chiedi il tuo personaggio'}</a>
@@ -149,21 +151,21 @@ function apriPersonaggio(ctx, dopo) {
         <input class="field-input mono" id="pg-cod" placeholder="FT-XXXX" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false">
         ${msg ? `<p class="auth-hint pf-pg-msg" role="alert">${esc(msg)}</p>` : ''}
         <button class="a-btn sec" data-pg="collega" style="margin-top:10px">Collega la richiesta</button>`}
-      <p class="auth-hint">Ritirarlo non costa niente e non ha conseguenze. Puoi farlo anche scrivendo a @fantatitano su Instagram o a support@fantatitano.site.</p>`);
+      <p class="auth-hint">Annullarla non costa niente e non ha conseguenze. Puoi farlo anche scrivendo a @fantatitano su Instagram o a support@fantatitano.site.</p>`);
     const sh = document.getElementById('sheet');
     sh.onclick = async (e) => {
       const b = e.target.closest('[data-pg]'); if (!b) return;
       const v = b.dataset.pg; const id = Number(b.dataset.id);
       if (v === 'ritira') { persConferma = id; disegna(); return; }
-      if (v === 'annulla') { persConferma = null; disegna(); return; }
+      if (v === 'tieni') { persConferma = null; disegna(); return; }
       b.disabled = true;
       if (v === 'ritira-si') {
         try {
           const q = await S.ritiraPersonaggio(id);
           pers = pers.map((a) => (a.id === id ? { ...a, ritirato_at: q || new Date().toISOString() } : a));
           persConferma = null; disegna(); dopo();
-          ctx.toast('Ritirato: entro 7 giorni torna l\'avatar di sempre');
-        } catch (err) { b.disabled = false; ctx.toast(err.message || 'Non è stato possibile ritirarlo: riprova'); }
+          ctx.toast('Richiesta annullata: entro 7 giorni torna l\'avatar di sempre');
+        } catch (err) { b.disabled = false; ctx.toast(err.message || 'Non è stato possibile annullarla: riprova'); }
         return;
       }
       if (v === 'collega') {

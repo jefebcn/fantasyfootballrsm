@@ -5,7 +5,8 @@
  * - Mandato altrove (il link nelle storie apre il browser di Instagram):
  *   nel profilo si scrive il codice e la richiesta diventa tua. Un codice
  *   che non esiste lo dice; quello di un altro account non si prende.
- * - «Ritira il personaggio» chiede conferma, poi scrive la data: nel
+ * - «Annulla la richiesta» (era «Ritira»: Parisi e Grieco, 04/12, lo premevano per
+ *   «ritirare» il personaggio e cancellavano la richiesta) chiede conferma, poi scrive la data: nel
  *   registro c'e' «ritirata» con l'account.
  * SHOT=cartella salva gli screenshot.
  */
@@ -64,13 +65,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await foto(p, '2-profilo');
     await p.click('[data-act="personaggio"]'); await w(600);
     const sh = await p.evaluate(() => document.getElementById('sheet')?.innerText || '');
-    et(sh.includes(codice) && /Ritira il personaggio/i.test(sh), 'il foglio mostra la richiesta col codice e «Ritira il personaggio»');
+    et(sh.includes(codice) && /Annulla la richiesta/i.test(sh), 'il foglio mostra la richiesta col codice e «Annulla la richiesta»');
     await foto(p, '3-foglio');
     await p.click('[data-pg="ritira"]'); await w(400);
-    et(await p.evaluate(() => !!document.querySelector('[data-pg="ritira-si"]')), '«Ritira» chiede conferma');
+    et(await p.evaluate(() => !!document.querySelector('[data-pg="ritira-si"]')), '«Annulla la richiesta» chiede conferma');
     await foto(p, '4-conferma');
-    await p.click('[data-pg="annulla"]'); await w(300);
-    et((await righe(p)).every((r) => !r.ritirato_at), '«Annulla» non ritira niente');
+    await p.click('[data-pg="tieni"]'); await w(300);
+    et((await righe(p)).every((r) => !r.ritirato_at), '«No, la tengo» non annulla niente');
     et(!errori.length, `nessun errore (${errori.join(' | ')})`);
     await ctx.close();
   }
@@ -97,7 +98,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     et(/altro account/.test(await p.evaluate(() => document.querySelector('.pf-pg-msg')?.textContent || '')), 'quello di un altro account non si prende');
     await p.fill('#pg-cod', 'k7q2'); await p.click('[data-pg="collega"]'); await w(700);
     const sh = await p.evaluate(() => document.getElementById('sheet')?.innerText || '');
-    et(/FT-K7Q2/.test(sh) && /Attivo/.test(sh), `col codice (anche senza FT-) la richiesta è sua, e dice che è attivo (${sh.split('\n').slice(0, 4).join(' / ')})`);
+    et(/FT-K7Q2/.test(sh) && /Attivo/.test(sh) && /Guarda il tuo personaggio/i.test(sh), `col codice (anche senza FT-) la richiesta è sua, e dice che è attivo (${sh.split('\n').slice(0, 4).join(' / ')})`);
     await foto(p, '6-collegata');
     await p.click('[data-pg="ritira"]'); await w(300);
     await p.click('[data-pg="ritira-si"]'); await w(700);
@@ -105,10 +106,10 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     et(!!r?.ritirato_at, 'confermato: il ritiro ha la sua data');
     const reg = await p.evaluate(() => JSON.parse(localStorage.getItem('fcs:mock')).tables.consensi_registro || []);
     et(reg.some((x) => x.adesione_id === 41 && x.evento === 'ritirata'), 'e nel registro c\'è «ritirata»');
-    et(/Ritirato il/.test(await p.evaluate(() => document.getElementById('sheet')?.innerText || '')), 'il foglio dice «Ritirato il …»');
+    et(/Richiesta annullata il/.test(await p.evaluate(() => document.getElementById('sheet')?.innerText || '')), 'il foglio dice «Richiesta annullata il …»');
     await foto(p, '7-ritirato');
     await p.click('#sheet-scrim').catch(() => {}); await w(400);
-    et(/Ritirato il/.test(await sotto(p)), 'e anche la riga del profilo');
+    et(/Richiesta annullata il/.test(await sotto(p)), 'e anche la riga del profilo');
     et(!errori.length, `nessun errore (${errori.join(' | ')})`);
     await ctx.close();
   }

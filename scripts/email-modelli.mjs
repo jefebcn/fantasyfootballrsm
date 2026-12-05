@@ -59,7 +59,7 @@ ${sotto}
 <p style="margin:0;font-family:${CORPO};font-size:13px;line-height:1.5;color:${TENUE};text-align:center;">${nota}</p>
 </td></tr>
 </table>
-<p style="margin:18px 0 0;font-family:${CORPO};font-size:12px;line-height:1.5;color:${TENUE};text-align:center;">Fantatitano · il fantacalcio del Campionato Sammarinese<br><a href="${SITO}" style="color:${VIOLA};text-decoration:none;font-weight:700;">Apri l'app</a></p>
+<p style="margin:18px 0 0;font-family:${CORPO};font-size:12px;line-height:1.5;color:${TENUE};text-align:center;">Fantatitano · il fantacalcio del campionato del Titano<br><a href="${SITO}" style="color:${VIOLA};text-decoration:none;font-weight:700;">Apri l'app</a></p>
 </td></tr>
 </table>
 </body></html>
@@ -107,7 +107,7 @@ const BENVENUTO = email({
   h1: 'Benvenuto nel Titano, {{NOME}}!',
   testo: 'Il tuo account è attivo. Da qui si parte in tre mosse:',
   sotto: `<tr><td style="padding:0 28px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">
-${passo(1, '<b>Componi la rosa</b> con i giocatori del Campionato Sammarinese.')}
+${passo(1, '<b>Componi la rosa</b> con i giocatori del campionato del Titano.')}
 ${passo(2, '<b>Entra in una lega</b> o creane una e invita gli amici.')}
 ${passo(3, '<b>Schiera la formazione</b> prima delle partite: si gioca sabato e domenica.')}
 </table></td></tr>
@@ -121,27 +121,7 @@ writeFileSync('supabase/email/benvenuto.html', BENVENUTO);
 
 // La migrazione: il modello sta nel database, il nome lo mette la funzione.
 const [prima, dopo] = BENVENUTO.split('{{NOME}}');
-writeFileSync('supabase/migrations/080-email-benvenuto.sql', `-- 080 · La mail di benvenuto (Alex, 1/12/2026: Resend Pro, niente piu'
--- tetto di 100 e-mail al giorno). Quando un account viene confermato (o nasce
--- gia' confermato, come con Apple e Google) parte una mail con Tito e le tre
--- mosse per cominciare. Come l'avviso ad Alex (avviso-nuovi-iscritti.sql):
--- pg_net verso l'API di Resend, con la chiave gia' salvata in
--- interno.avviso_iscritti_config. Una sola volta per persona
--- (interno.benvenuti); le e-mail anonime di Apple (privaterelay) si saltano,
--- perche' rimbalzano. L'iscrizione conta piu' della mail: qualunque errore qui
--- si segna e si va avanti.
---
--- GENERATA da scripts/email-modelli.mjs (anteprima: supabase/email/benvenuto.html).
-
-create table if not exists interno.benvenuti (
-  utente     uuid primary key,
-  request_id bigint,
-  quando     timestamptz not null default now()
-);
-alter table interno.benvenuti enable row level security;
-revoke all on table interno.benvenuti from public, anon, authenticated;
-
-create or replace function interno.manda_benvenuto()
+const FUNZIONE = `create or replace function interno.manda_benvenuto()
 returns trigger
 language plpgsql
 security definer
@@ -192,7 +172,29 @@ begin
   return new;
 end $$;
 revoke all on function interno.manda_benvenuto() from public;
+`;
 
+writeFileSync('supabase/migrations/080-email-benvenuto.sql', `-- 080 · La mail di benvenuto (Alex, 1/12/2026: Resend Pro, niente piu'
+-- tetto di 100 e-mail al giorno). Quando un account viene confermato (o nasce
+-- gia' confermato, come con Apple e Google) parte una mail con Tito e le tre
+-- mosse per cominciare. Come l'avviso ad Alex (avviso-nuovi-iscritti.sql):
+-- pg_net verso l'API di Resend, con la chiave gia' salvata in
+-- interno.avviso_iscritti_config. Una sola volta per persona
+-- (interno.benvenuti); le e-mail anonime di Apple (privaterelay) si saltano,
+-- perche' rimbalzano. L'iscrizione conta piu' della mail: qualunque errore qui
+-- si segna e si va avanti.
+--
+-- GENERATA da scripts/email-modelli.mjs (anteprima: supabase/email/benvenuto.html).
+
+create table if not exists interno.benvenuti (
+  utente     uuid primary key,
+  request_id bigint,
+  quando     timestamptz not null default now()
+);
+alter table interno.benvenuti enable row level security;
+revoke all on table interno.benvenuti from public, anon, authenticated;
+
+${FUNZIONE}
 -- Chi si e' gia' iscritto prima di oggi non la riceve: si segna come gia' servito.
 insert into interno.benvenuti (utente, request_id)
 select id, null from auth.users where email_confirmed_at is not null
@@ -203,4 +205,14 @@ create trigger manda_benvenuto
   after insert or update of email_confirmed_at on auth.users
   for each row execute function interno.manda_benvenuto();
 `);
-console.log('scritte 5 e-mail e la migrazione 080');
+// 092: la stessa funzione, per aggiornare il database quando cambia il testo
+// (5/12/2026: nel testo il vecchio nome del campionato, regola dei nomi del 02/12).
+writeFileSync('supabase/migrations/092-email-benvenuto-testo.sql', `-- 092 · Aggiorna il testo della mail di benvenuto (5/12/2026): nel piede e
+-- nel primo passo «campionato del Titano» al posto del vecchio nome.
+-- Solo la funzione: tabella, utenti gia' serviti e trigger restano quelli
+-- della 080.
+--
+-- GENERATA da scripts/email-modelli.mjs (anteprima: supabase/email/benvenuto.html).
+
+${FUNZIONE}`);
+console.log('scritte 5 e-mail e le migrazioni 080 e 092');

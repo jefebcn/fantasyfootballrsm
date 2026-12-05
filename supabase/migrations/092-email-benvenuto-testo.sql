@@ -1,0 +1,108 @@
+-- 092 · Aggiorna il testo della mail di benvenuto (5/12/2026): nel piede e
+-- nel primo passo «campionato del Titano» al posto del vecchio nome.
+-- Solo la funzione: tabella, utenti gia' serviti e trigger restano quelli
+-- della 080.
+--
+-- GENERATA da scripts/email-modelli.mjs (anteprima: supabase/email/benvenuto.html).
+
+create or replace function interno.manda_benvenuto()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  c    record;
+  sch  text;
+  rid  bigint;
+  nome text;
+begin
+  if new.email_confirmed_at is null or new.email is null then return new; end if;
+  if tg_op = 'UPDATE' and old.email_confirmed_at is not null then return new; end if;
+  if new.email ilike '%@privaterelay.appleid.com' then return new; end if;
+  if exists (select 1 from interno.benvenuti where utente = new.id) then return new; end if;
+
+  begin
+    select * into c from interno.avviso_iscritti_config where id = 1;
+    if not found then return new; end if;
+    select n.nspname into sch
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where p.proname = 'http_post' and n.nspname in ('net', 'extensions', 'public')
+     order by case n.nspname when 'net' then 1 when 'extensions' then 2 else 3 end
+     limit 1;
+    if sch is null then return new; end if;
+
+    nome := nullif(trim(coalesce(new.raw_user_meta_data->>'display_name', new.raw_user_meta_data->>'name', '')), '');
+    nome := coalesce(split_part(nome, ' ', 1), 'campione');
+
+    execute format(
+      'select %I.http_post(url := $1, headers := $2, body := $3, timeout_milliseconds := $4)', sch)
+      into rid
+      using 'https://api.resend.com/emails',
+            jsonb_build_object('Authorization', 'Bearer ' || c.chiave, 'Content-Type', 'application/json'),
+            jsonb_build_object(
+              'from', c.da,
+              'to', jsonb_build_array(new.email),
+              'subject', 'Benvenuto in Fantatitano, ' || nome || '!',
+              'html', $html$<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<title>Benvenuto in Fantatitano</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#F1EEFB;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Il tuo account è attivo: ecco come partire.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1EEFB;padding:28px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:22px;">
+<tr><td align="center" style="padding:26px 28px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle;padding-right:6px;"><img src="https://fantatitano.site/media/email/corona.png" width="40" height="35" alt="" style="display:block;border:0;"></td>
+<td style="vertical-align:middle;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:32px;line-height:35px;letter-spacing:.5px;white-space:nowrap;"><span style="color:#111111;">FANTA</span><span style="color:#4B06FC;">TITANO</span></td>
+</tr></table>
+</td></tr>
+<tr><td align="center" style="padding:18px 28px 0;">
+<img src="https://fantatitano.site/media/email/tito-nasce.png" width="134" height="180" alt="Tito" style="display:block;border:0;width:134px;height:auto;">
+</td></tr>
+<tr><td align="center" style="padding:14px 28px 0;">
+<h1 style="margin:0 0 12px;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:#111111;">Benvenuto nel Titano, $html$ || interno.html_sicuro(nome) || $html$!</h1>
+<p style="margin:0 0 20px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#3D3A4F;">Il tuo account è attivo. Da qui si parte in tre mosse:</p>
+</td></tr>
+<tr><td style="padding:0 28px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+<tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+<td width="34" style="vertical-align:top;"><div style="width:26px;height:26px;line-height:28px;border-radius:13px;background:#4B06FC;color:#FFFFFF;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:15px;text-align:center;">1</div></td>
+<td style="vertical-align:top;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#3D3A4F;padding-top:2px;"><b>Componi la rosa</b> con i giocatori del campionato del Titano.</td>
+</tr></table></td></tr>
+<tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+<td width="34" style="vertical-align:top;"><div style="width:26px;height:26px;line-height:28px;border-radius:13px;background:#4B06FC;color:#FFFFFF;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:15px;text-align:center;">2</div></td>
+<td style="vertical-align:top;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#3D3A4F;padding-top:2px;"><b>Entra in una lega</b> o creane una e invita gli amici.</td>
+</tr></table></td></tr>
+<tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+<td width="34" style="vertical-align:top;"><div style="width:26px;height:26px;line-height:28px;border-radius:13px;background:#4B06FC;color:#FFFFFF;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:15px;text-align:center;">3</div></td>
+<td style="vertical-align:top;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#3D3A4F;padding-top:2px;"><b>Schiera la formazione</b> prima delle partite: si gioca sabato e domenica.</td>
+</tr></table></td></tr>
+</table></td></tr>
+<tr><td style="padding:6px 28px 18px;"><div style="background:#F1EEFB;border-radius:14px;padding:14px 16px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#3D3A4F;"><span style="font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:16px;letter-spacing:.5px;color:#4B06FC;text-transform:uppercase;">Novità: il FantaFutsal</span><br>Nell'app c'è anche il gioco sul campionato di futsal di San Marino: una rosa in più, stessa sfida.</div></td></tr>
+<tr><td align="center" style="padding:6px 28px 6px;">
+<a href="https://fantatitano.site/" style="display:inline-block;background:#D9F51F;color:#111111;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:15px 34px 13px;border-radius:14px;border-bottom:4px solid #4B06FC;">Apri Fantatitano</a>
+</td></tr>
+<tr><td style="padding:20px 28px 26px;">
+<p style="margin:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#7A7690;text-align:center;">Ricevi questa e-mail perché hai appena creato un account Fantatitano.</p>
+</td></tr>
+</table>
+<p style="margin:18px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#7A7690;text-align:center;">Fantatitano · il fantacalcio del campionato del Titano<br><a href="https://fantatitano.site" style="color:#4B06FC;text-decoration:none;font-weight:700;">Apri l'app</a></p>
+</td></tr>
+</table>
+</body></html>
+$html$),
+            10000;
+    insert into interno.benvenuti (utente, request_id) values (new.id, rid);
+  exception when others then
+    begin
+      insert into interno.benvenuti (utente, request_id) values (new.id, null);
+    exception when others then null;
+    end;
+  end;
+  return new;
+end $$;
+revoke all on function interno.manda_benvenuto() from public;

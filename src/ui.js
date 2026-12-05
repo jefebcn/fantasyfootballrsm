@@ -83,7 +83,7 @@ export const crest = (m, cls = '') => {
   // carica.
   return fotoStemma(m?.crestUrl)
     ? `<span class="crest foto ${cls}" style="background:${fondo}"><img src="${esc(m.crestUrl)}" alt=""></span>`
-    : `<span class="crest ${cls}" style="background:${fondo};color:${inchiostro}">${esc(m.initials)}</span>`;
+    : `<span class="crest ${cls}" style="background:${fondo};color:${inchiostro}">${esc(m?.initials || '')}</span>`;
 };
 
 /**

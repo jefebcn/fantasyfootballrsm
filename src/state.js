@@ -153,13 +153,26 @@ async function loadAll() {
   const contestP = prof.is_judge ? remote.allContestazioni().catch((e) => { onError(e); return null; }) : null;
   [leagues, g] = await Promise.all([legheP, remote.loadGlobal(prof.is_judge)]);
   if (!leagues.some((l) => l.id === prefs.currentLeagueId)) { prefs.currentLeagueId = leagues[0]?.id || null; persistPrefs(); }
-  if (prefs.currentLeagueId) {
+  // Gli scambi arrivano dalla 006 e il mercato dalla 007: su un progetto che
+  // non le ha ancora applicate le tabelle non ci sono, e l'app deve
+  // funzionare comunque — senza quelle schede, non con un errore.
+  const esito = (pr) => pr.then((v) => ({ ok: true, v }), () => ({ ok: false }));
+  // Una lega sparita nel frattempo (LEGA_SPARITA, backend.js) esce
+  // dall'elenco e si apre la prossima, invece della schermata d'errore.
+  let caricata = null;
+  while (prefs.currentLeagueId && !caricata) {
     const id = prefs.currentLeagueId;
-    // Gli scambi arrivano dalla 006 e il mercato dalla 007: su un progetto che
-    // non le ha ancora applicate le tabelle non ci sono, e l'app deve
-    // funzionare comunque — senza quelle schede, non con un errore.
-    const esito = (pr) => pr.then((v) => ({ ok: true, v }), () => ({ ok: false }));
-    const [data, scambi, offerte] = await Promise.all([remote.loadLeague(id), esito(remote.loadScambi(id)), esito(remote.loadOfferte(id))]);
+    try {
+      caricata = await Promise.all([remote.loadLeague(id), esito(remote.loadScambi(id)), esito(remote.loadOfferte(id))]);
+    } catch (e) {
+      if (e?.code !== 'LEGA_SPARITA') throw e;
+      leagues = leagues.filter((l) => l.id !== id);
+      prefs.currentLeagueId = leagues[0]?.id || null; persistPrefs();
+    }
+  }
+  if (caricata) {
+    const id = prefs.currentLeagueId;
+    const [data, scambi, offerte] = caricata;
     base.managers = data.managers; base.rosters = data.rosters;
     base.league = { ...data.league, rules: { ...DEFAULT_RULES, ...data.league.rulesOverride }, managerCount: data.managers.length };
     // Il badge dei Reclutatori (023). A parte, e senza far cadere niente: su

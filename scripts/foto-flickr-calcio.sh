@@ -32,6 +32,7 @@ if [ -z "$DEST" ]; then
 fi
 mkdir -p "$DEST"
 echo "Cartella: $DEST"
+case "$DEST" in *CloudStorage*) ;; *) echo "ATTENZIONE: non è la cartella di Google Drive. Per usarla: bash foto-flickr-calcio.sh \"<percorso di FOTO FSGC>\"";; esac
 
 # 2. gallery-dl in un ambiente suo (lo stesso del futsal: non tocca il Python del Mac).
 VENV="$HOME/.fantatitano-foto"
@@ -76,11 +77,27 @@ print(f'Foto già nella cartella: {len(ids)}')
 PYEOF
 
 # 5. Scaricamento (1024 px, come le foto già catalogate). Salta quelle già scaricate.
-echo "Scarico (sono migliaia di foto, circa 200 KB l'una: lascialo lavorare)..."
+echo "Scarico (sono migliaia di foto, circa 170 KB l'una: lascialo lavorare)..."
 RANGE=(); if [ -n "${FOTO_PROVA:-}" ]; then RANGE=(--range "1-$FOTO_PROVA"); fi
-echo "$ALBUM" | cut -f1 | "$PY" -m gallery_dl --write-metadata -o size-max=1024 -o path-restrict=windows \
-  -o archive-format='{id}' --sleep-request 0.5 --download-archive "$ARCHIVIO" ${RANGE[@]+"${RANGE[@]}"} -d . -i - || \
-  echo "Qualche foto non è arrivata: rilancia lo stesso comando, riprende da dove era."
+# Un album alla volta: se Flickr risponde «502 Bad Gateway» (succede dopo qualche
+# migliaio di foto), aspetta e ritenta lo stesso album fino a 5 volte. Le foto già
+# arrivate restano nell'archivio e non si riscaricano.
+MANCANTI=''
+while IFS=$'\t' read -r URL TITOLO _; do
+  echo "== $TITOLO"
+  for PAUSA in 0 30 60 120 240; do
+    if [ "$PAUSA" -gt 0 ]; then echo "   Flickr non risponde: riprovo tra $PAUSA secondi..."; sleep "$PAUSA"; fi
+    if "$PY" -m gallery_dl --write-metadata -o size-max=1024 -o path-restrict=windows \
+        -o archive-format='{id}' --sleep-request 1 --retries 6 --download-archive "$ARCHIVIO" \
+        ${RANGE[@]+"${RANGE[@]}"} -d . "$URL" < /dev/null; then
+      continue 2
+    fi
+  done
+  MANCANTI="$MANCANTI\n  $TITOLO"
+done <<< "$ALBUM"
+if [ -n "$MANCANTI" ]; then
+  printf "Questi album non sono arrivati tutti (rilancia lo stesso comando più tardi, riprende da dove era):%b\n" "$MANCANTI"
+fi
 
 # 6. Nomi chiari per le cartelle («Calcio a 11 - Giornata 04»...) e catalogo-calcio.csv.
 "$PY" - "$DEST" <<'PYEOF'

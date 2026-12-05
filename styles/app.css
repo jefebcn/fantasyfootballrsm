@@ -3027,14 +3027,19 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .fs-scelta .vr{grid-template-columns:auto 1fr auto auto}
 .fs a.vr,.fs a.chip{text-decoration:none;color:inherit}
 /* Il campo da futsal: parquet chiaro, righe bianche, la Porta in basso. */
-.fs-campo{position:relative;aspect-ratio:2 / 2.6;min-height:420px;border-radius:14px;overflow:hidden;padding:26px 10px 18px;
+.fs-campo{position:relative;aspect-ratio:2 / 2.6;min-height:420px;border-radius:14px;overflow:hidden;padding:26px 16px 18px;
   display:flex;flex-direction:column;justify-content:space-between;
   background:var(--fs-campo);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.18)}
 .fs-righe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fs-righe path,.fs-righe circle,.fs-righe rect{fill:none;stroke:var(--fs-righe);stroke-width:1.6;vector-effect:non-scaling-stroke}
 .fs-righe .pieno{fill:var(--fs-righe)}
-.fs-linea{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-start}
+.fs-linea{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:flex-start;gap:6px}
+/* Tre in fila non stanno larghi 116px nel campo stretto dalla cornice dello
+   sponsor (Alex, 05/12: uscivano dalle linee): le carte si stringono, restano
+   staccate e dentro il campo, e il «+0,1» va sotto la quotazione. */
+.fs-campo .fs-linea>.fs-carta{flex:0 1 116px;min-width:0}
+.fs-campo .fs-linea:has(>:nth-child(3)) .fs-dati{flex-wrap:wrap;row-gap:2px}
 .fs-slot2{display:flex;flex-direction:column;align-items:center;gap:3px;width:124px;background:none;border:0;padding:0;font:inherit;color:#fff;cursor:pointer}
 div.fs-slot2{cursor:default}
 .fs-slot2 b{font:700 12px var(--font-body);background:rgba(11,18,32,.82);padding:2px 7px;border-radius:6px;max-width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3174,7 +3179,7 @@ div.fs-carta{cursor:default}
 .fs-dati{display:flex;gap:3px;max-width:100%;min-width:0;justify-content:center}
 .fs-dati small{min-width:0}
 .fs-panca .fs-dati{flex-direction:column;align-items:center;gap:2px}
-.fs-campo .fs-carta{width:116px}.fs-campo .fs-carta b,.fs-campo .fs-carta small{max-width:116px}
+.fs-campo .fs-carta{width:116px}.fs-campo .fs-carta b,.fs-campo .fs-carta small{max-width:100%}
 .fs-carta .fs-plus{flex:none;font:800 10px var(--font-data)}
 .fs-carta .fs-plus.su{background:var(--fp-v);color:var(--fp-v-ink)}.fs-carta .fs-plus.giu{background:var(--fp-r);color:var(--fp-r-ink)}.fs-carta .fs-plus.zero{background:#E4E4E0;color:#5A5A55}
 .fs-campo .fs-carta.vuoto b{background:rgba(11,18,32,.55)}

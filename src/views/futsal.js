@@ -92,6 +92,7 @@ const ruoloChip = (r) => `<span class="rl rl-${r === 'P' ? 'p' : r === 'D' ? 'd'
 // Nelle liste la maglia della squadra (Alex, 21/11: «al posto della lettera»), col ruolo piccolo nell'angolo.
 const magliaRiga = (club, num, r) => `<span class="fs-mgr">${maglietta(club, r === 'P' ? 'P' : num)}${ruoloChip(r)}</span>`;
 const RUOLI = { P: 'Porta', D: 'Difensore', A: 'Attaccante' };
+const PLURALE = { D: 'Difensori', A: 'Attaccanti' };
 const cr = (x) => fmt(x, 1);
 const piu = (x) => (x > 0 ? `+${fmt(x, 1)}` : x < 0 ? `−${fmt(-x, 1)}` : '0,0');
 /** Il colore del punteggio, a fasce. */
@@ -858,12 +859,28 @@ function scheda(r, idx, id, n, ctx) {
     }
     if (az === 'sost') {
       const altri = inCampo ? pan : tit;
-      sh.querySelector('#fs-mod-sost').innerHTML = `<p class="sheet-sub">${inCampo ? 'Chi entra al suo posto' : 'Al posto di chi'}: se il ruolo è diverso cambia lo schema.</p>
-        <div class="fs-scelta">${altri.map((o) => { const g = F.giocatore(o); return `<button class="vr" data-swap="${o}">${magliaRiga(g.club, g.numero, g.ruolo)}<span class="nm"><b>${esc(nomeG(g))}</b><span>${esc(nomeSq(g.club))} · ${esc(avversario(g.club, n))}</span></span><span class="ev"></span>${punti(numeri(o).media)}</button>`; }).join('')}</div>`;
+      // Due gruppi (Alex, 05/12: «nel 3-1 mi fa selezionare chiunque»): chi ha
+      // lo stesso ruolo lascia lo schema com'è, chi ha l'altro lo cambia, e lo
+      // si dice prima del tocco. Se lo schema non esiste (0-4, 4-0) non si può.
+      const ora = bozza.schema, bonus = R.bonusDifesa.schema;
+      const riga = (o, ok = true) => { const g = F.giocatore(o); return `<button class="vr" data-swap="${o}" ${ok ? '' : 'disabled'}>${magliaRiga(g.club, g.numero, g.ruolo)}<span class="nm"><b>${esc(nomeG(g))}</b><span>${esc(nomeSq(g.club))} · ${esc(avversario(g.club, n))}</span></span><span class="ev"></span>${punti(numeri(o).media)}</button>`; };
+      const stesso = altri.filter((o) => F.giocatore(o).ruolo === r), diversi = altri.filter((o) => F.giocatore(o).ruolo !== r);
+      const nuovo = diversi.length ? schemaDopo(inCampo ? id : diversi[0], inCampo ? diversi[0] : id) : null;
+      const valido = !!R.schemi[nuovo];
+      const testa = (t) => `<div class="fs-scelta-testa">${t}</div>`;
+      sh.querySelector('#fs-mod-sost').innerHTML = `<p class="sheet-sub">${inCampo ? 'Chi entra al suo posto' : 'Al posto di chi'}:</p>
+        <div class="fs-scelta">${stesso.length ? testa(`${PLURALE[r]} · resta il ${ora}${ora === bonus ? ' con il bonus' : ''}`) + stesso.map((o) => riga(o)).join('') : ''}
+        ${diversi.length ? testa(valido ? `${PLURALE[r === 'D' ? 'A' : 'D']} · lo schema diventa <b>${nuovo}</b>${ora === bonus ? ', senza bonus difesa' : nuovo === bonus ? ', con il bonus difesa' : ''}` : `${PLURALE[r === 'D' ? 'A' : 'D']} · non si può: in campo serve almeno un difensore e un attaccante`) + diversi.map((o) => riga(o, valido)).join('') : ''}</div>`;
     }
   };
 }
 
+/** Lo schema dopo che il titolare t lascia il posto al panchinaro p (uguale se hanno lo stesso ruolo). */
+function schemaDopo(t, p) {
+  const s = S(bozza), rt = F.giocatore(t).ruolo, rp = F.giocatore(p).ruolo;
+  if (rt === rp) return bozza.schema;
+  return rt === 'D' ? `${s.D - 1}-${s.A + 1}` : `${s.D + 1}-${s.A - 1}`;
+}
 /** Scambia un giocatore in campo con uno in panchina (in un verso o nell'altro). */
 function scambia(a, b, ctx) {
   const s = S(bozza);
@@ -876,8 +893,9 @@ function scambia(a, b, ctx) {
   } else {
     const dt = bozza.D.slice(0, s.D), db = bozza.D.slice(s.D), at = bozza.A.slice(0, s.A), ab = bozza.A.slice(s.A);
     const via = (arr, x) => arr.filter((y) => y !== x);
-    let nD, nA, nuovo;
-    if (rt === 'D') { nD = [...via(dt, t), t, ...db]; nA = [...at, p, ...via(ab, p)]; nuovo = `${s.D - 1}-${s.A + 1}`; } else { nA = [...via(at, t), t, ...ab]; nD = [...dt, p, ...via(db, p)]; nuovo = `${s.D + 1}-${s.A - 1}`; }
+    const nuovo = schemaDopo(t, p);
+    let nD, nA;
+    if (rt === 'D') { nD = [...via(dt, t), t, ...db]; nA = [...at, p, ...via(ab, p)]; } else { nA = [...via(at, t), t, ...ab]; nD = [...dt, p, ...via(db, p)]; }
     if (!R.schemi[nuovo]) { ctx.toast('In campo serve almeno un difensore e un attaccante'); return; }
     // il nuovo arrivato si mette in fondo alla sua linea, chi esce in testa alla panchina
     bozza.D = nD; bozza.A = nA; bozza.schema = nuovo;

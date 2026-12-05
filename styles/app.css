@@ -3222,6 +3222,9 @@ div.fs-carta{cursor:default}
 .fs-compra-testa span:nth-child(2){text-align:center}
 .fs-compra-testa span:nth-child(3){text-align:right}
 .fs-scelta .fs-compra-testa+.vr{border-top:0}
+.fs-scelta-testa{padding:10px 14px 6px;font:700 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.fs-scelta-testa b{color:var(--text);font-weight:800}
+.fs-scelta .fs-scelta-testa+.vr{border-top:0}
 #sheet .fs-scelta{background:inherit}
 .fs-ordina{margin:8px 0}
 .fs-trend{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:16px}

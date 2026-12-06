@@ -162,6 +162,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'fiorentino_18', file: 'giocatori/fiorentino_18.webp', nome: 'Steger', numero: 77 },
   { id: 'academy_4', file: 'giocatori/academy_4.webp', nome: 'Amici', numero: 24 },
   { id: 'fiorentino_5', file: 'giocatori/fiorentino_5.webp', nome: 'Simiri', numero: 24 },
+  { id: 'fiorentino_22', file: 'giocatori/fiorentino_22.webp', nome: 'Pesciarelli', numero: 7 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -211,6 +212,7 @@ export const PERSONAGGI_ATTIVI = {
   fiorentino_18: 'giocatori/fiorentino_18.webp', // Luciano Steger (FT-8J86, 05/12)
   academy_4: 'giocatori/academy_4.webp', // Pietro Amici (FT-4NBE, 06/12)
   fiorentino_5: 'giocatori/fiorentino_5.webp', // Cristian Simiri (FT-6SC8, 06/12)
+  fiorentino_22: 'giocatori/fiorentino_22.webp', // Manuel Pesciarelli (FT-UJCZ, 06/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

@@ -164,6 +164,9 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'fiorentino_5', file: 'giocatori/fiorentino_5.webp', nome: 'Simiri', numero: 24 },
   { id: 'fiorentino_22', file: 'giocatori/fiorentino_22.webp', nome: 'Pesciarelli', numero: 7 },
   { id: 'libertas_7', file: 'giocatori/libertas_7.webp', nome: 'Ginobi', numero: 27 },
+  { id: 'trepenne_26', file: 'giocatori/trepenne_26.webp', nome: 'Carrer', numero: 17 },
+  { id: 'cosmos_11', file: 'giocatori/cosmos_11.webp', nome: 'Sartini', numero: 9 },
+  { id: 'academy_14', file: 'giocatori/academy_14.webp', nome: 'Canarezza', numero: 27 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -215,6 +218,9 @@ export const PERSONAGGI_ATTIVI = {
   fiorentino_5: 'giocatori/fiorentino_5.webp', // Cristian Simiri (FT-6SC8, 06/12)
   fiorentino_22: 'giocatori/fiorentino_22.webp', // Manuel Pesciarelli (FT-UJCZ, 06/12)
   libertas_7: 'giocatori/libertas_7.webp', // Kristian Ginobi (FT-8BCC, 06/12)
+  trepenne_26: 'giocatori/trepenne_26.webp', // Alexander Carrer (FT-NY5E, 06/12)
+  cosmos_11: 'giocatori/cosmos_11.webp', // Nicola Sartini (FT-87TR, 06/12)
+  academy_14: 'giocatori/academy_14.webp', // Lorenzo Canarezza (FT-SZVA, 06/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

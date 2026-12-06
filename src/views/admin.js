@@ -473,6 +473,7 @@ function attivita(r) {
       <span class="barra"><i style="width:${pe.iscritti ? Math.round(((v || 0) / pe.iscritti) * 100) : 0}%"></i></span><b>${v ?? 0}</b><small>${pc(v || 0, pe.iscritti)}</small></div>`).join('')}</div>
 
     ${provenienza(r.provenienza)}
+    ${arrivi(r.arrivi)}
 
     <div class="a-sec"><b>Futsal</b><span>formazioni per giornata</span></div>
     ${(fs.giornate || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Giornata</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
@@ -532,6 +533,19 @@ function provenienza(p) {
     ${righeDa.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Iscritti da</th><th>7 giorni</th><th>30 giorni</th><th>In tutto</th></tr></thead>
       <tbody>${righeDa.map((k) => `<tr><td>${ORIGINI[k]}</td><td>${(da.sette || {})[k] || 0}</td><td>${(da.trenta || {})[k] || 0}</td><td><b>${(da.tutti || {})[k] || 0}</b></td></tr>`).join('')}</tbody></table></div>
       <p class="small muted" style="margin:-4px 2px 0">Dove hanno compilato l'iscrizione. «Non si sa» = iscritti prima di questa funzione.</p>` : ''}`;
+}
+
+/** Arrivi dai link dei siti amici (095): totali per fonte e pagina d'arrivo. */
+const FONTI = { titanpulse: 'Titan Pulse' };
+function arrivi(a) {
+  if (a === undefined) return '';
+  if (!a) return `<div class="a-sec"><b>Arrivi dai siti amici</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>095</b>.</p>`;
+  const righe = a.righe || [];
+  return `<div class="a-sec"><b>Arrivi dai siti amici</b><span>${a.dal ? `si conta dal ${esc(dateIt(`${a.dal}T12:00:00`))}` : 'si comincia a contare da adesso'}</span></div>
+    ${righe.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Da</th><th>Oggi</th><th>7 giorni</th><th>30 giorni</th><th>In tutto</th></tr></thead>
+      <tbody>${righe.map((x) => `<tr><td>${esc(FONTI[x.fonte] || x.fonte)} · ${esc(x.pagina)}</td><td>${x.oggi || 0}</td><td>${x.sette || 0}</td><td>${x.trenta || 0}</td><td><b>${x.tutti || 0}</b></td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessun arrivo dai link.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Aperture dell'app dal link, anche senza iscriversi: una per volta che si apre. Si salva solo il totale, non chi.</p>`;
 }
 
 function andamento(persone) {
@@ -1295,8 +1309,8 @@ export const adminConsole = {
         if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
           caricoAttivita = true;
           try {
-            const [att, prov, nat] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null)]);
-            cache.attivita = att && { ...att, provenienza: prov, natale: nat };
+            const [att, prov, nat, arr] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null), S.adminArrivi().catch(() => null)]);
+            cache.attivita = att && { ...att, provenienza: prov, natale: nat, arrivi: arr };
           } finally { caricoAttivita = false; }
           ctx.render();
         }

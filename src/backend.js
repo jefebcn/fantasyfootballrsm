@@ -921,6 +921,16 @@ export function segnaProvenienza(dove) {
   if (!sb) return Promise.resolve(false);
   return sb.rpc('segna_provenienza', { p_dove: dove }).then(({ error }) => !error, () => false);
 }
+/** Arrivo da un link di un sito amico (095): +1 al totale del giorno, anche senza accesso. */
+export function segnaArrivo(fonte, pagina) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_arrivo', { p_fonte: fonte, p_pagina: pagina || '' }).then(({ error }) => !error, () => false);
+}
+/** Arrivi dai link dei siti amici, solo per il proprietario (095). null se manca. */
+export async function adminArrivi() {
+  const { data, error } = await sb.rpc('admin_arrivi');
+  return error ? null : data || null;
+}
 /** App Store, app Android o sito: solo totali, solo per il proprietario (077). null se manca. */
 export async function adminProvenienza() {
   const { data, error } = await sb.rpc('admin_provenienza');

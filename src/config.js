@@ -158,8 +158,9 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'faetano_21', file: 'giocatori/faetano_21.webp', nome: 'Ulizio', numero: 5 },
   { id: 'faetano_4', file: 'giocatori/faetano_4.webp', nome: 'Tugliani', numero: 4 },
   { id: 'fiorentino_4', file: 'giocatori/fiorentino_4.webp', nome: 'Costantini', numero: 23 },
-  { id: 'cailungo_6', file: 'giocatori/cailungo_6.webp', nome: 'Parisi', numero: 33 },
+  { id: 'cailungo_6', file: 'giocatori/cailungo_6b.webp', nome: 'Parisi', numero: 33 },
   { id: 'fiorentino_18', file: 'giocatori/fiorentino_18.webp', nome: 'Steger', numero: 77 },
+  { id: 'academy_4', file: 'giocatori/academy_4.webp', nome: 'Amici', numero: 24 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -205,8 +206,9 @@ export const PERSONAGGI_ATTIVI = {
   faetano_21: 'giocatori/faetano_21.webp', // Andrea Ulizio (FT-CLY2, 04/12)
   faetano_4: 'giocatori/faetano_4.webp', // Samuele Tugliani (FT-HVXT, 04/12)
   fiorentino_4: 'giocatori/fiorentino_4.webp', // Mattia Costantini (FT-CQSG, 05/12)
-  cailungo_6: 'giocatori/cailungo_6.webp', // Ciro Parisi (FT-X6LM, 05/12)
+  cailungo_6: 'giocatori/cailungo_6b.webp', // Ciro Parisi (FT-X6LM, 05/12; disegno nuovo 06/12)
   fiorentino_18: 'giocatori/fiorentino_18.webp', // Luciano Steger (FT-8J86, 05/12)
+  academy_4: 'giocatori/academy_4.webp', // Pietro Amici (FT-4NBE, 06/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

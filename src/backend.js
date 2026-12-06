@@ -470,12 +470,17 @@ export async function loadLeague(id) {
   // Insieme, non in fila: un `await` dentro l'elenco di Promise.all aspetta
   // ogni richiesta prima di far partire la successiva (vedi insieme()).
   const [league, members, rosters, lineups, contest] = await Promise.all([
-    insieme(sb.from('leagues').select('*').eq('id', id).single()),
+    insieme(sb.from('leagues').select('*').eq('id', id).maybeSingle()),
     insieme(sb.from('league_members').select('*, profile:profiles!league_members_user_id_fkey(display_name), vice:profiles!league_members_vice_user_id_fkey(display_name)').eq('league_id', id).order('created_at')),
     tutte(() => sb.from('rosters').select('member_id, player_id, price_paid').eq('league_id', id).is('released_at', null).order('member_id').order('player_id')),
     tutte(() => sb.from('lineups').select('member_id, matchday, lineup, submitted_at').eq('league_id', id).order('matchday').order('member_id')),
     insieme(sb.from('contestazioni').select('*').eq('league_id', id).order('created_at', { ascending: false })),
   ]);
+  // La lega puo' sparire tra l'elenco e questa lettura (eliminata da un
+  // admin, 090, o due caricamenti che si accavallano al login): con .single()
+  // era «Cannot coerce the result to a single JSON object» (errori_app 5/12).
+  // Ora si segnala e chi chiama passa a un'altra lega.
+  if (!league) throw Object.assign(new Error('Questa lega non c\'è più'), { code: 'LEGA_SPARITA' });
   const managers = members.map(toManager);
   // 061: il codice del vice sta in codici_vice e la policy fa leggere solo i propri.
   // Senza la tabella (database non ancora aggiornato) resta quello di league_members.

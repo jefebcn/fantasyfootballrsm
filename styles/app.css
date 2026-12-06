@@ -1312,6 +1312,13 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
    ========================================================================== */
 
 /* --- splash: la prima cosa che si vede, con il marchio, non una scritta --- */
+/* Prima che parta app.js nel #app c'e' il testo per i motori (index.html):
+   resta nella pagina ma non si vede, e lo schermo ha gia' lo sfondo dello
+   splash, cosi' all'apertura non lampeggia una scritta. Se dopo 6 secondi
+   l'app non e' partita, il testo compare. */
+#app:has(> .seo-avvio){min-height:100vh;min-height:100dvh;background:var(--grad-hero);color:#fff}
+.seo-avvio{animation:seo-avvio 0s 6s both}
+@keyframes seo-avvio{from{visibility:hidden}to{visibility:visible}}
 .splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--grad-hero);color:#fff;text-align:center}
 /* La larghezza del marchio la decide lo schermo: 230px su un telefono, meno
    sui piu' stretti (l'iPhone SE e' largo 320) e un filo di piu' sul tablet.

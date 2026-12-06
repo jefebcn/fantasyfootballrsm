@@ -3787,6 +3787,15 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .gioca .gt-nuova{position:absolute;top:9px;right:8px;font:700 9.5px/1 var(--font-body);font-style:normal;letter-spacing:.06em;
   text-transform:uppercase;padding:3px 6px;border-radius:999px;color:var(--primary-ink,var(--primary));border:1px solid currentColor}
+/* Duello: Tito con le due pillole sulla destra (Alex, 06/12: «procedi a
+   inserire tito»); sfondo scuro anche col tema chiaro, testi bianchi. */
+.gioca .gtile.du-home{overflow:hidden;border-color:rgba(255,255,255,.14);
+  background:linear-gradient(90deg,rgba(5,8,13,.95) 0%,rgba(5,8,13,.75) 38%,rgba(5,8,13,0) 62%),
+    url(/media/tito/duello-tessera.webp) right -14px center/auto 118% no-repeat #05080d}
+.gioca .gtile.du-home .gt-ico{background:rgba(0,0,0,.55)}
+.gioca .gtile.du-home b,.gioca .gtile.du-home > span:last-child{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.gioca .gtile.du-home b small{color:rgba(255,255,255,.7)}
+.gioca .gtile.du-home .gt-nuova{color:var(--c-lime,#D9F51F);background:rgba(0,0,0,.55)}
 
 /* Pronostici, ritocchi del 26/11: introduzione di una riga, ogni nome sopra
    il suo tasto (1 sotto la squadra di casa, 2 sotto quella fuori) e intero,

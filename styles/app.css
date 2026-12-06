@@ -3796,6 +3796,13 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .gioca .gtile.du-home b,.gioca .gtile.du-home > span:last-child{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .gioca .gtile.du-home b small{color:rgba(255,255,255,.7)}
 .gioca .gtile.du-home .gt-nuova{color:var(--c-lime,#D9F51F);background:rgba(0,0,0,.55)}
+/* Coppa: Tito in ginocchio con la coppa a tre torri (Alex, 06/12). */
+.gioca .gtile.cf-home{overflow:hidden;border-color:rgba(255,255,255,.14);
+  background:linear-gradient(90deg,rgba(5,8,13,.95) 0%,rgba(5,8,13,.75) 38%,rgba(5,8,13,0) 62%),
+    url(/media/tito/coppa-tessera.webp) right -10px center/auto 112% no-repeat #05080d}
+.gioca .gtile.cf-home .gt-ico{background:rgba(0,0,0,.55);color:var(--c-lime,#D9F51F)}
+.gioca .gtile.cf-home b,.gioca .gtile.cf-home > span:last-child{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.gioca .gtile.cf-home .gt-nuova{color:var(--c-lime,#D9F51F);background:rgba(0,0,0,.55)}
 
 /* Pronostici, ritocchi del 26/11: introduzione di una riga, ogni nome sopra
    il suo tasto (1 sotto la squadra di casa, 2 sotto quella fuori) e intero,

@@ -157,7 +157,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cailungo_1', file: 'giocatori/cailungo_1.webp', nome: 'Tordella', numero: 71 },
   { id: 'faetano_21', file: 'giocatori/faetano_21.webp', nome: 'Ulizio', numero: 5 },
   { id: 'faetano_4', file: 'giocatori/faetano_4.webp', nome: 'Tugliani', numero: 4 },
-  { id: 'fiorentino_4', file: 'giocatori/fiorentino_4.webp', nome: 'Costantini', numero: 23 },
+  { id: 'fiorentino_4', file: 'giocatori/fiorentino_4b.webp', nome: 'Costantini', numero: 23 },
   { id: 'cailungo_6', file: 'giocatori/cailungo_6b.webp', nome: 'Parisi', numero: 33 },
   { id: 'fiorentino_18', file: 'giocatori/fiorentino_18.webp', nome: 'Steger', numero: 77 },
   { id: 'academy_4', file: 'giocatori/academy_4.webp', nome: 'Amici', numero: 24 },
@@ -205,7 +205,7 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_1: 'giocatori/cailungo_1.webp', // Manuel Tordella (FT-CHQ4, 04/12)
   faetano_21: 'giocatori/faetano_21.webp', // Andrea Ulizio (FT-CLY2, 04/12)
   faetano_4: 'giocatori/faetano_4.webp', // Samuele Tugliani (FT-HVXT, 04/12)
-  fiorentino_4: 'giocatori/fiorentino_4.webp', // Mattia Costantini (FT-CQSG, 05/12)
+  fiorentino_4: 'giocatori/fiorentino_4b.webp', // Mattia Costantini (FT-CQSG, 05/12; disegno nuovo 06/12)
   cailungo_6: 'giocatori/cailungo_6b.webp', // Ciro Parisi (FT-X6LM, 05/12; disegno nuovo 06/12)
   fiorentino_18: 'giocatori/fiorentino_18.webp', // Luciano Steger (FT-8J86, 05/12)
   academy_4: 'giocatori/academy_4.webp', // Pietro Amici (FT-4NBE, 06/12)

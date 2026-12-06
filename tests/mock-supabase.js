@@ -310,6 +310,16 @@ export function createClient(_url, _key, opts) {
           if (args.p_tipo === 'vista') riga.viste++; else riga.tocchi++;
           persisti(); return { data: null, error: null };
         }
+        // 095: arrivi dai link dei siti amici, anche senza accesso
+        if (name === 'segna_arrivo') {
+          if (args.p_fonte !== 'titanpulse') return { data: null, error: null };
+          const pagina = /^[a-z0-9-]{1,20}$/.test(String(args.p_pagina || '').toLowerCase()) ? String(args.p_pagina).toLowerCase() : 'altro';
+          const giorno = new Date().toISOString().slice(0, 10);
+          let r = T('arrivi').find((x) => x.giorno === giorno && x.fonte === args.p_fonte && x.pagina === pagina);
+          if (!r) { r = { giorno, fonte: args.p_fonte, pagina, volte: 0 }; T('arrivi').push(r); }
+          r.volte++;
+          persisti(); return { data: null, error: null };
+        }
         if (!userId) throw new Error('non autenticato');
         // Il negozio della lega aperta (019). Le regole sono quelle della
         // funzione vera, nello stesso ordine: se qui fossero piu' larghe, la
@@ -676,6 +686,13 @@ export function createClient(_url, _key, opts) {
             usano: { 'app-ios': n('app_ios_at'), 'app-android': n('app_android_at'), 'sito-home': n('sito_home_at'), sito: n('sito_at') },
             solo_sito: v.filter((x) => !x.app_ios_at && !x.app_android_at).length,
             iscritti_da: { sette: { sito: v.length }, trenta: { sito: v.length }, tutti: { sito: v.length } } }, error: null };
+        }
+        // 095: i totali degli arrivi solo al proprietario
+        if (name === 'admin_arrivi') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const v = T('arrivi'); const per = new Map();
+          for (const x of v) { const k = `${x.fonte}|${x.pagina}`; const r = per.get(k) || { fonte: x.fonte, pagina: x.pagina, oggi: 0, sette: 0, trenta: 0, tutti: 0 }; r.oggi += x.volte; r.sette += x.volte; r.trenta += x.volte; r.tutti += x.volte; per.set(k, r); }
+          return { data: { dal: v.map((x) => x.giorno).sort()[0] || null, righe: [...per.values()].sort((a, b) => b.tutti - a.tutti) }, error: null };
         }
         if (name === 'admin_natale') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');

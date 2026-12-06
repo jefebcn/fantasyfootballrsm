@@ -93,6 +93,7 @@ export async function init() {
       remote.onAuth(async (u) => { const was = user?.id; user = u; if (u?.id !== was) { await loadAll(); notify(); segnaAccesso(); } });
     }
     ready = true;
+    segnaArrivo();
     if (user && !prefs.onboarded) { prefs.onboarded = true; persistPrefs(); }
     await loadAll();
     programmaAlLock();
@@ -1404,6 +1405,26 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
  * per chi era iscritto da prima.
  */
 let provenienzaInCorso = false;
+/**
+ * Arrivi dai link dei siti amici (095, Alex 06/12): Titan Pulse porta qui con
+ * ?utm_source=titanpulse&utm_content=home|articolo|calcio|futsal. Si conta
+ * anche chi non e' iscritto, una volta per apertura (solo il totale, non chi);
+ * poi i parametri spariscono dall'indirizzo, cosi' non finiscono nei link
+ * condivisi da chi e' arrivato cosi'.
+ */
+function segnaArrivo() {
+  let q; try { q = new URLSearchParams(location.search); } catch { return; }
+  const fonte = (q.get('utm_source') || '').toLowerCase();
+  if (!/^[a-z0-9-]{2,30}$/.test(fonte)) return;
+  let gia = false;
+  try { gia = sessionStorage.getItem('ft.arrivo') === fonte; sessionStorage.setItem('ft.arrivo', fonte); } catch { /* senza memoria si conta lo stesso */ }
+  if (!gia) remote.segnaArrivo(fonte, (q.get('utm_content') || '').toLowerCase());
+  try {
+    for (const k of [...q.keys()]) if (k.startsWith('utm_')) q.delete(k);
+    const resto = q.toString();
+    history.replaceState(history.state, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+  } catch { /* l'indirizzo resta com'e' */ }
+}
 function segnaProvenienza() {
   if (!user || provenienzaInCorso) return;
   const dove = origine(); const k = `ft.origine.${user.id}`;
@@ -1417,6 +1438,7 @@ function segnaProvenienza() {
   });
 }
 export const adminProvenienza = () => remote.adminProvenienza();
+export const adminArrivi = () => remote.adminArrivi();
 export const adminNatale = () => remote.adminNatale();
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
 export const adminAttivita = (giorni) => remote.adminAttivita(giorni);

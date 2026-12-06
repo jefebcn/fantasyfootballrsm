@@ -88,6 +88,11 @@ APERTE="$APERTE conta_banner"
 # col codice FT-XXXX di un personaggio VERIFICATO; i codici sbagliati hanno
 # un tetto (30 all'ora per gli anonimi) e la tabella l'anonimo non la scrive.
 APERTE="$APERTE segnala_assenza"
+# E segna_arrivo (095): chi arriva dal link di un sito amico (Titan Pulse) si
+# conta anche prima di iscriversi, che e' proprio il numero che serve. Come
+# conta_sponsor: fonti in lista chiusa, pagina corta, un tetto al giorno,
+# nessun ritorno, e la tabella l'anonimo non la scrive.
+APERTE="$APERTE segna_arrivo"
 # Su una riga sola, con uno spazio davanti e dietro: il confronto piu' sotto
 # cerca " nome " e i ritorni a capo dell'elenco lo facevano fallire per gli
 # ultimi di ogni riga. Preso dal guardiano stesso alla prima corsa, che e' il
@@ -172,6 +177,19 @@ for pr in select insert update delete; do
     ok "l'anonimo non ha $pr sugli errori"
   else
     ko "l'anonimo ha $pr su errori_app"
+  fi
+done
+
+if [ "$(V "select pg_get_function_result('public.segna_arrivo(text,text)'::regprocedure)")" = void ]; then
+  ok "segna_arrivo non restituisce niente"
+else
+  ko "segna_arrivo ora restituisce qualcosa: da anonimo diventa una finestra sul database"
+fi
+for pr in select insert update delete; do
+  if [ "$(V "select has_table_privilege('anon','public.arrivi','$pr')")" = f ]; then
+    ok "l'anonimo non ha $pr sugli arrivi"
+  else
+    ko "l'anonimo ha $pr su arrivi: i numeri si scrivono a mano"
   fi
 done
 

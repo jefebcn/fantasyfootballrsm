@@ -13,6 +13,7 @@
 --  - le fonti sono una lista chiusa (qui sotto): niente righe inventate;
 --  - la pagina e' una parola corta, se no diventa «altro»;
 --  - il telefono la manda una volta per apertura (sessionStorage).
+--  - un tetto: al massimo 5000 al giorno per fonte (come conta_sponsor).
 --
 --  1. arrivi: (giorno, fonte, pagina, volte). Nessuno la legge direttamente.
 --  2. segna_arrivo(fonte, pagina): +1, per anon e authenticated.
@@ -39,6 +40,7 @@ begin
   -- le fonti che conosciamo: una nuova si aggiunge qui
   if p_fonte is null or p_fonte not in ('titanpulse') then return; end if;
   if pag !~ '^[a-z0-9-]{1,20}$' then pag := 'altro'; end if;
+  if (select coalesce(sum(volte), 0) from public.arrivi where giorno = oggi and fonte = p_fonte) >= 5000 then return; end if;
   insert into public.arrivi (giorno, fonte, pagina, volte) values (oggi, p_fonte, pag, 1)
   on conflict (giorno, fonte, pagina) do update set volte = public.arrivi.volte + 1;
   delete from public.arrivi where giorno < oggi - 400;

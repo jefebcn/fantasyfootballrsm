@@ -65,6 +65,12 @@ const PESI_LANCIO = [['fantapunti', 4], ['gol', 2], ['media', 2], ['presenze', 1
 const PESI = [...PESI_LANCIO, ['minuti', 1], ['cartellini', 1], ['forma', 2], ['record', 1], ['totale', 1], ['eta', 1], ['classifica', 1], ['inviolate', 1]];
 /** Le domande nuove valgono da qui: i duelli gia' giocati (e salvati) restano quelli. */
 export const VARIE_DAL = '2026-12-07';
+/**
+ * Tre tentativi al giorno dal 7/12 (Alex, 06/12, 094): al primo errore il
+ * tentativo finisce e se ne apre un altro, coi suoi duelli; in classifica
+ * conta il migliore del giorno.
+ */
+export const tentativiDel = (giorno) => (giorno >= VARIE_DAL ? 3 : 1);
 
 /**
  * I duelli del giorno. `dati`: { giocatori: [{ id }], giornata, fantapunti:
@@ -73,9 +79,11 @@ export const VARIE_DAL = '2026-12-07';
  * extra: Map id→{ record, totale, inviolate }, eta: Map id→anni,
  * posizione: Map id→posto della sua squadra in classifica }.
  * Ogni duello: { domanda, a, b, va, vb } con a e b id, va e vb i numeri.
+ * Ogni tentativo ha i suoi duelli (dopo il primo i numeri si sono visti);
+ * il tentativo 1 ha il seme di sempre.
  */
-export function duelliDel(giorno, dati) {
-  const r = dado(`duello|${giorno}`);
+export function duelliDel(giorno, dati, tentativo = 1) {
+  const r = dado(tentativo > 1 ? `duello|${giorno}|${tentativo}` : `duello|${giorno}`);
   const pesi = giorno >= VARIE_DAL ? PESI : PESI_LANCIO;
   const totale = pesi.reduce((s, [, p]) => s + p, 0);
   const pesca = (lista) => lista[Math.floor(r() * lista.length)];

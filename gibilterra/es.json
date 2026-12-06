@@ -1350,7 +1350,11 @@
  "Il tuo record: {n}": "Tu récord: {n}",
  "Domani un duello nuovo, dalla mezzanotte.": "Mañana un duelo nuevo, desde medianoche.",
  "Il Duello parte a stagione iniziata: torna dopo le prime giornate.": "El Duelo empieza con la temporada en marcha: vuelve tras las primeras jornadas.",
- "Ogni giorno si sommano i duelli presi di fila.": "Cada día se suman los duelos acertados seguidos.",
+ "Ogni giorno conta il tuo tentativo migliore: si sommano i duelli presi di fila.": "Cada día cuenta tu mejor intento: se suman los duelos acertados seguidos.",
+ "tentativo {k} di {n}": "intento {k} de {n}",
+ "Conta il migliore di oggi: {n}": "Cuenta el mejor de hoy: {n}",
+ "Riprova · tentativo {k} di {n}": "Reintentar · intento {k} de {n}",
+ "<b>🔁 Tre tentativi al giorno</b>Sbagli? Ne hai altri due, con duelli nuovi. In classifica conta il migliore.": "<b>🔁 Tres intentos al día</b>¿Fallas? Tienes otros dos, con duelos nuevos. En la clasificación cuenta el mejor.",
  "La classifica arriva presto.": "La clasificación llega pronto.",
  "Ancora nessuno questo mese: il primo posto è libero.": "Nadie todavía este mes: el primer puesto está libre."
 }

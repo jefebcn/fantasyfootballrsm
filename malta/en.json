@@ -1349,7 +1349,11 @@
  "Il tuo record: {n}": "Your best: {n}",
  "Domani un duello nuovo, dalla mezzanotte.": "A new duel tomorrow, from midnight.",
  "Il Duello parte a stagione iniziata: torna dopo le prime giornate.": "Duel starts once the season is under way: come back after the first rounds.",
- "Ogni giorno si sommano i duelli presi di fila.": "Each day, the duels you get in a row are added up.",
+ "Ogni giorno conta il tuo tentativo migliore: si sommano i duelli presi di fila.": "Each day your best attempt counts: the duels you get in a row are added up.",
+ "tentativo {k} di {n}": "attempt {k} of {n}",
+ "Conta il migliore di oggi: {n}": "Today's best counts: {n}",
+ "Riprova · tentativo {k} di {n}": "Try again · attempt {k} of {n}",
+ "<b>🔁 Tre tentativi al giorno</b>Sbagli? Ne hai altri due, con duelli nuovi. In classifica conta il migliore.": "<b>🔁 Three attempts a day</b>Got one wrong? You have two more, with new duels. Your best one counts in the table.",
  "La classifica arriva presto.": "The leaderboard is coming soon.",
  "Ancora nessuno questo mese: il primo posto è libero.": "Nobody yet this month: first place is up for grabs."
 }

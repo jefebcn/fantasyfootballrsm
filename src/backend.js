@@ -848,16 +848,16 @@ export async function salvaPartitaGioco(giorno, tentativi, vinto) {
   return !error;
 }
 /** Duello (093): la partita di oggi, per la classifica del mese. */
-export async function salvaDuello(giorno, scelte, fila, chiusa) {
+export async function salvaDuello(giorno, scelte, fila, chiusa, tentativo = 1) {
   if (!sb) return false;
-  const { error } = await sb.rpc('salva_duello', { p_giorno: giorno, p_scelte: scelte, p_fila: fila, p_chiusa: chiusa });
+  const { error } = await sb.rpc('salva_duello', { p_giorno: giorno, p_scelte: scelte, p_fila: fila, p_chiusa: chiusa, p_tentativo: tentativo });
   return !error;
 }
-/** La mia partita di un giorno salvata sul server (null se non c'e'). */
+/** I miei tentativi di un giorno salvati sul server, in ordine (094); null se non si legge. */
 export async function mioDuello(giorno) {
   if (!sb) return null;
   const { data, error } = await sb.rpc('mio_duello', { p_giorno: giorno });
-  return error ? null : (data && data[0]) || null;
+  return error ? null : data || [];
 }
 /** La classifica del mese: tutti, o solo la lega. null se la 093 non c'e'. */
 export async function duelloClassifica(mese, lega) {

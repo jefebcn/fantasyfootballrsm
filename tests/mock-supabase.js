@@ -1118,19 +1118,27 @@ export function createClient(_url, _key, opts) {
         // Duello (093): come il server, le scelte si allungano e una partita chiusa non si riapre
         if (name === 'salva_duello') {
           const g = String(args.p_giorno || ''); const sc = String(args.p_scelte || ''); const f = Number(args.p_fila);
-          if (!userId || !g || !/^[ab]{1,60}$/.test(sc) || !(f >= 0 && f <= sc.length)) return { data: null, error: null };
-          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === g);
-          if (!r) T('duello_partite').push({ user_id: userId, giorno: g, scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
+          const k = Number(args.p_tentativo ?? 1);
+          if (!userId || !g || !/^[ab]{1,60}$/.test(sc) || !(f >= 0 && f <= sc.length) || !(k >= 1 && k <= 3)) return { data: null, error: null };
+          // 094: il tentativo 2 solo dopo il 1 chiuso, il 3 dopo il 2, e solo dal 7/12
+          if (k > 1 && (g < '2026-12-07' || !T('duello_partite').some((x) => x.user_id === userId && x.giorno === g && (x.tentativo || 1) === k - 1 && x.chiusa))) return { data: null, error: null };
+          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === g && (x.tentativo || 1) === k);
+          if (!r) T('duello_partite').push({ user_id: userId, giorno: g, tentativo: k, scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
           else if (!r.chiusa && sc.startsWith(r.scelte) && f >= r.fila) Object.assign(r, { scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
           persisti(); return { data: null, error: null };
         }
         if (name === 'mio_duello') {
-          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === args.p_giorno);
-          return { data: r ? [{ scelte: r.scelte, fila: r.fila, chiusa: r.chiusa }] : [], error: null };
+          const righe = T('duello_partite').filter((x) => x.user_id === userId && x.giorno === args.p_giorno).sort((x, y) => (x.tentativo || 1) - (y.tentativo || 1));
+          return { data: righe.map((r) => ({ scelte: r.scelte, fila: r.fila, chiusa: r.chiusa, tentativo: r.tentativo || 1 })), error: null };
         }
         if (name === 'duello_classifica') {
           const mese = String(args.p_mese || now()).slice(0, 7); const somme = new Map();
+          // 094: di ogni giorno il tentativo migliore
+          const migliori = new Map();
           for (const r of T('duello_partite').filter((x) => x.giorno.startsWith(mese))) {
+            const k = `${r.user_id}|${r.giorno}`; if (!migliori.has(k) || migliori.get(k).fila < r.fila) migliori.set(k, r);
+          }
+          for (const r of migliori.values()) {
             if (args.p_lega && !T('league_members').some((m) => m.league_id === args.p_lega && m.user_id === r.user_id)) continue;
             const s0 = somme.get(r.user_id) || { totale: 0, migliore: 0, giorni: 0 };
             somme.set(r.user_id, { totale: s0.totale + r.fila, migliore: Math.max(s0.migliore, r.fila), giorni: s0.giorni + 1 });

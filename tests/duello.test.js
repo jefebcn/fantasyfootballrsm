@@ -89,3 +89,14 @@ test('porta inviolata: solo fra portieri', () => {
     }
   }
 });
+
+test('tre tentativi dal 7 dicembre, ognuno coi suoi duelli; il primo come prima', async () => {
+  const { tentativiDel } = await import('../src/duello.js');
+  assert.equal(tentativiDel('2026-12-06'), 1);
+  assert.equal(tentativiDel('2026-12-07'), 3);
+  const t1 = duelliDel('2026-12-08', piu), t2 = duelliDel('2026-12-08', piu, 2), t3 = duelliDel('2026-12-08', piu, 3);
+  assert.deepEqual(t1, duelliDel('2026-12-08', piu, 1));
+  assert.notDeepEqual(t1.slice(0, 5), t2.slice(0, 5));
+  assert.notDeepEqual(t2.slice(0, 5), t3.slice(0, 5));
+  assert.deepEqual(t2, duelliDel('2026-12-08', piu, 2));
+});

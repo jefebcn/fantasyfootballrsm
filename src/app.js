@@ -405,7 +405,23 @@ function sport(path, prevPath) {
   }
 }
 let prevPathSegnato;
+/**
+ * Una pagina alla volta. Cambiare root.innerHTML toglie anche la casella in
+ * cui si stava scrivendo, e il telefono le fa scattare «change» proprio in
+ * quel momento: se quel gestore ridisegna (la ricerca della classifica
+ * futsal), il secondo innerHTML parte dentro il primo e Chrome si ferma con
+ * «The node to be removed is no longer a child of this node» (Console,
+ * 06/12). Qui la richiesta arrivata a meta' si fa subito dopo.
+ */
+let disegnando = false, ancora = false;
 export function render() {
+  if (disegnando) { ancora = true; return; }
+  disegnando = true;
+  try {
+    for (let giri = 0; giri < 3; giri++) { ancora = false; disegna(); if (!ancora) break; }
+  } finally { disegnando = false; ancora = false; }
+}
+function disegna() {
   const g = gate(resolve(location.hash).path); if (g !== null && g !== resolve(location.hash).path) { location.hash = `#/${g}`; return; }
   const { view, params, path, pattern } = resolve(location.hash);
   const ctx = { params, path, go, toast, sheet, render };

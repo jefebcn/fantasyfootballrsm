@@ -38,7 +38,9 @@ const virgola = (v) => (Math.round(v * 10) / 10).toLocaleString('it-IT', { minim
 /**
  * Le domande. `valore` legge il numero di un giocatore (undefined = non vale
  * per lui), `corta` (una funzione: la lingua si sceglie dopo il caricamento) e' il nome sotto il numero, `scarto` e' la differenza minima perche' il duello non sia un
- * pari, `serveSopraZero` evita i duelli 0 contro 0 di chi non ha mai segnato.
+ * pari, `serveSopraZero` evita i duelli 0 contro 0 di chi non ha mai segnato,
+ * `meno` vuol dire che vince il numero piu' basso (piu' giovane, piu' in alto
+ * in classifica), e allora `aiuto` cambia «Tocca chi ne ha di piu'».
  */
 export const DOMANDE = {
   fantapunti: { testo: (d) => t('Chi ha fatto più fantapunti nella {n}ª giornata?', { n: d.giornata }), corta: () => t('fantapunti'), valore: (id, d) => d.fantapunti.get(id), scarto: 0.5, mostra: virgola },
@@ -47,21 +49,37 @@ export const DOMANDE = {
   media: { testo: () => t('Chi ha la fantamedia più alta?'), corta: () => t('fantamedia'), valore: (id, d) => { const s = d.stagione.get(id); return s && s.presenze >= 3 ? s.media : undefined; }, scarto: 0.1, mostra: virgola },
   assist: { testo: () => t('Chi ha fatto più assist in campionato?'), corta: () => t('assist'), valore: (id, d) => d.stagione.get(id)?.assist, scarto: 1, serveSopraZero: true, mostra: String },
   quotazione: { testo: () => t('Chi ha la quotazione più alta?'), corta: () => t('quotazione'), valore: (id, d) => d.quotazioni.get(id), scarto: 2, mostra: String },
+  // Dal 7/12 (Alex, 06/12: «domande piu' varie rispetto alle solo gol o
+  // presenze»): sempre numeri veri, dai referti ufficiali e dalla classifica.
+  minuti: { testo: () => t('Chi ha giocato più minuti in campionato?'), corta: () => t('minuti'), valore: (id, d) => d.stagione.get(id)?.minuti, scarto: 30, serveSopraZero: true, mostra: String },
+  cartellini: { testo: () => t('Chi ha preso più cartellini in campionato?'), corta: () => t('cartellini'), valore: (id, d) => d.stagione.get(id)?.cartellini, scarto: 1, serveSopraZero: true, mostra: String },
+  forma: { testo: () => t('Chi è più in forma? (media delle ultime 3 partite)'), corta: () => t('ultime 3'), valore: (id, d) => { const s = d.stagione.get(id); return s && s.presenze >= 3 ? s.forma : undefined; }, scarto: 0.3, mostra: virgola },
+  record: { testo: () => t('Chi ha preso il fantavoto più alto in una sola partita?'), corta: () => t('record'), valore: (id, d) => d.extra?.get(id)?.record, scarto: 0.5, mostra: virgola },
+  totale: { testo: () => t('Chi ha fatto più fantapunti in tutta la stagione?'), corta: () => t('fantapunti totali'), valore: (id, d) => d.extra?.get(id)?.totale, scarto: 2, mostra: virgola },
+  eta: { testo: () => t('Chi è più giovane?'), corta: () => t('anni'), valore: (id, d) => d.eta?.get(id), scarto: 2, meno: true, aiuto: () => t('Tocca il più giovane'), mostra: String },
+  classifica: { testo: () => t('Chi gioca nella squadra più in alto in classifica?'), corta: () => t('in classifica'), valore: (id, d) => d.posizione?.get(id), scarto: 1, meno: true, aiuto: () => t('Tocca chi sta più in alto'), mostra: (v) => `${v}º` },
+  inviolate: { testo: () => t('Quale portiere ha chiuso più partite senza subire gol?'), corta: () => t('senza gol subiti'), valore: (id, d) => d.extra?.get(id)?.inviolate, scarto: 1, serveSopraZero: true, mostra: String },
 };
 /** Quanto spesso esce ogni domanda: i fantapunti dell'ultima giornata sono il cuore. */
-const PESI = [['fantapunti', 4], ['gol', 2], ['media', 2], ['presenze', 1], ['assist', 1], ['quotazione', 1]];
+const PESI_LANCIO = [['fantapunti', 4], ['gol', 2], ['media', 2], ['presenze', 1], ['assist', 1], ['quotazione', 1]];
+const PESI = [...PESI_LANCIO, ['minuti', 1], ['cartellini', 1], ['forma', 2], ['record', 1], ['totale', 1], ['eta', 1], ['classifica', 1], ['inviolate', 1]];
+/** Le domande nuove valgono da qui: i duelli gia' giocati (e salvati) restano quelli. */
+export const VARIE_DAL = '2026-12-07';
 
 /**
  * I duelli del giorno. `dati`: { giocatori: [{ id }], giornata, fantapunti:
- * Map id→fantavoto, stagione: Map id→{ presenze, gol, assist, media },
- * quotazioni: Map id→quotazione }.
+ * Map id→fantavoto, stagione: Map id→{ presenze, gol, assist, media, minuti,
+ * cartellini, forma }, quotazioni: Map id→quotazione, e (facoltativi)
+ * extra: Map id→{ record, totale, inviolate }, eta: Map id→anni,
+ * posizione: Map id→posto della sua squadra in classifica }.
  * Ogni duello: { domanda, a, b, va, vb } con a e b id, va e vb i numeri.
  */
 export function duelliDel(giorno, dati) {
   const r = dado(`duello|${giorno}`);
-  const totale = PESI.reduce((s, [, p]) => s + p, 0);
+  const pesi = giorno >= VARIE_DAL ? PESI : PESI_LANCIO;
+  const totale = pesi.reduce((s, [, p]) => s + p, 0);
   const pesca = (lista) => lista[Math.floor(r() * lista.length)];
-  const scegliDomanda = () => { let x = r() * totale; for (const [k, p] of PESI) { if ((x -= p) < 0) return k; } return PESI[0][0]; };
+  const scegliDomanda = () => { let x = r() * totale; for (const [k, p] of pesi) { if ((x -= p) < 0) return k; } return pesi[0][0]; };
   const usati = new Map();
   const out = [];
   for (let k = 0, giri = 0; out.length < QUANTI && giri < QUANTI * 40; giri++) {
@@ -83,8 +101,11 @@ export function duelliDel(giorno, dati) {
   return out;
 }
 
-/** Giusto se si e' scelto quello col numero piu' alto. */
-export const giusto = (d, lato) => (lato === 'a' ? d.va > d.vb : d.vb > d.va);
+/** Giusto se si e' scelto quello col numero piu' alto (piu' basso nelle domande `meno`). */
+export const giusto = (d, lato) => {
+  const [mio, altro] = lato === 'a' ? [d.va, d.vb] : [d.vb, d.va];
+  return DOMANDE[d.domanda]?.meno ? mio < altro : mio > altro;
+};
 
 /** Il testo da condividere: niente nomi, solo com'e' andata. */
 export function condivisione(giorno, fila) {

@@ -36,7 +36,25 @@ function dati() {
   const stagione = S.statisticheStagione();
   const giocatori = S.base.players.filter((p) => p.isActive && !p.doppioneDi);
   const quotazioni = new Map(giocatori.map((p) => [p.id, p.quotation]));
-  cache = { chiave, giornata, fantapunti, stagione, giocatori, quotazioni }; cacheDi = S.base;
+  // per le domande dal 7/12: record e totale dei fantavoti, porte inviolate
+  // dei portieri, eta' (dove il listone ce l'ha) e posto della squadra
+  const extra = new Map();
+  for (let n = 1; n <= S.currentMatchday(); n++) {
+    for (const [id, r] of S.ratingsOf(n)) {
+      if (!r || r.live || r.isSV) continue;
+      const x = extra.get(id) || { record: -Infinity, totale: 0 };
+      x.record = Math.max(x.record, r.fantaVote); x.totale = Math.round((x.totale + r.fantaVote) * 10) / 10;
+      if (S.playersById.get(id)?.role === 'P') x.inviolate = (x.inviolate || 0) + (r.breakdown || []).filter((l) => l.label === 'Porta inviolata').length;
+      extra.set(id, x);
+    }
+  }
+  const eta = new Map(giocatori.filter((p) => p.age > 0).map((p) => [p.id, p.age]));
+  let posizione = new Map();
+  try {
+    const posti = new Map(S.classificaCampionato().righe.filter((r) => r.g > 0).map((r) => [r.club.id, r.pos]));
+    posizione = new Map(giocatori.filter((p) => posti.has(p.clubId)).map((p) => [p.id, posti.get(p.clubId)]));
+  } catch { /* senza classifica la domanda non esce */ }
+  cache = { chiave, giornata, fantapunti, stagione, giocatori, quotazioni, extra, eta, posizione }; cacheDi = S.base;
   return cache;
 }
 
@@ -144,7 +162,7 @@ export const duello = {
     </div>`;
     const domanda = `<p class="du-dom"><small>${t('Duello {n}', { n: i + 1 })}</small>${esc(DOMANDE[d.domanda].testo(dati()))}</p>`;
     const campo = `<div class="du-campo">${carta(d.a, 'a', d, stato('a'))}<span class="du-vs" aria-hidden="true">VS</span>${carta(d.b, 'b', d, stato('b'))}</div>`;
-    let sotto = `<p class="du-aiuto small muted">${t('Tocca chi ne ha di più')}</p>`;
+    let sotto = `<p class="du-aiuto small muted">${DOMANDE[d.domanda].aiuto?.() || t('Tocca chi ne ha di più')}</p>`;
     if (fatto && ok && !pt.finito) sotto = `<div class="du-esito si"><b>${t('Giusto!')}</b><button class="a-btn" data-avanti>${t('Avanti')} ›</button></div>`;
     if (pt.finito) {
       sotto = `<div class="a-card du-fine">

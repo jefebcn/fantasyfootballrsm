@@ -4022,3 +4022,19 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .du-fine b{font-size:17px}
 .du-fine .a-btn{margin-top:6px}
 .du-ico{font:italic 900 13px/1 var(--font-display);color:var(--c-lime,#D9F51F);letter-spacing:.02em}
+/* Duello: classifica del mese (093) */
+.du-cl{margin-top:18px}
+.du-cl-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.du-cl h3{margin:0;font:italic 900 18px/1.1 var(--font-display);text-transform:uppercase}
+.du-schede{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:999px;padding:3px}
+.du-schede button{border:0;background:none;color:inherit;font:600 12px/1 inherit;padding:7px 11px;border-radius:999px;opacity:.7}
+.du-schede button.on{background:var(--c-lime,#D9F51F);color:#0b1626;opacity:1}
+.du-righe{list-style:none;margin:10px 0 0;padding:0}
+.du-righe li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.du-righe li.mio{background:rgba(217,245,31,.12);border-radius:10px}
+.du-pos{font:italic 900 16px/1 var(--font-display);opacity:.8;text-align:center}
+.du-chi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-tot{text-align:right;line-height:1.1}
+.du-tot b{display:block;font:italic 900 18px/1 var(--font-display)}
+.du-tot small{opacity:.6;font-size:11px}
+.du-tu{margin-top:4px}

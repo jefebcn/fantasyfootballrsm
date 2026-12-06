@@ -1497,6 +1497,10 @@ export const segnalaErrore = (r) => (authKind() === 'supabase' ? remote.segnalaE
 export const caricaErrori = (giorni) => remote.caricaErrori(giorni);
 export const salvaPartitaGioco = (giorno, tentativi, vinto) => (authKind() === 'supabase' ? remote.salvaPartitaGioco(giorno, tentativi, vinto).catch(() => false) : Promise.resolve(false));
 export const adminGiocoConteggi = (giorni) => remote.adminGiocoConteggi(giorni);
+// Duello (093): sul server solo con un account vero; senza, si gioca sul telefono
+export const salvaDuello = (giorno, scelte, fila, chiusa) => (authKind() === 'supabase' ? remote.salvaDuello(giorno, scelte, fila, chiusa).catch(() => false) : Promise.resolve(false));
+export const mioDuello = (giorno) => (authKind() === 'supabase' ? remote.mioDuello(giorno).catch(() => null) : Promise.resolve(null));
+export const duelloClassifica = (mese, lega) => (authKind() === 'supabase' ? remote.duelloClassifica(mese, lega).catch(() => null) : Promise.resolve(null));
 // Il traguardo inviti (070, docs/CRESCITA.md)
 export const traguardoInviti = () => (user ? remote.traguardoInviti().catch(() => null) : Promise.resolve(null));
 export const adminTraguardoInviti = () => remote.adminTraguardoInviti().catch(() => null);

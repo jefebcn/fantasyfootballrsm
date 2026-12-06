@@ -847,6 +847,24 @@ export async function salvaPartitaGioco(giorno, tentativi, vinto) {
   const { error } = await sb.rpc('salva_partita_gioco', { p_giorno: giorno, p_tentativi: tentativi, p_vinto: vinto });
   return !error;
 }
+/** Duello (093): la partita di oggi, per la classifica del mese. */
+export async function salvaDuello(giorno, scelte, fila, chiusa) {
+  if (!sb) return false;
+  const { error } = await sb.rpc('salva_duello', { p_giorno: giorno, p_scelte: scelte, p_fila: fila, p_chiusa: chiusa });
+  return !error;
+}
+/** La mia partita di un giorno salvata sul server (null se non c'e'). */
+export async function mioDuello(giorno) {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('mio_duello', { p_giorno: giorno });
+  return error ? null : (data && data[0]) || null;
+}
+/** La classifica del mese: tutti, o solo la lega. null se la 093 non c'e'. */
+export async function duelloClassifica(mese, lega) {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('duello_classifica', { p_mese: mese, p_lega: lega || null });
+  return error ? null : data || [];
+}
 /**
  * Il traguardo inviti (070): amici portati e quanti sono attivi (hanno
  * confermato la formazione in 2 giornate diverse). null senza server o senza

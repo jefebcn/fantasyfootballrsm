@@ -1115,6 +1115,30 @@ export function createClient(_url, _key, opts) {
         if (name === 'futsal_leghe_pubbliche') {
           return { data: T('futsal_leghe').filter((l) => l.pubblica).map((l) => ({ id: l.id, nome: l.nome, premi: l.premi || [], membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length, max_membri: l.max_membri, dalla_giornata: l.dalla_giornata, creata: l.created_at, dentro: T('futsal_membri').some((m) => m.lega_id === l.id && m.user_id === userId) })).reverse(), error: null };
         }
+        // Duello (093): come il server, le scelte si allungano e una partita chiusa non si riapre
+        if (name === 'salva_duello') {
+          const g = String(args.p_giorno || ''); const sc = String(args.p_scelte || ''); const f = Number(args.p_fila);
+          if (!userId || !g || !/^[ab]{1,60}$/.test(sc) || !(f >= 0 && f <= sc.length)) return { data: null, error: null };
+          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === g);
+          if (!r) T('duello_partite').push({ user_id: userId, giorno: g, scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
+          else if (!r.chiusa && sc.startsWith(r.scelte) && f >= r.fila) Object.assign(r, { scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
+          persisti(); return { data: null, error: null };
+        }
+        if (name === 'mio_duello') {
+          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === args.p_giorno);
+          return { data: r ? [{ scelte: r.scelte, fila: r.fila, chiusa: r.chiusa }] : [], error: null };
+        }
+        if (name === 'duello_classifica') {
+          const mese = String(args.p_mese || now()).slice(0, 7); const somme = new Map();
+          for (const r of T('duello_partite').filter((x) => x.giorno.startsWith(mese))) {
+            if (args.p_lega && !T('league_members').some((m) => m.league_id === args.p_lega && m.user_id === r.user_id)) continue;
+            const s0 = somme.get(r.user_id) || { totale: 0, migliore: 0, giorni: 0 };
+            somme.set(r.user_id, { totale: s0.totale + r.fila, migliore: Math.max(s0.migliore, r.fila), giorni: s0.giorni + 1 });
+          }
+          const righe = [...somme].filter(([, v]) => v.totale > 0).sort((x, y) => y[1].totale - x[1].totale || y[1].migliore - x[1].migliore)
+            .map(([u, v], i) => ({ pos: i + 1, nome: T('profiles').find((p) => p.id === u)?.display_name || 'Giocatore', ...v, mio: u === userId }));
+          return { data: righe, error: null };
+        }
         throw new Error('rpc sconosciuta ' + name);
       } catch (e) { return { data: null, error: { message: e.message } }; }
     },

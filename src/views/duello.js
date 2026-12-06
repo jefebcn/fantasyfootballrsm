@@ -68,7 +68,7 @@ export function duelloDiOggi() {
 function spiegazione() {
   return `<h3>${t('Come si gioca il Duello')}</h3>
     <div class="ce-perche">
-      <p>${t('<b>⚔️ Due giocatori, una domanda</b>Chi ha fatto più fantapunti, più gol, più presenze? Tocca quello che secondo te ne ha di più.')}</p>
+      <p>${t('<b>🆚 Due giocatori, una domanda</b>Chi ha fatto più fantapunti, più gol, più presenze? Tocca quello che secondo te ne ha di più.')}</p>
       <p>${t('<b>🔥 Più di fila che puoi</b>Giusto, arriva il duello dopo. Al primo errore la partita finisce: il tuo punteggio è quanti ne hai presi di fila.')}</p>
       <p>${t('<b>📅 Un duello nuovo ogni giorno</b>Gli stessi per tutti: confronta il tuo punteggio con gli amici. I numeri sono quelli veri dei referti ufficiali.')}</p>
     </div>
@@ -77,6 +77,38 @@ function spiegazione() {
 
 // l'ultimo duello risposto resta scoperto finche' non si tocca «Avanti»
 let scoperto = null;
+
+/**
+ * La classifica del mese (093): la somma dei «di fila» di ogni giorno, cosi'
+ * conta anche giocare tutti i giorni. «Tutti» o solo la propria lega.
+ */
+let vistaClassifica = 'tutti';
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function righeClassifica(righe) {
+  if (righe === null) return `<p class="small muted">${t('La classifica arriva presto.')}</p>`;
+  if (!righe.length) return `<p class="small muted">${t('Ancora nessuno questo mese: il primo posto è libero.')}</p>`;
+  const mia = righe.find((r) => r.mio);
+  const prime = righe.slice(0, 10);
+  const riga = (r) => `<li class="${r.mio ? 'mio' : ''}"><span class="du-pos">${r.pos}</span><span class="du-chi">${esc(r.nome)}</span><span class="du-tot"><b>${r.totale}</b><small>${t('record {n}', { n: r.migliore })}</small></span></li>`;
+  return `<ol class="du-righe">${prime.map(riga).join('')}</ol>${mia && !prime.includes(mia) ? `<ol class="du-righe du-tu">${riga(mia)}</ol>` : ''}`;
+}
+async function caricaClassifica(root) {
+  const box = root.querySelector('#du-cl-righe');
+  if (!box) return;
+  const lega = vistaClassifica === 'lega' ? S.currentLeagueId() : null;
+  const righe = await S.duelloClassifica(oggi(S.now()), lega);
+  if (box.isConnected) box.innerHTML = righeClassifica(righe);
+}
+function classifica() {
+  const mese = MESI[Number(oggi(S.now()).slice(5, 7)) - 1];
+  const lega = S.currentLeagueId();
+  return `<section class="a-card du-cl">
+    <div class="du-cl-testa"><h3>${t('Classifica di {mese}', { mese: t(mese) })}</h3>
+      ${lega ? `<div class="du-schede"><button data-cl="tutti" class="${vistaClassifica === 'tutti' ? 'on' : ''}">${t('Tutti')}</button><button data-cl="lega" class="${vistaClassifica === 'lega' ? 'on' : ''}">${t('La mia lega')}</button></div>` : ''}</div>
+    <p class="small muted">${t('Ogni giorno si sommano i duelli presi di fila.')}</p>
+    <div id="du-cl-righe"><p class="small muted">…</p></div>
+  </section>`;
+}
 
 function carta(id, lato, d, stato) {
   const p = S.playersById.get(id); const club = S.clubsById.get(p?.clubId);
@@ -123,14 +155,32 @@ export const duello = {
         <p class="small muted">${t('Domani un duello nuovo, dalla mezzanotte.')}</p>
       </div>`;
     }
-    return `<main class="a-body du">${testa}${domanda}${campo}${sotto}</main>`;
+    return `<main class="a-body du">${testa}${domanda}${campo}${sotto}${classifica()}</main>`;
   },
   mount(root, ctx) {
     let gia = true; try { gia = !!localStorage.getItem(VISTA); } catch { /* niente */ }
     if (!gia) { try { localStorage.setItem(VISTA, '1'); } catch { /* niente */ } ctx.sheet(spiegazione()); }
     const foglio = document.getElementById('sheet');
     if (foglio && !foglio.dataset.duelloChiudi) { foglio.dataset.duelloChiudi = '1'; foglio.addEventListener('click', (e) => { if (e.target.closest('[data-chiudi]')) ctx.sheet(null); }); }
+    caricaClassifica(root);
+    // la partita di oggi giocata su un altro telefono: la si ritrova dal server
+    const oggiG = oggi(S.now());
+    if (!(leggi()[oggiG]?.scelte?.length)) {
+      S.mioDuello(oggiG).then((r) => {
+        if (!r?.scelte || leggi()[oggiG]?.scelte?.length) return;
+        const storico = leggi(); storico[oggiG] = { scelte: r.scelte.split('') };
+        storico.record = Math.max(storico.record || 0, r.fila || 0); scrivi(storico);
+        if (root.querySelector('main.du')) ctx.render();
+      });
+    }
     root.querySelector('main').addEventListener('click', async (e) => {
+      const scheda = e.target.closest('[data-cl]');
+      if (scheda) {
+        vistaClassifica = scheda.dataset.cl;
+        root.querySelectorAll('[data-cl]').forEach((b) => b.classList.toggle('on', b === scheda));
+        caricaClassifica(root);
+        return;
+      }
       if (e.target.closest('[data-info]')) { ctx.sheet(spiegazione()); return; }
       if (e.target.closest('[data-avanti]')) { scoperto = null; ctx.render(); return; }
       const c = e.target.closest('.du-card[data-lato]');
@@ -148,6 +198,8 @@ export const duello = {
         if (!ok) storico.record = Math.max(storico.record || 0, pt.fila);
         else storico.record = Math.max(storico.record || 0, pt.fila + 1);
         scrivi(storico);
+        const dopo = partita(giorno);
+        S.salvaDuello(giorno, p.scelte.join(''), dopo.fila, dopo.finito);
         vibra(ok ? 'successo' : 'leggera');
         scoperto = i;
         ctx.render();

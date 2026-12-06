@@ -35,14 +35,11 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.click('[data-form="create"]'); await w(250);
   await p.fill('#lname', 'Lega Titano'); await p.fill('#team', 'Real Titano'); await p.click('#go-create'); await w(1300);
 
-  // in Home, sotto la formazione: la carta del gioco, da giocare
+  // dal 06/12 in Home c'e' il Duello (prove/duello.cjs): «Chi è?» resta su #/gioco
   await p.evaluate(() => { location.hash = '#/'; }); await w(900);
-  et(await p.locator('.ce-home').count() === 1, 'in Home c\'e\' la carta del gioco');
-  et((await p.textContent('.ce-home')).includes('Gioca'), 'e invita a giocare');
-  await p.locator('.ce-home').scrollIntoViewIfNeeded(); await w(200);
-  await p.screenshot({ path: `${USCITA}/gioco-0-home.png` });
-  await p.click('.ce-home'); await w(900);
-  et(await p.locator('.ce-sagoma').count() === 1, 'la carta porta al gioco');
+  et(await p.locator('.ce-home').count() === 0, 'in Home la carta di «Chi è?» non c\'e\' piu\'');
+  await p.evaluate(() => { location.hash = '#/gioco'; }); await w(900);
+  et(await p.locator('.ce-sagoma').count() === 1, '#/gioco apre ancora il gioco');
   // la prima volta si spiega perche' continuare a giocare
   et((await p.textContent('#sheet')).includes('Perché giocare ogni giorno'), 'la prima volta si apre la scheda «perché giocare»');
   await p.screenshot({ path: `${USCITA}/gioco-6-perche.png` });
@@ -110,13 +107,6 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et((await p.textContent('#sheet')).includes('Re del Titano'), 'il tasto ⓘ riapre la spiegazione');
   await p.click('[data-chiudi]'); await w(300);
 
-  // in Home la carta dice com'e' andata
-  await p.evaluate(() => { location.hash = '#/'; }); await w(900);
-  et((await p.textContent('.ce-home')).includes('Indovinato in 3'), 'in Home: indovinato in 3');
-  et(await p.locator('.ce-home.piccola[href="#/gioco"]').count() === 1, 'piccola, e porta al gioco');
-  await p.locator('.ce-home').scrollIntoViewIfNeeded(); await w(200);
-  await p.screenshot({ path: `${USCITA}/gioco-4-home-dopo.png` });
-
   // al database va solo com'e' andata, e in admin si conta
   const salvata = await p.evaluate(() => JSON.parse(localStorage.getItem('fcs:mock')).tables.gioco_partite || []);
   et(salvata.length === 1 && salvata[0].tentativi === 3 && salvata[0].vinto === true, `salvata nel database: ${JSON.stringify(salvata)}`);
@@ -132,9 +122,6 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.reload({ waitUntil: 'load' }); await w(1200);
   await p.evaluate(() => { location.hash = '#/gioco'; }); await w(800);
   et(await p.locator('.ce-rivela').count() === 1, 'riaperta: la partita di oggi e\' gia\' finita');
-  // la Home, a partita finita: la carta scende e si fa piccola
-  await p.evaluate(() => { location.hash = '#/'; }); await w(900);
-  et(await p.locator('.ce-home.piccola').count() === 1 && await p.locator('.ce-home.nuovo').count() === 0, 'giocata: in Home la carta e\' piccola e non in cima');
 
   // persa: il nome si vede solo se lo si chiede
   await p.evaluate(async ({ mi, altri }) => {
@@ -151,10 +138,6 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.screenshot({ path: `${USCITA}/gioco-8-perso.png` });
   await p.click('[data-rivela]'); await w(400);
   et((await p.textContent('.ce-rivela')).includes(m.nome), 'toccato «Rivela»: ecco chi era');
-  await p.evaluate(() => { location.hash = '#/'; }); await w(900);
-  et((await p.textContent('.ce-home.piccola')).includes('Non indovinato') && !(await p.textContent('.ce-home.piccola')).includes(m.nome), 'in Home: non indovinato, senza nome');
-  await p.locator('.ce-home.piccola').scrollIntoViewIfNeeded().catch(() => {}); await w(200);
-  await p.screenshot({ path: `${USCITA}/gioco-9-home-piccola.png` });
   et(errori.length === 0, `nessun errore JS ${errori.join(' | ')}`);
 
   for (const t of ok) console.log('  ok ', t);

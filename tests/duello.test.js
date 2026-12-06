@@ -47,10 +47,10 @@ test('senza dati niente duelli (l\'app mostra «torna dopo le prime giornate»)'
   assert.deepEqual(duelliDel('2026-12-07', { ...dati, giocatori: [] }), []);
 });
 
-test('il numero del Duello parte dal 7 dicembre e la condivisione non ha nomi', () => {
-  assert.equal(numero('2026-12-07'), 1);
-  assert.equal(numero('2026-12-10'), 4);
-  const testo = condivisione('2026-12-08', 3);
+test('il numero del Duello parte dal 6 dicembre e la condivisione non ha nomi', () => {
+  assert.equal(numero('2026-12-06'), 1);
+  assert.equal(numero('2026-12-10'), 5);
+  const testo = condivisione('2026-12-07', 3);
   assert.match(testo, /#2/);
   assert.equal((testo.match(/🟩/g) || []).length, 3);
   assert.match(testo, /🟥/);

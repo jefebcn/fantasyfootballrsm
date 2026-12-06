@@ -18,8 +18,8 @@ import { t } from './lingua.js';
  * data. I primi sono facili (numeri lontani), poi si avvicinano.
  */
 
-/** Il primo giorno del Duello: il «Duello #1». */
-export const LANCIO = '2026-12-07';
+/** Il primo giorno del Duello: il «Duello #1» (Alex, 06/12: «falla partire da oggi»). */
+export const LANCIO = '2026-12-06';
 /** Quanti duelli prepara un giorno: piu' di quanti se ne indovinano di fila. */
 const QUANTI = 60;
 

@@ -60,7 +60,10 @@ revoke all on function public.salva_duello(date, text, int, boolean) from public
 grant execute on function public.salva_duello(date, text, int, boolean) to authenticated;
 
 -- La mia partita di un giorno, per ritrovarla su un altro telefono.
-create or replace function public.mio_duello(p_giorno date)
+-- (drop: la 094 le aggiunge la colonna tentativo, e rieseguendo la 093
+-- «create or replace» non puo' cambiare cio' che restituisce)
+drop function if exists public.mio_duello(date);
+create function public.mio_duello(p_giorno date)
 returns table (scelte text, fila int, chiusa boolean)
 language sql stable security definer set search_path = public as $$
   select d.scelte, d.fila::int, d.chiusa from public.duello_partite d

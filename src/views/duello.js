@@ -120,7 +120,7 @@ function carta(id, lato, d, stato) {
     <span class="du-fig">${avatar(p, club, 'du-av')}</span>
     <span class="du-nome"><b>${esc(p.lastName)}</b><small>${esc(p.firstName)}</small></span>
     <span class="du-club">${roleChip(p.role)}<span>${esc(club?.name || '')}</span></span>
-    <span class="du-val">${stato ? `<b>${esc(D.mostra(v))}</b><small>${esc(D.corta)}</small>` : '<b>?</b>'}</span>
+    <span class="du-val">${stato ? `<b>${esc(D.mostra(v))}</b><small>${esc(D.corta())}</small>` : '<b>?</b>'}</span>
   </button>`;
 }
 

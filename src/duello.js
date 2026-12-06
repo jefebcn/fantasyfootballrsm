@@ -37,16 +37,16 @@ const virgola = (v) => (Math.round(v * 10) / 10).toLocaleString('it-IT', { minim
 
 /**
  * Le domande. `valore` legge il numero di un giocatore (undefined = non vale
- * per lui), `scarto` e' la differenza minima perche' il duello non sia un
+ * per lui), `corta` (una funzione: la lingua si sceglie dopo il caricamento) e' il nome sotto il numero, `scarto` e' la differenza minima perche' il duello non sia un
  * pari, `serveSopraZero` evita i duelli 0 contro 0 di chi non ha mai segnato.
  */
 export const DOMANDE = {
-  fantapunti: { testo: (d) => t('Chi ha fatto più fantapunti nella {n}ª giornata?', { n: d.giornata }), corta: t('fantapunti'), valore: (id, d) => d.fantapunti.get(id), scarto: 0.5, mostra: virgola },
-  gol: { testo: () => t('Chi ha segnato più gol in campionato?'), corta: t('gol'), valore: (id, d) => d.stagione.get(id)?.gol, scarto: 1, serveSopraZero: true, mostra: String },
-  presenze: { testo: () => t('Chi ha giocato più partite in campionato?'), corta: t('presenze'), valore: (id, d) => d.stagione.get(id)?.presenze, scarto: 1, mostra: String },
-  media: { testo: () => t('Chi ha la fantamedia più alta?'), corta: t('fantamedia'), valore: (id, d) => { const s = d.stagione.get(id); return s && s.presenze >= 3 ? s.media : undefined; }, scarto: 0.1, mostra: virgola },
-  assist: { testo: () => t('Chi ha fatto più assist in campionato?'), corta: t('assist'), valore: (id, d) => d.stagione.get(id)?.assist, scarto: 1, serveSopraZero: true, mostra: String },
-  quotazione: { testo: () => t('Chi ha la quotazione più alta?'), corta: t('quotazione'), valore: (id, d) => d.quotazioni.get(id), scarto: 2, mostra: String },
+  fantapunti: { testo: (d) => t('Chi ha fatto più fantapunti nella {n}ª giornata?', { n: d.giornata }), corta: () => t('fantapunti'), valore: (id, d) => d.fantapunti.get(id), scarto: 0.5, mostra: virgola },
+  gol: { testo: () => t('Chi ha segnato più gol in campionato?'), corta: () => t('gol'), valore: (id, d) => d.stagione.get(id)?.gol, scarto: 1, serveSopraZero: true, mostra: String },
+  presenze: { testo: () => t('Chi ha giocato più partite in campionato?'), corta: () => t('presenze'), valore: (id, d) => d.stagione.get(id)?.presenze, scarto: 1, mostra: String },
+  media: { testo: () => t('Chi ha la fantamedia più alta?'), corta: () => t('fantamedia'), valore: (id, d) => { const s = d.stagione.get(id); return s && s.presenze >= 3 ? s.media : undefined; }, scarto: 0.1, mostra: virgola },
+  assist: { testo: () => t('Chi ha fatto più assist in campionato?'), corta: () => t('assist'), valore: (id, d) => d.stagione.get(id)?.assist, scarto: 1, serveSopraZero: true, mostra: String },
+  quotazione: { testo: () => t('Chi ha la quotazione più alta?'), corta: () => t('quotazione'), valore: (id, d) => d.quotazioni.get(id), scarto: 2, mostra: String },
 };
 /** Quanto spesso esce ogni domanda: i fantapunti dell'ultima giornata sono il cuore. */
 const PESI = [['fantapunti', 4], ['gol', 2], ['media', 2], ['presenze', 1], ['assist', 1], ['quotazione', 1]];

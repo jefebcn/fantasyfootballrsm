@@ -1,7 +1,7 @@
 /**
  * «Duello», il gioco del giorno (06/12): una partita intera dal telefono.
  *
- * Il 7 dicembre, a lega appena creata: in Home la tessera «Duello #1», la
+ * Il 6 dicembre, a lega appena creata: in Home la tessera «Duello #1», la
  * spiegazione la prima volta, tre risposte giuste e una sbagliata, il
  * risultato da condividere senza nomi, la classifica del mese (tutti e
  * lega), la partita salvata sul server e ritrovata dopo aver svuotato il
@@ -20,7 +20,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     localStorage.setItem('fcs:auth', 'supabase');
     if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'dark' }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
-    const V = Date; const sc = new V('2026-12-07T10:00:00Z').getTime() - V.now();
+    const V = Date; const sc = new V('2026-12-06T10:00:00Z').getTime() - V.now();
     class F extends V { constructor(...a) { if (!a.length) super(V.now() + sc); else super(...a); } static now() { return V.now() + sc; } }
     window.Date = F;
     window.__condiviso = null;
@@ -39,7 +39,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.evaluate(() => { location.hash = '#/'; }); await w(900);
   const tessera = p.locator('.du-home');
   et(await tessera.count() === 1, 'in Home c\'e\' la tessera del Duello');
-  et(/Duello\s*#1/.test(await tessera.textContent()) && (await tessera.textContent()).includes('Gioca'), `il 7/12 e\' il #1 e invita a giocare: ${(await tessera.textContent()).replace(/\s+/g, ' ')}`);
+  et(/Duello\s*#1/.test(await tessera.textContent()) && (await tessera.textContent()).includes('Gioca'), `il 6/12 e\' il #1 e invita a giocare: ${(await tessera.textContent()).replace(/\s+/g, ' ')}`);
   await tessera.scrollIntoViewIfNeeded(); await w(200);
   await p.screenshot({ path: `${USCITA}/duello-0-home.png` });
   await tessera.click(); await w(900);

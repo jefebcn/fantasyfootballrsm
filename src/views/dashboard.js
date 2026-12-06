@@ -6,7 +6,7 @@ import { esc, premioHtml, fmt, icon, logo, badge, crest, avatar, stemmaClub, pic
 import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
-import { partitaDiOggi } from './gioco.js';
+import { duelloDiOggi } from './duello.js';
 import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi, pronosticiAttivi } from '../config.js';
 import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
@@ -285,10 +285,11 @@ function giocaAnche() {
   }
   const n = S.giornataDaSchierare(); const md = S.matchday(n);
   if (pronosticiAttivi() && md && S.now() < new Date(md.lockAt)) tessere.push({ cls: 'pr-home', href: '#/pronostici', ico: icon('star'), nome: t('Pronostici'), stato: t('giornata {n}', { n }), nuova: true });
-  const g = partitaDiOggi();
+  // Il Duello al posto di «Chi è?» (Alex, 06/12): quello lo giocavano in pochi
+  const g = duelloDiOggi();
   if (g) {
-    const stato = !g.finito ? (g.tentativi ? t('Continua') : t('Gioca')) : g.vinto ? t('Indovinato in {n}', { n: g.tentativi }) : t('Non indovinato');
-    tessere.push({ cls: `ce-home piccola${g.finito ? ' fatto' : ''}`, href: '#/gioco', ico: '?', nome: `${t('Chi è?')} <small>#${g.numero}</small>`, stato });
+    const stato = !g.finito ? (g.iniziato ? t('{n} di fila', { n: g.fila }) : t('Gioca')) : t('{n} di fila', { n: g.fila });
+    tessere.push({ cls: `du-home${g.finito ? ' fatto' : ''}`, href: '#/duello', ico: '<b class="du-ico">VS</b>', nome: `${t('Duello')} <small>#${g.numero}</small>`, stato, nuova: !g.iniziato });
   }
   if (!tessere.length) return '';
   return sec(t('Gioca anche')) + `<div class="gioca n${tessere.length}">${tessere.map((x) => `<a class="gtile ${x.cls}" href="${x.href}">

@@ -86,7 +86,9 @@ export const PARTITE = [
   [12, "academy", "cailungo", "G1MmSg-oZ5s", "2026-12-07"],
   [12, "faetano", "trepenne", "s2hwOMm8TFo", "2026-12-07"],
   [12, "folgore", "cosmos", "SiIiytFsalQ", "2026-12-07"],
+  [12, "juvenes", "domagnano", "v-nvZ1Kugus", "2026-12-07"],
   [12, "libertas", "pennarossa", "jukHG4YIDbI", "2026-12-07"],
+  [12, "virtus", "murata", "A0A0rqCtNvA", "2026-12-07"],
 ];
 export const VIDEO_CANALE = [
   ["-v76ZOJ5TQ0", "Amichevoli FIFA | San Marino-Gibilterra 3-0 | Highlights", "2026-12-07"],

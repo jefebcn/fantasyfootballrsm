@@ -93,6 +93,7 @@ export const PARTITE = [
   [12, "virtus", "murata", "A0A0rqCtNvA", "2026-12-07"],
 ];
 export const VIDEO_CANALE = [
+  ["bCIReoZZbN4", "Campionato Sammarinese 2026-27, 12. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-07"],
   ["XKwaZ6lP0oo", "Campionato Sammarinese 2026-27, 12. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-07"],
   ["-v76ZOJ5TQ0", "Amichevoli FIFA | San Marino-Gibilterra 3-0 | Highlights", "2026-12-07"],
   ["sfFcn45fjws", "Campionato Sammarinese 2026-27, 11. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-03"],

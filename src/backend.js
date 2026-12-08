@@ -1009,15 +1009,51 @@ export async function tutte(richiesta) {
 }
 
 // ---------------------------------------------------------------- dato globale
+/*
+ * I DATI DELLE PARTITE IN CACHE (08/12: Supabase oltre il piano gratuito,
+ * egress 110%). Eventi e presenze sono la lettura piu' pesante dell'app
+ * (~550 KB a ogni apertura, piu' di mille volte al giorno) e cambiano solo
+ * quando entrano i referti. Il server tiene un numero che cresce a ogni
+ * modifica di eventi, presenze e correzioni (migrazione 096,
+ * versione_partite): se e' uguale a quello salvato sul telefono, si usano i
+ * dati salvati. Senza la funzione (o senza localStorage) si scarica tutto
+ * come prima. Il Giudice scarica sempre tutto.
+ * La versione si legge PRIMA dei dati: se cambia nel mezzo, la volta dopo
+ * non coincide e si riscarica.
+ */
+const CACHE_PARTITE = 'fcs:partite';
+async function versionePartite() {
+  try {
+    const { data, error } = await sb.rpc('versione_partite');
+    return !error && typeof data === 'number' ? data : null;
+  } catch { return null; }
+}
+async function partiteConCache(giudice) {
+  const v = giudice ? null : await versionePartite();
+  if (v !== null) {
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_PARTITE) || 'null');
+      if (c && c.v === v && c.url === (cfg && cfg.url) && Array.isArray(c.ev)) return [c.ov, c.ev, c.ap];
+    } catch { /* cache rotta: si riscarica */ }
+  }
+  const dati = await Promise.all([
+    tutte(() => sb.from('match_overrides').select('*').order('match_id')),
+    // solo le colonne che servono: created_at e created_by erano il 40% del peso
+    tutte(() => sb.from('match_events').select('id, match_id, player_id, club_id, minute, type').order('minute').order('id')),
+    tutte(() => sb.from('match_appearances').select('*').order('match_id').order('player_id')),
+  ]);
+  if (v !== null) {
+    try { localStorage.setItem(CACHE_PARTITE, JSON.stringify({ v, url: cfg && cfg.url, ov: dati[0], ev: dati[1], ap: dati[2] })); } catch { /* telefono pieno: niente cache */ }
+  }
+  return dati;
+}
 export async function loadGlobal(withLog) {
   // Le partite corrette a mano dal Giudice (073). Se la tabella non c'e' o non
   // si legge, null: l'app non sa cosa e' a mano e non aggiorna niente da sola.
   const aManoP = withLog ? Promise.resolve(sb.from('referti_a_mano').select('match_id'))
     .then((r) => (r.error ? null : (r.data || []).map((x) => x.match_id)), () => null) : null;
-  const [ov, ev, ap, st, lk, log, aMano] = await Promise.all([
-    tutte(() => sb.from('match_overrides').select('*').order('match_id')),
-    tutte(() => sb.from('match_events').select('*').order('minute').order('id')),
-    tutte(() => sb.from('match_appearances').select('*').order('match_id').order('player_id')),
+  const [[ov, ev, ap], st, lk, log, aMano] = await Promise.all([
+    partiteConCache(withLog),
     insieme(sb.from('matchday_status').select('*')),
     insieme(sb.from('matchday_locks').select('*')),
     withLog ? insieme(sb.from('change_log').select('*').order('at', { ascending: false }).limit(300)) : [],

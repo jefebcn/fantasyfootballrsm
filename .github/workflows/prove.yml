@@ -100,6 +100,11 @@ jobs:
           done
           echo "::warning::Chromium senza dipendenze di sistema: apt non raggiunge i suoi server"
           npx playwright install chromium
+      - name: Niente Supabase vero dalle prove
+        # Le prove usano il mock, ma i disegni dei personaggi arrivavano dal
+        # bucket vero: ~6000 richieste al giorno nei log di Supabase (08/12,
+        # piano gratuito oltre i limiti). Senza rete l'app mostra la riserva.
+        run: echo "127.0.0.1 nskgzpbcssnpfuxmbepa.supabase.co" | sudo tee -a /etc/hosts
       - name: Prove col browser
         # A ogni push senza l'audit; di notte e a mano tutte.
         env:

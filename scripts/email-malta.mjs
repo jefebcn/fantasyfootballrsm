@@ -14,7 +14,7 @@
  * San Marino non si tocca: il file nuovo sta in supabase/malta/.
  * La mascotte si carica dal sito di Malta (malta/media/email/mascotte.png,
  * copiata dal build come media/email/mascotte-malta.png): per cambiarla basta
- * il PNG, senza rilanciare il SQL. Per ora e' Tito.
+ * il PNG, senza rilanciare il SQL. E' Fenek (saluta), la mascotte di Malta.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -47,7 +47,7 @@ const BENVENUTO = `<!doctype html>
 <p style="margin:4px 0 0;font-family:${CORPO};font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;">Malta</p>
 </td></tr>
 <tr><td align="center" style="padding:18px 28px 0;">
-<img src="${SITO}/media/email/mascotte-malta.png" width="134" height="180" alt="" style="display:block;border:0;width:134px;height:auto;">
+<img src="${SITO}/media/email/mascotte-malta.png" width="99" height="180" alt="Fenek" style="display:block;border:0;width:99px;height:auto;">
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;">
 <h1 style="margin:0 0 12px;font-family:${TITOLI};font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:${INK};">Welcome aboard, {{NOME}}!</h1>

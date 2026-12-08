@@ -1,0 +1,43 @@
+// FantaTitano Malta (docs/malta/STATO.md): il sito vero parla col database DI MALTA
+// (progetto Supabase fantatitano-malta), mai con quello di San Marino; il backend
+// finto resta solo per le prove (--finto). Qui si costruisce davvero e si guarda il risultato.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const MALTA = 'apvoylnsnrdxdjwqxjtx.supabase.co';
+const SAN_MARINO = 'nskgzpbcssnpfuxmbepa';
+const tutti = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? tutti(join(d, n)) : [join(d, n)]));
+const testi = (d) => tutti(d).filter((f) => /\.(js|html|json|webmanifest)$/.test(f));
+
+test('sito vero: database di Malta, niente backend finto, niente San Marino', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'malta-vero-'));
+  try {
+    execFileSync('node', ['scripts/costruisci-malta.mjs', dir], { stdio: 'ignore' });
+    assert.ok(readFileSync(join(dir, 'src', 'config.js'), 'utf8').includes(MALTA), 'config.js senza il database di Malta');
+    assert.ok(!existsSync(join(dir, 'src', 'malta-mock.js')), 'il backend finto finisce nel sito vero');
+    const avvio = readFileSync(join(dir, 'src', 'malta-avvio.js'), 'utf8');
+    assert.ok(!avvio.includes('malta-mock') && !avvio.includes('anteprima.invalid'), "malta-avvio.js accende ancora l'anteprima");
+    for (const f of testi(dir)) assert.ok(!readFileSync(f, 'utf8').includes(SAN_MARINO), `${f.slice(dir.length)} punta al database di San Marino`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('con --finto: backend finto e nessuna richiesta ai database veri', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'malta-finto-'));
+  try {
+    execFileSync('node', ['scripts/costruisci-malta.mjs', dir, '--finto'], { stdio: 'ignore' });
+    assert.ok(existsSync(join(dir, 'src', 'malta-mock.js')), 'manca il backend finto');
+    assert.ok(readFileSync(join(dir, 'src', 'malta-avvio.js'), 'utf8').includes('malta-mock'), 'malta-avvio.js non accende il backend finto');
+    for (const f of testi(dir)) assert.ok(!readFileSync(f, 'utf8').includes(SAN_MARINO), `${f.slice(dir.length)} punta al database di San Marino`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('il listino SQL di Malta: solo giocatori maltesi, nomi interi (scripts/malta-dati-db.mjs)', () => {
+  const sql = readFileSync('supabase/malta/campionato.sql', 'utf8');
+  assert.ok(!/undefined|null\./.test(sql), 'nomi rotti nel listino');
+  assert.ok(!sql.includes("'academy_") && !sql.includes("'virtus_"), 'giocatori di San Marino nel listino di Malta');
+  assert.ok(Number(sql.match(/-- (\d+) giocatori/)?.[1]) > 200, 'listino vuoto');
+});

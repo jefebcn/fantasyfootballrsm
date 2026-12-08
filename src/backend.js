@@ -498,6 +498,25 @@ export async function upsertLineup(leagueId, memberId, matchday, lineup) {
   const { submittedAt: _sa, source: _src, ...body } = lineup;
   return must(await sb.from('lineups').upsert({ league_id: leagueId, member_id: memberId, matchday, lineup: body, submitted_at: new Date().toISOString() }));
 }
+/*
+ * Lo stemma nel bucket «stemmi» (098, 08/12). Il nome e' l'impronta della
+ * foto: cambia solo se cambia la foto, cosi' il file resta in cache un anno.
+ * Ognuno scrive solo nella sua cartella. Se il bucket non c'e' o il caricamento
+ * non riesce, null: lo stemma resta una data URL come prima.
+ */
+export async function caricaStemma(dataUrl, userId) {
+  try {
+    const m = /^data:(image\/(jpeg|png|webp));base64,(.+)$/.exec(String(dataUrl || ''));
+    if (!m || !userId || !sb.storage) return null;
+    const bytes = Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0));
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].slice(0, 16)
+      .map((b) => b.toString(16).padStart(2, '0')).join('');
+    const nome = `${userId}/${hash}.${m[2] === 'jpeg' ? 'jpg' : m[2]}`;
+    const { error } = await sb.storage.from('stemmi').upload(nome, new Blob([bytes], { type: m[1] }), { contentType: m[1], cacheControl: '31536000', upsert: false });
+    if (error && !/exists|duplicate|409/i.test(`${error.message} ${error.statusCode || ''}`)) return null;
+    return `stemmi/${nome}`;
+  } catch { return null; }
+}
 export async function updateMember(id, patch) { return must(await sb.from('league_members').update(patch).eq('id', id).select().single()); }
 export async function removeMember(id) { return must(await sb.from('league_members').delete().eq('id', id)); }
 export async function replaceRosters(leagueId, rows) {

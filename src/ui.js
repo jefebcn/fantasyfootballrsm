@@ -1,5 +1,6 @@
 /** Componenti UI condivisi: stringhe HTML, nessun framework. */
 import { avatar } from './avatar.js';
+import { SUPABASE_URL } from './config.js';
 import { tintaLeggibile, coloreSicuro } from './colore.js';
 export { avatar } from './avatar.js';
 import { esc, premioHtml } from './ui-esc.js';
@@ -72,17 +73,23 @@ export const avatarGrande = (p, club) =>
 /** Le iniziali erano bianche fisse su un colore scelto da chi gioca: su oro o
  *  su verde medio stavano sotto 3 di contrasto. tintaLeggibile() sceglie
  *  l'inchiostro e, se serve, sposta il fondo quanto basta per arrivare a 4,5. */
-export const fotoStemma = (u) => /^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(String(u || ''));
+const STEMMA_DATI = /^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i;
+// Dal 08/12 lo stemma sta nel bucket «stemmi» (098): nel database solo il
+// percorso, nella cartella di chi lo ha caricato. Restano valide le data URL.
+const STEMMA_BUCKET = /^stemmi\/[A-Za-z0-9_-]+\/[a-f0-9]{16,64}\.(jpg|png|webp)$/;
+export const fotoStemma = (u) => STEMMA_DATI.test(String(u || '')) || STEMMA_BUCKET.test(String(u || ''));
+/** L'indirizzo da mettere in <img>: la data URL com'e', il percorso del bucket sul bucket pubblico. */
+export const srcStemma = (u) => (STEMMA_BUCKET.test(String(u || '')) ? `${SUPABASE_URL}/storage/v1/object/public/${u}` : String(u || ''));
 export const crest = (m, cls = '') => {
   const { fondo, inchiostro } = tintaLeggibile(m?.color);
   // La cornice d'oro dei Reclutatori (5 amici portati, src/reclutatori.js)
   if ((m?.reclutati || 0) >= 5) cls = `${cls} cornice`;
-  // La foto dello stemma e' sempre un'immagine dentro l'app (data:image/…,
-  // squadra.js). Un indirizzo esterno farebbe partire, dal telefono di tutta
-  // la lega, una richiesta verso un sito scelto da chi l'ha scritto: non si
-  // carica.
+  // La foto dello stemma e' un'immagine dentro l'app (data:image/…) o nel
+  // nostro bucket «stemmi» (squadra.js). Un indirizzo esterno farebbe partire,
+  // dal telefono di tutta la lega, una richiesta verso un sito scelto da chi
+  // l'ha scritto: non si carica.
   return fotoStemma(m?.crestUrl)
-    ? `<span class="crest foto ${cls}" style="background:${fondo}"><img src="${esc(m.crestUrl)}" alt=""></span>`
+    ? `<span class="crest foto ${cls}" style="background:${fondo}"><img src="${esc(srcStemma(m.crestUrl))}" alt=""></span>`
     : `<span class="crest ${cls}" style="background:${fondo};color:${inchiostro}">${esc(m?.initials || '')}</span>`;
 };
 

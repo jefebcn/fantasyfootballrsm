@@ -8,6 +8,8 @@
  * Scrive:
  *   supabase/malta/avviso-e-benvenuto.sql   da lanciare (due righe da riempire)
  *   supabase/malta/benvenuto.html           anteprima della mail di benvenuto
+ *   supabase/malta/email/*.html             i 4 modelli dell'accesso da incollare
+ *                                           (supabase/malta/email/LEGGIMI.md)
  *
  * L'avviso parte dal file di San Marino (supabase/avviso-nuovi-iscritti.sql),
  * cambiando solo nome e mittente: se cambia quello, rilancia questo script.
@@ -29,14 +31,27 @@ const passo = (n, testo) => `<tr><td style="padding:0 0 10px;"><table role="pres
 <td style="vertical-align:top;font-family:${CORPO};font-size:15px;line-height:1.5;color:${TESTO};padding-top:2px;">${testo}</td>
 </tr></table></td></tr>`;
 
-const BENVENUTO = `<!doctype html>
+const tasto = (url, scritta) => `<tr><td align="center" style="padding:6px 28px 6px;">
+<a href="${url}" style="display:inline-block;background:${ROSSO};color:#FFFFFF;font-family:${TITOLI};font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:15px 34px 13px;border-radius:14px;border-bottom:4px solid ${NAVY};">${scritta}</a>
+</td></tr>`;
+
+const codice = () => `<tr><td align="center" style="padding:18px 28px 0;">
+<p style="margin:0 0 8px;font-family:${CORPO};font-size:13px;color:${TENUE};">Button not working? Type this code in the app:</p>
+<div style="display:inline-block;background:${FONDO};color:${NAVY};font-family:${TITOLI};font-size:32px;letter-spacing:8px;padding:10px 22px 8px;border-radius:12px;">{{ .Token }}</div>
+</td></tr>`;
+
+// Le pose di Fenek per le e-mail: malta/media/email/, copiate dal build.
+const POSA = { saluta: 'mascotte-malta.png', braccia: 'fenek-braccia.png', pallone: 'fenek-pallone.png', esulta: 'fenek-esulta.png' };
+
+function email({ titolo, anteprima, posa, h1, testo, sotto = '', nota }) {
+  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
-<title>Welcome to FantaTitano Malta</title>
+<title>${titolo}</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0;padding:0;background:${FONDO};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your account is ready: here is how to start.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${anteprima}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${FONDO};padding:28px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:22px;">
@@ -47,23 +62,15 @@ const BENVENUTO = `<!doctype html>
 <p style="margin:4px 0 0;font-family:${CORPO};font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;">Malta</p>
 </td></tr>
 <tr><td align="center" style="padding:18px 28px 0;">
-<img src="${SITO}/media/email/mascotte-malta.png" width="99" height="180" alt="Fenek" style="display:block;border:0;width:99px;height:auto;">
+<img src="${SITO}/media/email/${POSA[posa]}" width="99" height="180" alt="Fenek" style="display:block;border:0;width:99px;height:auto;">
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;">
-<h1 style="margin:0 0 12px;font-family:${TITOLI};font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:${INK};">Welcome aboard, {{NOME}}!</h1>
-<p style="margin:0 0 20px;font-family:${CORPO};font-size:16px;line-height:1.55;color:${TESTO};">Your account is ready. Three moves to get started:</p>
+<h1 style="margin:0 0 12px;font-family:${TITOLI};font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:${INK};">${h1}</h1>
+<p style="margin:0 0 20px;font-family:${CORPO};font-size:16px;line-height:1.55;color:${TESTO};">${testo}</p>
 </td></tr>
-<tr><td style="padding:0 28px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">
-${passo(1, '<b>Build your squad</b> with real players from Maltese football.')}
-${passo(2, '<b>Join a league</b>, or create one and invite your friends.')}
-${passo(3, '<b>Pick your line-up</b> before each round kicks off.')}
-</table></td></tr>
-<tr><td style="padding:6px 28px 18px;"><div style="background:${FONDO};border-radius:14px;padding:14px 16px;font-family:${CORPO};font-size:14px;line-height:1.5;color:${TESTO};"><span style="font-family:${TITOLI};font-size:16px;letter-spacing:.5px;color:${NAVY};text-transform:uppercase;">Free to play</span><br>No fees, no catch: just you, your squad and the matches.</div></td></tr>
-<tr><td align="center" style="padding:6px 28px 6px;">
-<a href="${SITO}/" style="display:inline-block;background:${ROSSO};color:#FFFFFF;font-family:${TITOLI};font-size:19px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:15px 34px 13px;border-radius:14px;border-bottom:4px solid ${NAVY};">Open FantaTitano Malta</a>
-</td></tr>
+${sotto}
 <tr><td style="padding:20px 28px 26px;">
-<p style="margin:0;font-family:${CORPO};font-size:13px;line-height:1.5;color:${TENUE};text-align:center;">You are receiving this email because you just created a FantaTitano Malta account.</p>
+<p style="margin:0;font-family:${CORPO};font-size:13px;line-height:1.5;color:${TENUE};text-align:center;">${nota}</p>
 </td></tr>
 </table>
 <p style="margin:18px 0 0;font-family:${CORPO};font-size:12px;line-height:1.5;color:${TENUE};text-align:center;">FantaTitano Malta · free fantasy football on Maltese football<br><a href="${SITO}" style="color:${NAVY};text-decoration:none;font-weight:700;">Open the app</a></p>
@@ -71,6 +78,60 @@ ${passo(3, '<b>Pick your line-up</b> before each round kicks off.')}
 </table>
 </body></html>
 `;
+}
+
+const BENVENUTO = email({
+  titolo: 'Welcome to FantaTitano Malta', anteprima: 'Your account is ready: here is how to start.', posa: 'saluta',
+  h1: 'Welcome aboard, {{NOME}}!',
+  testo: 'Your account is ready. Three moves to get started:',
+  sotto: `<tr><td style="padding:0 28px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+${passo(1, '<b>Build your squad</b> with real players from Maltese football.')}
+${passo(2, '<b>Join a league</b>, or create one and invite your friends.')}
+${passo(3, '<b>Pick your line-up</b> before each round kicks off.')}
+</table></td></tr>
+<tr><td style="padding:6px 28px 18px;"><div style="background:${FONDO};border-radius:14px;padding:14px 16px;font-family:${CORPO};font-size:14px;line-height:1.5;color:${TESTO};"><span style="font-family:${TITOLI};font-size:16px;letter-spacing:.5px;color:${NAVY};text-transform:uppercase;">Free to play</span><br>No fees, no catch: just you, your squad and the matches.</div></td></tr>
+${tasto(SITO + '/', 'Open FantaTitano Malta')}`,
+  nota: 'You are receiving this email because you just created a FantaTitano Malta account.',
+});
+
+// I 4 modelli dell'accesso, da incollare nel pannello Supabase di Malta
+// (supabase/malta/email/LEGGIMI.md). Oggetto = OGGETTI[file].
+const OGGETTI = {
+  'confirm-signup.html': 'Confirm your email · FantaTitano Malta',
+  'magic-link.html': 'Your link to sign in to FantaTitano Malta',
+  'reset-password.html': 'New password for FantaTitano Malta',
+  'change-email.html': 'Confirm your new address · FantaTitano Malta',
+};
+const ACCESSO = {
+  'confirm-signup.html': email({
+    titolo: 'Confirm your email', anteprima: 'One tap and you are in: your squad is waiting.', posa: 'esulta',
+    h1: 'Almost there!',
+    testo: 'Tap the button to activate your account. Then build your squad, join a league and pick your line-up.',
+    sotto: tasto('{{ .ConfirmationURL }}', 'Confirm and sign in') + codice(),
+    nota: 'Did not sign up? Just ignore this email: without confirmation the account stays inactive.',
+  }),
+  'magic-link.html': email({
+    titolo: 'Your sign-in link', anteprima: 'Sign in to FantaTitano Malta without a password.', posa: 'pallone',
+    h1: 'Your key to the pitch',
+    testo: 'Tap the button and you are in, no password needed. The link expires soon and works only once.',
+    sotto: tasto('{{ .ConfirmationURL }}', 'Sign in to FantaTitano Malta') + codice(),
+    nota: 'Did not ask for this? Just ignore this email: nobody can get into your account without the button.',
+  }),
+  'reset-password.html': email({
+    titolo: 'New password', anteprima: 'Choose a new password: your squad stays where it is.', posa: 'braccia',
+    h1: 'Forgot your password? Happens to the best',
+    testo: 'Tap the button and choose a new one. Your squad, leagues and line-ups stay exactly where they are.',
+    sotto: tasto('{{ .ConfirmationURL }}', 'Choose a new password'),
+    nota: 'Did not ask for this? Just ignore this email: your password stays the same.',
+  }),
+  'change-email.html': email({
+    titolo: 'Confirm your new address', anteprima: 'Confirm the new address for your account.', posa: 'saluta',
+    h1: 'New address, same squad',
+    testo: 'Tap the button to confirm that from now on FantaTitano Malta emails go to this address.',
+    sotto: tasto('{{ .ConfirmationURL }}', 'Confirm new address'),
+    nota: 'Did not ask for this? Just ignore this email: your address stays the same.',
+  }),
+};
 
 // L'avviso: il file di San Marino con nome e mittente di Malta.
 let avviso = readFileSync('supabase/avviso-nuovi-iscritti.sql', 'utf8');
@@ -190,7 +251,9 @@ create trigger manda_benvenuto
   for each row execute function interno.manda_benvenuto();
 `;
 
-mkdirSync('supabase/malta', { recursive: true });
+mkdirSync('supabase/malta/email', { recursive: true });
+for (const [f, html] of Object.entries(ACCESSO)) writeFileSync(`supabase/malta/email/${f}`, html);
 writeFileSync('supabase/malta/benvenuto.html', BENVENUTO.replace('{{NOME}}', 'Alex'));
 writeFileSync('supabase/malta/avviso-e-benvenuto.sql', SQL);
-console.log('scritti supabase/malta/avviso-e-benvenuto.sql e benvenuto.html');
+console.log('scritti supabase/malta/avviso-e-benvenuto.sql, benvenuto.html e 4 modelli in supabase/malta/email/');
+for (const [f, o] of Object.entries(OGGETTI)) console.log(`  ${f}: ${o}`);

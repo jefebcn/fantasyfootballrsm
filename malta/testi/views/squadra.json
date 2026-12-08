@@ -8,7 +8,7 @@
   ["${pers ? 'Personaggio' : 'Maglia'}</span>", "${pers ? 'Character' : 'Shirt'}</span>"],
   ["aria-label=\"Modifica\"", "aria-label=\"Edit\""],
   ["sec('Personaggio in copertina', pers ? 'scelto' : 'nessuno: si vede la maglia')", "sec('Cover character', pers ? 'chosen' : 'none: your shirt is shown')"],
-  ["personaggi, fra cui TITO, la mascotte di Fantatitano. Se non ne scegli nessuno, in copertina resta la tua maglia.", "characters, including TITO, the FantaTitano Malta mascot. If you do not choose one, your shirt stays on the cover."],
+  ["personaggi, fra cui TITO, la mascotte di Fantatitano. Se non ne scegli nessuno, in copertina resta la tua maglia.", "characters, including FENEK, the FantaTitano Malta mascot. If you do not choose one, your shirt stays on the cover."],
   ["<small>Maglia</small>", "<small>Shirt</small>"],
   ["' (da sbloccare)'", "' (locked)'"],
   ["sec('Nome squadra')", "sec('Team name')"],

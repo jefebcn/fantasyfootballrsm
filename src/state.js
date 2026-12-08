@@ -571,7 +571,10 @@ export async function updateMyTeam(patch) {
   if (patch.teamName !== undefined) { body.team_name = patch.teamName; body.initials = iniziali(patch.teamName); }
   if (patch.owner !== undefined) body.owner_name = patch.owner;
   if (patch.color !== undefined) body.color = patch.color;
-  if (patch.crestUrl !== undefined) body.crest_url = patch.crestUrl;
+  if (patch.crestUrl !== undefined) {
+    // nel bucket se si puo' (098), se no la data URL come prima
+    body.crest_url = (patch.crestUrl && await remote.caricaStemma(patch.crestUrl, m.userId)) || patch.crestUrl;
+  }
   if (patch.kit !== undefined) body.kit = patch.kit;
   await remote.updateMember(m.id, body); await refresh();
 }

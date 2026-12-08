@@ -8,7 +8,7 @@
  * portava a «Nessuna partita giocata da condividere».
  */
 import * as S from '../state.js';
-import { fmt, icon, logo, t, esc, fotoStemma } from '../ui.js';
+import { fmt, icon, logo, t, esc, fotoStemma, srcStemma } from '../ui.js';
 import { tintaLeggibile } from '../colore.js';
 import { scelto } from '../personaggio.js';
 import { disegnaCard } from '../card-giornata.js';
@@ -38,7 +38,7 @@ export function datiScheda() {
     giornata: n, stato: t(STATI[st] || 'Provvisorio').toUpperCase(),
     squadra: me.teamName, allenatore: me.owner, lega: S.base.league.name,
     personaggio: scelto(me) ? `media/avatar/${scelto(me)}.webp` : null,
-    stemma: { foto: fotoStemma(me.crestUrl) ? me.crestUrl : null, iniziali: me.initials, colore: fondo, inchiostro },
+    stemma: { foto: fotoStemma(me.crestUrl) ? srcStemma(me.crestUrl) : null, iniziali: me.initials, colore: fondo, inchiostro },
     testi: { giornata: t('Giornata {n}', { n }).toUpperCase(), fantapunti: t('Fantapunti'), migliori: t('I migliori'),
       invito: t('Gioca gratis con me su FANTATITANO'), vs: t('contro') },
   };

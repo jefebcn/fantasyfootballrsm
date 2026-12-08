@@ -30,6 +30,9 @@ async function immagine(src) {
   if (!src) return null;
   try {
     const img = new Image();
+    // stemma e personaggio arrivano dal bucket: senza CORS il canvas si
+    // «sporca» e la card non si salva piu'
+    if (/^https?:/.test(src)) img.crossOrigin = 'anonymous';
     img.src = src;
     await img.decode();
     return img;

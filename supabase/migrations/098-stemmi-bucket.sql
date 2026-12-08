@@ -12,8 +12,9 @@
 -- il membro. Nel bucket ognuno scrive solo nella sua cartella, solo
 -- immagini, al massimo 200 KB.
 
+-- set search_path come la 065: create or replace lo toglierebbe
 create or replace function public.squadra_valida() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if new.color is not null and new.color !~ '^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$' then
     raise exception 'Colore della squadra non valido';

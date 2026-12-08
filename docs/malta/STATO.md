@@ -64,7 +64,7 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 - **Malta Sport risponde (3/12)**: Chris Francalanza, editor (christopher.francalanza@gmail.com, thread Gmail 1a23b0d8ad418866), scriverà un articolo e vuole una chiamata. Risposto il 3/12 con il press kit nuovo: chiamata lunedì 7 o martedì 8 dicembre, o quando dice lui (venerdì Alex non può).
 - **Articolo uscito il 3/12**: https://maltasport.mt/football/malta-premier-league/fantasy-football-game-to-be-launched/ (dati giusti: lancio al Closing Round, 12 squadre, 325 giocatori, non affiliati all'MFA).
 - **7/12 chiamata WhatsApp con Francalanza** (favorevole, ma non decide lui): i diritti del campionato li gestisce la **Malta Premier League**, è lei che deve approvare. Ci ha passato **Rodney Vassallo** (marchio della Malta Premier League, rv@premier-malta.com), a cui parla lui per primo; i social si possono aprire subito per tastare il terreno; più avanti un'intervista Zoom in onda su Malta Sport.
-- 8/12: mail a Rodney in bozza (spiega il piano, numeri veri di San Marino, aziende locali, gratis; one page nuova «Proposal for the Malta Premier League» con 4 schermate, sempre con «What we are asking»). Si spedisce solo col sì di Alex.
+- **8/12 mail a Rodney inviata** (09:44Z da contiale2001, thread Gmail 1a25504092933529; spiega il piano, numeri veri di San Marino, aziende locali, gratis; one page nuova «Proposal for the Malta Premier League» con 4 schermate, sempre con «What we are asking»). 
 - Press kit nuovo (allegato alla mail inviata, non nel repo): numeri al 3/12 (380+ iscritti, 210 squadre nella lega pubblica, 2.000+ formazioni) e riquadro «Real players, drawn as characters» con i personaggi veri di Prandelli e Babboni. A Malta niente volti dei giocatori senza la loro approvazione (Alex).
 - **Social di FantaTitano Malta: via libera (Alex, 8/12)**, dettagli (chi ha dato l'ok, cosa si può usare: foto, stemmi, nome della lega) da Alex il 9/12. Prima regola (2/12): Instagram solo con foto vere concesse. Archivio foto MFA tipo Flickr: non esiste; IMAGO non pubblica i prezzi.
 - Fotografo Domenic Aquilina: niente mail trovata; DM a @malta_falcon dall'Instagram di Fantatitano San Marino (lo fa Alex, testo in inglese già pronto). DM a @maltafa1900 solo come sollecito l'8-9/12 se l'MFA non risponde per mail.
@@ -76,5 +76,5 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 
 ## Prossimo passo
 1. Alex ha spiegato la chiamata (sopra). Poi strutturare i social di Malta (@fantatitano.malta): cosa si può usare, piano dei primi post, e se serve un kit separato da quello di San Marino (Buffer: un canale nuovo, una chiamata per pubblicazione).
-2. Mail a Rodney Vassallo: bozza pronta, aspetta il sì di Alex. Numeri: 434 iscritti all'8/12 (Alex diceva 500: si scrive il numero vero).
+2. Aspettare la risposta di Rodney (se tace, sollecito gentile dopo 5-7 giorni). Numeri: 434 iscritti all'8/12 (Alex diceva 500: si scrive il numero vero).
 3. Sollecito MFA: aspettare la risposta della lega, poi scrivere citando il contatto con la Premier League.

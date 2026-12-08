@@ -74,6 +74,13 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 ## Campionato 2026/27
 12 squadre. Opening Round: girone unico di 11 giornate, poi Top 6 / Bottom 6 (5 giornate, fino a metà dicembre). Closing Round: si riparte da zero punti, stesso schema (data d'inizio da trovare). Poi spareggi. Si gioca venerdì–lunedì, a volte a metà settimana. **Lancio consigliato: inizio del Closing Round.**
 
+## App vera (dall'8/12, Alex: «non più preview, la gente si deve iscrivere come a San Marino»)
+- **Database a parte**: progetto Supabase `fantatitano-malta` (ref `apvoylnsnrdxdjwqxjtx`, eu-west-1, piano gratuito). Per farci posto Alex ha messo in pausa `ribasso` (si riattiva dal pannello). San Marino resta `nskgzpbcssnpfuxmbepa`, mai toccato.
+- Struttura copiata l'8/12: `schema.sql` + le 110 migrazioni nell'ordine in cui sono entrate in git (anche futsal, tabelle vuote che l'app si aspetta), lette dal repo pubblico da una funzione temporanea (`installa-schema`, ora spenta: risponde 410). Confronto con San Marino: stesse tabelle, funzioni e policy, tranne quelle dei file non-migrazione (`avviso-nuovi-iscritti.sql`, `promemoria-pianificato.sql`, `dati-fsgc-pianificato.sql`) e la tabella `fanta`. Tolti i cron `orologio-gol` (chiamava l'URL di San Marino) e `futsal-avvio-leghe`.
+- Trappola: la 031-069 è passata due volte per errore; sono idempotenti, il database era vuoto. `matchday_locks` e i dati futsal della 012/futsal-02 sono di San Marino: da sostituire con le giornate di Malta.
+- Da fare (Alex, pannello Supabase di Malta): URL `https://malta.fantatitano.site` (Site URL e Redirect `/**`); SMTP Resend come San Marino, mittente `no-reply@fantatitano.site`, nome «FantaTitano Malta»; conferma e-mail spenta come San Marino; limite e-mail all'ora alzato; `avviso-nuovi-iscritti.sql` nell'SQL Editor con la chiave Resend (serve anche alla mail di benvenuto).
+- Da fare (codice): modelli e-mail e benvenuto in inglese; build con backend vero (`costruisci-malta.mjs` senza `malta-mock.js`, `config.js` con URL e chiave di Malta; il finto resta per le prove); quotazioni, giornate e lega pubblica nel database; Alex proprietario e giudice; referti MFA nel database dopo ogni giornata; pagine legali per l'app con server; via l'avviso «Preview».
+
 ## Prossimo passo
 1. Alex ha spiegato la chiamata (sopra). Poi strutturare i social di Malta (@fantatitano.malta): cosa si può usare, piano dei primi post, e se serve un kit separato da quello di San Marino (Buffer: un canale nuovo, una chiamata per pubblicazione).
 2. Aspettare la risposta di Rodney (se tace, sollecito gentile dopo 5-7 giorni). Numeri: 434 iscritti all'8/12 (Alex diceva 500: si scrive il numero vero).

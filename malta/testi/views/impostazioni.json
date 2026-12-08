@@ -30,7 +30,7 @@
   ["<span class=\"pf-et\">Profilo</span>", "<span class=\"pf-et\">Role</span>"],
   ["aria-label=\"Cambia nome\"", "aria-label=\"Change name\""],
   ["group('Generale',", "group('General',"],
-  ["'Come si gioca', 'La guida di TITO in tre passi'", "'How to play', 'TITO’s guide in three steps'"],
+  ["'Come si gioca', 'La guida di TITO in tre passi'", "'How to play', 'FENEK’s guide in three steps'"],
   ["?.[1] || 'Italiano'", "?.[1] || 'English'"],
   ["'Preferenze notifiche', avvisiSottotitolo", "'Notification preferences', avvisiSottotitolo"],
   ["row('chat', 'Contattaci', CONTATTO || 'Indirizzo non ancora impostato'", "row('chat', 'Contact us', CONTATTO || 'No address set yet'"],

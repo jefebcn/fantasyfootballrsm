@@ -3,7 +3,7 @@
   ["${icon('userplus', 'ic sm')}Reclutatore</span>", "${icon('userplus', 'ic sm')}Recruiter</span>"],
   ["`Hai portato <b>${n === 1 ? 'un amico' : `${n} amici`}</b> su Fantatitano.` : 'Porta un amico col tuo link: conta quando entra in una lega.'", "`You have brought <b>${n === 1 ? 'one friend' : `${n} friends`}</b> to FantaTitano Malta.` : 'Bring a friend with your link: it counts when they join a league.'"],
   ["${si ? 'sbloccata' : p.come}", "${si ? 'unlocked' : p.come}"],
-  ["Solo da mostrare: nessun premio dà punti o crediti. La maglia e TITO d'oro si scelgono in La mia squadra.", "Just for show: no reward gives points or credits. The shirt and golden TITO are chosen in My team."],
+  ["Solo da mostrare: nessun premio dà punti o crediti. La maglia e TITO d'oro si scelgono in La mia squadra.", "Just for show: no reward gives points or credits. The shirt and golden FENEK are chosen in My team."],
   ["${icon('share', 'ic sm')}Manda il tuo link</button>", "${icon('share', 'ic sm')}Send your link</button>"],
   ["<b>Traguardo inviti</b><span class=\"num\">${Math.min(attivi, soglia)} su ${soglia}</span>", "<b>Invite goal</b><span class=\"num\">${Math.min(attivi, soglia)} of ${soglia}</span>"],
   ["aria-label=\"Amici attivi\"", "aria-label=\"Active friends\""],

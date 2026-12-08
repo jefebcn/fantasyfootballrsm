@@ -83,11 +83,19 @@ export const PARTITE = [
   [11, "sangiovanni", "juvenes", "KRDzie1ZzJw", "2026-12-03"],
   [11, "trefiori", "libertas", "dRrHoRWOlAA", "2026-12-03"],
   [11, "trepenne", "virtus", "HVusy_TtxLE", "2026-12-03"],
+  [12, "academy", "cailungo", "G1MmSg-oZ5s", "2026-12-07"],
+  [12, "faetano", "trepenne", "s2hwOMm8TFo", "2026-12-07"],
+  [12, "fiorentino", "sangiovanni", "sYuHGlOoUs8", "2026-12-07"],
+  [12, "folgore", "cosmos", "SiIiytFsalQ", "2026-12-07"],
+  [12, "juvenes", "domagnano", "v-nvZ1Kugus", "2026-12-07"],
+  [12, "lafiorita", "trefiori", "J-uGLJXN-Lc", "2026-12-07"],
+  [12, "libertas", "pennarossa", "jukHG4YIDbI", "2026-12-07"],
+  [12, "virtus", "murata", "A0A0rqCtNvA", "2026-12-07"],
 ];
 export const VIDEO_CANALE = [
+  ["bCIReoZZbN4", "Campionato Sammarinese 2026-27, 12. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-07"],
+  ["XKwaZ6lP0oo", "Campionato Sammarinese 2026-27, 12. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-07"],
+  ["-v76ZOJ5TQ0", "Amichevoli FIFA | San Marino-Gibilterra 3-0 | Highlights", "2026-12-07"],
   ["sfFcn45fjws", "Campionato Sammarinese 2026-27, 11. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-03"],
   ["X9M5hep8Uoc", "Campionato Sammarinese 2026-27, 11. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-03"],
-  ["O72PfZAXcoQ", "Amichevoli FIFA | San Marino-Liechtenstein 0-2", "2026-12-02"],
-  ["RhKhO8P33pc", "Campionato Sammarinese 2026-27, 10. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-11-30"],
-  ["0niYDWzn5Ug", "Campionato Sammarinese 2026-27, 10. giornata - VOTA IL GOL PIÙ BELLO!", "2026-11-30"],
 ];

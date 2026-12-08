@@ -85,7 +85,8 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 ## Mascotte: Fenek (Alex, 8/12)
 - Kelb tal-Fenek (cane nazionale maltese) cartoon, **stile suo, separato da Tito**: disegno piatto con contorno nero, pelo rosso con muso, petto e interno orecchie bianchi, coda con punta bianca, occhi gialli, un orecchio piegato; felpa blu notte, catenina d'oro, cargo bianchi, scarpe rosse. Alex ha scartato le versioni realistiche e quelle 3D «cugino di Tito».
 - Pose in `malta/media/mascotte/fenek-{braccia,saluta,pallone,esulta}.png` (sfondo trasparente). Fatte con Gemini 3 Pro Image dall'AI Gateway di Vercel (`/v1/chat/completions`, `modalities: [text,image]`, passando l'immagine `fenek-braccia` come riferimento e chiedendo «EXACTLY the same character and style»); Higgsfield aveva 0,07 crediti. Lo sfondo bianco si toglie col riempimento dai bordi (non con una soglia su tutto: il muso è bianco).
-- Da fare: Fenek nell'app di Malta al posto di Tito (personaggi, schermate dove compare Tito).
+- Fenek nell'app al posto di TITO (8/12): `malta/media/tito/` e `malta/media/avatar/{30,31}.webp` hanno gli stessi nomi e misure dei file di San Marino e il build li copia sopra (il codice non cambia). Uovo → pallone rosso e bianco, nasce → esulta, scheda → mezzo busto, duello → capsule blu e rossa, 31 → Fenek d'oro. Scritte: `malta/en.json` e `malta/testi/` (anche `personaggio.json`, `reclutatori.json`). Non rifatti: palleggi di Natale e tessera della Coppa (futsal, a Malta nascosti).
+- Rifare le immagini: scratchpad perso a fine sessione, la ricetta è in `docs/RICETTE.md` (riga «Mascotte di Malta»).
 
 ## Prossimo passo
 1. Alex ha spiegato la chiamata (sopra). Poi strutturare i social di Malta (@fantatitano.malta): cosa si può usare, piano dei primi post, e se serve un kit separato da quello di San Marino (Buffer: un canale nuovo, una chiamata per pubblicazione).

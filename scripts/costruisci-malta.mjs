@@ -226,6 +226,8 @@ for (const f of ['sfondo-accesso.jpg', 'intro.mp4']) await copyFile(join(MALTA, 
 for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-mini.webp`]) await copyFile(join(MALTA, 'media', 'stemmi', f), join(USCITA, 'media', 'stemmi', f));
 // le pose di Fenek per le e-mail di Malta (scripts/email-malta.mjs); mascotte.png (saluta) esce come mascotte-malta.png. Si cambia il PNG, non il SQL
 await mkdir(join(USCITA, 'media', 'email'), { recursive: true });
+// Fenek al posto di TITO (Alex, 8/12): stessi nomi e misure dei file di San Marino, il codice non cambia.
+for (const d of ['tito', 'avatar']) for (const f of await readdir(join(MALTA, 'media', d))) await copyFile(join(MALTA, 'media', d, f), join(USCITA, 'media', d, f));
 for (const f of await readdir(join(MALTA, 'media', 'email'))) await copyFile(join(MALTA, 'media', 'email', f), join(USCITA, 'media', 'email', f === 'mascotte.png' ? 'mascotte-malta.png' : f));
 
 // --- la pagina

@@ -224,7 +224,11 @@ const QUANTO_DIPINGE = () => {
   for (const motoRidotto of [false, true]) {
     const come = motoRidotto ? 'con le animazioni ridotte' : 'con le animazioni accese';
     const { ctx, p, w, errori } = await avvia(b, { motoRidotto, arrivate: 3 });
-    await p.evaluate(() => { location.hash = '#/voti/4'; }); await w(1000);
+    await p.evaluate(() => { location.hash = '#/voti/4'; });
+    // Si aspetta la barra live invece di un tempo fisso: su CI, col secondo
+    // contesto, la schermata a volte arriva dopo il secondo e la prova falliva
+    // senza che nulla fosse rotto.
+    await p.waitForSelector('.topbar .statolive', { timeout: 10000 }).catch(() => {}); await w(400);
     const vivo = await p.evaluate(() => {
       const bd = document.querySelector('.topbar .badge');
       return { cls: bd ? bd.className : '', testo: bd ? bd.innerText.trim() : '' };

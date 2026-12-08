@@ -224,6 +224,9 @@ for (const f of ['sfondo-titano.jpg', 'sfondo-titano-notte.jpg']) await copyFile
 // login e video della presentazione maltesi (Alex, 1/12: «non identico a San Marino»)
 for (const f of ['sfondo-accesso.jpg', 'intro.mp4']) await copyFile(join(MALTA, 'media', f), join(USCITA, 'media', f));
 for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-mini.webp`]) await copyFile(join(MALTA, 'media', 'stemmi', f), join(USCITA, 'media', 'stemmi', f));
+// la mascotte delle e-mail di Malta (scripts/email-malta.mjs): per ora Tito, poi il personaggio maltese; si cambia il PNG, non il SQL
+await mkdir(join(USCITA, 'media', 'email'), { recursive: true });
+await copyFile(join(MALTA, 'media', 'email', 'mascotte.png'), join(USCITA, 'media', 'email', 'mascotte-malta.png'));
 
 // --- la pagina
 const DESC = 'FantaTitano Malta: free fantasy football on the Malta Premier League. Ratings come from the official match reports.';

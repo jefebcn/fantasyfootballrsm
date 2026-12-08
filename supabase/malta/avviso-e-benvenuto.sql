@@ -279,7 +279,7 @@ begin
 <p style="margin:4px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;">Malta</p>
 </td></tr>
 <tr><td align="center" style="padding:18px 28px 0;">
-<img src="https://fantatitano.site/media/email/tito-nasce.png" width="134" height="180" alt="Tito" style="display:block;border:0;width:134px;height:auto;">
+<img src="https://malta.fantatitano.site/media/email/mascotte-malta.png" width="134" height="180" alt="" style="display:block;border:0;width:134px;height:auto;">
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;">
 <h1 style="margin:0 0 12px;font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:#111111;">Welcome aboard, $html$ || interno.html_sicuro(nome) || $html$!</h1>

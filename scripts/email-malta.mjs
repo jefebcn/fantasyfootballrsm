@@ -12,12 +12,13 @@
  * L'avviso parte dal file di San Marino (supabase/avviso-nuovi-iscritti.sql),
  * cambiando solo nome e mittente: se cambia quello, rilancia questo script.
  * San Marino non si tocca: il file nuovo sta in supabase/malta/.
- * Le immagini (corona, Tito) si caricano da fantatitano.site/media/email/.
+ * La mascotte si carica dal sito di Malta (malta/media/email/mascotte.png,
+ * copiata dal build come media/email/mascotte-malta.png): per cambiarla basta
+ * il PNG, senza rilanciare il SQL. Per ora e' Tito.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const SITO = 'https://malta.fantatitano.site';
-const IMG = 'https://fantatitano.site/media/email';
 const NAVY = '#0B1E3B', ROSSO = '#EF2B43', INK = '#111111', TESTO = '#33405A', TENUE = '#6F7A90', FONDO = '#EEF2F8';
 const TITOLI = "Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif";
 const CORPO = "Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif";
@@ -46,7 +47,7 @@ const BENVENUTO = `<!doctype html>
 <p style="margin:4px 0 0;font-family:${CORPO};font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;">Malta</p>
 </td></tr>
 <tr><td align="center" style="padding:18px 28px 0;">
-<img src="${IMG}/tito-nasce.png" width="134" height="180" alt="Tito" style="display:block;border:0;width:134px;height:auto;">
+<img src="${SITO}/media/email/mascotte-malta.png" width="134" height="180" alt="" style="display:block;border:0;width:134px;height:auto;">
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;">
 <h1 style="margin:0 0 12px;font-family:${TITOLI};font-weight:400;font-size:28px;line-height:1.15;letter-spacing:.3px;text-transform:uppercase;color:${INK};">Welcome aboard, {{NOME}}!</h1>

@@ -459,7 +459,7 @@ function bloccoUltima(g, r, ids) {
     cap && cap !== top ? `<span><b>${fmt(cap.punti)}</b>${esc(chi(cap))} · capitano</span>` : '',
   ].filter(Boolean).join('');
   return `<a class="a-card fs-ultima" href="#/futsal/squadra/${g}">
-    <div class="fs-ult-top"><span><b>${g}ª giornata</b>${mancano ? `in corso · ${mancano === 1 ? 'manca 1 partita' : `mancano ${mancano} partite`}` : 'i tuoi punti'}</span><strong>${fmt(r.totale)}<small>pt</small></strong>${icon('chev', 'ic sm')}</div>
+    <div class="fs-ult-top"><span><b>${g}ª giornata</b>${mancano ? `<em class="fs-incorso">in corso · ${mancano === 1 ? 'manca <mark>1 partita</mark>' : `mancano <mark>${mancano} partite</mark>`}</em>` : 'i tuoi punti'}</span><strong>${fmt(r.totale)}<small>pt</small></strong>${icon('chev', 'ic sm')}</div>
     ${voci ? `<div class="fs-ult-voci">${voci}</div>` : ''}
   </a>`;
 }
@@ -572,7 +572,7 @@ function cartellino(slot, id, n, { porta = false, fasciaC = '', riga = null, pes
   // la plusvalenza in piccolo, verde, rossa o grigia (Alex, 27/11): a giornata
   // chiusa quella della giornata, prima quella dell'ultima giornata conclusa
   const sotto = riga
-    ? `<span class="fs-dati"><small class="fs-pti ${fascia(riga.voto.sv ? null : riga.voto.totale)}">${riga.voto.sv ? (attesa(n, riga)?.breve || 'S.V.') : riga.voto.riposo ? `${fmt(riga.punti)} R` : fmt(riga.punti)}</small>${plusChip(vid, n)}</span>`
+    ? `<span class="fs-dati"><small class="fs-pti ${fascia(riga.voto.sv ? null : riga.voto.totale)}">${riga.voto.sv ? (attesa(n, riga)?.breve || 'S.V.') : riga.voto.riposo ? `${fmt(riga.punti)} R` : `${fmt(riga.punti)}<i>FM</i>`}</small>${plusChip(vid, n)}</span>`
     : `<span class="fs-dati"><small><em>${cr(V.quotazione(vid, n))}</em> CR · ${esc(avversario(club, n))}</small>${plusChip(vid, n - 1)}</span>`;
   const corpo = `${maglietta(club, num)}${fasciaC ? `<i class="fs-cap">${fasciaC}</i>` : ''}${peso != null ? `<i class="fs-peso">${peso}</i>` : ''}<b>${esc(porta ? `Porta ${nomeSq(id)}` : nomeG(F.giocatore(id)))}</b>${sotto}`;
   return `<button class="fs-carta${sesto ? ' sesto' : ''}${mossa?.slot === slot && mossa.compra ? ' arrivo' : ''}" data-slot="${slot}" data-id="${esc(id)}">${corpo}</button>`;

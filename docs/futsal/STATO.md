@@ -1,6 +1,6 @@
 # Stato – Fantatitano Futsal
 
-Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova home, tempi dei referti FSGC, orologio dell'import
+Aggiornato: 2026-12-08 · temi: coda Buffer 7-14/12, referti della 13ª, voti «FM» sul campo (in fondo a «Dove siamo» le novità dell'8/12; il resto è storico)
 
 ## Dove siamo
 - Futsal su main e su fantatitano.site dal 21/11 (PR #126): lo vede solo il proprietario (`profiles.is_owner`) finché `APERTO_A_TUTTI = false` in `src/views/futsal.js`. Gioco a rosa e crediti (§ 13 di `FUTSAL.md`).
@@ -14,6 +14,8 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 - Velocità: la FSGC non aggiorna il futsal in diretta (7ª: 0-0 segnaposto fino al referto, 11-22 h dopo); i siti di notizie escono il mattino dopo, non prima. Il finale la sera c'è solo sui social delle società.
 - Instagram @fantatitano.futsal via Buffer: coda piena (10) fino al 4/12. Foto: archivio Flickr FSGC ricaricato da Alex su Drive il 01/12 (cartella 1PPzjY53v2vBVUUON_6HqQOGCHzgyFLEg → «Albums» 1PjpBH1bNmYZDd90cFko8sIfzl8M4VNdb → «Futsal - Giornata NN»; 13.862 foto, ognuna con il suo `.json`, per questo Drive ne conta ~27.700), catalogo: foglio Google «catalogo-futsal» 1qTfK3zrXtqrQoz_vlAWQRy9UgFD3FyuaqeIwLrMXxE8.
 
+- 8/12: 13ª, referti delle 6 partite del 7/12 entrati alle 11:47 (~14 h); Folgore–Fiorentino l'8/12 alle 22:00, poi mercato. Sul campo il voto è grande (16 px) con «FM» accanto, centrato; in home «in corso · manca **1 partita**» con il numero evidenziato in giallo (PR #318). Leghe testa a testa: tutte e 5 partite dalla 13ª (cron `futsal-avvio-leghe` ok). Formazioni della 13ª: 117.
+- Coda Buffer al 8/12: 9 su 10 fino al 14/12; il posto libero è per il post del 14/12 sulla 13ª, da fare coi referti completi.
 - 01/12 (PR #226): portieri visibili. `F.portieri(club)` e `F.statistichePortieri()` in `src/futsal.js`; nella vista `nomiPortieri`, `elencoPortieri`, `profiloPortiere` (`src/views/futsal.js`). Si compra sempre la Porta.
 
 ## Aperto / in corso
@@ -41,6 +43,7 @@ Aggiornato: 2026-11-25 · temi: prima rosa sempre comprabile (futsal-14), nuova 
 - Grafiche (Alex 3/12): in fondo a ogni post e storia una riga piccola «Contenuto a fini statistici e informativi · dati dai referti ufficiali»; il credito «© FSGC / fotografo» va in basso sulla foto, all'altezza dei piedi, mai sopra un giocatore. Le foto da 1024 px di Drive (cartella Albums) per Alex vanno bene: se Flickr blocca il download degli originali (429 «CIDR range blocked», anche per mezz'ora) si usano quelle.
 - «VS» con misura (Alex 6/12: «uno ogni tanto ci sta, ma non uno dopo l'altro»): al massimo un contenuto VS (duello o squadra contro squadra, post o storia) ogni 3-4 giorni, mai in due giorni di fila; per le altre partite numero gigante, foto piena, swipe. Regola anche nel controllo giornaliero della coda.
 - Duelli e foto (Alex 2/12): il «giocatore contro giocatore» (due foto affiancate, VS, gol e fantamedia) piace più dei post su un dato curioso (tolto «0 cartellini»): usarlo per le partite clou. Foto SEMPRE in alta qualità: originali Flickr da 3000+ px (vedi sotto), meglio se si vede la faccia.
+- Post (Alex 8/12): «Le vostre scelte» (più schierato, capitano, Porta e schema più scelti dalle formazioni della giornata) piace: formato da ripetere ogni tanto a giornata chiusa. Scartati «10 gol in 10 partite» (troppi post di gol di fila) e «Il mercato riapre» (non piace).
 - Il futsal si gioca anche all'aperto, sul campetto vicino al campo da calcio (Alex, 27/11): le foto all'aperto vanno bene. Le etichette del catalogo possono sbagliare: la partita va cercata nel calendario futsal.
 - Storie automatiche: TOLTE dall'import (Alex 03/12, «sul futsal non devono esserci»). Il generatore `scripts/storie-futsal.mjs --anteprima` resta solo per le anteprime a mano. Sfondo da `social/futsal/foto-partite.json` (26 foto, una per partita, tutte le 15 squadre); per aggiungerne, foto in `social/futsal/foto/` + una riga nel JSON. Quelle 26 non si usano per i post di Buffer.
 - Nomi (regola in CLAUDE.md): «futsal di San Marino», mai «futsal sammarinese» né «Campionato Sammarinese di futsal»; il 5/12 corretti i post del 9/12 (didascalia) e dell'11/12 (copertina e didascalia) che lo scrivevano.

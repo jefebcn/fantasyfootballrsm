@@ -29,6 +29,7 @@ I documenti grandi (`IOS.md` e `PLAY.md` 23 KB, `MONETIZZAZIONE.md` 17 KB) si le
 - Prima della PR: `git fetch origin main` e unisci main; se poi la versione coincide con main, rilancia `scripts/bump-sw.py` (gli import automatici alzano la versione anche loro); committa anche `src/versione.js`.
 - Le modifiche al database vanno salvate anche in `supabase/migrations/`.
 - Cambi una frase italiana in `src/`? Cercala anche in `malta/` e `gibilterra/` (`testi/`, `en.json`, `es.json`, `avvio.js`): se no il loro build si ferma. Dopo la prova locale (`node scripts/costruisci-malta.mjs`) cancella `malta/pubblico` e `gibilterra/pubblico`: il lint li legge.
+- Frase nuova visibile in app (anche a una data futura)? Via `t()` con traduzione in `src/lingue/es-*.js`, se no la prova `spagnolo` diventa rossa quel giorno e blocca il deploy.
 - Le app iPhone/Android aprono fantatitano.site: ogni deploy arriva anche lì, senza aggiornamento sugli store (serve solo per cambiare la parte nativa).
 - Brand: il logo originale (corona viola disegnata a mano) non si modifica. Marchio = corona + «FANTATITANO» in Anton, alti uguali e attaccati (FANTA bianco/nero, TITANO lime/viola); niente lettere speciali nella scritta (Alex, 29/11). Font: Anton per i titoli grandi, Bebas Neue per i titoli alternativi, Montserrat per sottotitoli e testi. La mascotte è Tito, draghetto viola streetwear (felpa nera, cargo viola), senza corona.
 - Social: niente inviti tipo «scrivetelo nei commenti». Le partite si giocano sabato e domenica.

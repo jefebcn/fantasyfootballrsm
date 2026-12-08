@@ -77,6 +77,8 @@ jobs:
   # tutto quello che non va in un giro solo.
   browser:
     runs-on: ubuntu-latest
+    # di solito 10-13 minuti: un gruppo appeso non deve tenere la PR ferma 6 ore
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -93,9 +95,11 @@ jobs:
         # fonte di quattro pacchetti di font: il gruppo cadeva prima di qualsiasi
         # prova, anche ritentando. Due tentativi con le dipendenze, poi Chromium
         # da solo (le librerie di sistema ci sono gia': la macchina ha Chrome).
+        # L'08/12 apt si e' appeso per 30 minuti senza errore: ogni tentativo
+        # ha un tetto di 4 minuti, poi si passa al successivo.
         run: |
           for i in 1 2; do
-            npx playwright install --with-deps chromium && exit 0
+            timeout 240 npx playwright install --with-deps chromium && exit 0
             echo "Dipendenze non installate (tentativo $i), riprovo tra 20 secondi"; sleep 20
           done
           echo "::warning::Chromium senza dipendenze di sistema: apt non raggiunge i suoi server"

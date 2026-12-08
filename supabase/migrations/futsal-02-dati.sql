@@ -148,6 +148,7 @@ insert into public.futsal_giocatori (id, club, ruolo) values
   ('f1226', 'murata', 'D'),
   ('f49', 'pennarossa', 'D'),
   ('f220', 'pennarossa', 'A'),
+  ('f255', 'pennarossa', 'A'),
   ('f4', 'pennarossa', 'D'),
   ('f272', 'pennarossa', 'A'),
   ('f125', 'pennarossa', 'D'),

@@ -22,8 +22,8 @@ create or replace function public.versione_partite() returns bigint
 language sql stable security definer set search_path = public as $$
   select v from public.versione_partite where id
 $$;
-revoke all on function public.versione_partite() from public;
-grant execute on function public.versione_partite() to anon, authenticated;
+revoke all on function public.versione_partite() from public, anon;
+grant execute on function public.versione_partite() to authenticated;
 
 create or replace function interno.alza_versione_partite() returns trigger
 language plpgsql security definer set search_path = public as $$

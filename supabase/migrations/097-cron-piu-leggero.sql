@@ -6,14 +6,20 @@
 --    d'inverno). La funzione resta uguale: fuori dalle partite non fa niente.
 -- 2. Pulizia quotidiana dei registri di pg_cron e pg_net piu' vecchi di 3
 --    giorni (cron.job_run_details era a 5,8 MB). Solo registri di sistema.
+--
+-- Dove pg_cron non c'e' (il Postgres delle prove in CI) il file non fa niente,
+-- come la 058.
 
-select cron.alter_job(
-  (select jobid from cron.job where jobname = 'orologio-gol'),
-  schedule := '*/2 8-22 * * *'
-);
-
-select cron.unschedule('pulizia-registri') where exists (select 1 from cron.job where jobname = 'pulizia-registri');
-select cron.schedule('pulizia-registri', '17 4 * * *', $$
-  delete from cron.job_run_details where end_time < now() - interval '3 days';
-  delete from net._http_response where created < now() - interval '3 days';
-$$);
+do $$
+begin
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice '097: pg_cron non disponibile qui, salto';
+    return;
+  end if;
+  execute $q$select cron.alter_job(jobid, schedule := '*/2 8-22 * * *') from cron.job where jobname = 'orologio-gol'$q$;
+  execute $q$select cron.unschedule(jobid) from cron.job where jobname = 'pulizia-registri'$q$;
+  execute $q$select cron.schedule('pulizia-registri', '17 4 * * *',
+    'delete from cron.job_run_details where end_time < now() - interval ''3 days'';'
+    || case when exists (select 1 from pg_extension where extname = 'pg_net')
+            then ' delete from net._http_response where created < now() - interval ''3 days'';' else '' end)$q$;
+end $$;

@@ -167,6 +167,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trepenne_26', file: 'giocatori/trepenne_26.webp', nome: 'Carrer', numero: 17 },
   { id: 'cosmos_11', file: 'giocatori/cosmos_11.webp', nome: 'Sartini', numero: 9 },
   { id: 'academy_14', file: 'giocatori/academy_14.webp', nome: 'Canarezza', numero: 27 },
+  { id: 'sangiovanni_2', file: 'giocatori/sangiovanni_2.webp', nome: 'Pizzolante', numero: 74 },
+  { id: 'academy_19', file: 'giocatori/academy_19.webp', nome: 'Pasolini', numero: 4 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -221,6 +223,8 @@ export const PERSONAGGI_ATTIVI = {
   trepenne_26: 'giocatori/trepenne_26.webp', // Alexander Carrer (FT-NY5E, 06/12)
   cosmos_11: 'giocatori/cosmos_11.webp', // Nicola Sartini (FT-87TR, 06/12)
   academy_14: 'giocatori/academy_14.webp', // Lorenzo Canarezza (FT-SZVA, 06/12)
+  sangiovanni_2: 'giocatori/sangiovanni_2.webp', // Manuel Pizzolante (FT-N6LS, 08/12)
+  academy_19: 'giocatori/academy_19.webp', // Luca Pasolini (FT-5585, 08/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

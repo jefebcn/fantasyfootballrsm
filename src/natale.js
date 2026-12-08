@@ -12,6 +12,7 @@
 import * as S from './state.js';
 import { esc, dateIt, timeIt } from './ui.js';
 import { futsalPerTutti } from './lancio-futsal.js';
+import { t } from './lingua.js';
 
 export const SFIDE = [
   { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08' },
@@ -42,12 +43,12 @@ export const nataleInCorso = (ora = S.now().getTime()) => ora >= DAL && ora < AL
 function stato(ora) {
   if (palleggiScoperti(ora)) {
     const fine = ora >= Date.parse(PALLEGGI.chiude);
-    return { nome: PALLEGGI.nome, href: PALLEGGI.href, riga: fine ? 'Sfida chiusa: guarda chi ha fatto il record' : 'Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21', tasto: fine ? 'Classifica' : 'Gioca' };
+    return { nome: PALLEGGI.nome, href: PALLEGGI.href, riga: fine ? t('Sfida chiusa: guarda chi ha fatto il record') : t('Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21'), tasto: fine ? t('Classifica') : t('Gioca') };
   }
   const chiude = Date.parse(CHIUDE_REGALI);
-  if (ora < chiude) return { riga: `3 pacchi, 3 carte a sorpresa in ognuno · chiude ${dateIt(CHIUDE_REGALI)} alle ${timeIt(CHIUDE_REGALI)}`, tasto: 'Apri i pacchi' };
-  if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: 'Pacchi chiusi: contano i fantapunti della 13ª del futsal', tasto: 'Classifica' };
-  return { riga: 'Prima sfida finita · le prossime si aprono qui', tasto: 'Le sfide' };
+  if (ora < chiude) return { riga: t('3 pacchi, 3 carte a sorpresa in ognuno · chiude {quando} alle {ora}', { quando: dateIt(CHIUDE_REGALI), ora: timeIt(CHIUDE_REGALI) }), tasto: t('Apri i pacchi') };
+  if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: t('Pacchi chiusi: contano i fantapunti della 13ª del futsal'), tasto: t('Classifica') };
+  return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
 }
 
 /**
@@ -59,10 +60,10 @@ export function riquadroNatale(ora = S.now().getTime()) {
   if (!nataleInCorso(ora)) return '';
   const s = stato(ora);
   const nome = s.nome || SFIDE[0].nome;
-  return `<a class="nt-banda" href="${s.href || '#/futsal/natale'}" aria-label="Le 4 sfide di Natale: ${esc(nome)}">
+  return `<a class="nt-banda" href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
     <i class="nt-neve" aria-hidden="true"></i>
     ${pacco('nt-banda-pacco')}
-    <span class="nt-banda-t"><small>Le 4 sfide di Natale</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
+    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
     <span class="nt-banda-go">${esc(s.tasto)}</span>
   </a>`;
 }

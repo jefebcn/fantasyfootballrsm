@@ -15,8 +15,8 @@ import { futsalPerTutti } from './lancio-futsal.js';
 import { t } from './lingua.js';
 
 export const SFIDE = [
-  { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08' },
-  { n: 2, nome: 'Il Colpo', sport: 'Calcio · 13ª giornata', premio: 'un cappellino', da: '2026-12-09', a: '2026-12-14' },
+  { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08', href: '#/futsal/natale' },
+  { n: 2, nome: 'Il Colpo', sport: 'Calcio · 13ª giornata', premio: 'un cappellino', da: '2026-12-09', a: '2026-12-14', href: '#/futsal/natale/colpo' },
   { n: 3, nome: 'Coppia di Natale', sport: 'Calcio · 14ª giornata', premio: '2 magliette', da: '2026-12-15', a: '2026-12-20' },
   { n: 4, nome: 'Sfida a sorpresa', sport: 'Si scopre il 21/12', premio: 'un buono Pepitos', da: '2026-12-21', a: '2026-12-24' },
 ];
@@ -29,6 +29,13 @@ export const PALLEGGI = { nome: 'Palleggi con Tito', apre: '2026-12-20T23:00:00Z
 export const palleggiScoperti = (ora = S.now().getTime()) => ora >= Date.parse(PALLEGGI.apre);
 /** Il calendario come si può mostrare adesso: la sorpresa si svela il 21/12. */
 export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => (s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s));
+
+/**
+ * La sfida 2, IL COLPO (099): apre il 9/12 e chiude con la formazione della
+ * 13ª del calcio (ven 11/12 alle 21:05); la classifica resta fino al 14/12.
+ */
+export const COLPO = { nome: 'Il Colpo', apre: '2026-12-09T11:00:00Z', chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/futsal/natale/colpo' };
+export const colpoInCorso = (ora = S.now().getTime()) => ora >= Date.parse(COLPO.apre) && ora < Date.parse(COLPO.fine);
 
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */
 export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
@@ -48,7 +55,10 @@ function stato(ora) {
   const chiude = Date.parse(CHIUDE_REGALI);
   if (ora < chiude) return { riga: t('3 pacchi, 3 carte a sorpresa in ognuno · chiude {quando} alle {ora}', { quando: dateIt(CHIUDE_REGALI), ora: timeIt(CHIUDE_REGALI) }), tasto: t('Apri i pacchi') };
   if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: t('Pacchi chiusi: contano i fantapunti della 13ª del futsal'), tasto: t('Classifica') };
-  return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
+  if (ora < Date.parse(COLPO.apre)) return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
+  if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, riga: t('3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
+  if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, riga: t('Pacco chiuso: contano i fantapunti della 13ª'), tasto: t('Classifica') };
+  return { riga: t('Le prossime sfide si aprono qui'), tasto: t('Le sfide') };
 }
 
 /**

@@ -21,7 +21,7 @@ import * as F from '../futsal.js';
 import { CLUBS } from '../data.js';
 import { esc, fmt, sec, dateIt, timeIt } from '../ui.js';
 import { magliaFs } from '../futsal-grafica.js';
-import { SFIDE, CHIUDE_REGALI, pacco, sfideOra, palleggiScoperti, PALLEGGI } from '../natale.js';
+import { SFIDE, CHIUDE_REGALI, pacco, sfideOra, palleggiScoperti, PALLEGGI, COLPO, colpoInCorso } from '../natale.js';
 
 const SFIDA = 1;
 const GIORNATA = 13;
@@ -187,6 +187,7 @@ export const futsalNatale = {
     const fatti = REPARTI.filter(([r]) => st.pacchi.get(r)?.scelta).length;
     const html = `<main class="a-body fs natale">
       ${palleggiScoperti() ? `<a class="nt-banda" href="${PALLEGGI.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco')}<span class="nt-banda-t"><small>Sfida 4 di 4</small><b>${esc(PALLEGGI.nome)}</b><span>Il minigioco di Natale: conta il record</span></span><span class="nt-banda-go">Gioca</span></a>` : ''}
+      ${colpoInCorso() ? `<a class="nt-banda" href="${COLPO.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco')}<span class="nt-banda-t"><small>Sfida 2 di 4 · Calcio</small><b>${esc(COLPO.nome)}</b><span>${S.now().getTime() < Date.parse(COLPO.chiude) ? 'Un pacco, 3 giocatori a sorpresa: tienine uno' : 'Pacco chiuso: guarda la classifica'}</span></span><span class="nt-banda-go">${S.now().getTime() < Date.parse(COLPO.chiude) ? 'Apri' : 'Classifica'}</span></a>` : ''}
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 1 di 4 · Futsal</small>
         <h1>Scarta i Regali</h1>

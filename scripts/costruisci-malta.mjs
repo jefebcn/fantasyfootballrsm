@@ -19,7 +19,7 @@
  */
 import { transform } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -241,7 +241,8 @@ for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-m
 // le pose di Fenek per le e-mail di Malta (scripts/email-malta.mjs); mascotte.png (saluta) esce come mascotte-malta.png. Si cambia il PNG, non il SQL
 await mkdir(join(USCITA, 'media', 'email'), { recursive: true });
 // Fenek al posto di TITO (Alex, 8/12): stessi nomi e misure dei file di San Marino, il codice non cambia.
-for (const d of ['tito', 'avatar']) for (const f of await readdir(join(MALTA, 'media', d))) await copyFile(join(MALTA, 'media', d, f), join(USCITA, 'media', d, f));
+// Anche le sottocartelle (tito/palleggi, Alex 9/12): ogni immagine di TITO ha la sua copia con Fenek.
+for (const d of ['tito', 'avatar']) await cp(join(MALTA, 'media', d), join(USCITA, 'media', d), { recursive: true });
 for (const f of await readdir(join(MALTA, 'media', 'email'))) await copyFile(join(MALTA, 'media', 'email', f), join(USCITA, 'media', 'email', f === 'mascotte.png' ? 'mascotte-malta.png' : f));
 
 // --- la pagina

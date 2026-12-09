@@ -22,6 +22,12 @@ test('sito vero: database di Malta, niente backend finto, niente San Marino', ()
     const avvio = readFileSync(join(dir, 'src', 'malta-avvio.js'), 'utf8');
     assert.ok(!avvio.includes('malta-mock') && !avvio.includes('anteprima.invalid'), "malta-avvio.js accende ancora l'anteprima");
     for (const f of testi(dir)) assert.ok(!readFileSync(f, 'utf8').includes(SAN_MARINO), `${f.slice(dir.length)} punta al database di San Marino`);
+    // niente TITO a Malta (Alex, 9/12): ogni immagine di media/tito esce con Fenek, anche quelle che oggi non si vedono
+    for (const f of tutti('media/tito').filter((x) => /\.(webp|png|jpe?g)$/.test(x))) {
+      const fuori = join(dir, f);
+      assert.ok(existsSync(join('malta', f)), `${f} senza la copia con Fenek in malta/`);
+      assert.ok(!readFileSync(fuori).equals(readFileSync(f)), `${f}: a Malta esce ancora TITO`);
+    }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -32,6 +38,12 @@ test('con --finto: backend finto e nessuna richiesta ai database veri', () => {
     assert.ok(existsSync(join(dir, 'src', 'malta-mock.js')), 'manca il backend finto');
     assert.ok(readFileSync(join(dir, 'src', 'malta-avvio.js'), 'utf8').includes('malta-mock'), 'malta-avvio.js non accende il backend finto');
     for (const f of testi(dir)) assert.ok(!readFileSync(f, 'utf8').includes(SAN_MARINO), `${f.slice(dir.length)} punta al database di San Marino`);
+    // niente TITO a Malta (Alex, 9/12): ogni immagine di media/tito esce con Fenek, anche quelle che oggi non si vedono
+    for (const f of tutti('media/tito').filter((x) => /\.(webp|png|jpe?g)$/.test(x))) {
+      const fuori = join(dir, f);
+      assert.ok(existsSync(join('malta', f)), `${f} senza la copia con Fenek in malta/`);
+      assert.ok(!readFileSync(fuori).equals(readFileSync(f)), `${f}: a Malta esce ancora TITO`);
+    }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

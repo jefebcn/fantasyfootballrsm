@@ -17,7 +17,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; script-src 'self' 'sha256-JZH98tinFdlhiU1Pwjir3+8rGeWsscOjIKHoxWqO/uY=' 'sha256-yf/yVAl5+l9DxVb2YTD8I10CmHlwrJtoMlxQGSXXoAw=' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.fantatitano.site"
+          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; script-src 'self' 'sha256-JZH98tinFdlhiU1Pwjir3+8rGeWsscOjIKHoxWqO/uY=' 'sha256-czsZoyveH1Au6C3ABoVLsnPD+3soZehrQqAsjiw7WyE=' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.fantatitano.site"
         },
         {
           "key": "X-Content-Type-Options",

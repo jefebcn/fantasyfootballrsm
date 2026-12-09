@@ -78,9 +78,9 @@ async function intro(b, ua) {
 
   const ctx = await b.newContext({ userAgent: ANDROID, isMobile: true });
   const p = await ctx.newPage(); await p.goto(`${BASE}/link.html`, { waitUntil: 'load' }); await p.waitForTimeout(800);
-  const l = await p.evaluate(() => ({ href: document.getElementById('ios').href, t: document.getElementById('ios-t').textContent }));
+  const l = await p.evaluate(() => ({ href: document.getElementById('and').href, t: document.getElementById('and-t').textContent + ' ' + document.getElementById('and-s').textContent, ios: document.getElementById('ios').parentNode.hidden }));
   et(l.href.startsWith(PLAY) && decodeURIComponent(l.href).includes('utm_source=instagram'), `link.html su Android: Google Play col referrer di Instagram (${l.href})`);
-  et(/Android/.test(l.t), `con la scritta per Android («${l.t}»)`);
+  et(/Google Play/.test(l.t) && l.ios, `voce dell'app per Android, quella dell'iPhone nascosta («${l.t}»)`);
   await ctx.close();
   await b.close();
 

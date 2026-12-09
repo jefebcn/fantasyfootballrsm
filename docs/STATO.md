@@ -1,43 +1,37 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-09 · questa chat: Malta (database vero, foto profilo Instagram, Fenek ovunque, partenza dei social su Metricool). Dall'8/12 sera, altra chat: Supabase oltre il piano gratuito (egress e log), personaggi Pizzolante, Pasolini, Canarezza, Pancotti e Scarcella, storia «Il tuo personaggio» in tribuna, Top e flop della 12ª (altra chat); futsal: coda Buffer, referti della 13ª, voti «FM» sul campo, riquadro di Natale in spagnolo. Malta e futsal hanno il loro STATO (`docs/malta/STATO.md`, `docs/futsal/STATO.md`).
+Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Ferraro, app Android su Google Play nel sito e in /link, storie dell'annuncio, mail a Sofascore e Livesport. Malta (altra chat, 9/12): database vero, Fenek, social su Metricool → `docs/malta/STATO.md`. Futsal → `docs/futsal/STATO.md`.
 
 ## Dove siamo
-- Malta 9/12: sito sul database vero (PR #326), Fenek al posto di TITO anche in Coppa e Palleggi (#329); @fantatitano.malta parte il 9/12 alle 19:00 con 8 post e 5 storie (tutto alle 12:00) fino al 16/12, programmati su Metricool gratuito (marchio 6661683); immagini e calendario in `social/malta/` (PR #330). Dettagli in `docs/malta/STATO.md`.
-- Supabase (ciclo 14/11-14/12: egress 110%, log 113%): PR #322 e #324 unite, 096/097/098 applicate. Partite in cache sul telefono finché `versione_partite` non cambia (prima ~75% dell'egress); orologio-gol solo 8-22; pulizia registri cron ogni notte; prove in CI senza Supabase vero (/etc/hosts); stemmi nel bucket `stemmi` (41 su 41, nel database solo il percorso: da 863 KB a 3 KB).
-- Personaggi attivi: 48 (`PERSONAGGI_ATTIVI`): l'8/12 anche Pancotti `folgore_12` (FT-U4VS, 19) e Scarcella `trepenne_4` (FT-LZHQ, 19), PR #319. Danilo Busignani (FT-YJM2) è del futsal: `player_id='f220'`, in attesa come Michelotti. L'8/12 (PR #315, unita): Manuel Pizzolante `sangiovanni_2` (FT-N6LS, 74) e Luca Pasolini `academy_19` (FT-5585, 4, quello sulla ruspa); Canarezza `academy_14` ha il disegno nuovo (sdraio e ombrellone), sostituito nel bucket con lo stesso nome.
-- Storia «Il tuo personaggio» rifatta con 48 (tribuna di notte): 6 più nuovi sul prato coi nomi, 42 in tribuna a zig-zag (script `render_v4` solo nello scratchpad: `kit/personaggi/storia_tribuna.py` è ancora quello da 46); frase «48 giocatori del campionato sono già in tribuna.» + fascia lime «MANCA SOLO IL TUO.»; spazio vuoto sotto la fascia per l'adesivo link (https://fantatitano.site/#/personaggio). La pubblica Alex a mano.
-- Anteprima per il giocatore (formato «Lisi»): sfondo bianco, disegno grande, marchio, riga «NOME · SQUADRA · NUMERO». Quella di Pasolini mandata ad Alex da girargli.
-- Kit social: Top e flop coi personaggi in un riquadro fisso 74x60 (`render.metti_personaggio(box=)`): il post del 8/12 ha la slide 2 rifatta (Buffer 6b17426486f1594f80a7eb48). Script della storia e dello scontorno ora nel kit (`kit/personaggi/`).
-- Indisponibili: la tabella `indisponibili` (091) esiste nel database.
-- Futsal 8/12: referti delle 6 partite della 13ª entrati da soli alle 11:47 (~14 h dopo); manca Folgore–Fiorentino (8/12 22:00), poi riapre il mercato. Voti sul campo più grandi con «FM» e «1 partita» evidenziato in giallo in home (PR #318). Riquadro di Natale tradotto in spagnolo (PR #312). Dettagli in `docs/futsal/STATO.md`.
+- **Google Play attiva** (`app.fantatitano.site`, TWA). PR #332 unita: su Android nel browser banner «Scarica l'app» in Home, tasto nella presentazione e `/link` → Google Play col referrer (`src/play.js`; mai dentro la TWA, su iPhone o su Malta/Gibilterra). In `/link` su Android «Schiera la formazione» e «Apri l'app» vanno a Play come su iPhone all'App Store; sul computer tutte e due. Riquadro futsal di /link: «È arrivato», «futsal di San Marino».
+- Storie dell'annuncio Play (1080x1920, calcio e futsal) date ad Alex, le pubblica lui con l'adesivo link `…details?id=app.fantatitano.site&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial`. File solo nello scratchpad.
+- Personaggi attivi: 49. Il 9/12 Nicolas Ferraro `domagnano_17` (FT-C4MJ, maglia 17, Ferrari rossa), PR #331 unita, file nel bucket con `max-age=3600`.
+- Coppa: l'import resta acceso anche per le partite di Coppa (`finestra-partite.mjs` unisce `COPPA_CALENDARIO`, PR #325). Turno fanta 2: recupero Domagnano-Tre Fiori del 9/12 conta per il turno 1; ritorno Tre Fiori-Domagnano il 15/12 alle 20:45.
+- Mail di collaborazione inviate il 9/12 (inglese): Sofascore `partnerships@sofascore.com`, Diretta.it/Livesport `info@livesport.eu`. Proposta: le nostre formazioni ed eventi dai referti (da loro mancano), promozione reciproca, widget. Si aspetta risposta.
+- Supabase: 096/097/098 applicate (cache partite, cron leggeri, stemmi nel bucket). Ciclo nuovo dal 14/12.
+- Buffer @fantatitano: coda piena fino a sab 12/12; domenica 13 libera (post + storia «Oggi in campo»): la riempie il controllo di venerdì 11 alle 9:23 (trig_018i6UNbSQ1ikokJFoCnnTWS).
+- Logo: lockup corona + FANTATITANO (chiaro/scuro, anche 4:3) generato e mandato ad Alex (solo scratchpad).
 
 ## Aperto / in corso
-- Supabase: i disegni nel bucket `personaggi` hanno una cache non valida («3600», «no-cache»: la vecchia ricetta mandava `cache-control: 3600`). Ricaricarli con `max-age=3600` tocca i disegni dei giocatori: SOLO dopo l'ok di Alex. Controllare l'egress dopo il 14/12 (nuovo ciclo).
-- Consenso verificato ma senza disegno (12): academy_13 (Pietro Renzi, FT-CD5U), cailungo_15, domagnano_27, juvenes_12, murata_15, murata_17, sangiovanni_13, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2. Il disegno arriva da Alex.
-- Futsal: Rossini (`f88`, FT-VUN2) e Michelotti (`f1211`, FT-VVAC) in `attesa`, «tra i primi quando apriamo il futsal»; i personaggi nelle pagine del futsal non ci sono ancora.
-- Listone: «Thomas Caverzani» (`sangiovanni_9`) e «Caverzan Thomas» (`sangiovanni_26`) forse la stessa persona: controllare il referto, decide Alex.
-- Prova `conferma-a-mano` (gruppo browser 3) andata in timeout su GitHub l'8/12 sulla PR #315 (in locale passa, su main verde): se torna rossa, renderla più robusta (aspettare `[data-atab="persone"]` dopo il cambio di hash). `voti-stato` già sistemata (#319).
-- Profilo: «Togli il mio personaggio» non fatto. Pronostici spenti (`PRONOSTICI = false`) finché Alex non dice.
-- Chiave API-Football ancora nell'ambiente «Default» (Network secrets): Alex può toglierla.
+- Bucket `personaggi`: i disegni vecchi hanno una cache non valida («3600», «no-cache»). Ricaricarli con `max-age=3600` SOLO dopo «ok carica».
+- Consenso verificato senza disegno (12): academy_13, cailungo_15, domagnano_27, juvenes_12, murata_15, murata_17, sangiovanni_13, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2.
+- Gol in diretta per la Coppa: `turno-gol.mjs`/`gol-in-diretta.py` coprono solo il campionato (proposto, non approvato).
+- Kit reale (fuori dal repo): la nota «Tre Fiori-Domagnano è il 15/12» va corretta: il 9/12 c'era l'andata (recupero).
+- Futsal: Rossini `f88`, Michelotti `f1211`, Busignani `f220` in attesa del personaggio. Listone: Caverzani `sangiovanni_9` / Caverzan `sangiovanni_26` forse la stessa persona (decide Alex).
+- Malta lun 14/12 alle 9:37: promemoria per i post dell'Opening Round.
 
 ## Prossimo passo consigliato
-- Malta lun 14/12 alle 9:37: promemoria automatico per i post con la classifica finale e i capocannonieri dell'Opening Round (`social/malta/SETTIMANA-LANCIO.md`).
-- Nuovo disegno per un verificato dell'elenco sopra: ricetta «Personaggio LIVE» in `docs/RICETTE.md`, poi riga in `PERSONAGGI_ATTIVI` e `PERSONAGGI_ESEMPI`, storia rigenerata con `kit/personaggi/storia_tribuna.py`.
-- Lun 14/12: recap della 13ª (il kit usa già il riquadro fisso nel Top e flop).
-- Futsal: col referto di Folgore–Fiorentino, il post del 14/12 sulla 13ª (posto libero in coda Buffer, lasciato apposta).
+- Ven 11/12 (automatico): domenica 13 in coda Buffer. Lun 14/12: recap della 13ª e storia della Coppa del 15/12.
+- Se rispondono Sofascore o Livesport: preparare con Alex cosa dare (formato dati, attribuzione), niente impegni senza di lui.
 
 ## Decisioni recenti di Alex ancora valide
-- Nomi: «campionato del Titano», «futsal di San Marino», «Coppa FantaFutsal», «referti ufficiali»; niente nomi FSGC, nessuna provocazione.
-- Personaggi solo con consenso scritto verificato (p1); colori «un po' più vivi» (Color 1.15-1.3, Contrast 1.05); primo l'ultimo aggiunto.
-- Storie coi personaggi: zig-zag (ognuno nel buco fra i due davanti, mai dietro le spalle), vicini che non si toccano, proporzioni uguali (altezza del disegno vero; a occhio per chi è seduto o su un mezzo), frasi affermative e incisive, posto libero per l'adesivo link.
-- Merge solo dopo «ok merge»; database dopo «ok database»; bucket dopo «ok carica».
-- Malta social: niente foto di giocatori né stemmi finché club o lega non dicono sì (il via libera vale solo per il profilo); sfondi maltesi fatti con Gemini con etichetta IA; post e storie sempre alle 12:00; Metricool gratuito (Buffer ha già 3 canali).
+- Nomi: «campionato del Titano», «futsal di San Marino», «Coppa FantaFutsal», «referti ufficiali»; anche nelle mail esterne «campionato di San Marino».
+- Annunci sui social: storie (non post), con spazio per l'adesivo link; telefoni grandi, non «telefonini minuscoli».
+- Personaggi solo con consenso p1 verificato; «Carica l'immagine» di Alex vale come «ok carica».
+- Merge solo dopo «ok merge»; database dopo «ok database»; bucket dopo «ok carica»; mail: bozza prima, invio quando dice «inviala».
 
 ## Attenzione
-- Un'immagine mandata per un giocatore che ha già il personaggio può essere un disegno NUOVO: confrontala col file del bucket prima di dire che è uguale.
-- Cache dei personaggi del kit (`kit/assets/personaggi_attivi`) non si aggiorna da sola: confrontala col bucket prima di rendere.
-- Frasi nuove visibili in app (anche a tempo, come le righe del riquadro di Natale): passano da `t()` con la traduzione in `src/lingue/`, se no la prova `spagnolo` diventa rossa il giorno che compaiono e blocca il deploy.
-- `rerun` e `cancel` dei job da qui danno 403; le prove di GitHub a volte partono in ritardo. Chromium appeso su apt: ora tetto di 4 min per tentativo, job a 35 min (#322).
-- Migrazioni che usano pg_cron o storage: guardia `do $$` (in CI non ci sono); `create or replace function` toglie `search_path` se non lo riscrivi (065). Filtri PostgREST con valori lunghi (stemma intero) danno 400.
-- fantatitano.site dal container dà 403 ai file `src/`: per i dati del kit usare `git show origin/main:src/<file>`.
+- Cambi lo script di `link.html`? Cambia l'impronta sha256 nella CSP di `vercel.json` (la prova `csp` stampa quella nuova).
+- Moduli nuovi in `src/` vanno nel guscio di `sw.js`, se no la prova del service worker è rossa.
+- Un'immagine mandata per un giocatore può essere un disegno NUOVO (Ferraro: tatuaggi sulla gamba aggiunti nell'anteprima).
+- `rerun`/`cancel` dei job GitHub da qui danno 403. Chiamate dirette alle API di Sofascore bloccate dal classificatore.

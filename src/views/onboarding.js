@@ -3,14 +3,15 @@ import { icon, logo, marchio, t } from '../ui.js';
 import { prepareLogin } from './auth.js';
 import { nativa } from '../notifiche.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
+import { androidNelBrowser, ICONA_PLAY, linkPlay } from '../play.js';
 
 /**
  * IL TASTO DELL'APP STORE (Alex, 18/11: «se entra una persona che non ha
  * installato da App Store, che gli compaia da qualche parte un tasto che lo
  * reindirizza all'App Store»). Chi arriva qui dal link in bio di Instagram
  * apre il SITO dentro il browser di Instagram: gli diamo la strada per l'app
- * vera. Dentro l'app (Capacitor) non compare; su Android neanche, perche'
- * l'app c'e' solo per iPhone.
+ * vera. Dentro l'app (Capacitor) non compare. Su Android, dal 09/12, lo
+ * stesso tasto porta a Google Play (src/play.js).
  */
 export const APP_STORE = 'https://apps.apple.com/it/app/fantatitano/id6834601552';
 const mostraAppStore = () => !nativa()
@@ -161,6 +162,7 @@ export const onboarding = {
              <button class="intro-link" data-signin>${t('Ho già un account · Accedi')}</button>`
           : `<button class="a-btn intro-cta" data-next>${t('Avanti')} ${icon('chev', 'ic sm')}</button>`}
         ${mostraAppStore() ? `<a class="intro-appstore" href="${APP_STORE}" target="_blank" rel="noopener">${MELA}${t('Scarica l\'app dall\'App Store')}</a>` : ''}
+        ${androidNelBrowser() ? `<a class="intro-appstore" href="${linkPlay('sito', 'presentazione')}" target="_blank" rel="noopener">${ICONA_PLAY}${t('Scarica l\'app da Google Play')}</a>` : ''}
       </div>
     </main>`;
   },

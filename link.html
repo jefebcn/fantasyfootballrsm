@@ -138,7 +138,7 @@
   function segna(a) {
     var v = a.getAttribute('data-voce'); if (!v) return;
     var h = a.getAttribute('href');
-    if (/^https?:/.test(h)) return; // l'App Store: i suoi numeri li da' Apple
+    if (/^https?:/.test(h)) return; // App Store e Google Play: i numeri li danno loro
     var i = h.indexOf('#'); var base = i < 0 ? h : h.slice(0, i); var hash = i < 0 ? '' : h.slice(i);
     a.href = base + (base.indexOf('?') < 0 ? '?' : '&') + UTM + v + hash;
   }
@@ -158,9 +158,14 @@
     document.getElementById('ios-t').textContent = 'Apri l\'app Fantatitano';
     document.getElementById('ios-s').textContent = 'Se non ce l\'hai: gratis sull\'App Store';
   }
-  // Android l'app non ce l'ha ancora: «Gioca dal sito» sale al secondo posto
+  // Su Android c'e' l'app su Google Play (Alex, 09/12): la stessa voce porta
+  // li', col referrer per Play Console › Statistiche › Acquisizione.
   if (/Android/i.test(ua)) {
-    var ios = document.getElementById('ios').parentNode; ios.parentNode.appendChild(ios);
+    var and = document.getElementById('ios');
+    and.href = 'https://play.google.com/store/apps/details?id=app.fantatitano.site&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial';
+    and.setAttribute('data-voce', 'google-play');
+    document.getElementById('ios-t').textContent = 'Scarica l\'app per Android';
+    document.getElementById('ios-s').textContent = 'Gratis su Google Play';
     document.getElementById('gioca-t').textContent = 'Gioca gratis: si apre nel browser';
   }
 

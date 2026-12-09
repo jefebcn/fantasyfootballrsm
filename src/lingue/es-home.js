@@ -144,6 +144,9 @@ export const HOME = {
   'Installa l\'app': 'Instalar la app',
   'Tocca <b>Condividi</b> in basso, poi <b>Aggiungi alla schermata Home</b>: si apre a tutto schermo e arrivano le notifiche.': 'Toca <b>Compartir</b> abajo y luego <b>Agregar a inicio</b>: se abre en pantalla completa y te llegan las notificaciones.',
   'Sulla schermata Home si apre a tutto schermo.': 'Desde la pantalla de inicio se abre en pantalla completa.',
+  'Scarica l\'app': 'Descarga la app',
+  'Scarica': 'Descargar',
+  'Gratis su Google Play: si apre a tutto schermo e arrivano le notifiche.': 'Gratis en Google Play: se abre en pantalla completa y llegan las notificaciones.',
   Installa: 'Instalar',
 
   // ultimi incontri, partite, video, classifica, notizie

@@ -87,7 +87,8 @@ a{color:var(--primary-ink)}   /* --primary sta a 4,23 sul fondo pagina: sotto 4,
 .install{display:flex;gap:12px;align-items:center;background:var(--c-titano-800);color:#fff;padding:10px 12px;border-radius:var(--r-md);font-size:13px}
 .install b{display:block;font-family:var(--font-display)}
 .install .logo{width:26px;height:26px}
-.install button{border:0;border-radius:999px;padding:8px 12px;font:700 12px var(--font-display);cursor:pointer}
+.install button,.install a.ok{border:0;border-radius:999px;padding:8px 12px;font:700 12px var(--font-display);cursor:pointer}
+.install a.ok{text-decoration:none;white-space:nowrap}
 .install .ok{background:var(--c-oro-400);color:var(--c-titano-900)}
 .install .no{background:transparent;color:#fff;opacity:.8}
 /* la riga delle due squadre e' un link: eredita tutto, non si veste da link */

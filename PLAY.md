@@ -399,6 +399,11 @@ annunciare il montepremi nello Store** va risolto quello che sta in
 
 ## 7. Dopo la pubblicazione
 
+- **Pubblicata (09/12)**: https://play.google.com/store/apps/details?id=app.fantatitano.site
+  Sul sito, solo per Android nel browser (non dentro la TWA, non su Malta e
+  Gibilterra): banner in Home, tasto nella presentazione e voce di
+  `link.html`, da `src/play.js`. Il `referrer` (utm_source=sito/instagram)
+  si legge in Play Console › Statistiche › Acquisizione.
 - Gli aggiornamenti del sito arrivano **da soli**: il pacchetto su Play non va
   ricaricato per una modifica all'app
 - Si ricarica solo per cambiare icona, nome, o le impostazioni del guscio

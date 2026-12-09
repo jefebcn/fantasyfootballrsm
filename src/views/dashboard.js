@@ -17,6 +17,7 @@ import { chiusuraTurno, turnoAperto, turnoConcluso } from '../coppa-fanta.js';
 import { marcatori } from './live.js';
 import { etichettaLive } from '../live.js';
 import { riquadroNatale } from '../natale.js';
+import { androidNelBrowser, linkPlay } from '../play.js';
 let mostraInstalla = null;   // l'ascoltatore di «installable» della home, uno solo
 
 const RULES = [
@@ -799,6 +800,13 @@ export const dashboard = {
     const slot = root.querySelector('#install-slot');
     const show = () => {
       if (S.store.get().installedDismissed || !slot) return;
+      // Android nel browser: c'e' l'app vera su Google Play (Alex, 09/12), al
+      // posto dell'«Installa» del browser. La ✕ lo toglie come l'altro.
+      if (androidNelBrowser()) {
+        slot.innerHTML = `<div class="install">${logo()}<div style="flex:1"><b>${t('Scarica l\'app')}</b>${t('Gratis su Google Play: si apre a tutto schermo e arrivano le notifiche.')}</div><a class="ok" href="${linkPlay('sito', 'banner')}" target="_blank" rel="noopener">${t('Scarica')}</a><button class="no" id="inst-no" aria-label="${t('Nascondi per ora')}">✕</button></div>`;
+        slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
+        return;
+      }
       // Su iPhone l'evento beforeinstallprompt non arriva mai, quindi il banner
       // non compariva mai: si installa a mano, da Condividi. E la differenza non
       // e' solo lo schermo intero — le notifiche a telefono chiuso su iPhone

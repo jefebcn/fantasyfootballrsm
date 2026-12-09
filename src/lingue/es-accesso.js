@@ -168,6 +168,7 @@ export const ACCESSO = {
   'Avanti': 'Siguiente',
   'Ho già un account · Accedi': 'Ya tengo una cuenta · Iniciar sesión',
   'Scarica l\'app dall\'App Store': 'Descarga la app en el App Store',
+  'Scarica l\'app da Google Play': 'Descarga la app en Google Play',
   // la guida di TITO dopo la registrazione (src/views/guida.js)
   'Passo {n} di {tot}': 'Paso {n} de {tot}',
   'Come si gioca': 'Cómo se juega',

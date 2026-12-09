@@ -61,8 +61,8 @@ function stato(ora) {
   if (ora < chiude) return { riga: t('3 pacchi, 3 carte a sorpresa in ognuno · chiude {quando} alle {ora}', { quando: dateIt(CHIUDE_REGALI), ora: timeIt(CHIUDE_REGALI) }), tasto: t('Apri i pacchi') };
   if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: t('Pacchi chiusi: contano i fantapunti della 13ª del futsal'), tasto: t('Classifica') };
   if (!COLPO.apre || ora < Date.parse(COLPO.apre)) return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
-  if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('2 di 4'), riga: t('Calcio a 11 · 3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
-  if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('2 di 4'), riga: t('Pacco chiuso: contano i fantapunti della 13ª del calcio'), tasto: t('Classifica') };
+  if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('Sfida 2 di 4'), riga: t('Calcio a 11 · 3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
+  if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('Sfida 2 di 4'), riga: t('Pacco chiuso: contano i fantapunti della 13ª del calcio'), tasto: t('Classifica') };
   return { riga: t('Le prossime sfide si aprono qui'), tasto: t('Le sfide') };
 }
 
@@ -78,7 +78,7 @@ export function riquadroNatale(ora = S.now().getTime()) {
   return `<a class="nt-banda${s.cc ? ' nt-cc' : ''}" href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
     <i class="nt-neve" aria-hidden="true"></i>
     ${pacco('nt-banda-pacco', '', s.cc ? 'calcio' : 'futsal')}
-    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}${s.passo ? ` · ${esc(s.passo)}` : ''}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
+    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}${s.passo ? `<i class="nt-passo">${esc(s.passo)}</i>` : ''}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
     <span class="nt-banda-go">${esc(s.tasto)}</span>
   </a>`;
 }

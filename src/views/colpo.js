@@ -200,7 +200,7 @@ export const colpo = {
     if (st.per !== io) { st = { per: null, caricato: false, errore: null, sfida: null, pacco: null, classifica: null }; tocco = null; }
     const html = `<main class="a-body natale nt-cc">
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
-        <small>Sfida 2 di 4 · Calcio a 11</small>
+        <small><i class="nt-passo">Sfida 2 di 4</i>Calcio a 11</small>
         <h1>Il Colpo</h1>
         <p>Un pacco, tre giocatori a sorpresa. Tienine uno: se fa più punti di tutti nella 13ª giornata, vinci tu.</p>
         <span class="nt-premio">In palio ${esc(premio)}</span>

@@ -22,3 +22,14 @@ test('nel dubbio è il sito, e ogni parola ha il suo nome', () => {
   assert.equal(origine({ get Capacitor() { throw new Error('x'); } }), 'sito');
   for (const k of ['app-ios', 'app-android', 'sito-home', 'sito', '?']) assert.ok(ORIGINI[k]);
 });
+
+test("l'app Android del Play Store (TWA) si riconosce dal referrer e resta per la visita", () => {
+  const memoria = new Map();
+  const ss = { getItem: (k) => memoria.get(k) ?? null, setItem: (k, v) => memoria.set(k, v) };
+  const twa = { document: { referrer: 'android-app://app.fantatitano.site/' }, sessionStorage: ss, navigator: {}, matchMedia: () => ({ matches: true }) };
+  assert.equal(origine(twa), 'app-android');
+  // pagina dopo: niente referrer, ma la visita e' la stessa
+  assert.equal(origine({ document: { referrer: '' }, sessionStorage: ss, navigator: {}, matchMedia: () => ({ matches: true }) }), 'app-android');
+  // un'altra app Android o il sito sulla Home non sono la nostra app
+  assert.equal(origine({ document: { referrer: 'android-app://com.instagram.android/' }, sessionStorage: { getItem: () => null }, navigator: {}, matchMedia: () => ({ matches: true }) }), 'sito-home');
+});

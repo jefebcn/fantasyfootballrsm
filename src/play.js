@@ -1,4 +1,5 @@
 import { installata, nativa } from './notifiche.js';
+import { appAndroid, PACCHETTO_ANDROID } from './origine.js';
 
 /**
  * L'APP ANDROID SU GOOGLE PLAY (Alex, 09/12: «Su Android mostrare un banner
@@ -9,18 +10,14 @@ import { installata, nativa } from './notifiche.js';
  * Acquisizione: «sito» per il banner della Home e la presentazione,
  * «instagram» per link.html (il link in bio).
  */
-export const PLAY_PACCHETTO = 'app.fantatitano.site';
+export const PLAY_PACCHETTO = PACCHETTO_ANDROID;
 export const PLAY_STORE = `https://play.google.com/store/apps/details?id=${PLAY_PACCHETTO}`;
 export const linkPlay = (fonte, mezzo) =>
   `${PLAY_STORE}&referrer=${encodeURIComponent(`utm_source=${fonte}&utm_medium=${mezzo}`)}`;
 
-// La TWA apre la prima pagina con referrer android-app://<pacchetto>; i giri
-// dopo (hash, ricarica) non lo hanno piu', quindi lo ricordiamo per la sessione.
-let dentroApp = false;
-try {
-  dentroApp = document.referrer.startsWith(`android-app://${PLAY_PACCHETTO}`) || sessionStorage.getItem('ft.twa') === '1';
-  if (dentroApp) sessionStorage.setItem('ft.twa', '1');
-} catch { /* niente memoria: resta l'altro controllo, installata() */ }
+// La TWA si riconosce in origine.js (referrer android-app://, ricordato per
+// la sessione): lo stesso controllo dice «App Android» nell'avviso iscritti.
+const dentroApp = appAndroid();
 
 // Solo il sito di San Marino: Malta e Gibilterra sono costruiti da questo
 // codice ma l'app di Play e' la nostra (malta/gibraltar.fantatitano.site).

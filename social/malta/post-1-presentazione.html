@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Anton;src:url(../../media/font/anton-400-latin.woff2)}
+@font-face{font-family:Montserrat;src:url(font/montserrat-latin.woff2);font-weight:100 900}
+:root{--rosso:#CF142B;--rosso2:#EF2B43;--notte:#0B1E3B;--croce:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(90 50 50)'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(180 50 50)'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(270 50 50)'/%3E%3C/g%3E%3C/svg%3E")}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:var(--notte);font-family:Montserrat;color:#fff}
+.bg{position:absolute;inset:0;background:url(sfondi/valletta-porto.jpg) center 62%/cover}
+.vel{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,59,.94) 0%,rgba(11,30,59,.82) 36%,rgba(11,30,59,.45) 55%,rgba(11,30,59,.05) 64%,rgba(11,30,59,.55) 82%,rgba(11,30,59,.96) 100%)}
+.marchio{position:absolute;top:70px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.riga{display:flex;align-items:center;gap:16px;font-family:Anton;font-size:84px;line-height:1}
+.croce{width:88px;height:88px;background:#fff;-webkit-mask:var(--croce) center/contain no-repeat}
+.riga b{color:var(--rosso2);font-weight:400}
+.motto{font-weight:700;font-size:23px;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+h1{position:absolute;top:250px;left:70px;width:760px;margin:0;font-family:Anton;font-weight:400;font-size:100px;line-height:1.02;text-transform:uppercase;letter-spacing:.005em}
+h1 em{font-style:normal;display:inline-block;background:var(--rosso);padding:6px 18px 0;margin-top:8px;line-height:1.06;transform:rotate(-2deg);border-radius:8px}
+.sotto{position:absolute;top:700px;left:70px;width:560px;font-weight:600;font-size:29px;line-height:1.28;text-shadow:0 2px 10px rgba(11,30,59,.8)}
+.fenek{position:absolute;right:20px;bottom:150px;height:790px}
+.dati{position:absolute;left:70px;bottom:205px;display:flex;flex-direction:column;gap:14px}
+.dati div{display:flex;align-items:baseline;gap:14px;background:rgba(11,30,59,.82);border-left:8px solid var(--rosso);padding:12px 22px 12px 18px;border-radius:0 14px 14px 0}
+.dati b{font-family:Anton;font-weight:400;font-size:52px;line-height:1;color:#fff}
+.dati span{font-weight:700;font-size:23px;letter-spacing:.06em;text-transform:uppercase}
+.piede{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--rosso);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.sito{font-family:Anton;font-size:52px;letter-spacing:.02em}
+.nota{font-weight:600;font-size:17px;letter-spacing:.06em;opacity:.9}
+</style>
+<div class=bg></div><div class=vel></div>
+<div class=marchio><div class=riga><span class=croce></span><span>FANTA<b>TITANO</b></span></div><div class=motto>Fantasy Football of Malta League</div></div>
+<h1>Fantasy<br>football<br>lands in<br><em>Malta</em></h1>
+<div class=sotto>Build your team with the real players of the Maltese top flight. Every real match scores points. 100% free.</div>
+<div class=dati>
+ <div><b>500</b><span>credits to spend</span></div>
+ <div><b>11</b><span>starters + 7 on the bench</span></div>
+ <div><b>SAT · SUN</b><span>matchdays</span></div>
+</div>
+<img class=fenek src="../../malta/media/mascotte/fenek-saluta.png">
+<div class=piede><div class=sito>MALTA.FANTATITANO.SITE</div><div class=nota>Not affiliated with the MFA or the Malta Premier League</div></div>

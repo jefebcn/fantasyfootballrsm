@@ -5,8 +5,8 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { siGioca, finestre, siGiocaFutsal, diNotte } from '../scripts/finestra-partite.mjs';
-import { CALENDARIO } from '../src/calendario-dati.js';
+import { siGioca, finestre, siGiocaFutsal, diNotte, CALENDARIO } from '../scripts/finestra-partite.mjs';
+import { COPPA_CALENDARIO } from '../src/coppa-dati.js';
 
 const a = (iso) => Date.parse(iso);
 
@@ -83,4 +83,14 @@ test("futsal: la finestra dei referti parte 12 ore dopo (tarata il 25/11)", () =
   assert.equal(siGiocaFutsal(a('2026-11-24T10:30:00+01:00')), true);
   // Juvenes-Folgore, martedi' 24/11 alle 22: il referto e' uscito mercoledi' fra le 15:45 e le 16:05
   assert.equal(siGiocaFutsal(a('2026-11-25T15:50:00+01:00')), true);
+});
+
+test('anche la Coppa tiene acceso l\'import: partita e tabellini del giorno dopo', () => {
+  // una partita di Coppa di mercoledi' sera, fuori dalle giornate di campionato
+  const coppa = [[4, 'cosmos', 'lafiorita', '2026-12-09T20:45:00+01:00', 'Stadio di Montecchio', null, null]];
+  assert.ok(siGioca(a('2026-12-09T21:30:00+01:00'), coppa));
+  assert.ok(siGioca(a('2026-12-10T18:00:00+01:00'), coppa));   // tabellini, 15-30 ore dopo
+  assert.ok(!siGioca(a('2026-12-11T12:00:00+01:00'), coppa));
+  // e il calendario dell'import le contiene davvero
+  assert.ok(COPPA_CALENDARIO.length > 0 && COPPA_CALENDARIO.every((r) => CALENDARIO.includes(r)));
 });

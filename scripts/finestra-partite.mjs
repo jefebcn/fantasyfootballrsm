@@ -26,13 +26,19 @@
  *
  * Il calendario e' quello vero, src/calendario-dati.js, cioe' lo stesso che
  * l'import aggiorna: se la FSGC sposta una partita, la finestra si sposta con
- * lei al giro dopo.
+ * lei al giro dopo. Conta anche la Coppa (src/coppa-dati.js, 09/12): le
+ * partite infrasettimanali e i recuperi della Coppa hanno gli stessi tempi del
+ * campionato, e i loro tabellini servono alla Coppa Fantatitano.
  *
  *   node scripts/finestra-partite.mjs              -> si | no
  *   ADESSO=2026-10-10T18:00:00Z node scripts/...   -> per le prove
  */
-import { CALENDARIO } from '../src/calendario-dati.js';
+import { CALENDARIO as CALENDARIO_CAMPIONATO } from '../src/calendario-dati.js';
+import { COPPA_CALENDARIO } from '../src/coppa-dati.js';
 import { CALENDARIO as CALENDARIO_FUTSAL } from '../src/futsal-dati.js';
+
+/** Il calcio: campionato e Coppa insieme (stesse righe: [turno, casa, ospite, calcio d'inizio, …]). */
+export const CALENDARIO = [...CALENDARIO_CAMPIONATO, ...COPPA_CALENDARIO];
 
 const ORA = 3600 * 1000;
 export const PRIMA = 1 * ORA;

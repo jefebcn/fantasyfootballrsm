@@ -8,6 +8,11 @@ export const HOME = {
   'Pacchi chiusi: contano i fantapunti della 13ª del futsal': 'Paquetes cerrados: cuentan los fantapuntos de la fecha 13 del futsal',
   'Prima sfida finita · le prossime si aprono qui': 'Primer desafío terminado · los próximos se abren aquí',
   'Le sfide': 'Los desafíos',
+  'Calcio a 11 · 3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}': 'Fútbol 11 · 3 jugadores sorpresa, quédate con uno · cierra {quando} a las {ora}',
+  'Apri il pacco': 'Abrir el paquete',
+  'Sfida 2 di 4': 'Desafío 2 de 4',
+  'Pacco chiuso: contano i fantapunti della 13ª del calcio': 'Paquete cerrado: cuentan los fantapuntos de la fecha 13 del fútbol',
+  'Le prossime sfide si aprono qui': 'Los próximos desafíos se abren aquí',
   'Sfida chiusa: guarda chi ha fatto il record': 'Desafío cerrado: mira quién hizo el récord',
   'Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21': 'Mantén el balón en el aire: cuenta el récord · cierra el 24/12 a las 21',
   // la Coppa Fantatitano in Home (src/views/dashboard.js, cartaCoppa)

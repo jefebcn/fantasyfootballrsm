@@ -470,3 +470,50 @@ html.pl-pieno .toast{z-index:1002}
 .palleggi .pl-rivedi{appearance:none;border:1px solid #111;background:#fff;font:600 11px/1 Montserrat,sans-serif;padding:6px 8px;cursor:pointer}
 .nt-torna{display:flex;align-items:center;gap:10px;margin:16px 0 6px;padding:10px 12px;background:#fff;border:2px solid #E3DFD3;color:#111;text-decoration:none;font:600 14px/1.2 Montserrat,sans-serif}
 .nt-torna-pacco{flex:0 0 40px;width:40px;height:40px}
+
+/* ==========================================================================
+   Il Colpo, sfida di Natale 2 (099, src/views/colpo.js): è del calcio a 11,
+   quindi colori e titoli del calcio (viola, blu notte, lime, Anton) al posto
+   di quelli del futsal. Classe .nt-cc sul riquadro e sulla pagina.
+   ========================================================================== */
+.nt-banda.nt-cc{background:linear-gradient(115deg,#4B06FC 0%,#3A0AC4 38%,#162657 100%);color:#fff;border-left-color:#D9F51F}
+.nt-banda.nt-cc{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:12px;row-gap:10px;align-items:center}
+.nt-banda.nt-cc .nt-neve{grid-area:1/1/-1/-1}
+.nt-banda.nt-cc .nt-banda-pacco{grid-row:1/3;grid-column:1;align-self:center}
+.nt-banda.nt-cc .nt-banda-t{grid-column:2}
+.nt-banda.nt-cc .nt-banda-t small{color:#D9F51F;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+/* «Sfida 2 di 4» in evidenza (Alex, 09/12): un'etichetta lime piena */
+.nt-cc .nt-passo{display:inline-block;font:400 15px/1 Anton,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;background:#D9F51F;color:#0D1733;padding:5px 9px 4px;transform:skewX(-8deg);box-shadow:3px 3px 0 #0D1733}
+.nt-banda.nt-cc .nt-banda-t b{font:400 30px/1.05 Anton,'Bebas Neue',sans-serif;letter-spacing:.02em;margin:4px 0 3px}
+.nt-banda.nt-cc .nt-banda-t span{color:#E8EEFC}
+.nt-banda.nt-cc .nt-banda-go{background:#D9F51F;color:#0D1733;font:400 16px/1 Anton,sans-serif;padding:10px 14px 9px;grid-column:2;justify-self:start;box-shadow:none}
+@media (max-width:380px){.nt-banda.nt-cc .nt-banda-go{display:block}}
+.natale.nt-cc .nt-testa{background:linear-gradient(140deg,#4B06FC 0%,#3A0AC4 35%,#162657 80%,#0D1733 100%);color:#fff}
+.natale.nt-cc .nt-testa small{color:#D9F51F;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.natale.nt-cc .nt-testa .nt-passo{font-size:18px;padding:6px 10px 5px}
+.natale.nt-cc .nt-testa h1{font:400 52px/1 Anton,sans-serif;letter-spacing:.01em;margin:8px 0 6px}
+.natale.nt-cc .nt-testa p{color:#E8EEFC}
+.natale.nt-cc .nt-premio{background:#D9F51F;color:#0D1733;font:400 15px/1 Anton,sans-serif;padding:9px 12px 8px;letter-spacing:.03em}
+.natale.nt-cc .nt-blocco{border-color:#162657}
+.natale.nt-cc .nt-blocco h3{font:400 22px/1 Anton,sans-serif;color:#162657;letter-spacing:.01em}
+.natale.nt-cc .nt-blocco h3 span{color:#4B06FC}
+.natale.nt-cc .nt-apri{border-color:#162657;color:#162657}
+.natale.nt-cc .nt-apri .nt-pacco b{font:400 18px/1 Anton,sans-serif}
+.natale.nt-cc .nt-apri-t{font:400 20px/1 Anton,sans-serif;color:#4B06FC}
+.natale.nt-cc .nt-carta{background:#F3F5FC;border-color:#162657;color:#162657}
+.natale.nt-cc .nt-carta b{font:400 15px/1.05 Anton,sans-serif;letter-spacing:.01em}
+.natale.nt-cc .nt-carta.on{background:#162657;color:#fff;border-color:#162657;box-shadow:inset 0 0 0 3px #D9F51F}
+.natale.nt-cc .nt-carta.on .nt-club,.natale.nt-cc .nt-carta.on .nt-num span{color:#C7D6F6}
+.natale.nt-cc .nt-carta.on .nt-ruolo{color:#D9F51F}
+.natale.nt-cc .nt-ruolo{color:#4B06FC}
+.natale.nt-cc .nt-num b{font:400 16px/1.1 Anton,sans-serif}
+.natale.nt-cc .nt-punti{background:#D9F51F;color:#0D1733;font:400 14px/1 Anton,sans-serif;padding:5px 8px 4px}
+.natale.nt-cc .nt-tieni{background:#D9F51F;color:#0D1733;font:400 18px/1 Anton,sans-serif;letter-spacing:.02em}
+.natale.nt-cc .nt-tieni:disabled{background:#DDE2EE;color:#5A6478}
+.natale.nt-cc .nt-riga.mio{background:#EFEAFF}
+.natale.nt-cc .nt-pos,.natale.nt-cc .nt-tot{font:400 19px/1 Anton,sans-serif;color:#162657}
+.natale.nt-cc .nt-sf.ora{border-color:#162657;box-shadow:inset 6px 0 0 #4B06FC}
+.natale.nt-cc .nt-sf-n{background:#162657;font:400 17px/1 Anton,sans-serif}
+.natale.nt-cc .nt-sf.ora .nt-sf-n{background:#4B06FC}
+.natale.nt-cc .nt-sf-t b{font:400 16px/1.1 Anton,sans-serif;letter-spacing:.01em}
+.natale.nt-cc .nt-sf.sorpresa .nt-sf-t b::after{color:#4B06FC}

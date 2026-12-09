@@ -60,7 +60,7 @@ const guscio = (titolo, descrizione, corpo, dove) => `<!doctype html>
 
 (async () => {
   const sito = mkdtempSync(join(tmpdir(), 'malta-legali-'));
-  execFileSync(process.execPath, [join(RADICE, 'scripts', 'costruisci-malta.mjs'), sito], { stdio: 'ignore' });
+  execFileSync(process.execPath, [join(RADICE, 'scripts', 'costruisci-malta.mjs'), sito, '--finto'], { stdio: 'ignore' });
   const server = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: sito, stdio: 'ignore' });
   const chiudi = () => { try { server.kill(); } catch { /* gia' morto */ } };
   process.on('exit', chiudi);

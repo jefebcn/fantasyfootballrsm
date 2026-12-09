@@ -16,17 +16,17 @@ Niente foto di giocatori né stemmi: il via libera vale solo per il profilo. Le 
 | mar 15 | 12:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
 | mer 16 | 12:00 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
 
-Post a mezzogiorno (Alex, 9/12); solo il primo (mer 9) alle 19:00 perché era già passato.
+Tutte le pubblicazioni, post e storie, alle 12:00 (Alex, 9/12); solo il primo post (mer 9) alle 19:00 perché mezzogiorno era già passato.
 
 ## Storie (1080×1920, `storie/`, stile `storie/storia.css`) e highlights
 
 | Giorno | Ora | Storia | Highlight (copertina in `highlights/`) |
 |---|---|---|---|
-| gio 10 | 19:00 | Meet Fenek | FENEK (`copertina-fenek.jpg`) |
-| ven 11 | 15:00 | Partite della 16ª | RESULTS (`copertina-risultati.jpg`) |
-| sab 12 | 19:00 | How to play | HOW TO PLAY (`copertina-gioca.jpg`) |
-| dom 13 | 19:00 | Malta Rating | MALTA RATING (`copertina-rating.jpg`) |
-| lun 14 | 19:00 | Classifica finale dell'Opening Round | RESULTS |
+| gio 10 | 12:00 | Meet Fenek | FENEK (`copertina-fenek.jpg`) |
+| ven 11 | 12:00 | Partite della 16ª | RESULTS (`copertina-risultati.jpg`) |
+| sab 12 | 12:00 | How to play | HOW TO PLAY (`copertina-gioca.jpg`) |
+| dom 13 | 12:00 | Malta Rating | MALTA RATING (`copertina-rating.jpg`) |
+| lun 14 | 12:00 | Classifica finale dell'Opening Round | RESULTS |
 
 Gli highlights li crea Alex a mano su Instagram (nessuna API li crea): «In evidenza» sulla storia, poi la copertina dalla galleria.
 Copertine: `highlights/copertine.html?c=gioca|risultati|rating|fenek` → screenshot 1080×1920, icona nel cerchio centrale.

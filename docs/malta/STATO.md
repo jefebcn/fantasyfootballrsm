@@ -95,7 +95,7 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 - Rifare le immagini: scratchpad perso a fine sessione, la ricetta è in `docs/RICETTE.md` (riga «Mascotte di Malta»).
 
 ## Prossimo passo
-1. Lun 14/12 alle 9:37 parte il promemoria (trig_01V1odzU2sSosjBCPHBxQnc8): import MFA della 16ª, post «classifica finale» (lun 12:00), storia classifica (lun 19:00), post «capocannonieri» (mer 16 12:00). Calendario e didascalie: `social/malta/SETTIMANA-LANCIO.md`. Dopo il 16/12: nuovo giro di post (Closing Round, data ancora da non dire), max 20 contenuti al mese su Metricool (dicembre: 14 usati prima del 14/12).
+1. Lun 14/12 alle 9:37 parte il promemoria (trig_01V1odzU2sSosjBCPHBxQnc8): import MFA della 16ª, post «classifica finale» (lun 12:00), storia classifica (lun 12:00), post «capocannonieri» (mer 16 12:00). Calendario e didascalie: `social/malta/SETTIMANA-LANCIO.md`. Dopo il 16/12: nuovo giro di post (Closing Round, data ancora da non dire), max 20 contenuti al mese su Metricool (dicembre: 14 usati prima del 14/12).
 2. Highlights su Instagram li crea Alex a mano (FENEK, RESULTS, HOW TO PLAY, MALTA RATING) con le copertine di `social/malta/highlights/`.
 3. Aspettare la risposta di Rodney (sollecito gentile verso il 13-15/12). Numeri: 434 iscritti a San Marino all'8/12 (si scrive il numero vero).
 4. Sollecito MFA dopo la risposta della lega. Da decidere: apertura vera del sito e `noindex`; push ed edge function non deployate su Malta.

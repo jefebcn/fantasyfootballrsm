@@ -35,12 +35,14 @@ const ROUTES = [
   ['futsal/statistiche', views.futsalStatistiche], ['futsal/giocatore/:id', views.futsalGiocatore], ['futsal/listone', views.futsalListone], ['futsal/regolamento', views.futsalRegolamento], ['futsal/benvenuto', views.futsalBenvenuto],
   ['futsal/classifica', views.futsalClassifica], ['futsal/classifica/:vista', views.futsalClassifica], ['futsal/coppa', views.futsalCoppa], ['futsal/leghe', views.futsalLeghe], ['futsal/lega/:id', views.futsalLega],
   // Le 4 sfide di Natale (085): la pagina dell'evento, coi colori del futsal
-  ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi], ['futsal/natale/colpo', views.futsalColpo],
+  ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi],
   ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['duello', views.duello], ['shop', views.shop],
   // La Coppa Fantatitano (src/views/coppa.js): sulle sole partite della Coppa Titano vera
   ['coppa', views.coppa],
   // I pronostici della giornata (071): anche senza lega
   ['pronostici', views.pronostici],
+  // La sfida di Natale 2, Il Colpo (099): calcio a 11, anche senza lega
+  ['natale/colpo', views.colpo],
   // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
   ['settimana', views.settimana], ['settimana/:n', views.settimana],
 ];
@@ -329,7 +331,7 @@ const STATE_ROUTE = { unconfigured: 'setup', offline: 'offline', anonymous: 'log
 // A chi e' sospeso restano le impostazioni e le pagine che ci stanno dentro:
 // da li' si scaricano i propri dati e si cancella l'account, che sono diritti
 // e non si sospendono insieme al resto.
-const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'pronostici'], anonymous: ['login', 'benvenuto'],
+const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
   sospeso: ['impostazioni', 'impostazioni/avanzate', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account'] };
 // Le pagine legali si leggono SEMPRE: senza account, senza collegamento,
 // anche prima di configurare il server. Un'informativa raggiungibile solo a

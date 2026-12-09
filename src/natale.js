@@ -16,7 +16,7 @@ import { t } from './lingua.js';
 
 export const SFIDE = [
   { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08', href: '#/futsal/natale' },
-  { n: 2, nome: 'Il Colpo', sport: 'Calcio · 13ª giornata', premio: 'un cappellino', da: '2026-12-09', a: '2026-12-14', href: '#/futsal/natale/colpo' },
+  { n: 2, nome: 'Il Colpo', sport: 'Calcio · 13ª giornata', premio: 'un cappellino', da: '2026-12-09', a: '2026-12-14' },
   { n: 3, nome: 'Coppia di Natale', sport: 'Calcio · 14ª giornata', premio: '2 magliette', da: '2026-12-15', a: '2026-12-20' },
   { n: 4, nome: 'Sfida a sorpresa', sport: 'Si scopre il 21/12', premio: 'un buono Pepitos', da: '2026-12-21', a: '2026-12-24' },
 ];
@@ -28,14 +28,19 @@ export const SFIDE = [
 export const PALLEGGI = { nome: 'Palleggi con Tito', apre: '2026-12-20T23:00:00Z', chiude: '2026-12-24T20:00:00Z', href: '#/futsal/natale/palleggi' };
 export const palleggiScoperti = (ora = S.now().getTime()) => ora >= Date.parse(PALLEGGI.apre);
 /** Il calendario come si può mostrare adesso: la sorpresa si svela il 21/12. */
-export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => (s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s));
+export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => {
+  if (s.n === 2 && colpoInCorso(ora)) return { ...s, href: COLPO.href };
+  return s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s;
+});
 
 /**
- * La sfida 2, IL COLPO (099): apre il 9/12 e chiude con la formazione della
- * 13ª del calcio (ven 11/12 alle 21:05); la classifica resta fino al 14/12.
+ * La sfida 2, IL COLPO (099), calcio a 11: chiude con la formazione della 13ª
+ * del calcio (ven 11/12 alle 21:05); la classifica resta fino al 14/12.
+ * APRE la decide Alex: dopo i referti della 13ª del futsal, per dare prima il
+ * vincitore della sfida 1. Finché è null il Colpo non compare da nessuna parte.
  */
-export const COLPO = { nome: 'Il Colpo', apre: '2026-12-09T11:00:00Z', chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/futsal/natale/colpo' };
-export const colpoInCorso = (ora = S.now().getTime()) => ora >= Date.parse(COLPO.apre) && ora < Date.parse(COLPO.fine);
+export const COLPO = { nome: 'Il Colpo', apre: null, chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/natale/colpo' };
+export const colpoInCorso = (ora = S.now().getTime()) => !!COLPO.apre && ora >= Date.parse(COLPO.apre) && ora < Date.parse(COLPO.fine);
 
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */
 export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
@@ -55,9 +60,9 @@ function stato(ora) {
   const chiude = Date.parse(CHIUDE_REGALI);
   if (ora < chiude) return { riga: t('3 pacchi, 3 carte a sorpresa in ognuno · chiude {quando} alle {ora}', { quando: dateIt(CHIUDE_REGALI), ora: timeIt(CHIUDE_REGALI) }), tasto: t('Apri i pacchi') };
   if (ora < Date.parse('2026-12-09T00:00:00+01:00')) return { riga: t('Pacchi chiusi: contano i fantapunti della 13ª del futsal'), tasto: t('Classifica') };
-  if (ora < Date.parse(COLPO.apre)) return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
-  if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, riga: t('3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
-  if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, riga: t('Pacco chiuso: contano i fantapunti della 13ª'), tasto: t('Classifica') };
+  if (!COLPO.apre || ora < Date.parse(COLPO.apre)) return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
+  if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('2 di 4'), riga: t('Calcio a 11 · 3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
+  if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('2 di 4'), riga: t('Pacco chiuso: contano i fantapunti della 13ª del calcio'), tasto: t('Classifica') };
   return { riga: t('Le prossime sfide si aprono qui'), tasto: t('Le sfide') };
 }
 
@@ -70,23 +75,28 @@ export function riquadroNatale(ora = S.now().getTime()) {
   if (!nataleInCorso(ora)) return '';
   const s = stato(ora);
   const nome = s.nome || SFIDE[0].nome;
-  return `<a class="nt-banda" href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
+  return `<a class="nt-banda${s.cc ? ' nt-cc' : ''}" href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
     <i class="nt-neve" aria-hidden="true"></i>
-    ${pacco('nt-banda-pacco')}
-    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
+    ${pacco('nt-banda-pacco', '', s.cc ? 'calcio' : 'futsal')}
+    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}${s.passo ? ` · ${esc(s.passo)}` : ''}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
     <span class="nt-banda-go">${esc(s.tasto)}</span>
   </a>`;
 }
 
-/** Il pacco disegnato: carta rosso-arancio a palloni, nastro e fiocco dorati. */
+/**
+ * Il pacco disegnato: carta a palloni, nastro e fiocco. Futsal: rosso-arancio
+ * e oro; calcio a 11 (Il Colpo): viola e lime, i colori del marchio.
+ */
+const CARTA = { futsal: ['#FF4B2B', '#FFD9C7', '#E8B931'], calcio: ['#4B06FC', '#B9A4FF', '#D9F51F'] };
 let nPacchi = 0;
-export function pacco(cls = '', etichetta = '') {
+export function pacco(cls = '', etichetta = '', tema = 'futsal') {
   const id = `nt-carta-${++nPacchi}`;
+  const [fondo, cerchio, nastro] = CARTA[tema] || CARTA.futsal;
   return `<span class="nt-pacco ${cls}" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false">
-    <defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#FF4B2B"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="#FFD9C7" stroke-width="1.4" opacity=".55"/><circle cx="0" cy="0" r="1.6" fill="#FFF" opacity=".35"/><circle cx="20" cy="20" r="1.6" fill="#FFF" opacity=".35"/></pattern></defs>
+    <defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${fondo}"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="${cerchio}" stroke-width="1.4" opacity=".55"/><circle cx="0" cy="0" r="1.6" fill="#FFF" opacity=".35"/><circle cx="20" cy="20" r="1.6" fill="#FFF" opacity=".35"/></pattern></defs>
     <rect x="14" y="48" width="92" height="62" fill="url(#${id})" stroke="#111" stroke-width="4"/>
     <rect class="nt-coperchio" x="8" y="34" width="104" height="18" fill="url(#${id})" stroke="#111" stroke-width="4"/>
-    <rect x="52" y="34" width="16" height="76" fill="#E8B931" stroke="#111" stroke-width="3"/>
-    <path class="nt-fiocco" d="M60 34 C44 14 26 22 36 32 C40 36 52 35 60 34 Z M60 34 C76 14 94 22 84 32 C80 36 68 35 60 34 Z" fill="#E8B931" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="52" y="34" width="16" height="76" fill="${nastro}" stroke="#111" stroke-width="3"/>
+    <path class="nt-fiocco" d="M60 34 C44 14 26 22 36 32 C40 36 52 35 60 34 Z M60 34 C76 14 94 22 84 32 C80 36 68 35 60 34 Z" fill="${nastro}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
   </svg>${etichetta ? `<b>${esc(etichetta)}</b>` : ''}</span>`;
 }

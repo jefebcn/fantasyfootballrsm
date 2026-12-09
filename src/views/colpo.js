@@ -1,6 +1,7 @@
 /**
- * SFIDA DI NATALE 2, IL COLPO (#/futsal/natale/colpo, migrazione 099).
- * Alex, 09/12/2026.
+ * SFIDA DI NATALE 2, IL COLPO (#/natale/colpo, migrazione 099).
+ * Alex, 09/12/2026. È del calcio a 11: colori del calcio (blu notte, viola,
+ * lime, Anton), non quelli del futsal della sfida 1 (classe .nt-cc).
  *
  * Calcio, 13ª giornata. Usa le tabelle e le funzioni della sfida 1 (085):
  *
@@ -131,7 +132,7 @@ function bloccoPacco() {
     const puo = aperta() && st.caricato && !st.errore;
     return `<div class="nt-blocco chiuso">
       <button class="nt-apri${aprendo ? ' scarta' : ''}" type="button" data-apri ${puo && !aprendo ? '' : 'disabled'} aria-label="Apri il pacco">
-        ${pacco('', 'Il Colpo')}<span class="nt-apri-t">${chiusa() ? 'Pacco chiuso' : aprendo ? 'Lo scarto…' : 'Tocca per scartare'}</span>
+        ${pacco('', 'Il Colpo', 'calcio')}<span class="nt-apri-t">${chiusa() ? 'Pacco chiuso' : aprendo ? 'Lo scarto…' : 'Tocca per scartare'}</span>
       </button></div>`;
   }
   if (p.scelta) {
@@ -192,15 +193,14 @@ function regole() {
     </div>`;
 }
 
-export const futsalColpo = {
-  title: 'Natale', appbar: 'futsal',
-  sub: () => 'Le sfide di Natale',
+export const colpo = {
+  title: 'Il Colpo', appbar: 'back', testata: () => 'Le sfide di Natale',
   render() {
     const io = uid();
     if (st.per !== io) { st = { per: null, caricato: false, errore: null, sfida: null, pacco: null, classifica: null }; tocco = null; }
-    const html = `<main class="a-body fs natale">
+    const html = `<main class="a-body natale nt-cc">
       <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
-        <small>Sfida 2 di 4 · Calcio</small>
+        <small>Sfida 2 di 4 · Calcio a 11</small>
         <h1>Il Colpo</h1>
         <p>Un pacco, tre giocatori a sorpresa. Tienine uno: se fa più punti di tutti nella 13ª giornata, vinci tu.</p>
         <span class="nt-premio">In palio ${esc(premio)}</span>

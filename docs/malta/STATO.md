@@ -1,6 +1,6 @@
 # Stato – FantaTitano Malta
 
-Aggiornato: 2026-12-08 · temi: chiamata con Malta Sport, contatto Malta Premier League, Fenek, sito sul database vero
+Aggiornato: 2026-12-09 · temi: sito sul database vero, foto profilo Instagram, Fenek ovunque, partenza dei social (Metricool)
 
 ## Decisioni di Alex (1/12)
 - Nome: **FantaTitano | FantasyFootball Of Malta League** (stesso marchio).
@@ -85,7 +85,7 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 - Da fare (Alex, pannello Supabase di Malta): URL `https://malta.fantatitano.site` (Site URL e Redirect `/**`); SMTP Resend come San Marino, mittente `no-reply@fantatitano.site`, nome «FantaTitano Malta»; conferma e-mail spenta come San Marino; limite e-mail all'ora alzato (fatti da Alex l'8/12, chiave Resend non ancora provata). Poi nel SQL Editor di Malta **`supabase/malta/avviso-e-benvenuto.sql`** (NON quello di San Marino): Alex riempie le due righe sotto `declare` (chiave Resend, suo indirizzo) e lancia. Fa avviso ad Alex «Nuovo iscritto su FantaTitano Malta» + benvenuto in inglese (anteprima `supabase/malta/benvenuto.html`), mittente «FantaTitano Malta». Generato da `scripts/email-malta.mjs`, provato su un Postgres locale (rilanciabile, Apple anonimo saltato, una mail a testa). La mascotte della mail è `malta/media/email/mascotte.png` (Fenek che saluta): si cambia il PNG, il SQL no. Si vede com'è andata alla prima iscrizione: `select * from interno.avvisi_iscritti_ultimi;`.
 - Mail dell'accesso in inglese con Fenek: `supabase/malta/email/` (istruzioni e oggetti in `LEGGIMI.md`), da incollare da Alex in Authentication → Emails → Templates del progetto Malta. SQL avviso+benvenuto lanciato da Alex l'8/12 (verificato: mittente, due trigger, benvenuto con Fenek).
 - **Sito collegato al database vero** (8/12): `costruisci-malta.mjs` scrive in `config.js` URL e chiave pubblica di Malta (`MALTA_DB`); il backend finto solo con `--finto` (prove, `genera-legali-malta.cjs`). `malta/avvio.js` toglie dal telefono l'indirizzo finto e le prove di chi aveva l'anteprima; niente più avviso «Preview». Prova `tests/malta-database.test.js` (mai l'indirizzo di San Marino nel sito). Pagine legali riscritte per l'app con server (`malta/viste/legali.js`, inglese, titolare Alex a San Marino, server nell'Unione; `malta/pagine/` rigenerate). `noindex` resta finché Alex non apre.
-- Da fare: Alex si iscrive su malta.fantatitano.site, poi proprietario + admin + giudice (`is_owner`, `is_admin`, `is_judge` su `profiles`, da SQL); da giudice, aprendo l'app carica i referti MFA e allinea le giornate da solo. Poi la lega pubblica «FantaTitano Malta League» dalla console. Referti nuovi = import MFA + build + `malta-dati-db.mjs`.
+- Fatto (8-9/12): `campionato.sql` caricato; Alex iscritto è proprietario + admin + giudice; lega pubblica «MALTA OPEN SEASON 1» creata da lui. Template e-mail dell'accesso (`supabase/malta/email/`): non confermato se incollati.
 
 ## Mascotte: Fenek (Alex, 8/12)
 - Kelb tal-Fenek (cane nazionale maltese) cartoon, **stile suo, separato da Tito**: disegno piatto con contorno nero, pelo rosso con muso, petto e interno orecchie bianchi, coda con punta bianca, occhi gialli, un orecchio piegato; felpa blu notte, catenina d'oro, cargo bianchi, scarpe rosse. Alex ha scartato le versioni realistiche e quelle 3D «cugino di Tito».
@@ -95,6 +95,7 @@ Ancora da fare per l'app vera: pagine legali per l'app con server (quelle di ora
 - Rifare le immagini: scratchpad perso a fine sessione, la ricetta è in `docs/RICETTE.md` (riga «Mascotte di Malta»).
 
 ## Prossimo passo
-1. Alex ha spiegato la chiamata (sopra). Poi strutturare i social di Malta (@fantatitano.malta): cosa si può usare, piano dei primi post, e se serve un kit separato da quello di San Marino (Buffer: un canale nuovo, una chiamata per pubblicazione).
-2. Aspettare la risposta di Rodney (se tace, sollecito gentile dopo 5-7 giorni). Numeri: 434 iscritti all'8/12 (Alex diceva 500: si scrive il numero vero).
-3. Sollecito MFA: aspettare la risposta della lega, poi scrivere citando il contatto con la Premier League.
+1. Lun 14/12 alle 9:37 parte il promemoria (trig_01V1odzU2sSosjBCPHBxQnc8): import MFA della 16ª, post «classifica finale» (lun 12:00), storia classifica (lun 19:00), post «capocannonieri» (mer 16 12:00). Calendario e didascalie: `social/malta/SETTIMANA-LANCIO.md`. Dopo il 16/12: nuovo giro di post (Closing Round, data ancora da non dire), max 20 contenuti al mese su Metricool (dicembre: 14 usati prima del 14/12).
+2. Highlights su Instagram li crea Alex a mano (FENEK, RESULTS, HOW TO PLAY, MALTA RATING) con le copertine di `social/malta/highlights/`.
+3. Aspettare la risposta di Rodney (sollecito gentile verso il 13-15/12). Numeri: 434 iscritti a San Marino all'8/12 (si scrive il numero vero).
+4. Sollecito MFA dopo la risposta della lega. Da decidere: apertura vera del sito e `noindex`; push ed edge function non deployate su Malta.

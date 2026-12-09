@@ -17,7 +17,7 @@ Fantacalcio gratuito sul Campionato Sammarinese (fantatitano.site), PWA statica 
 | Storie e gol per i social | `social/`, `scripts/storie-gol.mjs`, `scripts/pubblica-storia.mjs` |
 | FantaTitano Futsal (gioco, import, Instagram @fantatitano.futsal) | `docs/futsal/STATO.md`, `docs/futsal/RICETTE.md`, `FUTSAL.md`; si apre a tutti da solo il 01/12 alle 8 (`futsalPerTutti` in `src/lancio-futsal.js`) |
 | Instagram automatico (post e storie su Buffer) | kit social fuori dal repo (`kit/STATO.md`, `kit/PLAYBOOK.md`); controllo della coda lun/mer/ven che riempie i 10 posti (regole nei giri lunedì e giovedì, spenti); ricette in `docs/RICETTE.md` |
-| FantaTitano Malta (campionato maltese, dati MFA) | `docs/malta/STATO.md` (decisioni, fonte, trappole, regole per non toccare San Marino), `scripts/importa-mfa.py`, `data/malta/` |
+| FantaTitano Malta (campionato maltese, dati MFA) | `docs/malta/STATO.md` (decisioni, fonte, trappole, regole per non toccare San Marino), `scripts/importa-mfa.py`, `data/malta/`; social `social/malta/` (Metricool, ricetta in `docs/RICETTE.md`) |
 | FantaTitano Gibraltar (Gibraltar Football League, dati GFA) | `docs/gibilterra/STATO.md`, `docs/gibilterra/MAIL.md`, `scripts/importa-gfa.py`, `gibilterra/` (copia del modello di Malta) |
 | Video (HyperFrames) | `/regia-hyperframes` o la skill `hyperframes` (porta d'ingresso); progetti in `videos/` e `regia/`. Le altre 20 skill video sono nascoste (`disable-model-invocation: true`) per non pagarle in ogni sessione: quando un passo dice `/nome`, leggi `.claude/skills/<nome>/SKILL.md`. Se `npx hyperframes skills update` toglie quella riga, rimettila. |
 

@@ -171,6 +171,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'academy_19', file: 'giocatori/academy_19.webp', nome: 'Pasolini', numero: 4 },
   { id: 'folgore_12', file: 'giocatori/folgore_12.webp', nome: 'Pancotti', numero: 19 },
   { id: 'trepenne_4', file: 'giocatori/trepenne_4.webp', nome: 'Scarcella', numero: 19 },
+  { id: 'domagnano_17', file: 'giocatori/domagnano_17.webp', nome: 'Ferraro', numero: 17 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -229,6 +230,7 @@ export const PERSONAGGI_ATTIVI = {
   academy_19: 'giocatori/academy_19.webp', // Luca Pasolini (FT-5585, 08/12)
   folgore_12: 'giocatori/folgore_12.webp', // Samuel Pancotti (FT-U4VS, 08/12)
   trepenne_4: 'giocatori/trepenne_4.webp', // Domenico Scarcella (FT-LZHQ, 08/12)
+  domagnano_17: 'giocatori/domagnano_17.webp', // Nicolas Ferraro (FT-C4MJ, 09/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

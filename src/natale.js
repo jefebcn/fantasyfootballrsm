@@ -36,10 +36,10 @@ export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => {
 /**
  * La sfida 2, IL COLPO (099), calcio a 11: chiude con la formazione della 13ª
  * del calcio (ven 11/12 alle 21:05); la classifica resta fino al 14/12.
- * APRE la decide Alex: dopo i referti della 13ª del futsal, per dare prima il
- * vincitore della sfida 1. Finché è null il Colpo non compare da nessuna parte.
+ * APRE l'ha decisa Alex: dopo i referti della 13ª del futsal (9/12), come
+ * natale_sfide.apre_at. Con null il Colpo non compare da nessuna parte.
  */
-export const COLPO = { nome: 'Il Colpo', apre: null, chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/natale/colpo' };
+export const COLPO = { nome: 'Il Colpo', apre: '2026-12-09T11:00:00Z', chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/natale/colpo' };
 export const colpoInCorso = (ora = S.now().getTime()) => !!COLPO.apre && ora >= Date.parse(COLPO.apre) && ora < Date.parse(COLPO.fine);
 
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */

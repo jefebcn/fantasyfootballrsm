@@ -1,11 +1,12 @@
 /*
- * FantaTitano Malta, anteprima: parte prima dell'app (script classico in testa a index.html).
- * Niente server: un backend finto nel browser, ogni visitatore ha la sua prova e niente
- * arriva al database di San Marino. Poi il marchio maltese e i ritocchi di testo che
- * l'app non passa ancora da t().
+ * FantaTitano Malta: parte prima dell'app (script classico in testa a index.html).
+ * Il sito vero parla col suo database (progetto Supabase fantatitano-malta, mai quello di
+ * San Marino). Il build con --finto (prove, anteprima) mette invece un backend finto nel
+ * browser: ogni visitatore ha la sua prova e niente esce dal sito.
+ * Poi il marchio maltese e i ritocchi di testo che l'app non passa ancora da t().
  */
 (function () {
-  window.__SUPABASE_JS__ = '/src/malta-mock.js';
+  const FINTO = true; // lo scrive il build: true solo con --finto
   // Sempre chiaro, gia' prima che l'app parta: col telefono in modalita' scura niente schermo nero.
   document.documentElement.setAttribute('data-theme', 'light');
   // Sezioni solo di San Marino (video FSGC, Coppa Titano, shop con pagamento, pagina per i
@@ -16,8 +17,20 @@
   addEventListener('hashchange', via);
   try {
     localStorage.setItem('fcs:auth', 'supabase');
-    localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://anteprima.invalid', key: 'anteprima-anteprima-anteprima' }));
     if (!localStorage.getItem('fcs:prefs')) localStorage.setItem('fcs:prefs', JSON.stringify({ guidaVista: true, lingua: 'en' }));
+  } catch { /* senza memoria l'app parte lo stesso */ }
+  if (!FINTO) {
+    // Chi aveva provato l'anteprima ha nel telefono l'indirizzo finto (vincerebbe su config.js)
+    // e le prove del backend finto: si tolgono, cosi' l'app va sul database vero.
+    try {
+      const c = JSON.parse(localStorage.getItem('fcs:supabase') || 'null');
+      if (c && /\.invalid$/.test(new URL(c.url).hostname)) localStorage.removeItem('fcs:supabase');
+      localStorage.removeItem('fcs:mock');
+    } catch { /* niente */ }
+  }
+  if (FINTO) try {
+    window.__SUPABASE_JS__ = '/src/malta-mock.js';
+    localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://anteprima.invalid', key: 'anteprima-anteprima-anteprima' }));
     // La lega pubblica dell'anteprima (Alex, 1/12): c'e' gia' per tutti, si entra dalla scheda
     // «Public» senza codice e la rosa si fa dal negozio, come nella lega pubblica di San Marino.
     // I prezzi del negozio (tabella quotazioni del backend finto) li scrive il build dal listone
@@ -91,7 +104,7 @@
     });
   }
   function avviso() {
-    if (sessionStorage.getItem('mt:avviso') || !document.querySelector('.a-nav')) return; // solo dentro l'app: sul login coprirebbe i tasti
+    if (!FINTO || sessionStorage.getItem('mt:avviso') || !document.querySelector('.a-nav')) return; // solo dentro l'app: sul login coprirebbe i tasti
     let a = document.createElement('div');
     a.className = 'mt-avviso';
     a.textContent = 'Preview · your games stay on this device · player roles and prices are provisional';

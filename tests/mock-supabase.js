@@ -552,8 +552,10 @@ export function createClient(_url, _key, opts) {
           }
           const per = new Map();
           for (const p of T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && x.scelta)) (per.get(p.user_id) || per.set(p.user_id, []).get(p.user_id)).push(p);
-          const righe = [...per].filter(([, ps]) => ps.length === 3).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
-            porta: ps.find((x) => x.reparto === 'P').scelta, difesa: ps.find((x) => x.reparto === 'D').scelta, attacco: ps.find((x) => x.reparto === 'A').scelta,
+          // 099: Il Colpo (sfida 2) ha un pacco solo
+          const serve = args.p_sfida === 2 ? 1 : 3;
+          const righe = [...per].filter(([, ps]) => ps.length === serve).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
+            porta: ps.find((x) => x.reparto === 'P')?.scelta ?? null, difesa: ps.find((x) => x.reparto === 'D')?.scelta ?? null, attacco: ps.find((x) => x.reparto === 'A')?.scelta ?? null,
             finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
           return { data: righe.filter((r) => chiusa || r.mio), error: null };
         }

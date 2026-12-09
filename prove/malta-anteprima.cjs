@@ -19,7 +19,7 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
 (async () => {
-  execFileSync(process.execPath, [path.join(REPO, 'scripts', 'costruisci-malta.mjs'), SITO], { stdio: 'ignore' });
+  execFileSync(process.execPath, [path.join(REPO, 'scripts', 'costruisci-malta.mjs'), SITO, '--finto'], { stdio: 'ignore' });
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
   const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', colorScheme: 'dark', locale: 'en-GB', timezoneId: 'Europe/Malta' });
   const fuori = [];

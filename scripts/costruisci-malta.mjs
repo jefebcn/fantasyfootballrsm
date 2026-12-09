@@ -5,26 +5,34 @@
  * Parte dal sito di San Marino costruito da costruisci.mjs e ci mette sopra
  * solo cio' che cambia: squadre, giocatori, calendario e referti maltesi
  * (data/malta/), la lingua inglese, i colori, il marchio, lo sfondo di La
- * Valletta, gli stemmi provvisori e un backend finto nel browser. San Marino
- * non cambia di un byte: questo script non scrive fuori dalla sua cartella.
+ * Valletta, gli stemmi provvisori e il database di Malta (progetto Supabase
+ * fantatitano-malta, MALTA_DB qui sotto), mai quello di San Marino. Con
+ * --finto c'e' invece un backend finto nel browser (prove, anteprima).
+ * San Marino non cambia di un byte: questo script non scrive fuori dalla sua cartella.
  *
  * Quello che non si trova nei dati fa fermare il build, non lo si inventa:
  * un pezzo di src/ cambiato che non combacia piu' (data.js, lingua.js,
  * index.html) e' un errore, non un sito a meta'.
  *
- *   node scripts/costruisci-malta.mjs            -> malta/pubblico/
- *   node scripts/costruisci-malta.mjs <cartella> -> li' (lo usano le prove)
+ *   node scripts/costruisci-malta.mjs                    -> malta/pubblico/ (sito vero)
+ *   node scripts/costruisci-malta.mjs <cartella> --finto -> li', col backend finto (prove)
  */
 import { transform } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tabelle, traduci } from './malta-testi.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'malta', 'pubblico');
+const ARGOMENTI = process.argv.slice(2);
+const FINTO = ARGOMENTI.includes('--finto');
+const CARTELLA = ARGOMENTI.find((a) => !a.startsWith('--'));
+const USCITA = CARTELLA ? resolve(CARTELLA) : join(RADICE, 'malta', 'pubblico');
+// Il database di Malta (Alex, 8/12: «non più preview»). Valori pubblici come quelli di San Marino
+// in src/config.js: la sicurezza sta nelle policy RLS.
+const MALTA_DB = { url: 'https://apvoylnsnrdxdjwqxjtx.supabase.co', key: 'sb_publishable_l76o0Weogfv5dMpgwDV-hA_zt2yi2Hd' };
 const MALTA = join(RADICE, 'malta');
 const DATI = join(RADICE, 'data', 'malta');
 
@@ -110,6 +118,8 @@ const righe = squadre.map((s) => { const c = club[s.nome]; return `  { id: ${J(c
 data = cambia(data, /export const CLUBS = \[[\s\S]*?\n\];/, `export const CLUBS = [\n${righe.join(',\n')}\n];`, 'src/data.js');
 data = cambia(data, /export const VENUES = \[.*?\];/, `export const VENUES = ${J([...new Set(calendario.map((c) => c[4]))])};`, 'src/data.js');
 data = cambia(data, /export const SEASON_START = new Date\('[^']+'\)/, `export const SEASON_START = new Date('${calendario[0][3]}')`, 'src/data.js');
+// Chi nelle rose ha solo il cognome (Transfermarkt, es. «Favela»): senza questo usciva «Favela undefined.»
+data = cambia(data, /name: `\$\{lastName\} \$\{firstName\[0\]\}\.`/g, 'name: (firstName ? `${lastName} ${firstName[0]}.` : lastName)', 'src/data.js');
 await scrivi('src/data.js', await comprimi(data));
 
 // --- sempre chiaro (Alex, 1/12): bianco anche col telefono in modalita' scura; barra di stato blu notte come l'intestazione (Alex, 3/12)
@@ -138,12 +148,16 @@ await scrivi('src/lancio-futsal.js', await comprimi(lancio));
 let config = await readFile(join(RADICE, 'src', 'config.js'), 'utf8');
 config = cambia(config, 'export const INVITO_PERSONAGGIO = true;', 'export const INVITO_PERSONAGGIO = false;', 'src/config.js');
 config = cambia(config, /export const PERSONAGGI_ATTIVI = \{[\s\S]*?\n\};/, 'export const PERSONAGGI_ATTIVI = {};', 'src/config.js');
+config = cambia(config, /export const SUPABASE_URL = '[^']*';/, `export const SUPABASE_URL = '${MALTA_DB.url}';`, 'src/config.js');
+config = cambia(config, /export const SUPABASE_ANON_KEY = '[^']*';/, `export const SUPABASE_ANON_KEY = '${MALTA_DB.key}';`, 'src/config.js');
 await scrivi('src/config.js', await comprimi(config));
 
 // --- avvio, backend finto, colori
 // i prezzi del negozio della lega pubblica: il backend finto li legge dalla tabella quotazioni
 const quotazioni = J(lista.map((p) => [p.id, p.ruolo, p.q]));
-await scrivi('src/malta-avvio.js', await comprimi(cambia(await readFile(join(MALTA, 'avvio.js'), 'utf8'), 'const QUOTAZIONI = [];', () => `const QUOTAZIONI = ${quotazioni};`, 'malta/avvio.js')));
+let avvio = cambia(await readFile(join(MALTA, 'avvio.js'), 'utf8'), 'const FINTO = true;', `const FINTO = ${FINTO};`, 'malta/avvio.js');
+if (FINTO) avvio = cambia(avvio, 'const QUOTAZIONI = [];', () => `const QUOTAZIONI = ${quotazioni};`, 'malta/avvio.js');
+await scrivi('src/malta-avvio.js', await comprimi(avvio));
 // I referti in lega: a San Marino li carica il Giudice Dati quando apre l'app; qui chi prova e'
 // un giocatore normale (malta/avvio.js), quindi li scrive il backend finto quando parte, dagli
 // stessi referti MFA del build (come caricaReferti in src/backend.js).
@@ -203,7 +217,7 @@ async function __impronta(s) {
 // chi ha provato prima di questa versione: la password salvata in chiaro diventa un'impronta
 Promise.all(T('profiles').filter((p) => p.password && !/^[0-9a-f]{64}$/.test(p.password)).map(async (p) => { p.password = await __impronta(p.password); })).then(persisti);
 `;
-await scrivi('src/malta-mock.js', await comprimi(mock + REFERTI_IN_LEGA + IMPRONTA));
+if (FINTO) await scrivi('src/malta-mock.js', await comprimi(mock + REFERTI_IN_LEGA + IMPRONTA));
 // --- viste in inglese al posto di quelle di San Marino (stessi export): regolamento, pagine legali...
 for (const f of (await readdir(join(MALTA, 'viste'))).filter((x) => x.endsWith('.js'))) {
   if (!existsSync(join(RADICE, 'src', 'views', f))) throw new Error(`malta/viste/${f}: in src/views non c'e'`);
@@ -227,7 +241,8 @@ for (const c of Object.values(club)) for (const f of [`${c.id}.webp`, `${c.id}-m
 // le pose di Fenek per le e-mail di Malta (scripts/email-malta.mjs); mascotte.png (saluta) esce come mascotte-malta.png. Si cambia il PNG, non il SQL
 await mkdir(join(USCITA, 'media', 'email'), { recursive: true });
 // Fenek al posto di TITO (Alex, 8/12): stessi nomi e misure dei file di San Marino, il codice non cambia.
-for (const d of ['tito', 'avatar']) for (const f of await readdir(join(MALTA, 'media', d))) await copyFile(join(MALTA, 'media', d, f), join(USCITA, 'media', d, f));
+// Anche le sottocartelle (tito/palleggi, Alex 9/12): ogni immagine di TITO ha la sua copia con Fenek.
+for (const d of ['tito', 'avatar']) await cp(join(MALTA, 'media', d), join(USCITA, 'media', d), { recursive: true });
 for (const f of await readdir(join(MALTA, 'media', 'email'))) await copyFile(join(MALTA, 'media', 'email', f), join(USCITA, 'media', 'email', f === 'mascotte.png' ? 'mascotte-malta.png' : f));
 
 // --- la pagina
@@ -257,4 +272,4 @@ await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });
 
-console.log(`malta: ${lista.length} giocatori (${['P', 'D', 'C', 'A'].map((r) => `${r} ${lista.filter((p) => p.ruolo === r).length}`).join(', ')}), ${calendario.length} partite, ${referti.length} referti, ${giornate} giornate -> ${USCITA}`);
+console.log(`malta (${FINTO ? 'backend finto' : 'database ' + MALTA_DB.url}): ${lista.length} giocatori (${['P', 'D', 'C', 'A'].map((r) => `${r} ${lista.filter((p) => p.ruolo === r).length}`).join(', ')}), ${calendario.length} partite, ${referti.length} referti, ${giornate} giornate -> ${USCITA}`);

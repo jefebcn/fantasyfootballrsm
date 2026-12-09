@@ -1,20 +1,28 @@
-# @fantatitano.malta: settimana del «coming soon» (14-20/12/2026)
+# @fantatitano.malta: partenza «coming soon» (dal 9/12/2026, Alex: «partire carichi da oggi fino al 14 almeno»)
 
-Programmati con Metricool gratuito (marchio 6661683, max 20 post al mese), ora di Roma, `isAiGenerated` acceso
-(sfondi e Fenek fatti con Gemini). Immagini: `post-N-*.html` → `.jpg` con Playwright (1080×1350, stile in `post.css`).
-Niente foto di giocatori né stemmi: il via libera vale solo per il profilo.
+Programmati con Metricool gratuito (marchio 6661683, max 20 post al mese), ora di Roma (= Malta), `isAiGenerated` acceso
+(sfondi e Fenek fatti con Gemini). Immagini: `post-N-*.html` → `.jpg` con Playwright (1080×1350, stile in `post.css`);
+URL per Metricool: raw.githubusercontent.com con lo SHA del commit (Metricool copia l'immagine sul suo server).
+Niente foto di giocatori né stemmi: il via libera vale solo per il profilo. Le partite a Malta: venerdì-domenica.
 
 | Giorno | Ora | Post | Dati |
 |---|---|---|---|
-| lun 14 | 19:00 | 1 Coming soon | regole del gioco |
-| mar 15 | 19:00 | 2 Classifica finale dell'Opening Round | da fare lun 14 dopo la 16ª (11-13/12): `python3 scripts/importa-mfa.py --controlla` |
-| mer 16 | 19:00 | 3 Meet Fenek | — |
-| gio 17 | 19:00 | 4 How it works | rosa 3/8/8/6, 500 crediti, 11+7, 7 moduli |
-| ven 18 | 19:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
-| sab 19 | 11:30 | 6 Malta Rating | `DEFAULT_RULES` di `src/engine.js` |
-| dom 20 | 11:30 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
+| mer 9 | 19:00 | 1 Coming soon | regole del gioco |
+| gio 10 | 19:00 | 3 Meet Fenek | — |
+| ven 11 | 12:00 | 8 Ultima giornata dell'Opening Round | calendario MFA (orari UTC+1) |
+| sab 12 | 11:30 | 4 How it works | rosa 3/8/8/6, 500 crediti, 11+7, 7 moduli |
+| dom 13 | 18:30 | 6 Malta Rating | `DEFAULT_RULES` di `src/engine.js` |
+| lun 14 | 19:00 | 2 Classifica finale dell'Opening Round | da fare lun 14 dopo la 16ª: `python3 scripts/importa-mfa.py --controlla` |
+| mar 15 | 19:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
+| mer 16 | 19:00 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
 
 ## Didascalie
+
+**8** Opening Round: final matchday ⚽
+Valletta lead by 4 points with one round to go. Six games from Friday to Sunday, then everyone goes back to zero for the Closing Round, and that is when FantaTitano Malta kicks off.
+
+malta.fantatitano.site
+#MaltaFootball #Malta #FantasyFootball #FantaTitano
 
 **1** Fantasy football is coming to Malta 🇲🇹
 Pick real players from the Maltese top flight, set your line-up every weekend and score with every real match. 100% free.

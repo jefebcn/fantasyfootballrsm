@@ -8,13 +8,28 @@ Niente foto di giocatori né stemmi: il via libera vale solo per il profilo. Le 
 | Giorno | Ora | Post | Dati |
 |---|---|---|---|
 | mer 9 | 19:00 | 1 Coming soon | regole del gioco |
-| gio 10 | 19:00 | 3 Meet Fenek | — |
+| gio 10 | 12:00 | 3 Meet Fenek | — |
 | ven 11 | 12:00 | 8 Ultima giornata dell'Opening Round | calendario MFA (orari UTC+1) |
-| sab 12 | 11:30 | 4 How it works | rosa 3/8/8/6, 500 crediti, 11+7, 7 moduli |
-| dom 13 | 18:30 | 6 Malta Rating | `DEFAULT_RULES` di `src/engine.js` |
-| lun 14 | 19:00 | 2 Classifica finale dell'Opening Round | da fare lun 14 dopo la 16ª: `python3 scripts/importa-mfa.py --controlla` |
-| mar 15 | 19:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
-| mer 16 | 19:00 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
+| sab 12 | 12:00 | 4 How it works | rosa 3/8/8/6, 500 crediti, 11+7, 7 moduli |
+| dom 13 | 12:00 | 6 Malta Rating | `DEFAULT_RULES` di `src/engine.js` |
+| lun 14 | 12:00 | 2 Classifica finale dell'Opening Round | da fare lun 14 dopo la 16ª: `python3 scripts/importa-mfa.py --controlla` |
+| mar 15 | 12:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
+| mer 16 | 12:00 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
+
+Post a mezzogiorno (Alex, 9/12); solo il primo (mer 9) alle 19:00 perché era già passato.
+
+## Storie (1080×1920, `storie/`, stile `storie/storia.css`) e highlights
+
+| Giorno | Ora | Storia | Highlight (copertina in `highlights/`) |
+|---|---|---|---|
+| gio 10 | 19:00 | Meet Fenek | FENEK (`copertina-fenek.jpg`) |
+| ven 11 | 15:00 | Partite della 16ª | RESULTS (`copertina-risultati.jpg`) |
+| sab 12 | 19:00 | How to play | HOW TO PLAY (`copertina-gioca.jpg`) |
+| dom 13 | 19:00 | Malta Rating | MALTA RATING (`copertina-rating.jpg`) |
+| lun 14 | 19:00 | Classifica finale dell'Opening Round | RESULTS |
+
+Gli highlights li crea Alex a mano su Instagram (nessuna API li crea): «In evidenza» sulla storia, poi la copertina dalla galleria.
+Copertine: `highlights/copertine.html?c=gioca|risultati|rating|fenek` → screenshot 1080×1920, icona nel cerchio centrale.
 
 ## Didascalie
 

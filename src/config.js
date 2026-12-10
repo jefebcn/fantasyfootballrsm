@@ -173,6 +173,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trepenne_4', file: 'giocatori/trepenne_4.webp', nome: 'Scarcella', numero: 19 },
   { id: 'domagnano_17', file: 'giocatori/domagnano_17.webp', nome: 'Ferraro', numero: 17 },
   { id: 'domagnano_27', file: 'giocatori/domagnano_27.webp', nome: 'Fortunato', numero: 42 },
+  { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
+  { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -233,6 +235,8 @@ export const PERSONAGGI_ATTIVI = {
   trepenne_4: 'giocatori/trepenne_4.webp', // Domenico Scarcella (FT-LZHQ, 08/12)
   domagnano_17: 'giocatori/domagnano_17.webp', // Nicolas Ferraro (FT-C4MJ, 09/12)
   domagnano_27: 'giocatori/domagnano_27.webp', // Lorenzo Fortunato (FT-9FAB, 09/12)
+  sangiovanni_13: 'giocatori/sangiovanni_13.webp', // Mattia Zanni (FT-MTPW, 10/12)
+  cosmos_6: 'giocatori/cosmos_6.webp', // Gabriele Varrella (FT-WLCB, 10/12)
 };
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];

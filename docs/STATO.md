@@ -5,7 +5,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 ## Dove siamo
 - **Google Play attiva** (`app.fantatitano.site`, TWA). PR #332 unita: su Android nel browser banner «Scarica l'app» in Home, tasto nella presentazione e `/link` → Google Play col referrer (`src/play.js`; mai dentro la TWA, su iPhone o su Malta/Gibilterra). In `/link` su Android «Schiera la formazione» e «Apri l'app» vanno a Play come su iPhone all'App Store; sul computer tutte e due. Riquadro futsal di /link: «È arrivato», «futsal di San Marino».
 - Storie dell'annuncio Play (1080x1920, calcio e futsal) date ad Alex, le pubblica lui con l'adesivo link `…details?id=app.fantatitano.site&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial`. File solo nello scratchpad.
-- Personaggi attivi: 49. Il 9/12 Nicolas Ferraro `domagnano_17` (FT-C4MJ, maglia 17, Ferrari rossa), PR #331 unita, file nel bucket con `max-age=3600`.
+- Personaggi attivi: 52. Il 10/12 Mattia Zanni `sangiovanni_13` (FT-MTPW, maglia 99) e Gabriele Varrella `cosmos_6` (FT-WLCB, maglia 5), colori 1.55/1.1, file nel bucket con `max-age=3600`.
 - Coppa: l'import resta acceso anche per le partite di Coppa (`finestra-partite.mjs` unisce `COPPA_CALENDARIO`, PR #325). Turno fanta 2: recupero Domagnano-Tre Fiori del 9/12 conta per il turno 1; ritorno Tre Fiori-Domagnano il 15/12 alle 20:45.
 - Mail di collaborazione inviate il 9/12 (inglese): Sofascore `partnerships@sofascore.com`, Diretta.it/Livesport `info@livesport.eu`. Proposta: le nostre formazioni ed eventi dai referti (da loro mancano), promozione reciproca, widget. Si aspetta risposta.
 - Supabase: 096/097/098 applicate (cache partite, cron leggeri, stemmi nel bucket). Ciclo nuovo dal 14/12.

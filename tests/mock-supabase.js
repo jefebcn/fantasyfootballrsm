@@ -716,19 +716,32 @@ export function createClient(_url, _key, opts) {
           return { data: {
             dal: giorno(n - 1), aperto_7: new Set(T('accessi').map((x) => x.user_id)).size, fatto_7: 0,
             giorni: Array.from({ length: n }, (_, k) => ({ giorno: giorno(k), aperture: T('accessi').filter((x) => x.giorno === giorno(k)).length,
-              chi_e: T('gioco_partite').filter((x) => x.giorno === giorno(k)).length })),
+              duello: new Set(T('duello_partite').filter((x) => x.giorno === giorno(k)).map((x) => x.user_id)).size })),
             sezioni_dal: T('uso_sezioni').map((x) => x.giorno).sort()[0] || null,
             sezioni: [...sez.values()].sort((a, b) => b.sette - a.sette),
-            percorso: { iscritti: T('profiles').length, in_lega: new Set(T('league_members').map((x) => x.user_id)).size, rosa: 0, formazione: 0, notifiche: 0, futsal: 0, futsal_formazione: 0 },
+            percorso: { iscritti: T('profiles').length, in_lega: new Set(T('league_members').map((x) => x.user_id)).size, rosa: 0, formazione: 0, notifiche: 0, futsal: 0, futsal_formazione: 0,
+              duello: new Set(T('duello_partite').map((x) => x.user_id)).size },
+            duello: { persone: new Set(T('duello_partite').map((x) => x.user_id)).size, sette: 0, oggi: 0 },
+            coppa: { turni: [] },
             futsal: { iscritti: 0, oggi: 0, leghe: 0, leghe_private: 0, in_lega: 0, giornate: [] },
             ore: Array(24).fill(0),
           }, error: null };
         }
-        if (name === 'admin_gioco_conteggi') {
+        if (name === 'admin_duello_giorni') {
           if (!amministro()) throw new Error('solo admin');
-          const per = new Map();
-          for (const r of T('gioco_partite')) { const x = per.get(r.giorno) || per.set(r.giorno, { giorno: r.giorno, giocatori: 0, vinti: 0, somma: 0 }).get(r.giorno); x.giocatori++; if (r.vinto) { x.vinti++; x.somma += r.tentativi; } }
-          return { data: [...per.values()].sort((a, b) => (a.giorno < b.giorno ? 1 : -1)).map(({ somma, ...x }) => ({ ...x, media_tentativi: x.vinti ? Math.round((somma / x.vinti) * 10) / 10 : null })), error: null };
+          const primo = new Map(), per = new Map();
+          for (const r of T('duello_partite')) if (!primo.has(r.user_id) || r.giorno < primo.get(r.user_id)) primo.set(r.user_id, r.giorno);
+          for (const r of T('duello_partite')) {
+            const g = per.get(r.giorno) || per.set(r.giorno, new Map()).get(r.giorno);
+            const x = g.get(r.user_id) || g.set(r.user_id, { fila: 0, tentativi: 0 }).get(r.user_id);
+            x.fila = Math.max(x.fila, r.fila || 0); x.tentativi = Math.max(x.tentativi, r.tentativo || 1);
+          }
+          return { data: [...per.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([giorno, g]) => {
+            const v = [...g.entries()];
+            return { giorno, giocatori: v.length, media_fila: Math.round((v.reduce((a, [, x]) => a + x.fila, 0) / v.length) * 10) / 10,
+              migliore: Math.max(...v.map(([, x]) => x.fila)), riprovano: v.filter(([, x]) => x.tentativi > 1).length,
+              nuovi: v.filter(([u]) => primo.get(u) === giorno).length };
+          }), error: null };
         }
         // 056: lo shop. Stessi conti della funzione vera: il prezzo lo decide
         // il server, la spedizione si paga una volta, l'admin cambia lo stato.

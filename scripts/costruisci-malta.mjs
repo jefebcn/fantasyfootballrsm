@@ -49,7 +49,7 @@ function cambia(testo, da, a, dove) {
 }
 const J = (x) => JSON.stringify(x);
 const TESTI = await tabelle(); // scritte fisse di San Marino tradotte (malta/testi/, scripts/malta-testi.mjs)
-const GIA_SCRITTI = new Set(['src/app.js']);
+const GIA_SCRITTI = new Set(['src/app.js', 'src/views/dashboard.js']);
 for (const f of ['src/data.js', 'src/lingua.js', 'src/lancio-futsal.js', 'src/config.js']) if (TESTI[f]) throw new Error(`malta/testi: ${f} lo riscrive gia' il build, traduci li'`);
 
 const squadre = (await json(join(DATI, 'squadre.json'))).squadre;
@@ -128,6 +128,14 @@ let app = traduci('src/app.js', await readFile(join(RADICE, 'src', 'app.js'), 'u
 app = cambia(app, 'const tema = S.store.get().theme;', "const tema = 'light';", 'src/app.js');
 app = cambia(app, "'#0A3E60' : '#1B84C6'", "'#0B1E3B' : '#0B1E3B'", 'src/app.js');
 await scrivi('src/app.js', await comprimi(app));
+
+// --- la lega pubblica in alto (Alex, 10/12): chi non ci gioca ancora (nessuna lega o solo una privata)
+// vede l'invito subito sotto la copertina, non a meta' Home dopo Duello e giocatore della giornata.
+// Chi e' gia' nella pubblica tiene la fascia del montepremi dov'era. Solo Malta: San Marino resta com'e'.
+let home = traduci('src/views/dashboard.js', await readFile(join(RADICE, 'src', 'views', 'dashboard.js'), 'utf8'), TESTI);
+home = cambia(home, '${copertina(me, row, ph)}\n', "${copertina(me, row, ph)}\n      ${S.legaPubblica() ? '' : invitoPubblica()}\n", 'src/views/dashboard.js');
+home = cambia(home, '      ${invitoPubblica()}\n', "      ${S.legaPubblica() ? invitoPubblica() : ''}\n", 'src/views/dashboard.js');
+await scrivi('src/views/dashboard.js', await comprimi(home));
 
 // --- inglese, sempre: il dizionario e' malta/en.json (chiavi = frasi italiane dell'app)
 let lingua = await readFile(join(RADICE, 'src', 'lingua.js'), 'utf8');

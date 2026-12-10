@@ -11,6 +11,7 @@
  * una per giocatore e cambiano colore con la squadra.
  */
 import { esc } from './ui-esc.js';
+import { PERSONAGGI_ATTIVI, PERSONAGGI_URL } from './config.js';
 
 const ESADECIMALE = /^#[0-9a-f]{6}$/i;
 const tinta = (c) => (ESADECIMALE.test(String(c)) ? c : '#2B4C7E');
@@ -53,6 +54,25 @@ export function magliaFs({ colore, numero = '', nome = '', porta = false } = {})
     ${cognome ? `<text x="32" y="23" text-anchor="middle" class="fs-maglia-nome" fill="${inchiostro}" stroke="${bordo}" stroke-width="1.6" paint-order="stroke">${esc(cognome)}</text>` : ''}
     ${n ? `<text x="32" y="${cognome ? 52 : 50}" text-anchor="middle" class="fs-maglia-num" fill="${inchiostro}" stroke="${bordo}" stroke-width="3" paint-order="stroke">${esc(n)}</text>` : ''}
   </svg>`;
+}
+
+/**
+ * Il personaggio di un giocatore del futsal che ha detto si' (adesioni_giocatori,
+ * versione p1, stato verificato): una riga in PERSONAGGI_ATTIVI con il suo id
+ * del futsal («f262»), file in personaggi/giocatori/<id>.webp. '' se non c'e':
+ * resta la maglia. Va dentro .fs-mg prima della maglia (classe fs-conpg).
+ */
+export function personaggioFs(id) {
+  const pg = id && /^f\d+$/.test(id) && PERSONAGGI_ATTIVI[id];
+  return pg ? `<img class="fs-pg" src="${esc(PERSONAGGI_URL + pg)}" alt="" decoding="async" loading="lazy">` : '';
+}
+// Se il disegno non arriva (file non ancora nel bucket, rete giu') torna la
+// maglia: niente handler inline (CSP), uno solo in cattura per il documento.
+if (typeof document !== 'undefined') {
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img?.classList?.contains('fs-pg')) { img.parentElement?.classList.remove('fs-conpg'); img.remove(); }
+  }, true);
 }
 
 /** Il marchio: il pallone, FANTA in nero e FUTSAL in rosso, su un parallelogramma. */

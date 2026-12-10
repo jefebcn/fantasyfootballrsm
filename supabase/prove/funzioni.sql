@@ -3069,4 +3069,36 @@ select pg_temp.esige('nella pubblica un admin che non l''ha creata non la elimin
 reset role;
 select set_config('request.jwt.claims', '', false);
 
+-- ---------------------------------------------------------------- 101: sponsor partner
+-- Il principale conta fascia e cornice, il partner la sua fila; la pagina
+-- sponsor conta tutti e due. I posti nuovi devono entrare nella tabella.
+insert into public.sponsor (nome, dal, cornice, livello) values
+  ('Principale 101', current_date, true, 'principale'),
+  ('Partner 101', current_date, false, 'partner');
+select id from public.sponsor where nome = 'Principale 101' \gset pr101_
+select id from public.sponsor where nome = 'Partner 101' \gset pa101_
+set role anon;
+select public.conta_sponsor(:'pa101_id', 'vista', 'fila');
+select public.conta_sponsor(:'pa101_id', 'tocco', 'fila_futsal');
+select public.conta_sponsor(:'pa101_id', 'vista', 'pagina');
+select public.conta_sponsor(:'pa101_id', 'vista', 'home');
+select public.conta_sponsor(:'pr101_id', 'vista', 'home');
+select public.conta_sponsor(:'pr101_id', 'vista', 'pagina');
+select public.conta_sponsor(:'pr101_id', 'vista', 'fila');
+reset role;
+select pg_temp.esige('il partner conta fila, fila del futsal e pagina',
+  (select count(*) from public.sponsor_conteggi where sponsor_id = :'pa101_id'
+     and posto in ('fila', 'fila_futsal', 'pagina')) = 3);
+select pg_temp.esige('il partner non conta la fascia grande',
+  not exists (select 1 from public.sponsor_conteggi where sponsor_id = :'pa101_id' and posto = 'home'));
+select pg_temp.esige('il principale conta fascia e pagina, non la fila',
+  (select string_agg(posto, ',' order by posto) from public.sponsor_conteggi
+    where sponsor_id = :'pr101_id') = 'home,pagina');
+do $$ begin
+  insert into public.sponsor (nome, dal, livello) values ('Livello finto', current_date, 'oro');
+  raise exception 'FALLITA: un livello sconosciuto doveva essere rifiutato';
+exception when check_violation then null;
+end $$;
+delete from public.sponsor where nome in ('Principale 101', 'Partner 101');
+
 select 'tutte le prove sulle funzioni sono passate' as esito;

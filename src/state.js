@@ -1499,11 +1499,15 @@ export function sponsorInVetrina() {
   // un altro perche' e' arrivato prima nell'elenco, avrebbe pagato per uno
   // spazio che non e' suo.
   const qui = currentLeagueId();
-  const mio = qui ? sponsor.find((s) => s.lega === qui && inFinestra(s)) : null;
+  // I PARTNER (101) NON ENTRANO QUI: la fascia grande e la cornice sono del
+  // principale. Senza questo filtro il partner arrivato per ultimo (l'elenco
+  // e' in ordine di data) avrebbe preso il posto di chi paga di piu'.
+  const principali = sponsor.filter((s) => s.livello !== 'partner');
+  const mio = qui ? principali.find((s) => s.lega === qui && inFinestra(s)) : null;
   if (mio) return mio;
   // Gli sponsor legati a UN'ALTRA lega non si mostrano mai: a chi amministra
   // il database li manda comunque, perche' li deve poter gestire.
-  return sponsor.find((s) => !s.lega && inFinestra(s)) || null;
+  return principali.find((s) => !s.lega && inFinestra(s)) || null;
 }
 /**
  * Lo sponsor del FantaFutsal (081): solo quelli di tutta l'app. Le leghe del
@@ -1513,7 +1517,27 @@ export function sponsorInVetrina() {
 export function sponsorDiTuttaLApp() {
   if (prudente()) return null;
   const oggi = now().toISOString().slice(0, 10);
-  return sponsor.find((s) => !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
+  return sponsor.find((s) => s.livello !== 'partner' && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
+}
+/**
+ * I partner (101): la fila «Con il sostegno di» in Home e nel futsal, e la
+ * pagina «I nostri sponsor». Quelli di tutta l'app, piu' quelli della lega in
+ * cui si e' (come la 021); `soloApp` per il futsal, dove le leghe del calcio
+ * non ci sono.
+ *
+ * L'ordine GIRA OGNI GIORNO: con tre partner, chi sta primo cambia da un
+ * giorno all'altro. Nessuno compra il primo posto della fila, quindi nessuno
+ * deve tenerlo per sempre solo perche' e' arrivato prima.
+ */
+export function sponsorPartner({ soloApp = false } = {}) {
+  if (prudente()) return [];
+  const oggi = now().toISOString().slice(0, 10);
+  const qui = soloApp ? '' : currentLeagueId();
+  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)))
+    .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))));
+  if (lista.length < 2) return lista;
+  const giro = Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000) % lista.length;
+  return [...lista.slice(giro), ...lista.slice(0, giro)];
 }
 /** Tutti quelli che il database lascia vedere: per la console. */
 export const sponsorTutti = () => sponsor.slice();
@@ -1560,7 +1584,7 @@ export async function eliminaSponsor(id) { await remote.eliminaSponsor(id); awai
  */
 const VISTO_KEY = 'fcs:sponsor-visto';
 const visteDiSessione = new Set();
-const POSTI_SPONSOR = new Set(['home', 'formazione', 'futsal']);
+const POSTI_SPONSOR = new Set(['home', 'formazione', 'futsal', 'fila', 'fila_futsal', 'pagina']);
 export function contaSponsor(id, tipo, posto = 'home') {
   if (!id || (tipo !== 'vista' && tipo !== 'tocco') || !POSTI_SPONSOR.has(posto)) return false;
   if (tipo === 'vista') {

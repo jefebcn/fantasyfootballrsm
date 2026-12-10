@@ -39,6 +39,7 @@ export { futsalHome, futsalSquadra, futsalFormazione, futsalGiornata, futsalList
 export { gioco } from './gioco.js';
 export { duello } from './duello.js';
 export { shop } from './shop.js';
+export { sponsorPagina } from './sponsor.js';
 export { coppa } from './coppa.js';
 export { pronostici } from './pronostici.js';
 export { settimana } from './settimana.js';

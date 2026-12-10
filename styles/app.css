@@ -292,6 +292,47 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spon-chev{color:var(--text-muted);display:grid;place-items:center}
 .spon:active{background:var(--surface-2)}
+/* I partner (101): «Con il sostegno di». Piccoli di proposito, sotto la fascia
+   del principale: una fila di pastiglie che regge il secondo partner come il
+   quinto, e scorre di lato quando non ci stanno piu'. */
+.prt-fila{margin:12px 0 0}
+.prt-testa{display:flex;justify-content:space-between;align-items:center;margin:0 2px 7px;
+  font:700 9.5px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.prt-testa a{display:flex;align-items:center;gap:2px;font:600 11px var(--font-body);letter-spacing:0;text-transform:none;color:var(--text-muted);text-decoration:none}
+.prt-l{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.prt-l::-webkit-scrollbar{display:none}
+.prt-chip{display:flex;align-items:center;gap:8px;flex:none;padding:5px 12px 5px 5px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);font:600 12.5px var(--font-body);color:var(--text);text-decoration:none;white-space:nowrap}
+.prt-chip:active{background:var(--surface-2)}
+.prt-logo{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
+.prt-logo.vuoto{display:grid;place-items:center;font:700 10px var(--font-display);color:#333}
+/* in fondo al menu: chi sostiene l'app, tutti uguali */
+.d-spon{display:block;margin:16px 12px 0;padding:11px 12px;border-radius:14px;background:var(--surface-2);text-decoration:none;color:inherit}
+.d-spon .k{display:block;margin-bottom:8px;font:700 9.5px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.d-spon .l{display:flex;flex-wrap:wrap;gap:8px 14px}
+.d-spon-x{display:flex;align-items:center;gap:7px;font:600 12px var(--font-body)}
+.d-spon-logo{width:24px;height:24px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
+.d-spon-logo.vuoto{display:grid;place-items:center;font:700 9px var(--font-display);color:#333}
+/* la pagina «I nostri sponsor» */
+.spg h1{margin:6px 0 4px;font:400 30px var(--font-tito);text-transform:uppercase;letter-spacing:.02em}
+.spg-i{margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.spg-k{margin:18px 2px 8px;font:700 10px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.spg-big{border-radius:18px;overflow:hidden;background:var(--spg,#111);color:#fff}
+.spg-top{display:flex;align-items:center;justify-content:center;gap:12px;min-height:96px;padding:18px 16px}
+.spg-top img{max-height:48px;max-width:85%;object-fit:contain}
+.spg-top b{font:600 20px var(--font-body)}
+.spg-bot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;background:rgba(255,255,255,.08);font-size:12.5px}
+.spg-bot a,.spg-card a{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--c-lime);text-decoration:none;white-space:nowrap}
+.spg-card a{color:var(--primary)}
+.spg-card{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-bottom:10px;padding:12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--border);color:inherit;text-decoration:none}
+.spg-card b{display:block;font:600 15px var(--font-body)}
+.spg-card span{display:block;font-size:12px;line-height:1.4;color:var(--text-muted)}
+.spg-card a{margin-top:5px;font-size:12px}
+.spg-logo{width:56px;height:56px;border-radius:50%;object-fit:contain;background:#fff}
+.spg-logo.vuoto{display:grid;place-items:center;font:700 16px var(--font-display);color:#333}
+.spg-big .spg-logo{width:44px;height:44px}
+.spg-card.vuoto{display:block;margin-top:14px;border-style:dashed;text-align:center;font-size:12.5px;color:var(--text-muted)}
 /* La cornice dello sponsor intorno al campo della formazione (081): fasce
    sopra e sotto (gli unici collegamenti), il nome sui lati. Il colore lo
    sceglie lo sponsor; su un fondo chiaro le scritte diventano nere. */

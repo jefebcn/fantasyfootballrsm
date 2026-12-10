@@ -8,6 +8,7 @@ import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
 import { duelloDiOggi } from './duello.js';
 import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi, pronosticiAttivi } from '../config.js';
+import { filaPartner, contaFila } from '../sponsor-partner.js';
 import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
 import { eNotte } from '../sole.js';
@@ -775,6 +776,7 @@ export const dashboard = {
       ${notiziaBreve()}
       ${invitoPubblica()}
       ${fasciaSponsor()}
+      ${filaPartner('fila')}
       ${classificaBreve(me)}
       ${ultimiCinque(last, me)}
       ${prossimePartite(ph)}
@@ -884,6 +886,7 @@ export const dashboard = {
       // scheda (target=_blank), quindi questa resta viva e la chiamata parte.
       spon.addEventListener('click', () => S.contaSponsor(spon.dataset.sponsor, 'tocco'));
     }
+    contaFila(root);   // i partner (101), con le stesse regole
     N.carica(() => ctx.render());
     // Le leghe pubbliche: una volta per apertura, e si ridisegna quando
     // arrivano. Se non ce ne sono, il banner non compare e non si e' perso

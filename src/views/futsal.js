@@ -20,6 +20,7 @@ import * as FB from './futsal-benvenuto.js';
 import { futsalPerTutti } from '../lancio-futsal.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
+import { filaPartner, contaFila } from '../sponsor-partner.js';
 import { riquadroNatale } from '../natale.js';
 
 /**
@@ -350,6 +351,7 @@ export const futsalHome = {
       ${srv.leghe.length ? `<div class="a-card fs-list">${srv.leghe.map(rigaLega).join('')}</div>` : ''}
       <div class="a-card fs-crea"><b>Entra in una lega pubblica o creane una con gli amici</b><div><a class="a-btn" href="#/futsal/leghe" data-vai-leghe="pubbliche">Pubbliche</a><a class="a-btn sec" href="#/futsal/leghe" data-vai-leghe="private">Con gli amici</a></div></div>
       ${io && srv.attivo ? cartaInviti(io) : ''}` : ''}
+      ${filaPartner('fila_futsal')}
       ${ultima ? leader(ultima) : ''}
       ${sec('Le partite', `${n}ª giornata`)}
       <div class="a-card fs-list">${F.PARTITE.filter((p) => p.g === n).map((p) => `<div class="fs-match">${stemma(p.casa)}<b>${esc(nomeSq(p.casa))}</b>${centroPartita(p)}<b class="r">${esc(nomeSq(p.ospite))}</b>${stemma(p.ospite)}</div>`).join('')}
@@ -360,6 +362,7 @@ export const futsalHome = {
   },
   mount(root, ctx) {
     caricaE(ctx); montaIscrizione(root, ctx);
+    contaFila(root);   // i partner (101)
     const ioFs = FS.io()?.user_id;
     if (tragDi !== ioFs) { tragFs = undefined; tragDi = ioFs; }
     if (tragFs === undefined && ioFs && FS.stato().attivo) { tragFs = null; FS.traguardoInviti().then((x) => { if (x && tragDi === ioFs) { tragFs = x; ctx.render(); } }); }

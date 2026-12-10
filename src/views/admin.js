@@ -1115,11 +1115,14 @@ function rendiconto(x) {
   };
   return `<span class="sp-conti">Totale: ${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct(r.ctr)}
     <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>
-    ${posto('home', 'Home')}${['formazione', 'futsal'].map((k) => (x.cornice || S.rendicontoSponsor(x.id, k).viste ? posto(k, k === 'futsal' ? 'Futsal' : 'Formazione') : '')).join('')}`;
+    ${x.livello === 'partner'
+    // i partner (101): la fila in Home e nel futsal; poi la pagina, per tutti
+    ? `${posto('fila', 'Fila in Home')}${posto('fila_futsal', 'Fila nel futsal')}`
+    : `${posto('home', 'Home')}${['formazione', 'futsal'].map((k) => (x.cornice || S.rendicontoSponsor(x.id, k).viste ? posto(k, k === 'futsal' ? 'Futsal' : 'Formazione') : '')).join('')}`}${S.rendicontoSponsor(x.id, 'pagina').viste ? posto('pagina', 'Pagina sponsor') : ''}`;
 }
 function sponsor() {
   const elenco = S.sponsorTutti();
-  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', cornice: false, colore: '', scritta: '', simbolo: '', simboloSx: '' };
+  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', livello: 'principale', cornice: false, colore: '', scritta: '', simbolo: '', simboloSx: '' };
   const oggi = oggiISO();
   const stato = (x) => (!x.attivo ? ['spento', 'sos'] : x.dal > oggi ? ['programmato', ''] : x.al && x.al < oggi ? ['scaduto', 'sos'] : ['in corso', 'ok']);
   // A CHI APPARTIENE LO SPAZIO (021). Nell'elenco conta piu' di quello che
@@ -1127,7 +1130,7 @@ function sponsor() {
   // distinguono solo da qui.
   const elencoLeghe = cache.leghe || [];
   const nomeLega = (id) => elencoLeghe.find((l) => l.id === id)?.nome || 'una lega';
-  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
+  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.livello === 'partner' ? ' · partner: fila piccola + pagina sponsor' : x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
   return `<div class="adm-sp">
     ${elenco.length ? elenco.map((x) => { const [testo, cls] = stato(x); return `<div class="adm-u">
       <div class="riga">
@@ -1155,7 +1158,13 @@ function sponsor() {
       ${elencoLeghe.map((l) => `<option value="${esc(l.id)}"${b.lega === l.id ? ' selected' : ''}>Solo in ${esc(l.nome)}</option>`).join('')}
     </select>
     <p class="small muted" style="margin:4px 2px 0">Legato a una lega, lo vede solo chi ci gioca dentro — è quello che compra chi paga per la propria lega. «Tutta l'app» è il banner di sempre.</p>
-    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione (calcio e futsal)</label>
+    <label class="lbl" for="sp-livello">Livello</label>
+    <select class="field-input" id="sp-livello">
+      <option value="principale"${b.livello === 'partner' ? '' : ' selected'}>Principale: fascia grande in Home (e cornice, se accesa)</option>
+      <option value="partner"${b.livello === 'partner' ? ' selected' : ''}>Partner: fila piccola «Con il sostegno di» in Home e futsal</option>
+    </select>
+    <p class="small muted" style="margin:4px 2px 0">Il principale è uno alla volta (il più recente). I partner possono essere quanti si vuole: stanno tutti nella fila, che cambia ordine ogni giorno. Tutti compaiono nella pagina «I nostri sponsor» e nel menu. Per i partner il logo va quadrato.</p>
+    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione (calcio e futsal, solo principale)</label>
     <div class="sp-date">
       <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
       <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>
@@ -1432,7 +1441,7 @@ export const adminConsole = {
         const v = (id) => root.querySelector(id)?.value.trim() || '';
         const dati = { id: spBozza?.id, nome: v('#sp-nome'), claim: v('#sp-claim'), logo: v('#sp-logo'),
           link: v('#sp-link'), dal: v('#sp-dal') || oggiISO(), al: v('#sp-al'), attivo: !!root.querySelector('#sp-attivo')?.checked,
-          lega: v('#sp-lega'), cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta'), simbolo: v('#sp-simbolo'), simboloSx: v('#sp-simbolo-sx') };
+          lega: v('#sp-lega'), livello: v('#sp-livello') === 'partner' ? 'partner' : 'principale', haLivello: !!spBozza?.haLivello, cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta'), simbolo: v('#sp-simbolo'), simboloSx: v('#sp-simbolo-sx') };
         if (!dati.nome) { ctx.toast('Serve almeno il nome'); return; }
         if (dati.colore && !/^#[0-9a-f]{6}$/i.test(dati.colore)) { ctx.toast('Il colore va scritto come #111111'); return; }
         if (dati.al && dati.al < dati.dal) { ctx.toast('La fine viene prima dell\'inizio'); return; }

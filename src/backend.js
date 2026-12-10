@@ -798,6 +798,8 @@ export async function impostaInterruttore(chiave, acceso, userId) {
 
 // ---------------------------------------------------------------- sponsor
 const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.logo_url || '', link: r.link || '', dal: r.dal, al: r.al, attivo: r.attivo !== false, lega: r.lega_id || '',
+  // principale o partner (101); senza la colonna e' principale, come prima
+  livello: r.livello === 'partner' ? 'partner' : 'principale', haLivello: 'livello' in r,
   // la cornice intorno al campo della formazione (081)
   cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '', simbolo: r.simbolo_url || '', simboloSx: r.simbolo_sx_url || '' });
 /**
@@ -816,6 +818,10 @@ export async function salvaSponsor(s, userId) {
     lega_id: s.lega || null };
   // Le colonne della 081 si mandano solo se servono: finche' la migrazione non
   // e' applicata, uno sponsor senza cornice si salva come prima.
+  // Il livello (101) come la cornice: si manda se e' partner, o se la riga lo
+  // ha gia' (si sta tornando a principale). Prima della migrazione uno
+  // sponsor principale si salva come sempre.
+  if (s.livello === 'partner' || s.haLivello) riga.livello = s.livello === 'partner' ? 'partner' : 'principale';
   if (s.cornice || s.colore || s.scritta || s.simbolo || s.simboloSx) {
     Object.assign(riga, { cornice: !!s.cornice, colore: s.colore || null, scritta_url: s.scritta || null,
       simbolo_url: s.simbolo || null, simbolo_sx_url: s.simboloSx || null });

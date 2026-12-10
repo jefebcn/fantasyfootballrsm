@@ -32,6 +32,14 @@ alter table public.sponsor add constraint sponsor_livello_check
 comment on column public.sponsor.livello is
   'principale = fascia grande in Home e cornice del campo; partner = fila piccola in Home e futsal e pagina sponsor (101).';
 
+-- la tabella dei conteggi accettava solo i tre posti della 081: senza
+-- allargare il vincolo, i posti nuovi darebbero errore al contatore
+alter table public.sponsor_conteggi
+  drop constraint if exists sponsor_conteggi_posto_ok;
+alter table public.sponsor_conteggi
+  add constraint sponsor_conteggi_posto_ok
+  check (posto in ('home', 'formazione', 'futsal', 'fila', 'fila_futsal', 'pagina'));
+
 create or replace function public.conta_sponsor(p_sponsor uuid, p_tipo text, p_posto text)
 returns void
 language plpgsql security definer set search_path = public as $$

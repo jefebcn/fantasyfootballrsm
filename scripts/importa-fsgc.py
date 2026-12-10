@@ -156,7 +156,12 @@ FSGC_DIMENTICA = 24 * 3600    # «Live» ancora dopo un giorno: la FSGC non l'ha
 RICONTROLLO = 48 * 3600       # una partita finita si riscarica per due giorni dal calcio d'inizio
 
 
-def da_riscaricare(fatto, quando, ora):
+def gol_nel_tabellino(fatto):
+    """I gol scritti nel tabellino (autogol compresi): devono fare il risultato."""
+    return sum(1 for e in (fatto or {}).get('eventi', []) if e[2] in ('goal', 'own_goal'))
+
+
+def da_riscaricare(fatto, quando, ora, attesi=None):
     """
     Se un tabellino gia' in archivio va scaricato di nuovo.
 
@@ -173,6 +178,16 @@ def da_riscaricare(fatto, quando, ora):
     martedi' 15:00) e finiscono prima della chiusura della giornata.
     """
     if not (fatto or {}).get('finita'):
+        return True
+    # attesi: i gol del risultato nel calendario (casa + ospite). Se il
+    # tabellino in archivio non li ha, la FSGC ha corretto il referto dopo:
+    # il 25/11 La Fiorita-Cosmos (quarti di coppa) e' stata letta 0-0 e senza
+    # gol, poi la FSGC ha scritto lo 0-1 di Guidotti; il calendario si e'
+    # aggiornato, il tabellino no (gol e assist senza voto nella Coppa
+    # Fantatitano). Si riscarica una volta per risultato: 'attesi' nel
+    # tabellino dice con quale risultato e' stato letto, cosi' una partita
+    # data a tavolino (risultato senza gol nel referto) non si riscarica a ogni giro.
+    if attesi is not None and gol_nel_tabellino(fatto) != attesi and fatto.get('attesi') != attesi:
         return True
     if not quando:
         return False
@@ -407,7 +422,7 @@ def leggi_tabellini(giocate, prefisso, fatti, f, idx, tutti_mancanti):
         # reset non lo tocca): l'11/10 il giro delle 15:00 aveva messo da parte
         # le partite appena cominciate, e quelli dopo le saltavano — risultato
         # e tabellino del calcio d'inizio fino alla fine del turno.
-        if not da_riscaricare(fatti.get(k), p['quando'], ora):
+        if not da_riscaricare(fatti.get(k), p['quando'], ora, p['gc'] + p['go']):
             continue
         try:
             t = tabellino(p['url'], idx, (p['casa'], p['ospite']))
@@ -424,6 +439,7 @@ def leggi_tabellini(giocate, prefisso, fatti, f, idx, tutti_mancanti):
             fatti.pop(k, None)
             continue
         t['finita'] = True
+        t['attesi'] = p['gc'] + p['go']
         fatti[k] = t
         f.write_text(json.dumps(fatti, ensure_ascii=False), encoding='utf-8')
         for nome, info in t['mancanti'].items():

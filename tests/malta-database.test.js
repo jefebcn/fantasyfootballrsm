@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
 const MALTA = 'apvoylnsnrdxdjwqxjtx.supabase.co';
@@ -27,6 +28,14 @@ test('sito vero: database di Malta, niente backend finto, niente San Marino', ()
       const fuori = join(dir, f);
       assert.ok(existsSync(join('malta', f)), `${f} senza la copia con Fenek in malta/`);
       assert.ok(!readFileSync(fuori).equals(readFileSync(f)), `${f}: a Malta esce ancora TITO`);
+    }
+    // il service worker conosce i file di Malta, non quelli di San Marino: se no il telefono tiene TITO in cache (Alex, 10/12)
+    const sw = readFileSync(join(dir, 'sw.js'), 'utf8');
+    const imp = [...sw.matchAll(/"(\.\/[^"]*)":"([0-9a-f]{16})"/g)];
+    assert.ok(imp.length > 20, 'sw.js senza impronte');
+    for (const [, u, h] of imp) {
+      const buf = readFileSync(join(dir, u === './' ? 'index.html' : u.slice(2)));
+      assert.equal(createHash('sha256').update(buf).digest('hex').slice(0, 16), h, `sw.js: impronta vecchia per ${u}`);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -370,6 +370,12 @@ export async function salvaBozza(leagueId, memberId, matchday, lineup) {
 export async function adminLeghe(limite = 50) { return must(await sb.rpc('admin_leghe', { p_limite: limite })) || []; }
 // 079: le leghe del FantaFutsal, private e pubbliche, con chi le ha create
 export async function adminFutsalLeghe(limite = 200) { return must(await sb.rpc('admin_futsal_leghe', { p_limite: limite })) || []; }
+// futsal-17: i premi delle classifiche del futsal (generale, Serie, Coppa); li scrive chi amministra
+export async function futsalPremi() { return must(await sb.from('futsal_premi').select('classifica,posto,premio,offerto_da').order('classifica').order('posto')) || []; }
+export async function salvaPremioFutsal({ classifica, posto, premio, offerto_da }) {
+  must(await sb.from('futsal_premi').upsert({ classifica, posto, premio, offerto_da: offerto_da || null, aggiornato_at: new Date().toISOString() }, { onConflict: 'classifica,posto' }));
+}
+export async function togliPremioFutsal(classifica, posto) { must(await sb.from('futsal_premi').delete().eq('classifica', classifica).eq('posto', posto)); }
 /** Chi e' il proprietario dell'app (033). Senza la 033 la funzione non c'e': nessuno. */
 export async function proprietarioApp() { const { data, error } = await sb.rpc('proprietario_app'); return error ? null : data || null; }
 export async function adminImpostaRuolo(userId, ruolo, on) { return must(await sb.rpc('admin_imposta_ruolo', { p_user: userId, p_ruolo: ruolo, p_on: on })); }

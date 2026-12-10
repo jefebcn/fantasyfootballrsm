@@ -26,7 +26,7 @@ async function aPagine(richiesta) {
     if ((r.data || []).length < PAGINA) return { data, error: null };
   }
 }
-const vuoto = () => ({ caricato: false, inCorso: false, attivo: true, errore: null, iscritti: [], formazioni: new Map(), leghe: [], membri: [], aMano: new Map(), aure: new Set() });
+const vuoto = () => ({ caricato: false, inCorso: false, attivo: true, errore: null, iscritti: [], formazioni: new Map(), leghe: [], membri: [], aMano: new Map(), aure: new Set(), premi: [] });
 let st = vuoto(), per = null;
 const ascolta = new Set();
 export const stato = () => st;
@@ -44,7 +44,7 @@ export async function carica({ forza = false } = {}) {
   try {
     // a pagine da 1000 righe: oltre, Supabase taglia SENZA errore (backend.js, tutte()), e con
     // 150 iscritti le formazioni di 7 giornate sono già di più: classifiche diverse da telefono a telefono
-    const [isc, form, leghe, membri, mano, aure] = await Promise.all([
+    const [isc, form, leghe, membri, mano, aure, premi] = await Promise.all([
       aPagine(() => sb.from('futsal_iscritti').select('*').order('user_id')),
       aPagine(() => sb.from('futsal_formazioni').select('*').order('giornata').order('user_id')),
       aPagine(() => sb.from('futsal_leghe').select('*').order('id')),
@@ -52,7 +52,9 @@ export async function carica({ forza = false } = {}) {
       // i risultati a mano (futsal-12): se la tabella manca non cambia niente
       Promise.resolve(sb.from('futsal_risultati_provvisori').select('*')).catch(() => ({ data: [] })),
       // chi ha l'Aura del Titano (futsal-15): se la funzione manca, nessuno
-      Promise.resolve(sb.rpc('futsal_aure')).catch(() => ({ data: [] }))]);
+      Promise.resolve(sb.rpc('futsal_aure')).catch(() => ({ data: [] })),
+      // i premi delle classifiche (futsal-17): se la tabella manca, «Premi in arrivo a breve»
+      Promise.resolve(sb.from('futsal_premi').select('classifica,posto,premio,offerto_da')).catch(() => ({ data: [] }))]);
     const errore = [isc, form, leghe, membri].map((r) => r.error).find(Boolean);
     if (manca(errore)) st = { ...vuoto(), caricato: true, attivo: false };
     else if (errore) st = { ...st, caricato: true, errore: errore.message };
@@ -60,7 +62,8 @@ export async function carica({ forza = false } = {}) {
       st = { ...vuoto(), caricato: true, iscritti: isc.data || [], leghe: leghe.data || [], membri: membri.data || [],
         formazioni: new Map((form.data || []).map((r) => [`${r.giornata}:${r.user_id}`, r])),
         aMano: new Map((mano?.error ? [] : mano?.data || []).map((r) => [`${r.giornata}:${r.casa}:${r.ospite}`, r])),
-        aure: new Set((aure?.error ? [] : aure?.data || []).map((x) => (typeof x === 'string' ? x : x?.futsal_aure)).filter(Boolean)) };
+        aure: new Set((aure?.error ? [] : aure?.data || []).map((x) => (typeof x === 'string' ? x : x?.futsal_aure)).filter(Boolean)),
+        premi: premi?.error ? [] : premi?.data || [] };
     }
   } catch (e) { st = { ...st, caricato: true, errore: e.message }; }
   st.inCorso = false;

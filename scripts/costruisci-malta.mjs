@@ -24,6 +24,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tabelle, traduci } from './malta-testi.mjs';
+import { rifaiImpronte } from './impronte-sw.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ARGOMENTI = process.argv.slice(2);
@@ -272,4 +273,6 @@ await scrivi('manifest.webmanifest', JSON.stringify(manifest, null, 2));
 await scrivi('robots.txt', 'User-agent: *\nDisallow: /\n');
 for (const via of ['sitemap.xml', '.well-known']) await rm(join(USCITA, via), { recursive: true, force: true });
 
+// per ultimo: le impronte del service worker sui file di qui, non su quelli di San Marino (scripts/impronte-sw.mjs)
+rifaiImpronte(USCITA);
 console.log(`malta (${FINTO ? 'backend finto' : 'database ' + MALTA_DB.url}): ${lista.length} giocatori (${['P', 'D', 'C', 'A'].map((r) => `${r} ${lista.filter((p) => p.ruolo === r).length}`).join(', ')}), ${calendario.length} partite, ${referti.length} referti, ${giornate} giornate -> ${USCITA}`);

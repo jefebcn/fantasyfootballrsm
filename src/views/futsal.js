@@ -1287,13 +1287,17 @@ const nonAttivo = () => `<main class="a-body fs">${empty('Il server del FantaFut
 let classTot = true, classG = null, classQ = '';
 /**
  * I premi di ogni classifica (Alex, 01/12): quelli scritti nella lega
- * pubblica, altrimenti «Premi in arrivo a breve».
+ * pubblica, altrimenti «Premi in arrivo a breve». Per la generale, le Serie e
+ * la Coppa li scrive chi amministra dalla console (futsal-17, Alex 10/12),
+ * con chi li offre.
  */
 function sezPremi(premi = []) {
   const lista = (premi || []).filter((x) => x && String(x.premio || '').trim()).sort((a, b) => Number(a.posto) - Number(b.posto));
   return `<div class="a-card fs-premi"><div class="fs-premi-top">${icon('cup', 'ic sm')}<b>Premi</b></div>
-    ${lista.length ? lista.map((x) => `<p><b>${Number(x.posto) || 1}º posto</b><span>${esc(x.premio)}</span></p>`).join('') : '<p class="fs-premi-presto">Premi in arrivo a breve</p>'}</div>`;
+    ${lista.length ? lista.map((x) => `<p><b>${Number(x.posto) || 1}º posto</b><span>${esc(x.premio)}${String(x.offerto_da || '').trim() ? `<small>offerto da ${esc(x.offerto_da.trim())}</small>` : ''}</span></p>`).join('') : '<p class="fs-premi-presto">Premi in arrivo a breve</p>'}</div>`;
 }
+/** I premi di una classifica del futsal: 'generale', l'id di una Serie o 'coppa'. */
+const premiDi = (classifica) => (FS.stato().premi || []).filter((x) => x.classifica === classifica);
 
 export const futsalClassifica = {
   title: 'Classifiche futsal', appbar: 'futsal', sub: (ctx) => { const v = ctx.params.vista || 'generale'; return SERIE.find((x) => x.id === v)?.nome || (v.startsWith('tifosi-') ? `Tifosi ${nomeSq(v.slice(7))}` : 'Classifica generale'); },
@@ -1315,7 +1319,7 @@ export const futsalClassifica = {
     return `<main class="a-body fs">
       <div class="chips">${viste.map(([k, l]) => `<a class="chip${k === vista ? ' on' : ''}" href="#/futsal/classifica/${k}">${l}</a>`).join('')}</div>
       <div class="a-card fs-posto"><span><small>Posizione</small><b>${mia ? `${mia.posto}/${righe.length}` : `–/${righe.length}`}</b></span><span><small>${classTot ? 'Punti totali' : `Punti ${classG}ª`}</small><b>${mia ? fmt(mia.totale) : '–'}</b></span></div>
-      ${sezPremi()}
+      ${vista.startsWith('tifosi-') ? '' : sezPremi(premiDi(serie ? serie.id : 'generale'))}
       ${serie && !blocco.length ? `<p class="small muted fs-nota">La ${serie.nome} si gioca dalla ${serie.da}ª alla ${serie.a}ª giornata: la classifica parte con la ${serie.da}ª.</p>` : ''}
       <div class="seg seg-cls"><button data-tot="1" class="${classTot ? 'on' : ''}">Totale</button><button data-tot="0" class="${classTot ? '' : 'on'}">Giornata</button></div>
       ${classTot ? '' : `<select id="fs-cg" class="select">${blocco.map((g) => `<option value="${g}" ${g === classG ? 'selected' : ''}>${g}ª giornata</option>`).join('')}</select>`}
@@ -1437,7 +1441,7 @@ export const futsalCoppa = {
     const descr = { completo: 'preliminari in due gironi, poi 8 gironi da quattro e gli ottavi', medio: 'preliminari in due gironi, poi 4 gironi da quattro e i quarti', ridotto: 'gironi da quattro (o cinque), poi il tabellone' };
     if (prima) {
       return `<main class="a-body fs">
-        ${sezPremi()}
+        ${sezPremi(premiDi('coppa'))}
         <div class="a-card fs-hero"><span class="chip">Coppa FantaFutsal · si parte con la ${COPPA.preliminari[0]}ª</span>
           <h3>${formato ? `Con ${ammessi.length} iscritti: ${descr[formato.nome]}` : `Servono almeno 8 iscritti: ora sono ${ammessi.length}`}</h3>
           <p class="small muted">Il sorteggio si fa alla chiusura della ${COPPA.preliminari[0]}ª giornata${inizio ? ` (${quando(inizio)})` : ''}: partecipa chi è iscritto in quel momento. Nessuna squadra in più: conta quella della giornata. Finale alla ${COPPA.finale}ª.</p></div>
@@ -1465,7 +1469,7 @@ export const futsalCoppa = {
     const prelim = c.preliminari ? `${sec('Preliminari', `${COPPA.preliminari.join('–')}ª`)}<p class="small muted fs-nota">Due gironi, 4 sfide ciascuno: passano i primi ${c.formato.passanoPerGirone}; ${SPAREGGI}.</p>${mioPrima(c.preliminari).map((g) => `${sec(`Girone ${g.nome}${g.classifica.some((r) => r.id === me) ? ' · il tuo' : ''}`, `${g.classifica.length} squadre`)}${tabellaGirone(g, { passano: c.formato.passanoPerGirone, limite: c.formato.passanoPerGirone, chiave: g.nome })}`).join('')}` : '';
     // a coppa finita in cima il campione; durante, prima la fase in corso
     return `<main class="a-body fs">
-      ${campione}${miaCoppa(c, ammessi)}${sezPremi()}
+      ${campione}${miaCoppa(c, ammessi)}${sezPremi(premiDi('coppa'))}
       ${tabellone}${gironi}${prelim}
     </main>`;
   },

@@ -727,7 +727,7 @@ export function createClient(_url, _key, opts) {
             ore: Array(24).fill(0),
           }, error: null };
         }
-        if (name === 'admin_duello_conteggi') {
+        if (name === 'admin_duello_giorni') {
           if (!amministro()) throw new Error('solo admin');
           const primo = new Map(), per = new Map();
           for (const r of T('duello_partite')) if (!primo.has(r.user_id) || r.giorno < primo.get(r.user_id)) primo.set(r.user_id, r.giorno);

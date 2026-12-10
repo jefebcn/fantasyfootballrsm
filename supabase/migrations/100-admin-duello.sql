@@ -13,8 +13,8 @@
 --    salvato o cambiato la formazione della Coppa Fantatitano). In più:
 --    nel percorso «Ha giocato a Duello»; i blocchi 'duello' (persone in
 --    tutto, ultimi 7 giorni, oggi) e 'coppa' (formazioni per turno).
--- 2. admin_duello_conteggi(): oltre a giocatori, media e record del giorno,
---    quanti hanno riprovato (secondo o terzo tentativo, 094) e quanti
+-- 2. admin_duello_giorni(): come admin_duello_conteggi (093, che resta) e in
+--    più quanti hanno riprovato (secondo o terzo tentativo, 094) e quanti
 --    giocavano per la prima volta.
 -- =====================================================================
 
@@ -118,9 +118,9 @@ begin
   return ris;
 end $function$;
 
--- cambia il tipo restituito: si toglie e si rifà
-drop function if exists public.admin_duello_conteggi(integer);
-create function public.admin_duello_conteggi(p_giorni integer default 14)
+-- funzione nuova accanto a admin_duello_conteggi (093/094), che resta com'è:
+-- cambiarle le colonne romperebbe la 093 rieseguita (le prove la rilanciano)
+create or replace function public.admin_duello_giorni(p_giorni integer default 14)
 returns table(giorno date, giocatori integer, media_fila numeric, migliore integer, riprovano integer, nuovi integer)
 language plpgsql stable security definer set search_path to 'public' as $function$
 begin
@@ -142,5 +142,5 @@ begin
      group by g.giorno
      order by g.giorno desc;
 end $function$;
-revoke all on function public.admin_duello_conteggi(int) from public, anon;
-grant execute on function public.admin_duello_conteggi(int) to authenticated;
+revoke all on function public.admin_duello_giorni(int) from public, anon;
+grant execute on function public.admin_duello_giorni(int) to authenticated;

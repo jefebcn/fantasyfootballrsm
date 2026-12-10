@@ -635,7 +635,7 @@ function consegne(r) {
  * «Chi è?». Alex, 10/12: «adesso c'è duello, quindi le statistiche su chi
  * gioca quello». Per giorno: persone, media e record di risposte di fila (il
  * tentativo migliore), chi ha riprovato e chi giocava per la prima volta.
- * riprovano e nuovi arrivano con la 100: prima si vede «—».
+ * riprovano e nuovi arrivano con la 100 (admin_duello_giorni): prima si vede «—».
  */
 function duello(righe) {
   const titolo = (dx) => `<div class="a-sec"><b>Duello</b><span>${dx}</span></div>`;

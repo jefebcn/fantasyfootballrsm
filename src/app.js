@@ -14,6 +14,7 @@ import { logoFs, caricaFs } from './futsal-grafica.js';
 import * as FS from './futsal-server.js';
 import { formazioneInSospeso } from './views/formazione.js';
 import { iconeLancio } from './lancio-futsal.js';
+import { menuSponsor } from './sponsor-partner.js';
 
 const root = document.getElementById('app');
 const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
@@ -37,6 +38,8 @@ const ROUTES = [
   // Le 4 sfide di Natale (085): la pagina dell'evento, coi colori del futsal
   ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi],
   ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['duello', views.duello], ['shop', views.shop],
+  // I nostri sponsor (101): principale e partner
+  ['sponsor', views.sponsorPagina],
   // La Coppa Fantatitano (src/views/coppa.js): sulle sole partite della Coppa Titano vera
   ['coppa', views.coppa],
   // I pronostici della giornata (071): anche senza lega
@@ -278,6 +281,7 @@ function drawer() {
     ${voce('#/futsal/giornata', 'calendario', 'Calendario e voti')}${voce('#/futsal/statistiche', 'statistiche', 'Statistiche', 'giocatori, porte e squadre')}
     <div class="d-sec"><span class="chip">Altro</span></div>
     ${voce('#/', 'calcio', 'Torna al calcio', 'Fantatitano')}${voce('#/impostazioni', 'impostazioni', 'Impostazioni', 'account e privacy')}
+    ${menuSponsor({ soloApp: true })}
     <button class="d-esci-fondo" data-logout>${maskFs('esci')}Esci dall'account</button>
     <div class="d-foot">Versione ${VERSIONE}<br>FANTATITANO™ Futsal · marchio depositato</div>
   </div></div>`;
@@ -318,6 +322,7 @@ function drawer() {
     ${item('#/admin/console', { l: 'strumenti' }, t('Console'), t('persone, leghe e numeri'))}` : ''}
     ${S.isJudge() ? `<div class="d-sec admin"><span class="chip">${t('Giudice Dati')}</span></div>
     ${item('#/admin', { m: 'voti' }, t('Inserisci eventi'), t('G{n}', { n: ph.matchday }))}${item('#/admin/contestazioni', 'flag', t('Contestazioni'), t('{n} aperte', { n: S.contestazioni().filter((c) => c.status === 'open').length }))}${item('#/admin/congela', 'calc', t('Calcola giornata'), t('la chiude per sempre'))}${item('#/admin/registro', 'archive', t('Registro modifiche'))}` : ''}
+    ${menuSponsor()}
     <button class="d-esci-fondo" data-logout>${icon('exit', 'ic sm')}${t('Esci dall\'account')}</button>
     <div class="d-foot">${t('Versione {v}', { v: VERSIONE })}<br>FANTATITANO™ · ${t('marchio depositato')}</div>
   </div></div>`;
@@ -331,7 +336,7 @@ const STATE_ROUTE = { unconfigured: 'setup', offline: 'offline', anonymous: 'log
 // A chi e' sospeso restano le impostazioni e le pagine che ci stanno dentro:
 // da li' si scaricano i propri dati e si cancella l'account, che sono diritti
 // e non si sospendono insieme al resto.
-const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
+const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'sponsor', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
   sospeso: ['impostazioni', 'impostazioni/avanzate', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account'] };
 // Le pagine legali si leggono SEMPRE: senza account, senza collegamento,
 // anche prima di configurare il server. Un'informativa raggiungibile solo a

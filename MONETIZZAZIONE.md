@@ -280,6 +280,16 @@ In ordine, e sono tutte cose piccole:
    della squadra (solo sponsor di tutta l'app). **Viste e tocchi per posto**:
    Home, Formazione e Futsal si contano a parte (colonna `posto` dei conteggi), e la console li mostra
    sotto il totale: è il numero che dice quale spazio rende.
+7. **Sponsor partner** (migrazione 101, 10/12/2026, per il secondo sponsor,
+   Il Matterello). Due livelli: il **principale** (uno alla volta) ha la
+   fascia grande e la cornice; i **partner** (quanti si vuole, pagano meno)
+   stanno in una fila piccola «Con il sostegno di» sotto la fascia, in Home e
+   nella Home del futsal, con l'ordine che gira ogni giorno. Tutti sono nella
+   pagina «I nostri sponsor» (`#/sponsor`) e in fondo al menu. Console →
+   Sponsor → Livello; per i partner il logo va quadrato (va in un tondo).
+   Posti nuovi dei conteggi: `fila`, `fila_futsal`, `pagina`. È la regola del
+   §3a messa in codice: a chi paga meno si vende meno spazio, non lo stesso
+   spazio a meno.
 
 ## 6. Le cose legali da sistemare prima del primo euro
 

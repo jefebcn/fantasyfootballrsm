@@ -131,6 +131,17 @@ export const HOME = {
   '{lega} · {squadre} · senza codice': '{lega} · {squadre} · sin código',
   'Non ci sono riuscito': 'No pude hacerlo',
   Sponsor: 'Patrocinador',
+  // i partner e la pagina sponsor (101, src/sponsor-partner.js, src/views/sponsor.js)
+  'Con il sostegno di': 'Con el apoyo de',
+  tutti: 'todos',
+  'Fantatitano è sostenuto da': 'Fantatitano cuenta con el apoyo de',
+  'I nostri sponsor': 'Nuestros patrocinadores',
+  'Fantatitano è gratis per tutti anche grazie a loro.': 'Fantatitano es gratis para todos también gracias a ellos.',
+  'Sponsor principale': 'Patrocinador principal',
+  Partner: 'Socios',
+  'Visita il sito': 'Visita la web',
+  'Per ora nessuno sponsor.': 'Por ahora ningún patrocinador.',
+  'Vuoi sostenere Fantatitano? Scrivici a support@fantatitano.site': '¿Quieres apoyar a Fantatitano? Escríbenos a support@fantatitano.site',
 
   // calciatori, installazione
   'Giochi nel campionato del Titano?': '¿Juegas en el campeonato del Titano?',

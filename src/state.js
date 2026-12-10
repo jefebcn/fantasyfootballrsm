@@ -1521,7 +1521,7 @@ export const sponsorTutti = () => sponsor.slice();
 export const segnalaErrore = (r) => (authKind() === 'supabase' ? remote.segnalaErrore(r) : Promise.resolve(false));
 export const caricaErrori = (giorni) => remote.caricaErrori(giorni);
 export const salvaPartitaGioco = (giorno, tentativi, vinto) => (authKind() === 'supabase' ? remote.salvaPartitaGioco(giorno, tentativi, vinto).catch(() => false) : Promise.resolve(false));
-export const adminGiocoConteggi = (giorni) => remote.adminGiocoConteggi(giorni);
+export const adminDuelloConteggi = (giorni) => remote.adminDuelloConteggi(giorni);
 // Duello (093): sul server solo con un account vero; senza, si gioca sul telefono
 export const salvaDuello = (giorno, scelte, fila, chiusa, tentativo = 1) => (authKind() === 'supabase' ? remote.salvaDuello(giorno, scelte, fila, chiusa, tentativo).catch(() => false) : Promise.resolve(false));
 export const mioDuello = (giorno) => (authKind() === 'supabase' ? remote.mioDuello(giorno).catch(() => null) : Promise.resolve(null));

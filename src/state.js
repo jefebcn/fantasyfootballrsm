@@ -630,6 +630,9 @@ export const adminDaConfermare = () => remote.adminDaConfermare();
 export const adminConfermaEmail = (id) => remote.adminConfermaEmail(id);
 export const adminLeghe = (limite) => remote.adminLeghe(limite);
 export const adminFutsalLeghe = (limite) => remote.adminFutsalLeghe(limite);
+export const futsalPremi = () => remote.futsalPremi();
+export const salvaPremioFutsal = (p) => remote.salvaPremioFutsal(p);
+export const togliPremioFutsal = (classifica, posto) => remote.togliPremioFutsal(classifica, posto);
 // --- moderazione (015)
 export const adminSquadre = (cerca, limite) => remote.adminSquadre(cerca, limite);
 export const adminFormazioni = (n) => remote.adminFormazioni(n);

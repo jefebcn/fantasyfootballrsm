@@ -96,6 +96,17 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   await p.evaluate(() => { location.hash = '#/'; }); await w(900);
   et((await p.textContent('.du-home')).includes('3 di fila') && await p.locator('.du-home.fatto').count() === 1, 'in Home: 3 di fila, giocato');
+
+  // in admin si conta (100): chi gioca, chi e' nuovo, di fila e record; niente piu' «Chi è?» e pronostici
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('fcs:mock')); s.tables.profiles.find((x) => x.id === s.userId).is_admin = true; localStorage.setItem('fcs:mock', JSON.stringify(s)); });
+  await p.reload({ waitUntil: 'load' }); await w(1200);
+  await p.evaluate(() => { location.hash = '#/admin/console'; }); await w(1800);
+  const tab = (await p.locator('.adm-duello').innerText().catch(() => '')).replace(/\s+/g, ' ');
+  et(/Giocano/i.test(tab) && /Max/i.test(tab) && /\b1 1 0 3,0 3\b/.test(tab), `in admin la tabella del Duello: ${tab.slice(0, 160)}`);
+  const pannello = await p.textContent('body').catch(() => '');
+  et(!/Chi è\?/.test(pannello) && !/Pronost/.test(pannello), 'in admin niente «Chi è?» né pronostici');
+  await p.locator('.adm-duello').scrollIntoViewIfNeeded().catch(() => {}); await w(200);
+  await p.screenshot({ path: `${USCITA}/duello-5-admin.png` });
   et(errori.length === 0, `nessun errore JS ${errori.join(' | ')}`);
 
   for (const t of ok) console.log('  ok ', t);

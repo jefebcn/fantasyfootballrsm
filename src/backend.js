@@ -902,9 +902,13 @@ export async function adminTraguardoInviti() {
   const { data, error } = await sb.rpc('traguardo_inviti_elenco');
   return error ? null : data || [];
 }
-/** Quanti giocano a «Chi è?», giorno per giorno (048). null se la 048 non c'e'. */
-export async function adminGiocoConteggi(giorni = 14) {
-  const { data, error } = await sb.rpc('admin_gioco_conteggi', { p_giorni: giorni });
+/**
+ * Quanti giocano a Duello, giorno per giorno. Con la 100 anche nuovi e chi
+ * riprova (admin_duello_giorni); senza, i conti della 093. null se mancano tutte e due.
+ */
+export async function adminDuelloConteggi(giorni = 14) {
+  let { data, error } = await sb.rpc('admin_duello_giorni', { p_giorni: giorni });
+  if (error) ({ data, error } = await sb.rpc('admin_duello_conteggi', { p_giorni: giorni }));
   if (error) return null;
   return data || [];
 }

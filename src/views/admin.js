@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { ORIGINI } from '../origine.js';
 import { PERSONAGGI_ATTIVI } from '../config.js';
+import { TURNI as TURNI_COPPA } from '../coppa-fanta.js';
 import { suggerisciEmail } from '../email-refusi.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
@@ -411,13 +412,13 @@ function accessi(r) {
  * soprattutto da domani che ci sarà anche il futsal», «quello mio dove ho
  * accesso solo io». Una scheda che vede solo il proprietario (anche il server
  * risponde solo a lui). Solo conteggi, mai nomi: le sezioni aperte sono un
- * totale per giorno senza chi, il resto si conta da formazioni, pronostici,
- * offerte e messaggi che il gioco ha già.
+ * totale per giorno senza chi, il resto si conta da formazioni, Duello,
+ * Coppa, offerte e messaggi che il gioco ha già (100: via pronostici e «Chi è?»).
  */
 const SEZIONI = {
   home: 'Home', rosa: 'Rosa', 'rosa/formazione': 'Formazione', formazione: 'Formazione di un altro', formazioni: 'Tutte le formazioni',
   calendario: 'Calendario', classifica: 'Classifica', voti: 'Voti', live: 'Partita in diretta', listone: 'Listone', giocatore: 'Scheda giocatore',
-  confronto: 'Confronto', mercato: 'Mercato', asta: 'Asta', scambi: 'Scambi', pronostici: 'Pronostici', gioco: 'Chi è?', settimana: 'Squadra della settimana',
+  confronto: 'Confronto', mercato: 'Mercato', asta: 'Asta', scambi: 'Scambi', duello: 'Duello', settimana: 'Squadra della settimana',
   coppa: 'Coppa', leghe: 'Leghe', lega: 'La mia lega', gestione: 'Gestione lega', squadra: 'La mia squadra', negozio: 'Negozio', shop: 'Shop',
   video: 'Video', regolamento: 'Regolamento', regole: 'Regole', scheda: 'Perché Fantatitano', impostazioni: 'Impostazioni', guida: 'Guida', benvenuto: 'Benvenuto',
   futsal: 'Futsal · home', 'futsal/squadra': 'Futsal · squadra', 'futsal/formazione': 'Futsal · formazione', 'futsal/giornata': 'Futsal · giornata',
@@ -425,17 +426,19 @@ const SEZIONI = {
   'futsal/benvenuto': 'Futsal · benvenuto', 'futsal/classifica': 'Futsal · classifica', 'futsal/coppa': 'Futsal · coppa', 'futsal/leghe': 'Futsal · leghe', 'futsal/lega': 'Futsal · lega',
 };
 const COSE = [
-  ['aperture', 'Aprono'], ['iscritti', 'Nuovi'], ['formazioni', 'Formaz.'], ['pronostici', 'Pronost.'], ['chi_e', 'Chi è?'],
+  ['aperture', 'Aprono'], ['iscritti', 'Nuovi'], ['formazioni', 'Formaz.'], ['duello', 'Duello'], ['coppa', 'Coppa'],
   ['mercato', 'Mercato'], ['bacheca', 'Bacheca'], ['futsal_iscritti', 'Futsal nuovi'], ['futsal_formazioni', 'Futsal formaz.'],
 ];
 function attivita(r) {
   if (r === undefined) return '<p class="small muted">Carico…</p>';
   if (r === null) return `<div class="a-sec"><b>Cosa fanno le persone</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>076</b>.</p>`;
   const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
-  const fs = r.futsal || {}, pe = r.percorso || {};
+  const fs = r.futsal || {}, pe = r.percorso || {}, du = r.duello, cp = r.coppa;
   const kpi = [
     ['Aprono l\'app', r.aperto_7, 'persone, ultimi 7 giorni'],
     ['Ci fanno qualcosa', r.fatto_7, `${pc(r.fatto_7, r.aperto_7)} di chi apre · 7 giorni`],
+    ...(du ? [['Duello', du.sette ?? 0, `persone, 7 giorni · ${du.oggi || 0} oggi · ${du.persone || 0} in tutto`]] : []),
+    ...(cp ? [((t) => ['Coppa Fantatitano', t ? t.formazioni : 0, t ? `formazioni · ${TURNI_COPPA.find((x) => x.n === t.turno)?.fanta || `turno ${t.turno}`}` : 'nessuna formazione'])((cp.turni || []).slice(-1)[0])] : []),
     ['Futsal iscritti', fs.iscritti ?? 0, `${fs.oggi || 0} oggi`],
     ['Futsal in una lega', fs.in_lega ?? 0, `${plurale(fs.leghe || 0, 'lega', 'leghe')}, ${fs.leghe_private || 0} private`],
   ];
@@ -446,6 +449,7 @@ function attivita(r) {
   const maxSez = Math.max(1, ...sez.map((x) => x.sette));
   const passi = [
     ['Iscritti', pe.iscritti], ['In una lega', pe.in_lega], ['Con la rosa', pe.rosa], ['Con una formazione', pe.formazione], ['Notifiche accese', pe.notifiche],
+    ...(pe.duello !== undefined ? [['Hanno giocato a Duello', pe.duello]] : []),
     ['Iscritti al futsal', pe.futsal], ['Formazione futsal', pe.futsal_formazione],
   ];
   const ore = r.ore || [];
@@ -460,7 +464,7 @@ function attivita(r) {
       <thead><tr><th>Giorno</th>${COSE.map(([, e]) => `<th>${e}</th>`).join('')}</tr></thead>
       <tbody>${giorni.map((g) => `<tr><td>${esc(dateIt(`${g.giorno}T12:00:00`))}</td>${COSE.map(([k]) => cella(g, k)).join('')}</tr>`).join('')}</tbody>
     </table></div>
-    <p class="small muted" style="margin:-4px 2px 0">Formazioni e pronostici contano chi li ha salvati o cambiati quel giorno; mercato = offerte e scambi proposti; bacheca = messaggi nelle leghe.</p>
+    <p class="small muted" style="margin:-4px 2px 0">Formazioni e Coppa contano chi le ha salvate o cambiate quel giorno; Duello = chi ha giocato; mercato = offerte e scambi proposti; bacheca = messaggi nelle leghe.</p>
 
     <div class="a-sec"><b>Sezioni più aperte</b><span>${r.sezioni_dal ? `ultimi 7 giorni · si conta dal ${dateIt(`${r.sezioni_dal}T12:00:00`)}` : 'si comincia a contare da adesso'}</span></div>
     ${sez.length ? `<div class="a-card adm-barre">${sez.slice(0, 25).map((x) => `<div class="riga"><span class="nm">${esc(SEZIONI[x.sezione] || x.sezione)}</span>
@@ -474,6 +478,11 @@ function attivita(r) {
 
     ${provenienza(r.provenienza)}
     ${arrivi(r.arrivi)}
+
+    ${cp ? `<div class="a-sec"><b>Coppa Fantatitano</b><span>formazioni per turno</span></div>
+    ${(cp.turni || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Turno</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
+      <tbody>${cp.turni.map((t) => `<tr><td>${esc(TURNI_COPPA.find((x) => x.n === t.turno)?.fanta || `Turno ${t.turno}`)}</td><td><b>${t.formazioni}</b></td><td>${pc(t.formazioni, pe.iscritti)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna formazione di Coppa.</p>'}` : ''}
 
     <div class="a-sec"><b>Futsal</b><span>formazioni per giornata</span></div>
     ${(fs.giornate || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Giornata</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
@@ -622,23 +631,28 @@ function consegne(r) {
  * undefined = non ancora chiesti; null = la 022 non c'e' ancora nel database.
  */
 /**
- * «Chi è?» (048): quanti hanno giocato, giorno per giorno. Alex, 27/10: «in
- * admin voglio tabella con scritto in quanti ci giocano».
+ * Duello (093/094/100), il gioco del giorno che dal 06/12 ha preso il posto di
+ * «Chi è?». Alex, 10/12: «adesso c'è duello, quindi le statistiche su chi
+ * gioca quello». Per giorno: persone, media e record di risposte di fila (il
+ * tentativo migliore), chi ha riprovato e chi giocava per la prima volta.
+ * riprovano e nuovi arrivano con la 100 (admin_duello_giorni): prima si vede «—».
  */
-function gioco(righe) {
-  const titolo = (dx) => `<div class="a-sec"><b>Chi è?</b><span>${dx}</span></div>`;
+function duello(righe) {
+  const titolo = (dx) => `<div class="a-sec"><b>Duello</b><span>${dx}</span></div>`;
   if (righe === undefined) return '';
-  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>048</b>.</p>`;
+  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>093</b>.</p>`;
   if (!righe.length) return `${titolo('ultimi 14 giorni')}<p class="small muted" style="margin:0 2px">Ancora nessuno: le partite compaiono qui appena qualcuno gioca.</p>`;
   const sette = righe.slice(0, 7);
   const media = Math.round(sette.reduce((a, r) => a + r.giocatori, 0) / sette.length);
+  const n = (v) => (v == null ? '—' : v);
   return `${titolo(`${plurale(media, 'persona', 'persone')} al giorno, in media`)}
-    <div class="a-card adm-gioco"><table>
-      <thead><tr><th>Giorno</th><th>Giocano</th><th>Indovinano</th><th>Tentativi</th></tr></thead>
+    <div class="a-card adm-gioco adm-duello"><table>
+      <thead><tr><th>Giorno</th><th>Giocano</th><th>Nuovi</th><th>Riprov.</th><th>Media</th><th>Max</th></tr></thead>
       <tbody>${righe.map((r) => `<tr><td>${esc(dateIt(`${r.giorno}T12:00:00`))}</td><td><b>${r.giocatori}</b></td>
-        <td>${r.vinti} <small>(${r.giocatori ? Math.round((r.vinti / r.giocatori) * 100) : 0}%)</small></td>
-        <td>${r.media_tentativi == null ? '—' : fmt(Number(r.media_tentativi))}</td></tr>`).join('')}</tbody>
-    </table></div>`;
+        <td>${n(r.nuovi)}</td><td>${n(r.riprovano)}</td>
+        <td>${r.media_fila == null ? '—' : fmt(Number(r.media_fila))}</td><td>${n(r.migliore)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:-4px 2px 0">Media e Max = risposte giuste di fila, contando il tentativo migliore di ognuno; Riprov. = hanno usato il 2° o 3° tentativo.</p>`;
 }
 
 /**
@@ -1262,7 +1276,7 @@ export const adminConsole = {
         <section class="d-kpi">${numeri(cache.numeri)}</section>
         <section class="d-acc">${accessi(cache.accessi)}</section>
         <section class="d-con">${consegne(cache.numeri)}</section>
-        <section class="d-gio">${gioco(cache.gioco)}${inviti(cache.inviti)}${invitiFutsal(cache.invitiFs)}</section>
+        <section class="d-gio">${duello(cache.duello)}${inviti(cache.inviti)}${invitiFutsal(cache.invitiFs)}</section>
         <section class="d-err">${errori(cache.errori)}</section>
         <section class="d-isc">${andamento(cache.persone)}</section>
       </div>`;
@@ -1294,7 +1308,7 @@ export const adminConsole = {
         if (aTab === 'numeri' && !cache.numeri) { cache.numeri = await S.adminRiepilogo(); ctx.render(); }
         if (aTab === 'numeri' && cache.adesioni === undefined && S.isOwner()) { await ricaricaConsensi(); ctx.render(); }
         if (aTab === 'numeri' && cache.errori === undefined) { cache.errori = await S.caricaErrori(7); ctx.render(); }
-        if (aTab === 'numeri' && cache.gioco === undefined) { cache.gioco = await S.adminGiocoConteggi(14); ctx.render(); }
+        if (aTab === 'numeri' && cache.duello === undefined) { cache.duello = await S.adminDuelloConteggi(14); ctx.render(); }
         if (aTab === 'numeri' && cache.inviti === undefined) { cache.inviti = await S.adminTraguardoInviti(); ctx.render(); }
         if (aTab === 'numeri' && cache.invitiFs === undefined) { cache.invitiFs = await S.adminFutsalTraguardo(); ctx.render(); }
         if (aTab === 'numeri' && cache.accessi === undefined) { cache.accessi = await S.adminAccessi(14); ctx.render(); }

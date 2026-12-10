@@ -1063,6 +1063,42 @@ function leghe(list) {
  * sono poche: quante sono, quante private, chi le ha create.
  */
 const plur = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`;
+
+/**
+ * I PREMI DELLE CLASSIFICHE DEL FUTSAL (futsal-17, Alex 10/12: «non riesco a
+ * modificarli»). Il riquadro «Premi» della generale, delle Serie e della Coppa
+ * si riempie da qui; finché una classifica non ne ha, nell'app resta «Premi in
+ * arrivo a breve». Stesso posto della stessa classifica = si sostituisce.
+ */
+const CLASSIFICHE_FS = [['generale', 'Classifica generale'], ['guaita', 'Serie Guaita'], ['cesta', 'Serie Cesta'], ['montale', 'Serie Montale'], ['coppa', 'Coppa FantaFutsal']];
+let pfBozza = null;
+function premiFutsal(list) {
+  const testa = `<div class="a-sec"><b>Premi futsal</b><span>${Array.isArray(list) ? plur(list.length, 'premio', 'premi') : ''}</span></div>`;
+  if (list === undefined) return `${testa}<p class="small muted">Sto guardando…</p>`;
+  if (list === 'assente') return `${testa}<p class="small muted">Manca la tabella sul database (futsal-17): i premi si scrivono appena è applicata.</p>`;
+  if (!Array.isArray(list)) return `${testa}<p class="small muted">I premi non si leggono, per ora: riprova più tardi.</p>`;
+  const b = pfBozza || {};
+  const righe = CLASSIFICHE_FS.map(([k, nome]) => {
+    const sue = list.filter((x) => x.classifica === k).sort((x, y) => x.posto - y.posto);
+    return `<div class="adm-u"><div class="riga"><span class="nm"><b>${nome}</b><span>${sue.length ? plur(sue.length, 'premio', 'premi') : 'nell\'app: «Premi in arrivo a breve»'}</span></span></div>
+      ${sue.map((x) => `<div class="dati"><span><b>${x.posto}º posto</b> · ${esc(x.premio)}${x.offerto_da ? ` · offerto da ${esc(x.offerto_da)}` : ''}</span></div>
+        <div class="azioni"><button class="chip" data-pf-mod="${k}|${x.posto}">Modifica</button><button class="chip" data-pf-del="${k}|${x.posto}">Togli</button></div>`).join('')}</div>`;
+  }).join('');
+  return `${testa}<div class="vlist adm-pf">${righe}</div>
+    <div class="a-card adm-pf-form"><b>${pfBozza ? 'Modifica il premio' : 'Aggiungi un premio'}</b>
+      <label class="lbl" for="pf-cl">Classifica</label>
+      <select class="select" id="pf-cl">${CLASSIFICHE_FS.map(([k, nome]) => `<option value="${k}"${b.classifica === k ? ' selected' : ''}>${nome}</option>`).join('')}</select>
+      <label class="lbl" for="pf-posto">Posto</label>
+      <input class="field-input" id="pf-posto" type="number" min="1" max="10" inputmode="numeric" value="${esc(String(b.posto || 1))}">
+      <label class="lbl" for="pf-premio">Premio</label>
+      <input class="field-input" id="pf-premio" maxlength="120" placeholder="es. una cena per due" value="${esc(b.premio || '')}" autocomplete="off">
+      <label class="lbl" for="pf-da">Offerto da <span class="muted">(facoltativo)</span></label>
+      <input class="field-input" id="pf-da" maxlength="80" placeholder="es. il nome del locale" value="${esc(b.offerto_da || '')}" autocomplete="off">
+      <div class="azioni"><button class="a-btn" id="pf-salva">Salva</button>${pfBozza ? '<button class="a-btn sec" id="pf-annulla">Annulla</button>' : ''}</div>
+    </div>
+    <p class="small muted">Lo stesso posto della stessa classifica si sostituisce. Il premio compare nell'app alla prossima apertura del futsal; i premi sono una promessa fra persone: l'app li mostra, non li consegna.</p>`;
+}
+
 function legheFutsal(list) {
   const testa = `<div class="a-sec"><b>FantaFutsal</b><span>${Array.isArray(list) ? plur(list.length, 'lega', 'leghe') : ''}</span></div>`;
   if (list == null) return `${testa}<p class="small muted">Sto guardando…</p>`;
@@ -1300,7 +1336,7 @@ export const adminConsole = {
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
     else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
-    else corpo = `${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
+    else corpo = `${premiFutsal(cache.premiFs)}${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
       ${corpo}
@@ -1338,6 +1374,11 @@ export const adminConsole = {
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
+        if (aTab === 'leghe' && cache.premiFs === undefined) {
+          cache.premiFs = null;
+          try { cache.premiFs = await S.futsalPremi(); } catch (e) { cache.premiFs = /futsal_premi|does not exist|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
+          ctx.render();
+        }
         if (aTab === 'leghe' && cache.legheFutsal === undefined) {
           cache.legheFutsal = null;
           try { cache.legheFutsal = await S.adminFutsalLeghe(200); } catch (e) { cache.legheFutsal = /admin_futsal_leghe|function|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
@@ -1424,6 +1465,32 @@ export const adminConsole = {
           cache.formazioni = await S.adminFormazioni(n); ctx.render();
           S.refresh();
         } catch (err) { ctx.toast(err.message || 'Non è stato possibile'); fc.disabled = false; }
+        return;
+      }
+      const pfm = e.target.closest('[data-pf-mod]');
+      if (pfm) {
+        const [cl, posto] = pfm.dataset.pfMod.split('|');
+        pfBozza = { ...(Array.isArray(cache.premiFs) ? cache.premiFs : []).find((x) => x.classifica === cl && String(x.posto) === posto) };
+        ctx.render(); root.querySelector('#pf-premio')?.focus(); return;
+      }
+      if (e.target.closest('#pf-annulla')) { pfBozza = null; ctx.render(); return; }
+      const pfd = e.target.closest('[data-pf-del]');
+      if (pfd) {
+        const [cl, posto] = pfd.dataset.pfDel.split('|');
+        const nome = (CLASSIFICHE_FS.find(([k]) => k === cl) || [])[1] || cl;
+        if (!confirm(`Togliere il premio del ${posto}º posto (${nome})? Sparisce dall'app.`)) return;
+        try { await S.togliPremioFutsal(cl, Number(posto)); cache.premiFs = await S.futsalPremi(); ctx.toast('Tolto'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); }
+        return;
+      }
+      if (e.target.closest('#pf-salva')) {
+        const v = (id) => root.querySelector(id)?.value.trim() || '';
+        const dati = { classifica: v('#pf-cl'), posto: Number(v('#pf-posto')), premio: v('#pf-premio'), offerto_da: v('#pf-da') };
+        if (!CLASSIFICHE_FS.some(([k]) => k === dati.classifica)) { ctx.toast('Scegli la classifica'); return; }
+        if (!Number.isInteger(dati.posto) || dati.posto < 1 || dati.posto > 10) { ctx.toast('Il posto va da 1 a 10'); return; }
+        if (!dati.premio) { ctx.toast('Scrivi il premio'); return; }
+        try { await S.salvaPremioFutsal(dati); pfBozza = null; cache.premiFs = await S.futsalPremi(); ctx.toast('Premio salvato'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile salvare'); }
         return;
       }
       const mod = e.target.closest('[data-sp-mod]');

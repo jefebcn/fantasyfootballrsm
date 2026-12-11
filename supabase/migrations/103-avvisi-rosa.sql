@@ -32,6 +32,15 @@
 -- sistemando.
 --
 -- Le chiama solo la funzione promemoria col service role: da fuori no.
+--
+-- RIPRISTINO (non tocca nessun'altra tabella: questa migrazione aggiunge e
+-- basta, non cambia ne' cancella niente di quello che c'era):
+--   drop function if exists public.avvisi_rosa(int, text[]);
+--   drop function if exists public.avvisi_rosa_da_rifare(int, jsonb);
+--   drop table if exists public.avvisi_rosa_inviati;
+-- e prima la funzione promemoria torna alla versione senza il tipo 'rosa'
+-- (index.ts di main prima della 103, senza rosa.js), se no il passo orario
+-- che la chiama prende 500.
 -- =====================================================================
 
 create table if not exists public.avvisi_rosa_inviati (

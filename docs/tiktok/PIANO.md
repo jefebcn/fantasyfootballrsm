@@ -46,28 +46,42 @@ pannello di un videogioco:
 - Quando un numero sale durante la puntata, il contatore gira (conteggio animato).
 - Colori: inchiostro #0D1530 al 85 %, scritte bianche, numeri lime #D9F51F.
 
-## 2b. Fase 1 — Fondiamo il club (le prime 4 settimane)
+## 2b. Fase 1 — Fondiamo il club (11 giorni, una puntata al giorno)
 
-Prima di giocare, la curva **inventa il club**. Niente è deciso da noi: ogni
-elemento nasce dai commenti in due tempi.
-1. **Proposte** (puntata del lunedì): «scrivete il nome che vorreste».
-2. **Ballottaggio** (puntata del mercoledì): le **3 proposte con più like** ai
-   commenti (contati da Alex, scartate le offensive e quelle con marchi o nomi di
-   altri club) diventano le opzioni; si vota con la parola esatta.
-3. **Svelato** (puntata del venerdì): l'elemento vincente prende forma nel video,
-   con il nickname di chi l'ha proposto («proposto da @…») e entra nell'Albo dei
-   fondatori.
+Prima di giocare, la curva **inventa il club**. Niente è deciso da noi. Le puntate
+escono **ogni giorno** («GIORNO 1», «GIORNO 2»…) e sono a catena: ognuna **svela
+il voto di ieri e apre quello di oggi**, così chi segue torna il giorno dopo
+(Alex 11/12: mai video troppo distanti). Ogni voto resta aperto **24 ore**.
 
-| Settimana | Lunedì: proposte | Mercoledì: ballottaggio | Venerdì: svelato |
-|---|---|---|---|
-| 1 | il **nome** del club | nome | nome + i **colori** (ballottaggio fra 3 coppie della tavolozza) |
-| 2 | il **simbolo dello stemma** (un animale, un oggetto del Titano) | simbolo e forma | lo **stemma** disegnato (immagine generata e ripassata a mano, confrontata col voto) |
-| 3 | il **nome dello stadio** | nome dello stadio | la **maglia** di casa (colori + stemma) e la prima pietra dello stadio |
-| 4 | i **versi del coro** (una riga a testa) | i 4 versi migliori | il **coro** cantato (Suno, con i versi vincenti) e la presentazione del club completo |
+Gli elementi più personali nascono in due tempi: **proposte** (si scrive l'idea
+nei commenti) e poi **ballottaggio** fra le **3 proposte con più like** (contate
+da Alex; scartate le offensive e quelle con nomi di persone vere, di altri club o
+di marchi). Quando c'è il vincitore esce «proposto da @…» e il nickname entra
+nell'Albo dei fondatori. I colori e la maglia si votano subito fra 3 opzioni.
 
-Alla fine della settimana 4 il club ha: nome, colori, stemma, stadio, maglia,
-coro, l'Albo dei fondatori. Dalla settimana 5 parte la **Fase 2: la scalata dei
-castelli** (§3), con la rosa scelta nelle prime puntate della fase 2.
+| Giorno | Svela (il voto di ieri) | Apre (il voto di oggi) |
+|---|---|---|
+| 1 | il patto, lo stadio vuoto, i castelli in lontananza | **proposte**: il nome del club |
+| 2 | le 3 proposte più votate | **ballottaggio**: nome |
+| 3 | **il nome del club** | **ballottaggio**: i colori (3 coppie della tavolozza) |
+| 4 | **i colori** | **proposte**: il simbolo dello stemma (un animale, un oggetto del Titano) |
+| 5 | le 3 proposte più votate | **ballottaggio**: simbolo |
+| 6 | **lo stemma** disegnato (immagine generata e ripassata, fedele al voto) | **proposte**: il nome dello stadio |
+| 7 | le 3 proposte più votate | **ballottaggio**: stadio |
+| 8 | **lo stadio** e la prima pietra | **ballottaggio**: la maglia (3 modelli con colori e stemma) |
+| 9 | **la maglia** | **proposte**: un verso del coro a testa |
+| 10 | i versi più votati | **ballottaggio**: i 4 versi del coro |
+| 11 | **il coro** cantato (Suno) e il club completo, l'Albo dei fondatori | **Fase 2**: il primo giocatore della rosa |
+
+Ritmo di lavoro: la puntata del giorno dopo si monta la sera, dopo il conteggio
+dei commenti (Alex manda le 3 proposte o il vincitore; il video si rifà con lo
+script in pochi minuti). Le puntate escono sempre alla stessa ora, la sera,
+quando la gente scorre di più.
+
+Alla fine del giorno 11 il club ha: nome, colori, stemma, stadio, maglia,
+coro, l'Albo dei fondatori. Dal giorno 12 parte la **Fase 2: la scalata dei
+castelli** (§3): la rosa si sceglie un giocatore al giorno, poi la prima partita
+nel weekend successivo.
 
 **Il nostro stadio cresce con la curva.** Ogni follower è un posto occupato: il
 pannello mostra «CAPIENZA 1.240» e nei video gli spalti si riempiono davvero.
@@ -215,10 +229,10 @@ c'è, sottotitoli grandi e suono scelto su TikTok. Montaggio a 120 BPM.
 1. Alex apre il profilo TikTok (personale).
 2. Tarare i punteggi dei guardiani (§3) con le giornate già giocate e confermare
    gli sblocchi dei tifosi (§3b) e la cassa (§4).
-3. Puntata 1 «Giorno 1: fondiamo il club»: il patto (§1), lo stadio vuoto con
+3. Puntata «GIORNO 1: fondiamo il club»: il patto (§1), lo stadio vuoto con
    «CAPIENZA 0», la mappa dei castelli in lontananza (la Fase 2), le prime
    proposte: «Come si chiama il nostro club? Scrivetelo qui sotto.», finale
-   «Mercoledì si vota.».
+   «Domani si vota.».
 4. Scegliere la voce (o partire senza).
 5. Bio del profilo: «La squadra di fantacalcio comandata da TikTok · Campionato
    del Titano · Gioca gratis ↓».

@@ -5,7 +5,7 @@
  * sempre da quel telefono, e cosi' una richiesta partita. La pagina si apre
  * anche senza account, mostra il codice PRIMA dell'invio, e «Invia e apri
  * Instagram» scrive la richiesta con quel codice, la nota del personaggio e
- * il testo p1. Gli esempi stanno su Supabase: qui non si caricano, e la
+ * il testo p2. Gli esempi stanno su Supabase: qui non si caricano, e la
  * pagina non deve restare con riquadri rotti.
  */
 const { chromium } = require('playwright');
@@ -106,9 +106,63 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     });
     et(riga && riga.codice === codice, `la richiesta ha il codice mostrato (${riga?.codice})`);
     et(riga && riga.nota === 'Personaggio · maglia 9' && riga.scelta === 'aderisco' && riga.maggiorenne === true, `nota e scelta giuste (${riga?.nota})`);
-    et(riga && /^p1 /.test(riga.versione || ''), `testo del consenso p1 (${riga?.versione})`);
+    et(riga && /^p2 /.test(riga.versione || ''), `testo del consenso p2 (${riga?.versione})`);
     et(await p.evaluate((c) => document.querySelector('#pg-codice')?.textContent.trim() === c && /Ricevuto, Daniele/.test(document.body.innerText), codice), 'dopo l\'invio resta il codice, per chi torna senza averlo mandato');
     et(!errori.length, `nessun errore nella pagina (${errori.join(' | ')})`);
+    await ctx.close();
+  }
+
+  // --- allenatori e staff (p2, Alex 11/12): ruolo invece del numero, la
+  // console propone la chiave staff_<club>_<cognome>, e con la riga in
+  // STAFF_ATTIVI il personaggio sta nella scheda della squadra
+  {
+    const { ctx, p, errori, w } = await nuovo();
+    await p.goto(`${BASE}/#/`, { waitUntil: 'load' }); await w(1300);
+    await p.click('[data-tab="up"]'); await p.fill('#email', 'st@e.it'); await p.fill('#name', 'Alex');
+    await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
+    await p.evaluate(() => { location.hash = '#/personaggio'; }); await w(900);
+    et(await p.evaluate(() => !document.querySelector('#pg-b-numero').hidden && document.querySelector('#pg-b-ruolo').hidden), 'di partenza «Giocatore»: numero sì, ruolo no');
+    await p.check('input[name="pg-chi"][value="staff"]'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-b-numero').hidden && !document.querySelector('#pg-b-ruolo').hidden), '«Allenatore o staff»: il ruolo al posto del numero');
+    await p.fill('#pg-nome', 'Manuel Amàti'); await p.selectOption('#pg-squadra', 'Domagnano');
+    await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'staff senza ruolo: non si invia');
+    await p.selectOption('#pg-ruolo', 'Allenatore'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'false'), 'staff col ruolo e senza numero: si invia');
+    await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
+    const riga = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock') || '{}').tables?.adesioni_giocatori || []).slice(-1)[0] || null);
+    et(riga && riga.nota === 'Personaggio · staff · Allenatore' && /^p2 /.test(riga.versione || ''), `staff: nota col ruolo e testo p2 (${riga?.nota} · ${riga?.versione})`);
+
+    await p.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('fcs:mock'));
+      Object.assign(s.tables.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true });
+      localStorage.setItem('fcs:mock', JSON.stringify(s)); location.hash = '#/admin/console';
+    });
+    await p.reload({ waitUntil: 'load' });
+    await p.waitForFunction(() => /Manuel Amàti/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
+    const k = await p.evaluate(() => document.querySelector('[data-ades-gioc][data-staff]')?.value);
+    et(k === 'staff_domagnano_amati', `in console la chiave dello staff, senza accenti (${k})`);
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    await p.setInputFiles('[data-ades-file]', { name: 'dm.png', mimeType: 'image/png', buffer: PNG });
+    await p.click('[data-ades-ver$="|instagram"]');
+    await p.waitForFunction(() => /Verificato/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+    const v = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori || []).slice(-1)[0]);
+    et(v?.stato === 'verificato' && v.player_id === 'staff_domagnano_amati', `verificato con la chiave dello staff (${v?.stato} · ${v?.player_id})`);
+
+    // la scheda della squadra: senza riga in STAFF_ATTIVI niente; con la riga, il personaggio
+    await p.evaluate(() => { location.hash = '#/'; }); await w(1200);
+    await p.click('[data-form="create"]'); await w(250);
+    await p.fill('#lname', 'Torneo Staff'); await p.fill('#team', 'Staff FC'); await p.click('#go-create'); await w(1400);
+    await p.evaluate(() => { location.hash = '#/listone'; }); await w(900);
+    await p.selectOption('#club', 'domagnano'); await w(500);
+    et(!(await p.$('.li-staff')), 'senza disegno in STAFF_ATTIVI la scheda della squadra non mostra lo staff');
+    await p.evaluate(async () => { const c = await import('/src/config.js'); c.STAFF_ATTIVI.staff_domagnano_amati = { file: 'staff/x.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }; });
+    await p.selectOption('#club', ''); await w(300); await p.selectOption('#club', 'domagnano'); await w(500);
+    const sc = await p.evaluate(() => document.querySelector('.li-staff')?.innerText || '');
+    et(/Manuel Amati/.test(sc) && /Allenatore/.test(sc), `con la riga, l'allenatore nella scheda della squadra (${sc.replace(/\s+/g, ' ')})`);
+    await p.selectOption('#club', 'virtus'); await w(500);
+    et(!(await p.$('.li-staff')), 'in un\'altra squadra no');
+    et(!errori.length, `staff: nessun errore nella pagina (${errori.join(' | ')})`);
     await ctx.close();
   }
 

@@ -673,9 +673,10 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
  * se per caso e' gia' preso (indice unico) risponde { preso: true } e la
  * pagina ne mostra un altro.
  */
-export async function inviaPersonaggio({ nome, squadra, numero, instagram, versione, codice }) {
+export async function inviaPersonaggio({ nome, squadra, numero, ruolo, instagram, versione, codice }) {
+  // allenatori e staff (p2, 11/12): il ruolo al posto della maglia; la console li riconosce da qui
   const { error } = await sb.from('adesioni_giocatori').insert({
-    nome, squadra: squadra || null, scelta: 'aderisco', nota: `Personaggio · maglia ${numero}`,
+    nome, squadra: squadra || null, scelta: 'aderisco', nota: ruolo ? `Personaggio · staff · ${ruolo}` : `Personaggio · maglia ${numero}`,
     maggiorenne: true, instagram: instagram || null, versione, codice,
   });
   if (!error) return { codice };

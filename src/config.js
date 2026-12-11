@@ -238,6 +238,21 @@ export const PERSONAGGI_ATTIVI = {
   sangiovanni_13: 'giocatori/sangiovanni_13.webp', // Mattia Zanni (FT-MTPW, 10/12)
   cosmos_6: 'giocatori/cosmos_6.webp', // Gabriele Varrella (FT-WLCB, 10/12)
 };
+/**
+ * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel
+ * listone: compaiono nella scheda della squadra (listone filtrato per
+ * societa') e nei social. La chiave e' quella scelta in console quando si
+ * verifica (staff_<club>_<cognome>), cosi' il ritiro si ritrova; `club` e'
+ * l'id della societa', `ruolo` uno di RUOLI_STAFF (src/views/personaggio.js).
+ * Ritiro: togliere la riga qui e il file dal bucket, entro 7 giorni.
+ *   staff_domagnano_rossi: { file: 'staff/staff_domagnano_rossi.webp', nome: 'Mario Rossi', ruolo: 'Allenatore', club: 'domagnano' },
+ */
+export const STAFF_ATTIVI = {};
+/** Lo staff col personaggio di una societa', l'allenatore per primo. */
+export function staffDelClub(clubId, ruoli = []) {
+  return Object.entries(STAFF_ATTIVI).filter(([, x]) => x.club === clubId).map(([id, x]) => ({ id, ...x }))
+    .sort((a, b) => (ruoli.indexOf(a.ruolo) + 1 || 99) - (ruoli.indexOf(b.ruolo) + 1 || 99) || a.nome.localeCompare(b.nome));
+}
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
 export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];
 /**

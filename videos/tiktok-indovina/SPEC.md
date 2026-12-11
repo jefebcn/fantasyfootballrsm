@@ -1,9 +1,10 @@
 GOAL:    gioco «Indovina chi è» coi personaggi veri: si guarda fino in fondo, si riguarda, e alla
          fine si scopre Fantatitano (gratis su App Store e Google Play).
-OUTPUT:  HyperFrames, 1080 x 1920, 30 fps, 16 s. Due file: muto (suono scelto su TikTok) e con
+OUTPUT:  HyperFrames, 1080 x 1920, 30 fps, 22 s. Due file: muto (suono scelto su TikTok) e con
          gli effetti; la traccia Suno si aggiunge quando arriva.
 TIME:    120 BPM = un colpo ogni 0,5 s (15 frame): ogni indizio, numero, rivelazione e taglio cade
-         su un colpo. Giro 1 0-4,5 (gancio 1 s), giro 2 4,5-8, giro 3 8-11,5, finale 11,5-16.
+         su un colpo. Giro 1 0-6,5 (gancio 1 s), giro 2 6,5-12, giro 3 12-17,5, finale 17,5-22;
+         indizi ogni 0,5 s, poi 3-2-1 a un numero al secondo (Alex: piu' tempo per indovinare).
 LOOK:    foto generate dei social: stadio-pioggia (scurita in alto) per i giri, titano-notte per il
          finale. Anton bianco/lime con ombra; indizi lime su blocchi viola, storti di 2-3 gradi.
 GIRO:    sagoma inchiostro con contorno bianco e «?» lime (frame 0 = copertina) -> 3 indizi uno

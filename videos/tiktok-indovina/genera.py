@@ -84,8 +84,8 @@ def scarica(g):
 
 
 def scrivi_scene(scelti, gioc):
-    # spinta del fondo continua fra i giri: 1,0 -> 1,045 -> 1,08 -> 1,115
-    scale = [(1.0, 1.045), (1.045, 1.08), (1.08, 1.115)]
+    # spinta del fondo continua fra i giri (0,01 al secondo): giri di 6,5 / 5,5 / 5,5 s
+    scale = [(1.0, 1.065), (1.065, 1.12), (1.12, 1.175)]
     for i, k in enumerate(scelti):
         g = gioc[k]
         mod = 'giro-gancio.html' if i == 0 else 'giro.html'

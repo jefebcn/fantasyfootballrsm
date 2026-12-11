@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    #giro1-camera { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    #giro1-sfondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 45%; }
+    #giro1-scena { position: absolute; inset: 0; }
+    #giro1-titolo { position: absolute; left: 120px; width: 768px; top: 290px; text-align: center; font-family: "Anton"; font-size: 104px; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.6); }
+    #giro1-conta { position: absolute; left: 120px; width: 768px; top: 404px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 36px; letter-spacing: 2px; color: var(--lime); }
+    .indizio-box { position: absolute; left: 130px; z-index: 2; }
+    .indizio { display: inline-block; font-family: "Anton"; font-size: 58px; line-height: 1; color: var(--lime); background: var(--viola); padding: 10px 22px 14px; }
+    #giro1-gioc { position: absolute; left: 330px; top: 465px; width: 480px; height: 630px; }
+    #giro1-gioc img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+    #giro1-colore { opacity: 0; }
+    #giro1-domanda { position: absolute; left: 0; width: 480px; top: 170px; text-align: center; font-family: "Anton"; font-size: 260px; line-height: 1; color: var(--lime); text-shadow: 0 8px 30px rgba(13,21,48,.7); }
+    .cifra { position: absolute; left: 0; width: 480px; top: 170px; text-align: center; font-family: "Anton"; font-size: 260px; line-height: 1; color: var(--lime); text-shadow: 0 8px 30px rgba(13,21,48,.7); }
+    #giro1-lampo { position: absolute; inset: 0; background: var(--bianco); opacity: 0; }
+    #giro1-nome { position: absolute; left: 120px; width: 768px; top: 1055px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 44px; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.7); }
+    #giro1-cogn { position: absolute; left: 120px; width: 768px; top: 1105px; text-align: center; font-family: "Anton"; font-size: 116px; line-height: 1; color: var(--lime); text-shadow: 0 6px 24px rgba(13,21,48,.7); }
+  </style>
+  <div id="root" data-composition-id="giro1" data-width="1080" data-height="1920">
+    <div id="giro1-camera"><img id="giro1-sfondo" src="assets/sfondi/stadio-pioggia.jpg" alt="" /></div>
+    <div id="giro1-scena">
+      <div id="giro1-titolo">INDOVINA CHI È</div>
+      <div id="giro1-conta">GIOCATORE 1 DI 3</div>
+      <div class="indizio-box" style="top:480px"><div id="giro1-i1" class="indizio">DIFENSORE</div></div>
+      <div class="indizio-box" style="top:585px"><div id="giro1-i2" class="indizio">MAGLIA 31</div></div>
+      <div class="indizio-box" style="top:690px"><div id="giro1-i3" class="indizio">DOMAGNANO</div></div>
+      <div id="giro1-gioc">
+        <img id="giro1-sagoma" src="assets/pers/domagnano_9-sagoma.webp" alt="" />
+        <img id="giro1-colore" src="assets/pers/domagnano_9.webp" alt="" />
+        <div id="giro1-domanda">?</div>
+        <div id="giro1-c3" class="cifra">3</div><div id="giro1-c2" class="cifra">2</div><div id="giro1-c1" class="cifra">1</div>
+      </div>
+      <div id="giro1-nome">Simone</div>
+      <div id="giro1-cogn">NANNI</div>
+    </div>
+    <div id="giro1-lampo"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T0 = 1.0, D = 4.5;
+    // fondo: spinta continua fra i giri (stessa immagine), colpo di camera alla rivelazione
+    tl.fromTo("#giro1-sfondo", { scale: 1.0 }, { scale: 1.045, duration: D, ease: "none" }, 0);
+    tl.fromTo("#giro1-camera", { scale: 1 }, { scale: 1.06, duration: 0.08, ease: "power2.out" }, T0 + 2.5);
+    tl.to("#giro1-camera", { scale: 1, duration: 0.4, ease: "power3.out" }, T0 + 2.58);
+    tl.fromTo("#giro1-titolo", { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0);
+    tl.fromTo("#giro1-gioc", { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0);
+    // il personaggio respira (prima e dopo)
+    tl.fromTo("#giro1-gioc", { y: 0 }, { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 8 }, 0);
+    tl.fromTo("#giro1-domanda", { scale: 1 }, { scale: 1.15, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 13 }, 0);
+    // indizi, uno per colpo
+    [["#giro1-i1", -3], ["#giro1-i2", 2], ["#giro1-i3", -2]].forEach(([s, r], i) => {
+      tl.fromTo(s, { scale: 1.6, opacity: 0, rotation: r }, { scale: 1, opacity: 1, rotation: r, duration: 0.15, ease: "back.out(2.5)" }, T0 + i * 0.5);
+    });
+    // conto alla rovescia 3-2-1, dentro la sagoma
+    tl.to("#giro1-domanda", { opacity: 0, duration: 0.03 }, T0 + 1.0);
+    [["#giro1-c3", 1.0], ["#giro1-c2", 1.5], ["#giro1-c1", 2.0]].forEach(([s, t]) => {
+      tl.fromTo(s, { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "back.out(2.4)" }, T0 + t);
+      tl.to(s, { opacity: 0, duration: 0.05 }, T0 + t + 0.45);
+    });
+    // rivelazione sul colpo
+    tl.to("#giro1-lampo", { opacity: 0.6, duration: 0.04 }, T0 + 2.5);
+    tl.to("#giro1-lampo", { opacity: 0, duration: 0.18, ease: "power2.out" }, T0 + 2.54);
+    tl.to(["#giro1-sagoma"], { opacity: 0, duration: 0.02 }, T0 + 2.5);
+    tl.fromTo("#giro1-colore", { opacity: 1, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, T0 + 2.5);
+    tl.fromTo("#giro1-cogn", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.4)" }, T0 + 2.55);
+    tl.fromTo("#giro1-nome", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.2, ease: "power2.out" }, T0 + 2.6);
+    // uscita a frusta verso sinistra
+    tl.to("#giro1-scena", { x: -700, filter: "blur(14px)", duration: 0.2, ease: "power3.in" }, D - 0.2);
+    window.__timelines["giro1"] = tl;
+  </script>
+</template>

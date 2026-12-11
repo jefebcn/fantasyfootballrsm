@@ -1,0 +1,7 @@
+# artefatti di HyperFrames (controlli, fotogrammi)
+.hyperframes/
+# I disegni dei personaggi NON vanno nel repository (pubblico): stanno nel bucket «personaggi».
+# Si riscaricano con ./scarica-personaggi.sh
+assets/pers/
+# I video finali contengono i personaggi: restano fuori dal repo
+consegna/*.mp4

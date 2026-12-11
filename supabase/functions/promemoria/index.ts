@@ -10,6 +10,7 @@
  */
 import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2.58.0';
+import { inFinestra, raggruppa, testoRosa } from './rosa.js';
 
 /**
  * Da quante ore prima del lock si avvisa.
@@ -288,6 +289,55 @@ const gestisci = async (req: Request): Promise<Response> => {
     }
     if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
     return Response.json({ tipo, tag, spedite, scaduti: morti.length, da_rifare: rimessi,
+      ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
+  }
+
+  // LA FORMAZIONE CONSEGNATA (103, Alex 11/12): titolari squalificati,
+  // infortunati o indisponibili, e capitano non scelto. La chiama ogni ora
+  // scripts/avvisi-rosa.mjs con gli espulsi presi dai referti ufficiali:
+  //   { tipo: 'rosa', espulsi: { "13": ["folgore_9", ...] } }
+  // Il quando lo decide rosa.js (48-2 ore prima della chiusura, di giorno), il
+  // chi e il «una volta sola» il database.
+  if (richiesta && richiesta.tipo === 'rosa') {
+    const espulsi = (richiesta.espulsi && typeof richiesta.espulsi === 'object' ? richiesta.espulsi : {}) as Record<string, unknown>;
+    const { data: locks, error: el } = await sb.from('matchday_locks').select('matchday, lock_at');
+    if (el) return Response.json({ errore: el.message }, { status: 500 });
+    const adesso = Date.now();
+    const giornate = (locks ?? []).map((l) => ({ g: Number(l.matchday), ore: (new Date(l.lock_at).getTime() - adesso) / 3600000 }))
+      .filter((l) => inFinestra(l.ore, adesso));
+    let spedite = 0; let rimessi = 0; const morti: string[] = [];
+    for (const l of giornate) {
+      const lista = Array.isArray(espulsi[String(l.g)]) ? (espulsi[String(l.g)] as unknown[]).map(String).filter((x) => /^[a-z0-9_]{1,40}$/.test(x)) : [];
+      const { data: righe, error } = await sb.rpc('avvisi_rosa', { p_giornata: l.g, p_espulsi: lista });
+      if (error) return Response.json({ errore: error.message }, { status: 500 });
+      const daRifare: { member_id: string; endpoint: string; problema: string }[] = [];
+      for (const gruppo of raggruppa(righe ?? [])) {
+        const avviso = testoRosa(gruppo, l.g, l.ore);
+        const r = gruppo[0];
+        let esito = 'riprova';
+        if (r.endpoint.startsWith('apns:')) {
+          if (!apns) iphoneSaltati++;
+          else esito = await spedisciApns(apns, r.endpoint.slice(5), avviso).catch(() => 'riprova');
+        } else {
+          try {
+            await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify(avviso));
+            esito = 'ok';
+          } catch (err) {
+            const code = (err as { statusCode?: number }).statusCode;
+            esito = code === 404 || code === 410 ? 'morto' : 'riprova';
+          }
+        }
+        if (esito === 'ok') spedite++;
+        else if (esito === 'morto') morti.push(r.endpoint);
+        else for (const x of gruppo) daRifare.push({ member_id: x.member_id, endpoint: x.endpoint, problema: x.problema });
+      }
+      if (daRifare.length) {
+        const { data: n } = await sb.rpc('avvisi_rosa_da_rifare', { p_giornata: l.g, p_righe: daRifare });
+        rimessi += Number(n ?? 0);
+      }
+    }
+    if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
+    return Response.json({ tipo: 'rosa', giornate: giornate.map((l) => l.g), spedite, scaduti: morti.length, da_rifare: rimessi,
       ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
   }
 

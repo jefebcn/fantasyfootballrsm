@@ -6,6 +6,7 @@ import * as S from './state.js';
 import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
+import { legaDallIndirizzo } from './collegamento.js';
 import { VERSIONE } from './versione.js';
 import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
@@ -429,6 +430,11 @@ export function render() {
   } finally { disegnando = false; ancora = false; }
 }
 function disegna() {
+  const daLega = legaDallIndirizzo(location.hash, S.myLeagues(), S.currentLeagueId());
+  if (daLega) {
+    history.replaceState(null, '', daLega.pulito);
+    if (daLega.lega) S.switchLeague(daLega.lega).catch(() => {});
+  }
   const g = gate(resolve(location.hash).path); if (g !== null && g !== resolve(location.hash).path) { location.hash = `#/${g}`; return; }
   const { view, params, path, pattern } = resolve(location.hash);
   const ctx = { params, path, go, toast, sheet, render };

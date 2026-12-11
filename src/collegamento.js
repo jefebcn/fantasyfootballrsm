@@ -60,6 +60,17 @@ export function destinazione({ to = '', ua = '', referrer = '', capacitor = fals
 }
 
 /** Sulla pagina app.html: decide, sistema i tre tasti e, se serve, parte. */
+/**
+ * L'avviso sulla formazione (103) apre la lega giusta: #/rosa/formazione?lega=<id>.
+ * Finche' le leghe non sono caricate il parametro resta e si riprova al giro
+ * dopo; poi si toglie dall'indirizzo, e si cambia lega solo se e' una delle sue.
+ */
+export function legaDallIndirizzo(hash, leghe, attuale) {
+  const m = /[?&]lega=([0-9a-f-]{36})/i.exec(hash || '');
+  if (!m || !leghe?.length) return null;
+  const pulito = hash.replace(/[?&]lega=[0-9a-f-]{36}/i, '');
+  return { pulito, lega: leghe.some((l) => l.id === m[1]) && m[1] !== attuale ? m[1] : null };
+}
 export function avvia(w = typeof window !== 'undefined' ? window : null) {
   if (!w?.document) return null;
   let to = '';

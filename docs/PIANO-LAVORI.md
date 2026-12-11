@@ -11,7 +11,7 @@ tornare ogni settimana.
 
 | # | Lavoro | Stato |
 |---|---|---|
-| 1 | **Avvisi personalizzati**: «hai un giocatore squalificato in formazione» (solo squalifica confermata), infortunati solo se l'indisponibilità è confermata, «non hai scelto il capitano»; ognuno apre la formazione o il giocatore, uno per giornata, con tempo per correggere (`supabase/functions/promemoria`, `scripts/avvisi.mjs`) | in corso |
+| 1 | **Avvisi personalizzati**: «hai un giocatore squalificato in formazione» (solo squalifica confermata), infortunati solo se l'indisponibilità è confermata, «non hai scelto il capitano»; ognuno apre la formazione o il giocatore, uno per giornata, con tempo per correggere (migrazione 103, `supabase/functions/promemoria/rosa.js`, `scripts/avvisi-rosa.mjs`) | scritti l'11/12; si accendono con migrazione 103 + deploy della funzione |
 | 2 | **Tasto unico «Sfida un amico»**: un link da mandare su WhatsApp che porta dritto a giocare contro di te; invito in lega in un passaggio | da fare |
 | 3 | **Pagina pubblica, /app e logo**: `/app?to=<schermata>` collegamento intelligente (app se c'è, App Store, Google Play, scelta sul computer; `src/collegamento.js`, `app.html`), pagina 404 Fantatitano, logo uguale ovunque (fine anticipata della corona bicolore del lancio futsal) | /app, 404 e logo fatti (11/12); pagina pubblica da fare |
 | 4 | **Tre rubriche fisse** sui social: disponibilità, dubbi/capitano, com'è andata dopo la giornata | da fare |

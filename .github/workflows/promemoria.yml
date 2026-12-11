@@ -145,3 +145,15 @@ jobs:
           PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
           PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
         run: node scripts/avvisi.mjs --spedisci
+
+      # Formazione consegnata con un titolare squalificato, infortunato o
+      # indisponibile, o senza capitano (103, Alex 11/12). Lo script passa gli
+      # espulsi presi dai referti; quando avvisare (48-2 ore prima della
+      # chiusura, di giorno) e chi lo decidono la funzione e il database.
+      - name: Avvisi sulla formazione consegnata
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_FUNCTIONS_URL: ${{ secrets.SUPABASE_FUNCTIONS_URL }}
+          PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
+          PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
+        run: node scripts/avvisi-rosa.mjs --spedisci

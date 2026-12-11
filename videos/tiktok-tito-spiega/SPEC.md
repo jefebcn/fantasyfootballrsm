@@ -24,8 +24,8 @@ SHOTS:   s1 0-2.7   viola: FANTACALCIO / A SAN MARINO? gia' a schermo al frame 0
                     poi CONFERMA. FATTO.: tocco sul tasto giallo vero, compare «Formazione salvata».
          s5 13.6-16.6 lime: GIOCATORI VERI / del campionato del Titano, disegnati così:
                     12 altri personaggi a scatti.
-         s6 16.6-20 bianco: marchio originale (corona viola, FANTA nero, TITANO viola) corona + FANTATITANO portato in scena, GIOCA GRATIS,
-                    fantatitano.site, Tito saluta; tiene 2.5 s.
+         s6 16.6-20 bianco: marchio originale (corona viola, FANTA nero, TITANO viola) corona + FANTATITANO portato in scena, GIOCA GRATIS, badge App Store e Google Play,
+                    «anche su fantatitano.site», Tito saluta; tiene 2.5 s.
 SAFE:    parole e prodotto tra y 288-1248, x 120-888 (x <= 780 sotto y 840). Tito puo' uscire.
 BANNED:  fondo scuro vuoto con cose piccole al centro, bagliori, particelle, sfumature viola-blu,
          vetro, carta crema con serif, tre carte in fila, logo in un angolo, tutto che sale in

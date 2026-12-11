@@ -16,7 +16,10 @@
 // accende la sezione in src/views/futsal.js (futsalPerTutti).
 export const LANCIO = {
   da: Date.parse('2026-12-01T08:00:00+01:00'),
-  a: Date.parse('2026-12-15T00:00:00+01:00'),   // escluso: il 15 si torna alla corona viola
+  // Alex, 11/12: chiuso prima. La corona meta' bianca e meta' arancio, dove la
+  // maschera non si applica, diventava un rettangolo bianco e rosso (splash,
+  // presentazione, accesso): da qui in poi il logo e' quello di sempre ovunque.
+  a: Date.parse('2026-12-12T00:00:00+01:00'),   // escluso
 };
 
 export const inLancio = (ora = Date.now()) => ora >= LANCIO.da && ora < LANCIO.a;

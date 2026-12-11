@@ -16,6 +16,7 @@
  */
 import { VAPID_PUBBLICA } from './config.js';
 import { t } from './lingua.js';
+import { schermata } from './collegamento.js';
 
 /**
  * DENTRO L'APP IPHONE (App Store, cartella ios/). L'app e' questo stesso sito
@@ -59,7 +60,17 @@ async function avviaNativo() {
   if (permessoNativo === 'granted') P.register().catch(() => {});
   // i link di fantatitano.site (conferma e-mail, «Entra senza password»,
   // inviti) aprono l'app invece di Safari: qui si va alla pagina giusta
-  const vaiA = (url) => { try { if (url && new URL(url).host === location.host && url !== location.href) location.href = url; } catch { /* link estraneo */ } };
+  // fantatitano.site/app?to=x (il collegamento intelligente, src/collegamento.js)
+  // dentro l'app e' gia' arrivato: si va dritti alla schermata, senza la pagina di scelta
+  const vaiA = (url) => {
+    try {
+      if (!url) return;
+      const u = new URL(url);
+      if (u.host !== location.host) return;
+      if (/^\/app(\.html)?\/?$/.test(u.pathname)) { location.href = schermata(u.searchParams.get('to')); return; }
+      if (url !== location.href) location.href = url;
+    } catch { /* link estraneo */ }
+  };
   const App = core.registerPlugin('App');
   ascolta(App, 'appUrlOpen', ({ url }) => vaiA(url));
   // app chiusa e aperta proprio da un link: quel link arriva qui

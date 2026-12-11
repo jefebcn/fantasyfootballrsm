@@ -3134,6 +3134,18 @@ div.fs-slot2{cursor:default}
 .fs-sfida span.r.vince::before{content:"✓ ";color:var(--positive,#1B998B)}
 .fs-sfida small{grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:11.5px;margin-top:-2px}
 .fs-mia,.fs-sfida.fs-mia{background:color-mix(in srgb,var(--primary) 14%,transparent)}
+/* il podio delle classifiche del futsal: oro, argento, bronzo (Alex, 11/12) */
+.fs-classifica .fs-p1{background:linear-gradient(90deg,rgba(212,175,55,.34),rgba(212,175,55,.08))}
+.fs-classifica .fs-p2{background:linear-gradient(90deg,rgba(168,178,189,.38),rgba(168,178,189,.08))}
+.fs-classifica .fs-p3{background:linear-gradient(90deg,rgba(205,127,50,.32),rgba(205,127,50,.07))}
+.fs-classifica .fs-podio .fs-pos{display:grid;place-items:center;width:28px;height:28px;min-width:28px;border-radius:50%;color:#1b1407;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.fs-classifica .fs-p1 .fs-pos{background:linear-gradient(145deg,#F7DD72,#C9A227)}
+.fs-classifica .fs-p2 .fs-pos{background:linear-gradient(145deg,#ECEFF2,#A3ADB8)}
+.fs-classifica .fs-p3 .fs-pos{background:linear-gradient(145deg,#E9A66A,#A8662E);color:#fff}
+.fs-classifica .fs-podio.fs-mia{box-shadow:inset 4px 0 0 var(--primary)}
+.fs-premi p.fs-pp1 b{color:#B8901A}
+.fs-premi p.fs-pp2 b{color:#7D8894}
+.fs-premi p.fs-pp3 b{color:#A8662E}
 .fs-taglio{display:flex;align-items:center;gap:8px;padding:6px 12px;font:700 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
 .fs-taglio::before,.fs-taglio::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.6}
 .fs-taglio.puntini{color:var(--text-muted);justify-content:center;letter-spacing:.3em}

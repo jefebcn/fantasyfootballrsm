@@ -1,10 +1,12 @@
 # TikTok — «La Squadra di TikTok»
 
-Il profilo TikTok di Fantatitano è una **storia a puntate**: una squadra vera del
-fantacalcio, nella lega pubblica dell'app, che la comunità di TikTok costruisce e
-comanda. Chi segue entra nella storia: i follower sono la curva, i like la cassa,
+Il profilo TikTok di Fantatitano è una **storia a puntate**: una squadra di
+fantacalcio che la comunità di TikTok costruisce e comanda, in un **campionato
+inventato solo per TikTok** (non la lega vera dell'app: Alex 11/12, così si sale e
+si scende ogni settimana senza aspettare una stagione). Chi segue entra nella storia: i follower sono la curva, i like la cassa,
 i commenti i voti. Ogni puntata fa avanzare una mappa con un obiettivo grande.
-La storia la scrive il campionato vero: i punti vengono dai referti ufficiali.
+Finta è la gara, non i numeri: i punti dei giocatori scelti dalla curva sono
+quelli veri dei referti ufficiali (regola «non inventare dati del campionato»).
 
 Decisioni di Alex (11/12): ecosistema su like, commenti e follower, con mappe
 dell'obiettivo, tutto spiegato; **voti nei commenti sì, solo su TikTok** (resta il
@@ -16,11 +18,11 @@ ispiriamo (CLAUDE.md).
 
 | Su TikTok | Nella storia | Cosa fa |
 |---|---|---|
-| **Follower** | **Tifosi** della curva | fanno avanzare la mappa dei castelli (§3) |
-| **Like** | **Crediti** della cassa | si sommano nella settimana; a certe soglie sbloccano un potere per la decisione dopo (§4) |
-| **Commento** con la parola indicata | **Voto** | decide il mercato, il capitano, il nome; vince la parola più scritta entro la scadenza |
+| **Follower** | **Tifosi** della curva | contatore che non scende mai; a soglie fisse sbloccano nome, maglia, personaggi (§3b) |
+| **Like** | **Crediti** della cassa | si sommano nella settimana; danno il bonus curva nella partita (+1 ogni 500, max +3) e poteri per le decisioni (§4) |
+| **Commento** con la parola indicata | **Voto** | decide formazione, capitano, mercato, nome; vince la parola più scritta entro la scadenza |
 | Il commento con più like della settimana | **Capo curva** | il nome (solo il nickname TikTok) esce nella puntata dopo; niente premi in denaro, niente sorteggi |
-| Entrare nella lega pubblica dell'app | **Sfidante** | chi gioca vede la Squadra di TikTok in classifica e prova a batterla |
+| Giocare nell'app | **Sfidante** | chi gioca a Fantatitano confronta i suoi punti con quelli della Squadra di TikTok nella puntata del lunedì |
 
 Regole fisse, ripetute spesso: un voto = un commento con la parola esatta; la
 scadenza è scritta a schermo; il conteggio lo fa Alex (o lo strumento in §8) e il
@@ -34,45 +36,62 @@ pannello di un videogioco:
 
 ```
 [corona] SQUADRA DI TIKTOK · GIORNATA 13        TIFOSI 1.240   CREDITI 3.870
-         Castello: Fiorentino (3/9)              Classifica lega: 12º
+         Castello: Fiorentino (3/9)              Serie: V V S
 ```
 
 - I numeri sono **veri** al momento del montaggio (follower e like del profilo,
-  posizione nella lega pubblica). Mai arrotondati per eccesso, mai inventati.
+  castello raggiunto, ultime 3 partite: V vinta, S sconfitta). Mai arrotondati per eccesso, mai inventati.
 - Quando un numero sale durante la puntata, il contatore gira (conteggio animato).
 - Colori: inchiostro #0D1530 al 85 %, scritte bianche, numeri lime #D9F51F.
 
-## 3. La mappa dell'obiettivo: i 9 castelli
+## 3. La mappa dell'obiettivo: la scalata dei 9 castelli
 
-San Marino ha 9 castelli: la mappa li usa come livelli. Ogni soglia di **tifosi**
-conquista un castello e sblocca qualcosa **dentro il gioco** (gratis). Il castello
-finale è la Città: «Re del Titano».
+San Marino ha 9 castelli: sono i gradini della scalata. In ogni castello c'è un
+**guardiano**, una squadra avversaria inventata (con un suo personaggio disegnato,
+mai un giocatore vero) e un **punteggio da battere**.
 
-| Livello | Castello | Tifosi | Si sblocca |
-|---|---|---|---|
-| 1 | Acquaviva | 0 | nasce la squadra (puntata 1) |
-| 2 | Chiesanuova | 100 | la squadra ha un nome (voto) |
-| 3 | Fiorentino | 250 | la maglia: i colori li votate voi |
-| 4 | Montegiardino | 500 | arriva il vice-allenatore: un personaggio nuovo accanto a Tito |
-| 5 | Faetano | 1.000 | «Indovina chi è» diventa settimanale anche a richiesta: proponete voi i giocatori |
-| 6 | Domagnano | 2.500 | la puntata speciale dagli spogliatoi (dietro le quinte) |
-| 7 | Borgo Maggiore | 5.000 | la Squadra di TikTok sfida in diretta una lega di tifosi |
-| 8 | Serravalle | 10.000 | il personaggio di Tito esclusivo per tutta la curva (in app, gratis) |
-| 9 | Città di San Marino | 25.000 | Re del Titano: finale di stagione |
+| Gradino | Castello | Punteggio del guardiano |
+|---|---|---|
+| 1 | Acquaviva | 60 |
+| 2 | Chiesanuova | 63 |
+| 3 | Fiorentino | 65 |
+| 4 | Montegiardino | 67 |
+| 5 | Faetano | 69 |
+| 6 | Domagnano | 71 |
+| 7 | Borgo Maggiore | 73 |
+| 8 | Serravalle | 76 |
+| 9 | Città di San Marino | 80 — «Re del Titano» |
 
-La mappa si vede intera nella puntata 1 e poi ogni volta che si conquista un
-castello (scena «castello conquistato», con la bandiera che sale). Nelle altre
-puntate compare per 1-2 secondi con il segnaposto «SEI QUI». Soglie e premi si
-possono cambiare prima della puntata 1, dopo restano quelle (fiducia).
+**La partita del weekend:** punteggio della Squadra di TikTok = fantapunti veri
+della formazione votata (motore dell'app, `src/engine.js`, dai referti) + bonus
+curva (like della settimana: +1 ogni 500, al massimo +3).
+- Batte il guardiano: **sale** al castello dopo (scena «castello conquistato»).
+- Perde: **scende** di un castello (ad Acquaviva non si scende oltre).
+- Pareggio: resta dov'è.
+- Arrivata in Città: il weekend dopo difende il titolo; se perde, scende.
 
-Obiettivo sportivo in parallelo: finire la stagione nella metà alta della lega
-pubblica; se succede, la curva sceglie la rosa della stagione dopo da zero.
+Soglie da tarare con i punteggi veri delle ultime giornate (deve essere
+possibile vincere, non facile). Si fissano prima della puntata 1 e poi restano.
+Nelle settimane senza partite (soste) la scalata si ferma: si fanno solo rubriche.
+
+## 3b. I tifosi (follower): sblocchi che non si perdono
+
+| Tifosi | Si sblocca |
+|---|---|
+| 100 | la squadra ha un nome (voto) |
+| 250 | la maglia: i colori li votate voi |
+| 500 | arriva il vice-allenatore: un personaggio nuovo accanto a Tito |
+| 1.000 | «Indovina chi è» a richiesta: proponete voi i giocatori |
+| 2.500 | la puntata dagli spogliatoi |
+| 5.000 | la Squadra di TikTok sfida una squadra di tifosi scelta nei commenti |
+| 10.000 | il personaggio di Tito esclusivo per tutta la curva (in app, gratis) |
 
 ## 4. La cassa (like = crediti)
 
 I like della settimana (da lunedì a domenica, su tutte le puntate) riempiono la
 cassa. Tre soglie, sempre le stesse, mostrate come una barra:
 
+- Ogni **500 crediti**: +1 punto nella partita del weekend (al massimo +3).
 - **500 crediti**: alla decisione del mercoledì le opzioni sono 3 invece di 2.
 - **2.000 crediti**: la curva sceglie anche il vice-capitano.
 - **5.000 crediti**: «colpo di mercato»: Tito propone un giocatore fra i più cari del listone.
@@ -84,10 +103,10 @@ crescono di stagione in stagione, non durante.
 
 | Giorno | Puntata | Contenuto | Decisione nei commenti |
 |---|---|---|---|
-| **Lunedì** | Risultati | fantapunti veri della Squadra di TikTok dai referti, il migliore e il peggiore, posto in classifica, cassa azzerata, capo curva della settimana | — |
+| **Lunedì** | Risultato | fantapunti veri dai referti + bonus curva contro il guardiano: si sale o si scende; il migliore e il peggiore, cassa azzerata, capo curva | — |
 | **Martedì** | Indovina chi è | i candidati del mercato di domani in sagoma (serie già pronta: `videos/tiktok-indovina`) | — |
-| **Mercoledì** | Mercato | 2-3 giocatori (personaggi veri) con i numeri veri: «chi compriamo?» | parola = cognome, scadenza giovedì 20:00 |
-| **Venerdì** | Formazione | il risultato del voto, la formazione, «sabato si gioca» | parola = cognome del capitano, scadenza sabato 12:00 |
+| **Mercoledì** | Mercato | un cambio nella rosa: 2-3 giocatori (personaggi veri) con i numeri veri, «chi entra?» | parola = cognome, scadenza giovedì 20:00 |
+| **Venerdì** | Formazione | il risultato del voto, la formazione, il guardiano del castello e il suo punteggio, «sabato si gioca» | parola = cognome del capitano, scadenza sabato 12:00 |
 
 Ogni puntata 25-40 s, verticale 1080x1920. Si chiude sempre con un finale in
 sospeso («Sabato si gioca.», «Domani l'asta.»), mai con un saluto.
@@ -111,17 +130,19 @@ giocatori senza personaggio: nome e foto di squadra, mai un altro giocatore.
 Voce narrante: Tito o un narratore. Da decidere (ElevenLabs o altro); finché non
 c'è, sottotitoli grandi e suono scelto su TikTok. Montaggio a 120 BPM.
 
-## 7. La squadra vera nell'app
+## 7. La squadra (fuori dalla lega vera)
 
-- Un account «Squadra di TikTok» gestito da Alex, iscritto alla **lega pubblica**
-  (migrazioni 013, 029): così chiunque può sfidarla con dati veri.
-- Si parte dalla giornata in corso (a metà stagione): la rosa si fa con
-  un'**asta lampo** a puntate. La curva vota i ruoli chiave (portiere, capitano,
-  attaccante principale); il resto della rosa lo completa Tito nei 500 crediti
-  secondo il listone, e lo si mostra.
-- Formazione e capitano li conferma Alex nell'app prima del blocco della giornata,
-  come deciso dal voto.
-- I fantapunti del lunedì si leggono dall'app (o dal database), mai a mano.
+- Nessun account nell'app e nessuna lega: la squadra vive solo nei video e in un
+  file del progetto (rosa, formazioni, castello, risultati), da cui lo script
+  rifà il pannello.
+- **Rosa di 15 personaggi** (solo `PERSONAGGI_ATTIVI`, per avere il disegno):
+  si costruisce con il voto nelle prime 3 puntate (portiere, capitano, attacco;
+  il resto lo propone Tito), poi **un cambio a settimana** (mercoledì).
+- **Formazione 4-4-2 o 4-3-3** fra i 15, capitano votato il venerdì; il capitano
+  raddoppia bonus e malus come nell'app.
+- I **fantapunti** di ogni giocatore si calcolano con il motore dell'app dai
+  referti della giornata (gli stessi numeri che vede chi gioca); un giocatore che
+  non gioca prende 0 e non c'è panchina (si soffre anche questo, è storia).
 
 ## 8. Strumenti e dati
 
@@ -130,6 +151,8 @@ c'è, sottotitoli grandi e suono scelto su TikTok. Montaggio a 120 BPM.
 - Numeri di TikTok (follower, like): il connettore Windsor.ai ha TikTok organico
   (`tiktok_organic`): se Alex collega il profilo, il pannello si riempie da solo.
   Senza, Alex li scrive prima del montaggio.
+- Squadra: un file `squadra.json` nel progetto video (rosa, formazioni, castello,
+  storico) e uno script che calcola i fantapunti col motore e riempie il pannello.
 - Voti: conteggio dei commenti a mano all'inizio; più avanti uno strumento.
 - Pubblicazione: a mano dall'app TikTok (suoni di tendenza). Metricool o Buffer
   solo per puntate con la musica già dentro (Buffer: una chiamata per
@@ -137,12 +160,12 @@ c'è, sottotitoli grandi e suono scelto su TikTok. Montaggio a 120 BPM.
 
 ## 9. Da fare per partire
 
-1. Alex apre il profilo TikTok (personale) e crea l'account «Squadra di TikTok»
-   nell'app, iscritto alla lega pubblica.
-2. Confermare soglie e sblocchi della mappa (§3) e della cassa (§4).
-3. Puntata 1 «Giorno 1: nasce la squadra»: il patto (§1), la mappa intera, il
-   pannello a zero, la prima decisione (il nome della squadra fra 2 proposte),
-   finale «Domani il primo acquisto.».
+1. Alex apre il profilo TikTok (personale).
+2. Tarare i punteggi dei guardiani (§3) con le giornate già giocate e confermare
+   gli sblocchi dei tifosi (§3b) e la cassa (§4).
+3. Puntata 1 «Giorno 1: nasce la squadra»: il patto (§1), la scalata dei castelli
+   con i guardiani, il pannello a zero, il primo voto (il portiere fra 2 personaggi),
+   finale «Domani il capitano.».
 4. Scegliere la voce (o partire senza).
 5. Bio del profilo: «La squadra di fantacalcio comandata da TikTok · Campionato
    del Titano · Gioca gratis ↓».

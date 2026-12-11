@@ -168,19 +168,17 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const v2 = await p.evaluate((id) => (JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori || []).find((r) => String(r.id) === id), sel);
     et(v2?.stato === 'verificato' && v2.player_id === 'staff_virtus_bianchi', `verificato come staff anche dal modulo da giocatore (${v2?.stato} · ${v2?.player_id})`);
 
-    // la scheda della squadra: senza riga in STAFF_ATTIVI niente; con la riga, il personaggio
+    // la scheda della squadra: chi non ha una riga in STAFF_ATTIVI non mostra niente;
+    // il Domagnano ha la riga vera di Manuel Amati (11/12)
     await p.evaluate(() => { location.hash = '#/'; }); await w(1200);
     await p.click('[data-form="create"]'); await w(250);
     await p.fill('#lname', 'Torneo Staff'); await p.fill('#team', 'Staff FC'); await p.click('#go-create'); await w(1400);
     await p.evaluate(() => { location.hash = '#/listone'; }); await w(900);
+    await p.selectOption('#club', 'virtus'); await w(500);
+    et(!(await p.$('.li-staff')), 'senza riga in STAFF_ATTIVI la scheda della squadra non mostra lo staff');
     await p.selectOption('#club', 'domagnano'); await w(500);
-    et(!(await p.$('.li-staff')), 'senza disegno in STAFF_ATTIVI la scheda della squadra non mostra lo staff');
-    await p.evaluate(async () => { const c = await import('/src/config.js'); c.STAFF_ATTIVI.staff_domagnano_amati = { file: 'staff/x.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }; });
-    await p.selectOption('#club', ''); await w(300); await p.selectOption('#club', 'domagnano'); await w(500);
     const sc = await p.evaluate(() => document.querySelector('.li-staff')?.innerText || '');
     et(/Manuel Amati/.test(sc) && /Allenatore/.test(sc), `con la riga, l'allenatore nella scheda della squadra (${sc.replace(/\s+/g, ' ')})`);
-    await p.selectOption('#club', 'virtus'); await w(500);
-    et(!(await p.$('.li-staff')), 'in un\'altra squadra no');
     et(!errori.length, `staff: nessun errore nella pagina (${errori.join(' | ')})`);
     await ctx.close();
   }

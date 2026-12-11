@@ -175,6 +175,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'domagnano_27', file: 'giocatori/domagnano_27.webp', nome: 'Fortunato', numero: 42 },
   { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
   { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
+  { id: 'sangiovanni_16', file: 'giocatori/sangiovanni_16.webp', nome: 'Gregori', numero: 91 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -237,6 +238,7 @@ export const PERSONAGGI_ATTIVI = {
   domagnano_27: 'giocatori/domagnano_27.webp', // Lorenzo Fortunato (FT-9FAB, 09/12)
   sangiovanni_13: 'giocatori/sangiovanni_13.webp', // Mattia Zanni (FT-MTPW, 10/12)
   cosmos_6: 'giocatori/cosmos_6.webp', // Gabriele Varrella (FT-WLCB, 10/12)
+  sangiovanni_16: 'giocatori/sangiovanni_16.webp', // Emanuele Gregori (FT-36QV, 11/12, testo p2)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel
@@ -247,7 +249,9 @@ export const PERSONAGGI_ATTIVI = {
  * Ritiro: togliere la riga qui e il file dal bucket, entro 7 giorni.
  *   staff_domagnano_rossi: { file: 'staff/staff_domagnano_rossi.webp', nome: 'Mario Rossi', ruolo: 'Allenatore', club: 'domagnano' },
  */
-export const STAFF_ATTIVI = {};
+export const STAFF_ATTIVI = {
+  staff_domagnano_amati: { file: 'staff/staff_domagnano_amati.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }, // FT-8S3S, 11/12 (testo p1, modulo da giocatore)
+};
 /** Lo staff col personaggio di una societa', l'allenatore per primo. */
 export function staffDelClub(clubId, ruoli = []) {
   return Object.entries(STAFF_ATTIVI).filter(([, x]) => x.club === clubId).map(([id, x]) => ({ id, ...x }))

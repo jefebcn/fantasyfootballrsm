@@ -18,9 +18,11 @@ ispiriamo (CLAUDE.md).
 
 | Su TikTok | Nella storia | Cosa fa |
 |---|---|---|
-| **Follower** | **Tifosi** della curva | contatore che non scende mai; a soglie fisse sbloccano nome, maglia, personaggi (§3b) |
-| **Like** | **Crediti** della cassa | si sommano nella settimana; danno il bonus curva nella partita (+1 ogni 500, max +3) e poteri per le decisioni (§4) |
-| **Commento** con la parola indicata | **Voto** | decide formazione, capitano, mercato, nome; vince la parola più scritta entro la scadenza |
+| **Follower** | **Tifosi** = posti occupati nel nostro stadio | la capienza è il numero di follower: lo stadio si riempie davvero (§2b); a soglie fisse sbloccano cose (§3b) |
+| **Like** (di sempre) | **Mattoni** | costruiscono lo stadio pezzo per pezzo e non si perdono (§2b) |
+| **Like** (della settimana) | **Crediti** della cassa | bonus curva nella partita (+1 ogni 500, max +3) e poteri per le decisioni (§4) |
+| **Commento** | **Proposta** e **voto** | nella fondazione si propongono idee (nome, stadio, coro); poi si vota fra le 3 proposte con più like; dopo si votano formazione e capitano |
+| Chi propone l'idea che vince | **Socio fondatore** | il nickname entra nell'«Albo dei fondatori» (puntata e copertina fissata sul profilo) |
 | Il commento con più like della settimana | **Capo curva** | il nome (solo il nickname TikTok) esce nella puntata dopo; niente premi in denaro, niente sorteggi |
 | Giocare nell'app | **Sfidante** | chi gioca a Fantatitano confronta i suoi punti con quelli della Squadra di TikTok nella puntata del lunedì |
 
@@ -43,6 +45,56 @@ pannello di un videogioco:
   castello raggiunto, ultime 3 partite: V vinta, S sconfitta). Mai arrotondati per eccesso, mai inventati.
 - Quando un numero sale durante la puntata, il contatore gira (conteggio animato).
 - Colori: inchiostro #0D1530 al 85 %, scritte bianche, numeri lime #D9F51F.
+
+## 2b. Fase 1 — Fondiamo il club (le prime 4 settimane)
+
+Prima di giocare, la curva **inventa il club**. Niente è deciso da noi: ogni
+elemento nasce dai commenti in due tempi.
+1. **Proposte** (puntata del lunedì): «scrivete il nome che vorreste».
+2. **Ballottaggio** (puntata del mercoledì): le **3 proposte con più like** ai
+   commenti (contati da Alex, scartate le offensive e quelle con marchi o nomi di
+   altri club) diventano le opzioni; si vota con la parola esatta.
+3. **Svelato** (puntata del venerdì): l'elemento vincente prende forma nel video,
+   con il nickname di chi l'ha proposto («proposto da @…») e entra nell'Albo dei
+   fondatori.
+
+| Settimana | Lunedì: proposte | Mercoledì: ballottaggio | Venerdì: svelato |
+|---|---|---|---|
+| 1 | il **nome** del club | nome | nome + i **colori** (ballottaggio fra 3 coppie della tavolozza) |
+| 2 | il **simbolo dello stemma** (un animale, un oggetto del Titano) | simbolo e forma | lo **stemma** disegnato (immagine generata e ripassata a mano, confrontata col voto) |
+| 3 | il **nome dello stadio** | nome dello stadio | la **maglia** di casa (colori + stemma) e la prima pietra dello stadio |
+| 4 | i **versi del coro** (una riga a testa) | i 4 versi migliori | il **coro** cantato (Suno, con i versi vincenti) e la presentazione del club completo |
+
+Alla fine della settimana 4 il club ha: nome, colori, stemma, stadio, maglia,
+coro, l'Albo dei fondatori. Dalla settimana 5 parte la **Fase 2: la scalata dei
+castelli** (§3), con la rosa scelta nelle prime puntate della fase 2.
+
+**Il nostro stadio cresce con la curva.** Ogni follower è un posto occupato: il
+pannello mostra «CAPIENZA 1.240» e nei video gli spalti si riempiono davvero.
+I like di sempre sono **mattoni** e costruiscono lo stadio a livelli, che restano:
+
+| Mattoni (like totali) | Pezzo dello stadio |
+|---|---|
+| 0 | il prato e le porte |
+| 1.000 | le panchine e la linea bianca |
+| 5.000 | la tribuna |
+| 15.000 | la curva con il nostro stemma |
+| 40.000 | le luci della sera |
+| 100.000 | il maxischermo con il coro |
+
+Lo stadio è un disegno nostro (immagini generate nello stile delle foto di
+`social/gol/sfondi`, sempre lo stesso stadio da vicino e da lontano), non un
+impianto vero. È la «casa» delle puntate: si torna lì all'inizio di ognuna.
+
+**Le cose che i tifosi possono tenere:** la **tessera del socio** (immagine
+1080x1920 con nome del club, stemma e «Socio dal giorno N», da salvare come sfondo),
+il **coro** come suono del profilo (chi lo usa nei suoi video porta il club in giro),
+la **maglia** come sfondo. Tutto gratis, niente premi fisici senza il legale.
+
+Regole delle proposte: niente nomi di persone vere, di altri club o di marchi;
+niente parolacce; se una proposta vincente non si può usare, passa la seconda e
+lo si dice nel video. I nickname si mostrano solo se il commento è pubblico,
+mai foto dei profili.
 
 ## 3. La mappa dell'obiettivo: la scalata dei 9 castelli
 
@@ -163,9 +215,10 @@ c'è, sottotitoli grandi e suono scelto su TikTok. Montaggio a 120 BPM.
 1. Alex apre il profilo TikTok (personale).
 2. Tarare i punteggi dei guardiani (§3) con le giornate già giocate e confermare
    gli sblocchi dei tifosi (§3b) e la cassa (§4).
-3. Puntata 1 «Giorno 1: nasce la squadra»: il patto (§1), la scalata dei castelli
-   con i guardiani, il pannello a zero, il primo voto (il portiere fra 2 personaggi),
-   finale «Domani il capitano.».
+3. Puntata 1 «Giorno 1: fondiamo il club»: il patto (§1), lo stadio vuoto con
+   «CAPIENZA 0», la mappa dei castelli in lontananza (la Fase 2), le prime
+   proposte: «Come si chiama il nostro club? Scrivetelo qui sotto.», finale
+   «Mercoledì si vota.».
 4. Scegliere la voce (o partire senza).
 5. Bio del profilo: «La squadra di fantacalcio comandata da TikTok · Campionato
    del Titano · Gioca gratis ↓».

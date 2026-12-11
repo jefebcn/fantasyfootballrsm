@@ -2,12 +2,12 @@
   <style>
     #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
     .sfondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 60%; }
-    #e-parola { position: absolute; left: 120px; width: 768px; top: 360px; text-align: center; font-family: "Anton"; font-size: 270px; line-height: 1; color: var(--inchiostro); }
-    #e-gratis { position: absolute; left: 120px; width: 768px; top: 690px; text-align: center; font-family: "Anton"; font-size: 116px; line-height: 1; color: var(--viola); }
-    #e-tito { position: absolute; left: 150px; top: 1010px; height: 1080px; transform-origin: 50% 100%; }
+    #e-parola { position: absolute; left: 120px; width: 768px; top: 520px; text-align: center; font-family: "Anton"; font-size: 250px; line-height: 1; color: var(--bianco); text-shadow: 0 8px 30px rgba(13,21,48,.55); }
+    #e-gratis { position: absolute; left: 120px; width: 768px; top: 800px; text-align: center; font-family: "Anton"; font-size: 116px; line-height: 1; color: var(--lime); text-shadow: 0 6px 24px rgba(13,21,48,.55); }
+    #e-tito { position: absolute; left: 170px; top: 1060px; height: 1000px; transform-origin: 50% 100%; }
   </style>
   <div id="root" data-composition-id="esiste" data-width="1080" data-height="1920">
-    <img id="ex-sfondo" class="sfondo" src="assets/sfondi/titano-tramonto.jpg" alt="" />
+    <img id="ex-sfondo" class="sfondo" src="assets/sfondi/titano-fuochi.jpg" alt="" />
     <img id="e-tito" src="assets/tito/saluta.webp" alt="Tito che saluta" />
     <div id="e-parola" data-var-text="esiste">ESISTE.</div>
     <div id="e-gratis" data-var-text="gratis">ED È GRATIS</div>
@@ -18,7 +18,7 @@
     tl.fromTo("#e-tito", { y: 700 }, { y: -30, duration: 0.3, ease: "power3.out" }, 0.25);
     tl.to("#e-tito", { y: 0, duration: 0.3, ease: "back.out(3)" }, 0.55);
     tl.fromTo("#e-tito", { rotation: 0 }, { rotation: 4, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.9);
-    tl.fromTo("#e-gratis", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power3.out" }, 0.3);
+    tl.fromTo("#e-gratis", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "power3.out" }, 0.12);
     tl.fromTo("#ex-sfondo", { scale: 1 }, { scale: 1.07, duration: 2, ease: "none" }, 0);
     window.__timelines["esiste"] = tl;
   </script>

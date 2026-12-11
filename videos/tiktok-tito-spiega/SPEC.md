@@ -3,10 +3,10 @@ GOAL:    chi scorre TikTok scopre che esiste un fantacalcio gratis sul campionat
 OUTPUT:  HyperFrames, 1080 x 1920, 30 fps, TikTok (profilo personale: la musica la sceglie Alex
          dall'app; consegna in due file, muto e con la nostra musica)
 TIME:    20 s x 30 = 600 frame
-LOOK:    fondi veri dell'app, mai un colore pieno (Alex, 11/12): campo e cielo (accesso) per
-         gancio e personaggi, campo piu' scuro per i voti, stadio (Home) per la formazione,
-         Titano al tramonto per «Esiste», Titano di notte per il finale; velatura viola sopra,
-         preparata nei file di assets/sfondi (niente filtri CSS). Spinta lenta 1->1.07.
+LOOK:    foto generate dei social (social/gol/sfondi), mai un colore pieno (Alex, 11/12):
+         stadio-rigore (gancio), titano-fuochi (Esiste), stadio-rete scurita in alto (voti),
+         stadio-alto (formazione), stadio-bandierina scurita in alto (personaggi), titano-notte
+         (finale). Spinta lenta 1->1.07. Testi chiari con ombra.
          Titoli Anton 88-270 px maiuscolo; testi Montserrat 800-900 34-56 px.
          Accento lime: «A SAN MARINO?», REFERTI UFFICIALI, TITANO nel marchio, GIOCA GRATIS.
          Tito ritagliato (pose vere), mai schiacciato: solo spostamenti e scala uniforme.

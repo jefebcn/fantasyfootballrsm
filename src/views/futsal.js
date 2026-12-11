@@ -1291,11 +1291,15 @@ let classTot = true, classG = null, classQ = '';
  * la Coppa li scrive chi amministra dalla console (futsal-17, Alex 10/12),
  * con chi li offre.
  */
-function sezPremi(premi = []) {
-  const lista = (premi || []).filter((x) => x && String(x.premio || '').trim()).sort((a, b) => Number(a.posto) - Number(b.posto));
+function sezPremi(premi = [], { podio = false } = {}) {
+  let lista = (premi || []).filter((x) => x && String(x.premio || '').trim()).sort((a, b) => Number(a.posto) - Number(b.posto));
+  // le classifiche del gioco mostrano sempre il podio (Alex, 11/12): i posti 1-3 ancora senza premio dicono «in arrivo»
+  if (podio && lista.length) lista = [...lista, ...[1, 2, 3].filter((n) => !lista.some((x) => Number(x.posto) === n)).map((n) => ({ posto: n }))].sort((a, b) => Number(a.posto) - Number(b.posto));
   return `<div class="a-card fs-premi"><div class="fs-premi-top">${icon('cup', 'ic sm')}<b>Premi</b></div>
-    ${lista.length ? lista.map((x) => `<p><b>${Number(x.posto) || 1}º posto</b><span>${esc(x.premio)}${String(x.offerto_da || '').trim() ? `<small>offerto da ${esc(x.offerto_da.trim())}</small>` : ''}</span></p>`).join('') : '<p class="fs-premi-presto">Premi in arrivo a breve</p>'}</div>`;
+    ${lista.length ? lista.map((x) => `<p${podio && x.posto <= 3 ? ` class="fs-pp${x.posto}"` : ''}><b>${Number(x.posto) || 1}º posto</b>${x.premio ? `<span>${esc(x.premio)}${String(x.offerto_da || '').trim() ? `<small>offerto da ${esc(x.offerto_da.trim())}</small>` : ''}</span>` : '<span class="fs-premi-presto">Premio in arrivo</span>'}</p>`).join('') : '<p class="fs-premi-presto">Premi in arrivo a breve</p>'}</div>`;
 }
+/** Oro, argento e bronzo ai primi tre di una classifica (Alex, 11/12), appena c'è qualche punto. */
+const classePodio = (r) => (r.posto <= 3 && (r.totale ?? r.punti) > 0 ? ` fs-podio fs-p${r.posto}` : '');
 /** I premi di una classifica del futsal: 'generale', l'id di una Serie o 'coppa'. */
 const premiDi = (classifica) => (FS.stato().premi || []).filter((x) => x.classifica === classifica);
 
@@ -1319,12 +1323,12 @@ export const futsalClassifica = {
     return `<main class="a-body fs">
       <div class="chips">${viste.map(([k, l]) => `<a class="chip${k === vista ? ' on' : ''}" href="#/futsal/classifica/${k}">${l}</a>`).join('')}</div>
       <div class="a-card fs-posto"><span><small>Posizione</small><b>${mia ? `${mia.posto}/${righe.length}` : `–/${righe.length}`}</b></span><span><small>${classTot ? 'Punti totali' : `Punti ${classG}ª`}</small><b>${mia ? fmt(mia.totale) : '–'}</b></span></div>
-      ${vista.startsWith('tifosi-') ? '' : sezPremi(premiDi(serie ? serie.id : 'generale'))}
+      ${vista.startsWith('tifosi-') ? '' : sezPremi(premiDi(serie ? serie.id : 'generale'), { podio: true })}
       ${serie && !blocco.length ? `<p class="small muted fs-nota">La ${serie.nome} si gioca dalla ${serie.da}ª alla ${serie.a}ª giornata: la classifica parte con la ${serie.da}ª.</p>` : ''}
       <div class="seg seg-cls"><button data-tot="1" class="${classTot ? 'on' : ''}">Totale</button><button data-tot="0" class="${classTot ? '' : 'on'}">Giornata</button></div>
       ${classTot ? '' : `<select id="fs-cg" class="select">${blocco.map((g) => `<option value="${g}" ${g === classG ? 'selected' : ''}>${g}ª giornata</option>`).join('')}</select>`}
       <input class="field-input" id="fs-cq" placeholder="Cerca una squadra" value="${esc(classQ)}" autocomplete="off" style="margin-top:8px">
-      <div class="a-card fs-list fs-classifica">${righe.filter((r) => !q || squadraDi(r.id).squadra.toLowerCase().includes(q)).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>${squadraDi(r.id).club_cuore ? `tifa ${esc(nomeSq(squadraDi(r.id).club_cuore))} · ` : ''}media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('') || '<p class="small muted" style="padding:12px">Nessuna squadra.</p>'}</div>
+      <div class="a-card fs-list fs-classifica">${righe.filter((r) => !q || squadraDi(r.id).squadra.toLowerCase().includes(q)).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}${classePodio(r)}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>${squadraDi(r.id).club_cuore ? `tifa ${esc(nomeSq(squadraDi(r.id).club_cuore))} · ` : ''}media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('') || '<p class="small muted" style="padding:12px">Nessuna squadra.</p>'}</div>
     </main>`;
   },
   mount(root, ctx) {
@@ -1441,7 +1445,7 @@ export const futsalCoppa = {
     const descr = { completo: 'preliminari in due gironi, poi 8 gironi da quattro e gli ottavi', medio: 'preliminari in due gironi, poi 4 gironi da quattro e i quarti', ridotto: 'gironi da quattro (o cinque), poi il tabellone' };
     if (prima) {
       return `<main class="a-body fs">
-        ${sezPremi(premiDi('coppa'))}
+        ${sezPremi(premiDi('coppa'), { podio: true })}
         <div class="a-card fs-hero"><span class="chip">Coppa FantaFutsal · si parte con la ${COPPA.preliminari[0]}ª</span>
           <h3>${formato ? `Con ${ammessi.length} iscritti: ${descr[formato.nome]}` : `Servono almeno 8 iscritti: ora sono ${ammessi.length}`}</h3>
           <p class="small muted">Il sorteggio si fa alla chiusura della ${COPPA.preliminari[0]}ª giornata${inizio ? ` (${quando(inizio)})` : ''}: partecipa chi è iscritto in quel momento. Nessuna squadra in più: conta quella della giornata. Finale alla ${COPPA.finale}ª.</p></div>
@@ -1469,7 +1473,7 @@ export const futsalCoppa = {
     const prelim = c.preliminari ? `${sec('Preliminari', `${COPPA.preliminari.join('–')}ª`)}<p class="small muted fs-nota">Due gironi, 4 sfide ciascuno: passano i primi ${c.formato.passanoPerGirone}; ${SPAREGGI}.</p>${mioPrima(c.preliminari).map((g) => `${sec(`Girone ${g.nome}${g.classifica.some((r) => r.id === me) ? ' · il tuo' : ''}`, `${g.classifica.length} squadre`)}${tabellaGirone(g, { passano: c.formato.passanoPerGirone, limite: c.formato.passanoPerGirone, chiave: g.nome })}`).join('')}` : '';
     // a coppa finita in cima il campione; durante, prima la fase in corso
     return `<main class="a-body fs">
-      ${campione}${miaCoppa(c, ammessi)}${sezPremi(premiDi('coppa'))}
+      ${campione}${miaCoppa(c, ammessi)}${sezPremi(premiDi('coppa'), { podio: true })}
       ${tabellone}${gironi}${prelim}
     </main>`;
   },
@@ -1617,7 +1621,7 @@ export const futsalLega = {
     if (l.tipo === 'somma') {
       const giornate = F.giocate().filter((g) => g >= dalla(l));
       corpo = `${!giornate.length ? `<p class="small muted fs-nota">La classifica parte dalla ${dalla(l)}ª giornata: i punti arrivano con i referti.</p>` : ''}
-        <div class="a-card fs-list fs-classifica">${classificaSomma(membri, giornate, FS.punti).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('')}</div>`;
+        <div class="a-card fs-list fs-classifica">${classificaSomma(membri, giornate, FS.punti).map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}${classePodio(r)}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>media ${fmt(r.media)}</span></span><span class="fv">${fmt(r.totale)}</span></div>`).join('')}</div>`;
     } else if (!l.avvio_giornata) {
       const pt = partenzaTesta(l);
       const due = membri.length < 2 ? ' Servono almeno due squadre: con una sola aspetta la giornata dopo.' : '';
@@ -1627,7 +1631,7 @@ export const futsalLega = {
       const turni = calendarioTesta(l.membri_avvio, l.avvio_giornata);
       const { classifica, partite } = classificaScontri(l.membri_avvio, turni, FS.punti, { mediaAlRiposo: true });
       const prossima = partite.find((p) => p.sfide.some((s) => s.pa == null)) || partite.at(-1);
-      corpo = `<div class="a-card fs-list fs-classifica">${classifica.map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>${r.vinte}V ${r.pari}N ${r.perse}P · ${fmt(r.fatti)} fatti</span></span><span class="fv">${r.punti}</span></div>`).join('')}</div>
+      corpo = `<div class="a-card fs-list fs-classifica">${classifica.map((r) => `<div class="vr fs-tocca${r.id === FS.io()?.user_id ? ' fs-mia' : ''}${classePodio(r)}" data-chi="${esc(r.id)}" role="button" tabindex="0"><span class="fs-pos">${r.posto}</span>${stemmaSq(squadraDi(r.id), 'fs-crest')}<span class="nm"><b>${esc(squadraDi(r.id).squadra)}</b><span>${r.vinte}V ${r.pari}N ${r.perse}P · ${fmt(r.fatti)} fatti</span></span><span class="fv">${r.punti}</span></div>`).join('')}</div>
         ${prossima ? `${sec(`${prossima.giornata}ª giornata`)}<div class="a-card fs-list">${prossima.sfide.map((x) => sfidaHtml(x)).join('')}</div>` : ''}`;
     }
     // si invita finché si può entrare: una testa a testa avviata è chiusa

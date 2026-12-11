@@ -61,12 +61,17 @@ mer mercato (1 cambio), ven formazione e capitano.
 - **Animazione in cartone piatto**, contorni neri spessi, colori pieni: lo stesso
   stile dei personaggi dei giocatori nell'app. Niente foto ferme, niente colori pieni
   come fondo.
-- Il mondo: un **campetto in salita in cima al monte**, con le tre torri del Titano
+- **Proporzioni (Alex 11/12)**: camera a terra dentro il campo, orizzonte alto (~38%),
+  ogni oggetto poggia sul prato con la sua ombra e ha l'altezza giusta per la distanza
+  (misura reale × 0,434 × distanza dei piedi dall'orizzonte, in px su 1920); la camera
+  si sposta sull'oggetto invece di farlo cadere gigante. Tito ~1,6 m, capretta ~0,6 m
+  seduta, zaino 0,45 m, tenda 1,3 m; due zaini distanti 3 m come pali.
+- Il mondo: un **campetto in cima al monte** (panorama largo), con le tre torri del Titano
   sullo sfondo e il cielo viola-lime. Oggetti-gag: due zaini come porte, una tenda come
   spogliatoio, una **capretta** con la sciarpa viola = il primo tifoso (gag fissa).
 - Tito parla in **prima persona**: è il presidente («Oggi ho fondato un club»), tiene
   un cartello col nome provvisorio.
-- Ritmo a battuta: domanda/risposta ogni 1,5 s («STADIO? UN PRATO IN SALITA.»,
+- Ritmo a battuta: domanda/risposta ogni 1,5 s («STADIO? UN PRATO SUL MONTE.»,
   «PORTE? DUE ZAINI.», «SPOGLIATOIO? UNA TENDA.», «TIFOSI? ZERO. …ANZI, UNA.»).
 - Verticale 1080x1920, 30-40 s, testi grandi (Anton bianco/lime con ombra), scritte
   dentro la zona sicura di TikTok (y 288-1248, x 120-888; sotto y 840 x ≤ 780).

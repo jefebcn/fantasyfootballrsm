@@ -149,6 +149,25 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const v = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori || []).slice(-1)[0]);
     et(v?.stato === 'verificato' && v.player_id === 'staff_domagnano_amati', `verificato con la chiave dello staff (${v?.stato} · ${v?.player_id})`);
 
+    // chi è dello staff ma ha usato il modulo da giocatore (Amati, 11/12): in console
+    // «Non è nel listone: allenatore o staff» porta alla chiave, e si verifica lo stesso
+    await p.evaluate(() => { localStorage.removeItem('ft.personaggio'); location.hash = '#/personaggio'; }); await w(900);
+    await p.fill('#pg-nome', 'Luigi Bianchi'); await p.selectOption('#pg-squadra', 'Virtus'); await p.fill('#pg-numero', '99');
+    await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
+    await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
+    await p.evaluate(() => { location.hash = '#/admin/console'; }); await p.reload({ waitUntil: 'load' });
+    await p.waitForFunction(() => /Luigi Bianchi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
+    const sel = await p.evaluate(() => { const r = [...document.querySelectorAll('.adm-ades')].find((x) => /Luigi Bianchi/.test(x.innerText)); return r?.querySelector('select[data-ades-gioc]')?.dataset.adesGioc; });
+    et(!!sel && await p.evaluate((id) => !!document.querySelector(`select[data-ades-gioc="${id}"] option[value="__staff"]`), sel), 'richiesta da giocatore: nel menu c\'è «allenatore o staff»');
+    await p.selectOption(`select[data-ades-gioc="${sel}"]`, '__staff'); await w(500);
+    const k2 = await p.evaluate((id) => document.querySelector(`input[data-ades-gioc="${id}"][data-staff]`)?.value, sel);
+    et(k2 === 'staff_virtus_bianchi', `scelto lo staff, compare la chiave (${k2})`);
+    await p.setInputFiles(`[data-ades-file="${sel}"]`, { name: 'dm.png', mimeType: 'image/png', buffer: PNG });
+    await p.click(`[data-ades-ver="${sel}|instagram"]`);
+    await p.waitForFunction(() => /Verificato/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+    const v2 = await p.evaluate((id) => (JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori || []).find((r) => String(r.id) === id), sel);
+    et(v2?.stato === 'verificato' && v2.player_id === 'staff_virtus_bianchi', `verificato come staff anche dal modulo da giocatore (${v2?.stato} · ${v2?.player_id})`);
+
     // la scheda della squadra: senza riga in STAFF_ATTIVI niente; con la riga, il personaggio
     await p.evaluate(() => { location.hash = '#/'; }); await w(1200);
     await p.click('[data-form="create"]'); await w(250);

@@ -855,25 +855,27 @@ function resto(adesioni, stato, ordine) {
     const st = stato(a);
     const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
     const legato = a.player_id && S.playersById.get(a.player_id);
-    const staff = ruoloStaff(a);
+    // staff: dalla nota (modulo p2) o scelto qui, per chi ha usato il modulo da giocatore (Amati, 11/12)
+    const memo = scelti.get(String(a.id)) || {};
+    const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
     // del futsal: squadra «… Futsal» dal modulo, o giocatore del futsal (id «f…») segnato a mano (Rossini, 02/12)
     const futsal = / Futsal$/.test(a.squadra || '') || /^f\d+$/.test(a.player_id || '');
     const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
       a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
       a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : ''].filter(Boolean);
-    const memo = scelti.get(String(a.id)) || {};
     const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
     const scegli = st === 'attesa' && futsal ? `<span class="small"><b>Futsal:</b> la verifica si apre con i personaggi del futsal (prossima settimana). Il codice tienilo da parte.</span>
       <div class="azioni"><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
       : st === 'attesa' && staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
       <input class="field-input mono" id="ades-staff-${a.id}" data-ades-gioc="${a.id}" data-staff="1" value="${esc(memo.pid || chiaveStaff(a))}" autocomplete="off" spellcheck="false">
       <span class="small muted">Non è nel listone: con questa chiave va in STAFF_ATTIVI (src/config.js) e compare nella scheda della squadra.</span>
+      ${ruoloStaff(a) ? '' : `<span class="small">Ha usato il modulo da giocatore (testo ${esc((a.versione || '').split(' · ')[0] || '?')}): il ruolo nello staff lo scrivi tu in STAFF_ATTIVI. <button class="chip" type="button" data-ades-giocatore="${a.id}">È un giocatore</button></span>`}
       <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
       <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
       ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
       <div class="azioni"><button class="chip" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
       : st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
-      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}</select>
+      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}${/^Personaggio/.test(a.nota || '') ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
       <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
       <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
       ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
@@ -1454,6 +1456,8 @@ export const adminConsole = {
       const memo = scelti.get(id) || {};
       if (f && f.files?.[0]) memo.file = f.files[0];
       if (g) memo.pid = g.value;
+      // «allenatore o staff» dal menu: la riga diventa quella dello staff, con la chiave proposta
+      if (g && g.value === '__staff') { memo.staff = true; memo.pid = undefined; scelti.set(id, memo); ctx.render(); return; }
       scelti.set(id, memo);
     });
     root.querySelector('main').addEventListener('click', async (e) => {
@@ -1615,20 +1619,22 @@ export const adminConsole = {
         catch (err) { ctx.toast(err.message || 'Non è stato possibile'); ri.disabled = false; }
         return;
       }
+      const tg = e.target.closest('[data-ades-giocatore]');
+      if (tg) { const memo = scelti.get(tg.dataset.adesGiocatore) || {}; memo.staff = false; memo.pid = undefined; scelti.set(tg.dataset.adesGiocatore, memo); ctx.render(); return; }
       const av = e.target.closest('[data-ades-ver]');
       if (av) {
         const [id, come] = av.dataset.adesVer.split('|');
         const a = (cache.adesioni || []).find((x) => String(x.id) === id); if (!a) return;
         const memo = scelti.get(id) || {};
         const pid = (root.querySelector(`[data-ades-gioc="${id}"]`)?.value || memo.pid || '').trim();
-        const staff = ruoloStaff(a);
+        const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
         const p = !staff && pid && S.playersById.get(pid);
         if (staff ? !chiaveStaffOk(pid) : !p) { ctx.toast(staff ? 'La chiave dello staff è staff_società_cognome, minuscole senza spazi' : 'Scegli prima quale giocatore è'); return; }
         const file = root.querySelector(`[data-ades-file="${id}"]`)?.files?.[0] || memo.file;
         if (!file) { ctx.toast('Allega lo screenshot del messaggio: è la prova della verifica'); return; }
         if (file.size > 20 * 1024 * 1024) { ctx.toast('Lo screenshot supera 20 MB'); return; }
         const via = come === 'societa' ? 'dalla società' : 'via Instagram';
-        const domanda = staff ? `Confermi che ${a.nome} è ${staff.toLowerCase()} (${a.squadra}), verificato ${via}? La chiave del personaggio sarà ${pid}.`
+        const domanda = staff ? `Confermi che ${a.nome} è ${ruoloStaff(a) ? staff.toLowerCase() : 'dello staff'} (${a.squadra}), verificato ${via}? La chiave del personaggio sarà ${pid}.`
           : `Confermi che ${a.nome} è ${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}, verificato ${via}? ${a.scelta === 'aderisco' ? 'Avrà il bollino «Ha aderito».' : 'Nell\'app comparirà come «Giocatore».'}`;
         if (!confirm(domanda)) return;
         av.disabled = true;

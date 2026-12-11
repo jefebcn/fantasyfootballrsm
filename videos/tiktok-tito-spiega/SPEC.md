@@ -9,7 +9,8 @@ LOOK:    foto generate dei social (social/gol/sfondi), mai un colore pieno (Alex
          (finale). Spinta lenta 1->1.07. Testi chiari con ombra.
          Titoli Anton 88-270 px maiuscolo; testi Montserrat 800-900 34-56 px.
          Accento lime: «A SAN MARINO?», REFERTI UFFICIALI, TITANO nel marchio, GIOCA GRATIS.
-         Tito ritagliato (pose vere), mai schiacciato: solo spostamenti e scala uniforme.
+         Tito ritagliato (pose vere), sempre intero coi piedi in campo (alto 750-1010 px), mai
+         schiacciato: solo spostamenti e scala uniforme.
 OBJECTS: Tito (indica, braccia, saluta), corona disegnata a mano (maschera), campo della formazione con i personaggi dei giocatori,
          tasto giallo «Conferma formazione», avviso «Formazione salvata», 23 personaggi.
 MOTION:  entrate a timbro: scala 1.35->1 in 6 frame, back.out(2.2); Tito: sale con squash

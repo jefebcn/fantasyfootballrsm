@@ -3,7 +3,9 @@
  *
  *   node scripts/anteprima-link.cjs      (col server locale sulla 4173)
  *
- * Scrive media/anteprima.jpg, 1200x630: e' la misura che WhatsApp, Telegram
+ * Scrive media/anteprima-titano.jpg, 1200x630 (nome nuovo l'11/12: Instagram e
+ * WhatsApp tengono in memoria l'immagine vecchia per indirizzo, e la vecchia
+ * diceva «Campionato Sammarinese»): e' la misura che WhatsApp, Telegram
  * e gli altri usano per la scheda grande sotto il messaggio. Ogni invito a
  * una lega passa da li', e senza questa immagine il link arriva nudo — un
  * indirizzo blu in mezzo al testo, che sembra lo spam di tutti i giorni.
@@ -42,10 +44,10 @@ const BASE = process.env.BASE || 'http://localhost:4173';
     </style></head>
     <body><div class="dentro">
       <i class="marchio" role="img" aria-label="Fantatitano"></i>
-      <p>Il fantacalcio del <b>Campionato Sammarinese</b></p>
+      <p>Il fantacalcio del <b>campionato del Titano</b></p>
     </div></body></html>`, { waitUntil: 'load' });
   await g.evaluate(() => document.fonts && document.fonts.ready); await g.waitForTimeout(600);
-  const fuori = path.join(__dirname, '..', 'media', 'anteprima.jpg');
+  const fuori = path.join(__dirname, '..', 'media', 'anteprima-titano.jpg');
   await g.screenshot({ path: fuori, type: 'jpeg', quality: 86 });
   const kb = Math.round(fs.statSync(fuori).size / 1024);
   console.log(`${fuori}  ${kb} kB`);

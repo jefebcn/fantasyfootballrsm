@@ -3097,6 +3097,8 @@ div.fs-slot2{cursor:default}
 .fs-slot2 b{font:700 12px var(--font-body);background:rgba(11,18,32,.82);padding:2px 7px;border-radius:6px;max-width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fs-slot2 small{font:600 10px var(--font-body);color:#2a1a08;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:5px;max-width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fs-mg{position:relative;width:58px;display:block}
+.fs-mg .fs-pg{display:block;width:100%;aspect-ratio:64/70;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.fs-conpg .fs-maglia{display:none}
 .fs-num{position:absolute;inset:30% 0 auto;text-align:center;font:800 17px var(--font-display);font-style:normal;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fs-cap{position:absolute;top:-2px;left:-6px;width:20px;height:20px;border-radius:50%;background:var(--fs-evid);color:var(--fs-scuro);font:800 10px var(--font-display);font-style:normal;display:grid;place-items:center;border:2px solid #fff}
 .fs-pt{position:absolute;top:-4px;right:-12px;min-width:30px;text-align:center;padding:2px 5px;border-radius:8px;background:var(--fs-scuro);color:#fff;border:2px solid #fff;font:700 11px var(--font-data);font-style:normal}
@@ -3132,6 +3134,18 @@ div.fs-slot2{cursor:default}
 .fs-sfida span.r.vince::before{content:"✓ ";color:var(--positive,#1B998B)}
 .fs-sfida small{grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:11.5px;margin-top:-2px}
 .fs-mia,.fs-sfida.fs-mia{background:color-mix(in srgb,var(--primary) 14%,transparent)}
+/* il podio delle classifiche del futsal: oro, argento, bronzo (Alex, 11/12) */
+.fs-classifica .fs-p1{background:linear-gradient(90deg,rgba(212,175,55,.34),rgba(212,175,55,.08))}
+.fs-classifica .fs-p2{background:linear-gradient(90deg,rgba(168,178,189,.38),rgba(168,178,189,.08))}
+.fs-classifica .fs-p3{background:linear-gradient(90deg,rgba(205,127,50,.32),rgba(205,127,50,.07))}
+.fs-classifica .fs-podio .fs-pos{display:grid;place-items:center;width:28px;height:28px;min-width:28px;border-radius:50%;color:#1b1407;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.fs-classifica .fs-p1 .fs-pos{background:linear-gradient(145deg,#F7DD72,#C9A227)}
+.fs-classifica .fs-p2 .fs-pos{background:linear-gradient(145deg,#ECEFF2,#A3ADB8)}
+.fs-classifica .fs-p3 .fs-pos{background:linear-gradient(145deg,#E9A66A,#A8662E);color:#fff}
+.fs-classifica .fs-podio.fs-mia{box-shadow:inset 4px 0 0 var(--primary)}
+.fs-premi p.fs-pp1 b{color:#B8901A}
+.fs-premi p.fs-pp2 b{color:#7D8894}
+.fs-premi p.fs-pp3 b{color:#A8662E}
 .fs-taglio{display:flex;align-items:center;gap:8px;padding:6px 12px;font:700 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
 .fs-taglio::before,.fs-taglio::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.6}
 .fs-taglio.puntini{color:var(--text-muted);justify-content:center;letter-spacing:.3em}
@@ -3968,6 +3982,11 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .li-tabella .li-riga{gap:4px;padding:8px 2px 8px 12px}
 .li-tabella .li-riga .nm{flex:1;margin-left:6px}
 .li-tabella .li-stella{width:34px}
+.li-staff{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.li-staff figure{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 6px;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.12));flex:none}
+.li-staff img{width:52px;height:64px;object-fit:contain;border-radius:10px;background:#fff}
+.li-staff figcaption{display:flex;flex-direction:column;line-height:1.2}
+.li-staff figcaption span{font-size:12px;color:var(--text-muted)}
 .li-num{flex:none;width:32px;text-align:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-muted)}
 .li-num.on{color:var(--text);font-weight:800;font-size:14px}
 .li-testa{display:flex;align-items:center;gap:4px;padding:6px 2px 6px 12px;background:color-mix(in srgb,var(--text) 4%,var(--surface))}

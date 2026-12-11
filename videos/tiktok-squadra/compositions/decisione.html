@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .anton { position: absolute; left: 120px; width: 768px; text-align: center; font-family: "Anton"; line-height: 1; color: var(--bianco); text-shadow: 0 6px 0 rgba(13,21,48,.9), 0 10px 26px rgba(13,21,48,.6); }
+    .k { color: var(--lime); }
+
+    #d-sf { position: absolute; left: -760px; top: 0; width: 3440px; height: 1920px; transform-origin: 1300px 960px; }
+    #d-velo { position: absolute; inset: 0; background: rgba(13,21,48,.62); }
+    #d-chip { position: absolute; left: 120px; width: 768px; top: 432px; text-align: center; }
+    #d-chip span { display: inline-block; font-family: "Anton"; font-size: 46px; color: var(--inchiostro); background: var(--lime); padding: 4px 20px 8px; }
+    #d-q1 { top: 500px; font-size: 96px; }
+    #d-q2 { top: 600px; font-size: 96px; color: var(--lime); }
+    #d-cl { position: absolute; left: 140px; top: 720px; width: 620px; padding: 14px 18px; border-radius: 22px; background: rgba(13,21,48,.94); border: 4px solid var(--lime); }
+    #d-cl h4 { font-family: "Montserrat"; font-weight: 900; font-size: 30px; color: var(--lime); text-align: center; margin-bottom: 6px; }
+    .c-r { display: flex; justify-content: space-between; height: 46px; align-items: center; padding: 0 10px; border-bottom: 1px solid rgba(255,255,255,.12); font-family: "Montserrat"; font-weight: 900; font-size: 28px; color: var(--bianco); }
+    .c-r em { font-style: normal; color: rgba(255,255,255,.7); font-weight: 800; }
+    .com { position: absolute; left: 140px; width: 620px; height: 104px; border-radius: 20px; background: var(--bianco); box-shadow: 0 8px 0 var(--inchiostro); display: flex; align-items: center; gap: 16px; padding: 0 22px; }
+    .com i { width: 56px; height: 56px; border-radius: 50%; background: #c9c3e8; flex: none; }
+    .com small { display: block; font-family: "Montserrat"; font-weight: 800; font-size: 28px; color: #6b7280; }
+    .com b { display: block; font-family: "Montserrat"; font-weight: 900; font-size: 36px; color: var(--inchiostro); }
+    #d-vince { position: absolute; left: 120px; width: 660px; top: 1000px; text-align: center; }
+    #d-vince span { display: inline-block; font-family: "Anton"; font-size: 46px; color: var(--bianco); background: var(--viola); padding: 6px 22px 10px; border-radius: 12px; }
+    #d-nota { position: absolute; left: 120px; width: 660px; top: 1080px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 38px; line-height: 1.25; color: var(--bianco); text-shadow: 0 4px 14px rgba(13,21,48,.9); }
+    #d-capra { position: absolute; left: 70px; top: 1520px; width: 190px; height: 280px; }
+    #d-freccia { position: absolute; left: 470px; top: 1140px; font-family: "Anton"; font-size: 90px; color: var(--lime); }
+  </style>
+  <div id="root" data-composition-id="decisione" data-width="1080" data-height="1920">
+    <img id="d-sf" src="assets/mondo/panorama.jpg" alt="" />
+    <div id="d-velo"></div>
+    <div id="d-chip"><span>PRIMA DECISIONE</span></div>
+    <div id="d-q1" class="anton">IN CHE CASTELLO</div>
+    <div id="d-q2" class="anton">NASCE IL CLUB?</div>
+    <div id="d-cl"><h4>CLASSIFICA CASTELLI</h4><div class="c-r"><span>ACQUAVIVA</span><em>0 voti</em></div><div class="c-r"><span>BORGO MAGGIORE</span><em>0 voti</em></div><div class="c-r"><span>CHIESANUOVA</span><em>0 voti</em></div><div class="c-r"><span>CITTÀ</span><em>0 voti</em></div><div class="c-r"><span>DOMAGNANO</span><em>0 voti</em></div><div class="c-r"><span>FAETANO</span><em>0 voti</em></div><div class="c-r"><span>FIORENTINO</span><em>0 voti</em></div><div class="c-r"><span>MONTEGIARDINO</span><em>0 voti</em></div><div class="c-r"><span>SERRAVALLE</span><em>0 voti</em></div></div>
+    <div id="d-c1" class="com" style="top:740px"><i></i><div><small>il_tuo_nome</small><b>DOMAGNANO!!</b></div></div>
+    <div id="d-c2" class="com" style="top:870px"><i></i><div><small>il_tuo_amico</small><b>SERRAVALLE, VOTATE!</b></div></div>
+    <div id="d-vince"><span>IL PIÙ NOMINATO VINCE</span></div>
+    <div id="d-nota">Non sei del Titano? Scrivi la tua città.<br><span class="k">Domani si sceglie il nome.</span></div>
+    <img id="d-capra" src="assets/mondo/capretta.webp" alt="" />
+    <div id="d-freccia">↓</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function timbro(sel, t, r) {
+      tl.fromTo(sel, { scale: 1.6, opacity: 0, rotation: r || 0 }, { scale: 1, opacity: 1, rotation: r || 0, duration: 0.18, ease: "back.out(2.6)" }, t);
+    }
+    function via(sel, t) { tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.1 }, t); }
+
+    tl.fromTo("#d-sf", { scale: 1.0 }, { scale: 1.06, duration: 10, ease: "none" }, 0);
+    timbro("#d-chip", 0, -2); timbro("#d-q1", 0.5); timbro("#d-q2", 1.0);
+    tl.fromTo("#d-cl", { y: 400, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.5);
+    tl.to("#d-cl", { y: 400, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.3);
+    tl.fromTo("#d-c1", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 4.5);
+    tl.fromTo("#d-c2", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 5.0);
+    timbro("#d-vince", 5.5, -2);
+    tl.fromTo("#d-nota", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 6.0);
+    tl.fromTo("#d-capra", { y: 400, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 6.5);
+    tl.fromTo("#d-freccia", { y: -20, opacity: 0 }, { y: 20, opacity: 1, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 6.5);
+    window.__timelines["decisione"] = tl;
+  </script>
+</template>

@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .sfondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 60%; }
+    .f-titolo { position: absolute; left: 120px; width: 768px; top: 290px; text-align: center; font-family: "Anton"; font-size: 104px; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.6); }
+    #f-campo { position: absolute; left: 130px; top: 430px; width: 640px; height: 810px; border-radius: 30px; overflow: hidden;
+      background: repeating-linear-gradient(180deg, #2E9E4F 0 90px, #36AD58 90px 180px);
+      box-shadow: 0 24px 48px rgba(0,0,0,.35); border: 8px solid var(--bianco); }
+    .f-linea { position: absolute; border: 5px solid rgba(255,255,255,.75); }
+    #f-meta { left: -10px; right: -10px; top: 397px; height: 0; border-width: 5px 0 0 0; }
+    #f-cerchio { left: 230px; top: 307px; width: 180px; height: 180px; border-radius: 50%; }
+    #f-area1 { left: 150px; top: -10px; width: 340px; height: 130px; }
+    #f-area2 { left: 150px; bottom: -10px; width: 340px; height: 130px; }
+    .f-gioc { position: absolute; width: 170px; height: 196px; margin-left: -85px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; transform-origin: 50% 100%; }
+    .f-gioc img { height: 158px; max-width: 170px; object-fit: contain; display: block; }
+    .f-gioc b { font-family: "Montserrat"; font-weight: 800; font-size: 28px; line-height: 1; color: var(--bianco); background: var(--inchiostro); padding: 5px 10px 6px; border-radius: 8px; margin-top: -6px; white-space: nowrap; }
+    .f-carta { position: absolute; left: 130px; top: 470px; width: 640px; height: 711px; border-radius: 30px; overflow: hidden; border: 8px solid var(--bianco); box-shadow: 0 24px 48px rgba(0,0,0,.35); }
+    .f-carta img { position: absolute; left: 0; width: 100%; }
+    #f-img05 { top: -212px; }
+    #f-img06 { top: -586px; }
+    #f-tocco { position: absolute; left: 400px; top: 918px; width: 100px; height: 100px; border-radius: 50%; border: 10px solid var(--lime); }
+  </style>
+  <div id="root" data-composition-id="formazione" data-width="1080" data-height="1920">
+    <img id="fx-sfondo" class="sfondo" src="assets/sfondi/stadio-alto.jpg" alt="" />
+    <div id="f-fase1" class="clip" data-start="0" data-duration="2.9">
+      <div id="f-t1" class="f-titolo">SCHIERA I TUOI 11</div>
+      <div id="f-campo">
+        <i id="f-meta" class="f-linea"></i><i id="f-cerchio" class="f-linea"></i>
+        <i id="f-area1" class="f-linea"></i><i id="f-area2" class="f-linea"></i>
+      </div>
+      <!-- 4-4-2: ruoli dal listone, 11 societa' diverse, solo personaggi con consenso -->
+      <div class="f-gioc f-a" style="left:330px;top:452px"><img src="assets/pers/faetano_25.webp" alt="" /><b>Rivas</b></div>
+      <div class="f-gioc f-a" style="left:570px;top:452px"><img src="assets/pers/lafiorita_22.webp" alt="" /><b>Bonetti</b></div>
+      <div class="f-gioc f-c" style="left:205px;top:650px"><img src="assets/pers/cosmos_13.webp" alt="" /><b>Lisi</b></div>
+      <div class="f-gioc f-c" style="left:368px;top:650px"><img src="assets/pers/fiorentino_14.webp" alt="" /><b>Azzurro</b></div>
+      <div class="f-gioc f-c" style="left:532px;top:650px"><img src="assets/pers/virtus_12.webp" alt="" /><b>Amati</b></div>
+      <div class="f-gioc f-c" style="left:695px;top:650px"><img src="assets/pers/murata_20.webp" alt="" /><b>Ruocco</b></div>
+      <div class="f-gioc f-d" style="left:205px;top:846px"><img src="assets/pers/domagnano_9.webp" alt="" /><b>Nanni</b></div>
+      <div class="f-gioc f-d" style="left:368px;top:846px"><img src="assets/pers/cailungo_7.webp" alt="" /><b>Montalti</b></div>
+      <div class="f-gioc f-d" style="left:532px;top:846px"><img src="assets/pers/sangiovanni_8.webp" alt="" /><b>Osmani</b></div>
+      <div class="f-gioc f-d" style="left:695px;top:846px"><img src="assets/pers/academy_5.webp" alt="" /><b>Ciacci</b></div>
+      <div class="f-gioc f-p" style="left:450px;top:1032px"><img src="assets/pers/juvenes_2.webp" alt="" /><b>Colella</b></div>
+    </div>
+    <div id="f-fase2" class="clip" data-start="2.9" data-duration="2.4">
+      <div id="f-t2" class="f-titolo">CONFERMA. FATTO.</div>
+      <div id="f-carta" class="f-carta">
+        <img id="f-img05" src="assets/app/05-conferma.webp" alt="" />
+        <img id="f-img06" src="assets/app/06-salvata-toast.webp" alt="" />
+      </div>
+      <i id="f-tocco"></i>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-t1", { scale: 1.35 }, { scale: 1, duration: 0.2, ease: "back.out(2.2)" }, 0);
+    tl.fromTo("#f-campo", { y: 900 }, { y: 0, duration: 0.3, ease: "power3.out" }, 0);
+    const righe = [[".f-p", 0.35], [".f-d", 0.7], [".f-c", 1.15], [".f-a", 1.6]];
+    righe.forEach(([sel, t]) => {
+      tl.fromTo(sel, { y: -160, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.8)", stagger: 0.07 }, t);
+    });
+    tl.fromTo("#f-t2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.2)" }, 2.9);
+    tl.fromTo("#f-img06", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.55);
+    tl.fromTo("#f-tocco", { scale: 0.3, opacity: 0 }, { scale: 0.3, opacity: 1, duration: 0.05 }, 3.3);
+    tl.to("#f-tocco", { scale: 1.6, opacity: 0, duration: 0.4, ease: "power2.out" }, 3.35);
+    tl.fromTo("#f-carta", { scale: 1 }, { scale: 1.04, duration: 0.15, ease: "power2.out" }, 3.55);
+    tl.to("#f-carta", { scale: 1, duration: 0.3, ease: "back.out(3)" }, 3.7);
+    tl.fromTo("#fx-sfondo", { scale: 1 }, { scale: 1.07, duration: 5.3, ease: "none" }, 0);
+    window.__timelines["formazione"] = tl;
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .sf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 55%; }
+    .anton { position: absolute; left: 120px; width: 768px; text-align: center; font-family: "Anton"; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.6); }
+    .cap { position: absolute; left: 120px; width: 768px; top: 1090px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 50px; line-height: 1.2; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.8); }
+    .cap span { display: inline-block; }
+    .k { color: var(--lime); }
+
+    #root { background: transparent; }
+    #h-barra { position: absolute; left: 124px; top: 292px; width: 660px; height: 108px; border-radius: 22px; background: rgba(13,21,48,.94); border: 3px solid rgba(217,245,31,.55); display: flex; align-items: center; padding: 0 18px; gap: 12px; }
+    #h-corona { width: 62px; height: 54px; background: var(--lime); -webkit-mask: url("assets/brand/corona-mask.png") center / contain no-repeat; mask: url("assets/brand/corona-mask.png") center / contain no-repeat; flex: none; }
+    #h-sx { flex: 1; }
+    #h-giorno { font-family: "Anton"; font-size: 40px; line-height: 1; color: var(--bianco); }
+    #h-club { font-family: "Montserrat"; font-weight: 800; font-size: 28px; letter-spacing: -0.5px; color: var(--lime); margin-top: 4px; white-space: nowrap; }
+    .h-num { width: auto; padding: 0 2px; text-align: center; position: relative; }
+    .h-lab { font-family: "Montserrat"; font-weight: 800; font-size: 28px; color: var(--bianco); }
+    .h-val { position: relative; height: 52px; }
+    .h-val { min-width: 90px; }
+    .h-val b { position: absolute; left: 0; right: 0; font-family: "Anton"; font-size: 50px; line-height: 1.04; color: var(--lime); font-weight: normal; }
+
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="h-barra" data-layout-allow-overflow>
+      <i id="h-corona"></i>
+      <div id="h-sx"><div id="h-giorno">GIORNO 1</div><div id="h-club">CLUB SENZA NOME</div></div>
+      <div class="h-num"><div class="h-lab">TIFOSI</div><div class="h-val"><b id="h-cap0">0</b><b id="h-cap1">1</b></div></div>
+      <div class="h-num"><div class="h-lab">CREDITI</div><div class="h-val"><b id="h-mat0">0</b><b id="h-mat1">1</b></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // parole dei sottotitoli una alla volta
+    function parole(sel, t, passo) {
+      document.querySelectorAll(sel + " span").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + i * (passo || 0.09));
+      });
+    }
+    function timbro(sel, t, r) {
+      tl.fromTo(sel, { scale: 1.5, opacity: 0, rotation: r || 0 }, { scale: 1, opacity: 1, rotation: r || 0, duration: 0.18, ease: "back.out(2.4)" }, t);
+    }
+    tl.fromTo("#h-barra", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#h-cap1", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0);
+    tl.fromTo("#h-mat1", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0);
+    // il primo posto (follower) e il primo mattone (like): il contatore gira
+    tl.to("#h-cap0", { y: -40, autoAlpha: 0, duration: 0.15, ease: "power2.in" }, 9.75);
+    tl.to("#h-cap1", { y: 0, autoAlpha: 1, duration: 0.2, ease: "back.out(2.5)" }, 9.85);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

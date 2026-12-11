@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+      :root { --viola: #4B06FC; --lime: #D9F51F; --inchiostro: #0D1530; --bianco: #FFFFFF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--inchiostro); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!-- 120 BPM: un colpo ogni 0,5 s; tagli, indizi e rivelazioni cadono sui colpi -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+      <div id="giro1" data-composition-id="giro1" data-composition-src="compositions/giro1.html"
+        data-start="0" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="giro2" data-composition-id="giro2" data-composition-src="compositions/giro2.html"
+        data-start="6.5" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="giro3" data-composition-id="giro3" data-composition-src="compositions/giro3.html"
+        data-start="12.0" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="finale" data-composition-id="finale" data-composition-src="compositions/finale.html"
+        data-start="17.5" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="sfx-01" src="assets/audio/sfx-tick.wav" data-start="1.0" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-02" src="assets/audio/sfx-tick.wav" data-start="1.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-03" src="assets/audio/sfx-tick.wav" data-start="2.0" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-04" src="assets/audio/sfx-tick.wav" data-start="2.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-05" src="assets/audio/sfx-tick.wav" data-start="3.5" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-06" src="assets/audio/sfx-tick.wav" data-start="4.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-07" src="assets/audio/sfx-colpo.wav" data-start="5.5" data-duration="0.45" data-track-index="5"></audio>
+      <audio id="sfx-08" src="assets/audio/sfx-tick.wav" data-start="6.5" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-09" src="assets/audio/sfx-tick.wav" data-start="7.0" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-10" src="assets/audio/sfx-tick.wav" data-start="7.5" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-11" src="assets/audio/sfx-tick.wav" data-start="8.0" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-12" src="assets/audio/sfx-tick.wav" data-start="9.0" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-13" src="assets/audio/sfx-tick.wav" data-start="10.0" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-14" src="assets/audio/sfx-colpo.wav" data-start="11.0" data-duration="0.45" data-track-index="5"></audio>
+      <audio id="sfx-15" src="assets/audio/sfx-tick.wav" data-start="12.0" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-16" src="assets/audio/sfx-tick.wav" data-start="12.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-17" src="assets/audio/sfx-tick.wav" data-start="13.0" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-18" src="assets/audio/sfx-tick.wav" data-start="13.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-19" src="assets/audio/sfx-tick.wav" data-start="14.5" data-duration="0.03" data-track-index="3"></audio>
+      <audio id="sfx-20" src="assets/audio/sfx-tick.wav" data-start="15.5" data-duration="0.03" data-track-index="4"></audio>
+      <audio id="sfx-21" src="assets/audio/sfx-colpo.wav" data-start="16.5" data-duration="0.45" data-track-index="5"></audio>
+      <audio id="sfx-22" src="assets/audio/sfx-fendente.wav" data-start="6.3" data-duration="0.8" data-track-index="6"></audio>
+      <audio id="sfx-23" src="assets/audio/sfx-fendente.wav" data-start="11.8" data-duration="0.8" data-track-index="6"></audio>
+      <audio id="sfx-24" src="assets/audio/sfx-fendente.wav" data-start="17.3" data-duration="0.8" data-track-index="6"></audio>
+      <audio id="sfx-25" src="assets/audio/sfx-pop.wav" data-start="18.0" data-duration="0.1" data-track-index="3"></audio>
+      <audio id="sfx-26" src="assets/audio/sfx-pop.wav" data-start="18.25" data-duration="0.1" data-track-index="3"></audio>
+      <audio id="sfx-27" src="assets/audio/sfx-pop.wav" data-start="18.5" data-duration="0.1" data-track-index="3"></audio>
+      <audio id="sfx-28" src="assets/audio/sfx-colpo.wav" data-start="19.0" data-duration="0.45" data-track-index="5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

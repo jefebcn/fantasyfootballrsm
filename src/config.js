@@ -176,6 +176,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
   { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
   { id: 'sangiovanni_16', file: 'giocatori/sangiovanni_16.webp', nome: 'Gregori', numero: 91 },
+  { id: 'trefiori_23', file: 'giocatori/trefiori_23.webp', nome: 'Bernardi', numero: 10 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -239,6 +240,7 @@ export const PERSONAGGI_ATTIVI = {
   sangiovanni_13: 'giocatori/sangiovanni_13.webp', // Mattia Zanni (FT-MTPW, 10/12)
   cosmos_6: 'giocatori/cosmos_6.webp', // Gabriele Varrella (FT-WLCB, 10/12)
   sangiovanni_16: 'giocatori/sangiovanni_16.webp', // Emanuele Gregori (FT-36QV, 11/12, testo p2)
+  trefiori_23: 'giocatori/trefiori_23.webp', // Tommaso Bernardi (FT-WXUA, 11/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

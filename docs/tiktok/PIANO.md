@@ -18,9 +18,8 @@ ispiriamo (CLAUDE.md).
 
 | Su TikTok | Nella storia | Cosa fa |
 |---|---|---|
-| **Follower** | **Tifosi** = posti occupati nel nostro stadio | la capienza è il numero di follower: lo stadio si riempie davvero (§2b); a soglie fisse sbloccano cose (§3b) |
-| **Like** (di sempre) | **Mattoni** | costruiscono lo stadio pezzo per pezzo e non si perdono (§2b) |
-| **Like** (della settimana) | **Crediti** della cassa | bonus curva nella partita (+1 ogni 500, max +3) e poteri per le decisioni (§4) |
+| **Follower** (SEGUI) | **Tifosi** = posti occupati nel nostro stadio | la capienza è il numero di follower: lo stadio si riempie davvero (§2b); a soglie fisse sbloccano cose (§3b) |
+| **Like** | **Crediti** (1 like = 1 credito per l'asta) | bonus curva nella partita (+1 ogni 500, max +3) e poteri per le decisioni (§4) |
 | **Commento** | **Proposta** e **voto** | nella fondazione si propongono idee (nome, stadio, coro); poi si vota fra le 3 proposte con più like; dopo si votano formazione e capitano |
 | Chi propone l'idea che vince | **Socio fondatore** | il nickname entra nell'«Albo dei fondatori» (puntata e copertina fissata sul profilo) |
 | Il commento con più like della settimana | **Capo curva** | il nome (solo il nickname TikTok) esce nella puntata dopo; niente premi in denaro, niente sorteggi |
@@ -61,9 +60,9 @@ nell'Albo dei fondatori. I colori e la maglia si votano subito fra 3 opzioni.
 
 | Giorno | Svela (il voto di ieri) | Apre (il voto di oggi) |
 |---|---|---|
-| 1 | il patto, lo stadio vuoto, i castelli in lontananza | **proposte**: il nome del club |
-| 2 | le 3 proposte più votate | **ballottaggio**: nome |
-| 3 | **il nome del club** | **ballottaggio**: i colori (3 coppie della tavolozza) |
+| 1 | il patto, il campetto in salita, la scala dei castelli | **in che castello nasce il club** (il più nominato vince; chi non è del Titano scrive la sua città) |
+| 2 | **il castello** | **proposte**: il nome del club |
+| 3 | le 3 proposte più votate | **ballottaggio**: nome (poi tutto slitta di un giorno: colori al giorno 4…) |
 | 4 | **i colori** | **proposte**: il simbolo dello stemma (un animale, un oggetto del Titano) |
 | 5 | le 3 proposte più votate | **ballottaggio**: simbolo |
 | 6 | **lo stemma** disegnato (immagine generata e ripassata, fedele al voto) | **proposte**: il nome dello stadio |

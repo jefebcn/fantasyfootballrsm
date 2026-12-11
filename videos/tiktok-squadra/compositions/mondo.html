@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .anton { position: absolute; left: 120px; width: 768px; text-align: center; font-family: "Anton"; line-height: 1; color: var(--bianco); text-shadow: 0 6px 0 rgba(13,21,48,.9), 0 10px 26px rgba(13,21,48,.6); }
+    .k { color: var(--lime); }
+
+    #m-cam { position: absolute; inset: 0; transform-origin: 50% 60%; }
+    #m-sf { position: absolute; left: -40px; top: -40px; width: 1160px; height: 2000px; }
+    .q { top: 450px; font-size: 112px; }
+    .a { top: 580px; font-size: 104px; color: var(--lime); }
+    #m-t1 { top: 450px; font-size: 104px; }
+    #m-t2 { top: 570px; font-size: 176px; color: var(--lime); }
+    #m-t3 { top: 450px; font-size: 104px; }
+    #m-t4 { top: 570px; font-size: 176px; color: var(--lime); }
+    .ogg { position: absolute; transform-origin: 50% 100%; }
+    #m-zaini { left: 150px; top: 960px; height: 300px; }
+    #m-tenda { left: 300px; top: 900px; height: 380px; }
+    #m-capra { left: 610px; top: 930px; height: 360px; }
+    #m-tito { position: absolute; left: 150px; top: 640px; height: 900px; transform-origin: 50% 100%; }
+    #m-cartello { position: absolute; left: 79px; top: 8px; width: 449px; height: 92px; display: flex; align-items: center; justify-content: center; font-family: "Anton"; font-size: 54px; line-height: 0.95; color: var(--inchiostro); text-align: center; }
+    #m-titocont { position: absolute; left: 150px; top: 640px; width: 590px; height: 900px; }
+    #m-scala { position: absolute; left: 120px; top: 440px; width: 440px; padding: 18px 18px 14px; border-radius: 22px; background: rgba(13,21,48,.94); border: 4px solid var(--lime); }
+    #m-scala h4 { font-family: "Montserrat"; font-weight: 900; font-size: 28px; color: var(--lime); text-align: center; }
+    #m-scala h3 { font-family: "Anton"; font-size: 54px; color: var(--bianco); text-align: center; line-height: 1.05; margin-bottom: 10px; font-weight: normal; }
+    .s-riga { display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 6px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,.08); font-family: "Montserrat"; font-weight: 900; font-size: 28px; color: var(--bianco); }
+    .s-riga b { width: 30px; color: rgba(255,255,255,.6); }
+    .s-riga span { flex: 1; }
+    .s-riga em { font-style: normal; font-family: "Anton"; font-size: 30px; }
+    .s-qui { background: var(--lime); color: var(--inchiostro); }
+    .s-qui b { color: var(--inchiostro); }
+    #m-parte { top: 1150px; font-size: 64px; width: 660px; }
+    #m-velo { position: absolute; inset: 0; background: rgba(13,21,48,.72); }
+    #m-regole { top: 440px; font-size: 96px; }
+    .reg { position: absolute; left: 120px; width: 660px; height: 150px; border-radius: 24px; background: #FFF8E6; border: 5px solid var(--inchiostro); box-shadow: 0 10px 0 var(--inchiostro); display: flex; align-items: center; gap: 22px; padding: 0 26px; }
+    .reg i { font-style: normal; width: 92px; height: 92px; border-radius: 50%; background: var(--viola); display: flex; align-items: center; justify-content: center; font-size: 48px; flex: none; }
+    .reg b { display: block; font-family: "Anton"; font-size: 56px; line-height: 1; color: var(--inchiostro); font-weight: normal; }
+    .reg b span { color: var(--viola); }
+    .reg small { display: block; font-family: "Montserrat"; font-weight: 800; font-size: 30px; color: #3a3f55; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="mondo" data-width="1080" data-height="1920">
+    <div id="m-cam">
+      <img id="m-sf" src="assets/mondo/campetto.jpg" alt="" />
+      <img id="m-zaini" class="ogg" src="assets/mondo/zaini.webp" alt="" />
+      <img id="m-tenda" class="ogg" src="assets/mondo/tenda.webp" alt="" />
+      <div id="m-titocont"><img id="m-tito" src="assets/mondo/tito-cartello.webp" alt="Tito presidente col cartello" style="left:0;top:0;height:900px" /><div id="m-cartello">CLUB<br>SENZA NOME</div></div>
+      <img id="m-capra" class="ogg" src="assets/mondo/capretta.webp" alt="La capretta, primo tifoso" />
+    </div>
+    <div id="m-t1" class="anton">OGGI HO FONDATO</div>
+    <div id="m-t2" class="anton">UN CLUB.</div>
+    <div id="m-t3" class="anton">E VOI DECIDETE</div>
+    <div id="m-t4" class="anton">TUTTO.</div>
+    <div id="m-q1" class="anton q">STADIO?</div><div id="m-a1" class="anton a">UN PRATO IN SALITA.</div>
+    <div id="m-q2" class="anton q">PORTE?</div><div id="m-a2" class="anton a">DUE ZAINI.</div>
+    <div id="m-q3" class="anton q">SPOGLIATOIO?</div><div id="m-a3" class="anton a">UNA TENDA.</div>
+    <div id="m-q4" class="anton q">TIFOSI?</div><div id="m-a4" class="anton a">ZERO.</div><div id="m-a5" class="anton a">…ANZI, UNA.</div>
+    <div id="m-q5" class="anton q">IO SONO TITO.</div><div id="m-a6" class="anton a">IL PRESIDENTE.</div>
+    <div id="m-q6" class="anton q" style="font-size:84px">PER ORA SI CHIAMA…</div>
+    <div id="m-scala"><h4>OBIETTIVO</h4><h3>RE DEL TITANO</h3><div class="s-riga"><b>9</b><span>CITTÀ</span><em>👑</em></div><div class="s-riga"><b>8</b><span>SERRAVALLE</span></div><div class="s-riga"><b>7</b><span>BORGO MAGGIORE</span></div><div class="s-riga"><b>6</b><span>DOMAGNANO</span></div><div class="s-riga"><b>5</b><span>FAETANO</span></div><div class="s-riga"><b>4</b><span>MONTEGIARDINO</span></div><div class="s-riga"><b>3</b><span>FIORENTINO</span></div><div class="s-riga"><b>2</b><span>CHIESANUOVA</span></div><div class="s-riga s-qui"><b>1</b><span>ACQUAVIVA</span><em>QUI</em></div></div>
+    <div id="m-parte" class="anton">SI PARTE DA <span class="k">ACQUAVIVA.</span></div>
+    <div id="m-velo"></div>
+    <div id="m-regole" class="anton">LE REGOLE</div>
+    <div id="m-r1" class="reg" style="top:580px"><i>🏟️</i><div><b>SEGUI <span>= 1 TIFOSO</span></b><small>il tuo posto in tribuna</small></div></div>
+    <div id="m-r2" class="reg" style="top:760px"><i>🪙</i><div><b>LIKE <span>= 1 CREDITO</span></b><small>per l'asta della squadra</small></div></div>
+    <div id="m-r3" class="reg" style="top:940px"><i>💬</i><div><b>COMMENTI <span>= VOTI</span></b><small>il più votato decide</small></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function timbro(sel, t, r) {
+      tl.fromTo(sel, { scale: 1.6, opacity: 0, rotation: r || 0 }, { scale: 1, opacity: 1, rotation: r || 0, duration: 0.18, ease: "back.out(2.6)" }, t);
+    }
+    function via(sel, t) { tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.1 }, t); }
+
+    // camera: spinta lenta continua sul campetto
+    tl.fromTo("#m-cam", { scale: 1.0, x: 0, y: 0, rotation: 0 }, { scale: 1.06, duration: 4, ease: "power1.inOut" }, 0);
+    // 0-4: oggi ho fondato un club. e voi decidete tutto. (frame 0 = copertina)
+    tl.fromTo("#m-t2", { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0);
+    via("#m-t1", 1.9); via("#m-t2", 1.9);
+    timbro("#m-t3", 2.0); timbro("#m-t4", 2.5, -3);
+    via("#m-t3", 3.9); via("#m-t4", 3.9);
+    // 4-11: le battute, una ogni 1,5 s
+    timbro("#m-q1", 4.0); timbro("#m-a1", 4.5);
+    tl.to("#m-cam", { rotation: -4, scale: 1.12, y: -30, duration: 0.4, ease: "back.out(2)" }, 4.5);   // il prato e' in salita
+    tl.to("#m-cam", { rotation: 0, scale: 1.08, y: 0, duration: 0.35, ease: "power2.out" }, 5.3);
+    via("#m-q1", 5.4); via("#m-a1", 5.4);
+    timbro("#m-q2", 5.5); timbro("#m-a2", 6.0);
+    tl.fromTo("#m-zaini", { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "bounce.out" }, 6.0);
+    via("#m-q2", 6.9); via("#m-a2", 6.9);
+    tl.to("#m-zaini", { x: -500, opacity: 0, duration: 0.25, ease: "power3.in" }, 6.9);
+    timbro("#m-q3", 7.0); timbro("#m-a3", 7.5);
+    tl.fromTo("#m-tenda", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 7.5);
+    tl.fromTo("#m-tenda", { rotation: 0 }, { rotation: -4, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.9);
+    via("#m-q3", 8.4); via("#m-a3", 8.4);
+    tl.to("#m-tenda", { x: -600, opacity: 0, duration: 0.25, ease: "power3.in" }, 8.4);
+    timbro("#m-q4", 8.5); timbro("#m-a4", 9.0);
+    via("#m-a4", 9.7);
+    timbro("#m-a5", 9.75, -3);
+    tl.fromTo("#m-capra", { x: 500, y: -200, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 9.75);
+    tl.to("#m-capra", { y: -40, duration: 0.15, yoyo: true, repeat: 3, ease: "power2.out" }, 10.2);
+    via("#m-q4", 10.9); via("#m-a5", 10.9);
+    // 11-15: il presidente col cartello
+    tl.to("#m-capra", { x: -560, y: 120, scale: 0.7, duration: 0.4, ease: "power2.inOut" }, 11.0);
+    tl.fromTo("#m-titocont", { y: 1300, opacity: 0 }, { y: -30, opacity: 1, duration: 0.35, ease: "power3.out" }, 11.0);
+    tl.to("#m-titocont", { y: 0, duration: 0.25, ease: "back.out(3)" }, 11.35);
+    tl.fromTo("#m-cartello", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    timbro("#m-q5", 11.0); timbro("#m-a6", 11.5);
+    via("#m-q5", 12.9); via("#m-a6", 12.9);
+    timbro("#m-q6", 13.0);
+    tl.to("#m-cartello", { opacity: 1, duration: 0.05 }, 13.5);
+    tl.fromTo("#m-titocont", { rotation: 0 }, { rotation: 3, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 13.5);
+    via("#m-q6", 14.9);
+    // 15-19: la scala dei castelli, Tito a destra
+    tl.to("#m-titocont", { x: 300, scale: 0.8, duration: 0.35, ease: "power2.inOut" }, 15.0);
+    tl.fromTo("#m-scala", { x: -600, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 15.0);
+    tl.fromTo("#m-scala .s-qui", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 3 }, 16.0);
+    timbro("#m-parte", 16.5);
+    // 19-27: le regole, la scena si scurisce
+    tl.fromTo("#m-velo", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.0);
+    tl.to(["#m-scala", "#m-parte", "#m-cartello"], { opacity: 0, duration: 0.2 }, 19.0);
+    timbro("#m-regole", 19.3);
+    tl.fromTo("#m-r1", { x: -700, rotation: -4, opacity: 0 }, { x: 0, rotation: -2, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 19.5);
+    tl.fromTo("#m-r2", { x: 700, rotation: 4, opacity: 0 }, { x: 0, rotation: 1.5, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 21.5);
+    tl.fromTo("#m-r3", { x: -700, rotation: -4, opacity: 0 }, { x: 0, rotation: -1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 23.5);
+    tl.fromTo("#m-cam", { scale: 1.08 }, { scale: 1.16, duration: 12, ease: "none", immediateRender: false }, 15.0);
+    window.__timelines["mondo"] = tl;
+  </script>
+</template>

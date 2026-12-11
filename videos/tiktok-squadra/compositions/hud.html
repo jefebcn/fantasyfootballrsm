@@ -24,8 +24,8 @@
     <div id="h-barra" data-layout-allow-overflow>
       <i id="h-corona"></i>
       <div id="h-sx"><div id="h-giorno">GIORNO 1</div><div id="h-club">CLUB SENZA NOME</div></div>
-      <div class="h-num"><div class="h-lab">POSTI</div><div class="h-val"><b id="h-cap0">0</b><b id="h-cap1">1</b></div></div>
-      <div class="h-num"><div class="h-lab">MATTONI</div><div class="h-val"><b id="h-mat0">0</b><b id="h-mat1">1</b></div></div>
+      <div class="h-num"><div class="h-lab">TIFOSI</div><div class="h-val"><b id="h-cap0">0</b><b id="h-cap1">1</b></div></div>
+      <div class="h-num"><div class="h-lab">CREDITI</div><div class="h-val"><b id="h-mat0">0</b><b id="h-mat1">1</b></div></div>
     </div>
   </div>
   <script>
@@ -43,10 +43,8 @@
     tl.fromTo("#h-cap1", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0);
     tl.fromTo("#h-mat1", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0);
     // il primo posto (follower) e il primo mattone (like): il contatore gira
-    tl.to("#h-cap0", { y: -40, autoAlpha: 0, duration: 0.15, ease: "power2.in" }, 8.5);
-    tl.to("#h-cap1", { y: 0, autoAlpha: 1, duration: 0.2, ease: "back.out(2.5)" }, 8.6);
-    tl.to("#h-mat0", { y: -40, autoAlpha: 0, duration: 0.15, ease: "power2.in" }, 12.0);
-    tl.to("#h-mat1", { y: 0, autoAlpha: 1, duration: 0.2, ease: "back.out(2.5)" }, 12.1);
+    tl.to("#h-cap0", { y: -40, autoAlpha: 0, duration: 0.15, ease: "power2.in" }, 9.75);
+    tl.to("#h-cap1", { y: 0, autoAlpha: 1, duration: 0.2, ease: "back.out(2.5)" }, 9.85);
     window.__timelines["hud"] = tl;
   </script>
 </template>

@@ -5,6 +5,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 ## Dove siamo
 - **Google Play attiva** (`app.fantatitano.site`, TWA). PR #332 unita: su Android nel browser banner «Scarica l'app» in Home, tasto nella presentazione e `/link` → Google Play col referrer (`src/play.js`; mai dentro la TWA, su iPhone o su Malta/Gibilterra). In `/link` su Android «Schiera la formazione» e «Apri l'app» vanno a Play come su iPhone all'App Store; sul computer tutte e due. Riquadro futsal di /link: «È arrivato», «futsal di San Marino».
 - Storie dell'annuncio Play (1080x1920, calcio e futsal) date ad Alex, le pubblica lui con l'adesivo link `…details?id=app.fantatitano.site&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial`. File solo nello scratchpad.
+- Sponsor: Pepitos principale, **Il Matterello partner** dal 10/12 (migrazione 101 applicata, PR #341 unita). Accordo di almeno 6 mesi scritto in Claude Docs, da firmare (data e importo liberi); promemoria rinnovo 10/05/2027.
 - Personaggi attivi: 52. Il 10/12 Mattia Zanni `sangiovanni_13` (FT-MTPW, maglia 99) e Gabriele Varrella `cosmos_6` (FT-WLCB, maglia 5), colori 1.55/1.1, file nel bucket con `max-age=3600`.
 - Coppa: l'import resta acceso anche per le partite di Coppa (`finestra-partite.mjs` unisce `COPPA_CALENDARIO`, PR #325). Turno fanta 2: recupero Domagnano-Tre Fiori del 9/12 conta per il turno 1; ritorno Tre Fiori-Domagnano il 15/12 alle 20:45.
 - Mail di collaborazione inviate il 9/12 (inglese): Sofascore `partnerships@sofascore.com`, Diretta.it/Livesport `info@livesport.eu`. Proposta: le nostre formazioni ed eventi dai referti (da loro mancano), promozione reciproca, widget. Si aspetta risposta.
@@ -14,13 +15,14 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 
 ## Aperto / in corso
 - Bucket `personaggi`: i disegni vecchi hanno una cache non valida («3600», «no-cache»). Ricaricarli con `max-age=3600` SOLO dopo «ok carica».
-- Consenso verificato senza disegno (12): academy_13, cailungo_15, domagnano_27, juvenes_12, murata_15, murata_17, sangiovanni_13, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2.
+- Consenso verificato senza disegno (10): academy_13, cailungo_15, juvenes_12, murata_15, murata_17, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2.
 - Gol in diretta per la Coppa: `turno-gol.mjs`/`gol-in-diretta.py` coprono solo il campionato (proposto, non approvato).
 - Kit reale (fuori dal repo): la nota «Tre Fiori-Domagnano è il 15/12» va corretta: il 9/12 c'era l'andata (recupero).
 - Futsal: Rossini `f88`, Michelotti `f1211`, Busignani `f220` in attesa del personaggio. Listone: Caverzani `sangiovanni_9` / Caverzan `sangiovanni_26` forse la stessa persona (decide Alex).
 - Malta lun 14/12 alle 9:37: promemoria per i post dell'Opening Round.
 
 ## Prossimo passo consigliato
+- Sponsor: primo resoconto mensile al Matterello a metà gennaio (viste e tocchi di fila, fila futsal e pagina).
 - Ven 11/12 (automatico): domenica 13 in coda Buffer. Lun 14/12: recap della 13ª e storia della Coppa del 15/12.
 - Se rispondono Sofascore o Livesport: preparare con Alex cosa dare (formato dati, attribuzione), niente impegni senza di lui.
 

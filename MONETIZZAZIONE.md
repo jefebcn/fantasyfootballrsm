@@ -290,6 +290,12 @@ In ordine, e sono tutte cose piccole:
    Posti nuovi dei conteggi: `fila`, `fila_futsal`, `pagina`. È la regola del
    §3a messa in codice: a chi paga meno si vende meno spazio, non lo stesso
    spazio a meno.
+   **Accordo con Il Matterello**: almeno 6 mesi (in app dal 10/12/2026),
+   senza data di fine nella console finché non c'è il rinnovo; testo
+   dell'accordo da firmare in Claude Docs («Accordo di sponsorizzazione – Il
+   Matterello e Fantatitano», data e importo da compilare). Resoconto
+   mensile di viste e tocchi (fila, fila futsal, pagina). Promemoria del
+   rinnovo il 10/05/2027.
 
 ## 6. Le cose legali da sistemare prima del primo euro
 

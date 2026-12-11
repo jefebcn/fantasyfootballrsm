@@ -1,4 +1,6 @@
-# Mail per Gibilterra — bozze (da spedire solo col via di Alex)
+# Mail per Gibilterra
+
+**Spedite il 2/12/2026 da contiale2001@gmail.com, col PDF allegato:** mail 1 alla GFA (info@, cc press.office@ e mensfootball@), mail 2 a news@gbc.gi e a news@chronicle.gi (una mail ciascuno). Tolta prima dell'invio la frase «no fantasy game for the GFL today» (non verificata). Club, GSLA e turismo: secondo giro, dopo la risposta della GFA.
 
 Si spediscono da contiale2001@gmail.com, come per Malta, **dopo** che gibraltar.fantatitano.site è online
 (PR unita, progetto Vercel `fantatitano-gibraltar` con Root Directory `gibilterra`, CNAME `gibraltar` su GoDaddy).

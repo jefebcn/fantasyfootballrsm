@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .sf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 55%; }
+    .anton { position: absolute; left: 120px; width: 768px; text-align: center; font-family: "Anton"; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.6); }
+    .cap { position: absolute; left: 120px; width: 660px; top: 1090px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 50px; line-height: 1.2; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.8); }
+    .cap span { display: inline-block; }
+    .k { color: var(--lime); }
+
+    #d-chip { position: absolute; left: 120px; width: 768px; top: 432px; text-align: center; }
+    #d-chip span { display: inline-block; font-family: "Anton"; font-size: 52px; color: var(--inchiostro); background: var(--lime); padding: 6px 22px 10px; }
+    #d-q1 { top: 520px; font-size: 100px; }
+    #d-q2 { top: 632px; font-size: 104px; color: var(--lime); white-space: nowrap; }
+    #d-box { position: absolute; left: 140px; top: 800px; width: 620px; height: 96px; border-radius: 48px; background: var(--bianco); box-shadow: 0 12px 30px rgba(0,0,0,.35); display: flex; align-items: center; padding: 0 34px; font-family: "Montserrat"; font-weight: 800; font-size: 38px; color: #6b7280; }
+    #d-cursore { display: inline-block; width: 4px; height: 44px; background: var(--viola); margin-left: 6px; }
+    #d-regola { position: absolute; left: 120px; width: 660px; top: 930px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 42px; line-height: 1.2; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.8); }
+    #d-tito { position: absolute; left: 470px; top: 1180px; height: 640px; transform-origin: 50% 100%; }
+    #d-fine { position: absolute; inset: 0; }
+    #d-domani { top: 470px; font-size: 150px; line-height: 1; }
+    #d-riga { position: absolute; left: 270px; width: 420px; top: 790px; height: 16px; background: var(--lime); transform-origin: 0 50%; }
+    #d-marchio { position: absolute; left: 120px; width: 660px; top: 870px; display: flex; align-items: flex-end; justify-content: center; }
+    #d-corona { width: 76px; height: 66px; background: var(--bianco); -webkit-mask: url("assets/brand/corona-mask.png") center / contain no-repeat; mask: url("assets/brand/corona-mask.png") center / contain no-repeat; margin-right: 8px; margin-bottom: 2px; }
+    #d-scritta { font-family: "Anton"; font-size: 78px; line-height: 0.86; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="decisione" data-width="1080" data-height="1920">
+    <img id="d-sf" class="sf" src="assets/sfondi/stadio-prato.jpg" alt="" />
+    <div id="d-domanda">
+      <div id="d-chip"><span>PRIMA DECISIONE</span></div>
+      <div id="d-q1" class="anton">COME SI CHIAMA</div>
+      <div id="d-q2" class="anton">IL NOSTRO CLUB?</div>
+      <div id="d-box"><span id="d-testo"></span><i id="d-cursore"></i></div>
+      <div id="d-regola">Scrivilo nei commenti.<br><span class="k">Le 3 idee con più like</span> vanno al voto.</div>
+      <img id="d-tito" src="assets/tito/indica.webp" alt="Tito che indica" />
+    </div>
+    <div id="d-fine">
+      <div id="d-domani" class="anton">DOMANI<br>SI VOTA.</div>
+      <i id="d-riga"></i>
+      <div id="d-marchio"><i id="d-corona"></i><div id="d-scritta"><span style="color:#fff">FANTA</span><span style="color:var(--lime)">TITANO</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // parole dei sottotitoli una alla volta
+    function parole(sel, t, passo) {
+      document.querySelectorAll(sel + " span").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + i * (passo || 0.09));
+      });
+    }
+    function timbro(sel, t, r) {
+      tl.fromTo(sel, { scale: 1.5, opacity: 0, rotation: r || 0 }, { scale: 1, opacity: 1, rotation: r || 0, duration: 0.18, ease: "back.out(2.4)" }, t);
+    }
+    tl.fromTo("#d-sf", { scale: 1.14 }, { scale: 1.22, duration: 9, ease: "none" }, 0);
+    timbro("#d-chip", 0, -2);
+    timbro("#d-q1", 0.5);
+    timbro("#d-q2", 1.0);
+    tl.fromTo("#d-box", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 2.0);
+    // si scrive una proposta finta? no: solo il segnaposto, il nome lo scrivono loro
+    const testo = "Scrivi qui il nome…"; const el = document.getElementById("d-testo");
+    const st = { n: 0 };
+    tl.fromTo(st, { n: 0 }, { n: testo.length, duration: 1.2, ease: "none", onUpdate: () => { el.textContent = testo.slice(0, Math.round(st.n)); } }, 2.3);
+    tl.fromTo("#d-cursore", { opacity: 1 }, { opacity: 0, duration: 0.25, yoyo: true, repeat: 9, ease: "steps(1)" }, 2.0);
+    tl.fromTo("#d-regola", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out" }, 3.5);
+    tl.fromTo("#d-tito", { y: 700 }, { y: -20, duration: 0.3, ease: "power3.out" }, 4.0);
+    tl.to("#d-tito", { y: 0, duration: 0.25, ease: "back.out(3)" }, 4.3);
+    tl.fromTo("#d-tito", { scale: 1 }, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 5.0);
+    // finale in sospeso (6.0-9.0)
+    tl.to("#d-domanda", { y: -200, opacity: 0, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 5.8);
+    tl.fromTo("#d-domani", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }, 6.1);
+    tl.fromTo("#d-riga", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 6.3);
+    tl.fromTo("#d-marchio", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 6.6);
+    window.__timelines["decisione"] = tl;
+  </script>
+</template>

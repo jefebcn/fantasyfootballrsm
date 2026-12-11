@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .sf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 55%; }
+    .anton { position: absolute; left: 120px; width: 768px; text-align: center; font-family: "Anton"; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.6); }
+    .cap { position: absolute; left: 120px; width: 660px; top: 1090px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 50px; line-height: 1.2; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.8); }
+    .cap span { display: inline-block; }
+    .k { color: var(--lime); }
+
+    #g-uno { top: 450px; font-size: 128px; }
+    #g-due { top: 590px; font-size: 176px; color: var(--lime); }
+    #g-voi { position: absolute; left: 120px; width: 768px; top: 800px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 56px; color: var(--bianco); text-shadow: 0 4px 16px rgba(13,21,48,.8); }
+    .g-frase { top: 560px; font-size: 150px; }
+    #g-tito { position: absolute; left: 60px; top: 1120px; height: 720px; transform-origin: 50% 100%; }
+
+  </style>
+  <div id="root" data-composition-id="gancio" data-width="1080" data-height="1920">
+    <img id="g-sf" class="sf" src="assets/sfondi/stadio-prato.jpg" alt="" />
+    <div id="g-titolo">
+      <div id="g-uno" class="anton">OGGI NASCE</div>
+      <div id="g-due" class="anton">UN CLUB.</div>
+      <div id="g-voi">E lo fondate voi.</div>
+    </div>
+    <div id="g-f1" class="anton g-frase">UN PRATO.</div>
+    <div id="g-f2" class="anton g-frase">DUE PORTE.</div>
+    <div id="g-f3" class="anton g-frase">NIENT'ALTRO.</div>
+    <img id="g-tito" src="assets/tito/indica.webp" alt="Tito che indica" />
+    <div id="g-c1" class="cap"><span>Per</span> <span>ora</span> <span class="k">non</span> <span class="k">c'è</span> <span class="k">nessuno.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // parole dei sottotitoli una alla volta
+    function parole(sel, t, passo) {
+      document.querySelectorAll(sel + " span").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t + i * (passo || 0.09));
+      });
+    }
+    function timbro(sel, t, r) {
+      tl.fromTo(sel, { scale: 1.5, opacity: 0, rotation: r || 0 }, { scale: 1, opacity: 1, rotation: r || 0, duration: 0.18, ease: "back.out(2.4)" }, t);
+    }
+    // frame 0 = copertina: titolo gia' a schermo
+    tl.fromTo("#g-sf", { scale: 1.0 }, { scale: 1.14, duration: 7, ease: "power1.inOut" }, 0);
+    tl.fromTo("#g-due", { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0);
+    tl.fromTo("#g-voi", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power2.out" }, 0.5);
+    tl.fromTo("#g-tito", { y: 700 }, { y: -20, duration: 0.3, ease: "power3.out" }, 1.0);
+    tl.to("#g-tito", { y: 0, duration: 0.25, ease: "back.out(3)" }, 1.3);
+    tl.to("#g-titolo", { y: -120, opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 2.8);
+    tl.to("#g-tito", { y: 800, duration: 0.25, ease: "power3.in" }, 2.8);
+    // un prato. due porte. nient'altro. (un colpo ogni secondo)
+    [["#g-f1", 3.0], ["#g-f2", 4.0], ["#g-f3", 5.0]].forEach(([s, t]) => {
+      tl.fromTo(s, { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.4)" }, t);
+      if (s !== "#g-f3") tl.to(s, { opacity: 0, scale: 0.9, duration: 0.12 }, t + 0.88);
+    });
+    parole("#g-c1", 4.8);
+    window.__timelines["gancio"] = tl;
+  </script>
+</template>

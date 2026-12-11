@@ -1,13 +1,15 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; background: var(--lime); overflow: hidden; }
-    #p-titolo { position: absolute; left: 120px; width: 768px; top: 290px; text-align: center; font-family: "Anton"; font-size: 128px; line-height: 1; color: var(--inchiostro); }
-    #p-sotto { position: absolute; left: 120px; width: 768px; top: 440px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 44px; line-height: 1.15; color: var(--viola); }
+    #root { position: absolute; inset: 0; background: var(--inchiostro); overflow: hidden; }
+    .sfondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 60%; }
+    #p-titolo { position: absolute; left: 120px; width: 768px; top: 290px; text-align: center; font-family: "Anton"; font-size: 128px; line-height: 1; color: var(--bianco); text-shadow: 0 6px 24px rgba(13,21,48,.45); }
+    #p-sotto { position: absolute; left: 120px; width: 768px; top: 440px; text-align: center; font-family: "Montserrat"; font-weight: 900; font-size: 44px; line-height: 1.15; color: var(--lime); text-shadow: 0 4px 16px rgba(13,21,48,.6); }
     #p-griglia { position: absolute; left: 120px; top: 570px; width: 660px; height: 678px; display: grid; grid-template-columns: repeat(4, 165px); grid-template-rows: repeat(3, 226px); }
     .p-cella { display: flex; align-items: flex-end; justify-content: center; transform-origin: 50% 100%; }
     .p-cella img { max-width: 160px; max-height: 218px; object-fit: contain; display: block; }
   </style>
   <div id="root" data-composition-id="personaggi" data-width="1080" data-height="1920">
+    <img id="px-sfondo" class="sfondo" src="assets/sfondi/campo-cielo.jpg" alt="" />
     <div id="p-titolo">GIOCATORI VERI</div>
     <div id="p-sotto">del campionato del Titano,<br />disegnati così</div>
     <div id="p-griglia">
@@ -35,6 +37,7 @@
     ordine.forEach((n, i) => {
       tl.fromTo(celle[n], { scale: 0, rotation: i % 2 ? 8 : -8 }, { scale: 1, rotation: 0, duration: 0.22, ease: "back.out(2.6)" }, 0.3 + i * 0.09);
     });
+    tl.fromTo("#px-sfondo", { scale: 1 }, { scale: 1.07, duration: 3, ease: "none" }, 0);
     window.__timelines["personaggi"] = tl;
   </script>
 </template>

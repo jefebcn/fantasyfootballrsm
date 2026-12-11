@@ -3,12 +3,13 @@ GOAL:    chi scorre TikTok scopre che esiste un fantacalcio gratis sul campionat
 OUTPUT:  HyperFrames, 1080 x 1920, 30 fps, TikTok (profilo personale: la musica la sceglie Alex
          dall'app; consegna in due file, muto e con la nostra musica)
 TIME:    20 s x 30 = 600 frame
-LOOK:    campi di colore pieni del marchio, uno per scena, tagli netti:
-         viola #4B06FC (scene 1, 4), lime #D9F51F (2, 5), bianco #FFFFFF (3, 6); inchiostro #0D1530.
-         Titoli Anton 96-300 px maiuscolo, tracking 0; testi Montserrat 800-900 44-56 px.
-         Accento lime solo su: «A SAN MARINO?», TITANO nel marchio, l'URL.
-         Materiale: Tito ritagliato (pose vere), schermate vere dell'app in una carta con bordo
-         bianco 8 px, raggio 36 px, ombra 0 24px 48px rgba(0,0,0,.35); personaggi veri dei giocatori (bucket «personaggi»).
+LOOK:    fondi veri dell'app, mai un colore pieno (Alex, 11/12): campo e cielo (accesso) per
+         gancio e personaggi, campo piu' scuro per i voti, stadio (Home) per la formazione,
+         Titano al tramonto per «Esiste», Titano di notte per il finale; velatura viola sopra,
+         preparata nei file di assets/sfondi (niente filtri CSS). Spinta lenta 1->1.07.
+         Titoli Anton 88-270 px maiuscolo; testi Montserrat 800-900 34-56 px.
+         Accento lime: «A SAN MARINO?», REFERTI UFFICIALI, TITANO nel marchio, GIOCA GRATIS.
+         Tito ritagliato (pose vere), mai schiacciato: solo spostamenti e scala uniforme.
 OBJECTS: Tito (indica, braccia, saluta), corona disegnata a mano (maschera), campo della formazione con i personaggi dei giocatori,
          tasto giallo «Conferma formazione», avviso «Formazione salvata», 23 personaggi.
 MOTION:  entrate a timbro: scala 1.35->1 in 6 frame, back.out(2.2); Tito: sale con squash

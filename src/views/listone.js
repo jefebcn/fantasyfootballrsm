@@ -1,5 +1,7 @@
 import * as S from '../state.js';
 import { esc, faccia, t, fmt } from '../ui.js';
+import { PERSONAGGI_URL, staffDelClub } from '../config.js';
+import { RUOLI_STAFF } from './personaggio.js';
 
 // Il Listone: tutti i tesserati, da cercare, filtrare e ordinare. Ordinato per
 // gol o per assist è la classifica dei marcatori e degli assistman; «Liberi»
@@ -29,6 +31,16 @@ const ORDINI = {
 const FISSE = ['quotazione', 'media', 'presenze', 'gol'];
 const colonne = () => (FISSE.includes(ordine) ? FISSE : [...FISSE, ordine]);
 
+/**
+ * La scheda della squadra: filtrando per societa', sopra i giocatori, lo
+ * staff col personaggio (p2, 102; Alex 11/12: «Social + scheda squadra»).
+ * Solo chi ha dato il consenso e ha il disegno (STAFF_ATTIVI): se no niente.
+ */
+function staff(id) {
+  const chi = staffDelClub(id, RUOLI_STAFF); if (!chi.length) return '';
+  return `<div class="li-staff" aria-label="${esc(t('Lo staff'))}">${chi.map((x) => `<figure><img src="${esc(PERSONAGGI_URL + x.file)}" alt="${esc(t('Il personaggio di {nome}', { nome: x.nome }))}" width="64" height="78" loading="lazy" decoding="async"><figcaption><b>${esc(x.nome)}</b><span>${esc(t(x.ruolo))}</span></figcaption></figure>`).join('')}</div>`;
+}
+
 export const listone = {
   title: 'Listone', sub: () => t('Listone · {n} tesserati', { n: S.base.players.length }),
   render() {
@@ -56,6 +68,7 @@ export const listone = {
       <div class="chips"><select id="ordine" class="select" aria-label="${t('Ordina per')}">${Object.entries(ORDINI).map(([k, v]) => `<option value="${k}" ${ordine === k ? 'selected' : ''}>${t('Ordina: {cosa}', { cosa: t(v.etichetta) })}</option>`).join('')}</select>
         <button class="chip${soloLiberi ? ' on' : ''}" data-liberi aria-pressed="${soloLiberi}">${t('Liberi')}</button>
         <button class="chip${soloPreferiti ? ' on' : ''}" data-solo-pref aria-pressed="${soloPreferiti}">★ ${t('Preferiti')}${pref.size ? ` ${pref.size}` : ''}</button></div>
+      ${clubId ? staff(clubId) : ''}
       <div class="vlist li-tabella n${cols.length}">${testa}${list.length ? list.map((p) => { const cb = S.clubsById.get(p.clubId); const st = stats.get(p.id); const sp = pref.has(p.id); return `<div class="vr li-riga"><a class="li-link" href="#/giocatore/${p.id}" style="text-decoration:none;color:inherit;display:contents">${faccia(p, cb)}<span class="nm"><b${p.isActive ? '' : ' style="text-decoration:line-through"'}>${esc(p.name)}</b><span>${esc(cb.name)} · ${!p.isActive ? `<b style="color:var(--negative)">${t('fuori campionato')}</b>` : chi(p)}</span></span>${cols.map((k) => `<span class="li-num${k === ordine ? ' on' : ''}">${ORDINI[k].testo(p, st)}</span>`).join('')}</a><button class="li-stella${sp ? ' on' : ''}" data-pref="${esc(p.id)}" aria-pressed="${sp}" aria-label="${sp ? t('Togli dai preferiti') : t('Aggiungi ai preferiti')}">${sp ? '★' : '☆'}</button></div>`; }).join('') : `<p class="small muted" style="text-align:center;padding:20px">${soloPreferiti ? t('Nessun preferito: tocca la stella accanto a un giocatore.') : t('Nessun giocatore con questi filtri.')}</p>`}</div>
       ${list.length === 120 ? `<p class="small muted" style="text-align:center">${t('Mostrati i primi 120: affina la ricerca.')}</p>` : ''}
     </main>`;

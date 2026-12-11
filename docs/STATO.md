@@ -19,6 +19,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 - Kit reale (fuori dal repo): la nota «Tre Fiori-Domagnano è il 15/12» va corretta: il 9/12 c'era l'andata (recupero).
 - Futsal: Rossini `f88`, Michelotti `f1211`, Busignani `f220` in attesa del personaggio. Listone: Caverzani `sangiovanni_9` / Caverzan `sangiovanni_26` forse la stessa persona (decide Alex).
 - Malta lun 14/12 alle 9:37: promemoria per i post dell'Opening Round.
+- Personaggi di allenatori e staff (11/12, PR in attesa di «ok merge» e «ok database» per la 102 = testo p2): modulo con «Allenatore o staff» e ruolo, chiave `staff_<club>_<cognome>` in console, `STAFF_ATTIVI` in `src/config.js` (scheda della squadra = listone filtrato per società). Manuel Amati (FT-8S3S, allenatore del Domagnano) ha una richiesta p1 da giocatore con maglia 99: va rifatta col modulo nuovo (la sua p1 non si tocca).
 
 ## Prossimo passo consigliato
 - Ven 11/12 (automatico): domenica 13 in coda Buffer. Lun 14/12: recap della 13ª e storia della Coppa del 15/12.
@@ -27,7 +28,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 ## Decisioni recenti di Alex ancora valide
 - Nomi: «campionato del Titano», «futsal di San Marino», «Coppa FantaFutsal», «referti ufficiali»; anche nelle mail esterne «campionato di San Marino».
 - Annunci sui social: storie (non post), con spazio per l'adesivo link; telefoni grandi, non «telefonini minuscoli».
-- Personaggi solo con consenso p1 verificato; «Carica l'immagine» di Alex vale come «ok carica».
+- Personaggi solo con consenso p1 o p2 verificato (p2 = anche allenatori e staff, 11/12); «Carica l'immagine» di Alex vale come «ok carica».
 - Merge solo dopo «ok merge»; database dopo «ok database»; bucket dopo «ok carica»; mail: bozza prima, invio quando dice «inviala».
 
 ## Attenzione

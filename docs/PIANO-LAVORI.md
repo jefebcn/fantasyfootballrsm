@@ -1,22 +1,25 @@
-# Piano dei lavori (dal 26/11/2026)
+# Piano dei lavori (aggiornato l'11/12/2026)
 
 Deciso con Alex il 26/11. Un lavoro alla volta, nell'ordine. Valgono le regole
 di `CLAUDE.md`. Quello che è fatto esce da qui ed è in git.
 
-## Adesso
+## Adesso: i prossimi 30 giorni (Alex, 11/12)
+
+La regola che le tiene insieme: non solo contenuti per chi è già dentro, ma un
+sistema che fa entrare persone nuove, fa invitare gli amici e dà un motivo per
+tornare ogni settimana.
 
 | # | Lavoro | Stato |
 |---|---|---|
-| 1 | Lancio del futsal il 1/12 (`docs/futsal/STATO.md`) | col via di Alex |
-| 2 | Android in produzione (`PLAY.md`) | lavoro di Alex, in arrivo |
-| 3 | Voto spiegato nella scheda giocatore: ultima giornata aperta, voce per voce | fatto (26/11) |
-| 4 | Schermata «Perché Fantatitano» nell'onboarding: gratis, con gli amici, Coppa | fatto (26/11) |
-| 5 | Pronostici della giornata (`src/views/pronostici.js`, migrazione 071): 1 X 2 e risultato esatto facoltativo, chiusi col blocco della giornata, classifica generale e per lega, anche senza rosa; una rimandata conta quando arriva il recupero; nessun premio finché il legale non dice | fatto (26/11), 071 applicata |
-| 6 | Premi «offerti da» nell'app e nel riquadro del traguardo (`docs/CRESCITA.md`) | aspetta il legale |
-| 7 | Dati: copia dell'archivio dei tabellini fuori da GitHub e referto a mano dalla console, se un giorno la pagina FSGC non si legge più | da fare |
+| 1 | **Avvisi personalizzati**: «hai un giocatore squalificato in formazione» (solo squalifica confermata), infortunati solo se l'indisponibilità è confermata, «non hai scelto il capitano»; ognuno apre la formazione o il giocatore, uno per giornata, con tempo per correggere (migrazione 103, `supabase/functions/promemoria/rosa.js`, `scripts/avvisi-rosa.mjs`) | scritti l'11/12; si accendono con migrazione 103 + deploy della funzione |
+| 2 | **Tasto unico «Sfida un amico»**: un link da mandare su WhatsApp che porta dritto a giocare contro di te; invito in lega in un passaggio | da fare |
+| 3 | **Pagina pubblica, /app e logo**: `/app?to=<schermata>` collegamento intelligente (app se c'è, App Store, Google Play, scelta sul computer; `src/collegamento.js`, `app.html`), pagina 404 Fantatitano, logo uguale ovunque (fine anticipata della corona bicolore del lancio futsal) | /app, 404 e logo fatti (11/12); pagina pubblica da fare |
+| 4 | **Tre rubriche fisse** sui social: disponibilità, dubbi/capitano, com'è andata dopo la giornata | da fare |
+| 5 | **Ogni post una scelta**: ogni rubrica si chiude con sondaggio, quiz o scelta nelle storie; mai «scrivetelo nei commenti» (`CLAUDE.md`) | da fare, con il 4 |
 
-| 8 | Dall'analisi del 29/11: squadra della settimana e MVP di ogni partita (`src/views/settimana.js`, personaggio dorato fino alla giornata dopo), chat WhatsApp della lega (074), serie col fuocherello e classifica live nei pronostici (075), listone a colonne, premi in app in classifica (`src/premi.js`) | fatto e applicato (29/11) |
-| 9 | Premi in app ai vincitori a fine stagione: tabella dei campioni scritta dal Giudice e trigger `premi_reclutatore` (023) che sblocca TITO d'oro e cornice anche a loro | prima della fine del campionato |
+Restano aperti da prima: Android in produzione (fatto il 09/12, `PLAY.md`);
+premi «offerti da» nell'app (aspetta il legale); copia dell'archivio dei
+tabellini fuori da GitHub; premi ai vincitori a fine stagione (023).
 
 ## Dopo
 

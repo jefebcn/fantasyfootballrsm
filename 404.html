@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fantatitano · pagina non trovata</title>
+<meta name="description" content="Fantatitano, il fantacalcio gratuito del campionato del Titano: app per iPhone e Android, o gioca dal browser.">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="apple-itunes-app" content="app-id=6834601552">
+<meta property="og:title" content="Fantatitano">
+<meta property="og:description" content="Il fantacalcio gratuito del campionato del Titano.">
+<meta property="og:image" content="https://fantatitano.site/media/anteprima-titano.jpg">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles/font.css">
+<!--
+  La pagina che Vercel mostra al posto della sua 404 generica (Alex, 11/12:
+  «mai una 404 generica»). Senza script: solo le strade per tornare al gioco.
+-->
+<style>
+  :root{--nero:#0A0A0C;--viola:#4B06FC;--viola-s:#340AAA;--lime:#D9F51F;--card:#17151F;--bordo:#2A2638;--testo:#F4F2FA;--tenue:#A9A4BF}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important} /* il conto alla rovescia nascosto non lascia la barretta */
+  html,body{margin:0;background:var(--nero);color:var(--testo);font-family:'Lato',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:radial-gradient(120% 60% at 85% -10%,rgba(75,6,252,.55),transparent 60%),radial-gradient(80% 40% at -10% 105%,rgba(75,6,252,.35),transparent 60%),var(--nero)}
+  .pag{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 16px calc(36px + env(safe-area-inset-bottom,0px))}
+  header{text-align:center;margin-bottom:22px}
+  header img{width:88px;height:88px;border-radius:22px;box-shadow:0 0 0 3px var(--lime),0 10px 30px rgba(75,6,252,.5)}
+  h1{font:400 40px/1 'Anton',Impact,sans-serif;letter-spacing:.01em;margin:16px 0 6px;text-transform:uppercase}
+  h1 span{color:var(--lime)}
+  header p{margin:0;color:var(--tenue);font-size:15px;line-height:1.4}
+  ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  a.voce{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px 12px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bordo);color:inherit;text-decoration:none;transition:transform .12s ease,border-color .12s ease}
+  a.voce:active{transform:scale(.98)}
+  a.voce:hover{border-color:var(--viola)}
+  a.voce:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+  .ico{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--viola);color:#fff}
+  .ico svg{width:24px;height:24px}
+  .ico img{width:44px;height:44px;border-radius:12px}
+  .t{flex:1;min-width:0}
+  .t b{display:block;font-weight:900;font-size:16px;line-height:1.25}
+  .t small{display:block;color:var(--tenue);font-size:13px;line-height:1.35;margin-top:2px}
+  .freccia{flex:0 0 auto;color:var(--tenue);font-size:20px}
+  footer{margin-top:26px;text-align:center;color:var(--tenue);font-size:13px;line-height:1.7}
+  footer a{color:var(--tenue)}
+  @media (prefers-reduced-motion:reduce){a.voce{transition:none}}
+</style>
+</head>
+<body>
+<div class="pag">
+  <header>
+    <img src="/icons/icon-192.png" alt="" width="88" height="88">
+    <h1>Fanta<span>titano</span></h1>
+    <p>Questa pagina non c'è, ma il gioco sì.</p>
+  </header>
+  <ul>
+    <li><a class="voce" id="ios" href="https://apps.apple.com/it/app/fantatitano/id6834601552">
+      <span class="ico"><img src="/icons/icon-192.png" alt=""></span>
+      <span class="t"><b>App per iPhone</b><small>Gratis sull'App Store</small></span>
+      <span class="freccia">›</span></a></li>
+    <li><a class="voce" id="and" href="https://play.google.com/store/apps/details?id=app.fantatitano.site&amp;referrer=utm_source%3Dlink-app%26utm_medium%3Dsocial">
+      <span class="ico"><img src="/icons/icon-192.png" alt=""></span>
+      <span class="t"><b>App per Android</b><small>Gratis su Google Play</small></span>
+      <span class="freccia">›</span></a></li>
+    <li><a class="voce" id="gioca" href="/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg></span>
+      <span class="t"><b>Vai al gioco</b><small>Su computer e telefono, senza scaricare niente</small></span>
+      <span class="freccia">›</span></a></li>
+  </ul>
+  <footer>
+    <a href="https://www.instagram.com/fantatitano/">@fantatitano</a> · <a href="/assistenza.html">Assistenza</a> · <a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini</a>
+    <br>FANTATITANO™ · marchio depositato
+  </footer>
+</div>
+</body>
+</html>

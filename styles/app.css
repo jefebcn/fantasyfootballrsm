@@ -3561,6 +3561,14 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
    57% alto del disegno con la punta al 49%; la scritta sotto resta com'e'. */
 .lancio-futsal .marchio{background:linear-gradient(currentColor,currentColor) 0 100%/100% 43% no-repeat,
   linear-gradient(90deg,currentColor 0 49%,#FF4B2B 49% 100%)}
+/* Riserva per i browser senza maschere CSS (anteprime, strumenti di analisi,
+   browser vecchi): senza, .logo e .marchio sono scatole piene del colore di
+   fondo, un rettangolo al posto della corona. Qui la corona bianca come
+   immagine (media/*-mask: sagoma bianca su trasparente). */
+@supports not ((mask-image:none) or (-webkit-mask-image:none)){
+  .logo{background:url(../media/logo-mask.png) center/contain no-repeat!important}
+  .marchio{background:url(../media/marchio-mask.webp) center/contain no-repeat!important}
+}
 /* Listone: la stella dei preferiti accanto a ogni giocatore */
 .li-riga{display:flex;align-items:center}
 .li-stella{flex:none;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--text-muted);cursor:pointer;line-height:1}

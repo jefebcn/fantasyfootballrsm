@@ -1852,7 +1852,9 @@ button,a{-webkit-tap-highlight-color:transparent}
   overflow:hidden;text-decoration:none;color:inherit;margin-bottom:10px}
 .nbig:active{background:var(--surface-2)}
 .nbig .ph{display:block;aspect-ratio:16/9;background:var(--surface-sunk)}
+.nbig .ph{position:relative}
 .nbig .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.nbig .ph .cr{position:absolute;right:0;bottom:0;padding:2px 7px;background:rgba(10,20,48,.7);color:#fff;font:500 10px var(--font-body)}
 .nbig .tx{display:flex;flex-direction:column;gap:5px;padding:12px 14px 13px}
 .nbig .tx b{font:700 16px var(--font-display);line-height:1.25}
 .nbig .tx > span{font-size:12.5px;color:var(--text-muted);line-height:1.45;

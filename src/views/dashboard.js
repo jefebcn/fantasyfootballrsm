@@ -649,16 +649,16 @@ function notiziaBreve() {
 /** Notizie vere del campionato: la prima e' gia' andata nella riga in cima. */
 function notizie() {
   const list = N.disponibili().slice(1); if (!list.length) return '';
-  const meta = (n) => `${esc(quando(n.data))}${n.data ? ' · ' : ''}${esc(N.fonte())}`;
+  const meta = (n, foto) => `${esc(quando(n.data))}${n.data ? ' · ' : ''}${esc(N.fonte())}${foto && n.credito ? ` · ${esc(n.credito)}` : ''}`;
   const [prima, ...altre] = list.slice(0, 5);
   const grande = `<a class="nbig" href="${esc(prima.link)}" target="_blank" rel="noopener noreferrer" data-it-ok>
-    ${prima.foto ? `<span class="ph"><img src="${esc(prima.foto)}" alt="" decoding="async"></span>` : ''}
+    ${prima.foto ? `<span class="ph"><img src="${esc(prima.foto)}" alt="" decoding="async">${prima.credito ? `<small class="cr">${esc(prima.credito)}</small>` : ''}</span>` : ''}
     <span class="tx"><b>${esc(prima.titolo)}</b>${prima.sommario ? `<span>${esc(prima.sommario)}</span>` : ''}<em>${meta(prima)}</em></span></a>`;
   const righe = altre.map((n) => `<a class="ni" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" data-it-ok>
     ${n.fotoMini || n.foto ? `<span class="th"><img src="${esc(n.fotoMini || n.foto)}" alt="" loading="lazy" decoding="async"></span>` : ''}
-    <span class="tx"><b>${esc(n.titolo)}</b><em>${meta(n)}</em></span></a>`).join('');
+    <span class="tx"><b>${esc(n.titolo)}</b><em>${meta(n, n.fotoMini || n.foto)}</em></span></a>`).join('');
   return sec(t('Notizie'), esc(N.fonte())) + grande + `<div class="news">${righe}
-    <a class="lcta" href="https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15" target="_blank" rel="noopener noreferrer">${t('Tutte le notizie su {fonte}', { fonte: esc(N.fonte()) })}${icon('out', 'ic sm')}</a></div>`;
+    <a class="lcta" href="${esc(N.fonteUrl())}" target="_blank" rel="noopener noreferrer">${t('Tutte le notizie su {fonte}', { fonte: esc(N.fonte()) })}${icon('out', 'ic sm')}</a></div>`;
 }
 
 /**

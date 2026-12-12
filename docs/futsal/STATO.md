@@ -52,6 +52,7 @@ Aggiornato: 2026-12-10 (coda Buffer, scambio post 10-11/12) · temi: coda Buffer
 - Risultati la sera: niente lettura automatica di Instagram (serve un account Facebook che Alex non può aprire, e lo scraping è vietato e fragile). Solo FSGC, a mano o, se Alex dice sì, link alle società.
 
 ## Attenzione
+- Nuova cornice Instagram (12/12, regole in `docs/futsal/CORNICE.md`): in anteprima, NON approvata da Alex. Finché non approva, niente modifiche alla coda Buffer; dopo l'ok tutte le grafiche futsal nuove la seguono (Anton/Montserrat, blu notte, accento arancio) al posto di Teko/Lato.
 - Chiusura PROVVISORIA (`F.chiusura`): la prima giornata senza date FSGC chiude una settimana dopo la precedente, stessa ora; finisce anche in `futsal_lock`. Se il file SQL è già aggiornato nel commit, l'import non ricarica: la riga va messa a mano sul database.
 - Comandi per il PC di Alex (Windows, PowerShell): sempre completi, mai segnaposto; la cartella è `$env:USERPROFILE\Desktop\FOTO FSGC`.
 - Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 205 giocatori, 9.402 voci; `foto-squadre.json`, 214 foto di squadra): TUTTE le foto Flickr FSGC delle giornate 1-12 (01/12), con `url` Flickr per scaricarle; pagina da sfogliare https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. 66 partite viste da un modello leggero: qualche foto può essere attribuita male. Ricetta in RICETTE («Catalogo foto futsal»).

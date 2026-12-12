@@ -19,6 +19,7 @@ Aggiornato: 2026-12-10 (coda Buffer, scambio post 10-11/12) · temi: coda Buffer
 - 01/12 (PR #226): portieri visibili. `F.portieri(club)` e `F.statistichePortieri()` in `src/futsal.js`; nella vista `nomiPortieri`, `elencoPortieri`, `profiloPortiere` (`src/views/futsal.js`). Si compra sempre la Porta.
 
 ## Aperto / in corso
+- Controllo indisponibili prima di ogni chiusura (a 48 ore, a 24 ore, finale a 6 ore): regole, fonti e registro in `docs/futsal/INDISPONIBILI.md`. Attività accese il 12/12 (ok di Alex).
 - Alex prova il futsal dal suo account: iscrizione, mercato dell'11ª (chiude lun 23/11 20:05), lega pubblica da Leghe → Admin.
 - Lun 23/11 sera Alex scrive a mano i risultati dell'11ª. Mar 24/11 18:30 (trig_01UtzL2kKz21n95LRYPwn9Zy): rapporto su referto FSGC, provvisorio FSGC e risultato a mano, partita per partita (anche se un risultato a mano non coincide col referto).
 - Proposta in attesa del via di Alex: link personale per ogni società («corrispondenti»), che scrive solo il risultato delle sue partite nella stessa tabella. In alternativa chiedere alla FSGC di pubblicare il referto la sera.

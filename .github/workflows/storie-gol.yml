@@ -112,6 +112,18 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      # Buffer accetta una storia e la manda a Instagram dopo, da solo: se li'
+      # fallisce, per noi era gia' fatta (12/12, il 1-0 del Cailungo). A fine
+      # turno UNA lettura a Buffer e le storie in errore si rimandano UNA volta
+      # (pubblica-gol, controllo.js). Se il controllo si rompe, il turno dopo
+      # parte lo stesso.
+      - name: Controllo a fine turno
+        if: always() && steps.finestra.outputs.si == 'si'
+        continue-on-error: true
+        env:
+          STORIE_GOL: ${{ vars.STORIE_GOL }}
+        run: node scripts/pubblica-storia.mjs --controlla
+
       # Le partite vanno avanti oltre il tempo di questo turno, o ne comincia
       # un'altra fra poco: parte subito il turno dopo (resta in coda a questo).
       - name: Il turno dopo

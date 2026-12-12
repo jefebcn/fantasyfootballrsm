@@ -2,7 +2,7 @@
 
 Prima di ogni chiusura delle formazioni si controllano infortunati, dubbi, squalificati, diffidati e rientri. Poi si incrociano con la coda Buffer di @fantatitano.futsal, così nessun contenuto consiglia o mette in copertina un giocatore fuori.
 
-Stato al 12/12: le tre attività sono create ma SPENTE. Si accendono con l'ok di Alex (update_trigger enabled=true).
+Stato: le tre attività sono accese dal 12/12 (ok di Alex). Si spengono con update_trigger enabled=false.
 
 ## Quando
 Attività pianificate fisse, con orari di Roma. La chiusura di solito è il lunedì alle 20:05, e l'ora vera si calcola ogni volta con `chiusura(n)` di `src/futsal.js`.

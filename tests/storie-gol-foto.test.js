@@ -14,7 +14,9 @@ const referto = {
 test('la sigla è iniziale e cognome intero', () => {
   assert.equal(sigla('domagnano_23'), 'D. Babboni');
   assert.equal(sigla('virtus_5'), 'U. De Lucia');
-  assert.equal(sigla('folgore_23'), 'A. Garcia Rufer');
+  // omonimi della Folgore: il nome intero, se no Augusto e Azael sono tutti e due «A. Garcia Rufer»
+  assert.equal(sigla('folgore_23'), 'Augusto Garcia Rufer');
+  assert.equal(sigla('folgore_14'), 'Azael Garcia Rufer');
 });
 
 test('con la foto il marcatore e i suoi numeri ci sono anche senza consenso', () => {

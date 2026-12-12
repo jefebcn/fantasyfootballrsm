@@ -1,35 +1,34 @@
 /**
- * Notizie del calcio sammarinese da San Marino RTV.
+ * Notizie di calcio e futsal da Titan Pulse (titanpulse.site, sezione sport).
  *
- * Perché passa di qui e non direttamente dal browser: il feed di
- * sanmarinortv.sm non manda `access-control-allow-origin`, quindi una fetch
- * dalla pagina verrebbe bloccata dal browser. Questa funzione fa il salto
- * lato server, converte l'RSS in JSON e lo tiene in cache sul bordo di
- * Vercel: la loro origine viene interrogata al massimo ogni 15 minuti,
- * qualunque sia il nostro traffico.
+ * Perché passa di qui e non direttamente dal browser: il feed si legge una
+ * volta sul server, si tengono solo calcio e futsal, si aggiungono foto e
+ * credito e il risultato resta in cache sul bordo di Vercel: il loro sito
+ * viene interrogato al massimo ogni 15 minuti, qualunque sia il nostro traffico.
  *
  * Non è un proxy generico: l'indirizzo è fisso qui dentro e non arriva mai
  * dalla richiesta, così nessuno può usarlo per raggiungere altri siti.
  */
-const FEED = 'https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15.xml';
-const FONTE = 'San Marino RTV';
+const SITO = 'https://titanpulse.site';
+const FEED = `${SITO}/feed.xml`;
+const FONTE = 'Titan Pulse';
+const SPORT = new Set(['calcio', 'futsal']);   // le altre categorie del feed (basket, motori, altro…) restano fuori
 const MAX = 12;
 const CON_FOTO = 6;   // quante notizie meritano il giro in più per la foto
+const UA = 'Fantatitano (+https://fantatitano.site)';
 
 /**
- * L'originale di og:image pesa mezzo mega: su una dashboard con cinque foto
- * sarebbero 2,5 MB di dati mobili. Il loro sito espone già le versioni
- * ridimensionate sotto /media/cache/<formato>/, 127 KB e 27 KB: usiamo quelle.
+ * og:image è l'originale (1200 px). Il loro sito ridimensiona da solo con
+ * /_next/image: 1080 px per la notizia grande, 256 per le miniature in riga.
  */
-const GRANDE = 'fe_article_detail_full_half';   // 960x540
-const MINI = 'fe_article_home_small';           // 420x239
-function ridimensiona(src, formato) {
-  if (!src) return null;
-  const senzaQuery = src.split('?')[0];
-  const m = senzaQuery.match(/^https:\/\/www\.sanmarinortv\.sm\/(uploads\/.+)$/);
-  if (!m) return senzaQuery;                    // già in cache o forma inattesa: si lascia com'è
-  return `https://www.sanmarinortv.sm/media/cache/${formato}/${m[1]}`;
-}
+const ridimensiona = (percorso, w) => `${SITO}/_next/image?url=${encodeURIComponent(percorso)}&w=${w}&q=75`;
+
+/**
+ * Il credito che Titan Pulse scrive sotto la foto dell'articolo: «© FSGC / Nome»,
+ * «© FSRS», «© FAMS», «© FSC» o «Foto: Nome / Wikimedia Commons, licenza».
+ * Senza credito la foto non si mostra.
+ */
+const CREDITO = />\s*(©\s*(?:FSGC|FSRS|FAMS|FSC)(?:\s*\/\s*[^<]{1,60})?|Foto:\s*[^<]{1,80}Wikimedia Commons[^<]{0,40})\s*</;
 
 const dentro = (xml, tag) => {
   const m = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'i'));
@@ -46,57 +45,61 @@ const pulisci = (s) => s
   .replace(/\s+/g, ' ')
   .trim();
 
+/** Le voci del feed che interessano a Fantatitano, già pulite. */
+export function leggiFeed(xml) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
+    .map((m) => m[1])
+    .map((it) => {
+      const t = Date.parse(pulisci(dentro(it, 'pubDate')));
+      return {
+        titolo: pulisci(dentro(it, 'title')),
+        link: pulisci(dentro(it, 'link')),
+        sommario: pulisci(dentro(it, 'description')).slice(0, 240),
+        sezione: pulisci(dentro(it, 'category')).toLowerCase(),
+        data: Number.isNaN(t) ? null : new Date(t).toISOString(),
+      };
+    })
+    .filter((n) => n.titolo && SPORT.has(n.sezione) && n.link.startsWith(`${SITO}/notizie/`))
+    .slice(0, MAX);
+}
+
+/** Foto e credito dalla pagina dell'articolo; null se manca uno dei due. */
+export function leggiFoto(html) {
+  const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
+  const src = m && m[1].split('?')[0];
+  if (!src || !src.startsWith(`${SITO}/foto/`)) return null;   // l'immagine di condivisione generica non è una foto della notizia
+  const c = html.match(CREDITO);
+  if (!c) return null;
+  const percorso = src.slice(SITO.length);
+  return { foto: ridimensiona(percorso, 1080), fotoMini: ridimensiona(percorso, 256), credito: pulisci(c[1]) };
+}
+
 export default async function handler(req, res) {
   try {
     const r = await fetch(FEED, {
-      headers: { 'user-agent': 'Fantatitano (+https://fantatitano.site)', accept: 'application/rss+xml, text/xml' },
+      headers: { 'user-agent': UA, accept: 'application/rss+xml, text/xml' },
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(`feed ${r.status}`);
-    const xml = await r.text();
+    const notizie = leggiFeed(await r.text());
+    if (!notizie.length) throw new Error('nessuna notizia di calcio o futsal nel feed');
 
-    const notizie = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
-      .map((m) => m[1])
-      .map((it) => {
-        const data = pulisci(dentro(it, 'pubDate'));
-        const t = Date.parse(data);
-        return {
-          titolo: pulisci(dentro(it, 'title')),
-          link: pulisci(dentro(it, 'link')),
-          sommario: pulisci(dentro(it, 'description')).slice(0, 240),
-          sezione: pulisci(dentro(it, 'category')),
-          data: Number.isNaN(t) ? null : new Date(t).toISOString(),
-        };
-      })
-      .filter((n) => n.titolo && /^https:\/\/www\.sanmarinortv\.sm\//.test(n.link))
-      .slice(0, MAX);
-
-    if (!notizie.length) throw new Error('nessuna notizia riconosciuta nel feed');
-
-    // Il feed non porta immagini, ma ogni articolo espone og:image. Le prendiamo
-    // solo per le prime CON_FOTO, in parallelo e con poca pazienza: se una non
-    // arriva, quella notizia resta senza foto e il resto non ne risente.
-    for (const n of notizie.slice(0, CON_FOTO)) {
+    // Il feed non porta immagini: le prendiamo dalla pagina delle prime CON_FOTO,
+    // in parallelo e con poca pazienza. Se una non arriva, quella notizia resta
+    // senza foto e il resto non ne risente.
+    await Promise.all(notizie.slice(0, CON_FOTO).map(async (n) => {
       try {
-        const a = await fetch(n.link, {
-          headers: { 'user-agent': 'Fantatitano (+https://fantatitano.site)' },
-          signal: AbortSignal.timeout(7000),
-        });
-        if (!a.ok) continue;
-        const html = await a.text();
-        const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-        const src = m && m[1];
-        if (src && /^https:\/\/www\.sanmarinortv\.sm\//.test(src)) {
-          n.foto = ridimensiona(src, GRANDE);
-          n.fotoMini = ridimensiona(src, MINI);
-        }
+        const a = await fetch(n.link, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(7000) });
+        if (!a.ok) return;
+        const f = leggiFoto(await a.text());
+        if (f) Object.assign(n, f);
       } catch { /* niente foto per questa: non è un motivo per far fallire tutto */ }
-    }
+    }));
 
     // 15 minuti sul bordo, e fino a un'ora si può servire il vecchio mentre si rinfresca.
     res.setHeader('cache-control', 's-maxage=900, stale-while-revalidate=3600');
     res.setHeader('content-type', 'application/json; charset=utf-8');
-    return res.status(200).json({ fonte: FONTE, fonteUrl: 'https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15', notizie });
+    return res.status(200).json({ fonte: FONTE, fonteUrl: `${SITO}/notizie`, notizie });
   } catch (e) {
     // Meglio una sezione che non compare che una dashboard rotta.
     res.setHeader('cache-control', 's-maxage=60');

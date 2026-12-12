@@ -6,7 +6,8 @@
   "e non dicono chi c'e' nella foto: per questo niente scelta automatica dalle didascalie.",
   "Dal 17/11 (Alex: «inserire e catalogare più persone possibili, anche più foto per ognuno») fino a 6 foto",
   "a giocatore dagli album FSGC su Drive (1ª, 2ª, 3ª, 7ª, 8ª giornata e ottavi di Coppa Titano): la prima resta quella",
-  "delle storie dei gol; qualita' 3 = nome grande e nitido, 2 = buono. Usate anche dal Testa a testa del mercoledi'."
+  "delle storie dei gol; qualita' 3 = nome grande e nitido, 2 = buono. Usate anche dal Testa a testa del mercoledi'.",
+  "Omonimi della Folgore (Alex, 12/12: «Augusto e Azael non devono più essere confusi»): Augusto Garcia Rufer = folgore_23, n.11; Azael Garcia Rufer = folgore_14, n.23 (sulla maglia «GARCIA RUFER AZ»). Tre foto del 23 erano sotto Augusto: spostate. Il numero va controllato sulla distinta di quella partita (tests/foto-omonimi.test.js)."
  ],
  "domagnano_23": [
   {
@@ -146,36 +147,6 @@
    "centro": 0.5,
    "nota": "Augusto Garcia Rufer che esulta, maglia rossa",
    "didascalia": "L'esultanza alla Dan Ndoye di Augusto Garcia Rufer, salito a quattro reti in campionato"
-  },
-  {
-   "id": 55519341771,
-   "foto": "https://drive.google.com/uc?export=download&id=1Gz2GbU2ymbMJZ9SwNTzjlpJ3-WGK7tIB",
-   "credito": "©FSGC/Caminiti",
-   "centro": 0.47,
-   "nota": "Garcia Rufer di spalle, 23, controllo palla, maglia bianca",
-   "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55519341771/",
-   "qualita": 3
-  },
-  {
-   "id": 55619118383,
-   "foto": "https://drive.google.com/uc?export=download&id=1KF-2vomOqRKPnn8X2y-9mOO4zLLK9hw9",
-   "credito": "©FSGC/Palmieri",
-   "centro": 0.5,
-   "nota": "Garcia Rufer di spalle, 23 (Augusto), maglia bianca",
-   "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55619118383/",
-   "qualita": 3
-  },
-  {
-   "id": 55519498599,
-   "foto": "https://drive.google.com/uc?export=download&id=1Hs2HYdzLBZ_rKYN1s1emcjCLkQLFupk3",
-   "credito": "©FSGC/Caminiti",
-   "centro": 0.23,
-   "nota": "Garcia Rufer di spalle, 23, in barriera, maglia bianca",
-   "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55519498599/",
-   "qualita": 2
   }
  ],
  "trepenne_14": [
@@ -571,6 +542,36 @@
    "nota": "Azael Garcia Rufer di spalle, 23 «GARCIA RUFER AZ»",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638696081/"
+  },
+  {
+   "id": 55519341771,
+   "foto": "https://drive.google.com/uc?export=download&id=1Gz2GbU2ymbMJZ9SwNTzjlpJ3-WGK7tIB",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.47,
+   "nota": "Azael Garcia Rufer di spalle, 23 «GARCIA RUFER AZ», controllo palla, maglia bianca",
+   "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55519341771/",
+   "qualita": 3
+  },
+  {
+   "id": 55619118383,
+   "foto": "https://drive.google.com/uc?export=download&id=1KF-2vomOqRKPnn8X2y-9mOO4zLLK9hw9",
+   "credito": "©FSGC/Palmieri",
+   "centro": 0.5,
+   "nota": "Azael Garcia Rufer di spalle, 23 «GARCIA RUFER AZ», maglia bianca",
+   "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55619118383/",
+   "qualita": 3
+  },
+  {
+   "id": 55519498599,
+   "foto": "https://drive.google.com/uc?export=download&id=1Hs2HYdzLBZ_rKYN1s1emcjCLkQLFupk3",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.23,
+   "nota": "Azael Garcia Rufer di spalle, 23 «GARCIA RUFER AZ», in barriera, maglia bianca",
+   "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55519498599/",
+   "qualita": 2
   }
  ],
  "cailungo_10": [

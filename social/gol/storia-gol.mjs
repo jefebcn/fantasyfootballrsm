@@ -70,7 +70,19 @@ function marcatoriPrima(g) {
 
 const nome = (pid) => { const p = GIOCATORI.get(pid); return p ? `${p.firstName} ${p.lastName}` : pid; };
 /** «D. Babboni»: l'iniziale e il cognome, come nei tabellini. */
-export const sigla = (pid) => { const p = GIOCATORI.get(pid); return p ? `${p.firstName ? p.firstName[0] + '. ' : ''}${p.lastName}` : pid; };
+// Omonimi nella stessa squadra (Folgore: Augusto e Azael Garcia Rufer, 12/12 Alex: «non devono
+// piu' essere confusi»): se l'iniziale non basta a distinguerli, il nome si scrive intero.
+const corta = (p) => `${p.firstName ? p.firstName[0] + '. ' : ''}${p.lastName}`;
+const OMONIMI = (() => {
+  const conta = new Map();
+  for (const p of GIOCATORI.values()) { const k = `${p.clubId}|${corta(p)}`; conta.set(k, (conta.get(k) || 0) + 1); }
+  return conta;
+})();
+export const sigla = (pid) => {
+  const p = GIOCATORI.get(pid);
+  if (!p) return pid;
+  return OMONIMI.get(`${p.clubId}|${corta(p)}`) > 1 && p.firstName ? `${p.firstName} ${p.lastName}` : corta(p);
+};
 const ord = (n) => `${n}°`;
 
 /**

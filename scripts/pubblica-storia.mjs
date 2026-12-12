@@ -27,13 +27,19 @@
  *     SUPABASE_SERVICE_KEY), con l'API di Instagram come prima.
  *
  * Righe che scrive: PUBBLICATA, PROVA, GIA' FATTA, TETTO, ERRORE.
+ *
+ *   node scripts/pubblica-storia.mjs --controlla
+ *   a fine turno: chiede a pubblica-gol di rimandare UNA volta le storie che
+ *   Buffer ha accettato ma non e' riuscito a mandare a Instagram (12/12, il
+ *   1-0 del Cailungo). Una sola lettura a Buffer; scrive CONTROLLATA o ERRORE.
  */
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { SUPABASE_URL } from '../src/config.js';
 
 const [file, id] = process.argv.slice(2);
-if (!file || !id) { console.error('uso: pubblica-storia.mjs file.jpg id'); process.exit(2); }
+const CONTROLLA = file === '--controlla';
+if (!CONTROLLA && (!file || !id)) { console.error('uso: pubblica-storia.mjs file.jpg id'); process.exit(2); }
 
 const MODO = process.env.STORIE_GOL || 'prova';
 const TETTO = Number(process.env.STORIE_GOL_TETTO || 40);   // al giorno: un errore che gira in tondo non riempie il profilo
@@ -44,17 +50,33 @@ const db = (path, init = {}) => fetch(`${SUPABASE_URL}${path}`, {
 });
 const esci = (riga, codice = 0) => { console.log(riga); process.exit(codice); };
 
-if (MODO !== 'on') esci(`PROVA ${id} (STORIE_GOL=${MODO}: non pubblicata)`);
+if (MODO !== 'on') esci(CONTROLLA ? `PROVA controllo (STORIE_GOL=${MODO})` : `PROVA ${id} (STORIE_GOL=${MODO}: non pubblicata)`);
+
+async function oidc() {
+  const { ACTIONS_ID_TOKEN_REQUEST_URL: chiedi, ACTIONS_ID_TOKEN_REQUEST_TOKEN: perm } = process.env;
+  if (!chiedi || !perm) esci(`ERRORE ${id || 'controllo'} manca il token OIDC di GitHub (permissions: id-token: write)`, 1);
+  const t = await (await fetch(`${chiedi}&audience=fantatitano-storie-gol`, { headers: { authorization: `Bearer ${perm}` } })).json();
+  if (!t.value) throw new Error('GitHub non ha dato il token OIDC');
+  return t.value;
+}
+
+if (CONTROLLA) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/pubblica-gol?controlla=1`, { method: 'POST', headers: { authorization: `Bearer ${await oidc()}` } });
+    const j = await r.json().catch(() => ({ esito: 'ERRORE', motivo: `risposta ${r.status} non leggibile` }));
+    if (j.esito !== 'CONTROLLATA') esci(`ERRORE controllo ${j.motivo || r.status}`, 1);
+    const rim = (j.ritentate || []).map((x) => `${x.id}→${x.ora}`).join(' ');
+    esci(`CONTROLLATA ${j.controllate} storie del turno, ${j.errori} in errore su Buffer${rim ? `, rimandate: ${rim}` : ''}`);
+  } catch (e) {
+    esci(`ERRORE controllo ${e.message}`, 1);
+  }
+}
 
 // --- la strada di Buffer, se non ci sono le chiavi di Instagram
 if (!process.env.IG_TOKEN || !process.env.IG_USER_ID) {
   try {
-    const { ACTIONS_ID_TOKEN_REQUEST_URL: chiedi, ACTIONS_ID_TOKEN_REQUEST_TOKEN: perm } = process.env;
-    if (!chiedi || !perm) esci(`ERRORE ${id} manca il token OIDC di GitHub (permissions: id-token: write)`, 1);
-    const oidc = await (await fetch(`${chiedi}&audience=fantatitano-storie-gol`, { headers: { authorization: `Bearer ${perm}` } })).json();
-    if (!oidc.value) throw new Error('GitHub non ha dato il token OIDC');
     const r = await fetch(`${SUPABASE_URL}/functions/v1/pubblica-gol?nome=${encodeURIComponent(basename(file))}&id=${encodeURIComponent(id)}&ai=${process.argv.includes('--ia') ? 1 : 0}`, {
-      method: 'POST', headers: { authorization: `Bearer ${oidc.value}`, 'content-type': 'image/jpeg' }, body: readFileSync(file),
+      method: 'POST', headers: { authorization: `Bearer ${await oidc()}`, 'content-type': 'image/jpeg' }, body: readFileSync(file),
     });
     const j = await r.json().catch(() => ({ esito: 'ERRORE', motivo: `risposta ${r.status} non leggibile` }));
     if (j.esito === 'PUBBLICATA') esci(`PUBBLICATA ${id} ${j.buffer} (Buffer)`);

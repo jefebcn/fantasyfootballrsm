@@ -21,9 +21,19 @@
  * ne fa troppe (20/11, finestra di 24 ore).
  *
  * Risponde { esito: PUBBLICATA | GIA' FATTA | TETTO | ERRORE, ... }.
+ *
+ * CONTROLLO A FINE TURNO (?controlla=1, senza immagine): Buffer accetta una
+ * storia e solo dopo la manda a Instagram; se li' fallisce resta «error» su
+ * Buffer, ma qui era gia' segnata come fatta (12/12, il 1-0 del Cailungo).
+ * Allora a fine turno: le righe delle ultime ore ancora «buffer:», UNA
+ * lettura a Buffer delle storie in errore, e quelle che coincidono si
+ * rimandano UNA volta (la riga diventa «ritentata:», non si rimanda piu').
+ * Nessuna riga da controllare: nessuna chiamata a Buffer. Regole in controllo.js.
+ * Risponde { esito: CONTROLLATA, controllate, errori, ritentate: [...] }.
  */
 import { createRemoteJWKSet, jwtVerify } from 'npm:jose@5.9.6';
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { daRitentare, mediaBuffer } from './controllo.js';
 
 const REPO = 'jefebcn/fantasyfootballrsm';
 const LAVORO = `${REPO}/.github/workflows/storie-gol.yml@`;
@@ -35,6 +45,18 @@ const ID = /^[a-z0-9_-]{3,160}$/;
 const MASSIMO = 8 * 1024 * 1024;
 const TETTO = 40;                                     // storie al giorno
 const BUFFER = 'https://api.buffer.com';
+const ORG = Deno.env.get('BUFFER_ORG') || '6662e6b878a0488c2b7eecd6';
+const ORE_TURNO = 3;                                  // il controllo guarda le storie di queste ultime ore (piu' vecchie: un gol di ieri non si rimanda)
+const RIMANDI = 10;                                   // al massimo, per controllo
+const STORIA = `mutation($i: CreatePostInput!) { createPost(input: $i) {
+    ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`;
+const storia = (c: string, url: string, ai: boolean) => ({
+  i: {
+    channelId: c, schedulingType: 'automatic', mode: 'shareNow', needsApproval: false, text: '',
+    assets: [{ image: { url } }],
+    metadata: { instagram: { type: 'story', shouldShareToFeed: false, isAiGenerated: ai } },
+  },
+});
 
 const esito = (e: string, altro: Record<string, unknown> = {}, status = 200) =>
   Response.json({ esito: e, ...altro }, { status });
@@ -84,6 +106,7 @@ Deno.serve(async (req) => {
   if (!token) return esito('ERRORE', { motivo: 'manca il secret BUFFER_TOKEN' }, 503);
 
   const u = new URL(req.url);
+  if (u.searchParams.get('controlla') === '1') return controlla(token);
   const nome = u.searchParams.get('nome') || '';
   const id = u.searchParams.get('id') || '';
   const ai = u.searchParams.get('ai') !== '0';     // etichetta IA: no solo per le storie con la sola foto vera
@@ -111,23 +134,47 @@ Deno.serve(async (req) => {
 
     // --- 4. subito su Instagram, con Buffer
     const c = await trovaCanale(token);
-    const d = await buffer(token, `mutation($i: CreatePostInput!) { createPost(input: $i) {
-        ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`, {
-      i: {
-        channelId: c, schedulingType: 'automatic', mode: 'shareNow', needsApproval: false, text: '',
-        assets: [{ image: { url: pubblica } }],
-        metadata: { instagram: { type: 'story', shouldShareToFeed: false, isAiGenerated: ai } },
-      },
-    });
+    const d = await buffer(token, STORIA, storia(c, pubblica, ai));
     if (d.createPost.message) {
       // canale sparito o cambiato: la prossima volta si cerca per nome
       if (/channel/i.test(d.createPost.message)) canale = null;
       throw new Error(`Buffer: ${d.createPost.message}`);
     }
     const post = d.createPost.post;
-    await sb.from('storie_pubblicate').insert({ id, media_id: `buffer:${post.id}`, url: pubblica });
+    await sb.from('storie_pubblicate').insert({ id, media_id: mediaBuffer(post.id, ai), url: pubblica });
     return esito('PUBBLICATA', { id, buffer: post.id, stato: post.status });
   } catch (e) {
     return esito('ERRORE', { id, motivo: (e as Error).message }, 502);
   }
 });
+
+// --- il controllo a fine turno (vedi in cima e controllo.js)
+async function controlla(token: string) {
+  const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const da = new Date(Date.now() - ORE_TURNO * 3600_000).toISOString();
+  const { data: righe, error } = await sb.from('storie_pubblicate')
+    .select('id, media_id, url').gte('pubblicata_at', da).like('media_id', 'buffer:%').limit(60);
+  if (error) return esito('ERRORE', { motivo: `lettura: ${error.message}` }, 502);
+  if (!righe?.length) return esito('CONTROLLATA', { controllate: 0, errori: 0, ritentate: [] });
+
+  try {
+    const c = await trovaCanale(token);
+    // l'unica lettura a Buffer del turno
+    const d = await buffer(token, `query($c:[ChannelId!]) { posts(input:{organizationId:"${ORG}",
+        filter:{channelIds:$c, status:[error]}}, first:30) { edges { node { id } } } }`, { c: [c] });
+    const errori = (d.posts?.edges || []).map((e: { node: { id: string } }) => e.node.id);
+    const ritentate: Record<string, unknown>[] = [];
+    for (const r of daRitentare(righe, errori).slice(0, RIMANDI)) {
+      let nuovo = 'fallita';
+      try {
+        const n = await buffer(token, STORIA, storia(c, r.url, r.ai));
+        if (n.createPost.post) nuovo = n.createPost.post.id;
+      } catch { /* resta «fallita»: una volta sola, mai in tondo */ }
+      await sb.from('storie_pubblicate').update({ media_id: `ritentata:${nuovo}` }).eq('id', r.id);
+      ritentate.push({ id: r.id, prima: r.post, ora: nuovo });
+    }
+    return esito('CONTROLLATA', { controllate: righe.length, errori: errori.length, ritentate });
+  } catch (e) {
+    return esito('ERRORE', { motivo: (e as Error).message }, 502);
+  }
+}

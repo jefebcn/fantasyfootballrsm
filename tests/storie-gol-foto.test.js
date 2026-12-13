@@ -64,8 +64,10 @@ test('le foto scelte a mano: giocatore, poi squadra di gruppo, poi niente', () =
 import importlib.util, json
 s = importlib.util.spec_from_file_location('f', 'scripts/foto_gol.py'); f = importlib.util.module_from_spec(s); s.loader.exec_module(f)
 x = f.foto_per(${JSON.stringify(pid)}, None, f.giocatori())
-print(json.dumps(x and {'tipo': x['tipo'], 'credito': x['credito']}))`], { encoding: 'utf8' }));
-  assert.deepEqual(py('domagnano_23'), { tipo: 'giocatore', credito: '©FSGC/Palmieri' });
+print(json.dumps(x and {'tipo': x['tipo'], 'credito': x['credito'], 'fronte': bool(x.get('fronte'))}))`], { encoding: 'utf8' }));
+  assert.deepEqual(py('folgore_9'), { tipo: 'giocatore', credito: '©FSGC/Palmieri', fronte: false });
+  assert.deepEqual(py('juvenes_10'), { tipo: 'giocatore', credito: '©FSGC/Caminiti', fronte: true }, 'il ritaglio di fronte passa davanti');
+  assert.deepEqual(py('domagnano_23'), { tipo: 'giocatore', credito: '©FSGC/MovieByDaniels', fronte: true });
   assert.equal(py('libertas_4')?.tipo, 'squadra'); // libertas_2 dal 17/11 ha la sua foto nel catalogo
   assert.equal(py('murata_2')?.tipo, 'squadra');
   assert.equal(py('nessuno_1'), null, 'squadra senza foto di gruppo: niente foto');

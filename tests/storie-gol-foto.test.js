@@ -32,9 +32,11 @@ test('con la foto il marcatore e i suoi numeri ci sono anche senza consenso', ()
   assert.match(html, /object-position:46%/);
   assert.match(html, /class="eroe"/);
   // 13/12 (Rivas): il punto «centro» va nel mezzo della parte nitida, non dietro le scritte
-  assert.match(html, /820-46\/100\*W/);
-  // 13/12 (Hassler): il viso sta sopra il cognome, non dietro: l'altezza parte dal posto del cognome
-  assert.match(html, /h\.getBoundingClientRect\(\)\.top-170/);
+  assert.match(html, /880-46\/100\*W/);
+  // 13/12 (Hassler, Scarpellini): le scritte nella colonna di sinistra, il giocatore libero a destra
+  assert.match(html, /h2\{width:640px/);
+  assert.match(html, /scrollWidth>640/);
+  assert.match(html, /\.chip\{min-width:460px;max-width:640px/);
   assert.match(html, /CONTROLLA LA TUA ROSA/);
   assert.doesNotMatch(html, /Link in bio|fantatitano\.site/i);
 });
@@ -49,6 +51,13 @@ test('storia con la foto: al massimo tre chip, prima il marcatore, poi il fantac
   assert.equal(chip[2], 'VANTAGGIO');
   // niente numeri della squadra (classifica, media) nei chip
   assert.ok(!chip.some((c) => /POSTO|MEDIA/.test(c)));
+});
+
+test('il chip dell assist nomina chi ha fatto l assist, non «ASSIST DI ASSIST» (Scarpellini, 13/12)', () => {
+  const r = { g: 13, casa: 'juvenes', ospite: 'academy', eventi: [['juvenes_10', 9, 'goal'], ['juvenes_11', 9, 'assist']], titolari: [[], []], cambi: [] };
+  const chip = chipDelGol(fattiDelGol(r, 0, { tutti: true }));
+  assert.ok(chip.includes(`ASSIST DI ${sigla('juvenes_11')}`.toUpperCase()), chip.join(' | '));
+  assert.ok(!chip.some((c) => /ASSIST DI ASSIST/.test(c)));
 });
 
 test('storia con la foto della squadra o autogol: niente ritaglio grande, il nome è della squadra', () => {

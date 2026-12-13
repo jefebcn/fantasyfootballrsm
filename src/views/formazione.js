@@ -5,6 +5,7 @@ import { schedeRosa } from './rosa.js';
 import * as M from '../formazione-mosse.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { vibra, formazioneConfermata } from '../nativo.js';
+import { cornice, contaCornice } from '../sponsor-cornice.js';
 
 let draft = null; let draftFor = null;
 // la formazione com'era all'apertura (gia' sistemata) o all'ultima conferma: per formazioneInSospeso
@@ -77,7 +78,7 @@ function benchRow(id, i, bench, locked, voto = '', lampo = new Set()) {
   const su = i > 0 && bench[i - 1]; const giu = i < 6 && bench[i + 1];
   return `<div class="br${lampo.has(id) ? ' appena' : ''}" data-bench="${i}"><span class="n">${i + 1}</span>
     ${faccia(p, clubOf(id))}
-    <span class="nm"><b>${esc(p.name)}${!locked && S.squalifica(id) ? ` <i class="squal">${t('SQUALIFICATO')}</i>` : ''}</b><span>${locked ? '' : `${avvTesto(id)}${fmTesto(id)} · `}${t('{club} · quot. {q}', { club: esc(clubOf(id).name), q: p.quotation })}</span></span>
+    <span class="nm"><b>${esc(p.name)}${!locked && S.fuori(id) ? ` <i class="squal" title="${esc(S.fuori(id).motivo)}">${t(S.fuori(id).etichetta)}</i>` : ''}</b><span>${locked ? '' : `${avvTesto(id)}${fmTesto(id)} · `}${t('{club} · quot. {q}', { club: esc(clubOf(id).name), q: p.quotation })}</span></span>
     ${voto}
     <span class="primo${primo ? '' : ' no'}"${primo ? ` title="${t('Primo {ruolo} della panchina: entra lui se un {ruolo} titolare non prende voto', { ruolo: lingua() === 'it' ? ROLE_NAME[p.role].slice(0, -1).toLowerCase() : uno(p.role) })}"` : ' aria-hidden="true"'}>${primo ? `1º ${p.role}` : ''}</span>
     ${locked ? '' : `<span class="acts"><button class="rm" data-up="${i}" aria-label="${t('Sposta su {nome}', { nome: esc(p.name) })}" ${su ? '' : 'disabled'}>${icon('up', 'ic sm')}</button><button class="rm" data-down="${i}" aria-label="${t('Sposta giù {nome}', { nome: esc(p.name) })}" ${giu ? '' : 'disabled'}>${icon('down', 'ic sm')}</button></span>`}</div>`;
@@ -245,7 +246,7 @@ export const formazione = {
     // chi si e' appena mosso lampeggia un attimo: si vede dove e' finito
     const lampo = appena; appena = new Set();
     const slot = (id, role, i) => id
-      ? `<div class="slot${lampo.has(id) ? ' appena' : ''}" data-slot="${role}:${i}"><span class="av faccia">${d.captainId === id ? '<span class="cap">C</span>' : d.viceCaptainId === id ? '<span class="cap">V</span>' : ''}${avatar(P(id), S.clubsById.get(P(id).clubId))}${roleChip(role)}${voto(id)}${!locked && S.squalifica(id, n) ? `<span class="squal-x" title="${t('Squalificato')}">${t('SQ')}</span>` : ''}</span><b>${esc(P(id).lastName)}</b>${!locked ? `${fmChip(id)}${avvChip(id)}` : ''}</div>`
+      ? `<div class="slot${lampo.has(id) ? ' appena' : ''}" data-slot="${role}:${i}"><span class="av faccia">${d.captainId === id ? '<span class="cap">C</span>' : d.viceCaptainId === id ? '<span class="cap">V</span>' : ''}${avatar(P(id), S.clubsById.get(P(id).clubId))}${roleChip(role)}${!locked && S.fuori(id, n) ? `<span class="squal-x" title="${esc(S.fuori(id, n).motivo)}">${t(S.fuori(id, n).sigla)}</span>` : ''}</span><b>${esc(P(id).lastName)}</b>${!locked ? `${fmChip(id)}${avvChip(id)}` : voto(id)}</div>`
       : `<div class="slot vuoto" data-slot="${role}:${i}"><span class="av">+</span><b>${tronco(role)}</b></div>`;
     const line = (role) => `<div class="line" data-line="${role.toLowerCase()}">${s[role].map((id, i) => slot(id, role, i)).join('')}</div>`;
     const bench = Array.from({ length: 7 }, (_, i) => d.bench[i] || null);
@@ -304,7 +305,7 @@ export const formazione = {
       <div class="moduli spenti" aria-hidden="true">${S.rules().modules.map((m) => `<span class="chip mod${m === d.formation ? ' on' : ''}">${m}</span>`).join('')}</div>`
     : `<p class="small muted nota">${t('Si cambia a ogni giornata: {n} moduli, la rosa li copre tutti.', { n: S.rules().modules.length })}</p>
       <div class="moduli" data-modules>${S.rules().modules.map((m) => `<button class="chip mod${m === d.formation ? ' on' : ''}" data-mod="${m}" ${locked ? 'disabled' : ''}>${m}</button>`).join('')}</div>`}
-      <div class="pitch-wrap"><div class="pitch${!locked ? ' con-avv' : ''}">${CAMPO}${line('P')}${line('D')}${line('C')}${line('A')}</div></div>
+      ${cornice(`<div class="pitch-wrap"><div class="pitch${!locked ? ' con-avv' : ''}">${CAMPO}${line('P')}${line('D')}${line('C')}${line('A')}</div></div>`, S.sponsorInVetrina(), 'formazione')}
       ${!locked && !b ? `<p class="small muted nota fm-nota">${t('<b>FM</b> è la fantamedia: la media dei fantavoti nelle partite giocate fin qui. <span class="fm-su">Verde</span> da 7 in su, <span class="fm-giu">rossa</span> sotto il 6.')} ${t('Sotto, la partita della giornata: <b>vs</b> in casa, <b>@</b> fuori.')}</p>` : ''}
       <div class="a-sec"><b>${t('Panchina')}</b><span class="copertura">${editabile ? M.RUOLI.map((r) => `<i class="${ruoliPanca.has(r) ? '' : 'manca'}" title="${ruoliPanca.has(r) ? t('{ruolo} in panchina', { ruolo: uno(r) }) : t('nessun {ruolo} in panchina', { ruolo: uno(r) })}">${r}</i>`).join('') : ''}${bench.filter(Boolean).length}/7</span></div>
       <p class="small muted nota">${t('L\'ordine conta: al posto di un titolare senza voto entra il <b>primo panchinaro dello stesso ruolo</b> (art. 8.2).')}${editabile ? ` ${t('Tocca un panchinaro per mandarlo in campo.')}` : ''}</p>
@@ -312,7 +313,7 @@ export const formazione = {
       ${editabile && d.bench.length < 7 && inTribuna.length ? `<button class="a-btn ghost completa" id="completa-panchina">${icon('userplus', 'ic sm')}${t('Completa la panchina · {posti}', { posti: 7 - d.bench.length === 1 ? t('1 posto libero') : t('{n} posti liberi', { n: 7 - d.bench.length }) })}</button>` : ''}
       ${editabile && inTribuna.length ? `<div class="a-sec"><b>${t('Tribuna')}</b><span>${inTribuna.length === 1 ? t('1 non convocato') : t('{n} non convocati', { n: inTribuna.length })}</span></div>
       <p class="small muted nota">${t('Non giocano questa giornata. Tocca per mandarli in campo o in panchina.')}</p>
-      <div class="tribuna">${inTribuna.map((id) => `<button data-trib="${id}"${lampo.has(id) ? ' class="appena"' : ''}>${faccia(P(id), clubOf(id))}<b>${esc(P(id).lastName)}</b>${S.squalifica(id, n) ? `<span class="q"><i class="squal">${t('SQ')}</i></span>` : fmChip(id)}</button>`).join('')}</div>` : ''}
+      <div class="tribuna">${inTribuna.map((id) => `<button data-trib="${id}"${lampo.has(id) ? ' class="appena"' : ''}>${faccia(P(id), clubOf(id))}<b>${esc(P(id).lastName)}</b>${S.fuori(id, n) ? `<span class="q"><i class="squal">${t(S.fuori(id, n).sigla)}</i></span>` : fmChip(id)}</button>`).join('')}</div>` : ''}
       ${esito ? daDoveVengono(esito, voti) : ''}
       ${errors.length ? `<div class="warn block">${icon('warn', 'ic sm')}<span>${errors.map(esc).join(' · ')}</span></div>` : ''}
       ${!b && !locked ? scoperta(d, n) : ''}
@@ -329,12 +330,13 @@ export const formazione = {
     </main>`;
   },
   mount(root, ctx) {
+    contaCornice(root);   // la cornice dello sponsor (081), se c'e'
     if (S.schieramentoBloccato()) return;   // la schermata e' un avviso, non ha niente da agganciare
     const d = ensureDraft(); const n = S.giornataDaSchierare(); const me = S.me(); const st = S.matchdayStatus(n);
     if (st !== 'open' && st !== 'scheduled') return;
     programmaBozza(n, me.id, d);
     const rosterIds = S.rosterIds(me.id).filter((id) => P(id)?.isActive);
-    const sq = (id) => !!S.squalifica(id, n);
+    const sq = (id) => !!S.fuori(id, n);
     const nome = (id) => esc(P(id).name);
     const cognome = (id) => P(id)?.lastName || '';
 
@@ -353,7 +355,7 @@ export const formazione = {
     const fuori = (r) => M.tribuna(d, rosterIds).filter((x) => !r || ruoloDi(x) === r).sort(r ? perFm : perRuolo);
 
     const apri = (html) => {
-      ctx.sheet(html);
+      ctx.sheet(html, { chiudi: true });
       document.getElementById('sheet').onclick = (ev) => { const tasto = ev.target.closest('[data-m]'); if (tasto && !tasto.disabled) esegui(tasto.dataset); };
     };
     /** Il titolare nel posto `i` del ruolo `r`: fascia, e chi entra al posto suo. */
@@ -426,7 +428,7 @@ export const formazione = {
       return presi.length ? t('In panchina: {nomi}', { nomi: presi.map(cognome).join(', ') }) : t('Non c\'è nessuno da aggiungere');
     };
 
-    root.querySelector('main').addEventListener('click', (e) => {
+    root.querySelector('main').addEventListener('click', async (e) => {
       const mod = e.target.closest('[data-mod]'); if (mod) { d.formation = mod.dataset.mod; normalize(d, true); autofill(d, rosterIds); ctx.render(); return; }
       const sl = e.target.closest('[data-slot]');
       if (sl) {
@@ -444,8 +446,12 @@ export const formazione = {
       if (e.target.closest('#confirm')) {
         const errors = validateLineup({ ...d, starters: d.starters.filter(Boolean), bench: d.bench.filter(Boolean) }, S.playersById);
         if (errors.length) { vibra('errore'); ctx.toast(errors[0]); return; }
-        try { S.saveLineup(n, me.id, { ...d, bench: d.bench.filter(Boolean) }); tolti = []; clearTimeout(attesaBozza); bozzaSalvata = comeBozza(d); base = bozzaSalvata; vibra('successo'); ctx.toast(t('Formazione salvata · giornata {n}', { n })); chiediDopoIlSalvataggio(ctx); formazioneConfermata(); }
-        catch (err) { ctx.toast(err.message); ctx.render(); }
+        if (!d.captainId && !confirm(t('Non hai scelto il capitano: nessun raddoppio in questa giornata. Confermi lo stesso?'))) return;
+        const bott = e.target.closest('#confirm');
+        if (bott.dataset.invio) return;
+        bott.dataset.invio = '1'; bott.disabled = true; ctx.toast(t('Invio la formazione…'));
+        try { await S.saveLineup(n, me.id, { ...d, bench: d.bench.filter(Boolean) }); tolti = []; clearTimeout(attesaBozza); bozzaSalvata = comeBozza(d); base = bozzaSalvata; vibra('successo'); ctx.toast(t('Formazione salvata · giornata {n}', { n })); chiediDopoIlSalvataggio(ctx); formazioneConfermata(); }
+        catch (err) { vibra('errore'); ctx.toast(err.message); ctx.render(); }
       }
     });
   },

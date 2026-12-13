@@ -119,7 +119,7 @@ export function computeRating({ player, appearance, events, match, rules = DEFAU
   const assists = count('assist');
   if (assists) add(`Assist × ${assists}`, rules.assist * assists);
   // Da palla inattiva vale meno: il merito e' minore e il referto lo distingue
-  // senza doverlo giudicare. Il "quality assist" di Fantacalcio (soft/standard/
+  // senza doverlo giudicare. Il "quality assist" di altri regolamenti (soft/standard/
   // gold) invece e' un giudizio, e qui i giudizi non entrano (art. 1).
   const assistsFermo = count('assist_set');
   if (assistsFermo) add(`Assist da fermo × ${assistsFermo}`, rules.assistSetPiece * assistsFermo, 'palla inattiva');
@@ -191,8 +191,9 @@ export function roleName(r) {
 
 /** Conversione fantapunti → gol (art. 11). */
 export function conversionParams(managerCount, rules = DEFAULT_RULES) {
+  // sotto la prima fascia vale la prima (una lega piccola), sopra l'ultima vale l'ultima
   const row = rules.conversion.find((c) => managerCount >= c.min && managerCount <= c.max)
-    || rules.conversion[rules.conversion.length - 1];
+    || (managerCount < rules.conversion[0].min ? rules.conversion[0] : rules.conversion[rules.conversion.length - 1]);
   return { threshold: row.threshold, step: row.step };
 }
 export function toGoals(score, managerCount, rules = DEFAULT_RULES) {
@@ -351,6 +352,8 @@ export function recordLega(results) {
         && (g.homeManagerId === managerId || g.awayManagerId === managerId));
       const mio = f.homeManagerId === managerId ? f.homeGoals : f.awayGoals;
       const suo = f.homeManagerId === managerId ? f.awayGoals : f.homeGoals;
+      // il doppio tavolino (nessuno ha consegnato) è una sconfitta per tutti e due, come in classifica
+      if (f.forfait === 'entrambi') return 'P';
       return mio > suo ? 'V' : mio < suo ? 'P' : 'N';
     });
     let vMax = 0, vOra = 0, iMax = 0, iOra = 0;

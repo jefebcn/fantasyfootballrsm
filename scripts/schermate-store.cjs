@@ -109,7 +109,9 @@ const SCHERMATE = [
     const perRuolo = (ids) => { const o = { P: [], D: [], C: [], A: [] };
       ids.forEach((id) => { const g = S.playersById.get(id); if (g) o[g.role].push(id); }); return o; };
     let fatte = 0;
-    for (let n = S.primaGiornata(); n < S.giornataAperta(); n++) {
+    // Fino alla giornata aperta compresa: quella si schiera e basta (non si
+    // chiude), se no la home dice «manca la formazione» in una scheda di Store.
+    for (let n = S.primaGiornata(); n <= S.giornataAperta(); n++) {
       for (const m of S.base.managers) {
         const r = perRuolo(S.rosterIds(m.id));
         const undici = [...r.P.slice(0, 1), ...r.D.slice(0, 4), ...r.C.slice(0, 4), ...r.A.slice(0, 2)];
@@ -118,6 +120,7 @@ const SCHERMATE = [
         try { S.saveLineup(n, m.id, { formation: '4-4-2', starters: undici, bench: panca,
           captainId: undici[10] || undici[0], viceCaptainId: undici[9] || undici[1] }); } catch { /* giornata chiusa */ }
       }
+      if (n === S.giornataAperta()) break;
       try { await S.chiudiGiornata(n); fatte++; } catch { /* gia' chiusa o senza eventi */ }
     }
     return fatte;

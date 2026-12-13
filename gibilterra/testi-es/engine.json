@@ -1,0 +1,11 @@
+[
+  ["if (!player) return ['Giocatore sconosciuto'];", "if (!player) return ['Jugador desconocido'];"],
+  ["'Il prezzo è almeno 1 credito, intero'", "'El precio es un número entero, de al menos 1 crédito'"],
+  ["err.push('Già in un\\'altra rosa');", "err.push('Ya está en otra plantilla');"],
+  ["err.push('Fuori dal campionato');", "err.push('Ya no está en la liga');"],
+  ["`${roleName(player.role)}: già ${perRuolo[player.role]}/${serve[player.role]}`", "`${({ P: 'Porteros', D: 'Defensas', C: 'Centrocampistas', A: 'Delanteros' })[player.role]}: ya hay ${perRuolo[player.role]}/${serve[player.role]}`"],
+  ["err.push('Già in questa rosa');", "err.push('Ya está en esta plantilla');"],
+  ["`Già ${dallaSocieta} da ${player.clubId}: il tetto è ${rules.maxPerClub}`", "`Ya hay ${dallaSocieta} de ${player.clubId}: el límite es ${rules.maxPerClub}`"],
+  ["`Crediti: ne servono ${prezzo}, ce ne sono ${crediti}`", "`Créditos: se necesitan ${prezzo}, hay ${crediti} disponibles`"],
+  ["`Restano ${restano} crediti per ${vuote} caselle: servono almeno ${vuote}`", "`Quedan ${restano} créditos para ${vuote} huecos vacíos: se necesitan al menos ${vuote}`"]
+]

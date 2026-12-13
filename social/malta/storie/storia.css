@@ -1,0 +1,16 @@
+/* Storie di FantaTitano Malta (1080x1920): testo dentro le fasce sicure (250 px sopra e sotto). */
+@import url(../post.css);
+html,body{width:1080px;height:1920px}
+.bg{background-position:center}
+.vel{background:linear-gradient(180deg,rgba(11,30,59,.95) 0%,rgba(11,30,59,.85) 40%,rgba(11,30,59,.6) 65%,rgba(11,30,59,.96) 100%)}
+.marchio{top:270px}
+h1{top:470px;left:70px;width:940px}
+.piede{top:auto;bottom:250px;height:auto;background:none;gap:6px}
+.sito{font-size:48px;background:var(--rosso);padding:8px 26px 6px;border-radius:12px}
+.nota{font-size:18px}
+.dati{gap:18px}
+.dati>div{padding:18px 26px 18px 22px}
+.dati b{font-size:66px}
+.dati span{font-size:30px}
+.dati small{font-size:26px;margin-top:6px}
+.sotto{font-size:34px;line-height:1.3}

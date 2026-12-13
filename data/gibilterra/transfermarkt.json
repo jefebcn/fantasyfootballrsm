@@ -1,0 +1,2579 @@
+{
+"fonte": "Transfermarkt, rose 2026/27 (pagine «kader» delle 11 squadre, lette il 02/12/2026)",
+"giocatori": [
+{
+"squadra": "Europa",
+"numero": 1,
+"giocatore": "Christian Lopez",
+"posizione": "Goalkeeper",
+"nascita": "2001-02-10",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/christian-lopez/profil/spieler/431298"
+},
+{
+"squadra": "Europa",
+"numero": 23,
+"giocatore": "Camillo De Luca",
+"posizione": "Goalkeeper",
+"nascita": "2005-07-23",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/camillo-de-luca/profil/spieler/936915"
+},
+{
+"squadra": "Europa",
+"numero": 4,
+"giocatore": "Admonio Vicente",
+"posizione": "Centre-Back",
+"nascita": "1993-11-10",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/admonio-vicente/profil/spieler/445520"
+},
+{
+"squadra": "Europa",
+"numero": 3,
+"giocatore": "Marc Vales",
+"posizione": "Centre-Back",
+"nascita": "1990-04-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/marc-vales/profil/spieler/84241"
+},
+{
+"squadra": "Europa",
+"numero": 14,
+"giocatore": "Luke Bautista",
+"posizione": "Left-Back",
+"nascita": "2001-11-09",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/luke-bautista/profil/spieler/608802"
+},
+{
+"squadra": "Europa",
+"numero": 21,
+"giocatore": "Pablo de Castro",
+"posizione": "Left-Back",
+"nascita": "1994-04-25",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/pablo-de-castro/profil/spieler/682516"
+},
+{
+"squadra": "Europa",
+"numero": 22,
+"giocatore": "Sam Yeo",
+"posizione": "Right-Back",
+"nascita": "2002-12-27",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/sam-yeo/profil/spieler/540130"
+},
+{
+"squadra": "Europa",
+"numero": 20,
+"giocatore": "Shay Jones",
+"posizione": "Right-Back",
+"nascita": "2002-02-24",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/shay-jones/profil/spieler/540128"
+},
+{
+"squadra": "Europa",
+"numero": 18,
+"giocatore": "Bauti",
+"posizione": "Defensive Midfield",
+"nascita": "1992-02-27",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/bauti/profil/spieler/387322"
+},
+{
+"squadra": "Europa",
+"numero": 15,
+"giocatore": "Lukas Rickenbach",
+"posizione": "Defensive Midfield",
+"nascita": "2003-02-25",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/lukas-rickenbach/profil/spieler/1597023"
+},
+{
+"squadra": "Europa",
+"numero": 6,
+"giocatore": "Victor Corral",
+"posizione": "Central Midfield",
+"nascita": "2002-04-04",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/victor-corral/profil/spieler/979855"
+},
+{
+"squadra": "Europa",
+"numero": 10,
+"giocatore": "Alberto Quintana",
+"posizione": "Central Midfield",
+"nascita": "1996-04-29",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/alberto-quintana/profil/spieler/374143"
+},
+{
+"squadra": "Europa",
+"numero": 27,
+"giocatore": "Cristian Boateng",
+"posizione": "Central Midfield",
+"nascita": "2000-06-19",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/cristian-boateng/profil/spieler/1006888"
+},
+{
+"squadra": "Europa",
+"numero": 44,
+"giocatore": "Borja Fernández",
+"posizione": "Central Midfield",
+"nascita": "1995-08-16",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/borja-fernandez/profil/spieler/271988"
+},
+{
+"squadra": "Europa",
+"numero": 2,
+"giocatore": "Ahmed El Ouahabi",
+"posizione": "Right Midfield",
+"nascita": "2006-01-23",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/ahmed-el-ouahabi/profil/spieler/992023"
+},
+{
+"squadra": "Europa",
+"numero": 9,
+"giocatore": "Sergi García",
+"posizione": "Attacking Midfield",
+"nascita": "1999-04-14",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/sergi-garcia/profil/spieler/598608"
+},
+{
+"squadra": "Europa",
+"numero": null,
+"giocatore": "Jacob Fowler",
+"posizione": "Attacking Midfield",
+"nascita": "2006-01-28",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/jacob-fowler/profil/spieler/1099349"
+},
+{
+"squadra": "Europa",
+"numero": 12,
+"giocatore": "Chardi Landu",
+"posizione": "Left Winger",
+"nascita": "2000-07-18",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/chardi-landu/profil/spieler/538966"
+},
+{
+"squadra": "Europa",
+"numero": 30,
+"giocatore": "Pepe Carmona",
+"posizione": "Left Winger",
+"nascita": "1995-02-17",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/pepe-carmona/profil/spieler/391910"
+},
+{
+"squadra": "Europa",
+"numero": 7,
+"giocatore": "Jaron Vinet",
+"posizione": "Right Winger",
+"nascita": "1997-12-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jaron-vinet/profil/spieler/484749"
+},
+{
+"squadra": "Europa",
+"numero": 37,
+"giocatore": "Álvaro Rey",
+"posizione": "Right Winger",
+"nascita": "1989-07-11",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/alvaro-rey/profil/spieler/168856"
+},
+{
+"squadra": "Europa",
+"numero": 99,
+"giocatore": "Francesco Di Piedi",
+"posizione": "Centre-Forward",
+"nascita": "2003-06-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/francesco-di-piedi/profil/spieler/703768"
+},
+{
+"squadra": "Europa",
+"numero": 73,
+"giocatore": "Aldair Ruiz",
+"posizione": "Centre-Forward",
+"nascita": "1997-11-13",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/aldair-ruiz/profil/spieler/1007031"
+},
+{
+"squadra": "Europa",
+"numero": 11,
+"giocatore": "Vittorio Vigolo",
+"posizione": "Centre-Forward",
+"nascita": "2000-01-06",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/vittorio-vigolo/profil/spieler/357994"
+},
+{
+"squadra": "Europa",
+"numero": 19,
+"giocatore": "Marco Farisato",
+"posizione": "Centre-Forward",
+"nascita": "1998-01-30",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/marco-farisato/profil/spieler/398181"
+},
+{
+"squadra": "Europa",
+"numero": 90,
+"giocatore": "Rodri Ríos",
+"posizione": "Centre-Forward",
+"nascita": "1990-06-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/rodri-rios/profil/spieler/117549"
+},
+{
+"squadra": "Europa",
+"numero": 28,
+"giocatore": "Patrick Cabezutto",
+"posizione": "Centre-Forward",
+"nascita": "2009-08-10",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/patrick-cabezutto/profil/spieler/1447219"
+},
+{
+"squadra": "Europa Point",
+"numero": 1,
+"giocatore": "Alex Jerner",
+"posizione": "Goalkeeper",
+"nascita": "2003-09-15",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/alex-jerner/profil/spieler/1095583"
+},
+{
+"squadra": "Europa Point",
+"numero": 2,
+"giocatore": "Pablo Bustamante",
+"posizione": "Goalkeeper",
+"nascita": "2002-05-29",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/pablo-bustamante/profil/spieler/1461355"
+},
+{
+"squadra": "Europa Point",
+"numero": 13,
+"giocatore": "Michael Charvetto",
+"posizione": "Goalkeeper",
+"nascita": "2007-09-26",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/michael-charvetto/profil/spieler/1024394"
+},
+{
+"squadra": "Europa Point",
+"numero": 4,
+"giocatore": "Will Sanders",
+"posizione": "Centre-Back",
+"nascita": "2001-11-25",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/will-sanders/profil/spieler/921221"
+},
+{
+"squadra": "Europa Point",
+"numero": 21,
+"giocatore": "José López",
+"posizione": "Centre-Back",
+"nascita": "2003-03-07",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jose-lopez/profil/spieler/1577555"
+},
+{
+"squadra": "Europa Point",
+"numero": 6,
+"giocatore": "Viktor Krüger",
+"posizione": "Centre-Back",
+"nascita": "2000-02-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/viktor-kruger/profil/spieler/431754"
+},
+{
+"squadra": "Europa Point",
+"numero": 3,
+"giocatore": "Antony Moulds",
+"posizione": "Left-Back",
+"nascita": "1988-02-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/antony-moulds/profil/spieler/645341"
+},
+{
+"squadra": "Europa Point",
+"numero": 12,
+"giocatore": "Yassine Ait Elhaj",
+"posizione": "Right-Back",
+"nascita": "2002-01-01",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/yassine-ait-elhaj/profil/spieler/1584736"
+},
+{
+"squadra": "Europa Point",
+"numero": 20,
+"giocatore": "Adam Achhoud",
+"posizione": "Right-Back",
+"nascita": "2006-09-03",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/adam-achhoud/profil/spieler/1051150"
+},
+{
+"squadra": "Europa Point",
+"numero": 18,
+"giocatore": "Luke Sowerby",
+"posizione": "Right-Back",
+"nascita": "2001-02-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/luke-sowerby/profil/spieler/1452624"
+},
+{
+"squadra": "Europa Point",
+"numero": 23,
+"giocatore": "Adam Haouzi",
+"posizione": "Right-Back",
+"nascita": "2008-12-06",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/adam-haouzi/profil/spieler/1237044"
+},
+{
+"squadra": "Europa Point",
+"numero": 18,
+"giocatore": "Dylan Duo",
+"posizione": "Defensive Midfield",
+"nascita": "2006-01-17",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/dylan-duo/profil/spieler/978372"
+},
+{
+"squadra": "Europa Point",
+"numero": 14,
+"giocatore": "Johannes Layton",
+"posizione": "Central Midfield",
+"nascita": "2002-05-09",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/johannes-layton/profil/spieler/1361118"
+},
+{
+"squadra": "Europa Point",
+"numero": 19,
+"giocatore": "Javi Méndez",
+"posizione": "Central Midfield",
+"nascita": "2005-07-24",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/javi-mendez/profil/spieler/833317"
+},
+{
+"squadra": "Europa Point",
+"numero": 28,
+"giocatore": "Mohammad Kawan",
+"posizione": "Central Midfield",
+"nascita": "2007-11-17",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/mohammad-kawan/profil/spieler/1501144"
+},
+{
+"squadra": "Europa Point",
+"numero": 17,
+"giocatore": "Taylor Kalinins",
+"posizione": "Central Midfield",
+"nascita": "2026-08-02",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/taylor-kalinins/profil/spieler/1576442"
+},
+{
+"squadra": "Europa Point",
+"numero": 29,
+"giocatore": "Alex Johannesen",
+"posizione": "Central Midfield",
+"nascita": "2026-08-20",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/alex-johannesen/profil/spieler/1612021"
+},
+{
+"squadra": "Europa Point",
+"numero": 24,
+"giocatore": "Oliver Silverholt",
+"posizione": "Right Midfield",
+"nascita": "1994-06-22",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/oliver-silverholt/profil/spieler/216163"
+},
+{
+"squadra": "Europa Point",
+"numero": 23,
+"giocatore": "Sykes Garro",
+"posizione": "Left Midfield",
+"nascita": "1993-02-26",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/sykes-garro/profil/spieler/454612"
+},
+{
+"squadra": "Europa Point",
+"numero": 8,
+"giocatore": "Leon Clinton",
+"posizione": "Attacking Midfield",
+"nascita": "1998-07-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/leon-clinton/profil/spieler/299119"
+},
+{
+"squadra": "Europa Point",
+"numero": 22,
+"giocatore": "Riku Yamamura",
+"posizione": "Attacking Midfield",
+"nascita": "2007-10-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/riku-yamamura/profil/spieler/1588079"
+},
+{
+"squadra": "Europa Point",
+"numero": 7,
+"giocatore": "Nuno Miguel",
+"posizione": "Left Winger",
+"nascita": "2003-03-08",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/nuno-miguel/profil/spieler/575714"
+},
+{
+"squadra": "Europa Point",
+"numero": 9,
+"giocatore": "André Nader",
+"posizione": "Left Winger",
+"nascita": "1998-05-25",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/andre-nader/profil/spieler/562924"
+},
+{
+"squadra": "Europa Point",
+"numero": 28,
+"giocatore": "Theo Jeremy",
+"posizione": "Left Winger",
+"nascita": "2006-03-25",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/theo-jeremy/profil/spieler/1554618"
+},
+{
+"squadra": "Europa Point",
+"numero": 16,
+"giocatore": "Max Bautista",
+"posizione": "Right Winger",
+"nascita": "2008-05-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/max-bautista/profil/spieler/1062353"
+},
+{
+"squadra": "Europa Point",
+"numero": 15,
+"giocatore": "Dante Holmqvist Lugo",
+"posizione": "Centre-Forward",
+"nascita": "2005-01-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/dante-holmqvist-lugo/profil/spieler/1455517"
+},
+{
+"squadra": "Europa Point",
+"numero": 61,
+"giocatore": "Hugo Bartkowiak",
+"posizione": "Centre-Forward",
+"nascita": "2000-07-23",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/hugo-bartkowiak/profil/spieler/549804"
+},
+{
+"squadra": "Europa Point",
+"numero": 11,
+"giocatore": "Alexandar Mutic",
+"posizione": "Centre-Forward",
+"nascita": "1998-08-26",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/alexandar-mutic/profil/spieler/427739"
+},
+{
+"squadra": "Europa Point",
+"numero": 24,
+"giocatore": "Javier Martinez",
+"posizione": "Centre-Forward",
+"nascita": "2006-09-13",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/javier-martinez/profil/spieler/1051295"
+},
+{
+"squadra": "Europa Point",
+"numero": 25,
+"giocatore": "Mark Chichon",
+"posizione": "Centre-Forward",
+"nascita": "1994-12-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/mark-chichon/profil/spieler/679541"
+},
+{
+"squadra": "Europa Point",
+"numero": 10,
+"giocatore": "Wataru Yamamoto",
+"posizione": "Centre-Forward",
+"nascita": "2026-10-01",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/wataru-yamamoto/profil/spieler/1614098"
+},
+{
+"squadra": "Magpies",
+"numero": 12,
+"giocatore": "Thomas Recagno",
+"posizione": "Goalkeeper",
+"nascita": "2007-09-11",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/thomas-recagno/profil/spieler/934929"
+},
+{
+"squadra": "Magpies",
+"numero": 22,
+"giocatore": "Michael Kulas",
+"posizione": "Goalkeeper",
+"nascita": "2002-05-19",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/michael-kulas/profil/spieler/570169"
+},
+{
+"squadra": "Magpies",
+"numero": 2,
+"giocatore": "Damian van Dijk",
+"posizione": "Centre-Back",
+"nascita": "2004-03-19",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/damian-van-dijk/profil/spieler/894772"
+},
+{
+"squadra": "Magpies",
+"numero": 15,
+"giocatore": "Ángel Sánchez Cañaveral",
+"posizione": "Centre-Back",
+"nascita": "2006-01-01",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/angel-sanchez-canaveral/profil/spieler/1577160"
+},
+{
+"squadra": "Magpies",
+"numero": 3,
+"giocatore": "Juan Manuel Piedra",
+"posizione": "Centre-Back",
+"nascita": "1998-07-26",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/juan-manuel-piedra/profil/spieler/997339"
+},
+{
+"squadra": "Magpies",
+"numero": 5,
+"giocatore": "Asier Izquierdo",
+"posizione": "Centre-Back",
+"nascita": "2005-03-03",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/asier-izquierdo/profil/spieler/935739"
+},
+{
+"squadra": "Magpies",
+"numero": 12,
+"giocatore": "Jayce Olivero",
+"posizione": "Left-Back",
+"nascita": "1998-07-02",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/jayce-olivero/profil/spieler/299139"
+},
+{
+"squadra": "Magpies",
+"numero": 4,
+"giocatore": "Julian Britto",
+"posizione": "Right-Back",
+"nascita": "2004-06-28",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/julian-britto/profil/spieler/670374"
+},
+{
+"squadra": "Magpies",
+"numero": 32,
+"giocatore": "Kevagn Ronco",
+"posizione": "Right-Back",
+"nascita": "1998-04-20",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/kevagn-ronco/profil/spieler/299149"
+},
+{
+"squadra": "Magpies",
+"numero": 6,
+"giocatore": "Aleksandr Grachev",
+"posizione": "Defensive Midfield",
+"nascita": "2004-10-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/aleksandr-grachev/profil/spieler/817782"
+},
+{
+"squadra": "Magpies",
+"numero": 16,
+"giocatore": "Carl De Torres",
+"posizione": "Defensive Midfield",
+"nascita": "2005-02-26",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/carl-de-torres/profil/spieler/892216"
+},
+{
+"squadra": "Magpies",
+"numero": 18,
+"giocatore": "Mihran Vahram Semerdzhyan",
+"posizione": "Defensive Midfield",
+"nascita": "2005-08-18",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/mihran-vahram-semerdzhyan/profil/spieler/1347082"
+},
+{
+"squadra": "Magpies",
+"numero": 23,
+"giocatore": "Mouad Benaiche",
+"posizione": "Central Midfield",
+"nascita": "2007-10-19",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/mouad-benaiche/profil/spieler/1595902"
+},
+{
+"squadra": "Magpies",
+"numero": 19,
+"giocatore": "Kyle Clinton",
+"posizione": "Left Midfield",
+"nascita": "2004-03-18",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/kyle-clinton/profil/spieler/670377"
+},
+{
+"squadra": "Magpies",
+"numero": 8,
+"giocatore": "Han Stevens",
+"posizione": "Attacking Midfield",
+"nascita": "2005-04-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/han-stevens/profil/spieler/1014086"
+},
+{
+"squadra": "Magpies",
+"numero": 11,
+"giocatore": "Lee Chipolina",
+"posizione": "Attacking Midfield",
+"nascita": "2006-02-27",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/lee-chipolina/profil/spieler/990312"
+},
+{
+"squadra": "Magpies",
+"numero": 10,
+"giocatore": "Julian Del Rio",
+"posizione": "Attacking Midfield",
+"nascita": "2002-02-15",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/julian-del-rio/profil/spieler/488687"
+},
+{
+"squadra": "Magpies",
+"numero": 7,
+"giocatore": "Javan Peacock",
+"posizione": "Right Winger",
+"nascita": "2006-07-31",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/javan-peacock/profil/spieler/1004936"
+},
+{
+"squadra": "Magpies",
+"numero": 25,
+"giocatore": "Keone Maho",
+"posizione": "Right Winger",
+"nascita": "2002-06-11",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/keone-maho/profil/spieler/944064"
+},
+{
+"squadra": "Magpies",
+"numero": 20,
+"giocatore": "Dalton Enokpa",
+"posizione": "Centre-Forward",
+"nascita": "2002-10-05",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/dalton-enokpa/profil/spieler/1041531"
+},
+{
+"squadra": "Magpies",
+"numero": 9,
+"giocatore": "Samuel Benítez",
+"posizione": "Centre-Forward",
+"nascita": "2000-01-13",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/samuel-benitez/profil/spieler/635722"
+},
+{
+"squadra": "Magpies",
+"numero": 17,
+"giocatore": "Björn Schaap",
+"posizione": "Centre-Forward",
+"nascita": "2004-02-14",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/bjorn-schaap/profil/spieler/928391"
+},
+{
+"squadra": "Magpies",
+"numero": 21,
+"giocatore": "Daniil Hagiu",
+"posizione": "Centre-Forward",
+"nascita": "2006-04-27",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/daniil-hagiu/profil/spieler/1197740"
+},
+{
+"squadra": "College 1975",
+"numero": 40,
+"giocatore": "Jake Victor",
+"posizione": "Goalkeeper",
+"nascita": "1998-06-28",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/jake-victor/profil/spieler/399008"
+},
+{
+"squadra": "College 1975",
+"numero": 13,
+"giocatore": "Manu Caro",
+"posizione": "Goalkeeper",
+"nascita": "2001-09-21",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/manu-caro/profil/spieler/624545"
+},
+{
+"squadra": "College 1975",
+"numero": 1,
+"giocatore": "Lolo Soler",
+"posizione": "Goalkeeper",
+"nascita": "1986-09-17",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/lolo-soler/profil/spieler/272580"
+},
+{
+"squadra": "College 1975",
+"numero": 6,
+"giocatore": "Javier Anaya",
+"posizione": "Centre-Back",
+"nascita": "1995-07-12",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/javier-anaya/profil/spieler/393792"
+},
+{
+"squadra": "College 1975",
+"numero": 5,
+"giocatore": "Thomas Hastings",
+"posizione": "Centre-Back",
+"nascita": "1992-09-23",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/thomas-hastings/profil/spieler/455470"
+},
+{
+"squadra": "College 1975",
+"numero": 25,
+"giocatore": "Christian Chipolina",
+"posizione": "Centre-Back",
+"nascita": "2003-08-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/christian-chipolina/profil/spieler/702203"
+},
+{
+"squadra": "College 1975",
+"numero": 15,
+"giocatore": "Abel Gavira",
+"posizione": "Left-Back",
+"nascita": "1995-03-22",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/abel-gavira/profil/spieler/435496"
+},
+{
+"squadra": "College 1975",
+"numero": 31,
+"giocatore": "Karim Piñero",
+"posizione": "Left-Back",
+"nascita": "1992-04-30",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/karim-pinero/profil/spieler/328578"
+},
+{
+"squadra": "College 1975",
+"numero": 2,
+"giocatore": "Ryan Azopardi",
+"posizione": "Right-Back",
+"nascita": "2003-05-05",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/ryan-azopardi/profil/spieler/670371"
+},
+{
+"squadra": "College 1975",
+"numero": 3,
+"giocatore": "Jamie McCarthy",
+"posizione": "Right-Back",
+"nascita": "1992-07-21",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jamie-mccarthy/profil/spieler/488607"
+},
+{
+"squadra": "College 1975",
+"numero": 16,
+"giocatore": "Julian Laguea",
+"posizione": "Right-Back",
+"nascita": "2003-11-27",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/julian-laguea/profil/spieler/720137"
+},
+{
+"squadra": "College 1975",
+"numero": 37,
+"giocatore": "Jean-Carlos Garcia",
+"posizione": "Right-Back",
+"nascita": "1992-07-05",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jean-carlos-garcia/profil/spieler/247789"
+},
+{
+"squadra": "College 1975",
+"numero": 4,
+"giocatore": "Francisco Moreno",
+"posizione": "Defensive Midfield",
+"nascita": "1990-09-18",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/francisco-moreno/profil/spieler/488603"
+},
+{
+"squadra": "College 1975",
+"numero": 26,
+"giocatore": "Nazim Hughes",
+"posizione": "Defensive Midfield",
+"nascita": "1992-10-08",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/nazim-hughes/profil/spieler/553778"
+},
+{
+"squadra": "College 1975",
+"numero": 34,
+"giocatore": "Jyron Zammitt",
+"posizione": "Defensive Midfield",
+"nascita": "2004-11-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jyron-zammitt/profil/spieler/844832"
+},
+{
+"squadra": "College 1975",
+"numero": 8,
+"giocatore": "Hatim Smith",
+"posizione": "Central Midfield",
+"nascita": "2000-12-25",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/hatim-smith/profil/spieler/568996"
+},
+{
+"squadra": "College 1975",
+"numero": 21,
+"giocatore": "Iván Ruiz",
+"posizione": "Central Midfield",
+"nascita": "1990-09-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/ivan-ruiz/profil/spieler/229279"
+},
+{
+"squadra": "College 1975",
+"numero": 19,
+"giocatore": "James Caetano",
+"posizione": "Left Midfield",
+"nascita": "2004-09-27",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/james-caetano/profil/spieler/881812"
+},
+{
+"squadra": "College 1975",
+"numero": 17,
+"giocatore": "Francis Huart",
+"posizione": "Left Midfield",
+"nascita": "2004-05-11",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/francis-huart/profil/spieler/826012"
+},
+{
+"squadra": "College 1975",
+"numero": 7,
+"giocatore": "Kyron McGrail",
+"posizione": "Attacking Midfield",
+"nascita": "2003-04-22",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/kyron-mcgrail/profil/spieler/670380"
+},
+{
+"squadra": "College 1975",
+"numero": 18,
+"giocatore": "Anthony Hernandez",
+"posizione": "Attacking Midfield",
+"nascita": "1995-02-03",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/anthony-hernandez/profil/spieler/299819"
+},
+{
+"squadra": "College 1975",
+"numero": 11,
+"giocatore": "Dylan Peacock",
+"posizione": "Attacking Midfield",
+"nascita": "2001-08-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/dylan-peacock/profil/spieler/469769"
+},
+{
+"squadra": "College 1975",
+"numero": 22,
+"giocatore": "Tristam Moya",
+"posizione": "Attacking Midfield",
+"nascita": "2007-12-22",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/tristam-moya/profil/spieler/1199310"
+},
+{
+"squadra": "College 1975",
+"numero": 10,
+"giocatore": "Cristian Pacheco",
+"posizione": "Left Winger",
+"nascita": "1998-11-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/cristian-pacheco/profil/spieler/554003"
+},
+{
+"squadra": "College 1975",
+"numero": 27,
+"giocatore": "Kyle Rodriguez",
+"posizione": "Left Winger",
+"nascita": "2004-12-19",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/kyle-rodriguez/profil/spieler/880860"
+},
+{
+"squadra": "College 1975",
+"numero": 9,
+"giocatore": "Luis Casas",
+"posizione": "Centre-Forward",
+"nascita": "1996-05-06",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/luis-casas/profil/spieler/488605"
+},
+{
+"squadra": "College 1975",
+"numero": 20,
+"giocatore": "Finlay Cawthorn",
+"posizione": "Centre-Forward",
+"nascita": "2004-03-15",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/finlay-cawthorn/profil/spieler/670375"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 1,
+"giocatore": "Jan Miazek",
+"posizione": "Goalkeeper",
+"nascita": "2003-03-27",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jan-miazek/profil/spieler/1579133"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 31,
+"giocatore": "Famara Touray",
+"posizione": "Goalkeeper",
+"nascita": "2005-08-07",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/famara-touray/profil/spieler/1063649"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 77,
+"giocatore": "Jesse Gonzalez",
+"posizione": "Goalkeeper",
+"nascita": "2005-11-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jesse-gonzalez/profil/spieler/975479"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 2,
+"giocatore": "Shane Borda",
+"posizione": "Centre-Back",
+"nascita": "2005-05-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/shane-borda/profil/spieler/894436"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 3,
+"giocatore": "Lucka Gasser",
+"posizione": "Centre-Back",
+"nascita": "2005-07-11",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/lucka-gasser/profil/spieler/1582190"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 26,
+"giocatore": "Leon Payas",
+"posizione": "Centre-Back",
+"nascita": "1998-02-26",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/leon-payas/profil/spieler/299143"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 5,
+"giocatore": "Matt Clenahan",
+"posizione": "Centre-Back",
+"nascita": "1996-02-11",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/matt-clenahan/profil/spieler/606260"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 5,
+"giocatore": "Jayden Welch",
+"posizione": "Centre-Back",
+"nascita": "2001-09-22",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jayden-welch/profil/spieler/1582192"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 12,
+"giocatore": "Jesse Clinton",
+"posizione": "Centre-Back",
+"nascita": "2004-03-18",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jesse-clinton/profil/spieler/846072"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 27,
+"giocatore": "Neo Meijer Persson",
+"posizione": "Centre-Back",
+"nascita": "2006-03-10",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/neo-meijer-persson/profil/spieler/1559113"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 28,
+"giocatore": "Nélson Benga",
+"posizione": "Right-Back",
+"nascita": "2005-07-26",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/nelson-benga/profil/spieler/1336634"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 21,
+"giocatore": "Etien Victory",
+"posizione": "Defensive Midfield",
+"nascita": "1999-09-21",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/etien-victory/profil/spieler/487824"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 23,
+"giocatore": "Ismael Barkia",
+"posizione": "Central Midfield",
+"nascita": "2001-04-03",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/ismael-barkia/profil/spieler/1576443"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 6,
+"giocatore": "Ethan Perez",
+"posizione": "Right Midfield",
+"nascita": "1998-10-14",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/ethan-perez/profil/spieler/466303"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 13,
+"giocatore": "Pedro Bahia",
+"posizione": "Right Midfield",
+"nascita": "2000-07-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/pedro-bahia/profil/spieler/985525"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 7,
+"giocatore": "Cecil Prescott",
+"posizione": "Right Midfield",
+"nascita": "1999-05-10",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/cecil-prescott/profil/spieler/322582"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 15,
+"giocatore": "Dan Smith",
+"posizione": "Left Midfield",
+"nascita": "1999-08-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/dan-smith/profil/spieler/1441771"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 24,
+"giocatore": "Oskar Skuza",
+"posizione": "Attacking Midfield",
+"nascita": "2002-03-16",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/oskar-skuza/profil/spieler/812871"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 10,
+"giocatore": "Rocky Kotoke",
+"posizione": "Left Winger",
+"nascita": "1997-08-05",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/rocky-kotoke/profil/spieler/1441821"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 18,
+"giocatore": "Alfred Oketayot",
+"posizione": "Left Winger",
+"nascita": "2003-01-12",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/alfred-oketayot/profil/spieler/935981"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 9,
+"giocatore": "Aiden Mansfield",
+"posizione": "Right Winger",
+"nascita": "2006-06-03",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/aiden-mansfield/profil/spieler/1051293"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 17,
+"giocatore": "Vincent Luglio",
+"posizione": "Right Winger",
+"nascita": "2003-03-30",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/vincent-luglio/profil/spieler/1501147"
+},
+{
+"squadra": "Hound Dogs",
+"numero": 16,
+"giocatore": "Morais Lee",
+"posizione": "Centre-Forward",
+"nascita": "2002-05-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/morais-lee/profil/spieler/1444806"
+},
+{
+"squadra": "Glacis United",
+"numero": 1,
+"giocatore": "Harry Victor",
+"posizione": "Goalkeeper",
+"nascita": "2004-01-29",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/harry-victor/profil/spieler/802118"
+},
+{
+"squadra": "Glacis United",
+"numero": 30,
+"giocatore": "Darius Cnacoschi",
+"posizione": "Goalkeeper",
+"nascita": "2006-02-20",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/darius-cnacoschi/profil/spieler/1340341"
+},
+{
+"squadra": "Glacis United",
+"numero": 6,
+"giocatore": "Jaylan van Schooneveld",
+"posizione": "Centre-Back",
+"nascita": "2005-02-02",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/jaylan-van-schooneveld/profil/spieler/992161"
+},
+{
+"squadra": "Glacis United",
+"numero": 5,
+"giocatore": "Jelte Priem",
+"posizione": "Centre-Back",
+"nascita": "2006-01-22",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/jelte-priem/profil/spieler/1177938"
+},
+{
+"squadra": "Glacis United",
+"numero": 4,
+"giocatore": "Remi Akanni",
+"posizione": "Centre-Back",
+"nascita": "2004-11-22",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/remi-akanni/profil/spieler/804771"
+},
+{
+"squadra": "Glacis United",
+"numero": 25,
+"giocatore": "Jayron Negron",
+"posizione": "Centre-Back",
+"nascita": "2005-09-25",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/jayron-negron/profil/spieler/934932"
+},
+{
+"squadra": "Glacis United",
+"numero": null,
+"giocatore": "Tom Pochin",
+"posizione": "Centre-Back",
+"nascita": "2007-01-15",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/tom-pochin/profil/spieler/1604609"
+},
+{
+"squadra": "Glacis United",
+"numero": 17,
+"giocatore": "Balthasar Wiberg",
+"posizione": "Centre-Back",
+"nascita": "2007-01-30",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/balthasar-wiberg/profil/spieler/1604625"
+},
+{
+"squadra": "Glacis United",
+"numero": 3,
+"giocatore": "Reed Wilson",
+"posizione": "Left-Back",
+"nascita": "1997-07-30",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/reed-wilson/profil/spieler/466180"
+},
+{
+"squadra": "Glacis United",
+"numero": 7,
+"giocatore": "Evan Allen",
+"posizione": "Left-Back",
+"nascita": "2006-11-21",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/evan-allen/profil/spieler/1452626"
+},
+{
+"squadra": "Glacis United",
+"numero": 13,
+"giocatore": "Jaïr Bryson",
+"posizione": "Left-Back",
+"nascita": "2003-09-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jair-bryson/profil/spieler/787169"
+},
+{
+"squadra": "Glacis United",
+"numero": 2,
+"giocatore": "Gladwin Curiel",
+"posizione": "Right-Back",
+"nascita": "2002-03-24",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/gladwin-curiel/profil/spieler/779750"
+},
+{
+"squadra": "Glacis United",
+"numero": 21,
+"giocatore": "Ibrahim Ayew",
+"posizione": "Right-Back",
+"nascita": "1988-04-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/ibrahim-ayew/profil/spieler/108104"
+},
+{
+"squadra": "Glacis United",
+"numero": 22,
+"giocatore": "Elijo Colin",
+"posizione": "Right-Back",
+"nascita": "2026-09-18",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/elijo-colin/profil/spieler/1604636"
+},
+{
+"squadra": "Glacis United",
+"numero": null,
+"giocatore": "Kevan Gonzalez",
+"posizione": "Defensive Midfield",
+"nascita": "2005-10-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/kevan-gonzalez/profil/spieler/934940"
+},
+{
+"squadra": "Glacis United",
+"numero": 20,
+"giocatore": "Mohammed Nehal",
+"posizione": "Defensive Midfield",
+"nascita": "2006-06-09",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/mohammed-nehal/profil/spieler/1519079"
+},
+{
+"squadra": "Glacis United",
+"numero": 10,
+"giocatore": "José Alberto Cañas",
+"posizione": "Defensive Midfield",
+"nascita": "1987-05-27",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jose-alberto-canas/profil/spieler/69609"
+},
+{
+"squadra": "Glacis United",
+"numero": 22,
+"giocatore": "Brogan Matthews",
+"posizione": "Defensive Midfield",
+"nascita": "2006-09-24",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/brogan-matthews/profil/spieler/1587522"
+},
+{
+"squadra": "Glacis United",
+"numero": 8,
+"giocatore": "Bilal Douah",
+"posizione": "Central Midfield",
+"nascita": "2003-07-25",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/bilal-douah/profil/spieler/670378"
+},
+{
+"squadra": "Glacis United",
+"numero": 14,
+"giocatore": "Julian Brinkman",
+"posizione": "Central Midfield",
+"nascita": "2003-01-02",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/julian-brinkman/profil/spieler/696296"
+},
+{
+"squadra": "Glacis United",
+"numero": 15,
+"giocatore": "Pierce Lowth",
+"posizione": "Central Midfield",
+"nascita": "2008-03-31",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/pierce-lowth/profil/spieler/1487726"
+},
+{
+"squadra": "Glacis United",
+"numero": 26,
+"giocatore": "Christian Diez Varela",
+"posizione": "Central Midfield",
+"nascita": "2007-05-23",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/christian-diez-varela/profil/spieler/1588826"
+},
+{
+"squadra": "Glacis United",
+"numero": 19,
+"giocatore": "Kaleem Smith",
+"posizione": "Left Midfield",
+"nascita": "2006-01-15",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/kaleem-smith/profil/spieler/974433"
+},
+{
+"squadra": "Glacis United",
+"numero": 12,
+"giocatore": "Justin Dass",
+"posizione": "Attacking Midfield",
+"nascita": "2002-06-04",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/justin-dass/profil/spieler/1592762"
+},
+{
+"squadra": "Glacis United",
+"numero": 11,
+"giocatore": "Sander Sybrandy",
+"posizione": "Left Winger",
+"nascita": "2004-03-31",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/sander-sybrandy/profil/spieler/717606"
+},
+{
+"squadra": "Glacis United",
+"numero": 17,
+"giocatore": "Ryan Trotman",
+"posizione": "Left Winger",
+"nascita": "1999-06-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/ryan-trotman/profil/spieler/457731"
+},
+{
+"squadra": "Glacis United",
+"numero": 18,
+"giocatore": "Luke Robinson",
+"posizione": "Left Winger",
+"nascita": "1998-10-20",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/luke-robinson/profil/spieler/898905"
+},
+{
+"squadra": "Glacis United",
+"numero": null,
+"giocatore": "Sean Oyibo James",
+"posizione": "Right Winger",
+"nascita": "2003-01-02",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/sean-oyibo-james/profil/spieler/914008"
+},
+{
+"squadra": "Glacis United",
+"numero": 25,
+"giocatore": "Roger Williams",
+"posizione": "Right Winger",
+"nascita": "2008-04-19",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/roger-williams/profil/spieler/1373894"
+},
+{
+"squadra": "Glacis United",
+"numero": 9,
+"giocatore": "Simon van Duivenbooden",
+"posizione": "Centre-Forward",
+"nascita": "2002-05-11",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/simon-van-duivenbooden/profil/spieler/602597"
+},
+{
+"squadra": "Glacis United",
+"numero": 24,
+"giocatore": "Shefe Odojukan",
+"posizione": "Centre-Forward",
+"nascita": "2005-01-17",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/shefe-odojukan/profil/spieler/1587537"
+},
+{
+"squadra": "Glacis United",
+"numero": 21,
+"giocatore": "Mishawn Molina",
+"posizione": "Centre-Forward",
+"nascita": "2005-01-16",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/mishawn-molina/profil/spieler/1020030"
+},
+{
+"squadra": "Glacis United",
+"numero": 23,
+"giocatore": "Bryce Gomez",
+"posizione": "Centre-Forward",
+"nascita": "2005-08-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/bryce-gomez/profil/spieler/947627"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 13,
+"giocatore": "Jaylan Hankins",
+"posizione": "Goalkeeper",
+"nascita": "2000-11-17",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/jaylan-hankins/profil/spieler/405559"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 1,
+"giocatore": "Nauzet García",
+"posizione": "Goalkeeper",
+"nascita": "1994-04-08",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/nauzet-garcia/profil/spieler/294334"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 27,
+"giocatore": "Mark Hamm",
+"posizione": "Goalkeeper",
+"nascita": "2002-01-05",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/mark-hamm/profil/spieler/939834"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 3,
+"giocatore": "Christian Rutjens",
+"posizione": "Centre-Back",
+"nascita": "1998-01-05",
+"valore": 250000.0,
+"profilo": "https://www.transfermarkt.com/christian-rutjens/profil/spieler/462809"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 5,
+"giocatore": "Gabri Cardozo",
+"posizione": "Centre-Back",
+"nascita": "1997-12-27",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/gabri-cardozo/profil/spieler/785290"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 33,
+"giocatore": "Jay Coombes",
+"posizione": "Centre-Back",
+"nascita": "2007-03-09",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/jay-coombes/profil/spieler/1024353"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 20,
+"giocatore": "Ethan Britto",
+"posizione": "Left-Back",
+"nascita": "2000-11-30",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ethan-britto/profil/spieler/340906"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 2,
+"giocatore": "Ethan Jolley",
+"posizione": "Right-Back",
+"nascita": "1997-03-29",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/ethan-jolley/profil/spieler/299132"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 66,
+"giocatore": "Julliani Eersteling",
+"posizione": "Right-Back",
+"nascita": "2001-10-27",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/julliani-eersteling/profil/spieler/593822"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 23,
+"giocatore": "Joe",
+"posizione": "Defensive Midfield",
+"nascita": "1991-02-06",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/joetm/profil/spieler/270611"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 22,
+"giocatore": "Graeme Torrilla",
+"posizione": "Central Midfield",
+"nascita": "1997-09-03",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/graeme-torrilla/profil/spieler/399011"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 17,
+"giocatore": "Aly Coulibaly",
+"posizione": "Central Midfield",
+"nascita": "1996-04-08",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/aly-coulibaly/profil/spieler/453985"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 8,
+"giocatore": "Mandi",
+"posizione": "Central Midfield",
+"nascita": "1989-03-01",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/mandi/profil/spieler/69789"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 21,
+"giocatore": "Nano",
+"posizione": "Left Midfield",
+"nascita": "1984-10-27",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/nano/profil/spieler/58018"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 16,
+"giocatore": "Leon Mason",
+"posizione": "Attacking Midfield",
+"nascita": "2007-05-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/leon-mason/profil/spieler/1004914"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 4,
+"giocatore": "Nico Clara Pinto",
+"posizione": "Attacking Midfield",
+"nascita": "2002-07-10",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/nico-clara-pinto/profil/spieler/1448877"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 10,
+"giocatore": "Álex Mula",
+"posizione": "Left Winger",
+"nascita": "1996-07-23",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/alex-mula/profil/spieler/242295"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 11,
+"giocatore": "Álvaro Romero",
+"posizione": "Left Winger",
+"nascita": "1996-05-12",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/alvaro-romero/profil/spieler/437893"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 19,
+"giocatore": "Yussef Flalhi Idrissi",
+"posizione": "Left Winger",
+"nascita": "2000-06-13",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/yussef-flalhi-idrissi/profil/spieler/1155231"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 18,
+"giocatore": "Toni García",
+"posizione": "Left Winger",
+"nascita": "1991-08-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/toni-garcia/profil/spieler/171979"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 32,
+"giocatore": "Facundo Álvarez",
+"posizione": "Left Winger",
+"nascita": "1993-11-11",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/facundo-alvarez/profil/spieler/1008475"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 44,
+"giocatore": "Manu Toledano",
+"posizione": "Centre-Forward",
+"nascita": "2002-06-05",
+"valore": 275000.0,
+"profilo": "https://www.transfermarkt.com/manu-toledano/profil/spieler/715818"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 9,
+"giocatore": "Kike Gómez",
+"posizione": "Centre-Forward",
+"nascita": "1994-05-04",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/kike-gomez/profil/spieler/454542"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 99,
+"giocatore": "Ayman El Ghobashy",
+"posizione": "Centre-Forward",
+"nascita": "1996-02-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/ayman-el-ghobashy/profil/spieler/538450"
+},
+{
+"squadra": "Lincoln Red Imps",
+"numero": 7,
+"giocatore": "Lee Casciaro",
+"posizione": "Centre-Forward",
+"nascita": "1981-09-29",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/lee-casciaro/profil/spieler/299116"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 1,
+"giocatore": "Konrad Skuza",
+"posizione": "Goalkeeper",
+"nascita": "1998-11-07",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/konrad-skuza/profil/spieler/531886"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 25,
+"giocatore": "Nando",
+"posizione": "Goalkeeper",
+"nascita": "1999-06-01",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/nando/profil/spieler/989496"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 15,
+"giocatore": "Jordan Perez",
+"posizione": "Goalkeeper",
+"nascita": "1986-11-13",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jordan-perez/profil/spieler/247575"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": null,
+"giocatore": "Nathaniel Nwosu",
+"posizione": "Goalkeeper",
+"nascita": "2006-01-10",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/nathaniel-nwosu/profil/spieler/1015610"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 16,
+"giocatore": "Ongoiba Duranville",
+"posizione": "Centre-Back",
+"nascita": "2005-02-17",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ongoiba-duranville/profil/spieler/1442522"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 5,
+"giocatore": "James Nikolovski",
+"posizione": "Centre-Back",
+"nascita": "2002-04-02",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/james-nikolovski/profil/spieler/1063826"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 2,
+"giocatore": "Evan Busto",
+"posizione": "Centre-Back",
+"nascita": "2005-06-09",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/evan-busto/profil/spieler/929772"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 18,
+"giocatore": "Pape Ly",
+"posizione": "Centre-Back",
+"nascita": "2003-07-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/pape-ly/profil/spieler/1447154"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 22,
+"giocatore": "James Chiles-Cowell",
+"posizione": "Centre-Back",
+"nascita": "2003-02-14",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/james-chiles-cowell/profil/spieler/695641"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 4,
+"giocatore": "Tyler Garratt",
+"posizione": "Left-Back",
+"nascita": "1996-10-26",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/tyler-garratt/profil/spieler/319054"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 3,
+"giocatore": "Saber Bchari",
+"posizione": "Left-Back",
+"nascita": "2004-06-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/saber-bchari/profil/spieler/1187147"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 6,
+"giocatore": "Frankie Perry",
+"posizione": "Defensive Midfield",
+"nascita": "2004-08-13",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/frankie-perry/profil/spieler/1054761"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 24,
+"giocatore": "Omar Errouas",
+"posizione": "Central Midfield",
+"nascita": "2006-02-14",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/omar-errouas/profil/spieler/992022"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 7,
+"giocatore": "Kye Livingstone",
+"posizione": "Right Midfield",
+"nascita": "2003-03-09",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/kye-livingstone/profil/spieler/697691"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 21,
+"giocatore": "Mathew Plumb",
+"posizione": "Left Midfield",
+"nascita": "2004-10-25",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/mathew-plumb/profil/spieler/846058"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 23,
+"giocatore": "Jaydan Parody",
+"posizione": "Left Midfield",
+"nascita": "1998-05-08",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jaydan-parody/profil/spieler/451247"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 8,
+"giocatore": "Raynner Silva",
+"posizione": "Attacking Midfield",
+"nascita": "2001-09-10",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/raynner-silva/profil/spieler/774586"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 9,
+"giocatore": "Mikael Ndjoli",
+"posizione": "Centre-Forward",
+"nascita": "1998-12-16",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/mikael-ndjoli/profil/spieler/562256"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 12,
+"giocatore": "Lucas Rebagliati",
+"posizione": "Centre-Forward",
+"nascita": "1997-07-25",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/lucas-rebagliati/profil/spieler/1446568"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 14,
+"giocatore": "Deimar Queni",
+"posizione": "Centre-Forward",
+"nascita": "1998-12-06",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/deimar-queni/profil/spieler/1300702"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 17,
+"giocatore": "Alex Taylor",
+"posizione": "Centre-Forward",
+"nascita": "2001-03-10",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/alex-taylor/profil/spieler/975734"
+},
+{
+"squadra": "Lions Gibraltar",
+"numero": 19,
+"giocatore": "Hamza Bouchama",
+"posizione": "Centre-Forward",
+"nascita": "2007-01-05",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/hamza-bouchama/profil/spieler/1420469"
+},
+{
+"squadra": "Lynx",
+"numero": 1,
+"giocatore": "Robert Rae",
+"posizione": "Goalkeeper",
+"nascita": "1999-05-30",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/robert-rae/profil/spieler/466219"
+},
+{
+"squadra": "Lynx",
+"numero": 13,
+"giocatore": "Matt Silva",
+"posizione": "Goalkeeper",
+"nascita": "1991-03-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/matt-silva/profil/spieler/357695"
+},
+{
+"squadra": "Lynx",
+"numero": 99,
+"giocatore": "Jamie Robba",
+"posizione": "Goalkeeper",
+"nascita": "1991-10-26",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jamie-robba/profil/spieler/277363"
+},
+{
+"squadra": "Lynx",
+"numero": 4,
+"giocatore": "Kai Boham",
+"posizione": "Centre-Back",
+"nascita": "2003-07-18",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/kai-boham/profil/spieler/786046"
+},
+{
+"squadra": "Lynx",
+"numero": 5,
+"giocatore": "Vinicius",
+"posizione": "Centre-Back",
+"nascita": "2000-07-07",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/vinicius/profil/spieler/1442497"
+},
+{
+"squadra": "Lynx",
+"numero": 3,
+"giocatore": "Renan Bernardes",
+"posizione": "Centre-Back",
+"nascita": "1992-03-21",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/renan-bernardes/profil/spieler/463379"
+},
+{
+"squadra": "Lynx",
+"numero": 6,
+"giocatore": "Jorge Maristany",
+"posizione": "Centre-Back",
+"nascita": "1998-02-04",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jorge-maristany/profil/spieler/521457"
+},
+{
+"squadra": "Lynx",
+"numero": 17,
+"giocatore": "Joel Coronil Amate",
+"posizione": "Right-Back",
+"nascita": "2004-08-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/joel-coronil-amate/profil/spieler/1582759"
+},
+{
+"squadra": "Lynx",
+"numero": null,
+"giocatore": "Leon Avellano",
+"posizione": "Right-Back",
+"nascita": "2004-04-25",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/leon-avellano/profil/spieler/881814"
+},
+{
+"squadra": "Lynx",
+"numero": 2,
+"giocatore": "Andre Dos Santos",
+"posizione": "Right-Back",
+"nascita": "1992-02-19",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/andre-dos-santos/profil/spieler/463381"
+},
+{
+"squadra": "Lynx",
+"numero": 14,
+"giocatore": "Maximiliano Mallemaci",
+"posizione": "Defensive Midfield",
+"nascita": "1989-04-28",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/maximiliano-mallemaci/profil/spieler/731731"
+},
+{
+"squadra": "Lynx",
+"numero": 88,
+"giocatore": "Nader Zeddini",
+"posizione": "Central Midfield",
+"nascita": "2001-11-03",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/nader-zeddini/profil/spieler/1185600"
+},
+{
+"squadra": "Lynx",
+"numero": 7,
+"giocatore": "Michael Ruiz",
+"posizione": "Right Midfield",
+"nascita": "2000-12-07",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/michael-ruiz/profil/spieler/431451"
+},
+{
+"squadra": "Lynx",
+"numero": 21,
+"giocatore": "Duncan Lamont",
+"posizione": "Right Midfield",
+"nascita": "1996-05-20",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/duncan-lamont/profil/spieler/713966"
+},
+{
+"squadra": "Lynx",
+"numero": 21,
+"giocatore": "Aiden Olivares",
+"posizione": "Right Midfield",
+"nascita": "1999-10-10",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/aiden-olivares/profil/spieler/974497"
+},
+{
+"squadra": "Lynx",
+"numero": 23,
+"giocatore": "Richard Felipes",
+"posizione": "Left Midfield",
+"nascita": "2003-08-26",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/richard-felipes/profil/spieler/720136"
+},
+{
+"squadra": "Lynx",
+"numero": 18,
+"giocatore": "Juan Serrano",
+"posizione": "Attacking Midfield",
+"nascita": "2000-04-10",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/juan-serrano/profil/spieler/740063"
+},
+{
+"squadra": "Lynx",
+"numero": 11,
+"giocatore": "Rafi Emrani",
+"posizione": "Attacking Midfield",
+"nascita": "2005-03-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/rafi-emrani/profil/spieler/889023"
+},
+{
+"squadra": "Lynx",
+"numero": 33,
+"giocatore": "Kevagn Robba",
+"posizione": "Attacking Midfield",
+"nascita": "1994-09-20",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/kevagn-robba/profil/spieler/482902"
+},
+{
+"squadra": "Lynx",
+"numero": 10,
+"giocatore": "Sunday Faleye",
+"posizione": "Left Winger",
+"nascita": "1998-11-29",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/sunday-faleye/profil/spieler/661515"
+},
+{
+"squadra": "Lynx",
+"numero": 14,
+"giocatore": "Mamadou Diallo",
+"posizione": "Right Winger",
+"nascita": "2002-08-08",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/mamadou-diallo/profil/spieler/1143326"
+},
+{
+"squadra": "Lynx",
+"numero": 39,
+"giocatore": "Byron Espinosa",
+"posizione": "Right Winger",
+"nascita": "1999-03-15",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/byron-espinosa/profil/spieler/299125"
+},
+{
+"squadra": "Lynx",
+"numero": 20,
+"giocatore": "Denis Cabeza",
+"posizione": "Centre-Forward",
+"nascita": "2004-06-19",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/denis-cabeza/profil/spieler/1300647"
+},
+{
+"squadra": "Lynx",
+"numero": 20,
+"giocatore": "Kelvin Morgan",
+"posizione": "Centre-Forward",
+"nascita": "1997-11-14",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/kelvin-morgan/profil/spieler/379626"
+},
+{
+"squadra": "Lynx",
+"numero": 18,
+"giocatore": "Jonathan Sciortino",
+"posizione": "Centre-Forward",
+"nascita": "2005-12-29",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/jonathan-sciortino/profil/spieler/942310"
+},
+{
+"squadra": "Lynx",
+"numero": 66,
+"giocatore": "Juan José Pérez",
+"posizione": "Centre-Forward",
+"nascita": "1992-04-25",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/juan-jose-perez/profil/spieler/465898"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 1,
+"giocatore": "Oliwier Oleksiewicz",
+"posizione": "Goalkeeper",
+"nascita": "2003-09-14",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/oliwier-oleksiewicz/profil/spieler/860685"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 23,
+"giocatore": "Tom Chakraverty",
+"posizione": "Goalkeeper",
+"nascita": "2003-04-25",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/tom-chakraverty/profil/spieler/670376"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 1,
+"giocatore": "Mohamed El Yousfi",
+"posizione": "Goalkeeper",
+"nascita": "1991-01-18",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/mohamed-el-yousfi/profil/spieler/234942"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 4,
+"giocatore": "Ethan Llambias",
+"posizione": "Centre-Back",
+"nascita": "2000-11-23",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/ethan-llambias/profil/spieler/405498"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 61,
+"giocatore": "Ayoub Jarfi",
+"posizione": "Centre-Back",
+"nascita": "1996-03-04",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/ayoub-jarfi/profil/spieler/520439"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 5,
+"giocatore": "Jayvan Garro",
+"posizione": "Centre-Back",
+"nascita": "2008-06-01",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/jayvan-garro/profil/spieler/1024359"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 14,
+"giocatore": "Cheito Peralta",
+"posizione": "Centre-Back",
+"nascita": "1991-12-28",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/cheito-peralta/profil/spieler/610587"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 3,
+"giocatore": "Pablo Cortijo",
+"posizione": "Left-Back",
+"nascita": "2001-09-18",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/pablo-cortijo/profil/spieler/715809"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 21,
+"giocatore": "Angelo Parody",
+"posizione": "Left-Back",
+"nascita": "2007-06-23",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/angelo-parody/profil/spieler/1024392"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 2,
+"giocatore": "Nacho Holgado",
+"posizione": "Right-Back",
+"nascita": "1999-04-06",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/nacho-holgado/profil/spieler/723723"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 15,
+"giocatore": "Mauricio Reygadas",
+"posizione": "Right-Back",
+"nascita": "2005-10-19",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/mauricio-reygadas/profil/spieler/949510"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 8,
+"giocatore": "Jayce Consigliero",
+"posizione": "Defensive Midfield",
+"nascita": "1997-08-03",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jayce-consigliero/profil/spieler/299120"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 97,
+"giocatore": "Karim Bousselham",
+"posizione": "Defensive Midfield",
+"nascita": "2007-10-07",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/karim-bousselham/profil/spieler/1119386"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 6,
+"giocatore": "Abdoul Bandaogo",
+"posizione": "Central Midfield",
+"nascita": "1998-05-31",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/abdoul-bandaogo/profil/spieler/687112"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 16,
+"giocatore": "Antonio Sánchez Jiménez",
+"posizione": "Central Midfield",
+"nascita": "2002-01-19",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/antonio-sanchez-jimenez/profil/spieler/1576429"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 5,
+"giocatore": "Olly Wright",
+"posizione": "Central Midfield",
+"nascita": "2001-05-08",
+"valore": 10000.0,
+"profilo": "https://www.transfermarkt.com/olly-wright/profil/spieler/1372151"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 22,
+"giocatore": "Miguel Merino",
+"posizione": "Central Midfield",
+"nascita": "2026-07-01",
+"valore": null,
+"profilo": "https://www.transfermarkt.com/miguel-merino/profil/spieler/1563176"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 20,
+"giocatore": "Juan Jesús Argüez",
+"posizione": "Left Winger",
+"nascita": "1995-04-04",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/juan-jesus-arguez/profil/spieler/203616"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 11,
+"giocatore": "Juan Luis Cárdenas",
+"posizione": "Left Winger",
+"nascita": "1995-04-23",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/juan-luis-cardenas/profil/spieler/336046"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 31,
+"giocatore": "Fernando Cosano",
+"posizione": "Right Winger",
+"nascita": "1999-07-20",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/fernando-cosano/profil/spieler/1100523"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 10,
+"giocatore": "Diego Díaz",
+"posizione": "Second Striker",
+"nascita": "1999-02-16",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/diego-diaz/profil/spieler/783440"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 17,
+"giocatore": "Alan Picazzo",
+"posizione": "Centre-Forward",
+"nascita": "1999-06-21",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/alan-picazzo/profil/spieler/539157"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 12,
+"giocatore": "Adam Gracia",
+"posizione": "Centre-Forward",
+"nascita": "2001-05-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/adam-gracia/profil/spieler/488690"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 19,
+"giocatore": "Dylan Borge",
+"posizione": "Centre-Forward",
+"nascita": "2003-10-15",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/dylan-borge/profil/spieler/716915"
+},
+{
+"squadra": "Mons Calpe",
+"numero": 9,
+"giocatore": "Diego Doblado",
+"posizione": "Centre-Forward",
+"nascita": "2003-01-25",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/diego-doblado/profil/spieler/766554"
+},
+{
+"squadra": "St Joseph's",
+"numero": 1,
+"giocatore": "Bradley Banda",
+"posizione": "Goalkeeper",
+"nascita": "1998-01-20",
+"valore": 200000.0,
+"profilo": "https://www.transfermarkt.com/bradley-banda/profil/spieler/299108"
+},
+{
+"squadra": "St Joseph's",
+"numero": 13,
+"giocatore": "Iván Villanueva",
+"posizione": "Goalkeeper",
+"nascita": "1996-02-28",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/ivan-villanueva/profil/spieler/603658"
+},
+{
+"squadra": "St Joseph's",
+"numero": 30,
+"giocatore": "Gonzalo Paz",
+"posizione": "Goalkeeper",
+"nascita": "1996-05-29",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/gonzalo-paz/profil/spieler/1039377"
+},
+{
+"squadra": "St Joseph's",
+"numero": 4,
+"giocatore": "Javi Paul",
+"posizione": "Centre-Back",
+"nascita": "1999-04-30",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/javi-paul/profil/spieler/1026887"
+},
+{
+"squadra": "St Joseph's",
+"numero": 5,
+"giocatore": "Geovanni Barba",
+"posizione": "Centre-Back",
+"nascita": "2001-05-17",
+"valore": 150000.0,
+"profilo": "https://www.transfermarkt.com/geovanni-barba/profil/spieler/630984"
+},
+{
+"squadra": "St Joseph's",
+"numero": 15,
+"giocatore": "Ethan Santos",
+"posizione": "Centre-Back",
+"nascita": "1998-12-22",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/ethan-santos/profil/spieler/454623"
+},
+{
+"squadra": "St Joseph's",
+"numero": 20,
+"giocatore": "Álex Cortijo",
+"posizione": "Centre-Back",
+"nascita": "1996-11-13",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/alex-cortijo/profil/spieler/512111"
+},
+{
+"squadra": "St Joseph's",
+"numero": 24,
+"giocatore": "Julio Algar",
+"posizione": "Centre-Back",
+"nascita": "1996-10-23",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/julio-algar/profil/spieler/461242"
+},
+{
+"squadra": "St Joseph's",
+"numero": 25,
+"giocatore": "Paddy McClafferty",
+"posizione": "Centre-Back",
+"nascita": "2004-09-19",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/paddy-mcclafferty/profil/spieler/670414"
+},
+{
+"squadra": "St Joseph's",
+"numero": 3,
+"giocatore": "Julian Valarino",
+"posizione": "Left-Back",
+"nascita": "2000-06-23",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/julian-valarino/profil/spieler/405569"
+},
+{
+"squadra": "St Joseph's",
+"numero": 21,
+"giocatore": "Alain Pons",
+"posizione": "Left-Back",
+"nascita": "1995-09-16",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/alain-pons/profil/spieler/299828"
+},
+{
+"squadra": "St Joseph's",
+"numero": 2,
+"giocatore": "Kingsley Fobi",
+"posizione": "Right-Back",
+"nascita": "1998-09-20",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/kingsley-fobi/profil/spieler/358981"
+},
+{
+"squadra": "St Joseph's",
+"numero": 6,
+"giocatore": "Evan De Haro",
+"posizione": "Defensive Midfield",
+"nascita": "2002-09-28",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/evan-de-haro/profil/spieler/540127"
+},
+{
+"squadra": "St Joseph's",
+"numero": 8,
+"giocatore": "Javi Moreno",
+"posizione": "Central Midfield",
+"nascita": "1999-01-18",
+"valore": 125000.0,
+"profilo": "https://www.transfermarkt.com/javi-moreno/profil/spieler/682499"
+},
+{
+"squadra": "St Joseph's",
+"numero": 10,
+"giocatore": "Marco Rosa",
+"posizione": "Central Midfield",
+"nascita": "1995-11-30",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/marco-rosa/profil/spieler/351747"
+},
+{
+"squadra": "St Joseph's",
+"numero": 16,
+"giocatore": "Bakary Essamay Diedhiou",
+"posizione": "Central Midfield",
+"nascita": "2003-01-16",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/bakary-essamay-diedhiou/profil/spieler/1563841"
+},
+{
+"squadra": "St Joseph's",
+"numero": 33,
+"giocatore": "Carlos Pérez",
+"posizione": "Attacking Midfield",
+"nascita": "2000-02-05",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/carlos-perez/profil/spieler/625524"
+},
+{
+"squadra": "St Joseph's",
+"numero": 17,
+"giocatore": "Jamie Coombes",
+"posizione": "Attacking Midfield",
+"nascita": "1996-05-27",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/jamie-coombes/profil/spieler/299815"
+},
+{
+"squadra": "St Joseph's",
+"numero": 19,
+"giocatore": "Álvaro Cascajo",
+"posizione": "Left Winger",
+"nascita": "2000-11-18",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/alvaro-cascajo/profil/spieler/635312"
+},
+{
+"squadra": "St Joseph's",
+"numero": 11,
+"giocatore": "Taufek Bayoud",
+"posizione": "Left Winger",
+"nascita": "2001-03-15",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/taufek-bayoud/profil/spieler/944324"
+},
+{
+"squadra": "St Joseph's",
+"numero": 12,
+"giocatore": "Mitch Gibson",
+"posizione": "Left Winger",
+"nascita": "2001-10-08",
+"valore": 50000.0,
+"profilo": "https://www.transfermarkt.com/mitch-gibson/profil/spieler/733886"
+},
+{
+"squadra": "St Joseph's",
+"numero": 18,
+"giocatore": "Miguel Pérez",
+"posizione": "Right Winger",
+"nascita": "2003-11-16",
+"valore": 100000.0,
+"profilo": "https://www.transfermarkt.com/miguel-perez/profil/spieler/1154990"
+},
+{
+"squadra": "St Joseph's",
+"numero": 7,
+"giocatore": "Javi Forján",
+"posizione": "Centre-Forward",
+"nascita": "1995-05-05",
+"valore": 75000.0,
+"profilo": "https://www.transfermarkt.com/javi-forjan/profil/spieler/273445"
+},
+{
+"squadra": "St Joseph's",
+"numero": 9,
+"giocatore": "Francis Ferrón",
+"posizione": "Centre-Forward",
+"nascita": "1989-09-07",
+"valore": 25000.0,
+"profilo": "https://www.transfermarkt.com/francis-ferron/profil/spieler/263066"
+}
+]
+}

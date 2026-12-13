@@ -12,7 +12,8 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_3ji0uoP5OW9LBzGhQ9QDSg_JoSJigHa
 // accendeva proprio.
 export const SUPABASE_JS = '/vendor/supabase-js.js';
 // Se la libreria non si carica entro questo tempo, l'app mostra l'errore.
-export const SUPABASE_TIMEOUT_MS = 8000;
+// 15 secondi (Alex, 1/12): con 4G debole 8 non bastavano a rinnovare la sessione.
+export const SUPABASE_TIMEOUT_MS = 15000;
 
 /**
  * Clerk: fornitore d'identità. Se la chiave è presente, l'accesso passa da Clerk
@@ -43,28 +44,24 @@ export const CONTATTO = 'support@fantatitano.site';
  * che la gente legge per fidarsi.
  */
 export const TITOLARE = {
-  nome: 'Mediterranean Digital Solutions Ltd',
+  // Alex, 02/12: titolare e' lui, a San Marino (ha lui marchio e nome di
+  // Fantatitano). Prima era Mediterranean Digital Solutions Ltd, a Malta.
+  nome: 'Alex Conti',
   /**
-   * Chi rappresenta la societa'. NON e' il titolare del trattamento: quello
-   * resta la societa', ed e' una distinzione giuridica, non una formalita'.
-   * Qui va la persona che la rappresenta, e in pagina esce attaccata al nome:
-   * "<societa'>, rappresentata da <nome>".
+   * Se un giorno il titolare tornasse una societa': la persona che la
+   * rappresenta, attaccata al nome ("<societa'>, rappresentata da <nome>").
+   * Con una persona fisica resta vuoto.
    */
-  rappresentante: '',   // Alex, 13/10: il suo nome non va in pagina; per il GDPR basta la societa'
-  sede: 'Level 3, Tower Business Centre, Tower Road, Sliema SLM 1603',
-  paese: 'Malta',
-  // Due identificativi diversi, ed etichettarli conta: prima il campo era uno
-  // solo e si chiamava "codiceOperatore", che in pagina usciva come "cod.
-  // operatore <numero>" — un'etichetta sbagliata su un documento che la gente
-  // legge per fidarsi.
-  registrazioneFiscale: 'VAT MT28491034',        // partita IVA maltese
-  licenza: 'MBR C 98450',                        // numero nel registro delle imprese
-  email: 'info@mediterraneandigital.mt',         // per le richieste sui dati
+  rappresentante: '',
+  sede: 'Via Consiglio dei Sessanta 153, 47891 Dogana',
+  paese: 'San Marino',
+  // Identificativi di una societa' (partita IVA, registro delle imprese): con
+  // una persona fisica restano vuoti e la riga del titolare li salta.
+  registrazioneFiscale: '',
+  licenza: '',
+  email: 'support@fantatitano.site',   // per le richieste sui dati (Alex, 02/12)
   telefono: '',         // Alex, 13/10: niente telefono in pagina, per i contatti basta l'e-mail
-  // Vuota e resta vuota: la PEC e' un'istituzione italiana, una societa'
-  // maltese non ce l'ha. Il campo non si tocca — e' rimasto perche' se un
-  // giorno il titolare fosse italiano tornerebbe utile. Vuoto, la riga del
-  // titolare lo salta e non lascia separatori appesi.
+  // La PEC e' un'istituzione italiana: qui resta vuota, la riga la salta.
   pec: '',
   /**
    * Il titolare sta dentro lo Spazio economico europeo?
@@ -72,23 +69,22 @@ export const TITOLARE = {
    * Non e' un dettaglio formale: decide se esiste un trasferimento da
    * dichiarare. I dati stanno su server nell'Unione; se chi li amministra sta
    * dentro, non escono e non c'e' niente da giustificare. Se sta fuori, li
-   * guarda da fuori, e quello e' un trasferimento che vuole un meccanismo.
+   * guarda da fuori, e l'informativa deve dire su che cosa si regge.
    *
-   * Con la societa' di Dubai era false, e l'informativa lo diceva con un
-   * avviso in cima: il Paese non aveva una decisione di adeguatezza europea,
-   * quindi serviva un meccanismo — clausole contrattuali tipo o altro — e
-   * l'app non puo' inventarselo. Con Malta e' true e il problema non esiste.
+   * San Marino e' fuori dallo SEE e senza decisione di adeguatezza europea:
+   * false, con la frase qui sotto (Alex, 02/12: da far rileggere a un legale).
    */
-  dentroSEE: true,
-  /** Se dentroSEE e' false: con quale meccanismo i dati escono dallo SEE.
-   *  La scrive chi risponde legalmente, non l'app. */
-  trasferimenti: '',
-  /** Rappresentante nello SEE (art. 27 GDPR). Serve a chi NON e' stabilito
-   *  nell'Unione: con un titolare maltese non si applica. */
+  dentroSEE: false,
+  /** Se dentroSEE e' false: su che cosa si regge l'accesso da fuori dallo SEE.
+   *  Esce in Privacy dopo «... quindi li amministra da fuori.» */
+  trasferimenti: 'San Marino ha una legge sulla protezione dei dati allineata al GDPR (Legge 21 dicembre 2018 n. 171) e un\'autorità di controllo propria. '
+    + 'I dati restano sui server nell\'Unione: da San Marino ci si accede solo per gestire l\'app (assistenza, verifiche, correzioni), con un accesso protetto e riservato al titolare, '
+    + 'e non vengono copiati altrove né venduti. Per chi vive nell\'Unione valgono tutti i diritti del GDPR descritti qui sotto.',
+  /** Rappresentante nello SEE (art. 27 GDPR), se nominato. */
   rappresentanteUE: '',
 };
 /** Data dell'ultima revisione dei testi legali, in ISO. */
-export const LEGALI_AGGIORNATE = '2026-11-14';
+export const LEGALI_AGGIORNATE = '2026-12-02';
 /**
  * «Accedi con Apple» SUL SITO (nell'app iPhone va da solo, col foglio nativo).
  * Il giro web di Supabase vuole il «Secret Key (for OAuth)» del provider
@@ -108,6 +104,187 @@ export const ETA_MINIMA = 14;
  * #/giocatori resta, il banner torna mettendo true.
  */
 export const INVITO_CALCIATORI = false;
+
+/**
+ * «Vuoi il tuo personaggio?» (Alex, 01/12): il banner in Home sotto la
+ * copertina e la pagina #/personaggio. Gli esempi stanno nel bucket pubblico
+ * «personaggi» di Supabase (082), cartella esempi/: NON nel repository, che e'
+ * pubblico. Il nome sotto l'esempio solo per chi ha detto di si'.
+ */
+export const INVITO_PERSONAGGIO = true;
+
+/**
+ * I pronostici 1 X 2 della giornata (071). In pausa (Alex, 02/12:
+ * «disabilita temporaneamente la parte dei pronostici»): niente tessera in
+ * Home, niente voce nel menu, la pagina #/pronostici dice che arrivano a
+ * breve. I dati restano nel database: tornano mettendo true. Le prove li
+ * accendono con window.__PRONOSTICI__.
+ */
+export const PRONOSTICI = false;
+export const pronosticiAttivi = () => PRONOSTICI || (typeof window !== 'undefined' && window.__PRONOSTICI__ === true);
+export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
+export const PERSONAGGI_ESEMPI = [
+  { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
+  { id: 'domagnano_9', file: 'giocatori/domagnano_9.webp', nome: 'Nanni', numero: 31 },
+  { id: 'domagnano_23', file: 'giocatori/domagnano_23.webp', nome: 'Babboni', numero: 9 },
+  { id: 'academy_5', file: 'giocatori/academy_5.webp', nome: 'Ciacci', numero: 26 },
+  { id: 'cosmos_13', file: 'giocatori/cosmos_13.webp', nome: 'Lisi', numero: 7 },
+  { id: 'domagnano_5', file: 'giocatori/domagnano_5.webp', nome: 'Perazzini', numero: 27 },
+  { id: 'trefiori_24', file: 'giocatori/trefiori_24.webp', nome: 'Prandelli', numero: 9 },
+  { id: 'domagnano_14', file: 'giocatori/domagnano_14.webp', nome: 'Fusco', numero: 21 },
+  { id: 'sangiovanni_8', file: 'giocatori/sangiovanni_8.webp', nome: 'Osmani', numero: 55 },
+  { id: 'juvenes_2', file: 'giocatori/juvenes_2.webp', nome: 'Colella', numero: 1 },
+  { id: 'faetano_14', file: 'giocatori/faetano_14.webp', nome: 'Elia', numero: 26 },
+  { id: 'lafiorita_22', file: 'giocatori/lafiorita_22.webp', nome: 'Bonetti', numero: 9 },
+  { id: 'virtus_12', file: 'giocatori/virtus_12.webp', nome: 'Amati', numero: 21 },
+  { id: 'faetano_8', file: 'giocatori/faetano_8.webp', nome: 'Di Palma', numero: 22 },
+  { id: 'fiorentino_14', file: 'giocatori/fiorentino_14.webp', nome: 'Azzurro', numero: 99 },
+  { id: 'sangiovanni_3', file: 'giocatori/sangiovanni_3.webp', nome: 'Ronci', numero: 1 },
+  { id: 'murata_20', file: 'giocatori/murata_20.webp', nome: 'Ruocco', numero: 70 },
+  { id: 'faetano_25', file: 'giocatori/faetano_25.webp', nome: 'Rivas', numero: 7 },
+  { id: 'libertas_5', file: 'giocatori/libertas_5.webp', nome: 'De Biagi', numero: 28 },
+  { id: 'cailungo_20', file: 'giocatori/cailungo_20.webp', nome: 'Costa', numero: 70 },
+  { id: 'academy_11', file: 'giocatori/academy_11.webp', nome: 'Forcellini', numero: 2 },
+  { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
+  { id: 'murata_2', file: 'giocatori/murata_2.webp', nome: 'Olivieri', numero: 99 },
+  { id: 'cailungo_8', file: 'giocatori/cailungo_8.webp', nome: 'Grieco', numero: 22 },
+  { id: 'trepenne_8', file: 'giocatori/trepenne_8.webp', nome: 'Ruiz', numero: 33 },
+  { id: 'sangiovanni_26', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
+  { id: 'juvenes_10', file: 'giocatori/juvenes_10.webp', nome: 'Calp', numero: 32 },
+  { id: 'domagnano_6', file: 'giocatori/domagnano_6.webp', nome: 'Guglielmi', numero: 41 },
+  { id: 'sangiovanni_22', file: 'giocatori/sangiovanni_22.webp', nome: 'Klyvchuk', numero: 7 },
+  { id: 'cailungo_13', file: 'giocatori/cailungo_13.webp', nome: 'Persichilli', numero: 11 },
+  { id: 'cailungo_1', file: 'giocatori/cailungo_1.webp', nome: 'Tordella', numero: 71 },
+  { id: 'faetano_21', file: 'giocatori/faetano_21.webp', nome: 'Ulizio', numero: 5 },
+  { id: 'faetano_4', file: 'giocatori/faetano_4.webp', nome: 'Tugliani', numero: 4 },
+  { id: 'fiorentino_4', file: 'giocatori/fiorentino_4b.webp', nome: 'Costantini', numero: 23 },
+  { id: 'cailungo_6', file: 'giocatori/cailungo_6b.webp', nome: 'Parisi', numero: 33 },
+  { id: 'fiorentino_18', file: 'giocatori/fiorentino_18.webp', nome: 'Steger', numero: 77 },
+  { id: 'academy_4', file: 'giocatori/academy_4.webp', nome: 'Amici', numero: 24 },
+  { id: 'fiorentino_5', file: 'giocatori/fiorentino_5.webp', nome: 'Simiri', numero: 24 },
+  { id: 'fiorentino_22', file: 'giocatori/fiorentino_22.webp', nome: 'Pesciarelli', numero: 7 },
+  { id: 'libertas_7', file: 'giocatori/libertas_7.webp', nome: 'Ginobi', numero: 27 },
+  { id: 'trepenne_26', file: 'giocatori/trepenne_26.webp', nome: 'Carrer', numero: 17 },
+  { id: 'cosmos_11', file: 'giocatori/cosmos_11.webp', nome: 'Sartini', numero: 9 },
+  { id: 'academy_14', file: 'giocatori/academy_14.webp', nome: 'Canarezza', numero: 27 },
+  { id: 'sangiovanni_2', file: 'giocatori/sangiovanni_2.webp', nome: 'Pizzolante', numero: 74 },
+  { id: 'academy_19', file: 'giocatori/academy_19.webp', nome: 'Pasolini', numero: 4 },
+  { id: 'folgore_12', file: 'giocatori/folgore_12.webp', nome: 'Pancotti', numero: 19 },
+  { id: 'trepenne_4', file: 'giocatori/trepenne_4.webp', nome: 'Scarcella', numero: 19 },
+  { id: 'domagnano_17', file: 'giocatori/domagnano_17.webp', nome: 'Ferraro', numero: 17 },
+  { id: 'domagnano_27', file: 'giocatori/domagnano_27.webp', nome: 'Fortunato', numero: 42 },
+  { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
+  { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
+  { id: 'sangiovanni_16', file: 'giocatori/sangiovanni_16.webp', nome: 'Gregori', numero: 91 },
+  { id: 'trefiori_23', file: 'giocatori/trefiori_23.webp', nome: 'Bernardi', numero: 10 },
+  { id: 'cosmos_5', file: 'giocatori/cosmos_5.webp', nome: 'Rossi', numero: 3 },
+  { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
+];
+/**
+ * I personaggi LIVE: al posto dell'avatar in formazioni, rose, listone e
+ * pagina del giocatore. Solo chi ha detto si' (Alex, 01/12: Nanni e Babboni;
+ * gli altri disegni restano esempi). Il file sta nel bucket «personaggi»,
+ * cartella giocatori/, scontornato; se manca torna l'avatar di sempre.
+ * Ritiro: togliere la riga qui e il file dal bucket.
+ */
+export const PERSONAGGI_ATTIVI = {
+  domagnano_9: 'giocatori/domagnano_9.webp', // Simone Nanni
+  domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
+  academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
+  cosmos_13: 'giocatori/cosmos_13.webp', // Davide Lisi (FT-X2HC, 02/12)
+  domagnano_5: 'giocatori/domagnano_5.webp', // Diego Perazzini (FT-ET7M, 02/12)
+  trefiori_24: 'giocatori/trefiori_24.webp', // Matteo Prandelli (FT-5ZY4, 02/12)
+  domagnano_14: 'giocatori/domagnano_14.webp', // Mattia Fusco (FT-9WTE, 02/12)
+  sangiovanni_8: 'giocatori/sangiovanni_8.webp', // Simone Osmani (FT-ZLCR, 02/12)
+  juvenes_2: 'giocatori/juvenes_2.webp', // Rocco Colella (FT-TRKR, 02/12)
+  faetano_14: 'giocatori/faetano_14.webp', // Giuseppe Elia (FT-E5R8, 02/12)
+  lafiorita_22: 'giocatori/lafiorita_22.webp', // Matthias Bonetti (FT-LD52, 02/12)
+  virtus_12: 'giocatori/virtus_12.webp', // Armando Amati (FT-TG4L, 02/12)
+  cailungo_7: 'giocatori/cailungo_7.webp', // Davide Montalti (FT-DB6V, 02/12)
+  trefiori_11: 'giocatori/trefiori_11.webp', // Diego Moretti (FT-Q6FK, 02/12)
+  faetano_8: 'giocatori/faetano_8.webp', // Ciro Di Palma (FT-HJ8E, 02/12)
+  fiorentino_14: 'giocatori/fiorentino_14.webp', // Antonio Azzurro (FT-B6BZ, 03/12)
+  sangiovanni_3: 'giocatori/sangiovanni_3.webp', // Matteo Ronci (FT-2A8N, 03/12)
+  murata_20: 'giocatori/murata_20.webp', // Vincenzo Ruocco (FT-876V, 03/12)
+  faetano_25: 'giocatori/faetano_25.webp', // Juan David Rivas (FT-A727, 03/12)
+  libertas_5: 'giocatori/libertas_5.webp', // Alex De Biagi (FT-X9SZ, 03/12)
+  cailungo_20: 'giocatori/cailungo_20.webp', // Emanuele Costa (FT-RNSD, 03/12)
+  academy_11: 'giocatori/academy_11.webp', // Samuele Forcellini (FT-68L9, 04/12)
+  folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
+  murata_2: 'giocatori/murata_2.webp', // Alberto Olivieri (FT-T5RT, 04/12)
+  cailungo_8: 'giocatori/cailungo_8.webp', // Cristian Grieco (FT-3FT7, 04/12)
+  trepenne_8: 'giocatori/trepenne_8.webp', // Brian Joel Ruiz (FT-AK2Z, 04/12)
+  sangiovanni_26: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12)
+  juvenes_10: 'giocatori/juvenes_10.webp', // Santiago Tomas Calp (FT-PUNY, 04/12)
+  domagnano_6: 'giocatori/domagnano_6.webp', // Filippo Guglielmi (FT-VHNR, 04/12)
+  sangiovanni_22: 'giocatori/sangiovanni_22.webp', // Denys Klyvchuk (FT-XS89, 04/12)
+  cailungo_13: 'giocatori/cailungo_13.webp', // Lorenzo Persichilli (FT-PTW7, 04/12)
+  cailungo_1: 'giocatori/cailungo_1.webp', // Manuel Tordella (FT-CHQ4, 04/12)
+  faetano_21: 'giocatori/faetano_21.webp', // Andrea Ulizio (FT-CLY2, 04/12)
+  faetano_4: 'giocatori/faetano_4.webp', // Samuele Tugliani (FT-HVXT, 04/12)
+  fiorentino_4: 'giocatori/fiorentino_4b.webp', // Mattia Costantini (FT-CQSG, 05/12; disegno nuovo 06/12)
+  cailungo_6: 'giocatori/cailungo_6b.webp', // Ciro Parisi (FT-X6LM, 05/12; disegno nuovo 06/12)
+  fiorentino_18: 'giocatori/fiorentino_18.webp', // Luciano Steger (FT-8J86, 05/12)
+  academy_4: 'giocatori/academy_4.webp', // Pietro Amici (FT-4NBE, 06/12)
+  fiorentino_5: 'giocatori/fiorentino_5.webp', // Cristian Simiri (FT-6SC8, 06/12)
+  fiorentino_22: 'giocatori/fiorentino_22.webp', // Manuel Pesciarelli (FT-UJCZ, 06/12)
+  libertas_7: 'giocatori/libertas_7.webp', // Kristian Ginobi (FT-8BCC, 06/12)
+  trepenne_26: 'giocatori/trepenne_26.webp', // Alexander Carrer (FT-NY5E, 06/12)
+  cosmos_11: 'giocatori/cosmos_11.webp', // Nicola Sartini (FT-87TR, 06/12)
+  academy_14: 'giocatori/academy_14.webp', // Lorenzo Canarezza (FT-SZVA, 06/12)
+  sangiovanni_2: 'giocatori/sangiovanni_2.webp', // Manuel Pizzolante (FT-N6LS, 08/12)
+  academy_19: 'giocatori/academy_19.webp', // Luca Pasolini (FT-5585, 08/12)
+  folgore_12: 'giocatori/folgore_12.webp', // Samuel Pancotti (FT-U4VS, 08/12)
+  trepenne_4: 'giocatori/trepenne_4.webp', // Domenico Scarcella (FT-LZHQ, 08/12)
+  domagnano_17: 'giocatori/domagnano_17.webp', // Nicolas Ferraro (FT-C4MJ, 09/12)
+  domagnano_27: 'giocatori/domagnano_27.webp', // Lorenzo Fortunato (FT-9FAB, 09/12)
+  sangiovanni_13: 'giocatori/sangiovanni_13.webp', // Mattia Zanni (FT-MTPW, 10/12)
+  cosmos_6: 'giocatori/cosmos_6.webp', // Gabriele Varrella (FT-WLCB, 10/12)
+  sangiovanni_16: 'giocatori/sangiovanni_16.webp', // Emanuele Gregori (FT-36QV, 11/12, testo p2)
+  trefiori_23: 'giocatori/trefiori_23.webp', // Tommaso Bernardi (FT-WXUA, 11/12)
+  cosmos_5: 'giocatori/cosmos_5.webp', // Francesco Rossi (FT-QY9U, 12/12)
+};
+/**
+ * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel
+ * listone: compaiono nella scheda della squadra (listone filtrato per
+ * societa') e nei social. La chiave e' quella scelta in console quando si
+ * verifica (staff_<club>_<cognome>), cosi' il ritiro si ritrova; `club` e'
+ * l'id della societa', `ruolo` uno di RUOLI_STAFF (src/views/personaggio.js).
+ * Ritiro: togliere la riga qui e il file dal bucket, entro 7 giorni.
+ *   staff_domagnano_rossi: { file: 'staff/staff_domagnano_rossi.webp', nome: 'Mario Rossi', ruolo: 'Allenatore', club: 'domagnano' },
+ */
+export const STAFF_ATTIVI = {
+  staff_domagnano_amati: { file: 'staff/staff_domagnano_amati.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }, // FT-8S3S, 11/12 (testo p1, modulo da giocatore)
+};
+/** Lo staff col personaggio di una societa', l'allenatore per primo. */
+export function staffDelClub(clubId, ruoli = []) {
+  return Object.entries(STAFF_ATTIVI).filter(([, x]) => x.club === clubId).map(([id, x]) => ({ id, ...x }))
+    .sort((a, b) => (ruoli.indexOf(a.ruolo) + 1 || 99) - (ruoli.indexOf(b.ruolo) + 1 || 99) || a.nome.localeCompare(b.nome));
+}
+/** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */
+export const PERSONAGGI_IN_TESTA = ['cosmos_13', 'trefiori_24'];
+/**
+ * Gli esempi da far vedere (banner in Home e pagina #/personaggio): ogni
+ * personaggio LIVE ci entra da solo (Alex, 02/12: «quando viene aggiunto un
+ * personaggio aggiungilo anche nella lista»). Ordine (Alex, 02/12): primo
+ * l'ultimo aggiunto (l'ultima riga di PERSONAGGI_ATTIVI), poi quelli di
+ * PERSONAGGI_IN_TESTA, poi gli altri col nome, in fondo i disegni senza nome.
+ * Meglio scriverlo anche in PERSONAGGI_ESEMPI con id, nome e numero di maglia:
+ * se manca, esce col cognome del listone. `stretto`: i file di giocatori/ sono
+ * scontornati a filo del disegno e nel riquadro vanno staccati dai bordi.
+ */
+export function esempiPersonaggi(cognome = () => '') {
+  const gia = new Set(PERSONAGGI_ESEMPI.map((e) => e.id).filter(Boolean));
+  const nuovi = Object.entries(PERSONAGGI_ATTIVI).filter(([id]) => !gia.has(id))
+    .map(([id, file]) => ({ id, file, nome: cognome(id) || undefined }));
+  const conNome = [...PERSONAGGI_ESEMPI.filter((e) => e.nome), ...nuovi];
+  const ultimo = Object.keys(PERSONAGGI_ATTIVI).at(-1);
+  const testa = [ultimo, ...PERSONAGGI_IN_TESTA.filter((id) => id !== ultimo)]
+    .map((id) => conNome.find((e) => e.id === id)).filter(Boolean);
+  const resto = conNome.filter((e) => !testa.includes(e));
+  return [...testa, ...resto, ...PERSONAGGI_ESEMPI.filter((e) => !e.nome)]
+    .map((e) => ({ ...e, stretto: e.file.startsWith('giocatori/') }));
+}
 
 /**
  * Chiave PUBBLICA VAPID per le notifiche a telefono chiuso. E' pubblica per

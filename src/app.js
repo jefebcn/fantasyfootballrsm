@@ -1,16 +1,23 @@
 /** Shell applicativa: router hash, app bar, drawer, bottom nav, toast, sheet. */
 import { SPRITE } from './sprite.js';
-import { AVATAR_SPRITE } from './avatar.js';
+import { AVATAR_SPRITE, impostaMvp } from './avatar.js';
 import { esc, icon, marchio, pic, mask, crest, plurale, t } from './ui.js';
 import * as S from './state.js';
 import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { VERSIONE } from './versione.js';
+import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
+import { futsalAttivo, leggiInterruttore, selettore, menuFutsal, formazioneMancante, maskFs, COLORE_BARRA } from './views/futsal.js';
+import { logoFs, caricaFs } from './futsal-grafica.js';
+import * as FS from './futsal-server.js';
 import { formazioneInSospeso } from './views/formazione.js';
+import { iconeLancio } from './lancio-futsal.js';
+import { menuSponsor } from './sponsor-partner.js';
 
 const root = document.getElementById('app');
+const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
 let current = null; // { view, params }
 let drawerOpen = false;
 
@@ -20,10 +27,27 @@ const ROUTES = [
   ['classifica', views.classifica], ['voti', views.voti], ['voti/:n', views.voti],
   ['live/:id', views.live], ['formazione/:id', views.formazioneDi], ['formazione/:id/:n', views.formazioneDi], ['formazioni', views.formazioniTutte], ['formazioni/:n', views.formazioniTutte], ['listone', views.listone], ['negozio', views.negozio], ['giocatore/:id', views.giocatore],
   ['confronto/:a', views.confronto], ['confronto/:a/:b', views.confronto],
-  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['consenso/:id', views.attestato],
+  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['personaggio', views.personaggio], ['fuori', views.fuori], ['consenso/:id', views.attestato],
   ['admin', views.adminGiornata], ['admin/partita/:id', views.adminPartita], ['admin/contestazioni', views.adminContestazioni],
   ['admin/congela', views.adminCongela], ['admin/console', views.adminConsole], ['admin/registro', views.adminRegistro], ['mercato', views.mercato], ['asta', views.asta],
-  ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['shop', views.shop],
+  // Il futsal (FUTSAL.md): nascosto finche' non si accende con ?futsal=1, vedi gate()
+  ['futsal', views.futsalHome], ['futsal/squadra', views.futsalSquadra], ['futsal/squadra/:n', views.futsalSquadra],
+  ['futsal/formazione', views.futsalFormazione], ['futsal/formazione/:n', views.futsalFormazione], ['futsal/giornata', views.futsalGiornata], ['futsal/giornata/:n', views.futsalGiornata],
+  ['futsal/statistiche', views.futsalStatistiche], ['futsal/giocatore/:id', views.futsalGiocatore], ['futsal/listone', views.futsalListone], ['futsal/regolamento', views.futsalRegolamento], ['futsal/benvenuto', views.futsalBenvenuto],
+  ['futsal/classifica', views.futsalClassifica], ['futsal/classifica/:vista', views.futsalClassifica], ['futsal/coppa', views.futsalCoppa], ['futsal/leghe', views.futsalLeghe], ['futsal/lega/:id', views.futsalLega],
+  // Le 4 sfide di Natale (085): la pagina dell'evento, coi colori del futsal
+  ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi],
+  ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['duello', views.duello], ['shop', views.shop],
+  // I nostri sponsor (101): principale e partner
+  ['sponsor', views.sponsorPagina],
+  // La Coppa Fantatitano (src/views/coppa.js): sulle sole partite della Coppa Titano vera
+  ['coppa', views.coppa],
+  // I pronostici della giornata (071): anche senza lega
+  ['pronostici', views.pronostici],
+  // La sfida di Natale 2, Il Colpo (099): calcio a 11, anche senza lega
+  ['natale/colpo', views.colpo],
+  // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
+  ['settimana', views.settimana], ['settimana/:n', views.settimana],
 ];
 
 function resolve(hash) {
@@ -33,28 +57,15 @@ function resolve(hash) {
     if (pp.length !== hp.length && !(pattern === '' && path === '')) continue;
     const params = {}; let ok = true;
     pp.forEach((seg, i) => { if (seg.startsWith(':')) params[seg.slice(1)] = decodeURIComponent(hp[i]); else if (seg !== hp[i]) ok = false; });
-    if (ok) return { view, params, path };
+    if (ok) return { view, params, path, pattern };
   }
-  return { view: views.dashboard, params: {}, path: '' };
+  return { view: views.dashboard, params: {}, path: '', pattern: '' };
 }
 
 export function go(hash) { location.hash = hash.startsWith('#') ? hash : `#/${hash.replace(/^\//, '')}`; }
 export function toast(msg) {
   const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('on'), 2400);
-}
-/**
- * "Nuova versione pronta": una barra sopra la navigazione, con un bottone.
- * Resta finche' non si tocca. Chi la ignora ha il codice nuovo comunque alla
- * prossima apertura.
- */
-export function mostraAggiornamento() {
-  if (document.getElementById('aggiorna')) return;
-  const b = document.createElement('div');
-  b.id = 'aggiorna'; b.className = 'aggiorna'; b.setAttribute('role', 'status');
-  b.innerHTML = `<div><b>${t('Nuova versione pronta')}</b><span>${t('Tocca per usarla adesso; se no entra alla prossima apertura.')}</span></div><button type="button">${t('Aggiorna')}</button>`;
-  b.querySelector('button').onclick = () => location.reload();
-  document.body.appendChild(b);
 }
 /**
  * L'AGGIORNAMENTO ENTRA DA SOLO (Alex, 15/11, con l'app sull'App Store:
@@ -69,8 +80,10 @@ export function mostraAggiornamento() {
  *
  * Il ciclo infinito di una volta (vedi registraServiceWorker): al massimo UNA
  * ricarica automatica ogni 10 minuti, contata in localStorage, che
- * sopravvive alla ricarica. Se il limite scatta, o la memoria non c'e', torna
- * la barra col bottone: un bottone non puo' andare in ciclo.
+ * sopravvive alla ricarica. Se il limite scatta si aspetta in silenzio il
+ * primo momento tranquillo dopo i 10 minuti; senza memoria non si ricarica
+ * e il codice nuovo entra alla prossima apertura. Mai la barra «Aggiorna»
+ * (Alex, 21/11: compariva dopo due aggiornamenti ravvicinati).
  */
 const RICARICA = 'fcs:ricarica-auto';
 const LIMITE_RICARICA = 10 * 60 * 1000;
@@ -86,11 +99,9 @@ export function momentoTranquillo() {
 export function aggiornaInSilenzio() {
   if (!daAggiornare || !momentoTranquillo()) return false;
   let ultima = 0;
-  try {
-    ultima = Number(localStorage.getItem(RICARICA)) || 0;
-    if (Date.now() - ultima < LIMITE_RICARICA) throw new Error('troppo presto');
-    localStorage.setItem(RICARICA, String(Date.now()));
-  } catch { daAggiornare = false; mostraAggiornamento(); return false; }
+  try { ultima = Number(localStorage.getItem(RICARICA)) || 0; } catch { daAggiornare = false; return false; }
+  if (Date.now() - ultima < LIMITE_RICARICA) return false; // troppo presto: resta in attesa
+  try { localStorage.setItem(RICARICA, String(Date.now())); } catch { daAggiornare = false; return false; }
   daAggiornare = false;
   location.reload();
   return true;
@@ -105,10 +116,16 @@ if (typeof window !== 'undefined') {
   addEventListener('hashchange', () => { if (daAggiornare) aggiornaInSilenzio(); });
   setInterval(() => { if (daAggiornare && Date.now() - ultimoTocco > 60 * 1000) aggiornaInSilenzio(); }, 15 * 1000);
 }
-export function sheet(html) {
+/**
+ * Il foglio dal basso. `{ chiudi: true }` aggiunge la X in alto a sinistra, che
+ * resta in vista anche scorrendo: nei fogli lunghi (i cambi della formazione)
+ * per chiudere bisognava risalire o toccare il fondo scuro (Alex, 03/12).
+ */
+export function sheet(html, { chiudi = false } = {}) {
   const sc = document.getElementById('sheet-scrim'), sh = document.getElementById('sheet');
-  if (!html) { sc.classList.remove('on'); sh.classList.remove('on'); sh.innerHTML = ''; return; }
-  sh.innerHTML = `<div class="handle"></div>${html}`; sc.classList.add('on'); sh.classList.add('on');
+  if (!html) { sc.classList.remove('on'); sh.classList.remove('on', 'con-x'); sh.innerHTML = ''; return; }
+  const x = chiudi ? `<div class="sheet-barra"><button class="sheet-x" data-sheet-chiudi aria-label="${t('Chiudi')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>` : '';
+  sh.innerHTML = `${x}<div class="handle"></div>${html}`; sh.classList.toggle('con-x', chiudi); sc.classList.add('on'); sh.classList.add('on');
   // Da nascosto (display:none) il foglio si tiene lo scorrimento del foglio
   // di prima: un foglio nuovo si apriva a meta', senza la sua intestazione.
   sh.scrollTop = 0;
@@ -148,10 +165,11 @@ function appbar(view, ctx) {
   const league = S.base.league;
   const kind = (typeof view.appbar === 'function' ? view.appbar(ctx) : view.appbar) || 'main';
   if (kind === 'none') return '';
+  if (kind === 'futsal') return `<header class="a-appbar"><button class="ib" data-open-drawer aria-label="Menu">${maskFs('menu', 'ib-mi')}</button><div class="t"><b>Fanta<i>futsal</i></b><span>${esc(view.sub?.(ctx) || view.title)}</span></div><a class="fs-regole" href="#/futsal/regolamento">${maskFs('regolamento', 'ib-mi')}<span>Regole</span></a></header>`;
   // Il titolo della schermata si traduce qui, dove entra nella pagina: nelle
   // viste resta la frase italiana (title: 'Classifica').
-  if (kind === 'back') return `<header class="a-appbar"><button class="ib flip" data-back aria-label="${t('Indietro')}">${icon('chev')}</button><div class="t"><b>${esc(league.name)}</b><span>${esc(view.sub?.(ctx) || t(view.title))}</span></div>${view.actions ? view.actions(ctx) : ''}</header>`;
-  return `<header class="a-appbar"><button class="ib" data-open-drawer aria-label="${t('Menu')}">${icon('menu')}</button><div class="t"><b>${esc(league.name)}</b><span>${esc(view.sub?.(ctx) || t(view.title))}</span></div><button class="ib" data-refresh aria-label="${t('Aggiorna')}">${mask('pallone-scambio', 'ib-mi')}</button><a class="ib" href="#/regolamento" aria-label="${t('Regolamento')}">${mask('fischietto', 'ib-mi')}</a><a class="ib" href="#/admin/contestazioni" aria-label="${t('Contestazioni')}">${icon('bandierina')}${S.contestazioni().some((c) => c.status === 'open') ? '<i class="dot"></i>' : ''}</a></header>`;
+  if (kind === 'back') return `<header class="a-appbar"><button class="ib flip" data-back aria-label="${t('Indietro')}">${icon('chev')}</button><div class="t"><b>${esc(view.testata?.(ctx) || league.name)}</b><span>${esc(view.sub?.(ctx) || t(view.title))}</span></div>${view.actions ? view.actions(ctx) : ''}</header>`;
+  return `<header class="a-appbar"><button class="ib" data-open-drawer aria-label="${t('Menu')}">${icon('menu')}</button>${/* in Home il nome della lega sta gia' nella pillola della copertina: qui una volta sola «Home» */ view.testata ? `<div class="t solo"><b>${esc(view.testata(ctx))}</b></div>` : `<div class="t"><b>${esc(league.name)}</b><span>${esc(view.sub?.(ctx) || t(view.title))}</span></div>`}<button class="ib" data-refresh aria-label="${t('Aggiorna')}">${mask('pallone-scambio', 'ib-mi')}</button><a class="ib" href="#/regolamento" aria-label="${t('Regolamento')}">${mask('fischietto', 'ib-mi')}</a><a class="ib" href="#/admin/contestazioni" aria-label="${t('Contestazioni')}">${icon('bandierina')}${S.contestazioni().some((c) => c.status === 'open') ? '<i class="dot"></i>' : ''}</a></header>`;
 }
 /**
  * La barra in basso.
@@ -165,7 +183,18 @@ function appbar(view, ctx) {
  * voce: cosi' resta attaccata all'icona qualunque sia la larghezza della
  * colonna, che cambia col telefono.
  */
+// Le voci in basso: la squadra, le statistiche, il
+// calendario con i voti e le classifiche (FUTSAL.md § 13.10).
+// Le icone sono quelle del futsal (media/icone/futsal), non le sagome del calcio.
+const NAV_FUTSAL = [['futsal', 'home', 'Home'], ['futsal/squadra', 'squadra', 'Squadra'], ['futsal/statistiche', 'statistiche', 'Statistiche'],
+  ['futsal/giornata', 'calendario', 'Calendario'], ['futsal/classifica', 'classifiche', 'Classifiche']];
+function navFutsal(path) {
+  const attiva = path.split('/').slice(0, 2).join('/');
+  const manca = formazioneMancante();
+  return `<nav class="a-nav">${NAV_FUTSAL.map(([p, ic, l]) => `<a href="#/${p}" class="${attiva === p ? 'on' : ''}"><i class="np">${maskFs(ic)}${p === 'futsal/squadra' && manca ? '<i class="dot"></i>' : ''}</i><span>${l}</span></a>`).join('')}</nav>`;
+}
 function nav(path) {
+  if (path.startsWith('futsal')) return navFutsal(path);
   const active = path.split('/')[0];
   const avviso = (p) => (p === 'voti' && S.matchdayStatus(S.currentMatchday()) === 'provisional' ? '<i class="dot"></i>' : '');
   return `<nav class="a-nav">${NAV.map(([p, ic, l]) => `<a href="#/${p}" class="${active === p ? 'on' : ''}"><i class="np">${mask(ic)}${avviso(p)}</i><span>${t(l)}</span></a>`).join('')}</nav>`;
@@ -231,6 +260,32 @@ function drawer() {
     </a>` : `<a class="d-lega" href="#/leghe"><i>${icon('cup')}</i>
       <span class="d-nl"><b>${t('Nessuna lega')}</b><small>${t('creane una o entra con un codice')}</small></span>${icon('chev', 'ic sm')}</a>`}
   </div>`;
+  // Dentro il futsal il menu e' il suo: le voci del calcio (lega, mercato,
+  // Giudice Dati) a chi gioca solo a futsal non dicono niente, e facevano
+  // pensare di essere finiti nella sezione sbagliata.
+  if (location.hash.startsWith('#/futsal')) {
+    const fs = menuFutsal();
+    // Le voci del futsal con le icone del futsal (media/icone/futsal): il
+    // menu deve dire anche lui che si e' in un altro gioco.
+    const voce = (href, ic, label, small = '') => `<a class="d-item fs-voce${location.hash === href ? ' on' : ''}" href="${href}"><i>${maskFs(ic)}</i><span class="et">${label}</span>${small ? `<small>${small}</small>` : ''}</a>`;
+    return `<div class="a-drawer fs-drawer${drawerOpen ? ' on' : ''}"><div class="scrim" data-close-drawer></div><div class="panel">
+    <div class="d-head">${logoFs('menu')}<div class="d-io">${fs.stemma || stemma}
+      <span class="d-chi"><b>${esc(nome)}</b><span>${esc(fs.squadra || 'non ancora iscritto al FantaFutsal')}</span></span>
+      <button class="d-esci" data-logout aria-label="Esci dall'account" title="Esci">${maskFs('esci')}</button></div></div>
+    ${fs.iscritto ? `<div class="d-cta"><a class="a-btn" href="#/futsal/squadra" style="text-decoration:none">${maskFs('squadra')}La mia squadra</a></div>` : `<div class="d-cta"><a class="a-btn" href="#/futsal" style="text-decoration:none">Crea la tua squadra</a></div>`}
+    <div class="d-sec"><span class="chip">Il gioco</span></div>
+    ${voce('#/futsal', 'home', 'Home futsal')}${voce('#/futsal/squadra', 'squadra', 'La mia squadra', 'rosa, schema e mercato')}${voce('#/futsal/regolamento', 'regolamento', 'Regolamento', 'rosa, schemi, mercato e punti')}
+    <div class="d-sec"><span class="chip">Competizioni</span></div>
+    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa FantaFutsal')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
+    <div class="d-sec"><span class="chip">Partite e giocatori</span></div>
+    ${voce('#/futsal/giornata', 'calendario', 'Calendario e voti')}${voce('#/futsal/statistiche', 'statistiche', 'Statistiche', 'giocatori, porte e squadre')}
+    <div class="d-sec"><span class="chip">Altro</span></div>
+    ${voce('#/', 'calcio', 'Torna al calcio', 'Fantatitano')}${voce('#/impostazioni', 'impostazioni', 'Impostazioni', 'account e privacy')}
+    ${menuSponsor({ soloApp: true })}
+    <button class="d-esci-fondo" data-logout>${maskFs('esci')}Esci dall'account</button>
+    <div class="d-foot">Versione ${VERSIONE}<br>FANTATITANO™ Futsal · marchio depositato</div>
+  </div></div>`;
+  }
   const leagueRow = leagues.length > 1 ? `<div class="d-sec"><span class="chip">${t('Le mie leghe')}</span></div>${leagues.filter((l) => l.id !== cur).map((l) => `<button class="d-item" data-switch="${l.id}"><i>${icon('cup')}</i><span class="et">${esc(l.name)}</span><small>${esc(l.myRole)}</small></button>`).join('')}` : '';
   return `<div class="a-drawer${drawerOpen ? ' on' : ''}"><div class="scrim" data-close-drawer></div><div class="panel">
     ${head}${leagueRow}
@@ -244,6 +299,7 @@ function drawer() {
       : `<a class="a-btn" href="#/rosa/formazione" style="text-decoration:none">${icon('shirt', 'ic sm')}${t('Schiera la formazione')}</a>`;
   })()}</div>` : ''}
     ${vociInstalla()}
+    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${pronosticiAttivi() ? item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata')) : ''}
     ${item('#/gestione', { l: 'impostazioni' }, t('Gestione lega'), t('tutte le sezioni'))}${item('#/squadra', { l: 'la-mia-squadra' }, t('La mia squadra'), t('stemma, maglia e nomi'))}${/* Lo shop (Alex, 12/11) */ item('#/shop', 'cart', t('Shop'), t('il top Fantatitano'))}
     ${/* Le impostazioni erano l'ultima riga del menu, senza icona, sotto due
           schermate di voci: Alex, l'8 ottobre, non le ha trovate. Stanno qui,
@@ -253,7 +309,8 @@ function drawer() {
     <div class="d-sec"><span class="chip">${t('La lega')}</span></div>
     ${item('#/lega', { m: 'leghe' }, t('La tua lega'), S.base.league.inviteCode ? t('codice {codice}', { codice: esc(S.base.league.inviteCode) }) : '')}${item('#/lega', { m: 'squadre' }, t('Partecipanti'), String(S.base.managers.length))}${item('#/regolamento', { m: 'guide' }, t('Regole del gioco'))}${item('#/classifica', { m: 'statistiche' }, t('Classifiche'))}
     <div class="d-sec"><span class="chip">${t('In campo')}</span></div>
-    ${S.base.league.id ? item('#/formazioni', 'users', t('Formazioni di tutti'), t('dal lock di ogni giornata')) : ''}
+    ${item('#/settimana', 'star', t('Squadra della settimana'), t('e gli MVP di ogni partita'))}
+    ${S.base.league.id ? item('#/formazioni', 'users', t('Formazioni di tutti'), t('dalla chiusura di ogni giornata')) : ''}
     ${S.legaPubblica() ? item('#/negozio', { l: 'rose' }, t('La tua rosa'), `${S.rosterIds(S.me()?.id).length}/25`) : ''}${item('#/listone', { m: 'quotazioni' }, t('Listone'), String(S.base.players.length))}${S.legaPubblica()
     // Il mercato degli svincolati e' una gara per chi e' rimasto libero: in
     // una lega aperta non e' libero nessuno e non e' preso nessuno, quindi
@@ -265,8 +322,9 @@ function drawer() {
     ${item('#/admin/console', { l: 'strumenti' }, t('Console'), t('persone, leghe e numeri'))}` : ''}
     ${S.isJudge() ? `<div class="d-sec admin"><span class="chip">${t('Giudice Dati')}</span></div>
     ${item('#/admin', { m: 'voti' }, t('Inserisci eventi'), t('G{n}', { n: ph.matchday }))}${item('#/admin/contestazioni', 'flag', t('Contestazioni'), t('{n} aperte', { n: S.contestazioni().filter((c) => c.status === 'open').length }))}${item('#/admin/congela', 'calc', t('Calcola giornata'), t('la chiude per sempre'))}${item('#/admin/registro', 'archive', t('Registro modifiche'))}` : ''}
+    ${menuSponsor()}
     <button class="d-esci-fondo" data-logout>${icon('exit', 'ic sm')}${t('Esci dall\'account')}</button>
-    <div class="d-foot">${t('Versione {v}', { v: VERSIONE })}<br>Fantatitano</div>
+    <div class="d-foot">${t('Versione {v}', { v: VERSIONE })}<br>FANTATITANO™ · ${t('marchio depositato')}</div>
   </div></div>`;
 }
 
@@ -278,7 +336,7 @@ const STATE_ROUTE = { unconfigured: 'setup', offline: 'offline', anonymous: 'log
 // A chi e' sospeso restano le impostazioni e le pagine che ci stanno dentro:
 // da li' si scaricano i propri dati e si cancella l'account, che sono diritti
 // e non si sospendono insieme al resto.
-const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop'], anonymous: ['login', 'benvenuto'],
+const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'sponsor', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
   sospeso: ['impostazioni', 'impostazioni/avanzate', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account'] };
 // Le pagine legali si leggono SEMPRE: senza account, senza collegamento,
 // anche prima di configurare il server. Un'informativa raggiungibile solo a
@@ -287,10 +345,12 @@ const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/
 // privacy.html e termini.html, vedi scripts/genera-legali.cjs).
 // e la pagina per i calciatori (041): chi chiede di non comparire non deve
 // prima farsi un account
-const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori'];
+const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori', 'personaggio', 'fuori'];
 let invitoAccompagnato = false;
 function gate(path) {
   if (SEMPRE.includes(path)) return null;
+  // Spento, il futsal non esiste: chi ci arriva da un indirizzo torna a casa.
+  if (path.startsWith('futsal') && !futsalAttivo()) return '';
   const st = S.appState();
   let target = STATE_ROUTE[st];
   // Chi apre l'app per la prima volta vede la presentazione; chi si è già registrato no.
@@ -315,33 +375,100 @@ function gate(path) {
   // Non a chi arriva da un invito: sa gia' dove andare, e il modulo e' pronto.
   if (st === 'no-league' && !S.store.get().guidaVista && !S.invitoInSospeso() && path !== 'guida') return 'guida';
   if (path === target || (ALLOWED[st] || []).includes(path)) return null;
+  // Il futsal non chiede una lega di calcio: basta l'account.
+  if (st === 'no-league' && path.startsWith('futsal')) return null;
   return target;
 }
+/**
+ * Dentro il futsal la radice porta data-sport="futsal": styles/futsal-tema.css
+ * ridipinge tutta l'app da li'. Entrando dal calcio
+ * c'e' il velo col nome del gioco, perche' si capisca che si e' cambiato;
+ * tornando al calcio, il velo blu col marchio Fantatitano.
+ */
+function sport(path, prevPath) {
+  const r = document.documentElement;
+  const era = r.dataset.sport === 'futsal';
+  const futsal = path.startsWith('futsal');
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (futsal) {
+    r.dataset.sport = 'futsal';
+    try { localStorage.setItem('fcs:futsal:visto', '1'); } catch { /* niente storage */ }
+    if (meta) meta.content = COLORE_BARRA;
+    if (!era && prevPath !== undefined) {
+      const v = document.createElement('div');
+      v.className = 'fs-ingresso'; v.setAttribute('aria-hidden', 'true');
+      v.innerHTML = logoFs('velo');
+      document.body.appendChild(v); setTimeout(() => v.remove(), 800);
+    }
+  } else if (era) {
+    delete r.dataset.sport; applyTheme();
+    // e tornando al calcio, lo stesso gesto col marchio Fantatitano (Alex, 21/11)
+    if (prevPath !== undefined) {
+      const v = document.createElement('div');
+      v.className = 'cs-ingresso'; v.setAttribute('aria-hidden', 'true');
+      v.innerHTML = marchio();
+      document.body.appendChild(v); setTimeout(() => v.remove(), 800);
+    }
+  }
+}
+let prevPathSegnato;
+/**
+ * Una pagina alla volta. Cambiare root.innerHTML toglie anche la casella in
+ * cui si stava scrivendo, e il telefono le fa scattare «change» proprio in
+ * quel momento: se quel gestore ridisegna (la ricerca della classifica
+ * futsal), il secondo innerHTML parte dentro il primo e Chrome si ferma con
+ * «The node to be removed is no longer a child of this node» (Console,
+ * 06/12). Qui la richiesta arrivata a meta' si fa subito dopo.
+ */
+let disegnando = false, ancora = false;
 export function render() {
+  if (disegnando) { ancora = true; return; }
+  disegnando = true;
+  try {
+    for (let giri = 0; giri < 3; giri++) { ancora = false; disegna(); if (!ancora) break; }
+  } finally { disegnando = false; ancora = false; }
+}
+function disegna() {
   const g = gate(resolve(location.hash).path); if (g !== null && g !== resolve(location.hash).path) { location.hash = `#/${g}`; return; }
-  const { view, params, path } = resolve(location.hash);
+  const { view, params, path, pattern } = resolve(location.hash);
   const ctx = { params, path, go, toast, sheet, render };
+  // quale sezione si apre (076): il nome della schermata senza numeri e id,
+  // contato in totale e senza chi; le schermate dell'admin non contano
+  // (chi non e' ancora entrato non conta: la stessa schermata si riprova al giro dopo)
+  if (path !== prevPathSegnato) {
+    const sez = pattern.split('/').filter((x) => !x.startsWith(':')).join('/') || 'home';
+    if (sez.startsWith('admin') || S.segnaSezione(sez)) prevPathSegnato = path;
+  }
   const prevPath = current?.path;
   if (path === 'login' && prevPath !== 'login') views.resetLogin();
   if (prevPath !== undefined) { const m = root.querySelector('.a-body'); if (m) scrollMemo[prevPath] = m.scrollTop; }
   current = { view, params, path };
   document.title = `${t(view.title)} · Fantatitano`;
+  // all'ingresso (chi non e' entrato, e Google) il titolo intero di index.html
+  if (['login', 'benvenuto'].includes(path)) document.title = TITOLO_SITO;
+  sport(path, prevPath);
   // senza barra in basso e' il corpo a dover stare sopra la tacca del telefono:
   // con la barra ci pensa lei, e sommarli lascerebbe un vuoto in fondo.
   // Senza una lega la barra non c'e': Rosa, Calendario, Classifica e Voti
   // riportavano tutti alla schermata delle leghe, e Voti aveva pure il pallino
   // rosso di una novita' che non c'era.
-  const senzaNav = view.nav === false || S.appState() === 'no-league';
+  const senzaNav = view.nav === false || (S.appState() === 'no-league' && !path.startsWith('futsal'));
   // Rosa, Formazione, Scheda e La mia squadra leggono la TUA squadra: in una
   // lega dove non ce l'hai (appena uscito, tolto dall'amministratore, i dati
   // della lega ancora in arrivo) si rompevano su me.id (Console, 12/10:
   // «null is not an object (evaluating 'me.id')» su Rosa). Qui una volta per
   // tutte, invece che in ogni schermata.
   const fuori = view.serveSquadra && !S.me();
+  // Gli MVP dell'ultima giornata hanno il personaggio speciale su ogni
+  // schermata (src/avatar.js). Senza dati del campionato non c'e' nessuno.
+  try { impostaMvp(S.appState() === 'ready' ? S.mvpAttuali() : null); } catch { impostaMvp(null); }
   const corpo = fuori
     ? `<main class="a-body"><div class="empty"><p>${t('Non fai parte di questa lega.')}</p><a class="a-btn" href="#/leghe" style="text-decoration:none">${t('Le mie leghe')}</a></div></main>`
     : view.render(ctx);
-  root.innerHTML = `<div class="app${senzaNav ? ' senza-nav' : ''}${view.largo ? ' largo' : ''}">${appbar(view, ctx)}${corpo}${senzaNav ? '' : nav(path)}${drawer()}</div>`;
+  // Calcio | Futsal in cima alla home del calcio, solo a interruttore acceso
+  // (la home del futsal lo mette da se').
+  const corpoSel = futsalAttivo() && ['', 'leghe'].includes(path) ? corpo.replace(/<main class="a-body([^"]*)">/, (m) => `${m}${selettore('calcio')}`) : corpo;
+  root.innerHTML = `<div class="app${senzaNav ? ' senza-nav' : ''}${view.largo ? ' largo' : ''}">${appbar(view, ctx)}${corpoSel}${senzaNav ? '' : nav(path)}${drawer()}</div>`;
   if (view.mount && !fuori) view.mount(root, ctx);
   const body = root.querySelector('.a-body');
   if (body && scrollMemo[path] && prevPath === path) body.scrollTop = scrollMemo[path];
@@ -353,11 +480,11 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.a-drawer a')) { drawerOpen = false; }
   if (e.target.closest('[data-installa]')) { drawerOpen = false; root.querySelector('.a-drawer')?.classList.remove('on'); installa(); return; }
   if (e.target.closest('[data-refresh]')) { toast(t('Aggiorno…')); S.refresh(); return; }
-  if (e.target.closest('[data-logout]')) { S.signOut().then(() => go('login')); return; }
-  const sw = e.target.closest('[data-switch]'); if (sw) { drawerOpen = false; S.switchLeague(sw.dataset.switch).then(() => go('')); return; }
+  if (e.target.closest('[data-logout]')) { S.signOut().then(() => go('login')).catch((err) => toast(err?.message || t('Nessuna connessione al server.'))); return; }
+  const sw = e.target.closest('[data-switch]'); if (sw) { drawerOpen = false; S.switchLeague(sw.dataset.switch).then(() => go('')).catch((err) => toast(err?.message || t('Nessuna connessione al server.'))); return; }
   if (e.target.closest('[data-back]')) { e.preventDefault(); if (history.length > 1) history.back(); else go(''); return; }
   const tg = e.target.closest('.vr[data-toggle]'); if (tg) { const vb = tg.nextElementSibling; if (vb?.classList.contains('vb')) vb.classList.toggle('on'); return; }
-  if (e.target.id === 'sheet-scrim') sheet(null);
+  if (e.target.id === 'sheet-scrim' || e.target.closest('[data-sheet-chiudi]')) sheet(null);
 });
 /**
  * Dove la richiesta di sistema c'e', si apre quella. Dove non c'e' — iPhone,
@@ -447,7 +574,7 @@ function mostraRitornoFallito(err) {
 /** Il ritorno dal link e-mail porta i token nel frammento: ripulisce l'URL senza toccare il router. */
 function cleanAuthUrl() {
   const dirtyHash = location.hash && !location.hash.startsWith('#/');
-  const dirtyQuery = /[?&](code|error|error_description|invito|da)=/.test(location.search);
+  const dirtyQuery = /[?&](code|error|error_description|invito|da|futsal|futsal-codice|futsal-pubblica)=/.test(location.search);
   if (dirtyHash || dirtyQuery) history.replaceState(null, '', location.pathname + (dirtyHash ? '' : location.hash));
 }
 
@@ -541,11 +668,11 @@ function seguiAltezza() {
 function avvisaReferti() {
   const n = S.prendiAvvisoCambiati();
   const partite = (k) => (k === 1 ? t('una partita') : t('{n} partite', { n: k }));
-  const cambiati = n ? t('Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
+  const cambiati = n ? t('Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
   const a = S.prendiAvvisoReferti();
   if (!a) { if (cambiati) toast(cambiati); return; }
   const g = a.giornate.length === 1 ? t('giornata {n}', { n: a.giornate[0] }) : t('giornate {n}', { n: a.giornate.join(', ') });
-  toast(t('Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
+  toast(t('Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
 }
 
 async function boot() {
@@ -555,6 +682,7 @@ async function boot() {
   registraServiceWorker();
   document.body.insertAdjacentHTML('afterbegin', SPRITE + AVATAR_SPRITE);
   applyTheme();
+  iconeLancio();
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   diagnostica.ascolta();
   S.setErrorHandler((e) => {
@@ -567,16 +695,28 @@ async function boot() {
   // Il codice d'invito si legge subito, prima che l'indirizzo venga
   // ripulito: ?invito=ABC123 arriva dal link condiviso, oppure di ritorno
   // dalla conferma e-mail (lo porta dentro ritornoConInvito, in state.js).
+  // ?futsal=1 / ?futsal=0: l'interruttore della sezione nascosta (FUTSAL.md)
+  leggiInterruttore();
   const qs = new URLSearchParams(location.search);
   const invito = qs.get('invito');
   if (invito) S.ricordaInvito(invito);
   // e chi l'ha mandato, per i Reclutatori (023)
   if (qs.get('da')) S.ricordaReclutatore(qs.get('da'));
+  // e l'invito a una lega del futsal (futsal-06)
+  FS.ricordaInvito(qs);
   const callbackError = authCallbackError();
   // Il ritorno dal link «Password dimenticata?» porta type=recovery: va letto
   // PRIMA di S.init(), che consuma il frammento coi token e lo ripulisce.
   if (/(^|[#?&])type=recovery(&|$)/.test(`${location.hash}&${location.search}`)) segnaRecupero();
-  root.innerHTML = `<div class="app">${splash()}</div>`;
+  // Chi apre direttamente un indirizzo del futsal vede l'attesa del futsal,
+  // non quella del calcio: e' un altro gioco fin dal primo istante.
+  // Solo a chi il futsal l'ha gia' visto su questo telefono (fcs:futsal:visto,
+  // segnato da sport()): prima del lancio agli altri non si mostra nemmeno il logo.
+  let vistoFs = false; try { vistoFs = localStorage.getItem('fcs:futsal:visto') === '1'; } catch { /* niente storage */ }
+  if (location.hash.startsWith('#/futsal') && vistoFs) {
+    document.documentElement.dataset.sport = 'futsal';
+    root.innerHTML = `<div class="app"><div class="splash fs-splash">${logoFs('velo')}${caricaFs('')}</div></div>`;
+  } else root.innerHTML = `<div class="app">${splash()}</div>`;
   await S.init();
   // Da qui gli errori del telefono partono verso la console (022). Quelli
   // successi durante l'avvio erano in attesa, e partono adesso.

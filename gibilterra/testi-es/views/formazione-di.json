@@ -1,0 +1,17 @@
+[
+  ["sub: () => 'Formazione'", "sub: () => 'Alineación'"],
+  ["<p>Squadra non trovata in questa lega.</p>", "<p>Equipo no encontrado en esta liga.</p>"],
+  ["<span class=\"chip\">la tua</span>", "<span class=\"chip\">tuyo</span>"],
+  ["`La tua formazione della ${prossima.number}ª la vedono gli altri` : `Quella della ${prossima.number}ª si vede`} da ${dateIt(prossima.lockAt)} alle ${timeIt(prossima.lockAt)}, quando si chiude la consegna: prima resta segreta, così nessuno copia.", "`Los demás ven tu alineación de la jornada ${prossima.number}` : `La alineación de la jornada ${prossima.number} es visible`} desde el ${dateIt(prossima.lockAt)} a las ${timeIt(prossima.lockAt)}, cuando se cierran las alineaciones: hasta entonces es secreta, para que nadie copie."],
+  ["<p>Nessuna giornata ancora chiusa per questa lega: le formazioni degli altri si vedono dal lock della prima.</p>", "<p>Aún no se ha cerrado ninguna jornada en esta liga: las alineaciones de los demás se ven desde el primer cierre.</p>"],
+  [">La tua formazione</a>", ">Tu alineación</a>"],
+  ["aria-label=\"Giornata ${prima}\">", "aria-label=\"Jornada ${prima}\">"],
+  ["<b>Giornata ${n}</b>", "<b>Jornada ${n}</b>"],
+  ["aria-label=\"Giornata ${dopo}\">", "aria-label=\"Jornada ${dopo}\">"],
+  ["<b>Nessuna formazione consegnata per la ${n}ª.</b><span>Senza consegna la giornata vale zero fantapunti (art. 8.4).</span>", "<b>No se ha enviado alineación para la jornada ${n}.</b><span>Sin alineación la jornada vale cero puntos de fantasy (art. 8.4).</span>"],
+  ["`Fantapunti finora <small>· ${daGiocare === 1 ? '1 deve ancora giocare' : `${daGiocare} devono ancora giocare`}</small>` : 'Fantapunti'", "`Puntos fantasy hasta ahora <small>· ${daGiocare === 1 ? '1 por jugar' : `${daGiocare} por jugar`}</small>` : 'Puntos fantasy'"],
+  ["` · consegnata ${dateIt(salvata.submittedAt)} alle ${timeIt(salvata.submittedAt)}`", "` · enviada el ${dateIt(salvata.submittedAt)} a las ${timeIt(salvata.submittedAt)}`"],
+  ["<span>Consegnata come ${esc(", "<span>Enviada como ${esc("],
+  [": dopo, nel listone, un giocatore ha cambiato ruolo e oggi i ruoli fanno ${nonTorna(salvata)}. Vale la formazione com'era quando è stata consegnata.", ": después un jugador cambió de posición en la lista de jugadores y hoy las posiciones forman ${nonTorna(salvata)}. La alineación cuenta tal y como estaba al enviarla."],
+  ["<b>Panchina</b><span>ordine di ingresso</span>", "<b>Banquillo</b><span>orden de entrada</span>"]
+]

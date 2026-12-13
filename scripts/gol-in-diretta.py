@@ -18,11 +18,23 @@ Con --dati-db i dati del database (aderenti, possesso) si rileggono ogni mezz'or
 Con --avvisa ogni gol nuovo (non gli autogol) diventa anche una notifica per
 chi ha il marcatore fra i titolari (052, Alex 04/11).
 
+Con --live quello che si legge (punteggio, titolari, eventi, cambi) va anche
+nella tabella partite_live (083, Alex 01/12): l'app ne fa i risultati e i
+fantapunti provvisori in diretta. Si scrive solo quando qualcosa cambia, e
+solo per le partite del campionato (fsgc.calendario() legge quello).
+
+OGNI GOL DELLA GIORNATA HA LA SUA STORIA (Alex, 20/11: «le storie dei gol
+valgono come eccezione, bisogna pubblicare ogni storia relativa a ogni gol»):
+sono fuori dal limite di una storia al giorno. Se Instagram rifiuta una
+pubblicazione (ERRORE), la storia non si perde: resta in stato['da_pubblicare']
+e si ritenta a ogni giro, fino a RITENTA volte; storie_pubblicate impedisce i
+doppioni.
+
 Righe che scrive: STORIA, AVVISO, PUBBLICATA/PROVA/GIA' FATTA/TETTO (dalla
-pubblicazione), ANNULLATO (un gol sparito dalla pagina), ATTESA (punteggio
+pubblicazione), RITENTA, ANNULLATO (un gol sparito dalla pagina), ATTESA (punteggio
 cambiato ma marcatore non ancora scritto), ERRORE, FINE.
 """
-import argparse, importlib.util, json, pathlib, subprocess, sys, time
+import argparse, importlib.util, json, pathlib, shutil, subprocess, sys, time
 from datetime import datetime
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
@@ -36,6 +48,19 @@ spec.loader.exec_module(fsgc)
 # lascerebbe scoperto il secondo tempo.
 PRIMA = 10 * 60
 DOPO = 210 * 60
+DUBBIO = 10 * 60      # dopo tanto un gol che il risultato FSGC non comprende esce lo stesso
+RITENTA = 15          # tentativi di pubblicazione per storia, uno per giro
+
+
+def pubblica(jpg, id_storia, ia=False):
+    """Una storia su Instagram (scripts/pubblica-storia.mjs). Torna la riga
+    della pubblicazione e se va ritentata: si' solo per un errore, non per
+    PUBBLICATA, PROVA, GIA' FATTA o TETTO."""
+    p = subprocess.run(['node', str(RADICE / 'scripts' / 'pubblica-storia.mjs'), str(jpg), id_storia] + (['--ia'] if ia else []),
+                       capture_output=True, text=True)
+    riga = p.stdout.strip() or p.stderr.strip()[-300:] or 'ERRORE pubblicazione senza risposta'
+    fatta = riga.startswith(('PUBBLICATA', 'PROVA', "GIA' FATTA", 'TETTO'))
+    return riga, not fatta
 
 
 def dice(*a):
@@ -63,6 +88,43 @@ def avvisa_gol(tag, giocatore, giornata, minuto):
         return f'AVVISO ERRORE {tag}: {e}'
 
 
+def url_supabase():
+    """L'indirizzo del database: lo stesso dell'app (src/config.js), o SUPABASE_URL."""
+    import os, re
+    u = ''.join(os.environ.get('SUPABASE_URL', '').split())
+    if u:
+        return u.rstrip('/')
+    m = re.search(r"SUPABASE_URL\s*=\s*'([^']+)'", (RADICE / 'src' / 'config.js').read_text())
+    return m.group(1).rstrip('/') if m else ''
+
+
+def riga_live(c, t):
+    """La riga di partite_live (083) per una partita: quello che la FSGC dice adesso."""
+    return {'giornata': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'gc': c['gc'], 'go': c['go'],
+            'stato': 'finished' if t.get('stato') == 'finished' else 'live',
+            'referto': {'titolari': t.get('titolari') or [[], []], 'eventi': t.get('eventi') or [],
+                        'cambi': t.get('cambi') or []}}
+
+
+def scrivi_live(riga):
+    """La scrive (o la aggiorna) con la chiave di servizio. Torna la riga da stampare."""
+    import os, urllib.request
+    chiave = ''.join(os.environ.get('SUPABASE_SERVICE_KEY', '').split())
+    url = url_supabase()
+    tag = f"{riga['giornata']}-{riga['casa']}-{riga['ospite']}"
+    if not chiave or not url:
+        return f'LIVE saltata {tag}: SUPABASE_SERVICE_KEY mancante'
+    corpo = json.dumps({**riga, 'aggiornato_at': datetime.now().astimezone().isoformat()}).encode()
+    req = urllib.request.Request(f'{url}/rest/v1/partite_live?on_conflict=giornata,casa,ospite', data=corpo, method='POST',
+                                 headers={'apikey': chiave, 'authorization': f'Bearer {chiave}', 'content-type': 'application/json',
+                                          'prefer': 'resolution=merge-duplicates,return=minimal'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return f"LIVE {tag} {riga['gc']}-{riga['go']} {riga['stato']} ({len(riga['referto']['eventi'])} eventi) {r.status}"
+    except Exception as e:
+        return f'LIVE ERRORE {tag}: {e}'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--uscita', default=str(RADICE / 'social' / 'gol' / 'diretta'))
@@ -72,6 +134,7 @@ def main():
     ap.add_argument('--dati-db', action='store_true', help='rilegge aderenti e possesso dal database (scripts/dati-storie.mjs)')
     ap.add_argument('--pubblica', action='store_true')
     ap.add_argument('--avvisa', action='store_true', help='notifica il gol a chi ha il marcatore fra i titolari (052)')
+    ap.add_argument('--live', action='store_true', help='scrive punteggio e referto parziale in partite_live (083), per l\'app')
     ap.add_argument('--per', type=int, default=0, help='secondi, poi esce: su GitHub il turno dopo prende il posto')
     ap.add_argument('--foto', action='store_true', help='storie con la foto FSGC del marcatore o della squadra (scripts/foto_gol.py)')
     a = ap.parse_args()
@@ -81,6 +144,7 @@ def main():
     uscita.mkdir(parents=True, exist_ok=True)
     stato_f = uscita / 'stato.json'
     stato = json.loads(stato_f.read_text()) if stato_f.exists() else {'visti': {}, 'n': 0, 'attese': []}
+    stato.setdefault('da_pubblicare', [])     # [jpg, id, tentativi, ia]: pubblicazioni fallite da ritentare
     idx = fsgc.indice_giocatori()
     # Le foto (Alex, 7/11): quelle scelte a mano in social/gol/foto-giocatori.json
     # e foto-squadre.json. Se qualcosa va storto si va avanti con la grafica di
@@ -112,9 +176,23 @@ def main():
         quando = lambda c: datetime.fromisoformat(c['quando']).timestamp()
         oggi = [c for c in cal if c['url'] and c['quando'] and abs(quando(c) - ora) < 12 * 3600]
         vive = [c for c in oggi if quando(c) - PRIMA <= ora <= quando(c) + DOPO]
-        if not vive and all(ora > quando(c) + DOPO for c in oggi):
+        if not vive and all(ora > quando(c) + DOPO for c in oggi) and not stato['da_pubblicare']:
             dice('FINE nessuna partita in corso o in arrivo')
             break
+        # le storie che Instagram ha rifiutato al giro prima
+        resta = []
+        for jpg, id_storia, n, *ia in stato['da_pubblicare']:
+            ia = bool(ia and ia[0])
+            if not pathlib.Path(jpg).exists():
+                dice('ERRORE', id_storia, 'storia da ritentare senza file (turno nuovo): persa')
+                continue
+            riga, ancora = pubblica(jpg, id_storia, ia)
+            dice('RITENTA', n + 1, riga)
+            if ancora and n + 1 < RITENTA:
+                resta.append([jpg, id_storia, n + 1, ia])
+            else:
+                pathlib.Path(jpg).unlink(missing_ok=True)
+        stato['da_pubblicare'] = resta
         for c in vive:
             chiave = f"{c['g']}-{c['casa']}-{c['ospite']}"
             try:
@@ -122,6 +200,17 @@ def main():
             except Exception as e:
                 dice('ERRORE', chiave, e)
                 continue
+            # La diretta nell'app (083): solo se e' cambiato qualcosa dall'ultima
+            # scrittura, e mai prima del calcio d'inizio (la pagina dice 0-0 e
+            # le probabili non sono titolari).
+            if a.live and (t.get('stato') in ('live', 'finished') or ora >= quando(c)) and c['gc'] is not None:
+                riga = riga_live(c, t)
+                firma = json.dumps(riga, sort_keys=True)
+                if stato.setdefault('live', {}).get(chiave) != firma:
+                    esito = scrivi_live(riga)
+                    dice(esito)
+                    if not esito.startswith(('LIVE ERRORE', 'LIVE saltata')):
+                        stato['live'][chiave] = firma
             ref = {'g': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'arbitro': t.get('arbitro'),
                    'titolari': t.get('titolari'), 'eventi': t['eventi'], 'cambi': t.get('cambi', [])}
             # CHI e' un gol: l'n-esimo della sua squadra in quella partita. Non
@@ -140,10 +229,42 @@ def main():
             for v in [v for v in visti if v not in gol]:
                 dice('ANNULLATO', v)
                 visti.remove(v)
+                # 21/11: la storia del gol tolto e' gia' in storie_pubblicate col
+                # suo nome (squadra-n), e il gol vero che poi prende quel nome
+                # veniva scartato come «gia' fatta» (Benincasa, Virtus 0-2).
+                # Il nome bruciato riparte con un suffisso.
+                stato.setdefault('bruciati', {})[v] = stato['bruciati'].get(v, 0) + 1
             nuovi = [x for x in gol if x not in visti]
             if primo and not a.anche_vecchi:
                 visti.extend(nuovi)
                 nuovi = []
+            # Alex, 21/11 («cerca di non sbagliare piu'»): la FSGC aveva scritto
+            # per qualche minuto due gol della Virtus (10' e 20') col risultato
+            # fermo sullo 0-1, ed e' uscita la storia di una doppietta mai
+            # esistita. Ora un gol esce solo se (1) e' sul referto da almeno un
+            # giro e (2) il risultato FSGC della sua squadra lo comprende. Se il
+            # risultato non torna per DUBBIO secondi esce lo stesso: meglio tardi
+            # che perso.
+            prima = set(stato.setdefault('ultimi', {}).get(chiave, []))
+            stato['ultimi'][chiave] = list(gol)
+            dubbi = stato.setdefault('dubbi', {})
+            for v in [v for v in dubbi if v.startswith(chiave + '-') and v not in gol]:
+                dubbi.pop(v)
+            tetto = {c['casa']: c['gc'], c['ospite']: c['go']}
+            pronti = []
+            for x in nuovi:
+                sq, n = x.split('-')[-2], int(x.split('-')[-1])
+                if x not in prima:
+                    continue                  # visto solo ora: si conferma al giro dopo
+                if tetto.get(sq) is not None and n > tetto[sq]:
+                    da = dubbi.setdefault(x, ora)
+                    if da == ora:
+                        dice('ATTESA', x, f"risultato FSGC {c['gc']}-{c['go']}: il gol non torna, aspetto")
+                    if ora - da < DUBBIO:
+                        continue
+                dubbi.pop(x, None)
+                pronti.append(x)
+            nuovi = pronti
             segnati = (c['gc'] or 0) + (c['go'] or 0)
             if segnati > len(gol) and f"{chiave}-{segnati}" not in stato['attese']:
                 stato['attese'].append(f"{chiave}-{segnati}")
@@ -164,29 +285,62 @@ def main():
                     for x in nuovi:
                         pid, m, tipo = dettagli[x]
                         sq = x.split('-')[-2]          # la squadra che ha segnato (l'autogol vale per l'altra)
+                        # Lo sfondo e' SEMPRE una foto (Alex, 20/11: «lo sfondo deve essere
+                        # sempre della squadra o del ragazzo che ha fatto gol»): prima il
+                        # marcatore, poi la sua squadra se quella non si scarica. La grafica
+                        # senza foto resta solo se non si scarica niente.
+                        scelte = []
                         try:
-                            sc = FG.foto_per(pid, articoli, giocatori) if tipo == 'goal' else FG.foto_squadra(sq, articoli, giocatori)
-                            if sc:
-                                mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
-                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo']}
+                            scelte = [FG.foto_per(pid, articoli, giocatori) if tipo == 'goal' else None,
+                                      FG.foto_squadra(sq, articoli, giocatori)]
                         except Exception as e:
                             dice('ERRORE foto', x, e)
+                        visti_f = set()
+                        for sc in scelte:
+                            if not sc or sc['id'] in visti_f:
+                                continue
+                            visti_f.add(sc['id'])
+                            try:
+                                mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
+                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo']}
+                                break
+                            except Exception as e:
+                                dice('ERRORE foto', x, sc.get('tipo'), e)
                     if mappa:
                         mf = uscita / f'{chiave}-foto.json'
                         mf.write_text(json.dumps(mappa, ensure_ascii=False))
                         cmd += ['--foto-map', str(mf)]
                 r = subprocess.run(cmd, capture_output=True, text=True)
+                senza_foto = False
                 for riga in r.stdout.splitlines():
                     if not riga.startswith('STORIA'):
                         continue
                     dice(riga)
+                    # Alex, 20/11: «pubblica sempre con foto». Con --foto una
+                    # storia senza foto non esce: il gol resta da fare e si
+                    # riprova al giro dopo (la foto magari ora si scarica).
+                    if a.foto and '[foto]' not in riga:
+                        dice('SENZA FOTO, non pubblicata: riprovo al giro dopo')
+                        senza_foto = True
+                        continue
                     if a.pubblica:
                         jpg = pathlib.Path(riga.split()[1])
-                        p = subprocess.run(['node', str(RADICE / 'scripts' / 'pubblica-storia.mjs'), str(jpg), chi.get(jpg.stem, jpg.stem)],
-                                           capture_output=True, text=True)
-                        dice((p.stdout.strip() or p.stderr.strip()[-300:] or 'ERRORE pubblicazione senza risposta'))
+                        id_storia = chi.get(jpg.stem, jpg.stem)
+                        if id_storia in stato.get('bruciati', {}):
+                            id_storia += f"-r{stato['bruciati'][id_storia]}"
+                        ia = '[foto]' not in riga
+                        esito, ancora = pubblica(jpg, id_storia, ia)
+                        dice(esito)
+                        if ancora:
+                            # una copia in ritenta/, che la cache di GitHub passa al turno dopo
+                            copia = uscita / 'ritenta' / jpg.name
+                            copia.parent.mkdir(exist_ok=True)
+                            shutil.copyfile(jpg, copia)
+                            stato['da_pubblicare'].append([str(copia), id_storia, 1, ia])
                 if r.returncode:
                     dice('ERRORE storia', chiave, r.stderr.strip()[-300:])
+                elif senza_foto:
+                    pass
                 else:
                     visti.extend(nuovi)
                     stato['n'] += len(nuovi)

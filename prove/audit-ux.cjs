@@ -15,7 +15,7 @@ const ROTTE = ['','squadra','rosa','rosa/formazione','calendario','classifica','
         localStorage.setItem('fcs:supabase', JSON.stringify({url:'https://mock.supabase.co', key:'mock-key-mock-key-mock'}));
       });
       await ctx.route('**/api/notizie*', r => r.fulfill({status:200, contentType:'application/json', body: JSON.stringify({
-        fonte:'San Marino RTV', notizie:[{titolo:'Il Tre Fiori passa a Domagnano: 2-1 in rimonta nel finale di gara', link:'https://x.it/1', data:new Date(Date.now()-2*3600e3).toISOString()},
+        fonte:'Titan Pulse', notizie:[{titolo:'Il Tre Fiori passa a Domagnano: 2-1 in rimonta nel finale di gara', link:'https://x.it/1', data:new Date(Date.now()-2*3600e3).toISOString()},
         {titolo:'La Fiorita, tre punti pesanti contro il Cosmos', link:'https://x.it/2', data:new Date(Date.now()-26*3600e3).toISOString()}]})}));
       const p = await ctx.newPage(); p.on('dialog', d=>d.accept());
       const wait=(ms=400)=>p.waitForTimeout(ms);

@@ -91,8 +91,46 @@ test('link: sull\'iPhone la formazione va all\'App Store, restano video e regole
   const { voci, el } = pagina({ ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)', widget: { giornate: CAL2 } });
   await new Promise((r) => setTimeout(r, 0));
   const nascoste = voci.filter((a) => a.parentNode.hidden).map((a) => a.attrs['data-voce']);
-  assert.deepEqual(nascoste.sort(), ['gioca', 'lega'], 'video e regole restano anche sull\'iPhone');
+  assert.deepEqual(nascoste.sort(), ['gioca', 'google-play', 'lega'], 'video e regole restano anche sull\'iPhone');
   assert.match(el.ora.attrs.href, /^https:\/\/apps\.apple\.com\//, 'la formazione si fa nell\'app');
   assert.match(el['ora-s'].textContent, /nell'app/);
   assert.equal(el['ios-t'].textContent, "Apri l'app Fantatitano");
+});
+
+test('link: su Android la formazione e l\'app vanno a Google Play, col referrer di Instagram', async () => {
+  const CAL2 = [G(13, '2099-12-11T20:05:00.000Z', ['2099-12-12T14:00:00.000Z'])];
+  const { voci, el } = pagina({ ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0 Mobile', widget: { giornate: CAL2 } });
+  await new Promise((r) => setTimeout(r, 0));
+  const nascoste = voci.filter((a) => a.parentNode.hidden).map((a) => a.attrs['data-voce']);
+  assert.deepEqual(nascoste.sort(), ['app-store', 'gioca', 'lega']);
+  const PLAY = /^https:\/\/play\.google\.com\/store\/apps\/details\?id=app\.fantatitano\.site&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial$/;
+  assert.match(el.ora.attrs.href, PLAY, 'Schiera la formazione della 13ª porta a Google Play');
+  assert.match(el['ora-t'].textContent, /13ª giornata/);
+  assert.match(el['ora-s'].textContent, /nell'app/);
+  assert.equal(el['and-t'].textContent, "Apri l'app Fantatitano");
+  assert.match(voci.find((a) => a.id === 'and').attrs.href.replace(/&amp;/g, '&'), PLAY);
+});
+
+test('link: sul computer ci sono tutte e due le app e la formazione resta sul sito', async () => {
+  const CAL2 = [G(13, '2099-12-11T20:05:00.000Z', ['2099-12-12T14:00:00.000Z'])];
+  const { voci, el } = pagina({ ua: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0', widget: { giornate: CAL2 } });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(voci.filter((a) => a.parentNode.hidden), []);
+  assert.match(el.ora.attrs.href, /^\.\/#\/rosa\/formazione$/);
+});
+
+test('link: l\'avviso del FantaTitano Futsal conta i giorni al 1° dicembre, poi dice che è arrivato', () => {
+  const { window } = pagina();
+  assert.match(html, /id="futsal"/);
+  assert.match(html, /class="bollino"[^>]*>Dal<b>01\/12<\/b>/);
+  const prima = window.__futsal(Date.parse('2026-11-19T13:38:00Z'));
+  assert.equal(prima.arrivato, false);
+  assert.match(prima.c, /mancano <em>11 giorni<\/em>/);
+  assert.match(window.__futsal(Date.parse('2026-11-30T22:30:00Z')).c, /30 minuti/);
+  assert.equal(window.__futsal(Date.parse('2026-11-30T23:00:00Z')).arrivato, true, 'a mezzanotte di Roma del 1/12');
+});
+
+test('link: il font del futsal va online con la pagina', () => {
+  assert.match(html, /url\(media\/font\/teko-latin\.woff2\)/);
+  assert.ok(readFileSync('media/font/teko-latin.woff2').length > 1000);
 });

@@ -1,9 +1,13 @@
-# Le e-mail dell'accesso, in italiano
+# Le e-mail di Fantatitano
 
-Supabase di suo manda le e-mail in inglese («Confirm your email address»):
-chi si iscrive non le riconosce, Gmail le mette fra gli Aggiornamenti e
-sembrano mai arrivate. Questi modelli si incollano a mano nel pannello:
-**Supabase → Authentication → Emails → Templates**.
+Tutte con la stessa veste (1/12/2026): corona + FANTATITANO, Tito, tasto lime
+col bordo viola come nell'app. Si generano da **`scripts/email-modelli.mjs`**
+(`node scripts/email-modelli.mjs`): si cambia lì, non nei file HTML. Le
+immagini stanno in `media/email/` (PNG, si caricano dal sito pubblicato).
+
+## I 4 modelli dell'accesso (da incollare a mano)
+
+**Supabase → Authentication → Emails → Templates**
 
 | Modello in Supabase | Oggetto | File |
 |---|---|---|
@@ -19,6 +23,15 @@ cancella tutto e incolla il contenuto del file, **Save**.
 link, il secondo il codice a 6 cifre che l'app accetta quando il link si apre
 nel browser sbagliato.
 
-Già che ci sei, in **Authentication → Emails → SMTP Settings** il *Sender
-name* va messo a `Fantatitano`: nella casella si legge quello, non
-`no-reply`.
+In **Authentication → Emails → SMTP Settings** il *Sender name* va messo a
+`Fantatitano`. Con Resend Pro (niente tetto giornaliero) in
+**Authentication → Rate Limits** il limite delle e-mail all'ora va alzato:
+con un SMTP proprio Supabase parte da 30 all'ora, troppo poche nei giorni di
+molte iscrizioni.
+
+## La mail di benvenuto (dal database)
+
+`benvenuto.html` è l'anteprima. La spedisce il database a ogni account
+confermato (migrazione `080-email-benvenuto.sql`, stessa chiave Resend
+dell'avviso ad Alex), una volta per persona; le e-mail anonime di Apple si
+saltano.

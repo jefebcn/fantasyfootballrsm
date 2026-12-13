@@ -1,0 +1,3 @@
+[
+  ["document.title = `${t(view.title)} · Fantatitano`;", "document.title = `${t(view.title)} · FantaTitano Malta`;"]
+]

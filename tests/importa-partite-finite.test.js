@@ -111,3 +111,33 @@ print(json.dumps({'alias': i['alias'], 'tordella': i['per_club']['cailungo'].get
   const t = py(`print(json.dumps(m.rimappa({'titolari': [['cailungo_29', 'x_1'], []], 'eventi': [['cailungo_29', 10, 'yellow']], 'cambi': [['a_1', 'cailungo_29', 70]]}, {'cailungo_29': 'cailungo_1'})))`);
   assert.deepEqual(t, { titolari: [['cailungo_1', 'x_1'], []], eventi: [['cailungo_1', 10, 'yellow']], cambi: [['a_1', 'cailungo_1', 70]] });
 });
+
+// Il 25/11 Domagnano-Tre Fiori (quarti di Coppa Titano) e' stata rimandata
+// sull'1-0: il calendario scriveva «Rimandato», la pagina della partita
+// «Concluso». Una partita rimandata o sospesa non ha risultato.
+test('una partita rimandata o sospesa non ha risultato', () => {
+  const casi = ['25/11/2026 20:45 Rimandato', '25/11/2026 20:45 Sospesa', '25/11/2026 20:45 Annullata', '25/11/2026 20:45', '', null];
+  const esiti = py(`print(json.dumps([m.rimandata(d) for d in ${JSON.stringify(casi).replace(/\bnull\b/g, 'None')}]))`);
+  assert.deepEqual(esiti, [true, true, true, false, false, false]);
+});
+
+// Il 25/11 La Fiorita-Cosmos (quarti di coppa) e' stata letta 0-0, senza gol;
+// poi la FSGC ha scritto lo 0-1 di Guidotti. Il calendario si e' aggiornato,
+// il tabellino in archivio no: se i gol non fanno il risultato, si riscarica
+// (una volta per risultato, per non riscaricare a ogni giro una partita a tavolino).
+test('un tabellino coi gol che non fanno il risultato si riscarica', () => {
+  const k = '2026-11-25T20:45:00+01:00';
+  const dopo = Date.parse(k) / 1000 + 14 * 86400; // due settimane dopo
+  const gol = [['cosmos_21', 77, 'goal'], ['cosmos_23', 77, 'assist']];
+  const casi = [
+    [{ finita: true, eventi: [] }, 1, true],                              // archivio vecchio: 0 gol, risultato 0-1
+    [{ finita: true, eventi: gol }, 1, false],                            // riletto col gol: basta
+    [{ finita: true, eventi: [], attesi: 1 }, 1, false],                  // riletto ma la FSGC non l'ha ancora scritto: non a ogni giro
+    [{ finita: true, eventi: [], attesi: 1 }, 2, true],                   // il risultato cambia ancora: si riprova
+    [{ finita: true, eventi: [['x_1', 9, 'own_goal']], attesi: 1 }, 1, false], // l'autogol conta come gol
+    [{ finita: true, eventi: [] }, null, false],                          // senza risultato (futsal): come prima
+  ];
+  const esiti = py(`print(json.dumps([m.da_riscaricare(f, ${JSON.stringify(k)}, ${dopo}, a) for f, a in ${JSON.stringify(casi.map(([f, a]) => [f, a]))
+    .replace(/null/g, 'None').replace(/false/g, 'False').replace(/true/g, 'True')}]))`);
+  assert.deepEqual(esiti, casi.map((c) => c[2]));
+});

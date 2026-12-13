@@ -21,10 +21,16 @@
  * stesso indirizzo, quindi ci si arriva restando dentro l'app. E un link a fantatitano.site/gioco
  * toccato fuori (Instagram, messaggi) deve aprire l'app, come ogni altro indirizzo del sito:
  * per questo /gioco NON va escluso dai link universali, al contrario di /link.
+ *
+ * NESSUN PULSANTE, PER ORA. Alex, 13/12: «non deve esserci ancora nessun pulsante in fantatitano che
+ * porti a questo gioco, in quanto ancora non l'abbiamo annunciato e dobbiamo finirlo». Il gioco
+ * (oggi Tre Torri, a /gioco/nuova/) si raggiunge solo scrivendo l'indirizzo: l'ultima prova qui
+ * sotto fallisce se una pagina dell'app ci porta. Quando Alex lo annuncia, si toglie con lui.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 
 const conf = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const DEPLOY = 'https://fantatitano-gioco.vercel.app';
@@ -67,4 +73,14 @@ test('partita 3D: sull\'iPhone si apre dentro l\'app, non nel browser', () => {
   // l'app carica il sito vero: il gioco sotto lo stesso indirizzo resta nella stessa finestra
   const cap = JSON.parse(readFileSync('capacitor.config.json', 'utf8'));
   assert.equal(new URL(cap.server.url).host, 'fantatitano.site');
+});
+
+test('partita 3D: nessun pulsante o link dell\'app porta al gioco, finché Alex non lo annuncia', () => {
+  // tutti i file dell'app che finiscono nel browser: la pagina e src/ (il minigioco #/gioco sta dopo il cancelletto)
+  const file = ['index.html'];
+  const giu = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) giu(p); else if (/\.(js|html)$/.test(f)) file.push(p); } };
+  giu('src');
+  const verso = /["'`(]\/gioco(\/|["'`?])|fantatitano\.site\/gioco|fantatitano-gioco\.vercel\.app/;
+  const trovati = file.filter((f) => verso.test(readFileSync(f, 'utf8')));
+  assert.deepEqual(trovati, [], `portano al gioco: ${trovati.join(', ')}`);
 });

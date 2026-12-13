@@ -61,6 +61,16 @@ select pg_temp.esige('Cip diventa vice di Bea',
   (select vice_user_id from public.league_members where league_id = :'lega' and user_id='user_bea') = 'user_cip');
 select pg_temp.esige('il vice risulta membro', public.is_league_member(:'lega'));
 select pg_temp.esige('ma il vice non e amministratore', not public.is_league_admin(:'lega'));
+select pg_temp.esige('il codice usato non vale più', not exists (select 1 from public.codici_vice c join public.league_members m on m.id = c.member_id where m.league_id = :'lega' and m.user_id = 'user_bea'));
+-- 061: il codice lo legge solo il titolare della squadra, non gli altri della lega
+select pg_temp.entra('user_bea');
+select public.rigenera_codice_vice((select id from public.league_members where league_id = :'lega' and user_id='user_bea')) as codice2 \gset
+set role authenticated;
+select pg_temp.esige('Bea legge il suo codice', (select count(*) from public.codici_vice) = 1);
+select pg_temp.entra('user_alex');
+select pg_temp.esige('Alex, nella stessa lega, non legge il codice di Bea', (select count(*) from public.codici_vice) = 0);
+select pg_temp.esige('e nemmeno dalla colonna vecchia', (select count(*) from public.league_members where vice_code is not null) = 0);
+reset role;
 
 select pg_temp.entra('user_alex');
 select pg_temp.esige('chi crea la lega ne e amministratore', public.is_league_admin(:'lega'));
@@ -2015,11 +2025,11 @@ on conflict (matchday) do update set lock_at = excluded.lock_at;
 select pg_temp.esige('lock venerdi'' sera: si chiude dal martedi'' dopo alle 20:00',
   public.chiusura_giornata(28) = '2026-10-13 20:00+02'::timestamptz);
 update public.matchday_locks set lock_at = '2026-10-13 18:30+02' where matchday = 28;
-select pg_temp.esige('turno infrasettimanale di martedi'' pomeriggio: la sera stessa',
-  public.chiusura_giornata(28) = '2026-10-13 20:00+02'::timestamptz);
+select pg_temp.esige('063: turno infrasettimanale di martedi'' pomeriggio: giovedi'' alle 20:00',
+  public.chiusura_giornata(28) = '2026-10-15 20:00+02'::timestamptz);
 update public.matchday_locks set lock_at = '2026-10-13 20:45+02' where matchday = 28;
-select pg_temp.esige('martedi'' sera tardi: il martedi'' dopo',
-  public.chiusura_giornata(28) = '2026-10-20 20:00+02'::timestamptz);
+select pg_temp.esige('063: martedi'' sera tardi: giovedi'' alle 20:00, non il martedi'' dopo',
+  public.chiusura_giornata(28) = '2026-10-15 20:00+02'::timestamptz);
 update public.matchday_locks set lock_at = now() - interval '1 hour' where matchday = 28;
 -- il martedi' fra le 20 e le 21 "un'ora fa" cade prima delle 20 e la chiusura
 -- e' gia' passata: la prova falliva per l'ora in cui girava. Allora la
@@ -2461,6 +2471,95 @@ select pg_temp.esige('una riga ritoccata rompe la catena e si sa quale',
   (select not integro and prima_rotta is not null from public.verifica_registro()));
 reset role;
 select set_config('request.jwt.claims', '', false);
+-- 084: il personaggio nel profilo. Chi manda il modulo con l'accesso e'
+-- collegato da solo; chi l'ha mandato senza lo collega col codice; solo il
+-- proprio account lo ritira, e il registro sa chi.
+set role anon;
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione)
+  values ('Senza Accesso', 'Virtus', 'aderisco', 'Personaggio · maglia 9', true, 'FT-PG01', 'p1 · 01/12/2026');
+reset role;
+select pg_temp.entra('user_pub2');
+set role authenticated;
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione)
+  values ('Con Accesso', 'Virtus', 'aderisco', 'Personaggio · maglia 10', true, 'FT-PG02', 'p1 · 01/12/2026');
+insert into public.adesioni_giocatori (nome, squadra, scelta, nota, maggiorenne, codice, versione, utente)
+  values ('Si Intesta', 'Virtus', 'aderisco', 'Personaggio · maglia 11', true, 'FT-PG03', 'p1 · 01/12/2026', 'user_pub3');
+select pg_temp.esige('chi manda il modulo con l''accesso e'' collegato da solo, e l''account lo scrive il database',
+  (select string_agg(codice, ',' order by codice) from public.miei_personaggi()) = 'FT-PG02,FT-PG03');
+reset role;
+select pg_temp.esige('senza accesso la richiesta non e'' di nessuno',
+  (select utente is null from public.adesioni_giocatori where codice = 'FT-PG01'));
+select pg_temp.entra('user_pub3');
+set role authenticated;
+select pg_temp.esige('la richiesta di un altro account non si prende col codice',
+  (select not (r ->> 'ok')::boolean and r ->> 'motivo' like '%altro account%' from public.collega_personaggio('FT-PG02') r));
+select pg_temp.esige('col codice (anche scritto senza FT- e minuscolo) la richiesta diventa mia',
+  (select (r ->> 'ok')::boolean from public.collega_personaggio(' pg01 ') r));
+select pg_temp.esige('e il profilo la vede', (select string_agg(codice, ',') from public.miei_personaggi()) = 'FT-PG01');
+select pg_temp.esige('ricollegarla e'' innocuo', (select (r ->> 'ok')::boolean from public.collega_personaggio('FT-PG01') r));
+reset role;
+select id as pg01 from public.adesioni_giocatori where codice = 'FT-PG01' \gset
+select pg_temp.entra('user_pub2');
+set role authenticated;
+do $$ begin
+  perform public.ritira_personaggio((select id from public.adesioni_giocatori where false) );
+  raise exception 'FALLITA: senza una richiesta non si ritira niente';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza una richiesta non si ritira niente (%)', sqlerrm;
+end $$;
+select set_config('prova.pg01', :'pg01', false);
+do $$ begin
+  perform public.ritira_personaggio(current_setting('prova.pg01')::bigint);
+  raise exception 'FALLITA: il personaggio di un altro non doveva potersi ritirare';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  il personaggio di un altro non si ritira (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub3');
+select pg_temp.esige('il mio lo ritiro dal profilo', public.ritira_personaggio(:pg01) is not null);
+select pg_temp.esige('e il profilo lo vede ritirato', (select ritirato_at is not null from public.miei_personaggi() where id = :pg01));
+do $$ begin
+  perform public.ritira_personaggio(current_setting('prova.pg01')::bigint);
+  raise exception 'FALLITA: un ritiro non doveva potersi rifare';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  il ritiro ha una data sola (%)', sqlerrm;
+end $$;
+-- chi prova a indovinare i codici si ferma a dieci
+select public.collega_personaggio('FT-ZZ0' || n) from generate_series(0, 8) n;
+do $$ begin
+  perform public.collega_personaggio('FT-ZZZZ');
+  raise exception 'FALLITA: dopo dieci codici sbagliati doveva fermarsi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  dieci codici sbagliati al giorno e basta (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('il registro sa che l''ha ritirato quell''account',
+  (select string_agg(r.evento || ':' || coalesce(r.chi, '-'), ',' order by r.id) from public.consensi_registro r
+     where r.adesione_id = :pg01) = 'inviata:-,ritirata:user_pub3');
+select pg_temp.entra('user_pub1');
+set role authenticated;
+do $$ begin
+  update public.adesioni_giocatori set utente = 'user_pub1' where codice = 'FT-PG02';
+  raise exception 'FALLITA: una richiesta collegata non doveva cambiare account';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  una richiesta collegata non cambia account, nemmeno da chi amministra (%)', sqlerrm;
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.miei_personaggi();
+  raise exception 'FALLITA: senza account non si leggono richieste';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account niente richieste (%)', sqlerrm;
+end $$;
+reset role;
+delete from public.personaggio_tentativi;
 select set_config('request.headers', '', false);
 alter table public.consensi_registro disable trigger registro_intoccabile;
 delete from public.consensi_registro;
@@ -2586,6 +2685,13 @@ select public.salva_partita_gioco((now() at time zone 'Europe/Rome')::date - 1, 
 select public.salva_partita_gioco((now() at time zone 'Europe/Rome')::date, 3, true);
 select public.salva_partita_gioco((now() at time zone 'Europe/Rome')::date, 2, false);   -- indietro no
 select public.salva_partita_gioco((now() at time zone 'Europe/Rome')::date - 5, 1, true); -- troppo vecchio
+select pg_temp.entra('user_cip');
+select public.salva_partita_gioco((now() at time zone 'Europe/Rome')::date, 0, true);     -- 062: vinto in 0 tentativi è impossibile
+reset role;
+select pg_temp.esige('una vittoria con 0 tentativi non si salva (varrebbe 7 punti)',
+  not exists (select 1 from public.gioco_partite where user_id = 'user_cip' and vinto));
+select pg_temp.entra('user_bea');
+set role authenticated;
 do $$ begin
   perform * from public.gioco_partite;
   raise exception 'FALLITA: gioco_partite non doveva leggersi';
@@ -2688,6 +2794,114 @@ select pg_temp.esige('cancellato il profilo, i suoi giorni non ci sono piu''',
   not exists (select 1 from public.accessi where user_id = 'user_via'));
 select set_config('request.jwt.claims', '', false);
 
+-- Cosa fanno le persone (076): le sezioni si contano in totale, senza chi;
+-- i numeri li legge solo il proprietario, non gli altri admin.
+reset role;
+delete from public.uso_sezioni;
+select pg_temp.entra('user_bea');
+set role authenticated;
+select public.segna_sezioni(array['home', 'classifica', 'classifica', 'futsal/formazione', 'NON VA BENE', '../x']);
+select pg_temp.entra('user_cip');
+select public.segna_sezioni(array['home']);
+do $$ begin
+  perform * from public.uso_sezioni;
+  raise exception 'FALLITA: uso_sezioni non doveva leggersi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  uso_sezioni non si legge da fuori (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('home 2, classifica 1 (doppione nella stessa chiamata), futsal 1, nomi storti fuori',
+  (select string_agg(sezione || '=' || volte, ',' order by sezione) from public.uso_sezioni)
+    = 'classifica=1,futsal/formazione=1,home=2');
+select pg_temp.esige('nella tabella delle sezioni non c''e'' nessuna colonna con la persona',
+  not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'uso_sezioni' and column_name like '%user%'));
+update public.profiles set is_admin = true where id = 'user_alex';
+select pg_temp.entra('user_alex');
+set role authenticated;
+do $$ begin
+  perform public.admin_attivita(14);
+  raise exception 'FALLITA: un admin che non e'' il proprietario legge le attivita''';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  le attivita'' le legge solo il proprietario (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub1');
+select pg_temp.esige('il proprietario vede 14 giorni, le sezioni in ordine e 24 ore',
+  (select jsonb_array_length(r -> 'giorni') = 14 and r -> 'sezioni' -> 0 ->> 'sezione' = 'home'
+            and (r -> 'sezioni' -> 0 ->> 'sette')::int = 2 and jsonb_array_length(r -> 'ore') = 24
+            and (r -> 'percorso' ->> 'iscritti')::int > 0 and r -> 'futsal' ? 'giornate'
+     from public.admin_attivita(14) r));
+reset role;
+update public.profiles set is_admin = false where id = 'user_alex';
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.segna_sezioni(array['home']);
+  raise exception 'FALLITA: senza account non si segna nessuna sezione';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account segna_sezioni non si chiama (%)', sqlerrm;
+end $$;
+reset role;
+
+-- Da dove arrivano (077): app dell'App Store, app Android o sito. Ogni posto
+-- si segna la prima volta; parole storte fuori; i totali solo al proprietario.
+reset role;
+delete from public.provenienza;
+insert into public.profiles (id, display_name) values ('user_prov', 'Prov') on conflict (id) do nothing;
+select pg_temp.entra('user_prov');
+set role authenticated;
+select public.segna_provenienza('sito');
+select public.segna_provenienza('app-ios');
+select public.segna_provenienza('app-ios');
+select public.segna_provenienza('NON VA');
+do $$ begin
+  perform * from public.provenienza;
+  raise exception 'FALLITA: provenienza non doveva leggersi';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  provenienza non si legge da fuori (%)', sqlerrm;
+end $$;
+reset role;
+select pg_temp.esige('la prima volta dal sito, poi anche dall''app iPhone; niente Android',
+  (select prima = 'sito' and sito_at is not null and app_ios_at is not null and app_android_at is null and sito_home_at is null
+     from public.provenienza where user_id = 'user_prov'));
+select pg_temp.esige('le parole dell''iscrizione: quella detta, Apple = app iPhone, se no non si sa',
+  public.origine_iscrizione('{"iscritto_da":"app-android"}', '{}') = 'app-android'
+  and public.origine_iscrizione('{}', '{"provider":"apple"}') = 'app-ios'
+  and public.origine_iscrizione('{"iscritto_da":"<b>"}', '{"provider":"email"}') = '?');
+update public.profiles set is_admin = true where id = 'user_alex';
+select pg_temp.entra('user_alex');
+set role authenticated;
+do $$ begin
+  perform public.admin_provenienza();
+  raise exception 'FALLITA: un admin che non e'' il proprietario legge la provenienza';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  la provenienza la legge solo il proprietario (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_pub1');
+select pg_temp.esige('il proprietario vede chi usa l''app iPhone e il sito',
+  (select (r -> 'usano' ->> 'app-ios')::int = 1 and (r -> 'usano' ->> 'sito')::int = 1 and (r ->> 'visti')::int = 1
+            and (r ->> 'solo_sito')::int = 0 and r ? 'iscritti_da'
+     from public.admin_provenienza() r));
+reset role;
+update public.profiles set is_admin = false where id = 'user_alex';
+delete from public.profiles where id = 'user_prov';
+select pg_temp.esige('cancellato il profilo, se ne va anche la sua provenienza',
+  not exists (select 1 from public.provenienza where user_id = 'user_prov'));
+select set_config('request.jwt.claims', '', false);
+set role anon;
+do $$ begin
+  perform public.segna_provenienza('sito');
+  raise exception 'FALLITA: senza account non si segna la provenienza';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  senza account segna_provenienza non si chiama (%)', sqlerrm;
+end $$;
+reset role;
+
 -- Le notifiche del gol e della giornata finita (052): a chi ha il giocatore
 -- fra i titolari, una volta sola per telefono, il capitano detto, e solo
 -- dal service role.
@@ -2747,5 +2961,144 @@ exception when others then
 end $$;
 reset role;
 select set_config('request.jwt.claims', '', false);
+
+\echo '--- nomi senza caratteri da pagina web (059) ---'
+do $$ begin
+  update public.league_members set team_name = '<img src=x onerror=alert(1)>' where id = (select id from public.league_members limit 1);
+  raise exception 'FALLITA: un nome squadra con < > è passato';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  nome squadra con < > respinto (%)', sqlerrm;
+end $$;
+do $$ begin
+  update public.leagues set name = 'Lega "x"' where id = (select id from public.leagues limit 1);
+  raise exception 'FALLITA: un nome di lega con " è passato';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  nome lega con " respinto';
+end $$;
+do $$ begin
+  update public.profiles set display_name = 'Alex `x`' where id = 'user_alex';
+  raise exception 'FALLITA: un nome con ` è passato';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  nome persona con ` respinto';
+end $$;
+update public.league_members set team_name = 'Squadra d''Alex & C.' where id = (select id from public.league_members limit 1);
+select pg_temp.esige('apostrofo ed & restano permessi nei nomi', true);
+-- il controllo gira anche per chi scrive dall'app (ruolo authenticated), non solo per il superutente
+select pg_temp.entra('user_alex');
+set role authenticated;
+update public.profiles set display_name = 'Alex Nuovo' where id = 'user_alex';
+do $$ begin
+  update public.profiles set display_name = 'Alex <b>' where id = 'user_alex';
+  raise exception 'FALLITA: dall''app un nome con < è passato';
+exception when others then
+  if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  anche dall''app il nome con < viene respinto (%)', sqlerrm;
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+select pg_temp.esige('dall''app un nome normale si salva', (select display_name from public.profiles where id = 'user_alex') = 'Alex Nuovo');
+
+\echo '--- una lega privata non si fa pubblica dall''app (060) ---'
+select pg_temp.entra('user_alex');
+select public.create_league('Lega privata 060','P60','Squadra 060','#1B84C6','S6') as lega60 \gset
+set role authenticated;
+update public.leagues set pubblica = true, classifica = 'punti', max_membri = 1000,
+  premi = '[{"posto":1,"premio":"Mille euro"}]'::jsonb, created_by = null, name = 'Lega di prova rinominata'
+ where id = :'lega60';
+reset role;
+select set_config('request.jwt.claims', '', false);
+select pg_temp.esige('l''admin di una lega privata non la rende pubblica né cambia premi, posti e creatore',
+  (select not pubblica and classifica = 'scontri' and max_membri <> 1000 and premi is distinct from '[{"posto":1,"premio":"Mille euro"}]'::jsonb and created_by is not null
+     from public.leagues where name = 'Lega di prova rinominata'));
+select pg_temp.esige('ma il nome della lega lo cambia', exists (select 1 from public.leagues where name = 'Lega di prova rinominata'));
+
+\echo '--- bacheca della lega (064) ---'
+select pg_temp.entra('user_alex');
+set role authenticated;
+insert into public.lega_messaggi (league_id, member_id, testo)
+  values (:'lega60', public.my_member_id(:'lega60'), '  Ciao a tutti  ');
+select pg_temp.esige('chi è nella lega scrive e legge, il testo arriva ripulito',
+  (select testo from public.lega_messaggi where league_id = :'lega60') = 'Ciao a tutti');
+do $$ begin
+  insert into public.lega_messaggi (league_id, member_id, testo)
+    values ((select id from public.leagues where name = 'Lega di prova rinominata'), public.my_member_id((select id from public.leagues where name = 'Lega di prova rinominata')), 'subito un altro');
+  raise exception 'FALLITA: due messaggi di fila';
+exception when others then if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  un messaggio ogni 10 secondi (%)', sqlerrm;
+end $$;
+select pg_temp.entra('user_bea');
+select pg_temp.esige('chi non è nella lega non legge la bacheca', (select count(*) from public.lega_messaggi where league_id = :'lega60') = 0);
+do $$ begin
+  insert into public.lega_messaggi (league_id, member_id, testo)
+    values ((select id from public.leagues where name = 'Lega di prova rinominata' limit 1), (select id from public.league_members limit 1), 'intruso');
+  raise exception 'FALLITA: un estraneo ha scritto in bacheca';
+exception when others then if sqlerrm like 'FALLITA%' then raise; end if;
+  raise notice 'ok  un estraneo non scrive in bacheca';
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+
+-- ---------------------------------------------------------------- 090: chi elimina la lega
+-- Nella privata la elimina anche un admin che non l'ha creata; un
+-- fantallenatore no. La pubblica solo chi l'ha creata.
+select pg_temp.entra('user_alex');
+select public.create_league('Lega da chiudere','LDC','Alex FC','#1B84C6','AFC') as lega90 \gset
+select pg_temp.entra('user_bea');
+select public.join_league((select invite_code from public.leagues where id = :'lega90'), 'Borgo FC', '#27ae60', 'BFC');
+select pg_temp.entra('user_cip');
+select public.join_league((select invite_code from public.leagues where id = :'lega90'), 'Cip FC', '#e67e22', 'CFC');
+update public.league_members set role = 'admin' where league_id = :'lega90' and user_id = 'user_bea';
+set role authenticated;
+select pg_temp.entra('user_cip');
+delete from public.leagues where id = :'lega90';
+select pg_temp.esige('un fantallenatore non elimina la lega', exists (select 1 from public.leagues where id = :'lega90'));
+select pg_temp.entra('user_bea');
+delete from public.leagues where id = :'lega90';
+select pg_temp.esige('un admin che non l''ha creata elimina la lega privata', not exists (select 1 from public.leagues where id = :'lega90'));
+reset role;
+select pg_temp.esige('e le squadre se ne vanno con lei', (select count(*) from public.league_members where league_id = :'lega90') = 0);
+insert into public.leagues (name, short_name, created_by, pubblica, classifica) values ('Pubblica 90', 'P90', 'user_alex', true, 'punti') returning id as pub90 \gset
+insert into public.league_members (league_id, user_id, role, team_name) values (:'pub90', 'user_bea', 'admin', 'Borgo FC');
+set role authenticated;
+select pg_temp.entra('user_bea');
+delete from public.leagues where id = :'pub90';
+select pg_temp.esige('nella pubblica un admin che non l''ha creata non la elimina', exists (select 1 from public.leagues where id = :'pub90'));
+reset role;
+select set_config('request.jwt.claims', '', false);
+
+-- ---------------------------------------------------------------- 101: sponsor partner
+-- Il principale conta fascia e cornice, il partner la sua fila; la pagina
+-- sponsor conta tutti e due. I posti nuovi devono entrare nella tabella.
+insert into public.sponsor (nome, dal, cornice, livello) values
+  ('Principale 101', current_date, true, 'principale'),
+  ('Partner 101', current_date, false, 'partner');
+select id from public.sponsor where nome = 'Principale 101' \gset pr101_
+select id from public.sponsor where nome = 'Partner 101' \gset pa101_
+set role anon;
+select public.conta_sponsor(:'pa101_id', 'vista', 'fila');
+select public.conta_sponsor(:'pa101_id', 'tocco', 'fila_futsal');
+select public.conta_sponsor(:'pa101_id', 'vista', 'pagina');
+select public.conta_sponsor(:'pa101_id', 'vista', 'home');
+select public.conta_sponsor(:'pr101_id', 'vista', 'home');
+select public.conta_sponsor(:'pr101_id', 'vista', 'pagina');
+select public.conta_sponsor(:'pr101_id', 'vista', 'fila');
+reset role;
+select pg_temp.esige('il partner conta fila, fila del futsal e pagina',
+  (select count(*) from public.sponsor_conteggi where sponsor_id = :'pa101_id'
+     and posto in ('fila', 'fila_futsal', 'pagina')) = 3);
+select pg_temp.esige('il partner non conta la fascia grande',
+  not exists (select 1 from public.sponsor_conteggi where sponsor_id = :'pa101_id' and posto = 'home'));
+select pg_temp.esige('il principale conta fascia e pagina, non la fila',
+  (select string_agg(posto, ',' order by posto) from public.sponsor_conteggi
+    where sponsor_id = :'pr101_id') = 'home,pagina');
+do $$ begin
+  insert into public.sponsor (nome, dal, livello) values ('Livello finto', current_date, 'oro');
+  raise exception 'FALLITA: un livello sconosciuto doveva essere rifiutato';
+exception when check_violation then null;
+end $$;
+delete from public.sponsor where nome in ('Principale 101', 'Partner 101');
 
 select 'tutte le prove sulle funzioni sono passate' as esito;

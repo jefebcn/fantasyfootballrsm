@@ -9,6 +9,9 @@ export const SQUADRA = {
   'Rosa <small>{n}</small>': 'Plantel <small>{n}</small>',
   'Rosa · 25 giocatori': 'Plantel · 25 jugadores',
   SQUALIFICATO: 'SUSPENDIDO',
+  INFORTUNATO: 'LESIONADO',
+  INDISPONIBILE: 'NO DISPONIBLE',
+  INF: 'LES',
   '{club} · quot. {q} · pagato {p}': '{club} · cot. {q} · pagado {p}',
   'RIMOSSO · rimborso 50%': 'ELIMINADO · reembolso del 50%',
   crediti: 'créditos',
@@ -34,6 +37,7 @@ export const SQUADRA = {
   partite: 'partidos',
   'in {n}': 'en {n}',
   riposa: 'descansa',
+  'Non ha ancora schierato la formazione': 'Aún no ha presentado la alineación',
   'Sotto, la partita della giornata: <b>vs</b> in casa, <b>@</b> fuori.': 'Debajo, el partido de la jornada: <b>vs</b> en casa, <b>@</b> fuera.',
   'In casa contro {club}': 'En casa contra {club}',
   'In trasferta contro {club}': 'Fuera contra {club}',
@@ -241,9 +245,12 @@ export const SQUADRA = {
   Presenze: 'Partidos',
   'Confronta con un altro {ruolo}': 'Comparar con otro {ruolo}',
   'Storico giornate': 'Historial de fechas',
+  'tocca una giornata: da dove viene il voto': 'toca una fecha: de dónde sale el voto',
   'Nessuna giornata giocata.': 'Ninguna fecha jugada.',
   // errori della formazione che nascono in src/state.js (saveLineup)
   'La {g}ª giornata è ancora in corso: la formazione della {n}ª si apre quando finisce': 'La fecha {g} todavía está en juego: la alineación de la fecha {n} se abre cuando termine',
   'Nella lega pubblica la formazione si consegna con la rosa completa: hai {ha} giocatori su {serve}. Completala dal Negozio.': 'En la liga pública la alineación se entrega con el plantel completo: tienes {ha} jugadores de {serve}. Complétalo en la Tienda.',
   '{nome} non è più nella tua rosa: sostituiscilo e conferma di nuovo': '{nome} ya no está en tu plantel: reemplázalo y confirma de nuevo',
+  // la cornice dello sponsor intorno al campo (081)
+  Scopri: 'Descubre',
 };

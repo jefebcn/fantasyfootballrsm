@@ -1,0 +1,8 @@
+[
+  ["t: 'Non ancora giocata'", "t: 'Aún no se ha jugado'"],
+  ["t: 'Gara rinviata', d: 'Si recupera entro martedì alle 18:00 (art. 10).'", "t: 'Partido aplazado', d: 'Se jugará antes del martes a las 18:00 (art. 10).'"],
+  ["t: \"Sospesa prima del 45'\", d: 'Gli eventi della gara sono annullati (art. 10).'", "t: \"Suspendido antes del 45'\", d: 'Los eventos del partido quedan anulados (art. 10).'"],
+  ["t: \"Sospesa dopo il 45'\", d: 'Gli eventi restano validi, il risultato no (art. 10).'", "t: \"Suspendido después del 45'\", d: 'Los eventos se mantienen, el resultado no (art. 10).'"],
+  ["t: 'Decisa a tavolino', d: 'Il campo non fa testo: la gara è assegnata a tavolino (art. 10).'", "t: 'Adjudicado', d: 'El resultado sobre el terreno de juego no cuenta: el partido lo adjudica la liga (art. 10).'"],
+  ["t: 'Voti non disponibili'", "t: 'Notas no disponibles'"]
+]

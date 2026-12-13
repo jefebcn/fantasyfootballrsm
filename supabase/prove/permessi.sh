@@ -83,6 +83,16 @@ APERTE="$APERTE giocatori_aderenti"
 # si conta anche senza account (la pagina #/giocatori si apre dalla storia).
 # Come conta_sponsor: pochi tipi, nessun ritorno, un tetto al giorno.
 APERTE="$APERTE conta_banner"
+# E segnala_assenza (091): il calciatore si segna infortunato da #/fuori anche
+# senza account (il link arriva dalle storie). Scrive solo righe sue, e solo
+# col codice FT-XXXX di un personaggio VERIFICATO; i codici sbagliati hanno
+# un tetto (30 all'ora per gli anonimi) e la tabella l'anonimo non la scrive.
+APERTE="$APERTE segnala_assenza"
+# E segna_arrivo (095): chi arriva dal link di un sito amico (Titan Pulse) si
+# conta anche prima di iscriversi, che e' proprio il numero che serve. Come
+# conta_sponsor: fonti in lista chiusa, pagina corta, un tetto al giorno,
+# nessun ritorno, e la tabella l'anonimo non la scrive.
+APERTE="$APERTE segna_arrivo"
 # Su una riga sola, con uno spazio davanti e dietro: il confronto piu' sotto
 # cerca " nome " e i ritorni a capo dell'elenco lo facevano fallire per gli
 # ultimi di ogni riga. Preso dal guardiano stesso alla prima corsa, che e' il
@@ -106,6 +116,20 @@ done <<< "$LISTA"
 [ "$SFUGGITE" = 0 ] && ok "nessuna, a parte quelle aperte di proposito"
 
 echo "== le funzioni che l'anonimo puo' chiamare non aprono altro =="
+# La diretta del campionato (083): la legge chiunque, la scrive solo il turno
+# dei gol con la chiave di servizio. Un iscritto che potesse scriverci
+# cambierebbe i fantapunti provvisori di tutti.
+for ruolo in anon authenticated; do
+  [ "$(V "select has_table_privilege('$ruolo','public.partite_live','select')")" = t ] \
+    && ok "$ruolo legge partite_live" || ko "$ruolo non legge partite_live: la diretta non si vede"
+  for pr in insert update delete truncate; do
+    if [ "$(V "select has_table_privilege('$ruolo','public.partite_live','$pr')")" = f ]; then
+      ok "$ruolo non ha $pr su partite_live"
+    else
+      ko "$ruolo ha $pr su partite_live"
+    fi
+  done
+done
 # Aperta si', ma limitata: se un giorno restituisse righe invece di void
 # diventerebbe un modo per leggere il database senza account, e se l'anonimo
 # avesse i permessi sulla tabella il contatore si potrebbe riempire a mano.
@@ -135,6 +159,14 @@ for pr in select insert update delete; do
   fi
 done
 
+for pr in insert update delete; do
+  if [ "$(V "select has_table_privilege('anon','public.indisponibili','$pr')")" = f ]; then
+    ok "l'anonimo non ha $pr sugli indisponibili (passa solo da segnala_assenza)"
+  else
+    ko "l'anonimo ha $pr su indisponibili: chiunque segnerebbe fuori chiunque"
+  fi
+done
+
 if [ "$(V "select pg_get_function_result('public.segnala_errore(text,text,text,text,text)'::regprocedure)")" = void ]; then
   ok "segnala_errore non restituisce niente"
 else
@@ -145,6 +177,19 @@ for pr in select insert update delete; do
     ok "l'anonimo non ha $pr sugli errori"
   else
     ko "l'anonimo ha $pr su errori_app"
+  fi
+done
+
+if [ "$(V "select pg_get_function_result('public.segna_arrivo(text,text)'::regprocedure)")" = void ]; then
+  ok "segna_arrivo non restituisce niente"
+else
+  ko "segna_arrivo ora restituisce qualcosa: da anonimo diventa una finestra sul database"
+fi
+for pr in select insert update delete; do
+  if [ "$(V "select has_table_privilege('anon','public.arrivi','$pr')")" = f ]; then
+    ok "l'anonimo non ha $pr sugli arrivi"
+  else
+    ko "l'anonimo ha $pr su arrivi: i numeri si scrivono a mano"
   fi
 done
 

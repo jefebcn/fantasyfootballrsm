@@ -1,5 +1,6 @@
 /** Spagnolo: le parti comuni — barra in basso, menu, ruoli, parole di tutti i giorni. */
 export const BASE = {
+  Chiudi: 'Cerrar',
   // ruoli (src/ui.js, ROLE_NAME)
   Portieri: 'Arqueros',
   Difensori: 'Defensores',
@@ -42,6 +43,8 @@ export const BASE = {
   'Chi è?': '¿Quién es?',
   Profilo: 'Perfil',
   'Impostazioni avanzate': 'Ajustes avanzados',
+  'Sponsor e collaborazioni': 'Patrocinadores y colaboraciones',
+  'Per proporre uno sponsor, una collaborazione o chiedere informazioni': 'Para proponer un patrocinador, una colaboración o pedir información',
   Privacy: 'Privacidad',
   Termini: 'Términos',
   'Cancellare l\'account': 'Eliminar la cuenta',
@@ -90,9 +93,11 @@ export const BASE = {
   Partecipanti: 'Participantes',
   'Regole del gioco': 'Reglas del juego',
   Classifiche: 'Clasificaciones',
+  'Coppa Fantatitano': 'Copa Fantatitano',
+  'sulle partite di coppa': 'sobre los partidos de copa',
   'In campo': 'En la cancha',
   'Formazioni di tutti': 'Alineaciones de todos',
-  'dal lock di ogni giornata': 'desde el cierre de cada fecha',
+  'dalla chiusura di ogni giornata': 'desde el cierre de cada fecha',
   'La tua rosa': 'Tu plantel',
   'Mercato libero': 'Mercado de libres',
   'rilancio 24h': 'pujas de 24 h',
@@ -110,6 +115,7 @@ export const BASE = {
   '{n} aperte': '{n} abiertos',
   'la chiude per sempre': 'la cierra para siempre',
   'Versione {v}': 'Versión {v}',
+  'marchio depositato': 'marca depositada',
 
   // installare l'app (src/app.js, vociInstalla e installa)
   App: 'App',
@@ -133,9 +139,13 @@ export const BASE = {
   'Il quadrato con la freccia in su, nella barra di Safari.': 'El cuadrado con la flecha hacia arriba, en la barra de Safari.',
 
   // avvisi comuni (src/app.js)
-  'Nuova versione pronta': 'Nueva versión lista',
-  'Tocca per usarla adesso; se no entra alla prossima apertura.': 'Toca para usarla ahora; si no, se activa la próxima vez que abras la app.',
   'Non fai parte di questa lega.': 'No formas parte de esta liga.',
+  'Torna alla Home': 'Volver al inicio',
+  '{chi}? Se era nella formazione consegnata, dovrai confermarla di nuovo.': '¿{chi}? Si estaba en la alineación entregada, tendrás que confirmarla de nuevo.',
+  'questo giocatore': 'este jugador',
+  'Non hai scelto il capitano: nessun raddoppio in questa giornata. Confermi lo stesso?': 'No has elegido capitán: no habrá doble puntuación en esta jornada. ¿Confirmas igualmente?',
+  'Formazione NON consegnata: {motivo} Riprova.': 'Alineación NO entregada: {motivo} Inténtalo de nuevo.',
+  'Invio la formazione…': 'Envío la alineación…',
   'Errore di rete': 'Error de red',
   'Quel link l\'avevi già usato': 'Ya habías usado ese enlace',
   'Vale una volta sola, e la prima volta ha funzionato: <b>sei già dentro</b>. Se stavi recuperando la password, sceglila adesso.': 'Sirve una sola vez, y la primera vez funcionó: <b>ya entraste</b>. Si estabas recuperando la contraseña, elígela ahora.',
@@ -151,8 +161,8 @@ export const BASE = {
   '{n} partite': '{n} partidos',
   'giornata {n}': 'fecha {n}',
   'giornate {n}': 'fechas {n}',
-  'Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati': 'Actas FSGC completas: {partite} para actualizar en Ajustes avanzados → Juez de Datos',
-  'Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi': 'Actas FSGC: {partite} en la liga ({giornate}) · {eventi} eventos',
+  'Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati': 'Actas oficiales completas: {partite} para actualizar en Ajustes avanzados → Juez de Datos',
+  'Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi': 'Actas oficiales: {partite} en la liga ({giornate}) · {eventi} eventos',
 
   // la richiesta delle notifiche (src/views/chiedi-avvisi.js)
   'Vuoi le notifiche di Fantatitano?': '¿Quieres las notificaciones de Fantatitano?',

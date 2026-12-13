@@ -119,6 +119,51 @@ const giorno = (scarto) => { const d = new Date(); d.setDate(d.getDate() + scart
   et(/100,0%/.test(rendiconto), 'con la percentuale di tocco');
   await p.screenshot({ path: `${process.env.USCITA || '/tmp'}/sponsor-rendiconto.png` }).catch(() => {});
 
+  // LA CORNICE INTORNO AL CAMPO (081). Accesa dalla console, lo sponsor
+  // incornicia il campo della formazione e si conta a parte: chi paga vuole
+  // sapere quale spazio rende, non solo il totale.
+  await p.evaluate(() => { location.hash = '#/admin/console'; }); await w(900);
+  await p.evaluate(() => { const t = [...document.querySelectorAll('[data-atab]')].find((x) => x.dataset.atab === 'sponsor'); if (t) t.click(); }); await w(500);
+  await p.evaluate(() => document.querySelector('[data-sp-mod]')?.click()); await w(500);
+  await p.check('#sp-cornice'); await p.fill('#sp-colore', '#111111');
+  await p.click('#sp-salva'); await w(1200);
+  await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(1400);
+  const cornice = await p.evaluate(() => {
+    const c = document.querySelector('.spon-cornice'); if (!c) return null;
+    const alto = c.querySelector('.sc-alto');
+    return { tag: c.querySelector('.sc-tag')?.innerText || '', campo: !!c.querySelector('.pitch'), alto: alto?.tagName || '',
+      rel: alto?.getAttribute('rel') || '', basso: c.querySelector('.sc-basso')?.innerText.replace(/\n/g, ' ') || '',
+      linkNelCampo: !!c.querySelector('.pitch a[data-spon-tocco]') };
+  });
+  et(!!cornice, 'con la cornice accesa, il campo della formazione è incorniciato');
+  if (cornice) {
+    et(cornice.campo, 'e il campo sta dentro la cornice');
+    et(!cornice.tag, 'senza targhetta: c\'è già nella fascia in Home (Alex, 1/12)');
+    et(cornice.alto === 'A' && /sponsored/.test(cornice.rel), `la fascia sopra porta allo sponsor (rel="${cornice.rel}")`);
+    et(/1972/.test(cornice.basso), `la riga sotto è la sua ("${cornice.basso}")`);
+    et(!cornice.linkNelCampo, 'dentro il campo nessun collegamento: i giocatori restano del gioco');
+    await p.screenshot({ path: `${process.env.USCITA || '/tmp'}/sponsor-cornice.png`, fullPage: true }).catch(() => {});
+  }
+  await p.click('.sc-basso'); await w(900);
+  await p.evaluate(() => { location.hash = '#/'; }); await w(600);
+  await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(900);
+  const perPosto = await conti();
+  const form = perPosto.find((r) => r.posto === 'formazione');
+  const home = perPosto.find((r) => (r.posto || 'home') === 'home');
+  et(form && form.viste === 1 && form.tocchi === 1, `la formazione ha i suoi conti: una vista e un tocco (${JSON.stringify(form)})`);
+  et(home && home.viste === 1 && home.tocchi === 1, `e la Home non si muove (${JSON.stringify(home)})`);
+  // la console legge i conteggi una volta per apertura: si riapre da capo
+  await p.evaluate(() => { location.hash = '#/admin/console'; }); await p.reload({ waitUntil: 'load' }); await w(2000);
+  await p.evaluate(() => { const t = [...document.querySelectorAll('[data-atab]')].find((x) => x.dataset.atab === 'sponsor'); if (t) t.click(); }); await w(900);
+  const righe = await p.evaluate(() => [...document.querySelectorAll('.sp-posto')].map((e) => e.innerText.replace(/\n/g, ' ')));
+  et(righe.some((r) => /^Home: 1 vista · 1 tocco/.test(r)) && righe.some((r) => /^Formazione: 1 vista · 1 tocco/.test(r)),
+    `la console li divide per posto (${JSON.stringify(righe)})`);
+  // Spenta la cornice, il campo torna com'era.
+  await p.evaluate(() => document.querySelector('[data-sp-mod]')?.click()); await w(500);
+  await p.uncheck('#sp-cornice'); await p.click('#sp-salva'); await w(1200);
+  await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(1000);
+  et(!(await p.$('.spon-cornice')) && !!(await p.$('.pitch')), 'spenta la cornice, il campo torna senza');
+
   // UN INDIRIZZO PERICOLOSO NON DIVENTA UN COLLEGAMENTO. Lo scrive chi
   // amministra, ma "lo scrive uno di cui mi fido" non è un controllo: un
   // javascript: in quel campo girerebbe nel telefono di chiunque apra l'app.

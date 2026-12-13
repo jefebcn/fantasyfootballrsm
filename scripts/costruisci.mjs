@@ -19,9 +19,12 @@
  */
 import { transform } from 'esbuild';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { datiWidget } from './widget-dati.mjs';
+import { leggiCivette, conCivette } from './civette.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'pubblico');
@@ -29,7 +32,7 @@ const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'pubbli
 // Quello che va online. Le cartelle si copiano intere tranne cio' che SALTA.
 export const ELENCO = [
   'index.html', 'privacy.html', 'termini.html', 'cancella-account.html', 'assistenza.html', 'link.html',
-  'manifest.webmanifest', 'sw.js',
+  'manifest.webmanifest', 'sw.js', 'robots.txt', 'sitemap.xml',
   '.well-known', 'src', 'styles', 'media', 'icons', 'vendor', 'design/tokens',
 ];
 // i sorgenti delle immagini (decine di MB) e le note di lavoro non servono all'app
@@ -43,6 +46,8 @@ async function* file(dir) {
   }
 }
 
+const CIVETTE = leggiCivette();
+
 const senzaCommentiHtml = (html) => html.replace(/<!--(?!\[if)[\s\S]*?-->/g, '');
 
 async function copia(rel) {
@@ -54,11 +59,11 @@ async function copia(rel) {
   // (che nomina gli script): compressi non pesano meno di tanto, e le prove
   // col browser li riscrivono al volo cercando il loro testo.
   if (DATI.test(rel)) {
-    await writeFile(a, (await readFile(da, 'utf8')).replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''));
+    await writeFile(a, conCivette(rel, (await readFile(da, 'utf8')).replace(/^\s*\/\*[\s\S]*?\*\/\s*/, ''), CIVETTE));
     return 1;
   }
   if (rel.endsWith('.js') || rel.endsWith('.css')) {
-    const codice = await readFile(da, 'utf8');
+    const codice = conCivette(rel, await readFile(da, 'utf8'), CIVETTE);
     const { code } = await transform(codice, {
       loader: rel.endsWith('.css') ? 'css' : 'js',
       minify: true, legalComments: 'none', charset: 'utf8',
@@ -74,12 +79,38 @@ async function copia(rel) {
 await rm(USCITA, { recursive: true, force: true });
 let n = 0;
 for (const voce of ELENCO) {
+  if (voce === 'sw.js') continue;   // per ultimo, con le impronte dei file gia' pronti
   const da = join(RADICE, voce);
   if ((await stat(da)).isDirectory()) {
     for await (const f of file(da)) n += await copia(relative(RADICE, f));
   } else n += await copia(voce);
 }
+// Il service worker per ultimo: dentro ci vanno le impronte dei file del guscio
+// COSI' COME ESCONO ONLINE, perche' il telefono riscarichi solo quelli cambiati
+// (sw.js, IMPRONTE). Le chiavi sono le voci di SHELL; './' e' index.html.
+n += await scriviSw();
 // il file del widget dell'iPhone (scripts/widget-dati.mjs)
 await writeFile(join(USCITA, 'widget.json'), JSON.stringify(datiWidget()));
 n += 1;
 console.log(`pubblicati ${n} file in ${relative(process.cwd(), USCITA) || '.'}`);
+
+function impronteGuscio(sw, leggi) {
+  const blocco = sw.slice(sw.indexOf('const SHELL = ['), sw.indexOf('];', sw.indexOf('const SHELL = [')));
+  const voci = [...blocco.matchAll(/'(\.\/[^']*)'/g)].map((m) => m[1]);
+  const imp = {};
+  for (const u of voci) {
+    const buf = leggi(u === './' ? 'index.html' : u.slice(2));
+    if (buf) imp[u] = createHash('sha256').update(buf).digest('hex').slice(0, 16);
+  }
+  return imp;
+}
+
+async function scriviSw() {
+  const sorgente = conCivette('sw.js', await readFile(join(RADICE, 'sw.js'), 'utf8'), CIVETTE);
+  const imp = impronteGuscio(sorgente, (rel) => { try { return readFileSync(join(USCITA, rel)); } catch { return null; } });
+  if (!sorgente.includes('const IMPRONTE = {};')) throw new Error('sw.js: manca la riga «const IMPRONTE = {};»');
+  const conImpronte = sorgente.replace('const IMPRONTE = {};', `const IMPRONTE = ${JSON.stringify(imp)};`);
+  const { code } = await transform(conImpronte, { loader: 'js', minify: true, legalComments: 'none', charset: 'utf8' });
+  await writeFile(join(USCITA, 'sw.js'), code);
+  return 1;
+}

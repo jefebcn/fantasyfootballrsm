@@ -123,12 +123,52 @@ export const ACCESSO = {
   'Schieri 11 titolari e 7 in panchina ordinati. Le formazioni si chiudono 10 minuti prima della prima gara. La domenica sera arrivano i punteggi.':
     'Alineas 11 titulares y 7 suplentes en orden. Las alineaciones se cierran 10 minutos antes del primer partido. El domingo a la noche llegan los puntajes.',
   'Il dato si congela': 'El dato se congela',
+  'Perché Fantatitano': 'Por qué Fantatitano',
+  'Si gioca<br><em>gratis</em>': 'Se juega<br><em>gratis</em>',
+  'Con i tuoi amici': 'Con tus amigos',
+  'Crei una lega, fate l\'asta con 500 crediti e ogni settimana sfidi gli altri. Senza un gruppo c\'è la lega pubblica: la rosa la compri subito.': 'Creas una liga, hacen la subasta con 500 créditos y cada semana desafías a los demás. Si no tienes grupo, está la liga pública: el plantel lo compras al instante.',
+  'Non solo campionato': 'No solo el campeonato',
+  'La Coppa Fantatitano si gioca sulle partite di coppa, con i gironi e poi l\'eliminazione diretta.': 'La Copa Fantatitano se juega con los partidos de copa, con grupos y después eliminación directa.',
+  'Niente da pagare': 'Nada que pagar',
+  'Nessun abbonamento e nessun acquisto per vincere: contano solo la tua squadra e i voti del referto.': 'Sin suscripciones ni compras para ganar: solo cuentan tu equipo y los votos del acta.',
   'Hai tempo fino al martedì per contestare un evento. Alle 20:00 la giornata diventa definitiva e non si tocca più.':
     'Tienes tiempo hasta el martes para presentar un reclamo sobre un evento. A las 20:00 la fecha queda definitiva y ya no se toca.',
+  // presentazione con i due giochi (dal lancio del futsal)
+  'Il fantacalcio di San Marino, in due giochi: il <b>campionato a 11</b> e il <b>futsal</b>. Stessa app, stesso account.':
+    'El fantasy del fútbol de San Marino, en dos juegos: el <b>campeonato de 11</b> y el <b>futsal</b>. Misma app, misma cuenta.',
+  'Qui il voto non è un\'opinione: <b>lo scrive la partita</b>. Gol, porta inviolata, cartellini — quello che c\'è nel referto, e nient\'altro.':
+    'Aquí el puntaje no es una opinión: <b>lo escribe el partido</b>. Goles, valla invicta, tarjetas — lo que figura en el acta, y nada más.',
+  'Scegli il tuo gioco': 'Elige tu juego',
+  'Due giochi<br><em>un\'app</em>': 'Dos juegos<br><em>una app</em>',
+  'Campionato a 11': 'Campeonato de 11',
+  'Fantacalcio': 'Fantacalcio',
+  'Rosa con 500 crediti, 11 titolari e 7 in panchina. Si gioca il sabato e la domenica: la domenica sera arrivano i punteggi.':
+    'Plantel con 500 créditos, 11 titulares y 7 suplentes. Se juega sábado y domingo: el domingo a la noche llegan los puntajes.',
+  'Campionato di futsal': 'Campeonato de futsal',
+  'FantaFutsal': 'FantaFutsal',
+  'La Porta di una squadra e 8 giocatori con 70 crediti: in campo 4 più il sesto uomo. Le quotazioni cambiano a ogni giornata e tra una giornata e l\'altra fai mercato.':
+    'El Arco de un equipo y 8 jugadores con 70 créditos: en cancha 4 más el sexto hombre. Las cotizaciones cambian en cada fecha y entre una fecha y otra haces mercado.',
+  'Le stesse<br><em>regole</em>': 'Las mismas<br><em>reglas</em>',
+  'Il voto dal referto': 'El voto del acta',
+  'Si parte da 6,0. Si aggiungono l\'esito della squadra e ogni evento della partita: gol, porta inviolata, cartellini, rigori. Il conto è sempre visibile, riga per riga.':
+    'Se parte de 6,0. Se suman el resultado del equipo y cada evento del partido: goles, valla invicta, tarjetas, penales. La cuenta siempre está a la vista, línea por línea.',
+  'Scegli chi va in campo: le formazioni si chiudono 10 minuti prima della prima partita. Se un titolare non gioca, entra chi hai in panchina.':
+    'Eliges quién sale a la cancha: las alineaciones se cierran 10 minutos antes del primer partido. Si un titular no juega, entra quien tienes en el banco.',
+  'Capitano e vice': 'Capitán y vice',
+  'Il capitano vale doppio nel calcio e una volta e mezza nel futsal. Se non gioca, la fascia passa al vice.':
+    'El capitán vale doble en el fútbol y una vez y media en el futsal. Si no juega, el brazalete pasa al vice.',
+  'Crei una lega e sfidi gli amici, nel calcio e nel futsal. Senza un gruppo ci sono le classifiche di tutti.':
+    'Creas una liga y desafías a tus amigos, en el fútbol y en el futsal. Si no tienes grupo, están las tablas de todos.',
+  'In tutti e due i giochi c\'è anche la Coppa: prima i gironi, poi l\'eliminazione diretta.':
+    'En los dos juegos también está la Copa: primero los grupos, después la eliminación directa.',
+  'Nessun abbonamento e nessun acquisto per vincere: contano solo le tue squadre e i voti del referto.':
+    'Sin suscripciones ni compras para ganar: solo cuentan tus equipos y los votos del acta.',
   'Indietro': 'Atrás',
   'Salta': 'Saltar',
   'Avanti': 'Siguiente',
   'Ho già un account · Accedi': 'Ya tengo una cuenta · Iniciar sesión',
+  'Scarica l\'app dall\'App Store': 'Descarga la app en el App Store',
+  'Scarica l\'app da Google Play': 'Descarga la app en Google Play',
   // la guida di TITO dopo la registrazione (src/views/guida.js)
   'Passo {n} di {tot}': 'Paso {n} de {tot}',
   'Come si gioca': 'Cómo se juega',
@@ -193,14 +233,14 @@ export const ACCESSO = {
   'Colori e stemma si scelgono dopo, in «La mia squadra».':
     'Los colores y el escudo se eligen después, en «Mi equipo».',
   'Niente pagelle': 'Sin notas de periodistas',
-  'Il voto nasce dagli eventi del referto FSGC, non dal giudizio di un giornalista.':
-    'El puntaje nace de los eventos del acta de la FSGC, no de la opinión de un periodista.',
+  'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.':
+    'El puntaje nace de los eventos del acta oficial, no de la opinión de un periodista.',
   'Una giornata per settimana': 'Una fecha por semana',
   'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.':
     'Se entrega la alineación antes de las 15 del día del primer partido, normalmente el viernes. El martes la fecha se cierra.',
   'Rosa da 25': 'Plantel de 25',
-  'Listone del campionato sammarinese e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
-    'Listado del campeonato sanmarinense y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
+  'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
+    'Listado del campeonato del Titano y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
   '<b>Come funziona una lega pubblica.</b> Ci entra chiunque, senza codice. I giocatori non sono esclusivi: possono stare nella rosa di tutti, altrimenti dal ventesimo iscritto non resterebbero più portieri. Non ci sono scontri diretti: ogni giornata i tuoi fantapunti si sommano, e vince chi ne ha di più. La rosa si compra dal negozio fino alla prima giornata di ognuno, poi resta quella per la stagione.':
     '<b>Cómo funciona una liga pública.</b> Entra cualquiera, sin código. Los jugadores no son exclusivos: pueden estar en el plantel de todos; si no, a partir del inscrito número veinte ya no quedarían arqueros. No hay duelos directos: en cada fecha tus fantapuntos se suman, y gana quien tenga más. El plantel se compra en la tienda hasta la primera fecha de cada uno, y después queda ese para toda la temporada.',
   'Nome della lega': 'Nombre de la liga',
@@ -219,7 +259,7 @@ export const ACCESSO = {
   'Gioca': 'Jugar',
   'Al completo': 'Completa',
   'Entra': 'Entrar',
-  'Campionato sammarinese': 'Campeonato sanmarinense',
+  'Campionato del Titano': 'Campeonato del Titano',
   '{membri} squadre · {budget} cr.': '{membri} equipos · {budget} cr.',
   'In palio: {premio}': 'En juego: {premio}',
   'Entra in una lega aperta': 'Entra en una liga abierta',
@@ -246,7 +286,7 @@ export const ACCESSO = {
   'Esci dalla lega': 'Salir de la liga',
   'Tocca una lega per entrarci. Il tasto a destra {azione}.':
     'Toca una liga para entrar. El botón de la derecha {azione}.',
-  'elimina quelle che hai creato tu ed esce dalle altre': 'elimina las que creaste tú y te saca de las demás',
+  'elimina quelle di cui sei admin ed esce dalle altre': 'elimina las que administras y te saca de las demás',
   'ti fa uscire dalla lega': 'te saca de la liga',
   'Crea una lega pubblica': 'Crear una liga pública',
   'Aperta a tutti, senza codice: ognuno si fa la sua rosa e vince chi fa più punti':
@@ -280,7 +320,7 @@ export const ACCESSO = {
   'notifiche, privacy, esci o cancella il profilo': 'notificaciones, privacidad, cerrar sesión o borrar el perfil',
   'Per ora non c\'è una lega pubblica aperta: creane una con gli amici':
     'Por ahora no hay ninguna liga pública abierta: crea una con amigos',
-  'Eliminare "{lega}" cancella per sempre squadre, rose e formazioni di tutti, e non si puo\' annullare.\n\nPer confermare scrivi il nome della lega:\n{lega}':
+  'Eliminare "{lega}" cancella per sempre squadre, rose e formazioni di tutti, e non si può annullare.\n\nPer confermare scrivi il nome della lega:\n{lega}':
     'Eliminar "{lega}" borra para siempre equipos, planteles y alineaciones de todos, y no se puede deshacer.\n\nPara confirmar, escribe el nombre de la liga:\n{lega}',
   'Nome non corrispondente: non ho eliminato niente': 'El nombre no coincide: no eliminé nada',
   'Lega eliminata': 'Liga eliminada',
@@ -322,6 +362,11 @@ export const ACCESSO = {
   'URL o chiave non validi': 'URL o clave no válidos',
   'Niente collegamento': 'Sin conexión',
   'Il server non risponde.': 'El servidor no responde.',
+  'C\'è nebbia sul Titano': 'Hay niebla en el Titano',
+  'Il segnale si è perso tra le tre torri e la risposta non è arrivata in tempo. Tranquillo: la tua squadra è al sicuro.':
+    'La señal se perdió entre las tres torres y la respuesta no llegó a tiempo. Tranquilo: tu equipo está a salvo.',
+  'Controlla la connessione: se hai poco campo, prova col Wi-Fi o spostati dove prende meglio, poi tocca «Riprova».':
+    'Revisa la conexión: si tienes poca cobertura, prueba con el Wi-Fi o muévete donde haya mejor señal, y luego toca «Reintentar».',
   'Controlla la connessione e riprova. Se il problema resta, potrebbe essere il server della lega a essere irraggiungibile: i dati non vanno persi, sono sul server.':
     'Revisa la conexión y vuelve a intentarlo. Si el problema sigue, puede que el servidor de la liga no esté disponible: los datos no se pierden, están en el servidor.',
   'Riprova': 'Reintentar',
@@ -350,4 +395,7 @@ export const ACCESSO = {
   'Salvo…': 'Guardando…',
   'Fatto: d\'ora in poi entri con la nuova password': 'Listo: desde ahora entras con la nueva contraseña',
   'Password aggiornata': 'Contraseña actualizada',
+  'Intendevi <b>{email}</b>?': '¿Querías decir <b>{email}</b>?',
+  'Sì, correggi': 'Sí, corrígela',
+  'No, è giusta': 'No, está bien',
 };

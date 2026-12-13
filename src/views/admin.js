@@ -1,4 +1,8 @@
 import * as S from '../state.js';
+import { ORIGINI } from '../origine.js';
+import { PERSONAGGI_ATTIVI, STAFF_ATTIVI } from '../config.js';
+import { TURNI as TURNI_COPPA } from '../coppa-fanta.js';
+import { suggerisciEmail } from '../email-refusi.js';
 import {} from '../engine.js';
 import { esc, icon, badge, roleChip, evTile, EV_LABEL, voteRow, dateIt, timeIt, plurale, fmt } from '../ui.js';
 
@@ -20,12 +24,15 @@ export const adminGiornata = {
       ${open.length ? `<a class="warn info" href="#/admin/contestazioni" style="text-decoration:none">${icon('flag', 'ic sm')}<span><b>${open.length} contestazioni aperte</b> · scadenza mar 18:00</span></a>` : ''}
       ${st === 'frozen' ? `<div class="warn info">${icon('lock', 'ic sm')}<span>Giornata ${n} congelata: nessuna modifica possibile (art. 9.2).</span></div>` : `<a class="a-btn" href="#/admin/congela" style="text-decoration:none">${icon('lock', 'ic sm')}Vai al congelamento</a>`}
       ${squalificatiCard()}
+      ${indisponibiliCard()}
       <div class="chips" style="justify-content:center"><a class="chip" href="#/admin/registro" style="text-decoration:none">Registro modifiche</a><a class="chip" href="#/voti/${n}" style="text-decoration:none">Vista pubblica</a></div>
     </main>`;
   },
   mount(root, ctx) {
     const inp = root.querySelector('#sq-cerca');
     if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') { cercaSq = inp.value; ctx.render(); } };
+    const inpInd = root.querySelector('#ind-cerca');
+    if (inpInd) inpInd.onkeydown = (e) => { if (e.key === 'Enter') { cercaInd = inpInd.value; ctx.render(); } };
     root.querySelector('main').addEventListener('click', async (e) => {
       const n = S.giornataDaSchierare();
       const add = e.target.closest('[data-sq-add]');
@@ -39,6 +46,26 @@ export const adminGiornata = {
         add.disabled = true;
         try { for (let i = 0; i < k; i++) await S.scriviSqualifica(p.id, n + i, true, nota.trim()); cercaSq = ''; ctx.toast('Squalifica segnata'); ctx.render(); }
         catch (err) { ctx.toast(/squalifiche|relation|schema cache/i.test(err.message || '') ? 'Prima va eseguita la 042 nell\'SQL Editor' : (err.message || 'Non è stato possibile')); add.disabled = false; }
+        return;
+      }
+      const indAdd = e.target.closest('[data-ind-add]');
+      if (indAdd) {
+        const p = S.playersById.get(indAdd.dataset.indAdd); if (!p) return;
+        const quante = prompt(`${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName} infortunato: per quante giornate, a partire dalla ${n}ª?`, '1');
+        if (quante === null) return;
+        const k = Math.max(1, Math.min(10, parseInt(quante, 10) || 1));
+        const nota = prompt('Nota (si vede passando sul bollino; vuota = «infortunato»)', '');
+        if (nota === null) return;
+        indAdd.disabled = true;
+        try { for (let i = 0; i < k; i++) await S.scriviIndisponibile(p.id, n + i, 'infortunato', nota.trim()); cercaInd = ''; ctx.toast('Segnato infortunato'); ctx.render(); }
+        catch (err) { ctx.toast(/indisponibili|relation|schema cache/i.test(err.message || '') ? 'Prima va eseguita la 091 nell\'SQL Editor' : (err.message || 'Non è stato possibile')); indAdd.disabled = false; }
+        return;
+      }
+      const indVia = e.target.closest('[data-ind-via]');
+      if (indVia) {
+        indVia.disabled = true;
+        try { await S.togliIndisponibile(indVia.dataset.indVia, n); ctx.toast('Bollino tolto'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); indVia.disabled = false; }
         return;
       }
       const via = e.target.closest('[data-sq-via]');
@@ -77,6 +104,29 @@ function squalificatiCard() {
       ${x.annullata ? `<button class="chip" data-sq-via="${esc(x.playerId)}|scritta">Rimetti</button>` : `<button class="chip" data-sq-via="${esc(x.playerId)}|${x.manuale ? 'scritta' : 'calcolata'}">Togli</button>`}</div>`).join('')}</div>` : '<p class="small muted" style="margin:0 0 8px">Nessuno, per ora.</p>'}
     <input class="field-input" id="sq-cerca" placeholder="Cerca un giocatore e premi Invio" value="${esc(cercaSq)}" autocomplete="off">
     ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${nome(p.id)}</b> <span class="small muted">${club(p.id)}</span></span><button class="chip" data-sq-add="${esc(p.id)}">Squalifica</button></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+/**
+ * GLI INDISPONIBILI DELLA PROSSIMA GIORNATA (091). Infortuni e assenze non li
+ * pubblica nessuno: li segni tu quando li sai, o li segna il calciatore da
+ * #/fuori col codice del personaggio. Il bollino si vede come quello delle
+ * squalifiche, e i post (formazione consigliata, consigli) li saltano.
+ */
+let cercaInd = '';
+function indisponibiliCard() {
+  const n = S.giornataDaSchierare(); if (!n) return '';
+  const lista = S.indisponibiliDi(n);
+  const nome = (id) => { const p = S.playersById.get(id); return p ? `${esc(S.nomeVero(p).firstName)} ${esc(S.nomeVero(p).lastName)}` : esc(id); };
+  const club = (id) => esc(S.clubsById.get(S.playersById.get(id)?.clubId)?.name || '');
+  const q = cercaInd.trim().toLowerCase();
+  const trovati = q.length < 2 ? [] : S.base.players.filter((p) => !p.doppioneDi && `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}`.toLowerCase().includes(q)).slice(0, 8);
+  return `<div class="a-card">
+    <b>Infortunati e fuori per la ${n}ª giornata</b>
+    <span class="small muted" style="display:block;margin:2px 0 8px">Il referto non dice chi è infortunato: segnalalo tu, o lo fa il calciatore col codice del personaggio da fantatitano.site/#/fuori. Il bollino si vede in Rosa e in Formazione, e i post li saltano.</span>
+    ${lista.length ? `<div class="vlist">${lista.map((x) => `<div class="adm-u"><span><b>${nome(x.playerId)}</b> <span class="small muted">${club(x.playerId)} · ${esc(x.nota || x.motivo)}${x.fonte === 'giocatore' ? ' · dal giocatore' : ''}</span></span><button class="chip" data-ind-via="${esc(x.playerId)}">Togli</button></div>`).join('')}</div>` : '<p class="small muted" style="margin:0 0 8px">Nessuno, per ora.</p>'}
+    <input class="field-input" id="ind-cerca" placeholder="Cerca un giocatore e premi Invio" value="${esc(cercaInd)}" autocomplete="off">
+    ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${nome(p.id)}</b> <span class="small muted">${club(p.id)}</span></span><button class="chip" data-ind-add="${esc(p.id)}">Infortunato</button></div>`).join('')}</div>` : ''}
   </div>`;
 }
 
@@ -261,7 +311,7 @@ export const adminCongela = {
     // irreversibile e la domanda lo dice.
     if (btn) btn.onclick = () => {
       const n2 = S.currentMatchday();
-      if (!confirm(`Calcolare la giornata ${n2}?\n\nI punteggi diventano definitivi e non si rettificano piu' (art. 9.2).`)) return;
+      if (!confirm(`Calcolare la giornata ${n2}?\n\nI punteggi diventano definitivi e non si rettificano più (art. 9.2).`)) return;
       S.freezeMatchday(n2); ctx.toast(`Giornata ${n2} calcolata`);
     };
     root.querySelector('#reopen')?.addEventListener('click', () => { if (confirm('Riaprire la giornata? Solo per la stagione pilota.')) { S.reopenMatchday(S.currentMatchday()); } });
@@ -298,7 +348,7 @@ export const adminRegistro = {
  * chiavi del database su ogni telefono. Si manda un link per reimpostarla e
  * se la rifa' la persona — che e' anche l'unico modo in cui resta sua.
  */
-let aTab = 'numeri';        // 'numeri' | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop'
+let aTab = 'numeri';        // 'numeri' | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' (solo proprietario)
 let shopTutti = false;      // scheda Shop: solo gli ordini aperti, o anche consegnati e annullati
 let soloDaSistemare = true;  // scheda Formazioni: solo le squadre con qualcosa da fare
 // Le richieste dei calciatori, il registro dei passaggi e la sua verifica
@@ -309,6 +359,7 @@ async function ricaricaConsensi() {
 }
 let cache = { numeri: null, persone: null, squadre: null, leghe: null, conteggi: null, errori: undefined, daConfermare: undefined };
 let cerca = '';
+let caricoAttivita = false;  // la scheda Attività la chiede una volta sola anche se si ridisegna mentre aspetta
 
 const quando = (iso) => (iso ? `${dateIt(iso)} ${timeIt(iso)}` : '—');
 
@@ -355,6 +406,157 @@ function accessi(r) {
     <p class="small muted" style="margin:-4px 2px 0">Una persona conta una volta al giorno, da qualsiasi telefono. Si salva solo il giorno: niente ora, schermate o telefono.</p>`;
 }
 
+/**
+ * COSA FANNO LE PERSONE (076). Alex, 30/11: «mi serve nel pannello admin
+ * avere più dati di che cosa fanno le persone all'interno dell'applicazione,
+ * soprattutto da domani che ci sarà anche il futsal», «quello mio dove ho
+ * accesso solo io». Una scheda che vede solo il proprietario (anche il server
+ * risponde solo a lui). Solo conteggi, mai nomi: le sezioni aperte sono un
+ * totale per giorno senza chi, il resto si conta da formazioni, Duello,
+ * Coppa, offerte e messaggi che il gioco ha già (100: via pronostici e «Chi è?»).
+ */
+const SEZIONI = {
+  home: 'Home', rosa: 'Rosa', 'rosa/formazione': 'Formazione', formazione: 'Formazione di un altro', formazioni: 'Tutte le formazioni',
+  calendario: 'Calendario', classifica: 'Classifica', voti: 'Voti', live: 'Partita in diretta', listone: 'Listone', giocatore: 'Scheda giocatore',
+  confronto: 'Confronto', mercato: 'Mercato', asta: 'Asta', scambi: 'Scambi', duello: 'Duello', settimana: 'Squadra della settimana',
+  coppa: 'Coppa', leghe: 'Leghe', lega: 'La mia lega', gestione: 'Gestione lega', squadra: 'La mia squadra', negozio: 'Negozio', shop: 'Shop',
+  video: 'Video', regolamento: 'Regolamento', regole: 'Regole', scheda: 'Perché Fantatitano', impostazioni: 'Impostazioni', guida: 'Guida', benvenuto: 'Benvenuto',
+  futsal: 'Futsal · home', 'futsal/squadra': 'Futsal · squadra', 'futsal/formazione': 'Futsal · formazione', 'futsal/giornata': 'Futsal · giornata',
+  'futsal/statistiche': 'Futsal · statistiche', 'futsal/giocatore': 'Futsal · giocatore', 'futsal/listone': 'Futsal · listone', 'futsal/regolamento': 'Futsal · regolamento',
+  'futsal/benvenuto': 'Futsal · benvenuto', 'futsal/classifica': 'Futsal · classifica', 'futsal/coppa': 'Futsal · coppa', 'futsal/leghe': 'Futsal · leghe', 'futsal/lega': 'Futsal · lega',
+};
+const COSE = [
+  ['aperture', 'Aprono'], ['iscritti', 'Nuovi'], ['formazioni', 'Formaz.'], ['duello', 'Duello'], ['coppa', 'Coppa'],
+  ['mercato', 'Mercato'], ['bacheca', 'Bacheca'], ['futsal_iscritti', 'Futsal nuovi'], ['futsal_formazioni', 'Futsal formaz.'],
+];
+function attivita(r) {
+  if (r === undefined) return '<p class="small muted">Carico…</p>';
+  if (r === null) return `<div class="a-sec"><b>Cosa fanno le persone</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>076</b>.</p>`;
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const fs = r.futsal || {}, pe = r.percorso || {}, du = r.duello, cp = r.coppa;
+  const kpi = [
+    ['Aprono l\'app', r.aperto_7, 'persone, ultimi 7 giorni'],
+    ['Ci fanno qualcosa', r.fatto_7, `${pc(r.fatto_7, r.aperto_7)} di chi apre · 7 giorni`],
+    ...(du ? [['Duello', du.sette ?? 0, `persone, 7 giorni · ${du.oggi || 0} oggi · ${du.persone || 0} in tutto`]] : []),
+    ...(cp ? [((t) => ['Coppa Fantatitano', t ? t.formazioni : 0, t ? `formazioni · ${TURNI_COPPA.find((x) => x.n === t.turno)?.fanta || `turno ${t.turno}`}` : 'nessuna formazione'])((cp.turni || []).slice(-1)[0])] : []),
+    ['Futsal iscritti', fs.iscritti ?? 0, `${fs.oggi || 0} oggi`],
+    ['Futsal in una lega', fs.in_lega ?? 0, `${plurale(fs.leghe || 0, 'lega', 'leghe')}, ${fs.leghe_private || 0} private`],
+  ];
+  const giorni = r.giorni || [];
+  const max = Object.fromEntries(COSE.map(([k]) => [k, Math.max(1, ...giorni.map((g) => g[k] || 0))]));
+  const cella = (g, k) => { const v = g[k] || 0; return `<td style="--q:${(v / max[k]).toFixed(2)}">${v ? `<b>${v}</b>` : '<small>·</small>'}</td>`; };
+  const sez = r.sezioni || [];
+  const maxSez = Math.max(1, ...sez.map((x) => x.sette));
+  const passi = [
+    ['Iscritti', pe.iscritti], ['In una lega', pe.in_lega], ['Con la rosa', pe.rosa], ['Con una formazione', pe.formazione], ['Notifiche accese', pe.notifiche],
+    ...(pe.duello !== undefined ? [['Hanno giocato a Duello', pe.duello]] : []),
+    ['Iscritti al futsal', pe.futsal], ['Formazione futsal', pe.futsal_formazione],
+  ];
+  const ore = r.ore || [];
+  const maxOra = Math.max(1, ...ore);
+  return `<div class="adm-att">
+    <div class="adm-numeri">${kpi.map(([e, v, s]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? '—'}</b><span class="sotto">${esc(s)}</span></div>`).join('')}</div>
+
+    ${natale(r.natale)}
+
+    <div class="a-sec"><b>Giorno per giorno</b><span>persone diverse per cosa</span></div>
+    <div class="a-card adm-gioco adm-giorni"><table>
+      <thead><tr><th>Giorno</th>${COSE.map(([, e]) => `<th>${e}</th>`).join('')}</tr></thead>
+      <tbody>${giorni.map((g) => `<tr><td>${esc(dateIt(`${g.giorno}T12:00:00`))}</td>${COSE.map(([k]) => cella(g, k)).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:-4px 2px 0">Formazioni e Coppa contano chi le ha salvate o cambiate quel giorno; Duello = chi ha giocato; mercato = offerte e scambi proposti; bacheca = messaggi nelle leghe.</p>
+
+    <div class="a-sec"><b>Sezioni più aperte</b><span>${r.sezioni_dal ? `ultimi 7 giorni · si conta dal ${dateIt(`${r.sezioni_dal}T12:00:00`)}` : 'si comincia a contare da adesso'}</span></div>
+    ${sez.length ? `<div class="a-card adm-barre">${sez.slice(0, 25).map((x) => `<div class="riga"><span class="nm">${esc(SEZIONI[x.sezione] || x.sezione)}</span>
+      <span class="barra"><i style="width:${Math.round((x.sette / maxSez) * 100)}%"></i></span><b>${x.sette}</b><small>${x.oggi ? `oggi ${x.oggi}` : ''}</small></div>`).join('')}</div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora niente: le sezioni compaiono appena qualcuno apre l\'app.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Ogni telefono conta una volta al giorno per sezione. Si salva solo il totale, non chi.</p>
+
+    <div class="a-sec"><b>Da iscritto a giocatore</b><span>di ${pe.iscritti ?? 0} iscritti</span></div>
+    <div class="a-card adm-barre">${passi.map(([e, v]) => `<div class="riga"><span class="nm">${e}</span>
+      <span class="barra"><i style="width:${pe.iscritti ? Math.round(((v || 0) / pe.iscritti) * 100) : 0}%"></i></span><b>${v ?? 0}</b><small>${pc(v || 0, pe.iscritti)}</small></div>`).join('')}</div>
+
+    ${provenienza(r.provenienza)}
+    ${arrivi(r.arrivi)}
+
+    ${cp ? `<div class="a-sec"><b>Coppa Fantatitano</b><span>formazioni per turno</span></div>
+    ${(cp.turni || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Turno</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
+      <tbody>${cp.turni.map((t) => `<tr><td>${esc(TURNI_COPPA.find((x) => x.n === t.turno)?.fanta || `Turno ${t.turno}`)}</td><td><b>${t.formazioni}</b></td><td>${pc(t.formazioni, pe.iscritti)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna formazione di Coppa.</p>'}` : ''}
+
+    <div class="a-sec"><b>Futsal</b><span>formazioni per giornata</span></div>
+    ${(fs.giornate || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Giornata</th><th>Formazioni</th><th>Degli iscritti</th></tr></thead>
+      <tbody>${fs.giornate.map((g) => `<tr><td>${g.giornata}ª</td><td><b>${g.formazioni}</b></td><td>${pc(g.formazioni, fs.iscritti)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna formazione futsal.</p>'}
+
+    <div class="a-sec"><b>Quando si salvano le formazioni</b><span>ora, 30 giorni</span></div>
+    <div class="a-card adm-graf ore">${ore.map((v, h) => `<span class="col" title="${h}:00 · ${v}"><i style="height:${Math.round((v / maxOra) * 100)}%"></i><small>${h % 6 === 0 ? `${h}` : ''}</small>${v ? `<b>${v}</b>` : ''}</span>`).join('')}</div>
+    <p class="small muted" style="margin:-4px 2px 0">Calcio e futsal insieme; l'ora è quella dell'ultimo salvataggio di ogni formazione.</p>
+  </div>`;
+}
+
+/**
+ * I giochi di Natale (089, Alex 03/12: «un dato della gente che gioca ai
+ * giochi di Natale»). Persone diverse per sfida, di oggi e in tutto; le
+ * partite di prova di chi amministra non contano. Solo totali, mai nomi.
+ */
+function natale(n) {
+  if (n === undefined) return '';
+  if (!n) return `<div class="a-sec"><b>Giochi di Natale</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>089</b>.</p>`;
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const ora = Date.now();
+  const stato = (x) => (Date.parse(x.apre_at) > ora ? `apre il ${dateIt(x.apre_at)}` : x.chiude_at && Date.parse(x.chiude_at) < ora ? 'chiusa' : 'aperta');
+  const dettaglio = (x) => (x.sfida === 4
+    ? `${plurale(x.partite || 0, 'partita', 'partite')}${x.record ? ` · record ${x.record}` : ''}`
+    : `${plurale(x.pacchi || 0, 'pacco aperto', 'pacchi aperti')} · ${plurale(x.scelte || 0, 'carta scelta', 'carte scelte')}`);
+  const giorni = n.giorni || [];
+  const max = Math.max(1, ...giorni.map((g) => g.persone));
+  return `<div class="a-sec"><b>Giochi di Natale</b><span>persone diverse, prove escluse</span></div>
+    <div class="adm-numeri">${[
+      ['Hanno giocato', n.persone, `${pc(n.persone || 0, n.iscritti)} degli iscritti`],
+      ['Oggi', n.oggi, 'persone diverse'],
+    ].map(([e, v, s2]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? 0}</b><span class="sotto">${esc(s2)}</span></div>`).join('')}</div>
+    ${(n.sfide || []).length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Sfida</th><th>Persone</th><th>Oggi</th></tr></thead>
+      <tbody>${n.sfide.map((x) => `<tr><td>${esc(x.nome)}<br><small class="muted">${esc(stato(x))} · ${esc(dettaglio(x))}</small></td><td><b>${x.persone || 0}</b></td><td>${x.oggi || 0}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${giorni.length ? `<div class="a-card adm-barre">${giorni.map((g) => `<div class="riga"><span class="nm">${esc(dateIt(`${g.giorno}T12:00:00`))}</span>
+      <span class="barra"><i style="width:${Math.round((g.persone / max) * 100)}%"></i></span><b>${g.persone}</b><small></small></div>`).join('')}</div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuno ha giocato.</p>'}`;
+}
+
+/**
+ * App Store, app Android o sito (077, Alex 30/11). «Usano»: chi ha aperto il
+ * gioco almeno una volta da li' (una persona puo' stare in piu' righe), anche
+ * gli iscritti di prima. «Iscritti da»: dove hanno compilato l'iscrizione.
+ */
+function provenienza(p) {
+  if (p === undefined) return '';
+  if (!p) return `<div class="a-sec"><b>Da dove arrivano</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>077</b>.</p>`;
+  const us = p.usano || {}, da = p.iscritti_da || {};
+  const chiavi = ['app-ios', 'app-android', 'sito-home', 'sito'];
+  const pc = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '—');
+  const righeDa = [...chiavi, '?'].filter((k) => (da.tutti || {})[k]);
+  return `<div class="a-sec"><b>Da dove arrivano</b><span>${p.dal ? `${p.visti} di ${p.iscritti} visti · si conta dal ${esc(dateIt(p.dal))}` : 'si comincia a contare da adesso'}</span></div>
+    <div class="a-card adm-barre">${chiavi.map((k) => `<div class="riga"><span class="nm">${ORIGINI[k]}</span>
+      <span class="barra"><i style="width:${p.visti ? Math.round(((us[k] || 0) / p.visti) * 100) : 0}%"></i></span><b>${us[k] || 0}</b><small>${pc(us[k] || 0, p.visti)}</small></div>`).join('')}</div>
+    <p class="small muted" style="margin:-4px 2px 0">Persone che hanno aperto il gioco almeno una volta da lì, anche se iscritte da prima. Solo dal sito: <b>${p.solo_sito ?? 0}</b>.</p>
+    ${righeDa.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Iscritti da</th><th>7 giorni</th><th>30 giorni</th><th>In tutto</th></tr></thead>
+      <tbody>${righeDa.map((k) => `<tr><td>${ORIGINI[k]}</td><td>${(da.sette || {})[k] || 0}</td><td>${(da.trenta || {})[k] || 0}</td><td><b>${(da.tutti || {})[k] || 0}</b></td></tr>`).join('')}</tbody></table></div>
+      <p class="small muted" style="margin:-4px 2px 0">Dove hanno compilato l'iscrizione. «Non si sa» = iscritti prima di questa funzione.</p>` : ''}`;
+}
+
+/** Arrivi dai link dei siti amici (095): totali per fonte e pagina d'arrivo. */
+const FONTI = { titanpulse: 'Titan Pulse' };
+function arrivi(a) {
+  if (a === undefined) return '';
+  if (!a) return `<div class="a-sec"><b>Arrivi dai siti amici</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>095</b>.</p>`;
+  const righe = a.righe || [];
+  return `<div class="a-sec"><b>Arrivi dai siti amici</b><span>${a.dal ? `si conta dal ${esc(dateIt(`${a.dal}T12:00:00`))}` : 'si comincia a contare da adesso'}</span></div>
+    ${righe.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Da</th><th>Oggi</th><th>7 giorni</th><th>30 giorni</th><th>In tutto</th></tr></thead>
+      <tbody>${righe.map((x) => `<tr><td>${esc(FONTI[x.fonte] || x.fonte)} · ${esc(x.pagina)}</td><td>${x.oggi || 0}</td><td>${x.sette || 0}</td><td>${x.trenta || 0}</td><td><b>${x.tutti || 0}</b></td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessun arrivo dai link.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Aperture dell'app dal link, anche senza iscriversi: una per volta che si apre. Si salva solo il totale, non chi.</p>`;
+}
+
 function andamento(persone) {
   if (!persone) return '';
   const GIORNI = 14;
@@ -397,7 +599,7 @@ function consegne(r) {
     .map((g) => ({ ...g, squadre: Math.max(g.squadre || 0, g.consegne || 0) }));
   if (!serie.length) {
     return `<div class="a-sec"><b>Chi consegna</b><span>niente ancora</span></div>
-      <p class="small muted" style="margin:0 2px">La prima colonna compare quando una giornata chiude: finche' il lock non e' passato si consegna ancora, e contarla direbbe un calo che non c'e'.</p>`;
+      <p class="small muted" style="margin:0 2px">La prima colonna compare quando una giornata chiude: finché la chiusura non è passata si consegna ancora, e contarla direbbe un calo che non c'è.</p>`;
   }
   const quota = (g) => (g.squadre ? Math.round((g.consegne / g.squadre) * 100) : 0);
   const max = Math.max(1, ...serie.map((g) => g.consegne));
@@ -429,23 +631,62 @@ function consegne(r) {
  * undefined = non ancora chiesti; null = la 022 non c'e' ancora nel database.
  */
 /**
- * «Chi è?» (048): quanti hanno giocato, giorno per giorno. Alex, 27/10: «in
- * admin voglio tabella con scritto in quanti ci giocano».
+ * Duello (093/094/100), il gioco del giorno che dal 06/12 ha preso il posto di
+ * «Chi è?». Alex, 10/12: «adesso c'è duello, quindi le statistiche su chi
+ * gioca quello». Per giorno: persone, media e record di risposte di fila (il
+ * tentativo migliore), chi ha riprovato e chi giocava per la prima volta.
+ * riprovano e nuovi arrivano con la 100 (admin_duello_giorni): prima si vede «—».
  */
-function gioco(righe) {
-  const titolo = (dx) => `<div class="a-sec"><b>Chi è?</b><span>${dx}</span></div>`;
+function duello(righe) {
+  const titolo = (dx) => `<div class="a-sec"><b>Duello</b><span>${dx}</span></div>`;
   if (righe === undefined) return '';
-  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>048</b>.</p>`;
+  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>093</b>.</p>`;
   if (!righe.length) return `${titolo('ultimi 14 giorni')}<p class="small muted" style="margin:0 2px">Ancora nessuno: le partite compaiono qui appena qualcuno gioca.</p>`;
   const sette = righe.slice(0, 7);
   const media = Math.round(sette.reduce((a, r) => a + r.giocatori, 0) / sette.length);
+  const n = (v) => (v == null ? '—' : v);
   return `${titolo(`${plurale(media, 'persona', 'persone')} al giorno, in media`)}
-    <div class="a-card adm-gioco"><table>
-      <thead><tr><th>Giorno</th><th>Giocano</th><th>Indovinano</th><th>Tentativi</th></tr></thead>
+    <div class="a-card adm-gioco adm-duello"><table>
+      <thead><tr><th>Giorno</th><th>Giocano</th><th>Nuovi</th><th>Riprov.</th><th>Media</th><th>Max</th></tr></thead>
       <tbody>${righe.map((r) => `<tr><td>${esc(dateIt(`${r.giorno}T12:00:00`))}</td><td><b>${r.giocatori}</b></td>
-        <td>${r.vinti} <small>(${r.giocatori ? Math.round((r.vinti / r.giocatori) * 100) : 0}%)</small></td>
-        <td>${r.media_tentativi == null ? '—' : fmt(Number(r.media_tentativi))}</td></tr>`).join('')}</tbody>
-    </table></div>`;
+        <td>${n(r.nuovi)}</td><td>${n(r.riprovano)}</td>
+        <td>${r.media_fila == null ? '—' : fmt(Number(r.media_fila))}</td><td>${n(r.migliore)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:-4px 2px 0">Media e Max = risposte giuste di fila, contando il tentativo migliore di ognuno; Riprov. = hanno usato il 2° o 3° tentativo.</p>`;
+}
+
+/**
+ * Il traguardo inviti (070, docs/CRESCITA.md): chi ha portato amici che
+ * giocano davvero. Serve a sapere chi ha raggiunto i 3 amici attivi e a chi
+ * consegnare il premio quando partira'.
+ */
+function inviti(righe) {
+  const titolo = (dx) => `<div class="a-sec"><b>Traguardo inviti</b><span>${dx}</span></div>`;
+  if (righe === undefined) return '';
+  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>070</b>.</p>`;
+  if (!righe.length) return `${titolo('3 amici attivi')}<p class="small muted" style="margin:0 2px">Ancora nessun amico arrivato da un invito.</p>`;
+  const fatti = righe.filter((r) => r.attivi >= 3).length;
+  return `${titolo(fatti ? `${plurale(fatti, 'persona ha', 'persone hanno')} raggiunto i 3 amici attivi` : 'nessuno ancora a 3 amici attivi')}
+    <div class="a-card adm-gioco"><table>
+      <thead><tr><th>Chi invita</th><th>Amici</th><th>Attivi</th></tr></thead>
+      <tbody>${righe.slice(0, 30).map((r) => `<tr><td>${esc(r.nome || '—')}${r.attivi >= 3 ? ' ✓' : ''}</td><td>${r.amici}</td><td><b>${r.attivi}</b></td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:0 2px">Attivo: arrivato dal link e ha confermato la formazione in 2 giornate diverse.</p>`;
+}
+
+/** Il traguardo inviti del FantaFutsal (futsal-15): 3 amici l'Aura del Titano (da sola), 10 la maglietta da consegnare. */
+function invitiFutsal(righe) {
+  const titolo = (dx) => `<div class="a-sec"><b>Traguardo inviti futsal</b><span>${dx}</span></div>`;
+  if (righe === undefined) return '';
+  if (righe === null) return `${titolo('da attivare')}<p class="small muted" style="margin:0 2px">Serve la SQL <b>futsal-15</b>.</p>`;
+  if (!righe.length) return `${titolo('3 aura · 10 maglietta')}<p class="small muted" style="margin:0 2px">Ancora nessun amico iscritto al futsal da un invito.</p>`;
+  const maglie = righe.filter((r) => r.attivi >= 10).length, aure = righe.filter((r) => r.attivi >= 3).length;
+  return `${titolo(maglie ? `${plurale(maglie, 'maglietta', 'magliette')} da consegnare` : aure ? `${plurale(aure, 'aura', 'aure')} del Titano` : 'nessuno ancora a 3 amici attivi')}
+    <div class="a-card adm-gioco adm-inv-fs"><table>
+      <thead><tr><th>Chi invita</th><th>Amici</th><th>Attivi</th></tr></thead>
+      <tbody>${righe.slice(0, 30).map((r) => `<tr><td>${esc(r.nome || '—')}${r.squadra ? ` <span class="muted">«${esc(r.squadra)}»</span>` : ''}${r.attivi >= 10 ? ' · <b>maglietta</b>' : r.attivi >= 3 ? ' · aura' : ''}</td><td>${r.amici}</td><td><b>${r.attivi}</b></td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="small muted" style="margin:0 2px">Attivo: iscritto al futsal dal link e con la squadra in campo in almeno una giornata chiusa. A 3 l'Aura del Titano arriva da sola; a 10 la maglietta Fantatitano x SanderBV la consegni tu.</p>`;
 }
 
 function errori(lista) {
@@ -559,6 +800,19 @@ function candidati(a) {
   const tutti = S.base.players.filter((p) => !p.doppioneDi && (!club || p.clubId === club.id));
   return tutti.map((p) => ({ p, n: punti(p) })).sort((x, y) => y.n - x.n || S.nomeVero(x.p).lastName.localeCompare(S.nomeVero(y.p).lastName)).slice(0, club ? 40 : 15);
 }
+/**
+ * Allenatori e staff (p2, 102): la richiesta ha la nota «Personaggio · staff ·
+ * <ruolo>» e non ha un giocatore del listone. Si verifica con una chiave
+ * proposta qui (staff_<club>_<cognome>, si puo' correggere): e' quella da
+ * usare in STAFF_ATTIVI (src/config.js) e per il file nel bucket.
+ */
+const ruoloStaff = (a) => (String(a.nota || '').match(/^Personaggio · staff · (.+)$/) || [])[1] || '';
+function chiaveStaff(a) {
+  const club = S.base.clubs.find((c) => c.name === a.squadra);
+  const cognome = String(a.nome || '').trim().split(/\s+/).at(-1).normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+  return `staff_${club?.id || 'x'}_${cognome || 'x'}`;
+}
+const chiaveStaffOk = (k) => /^staff_[a-z0-9]+_[a-z0-9]+$/.test(k || '');
 function calciatori(adesioni) {
   const intest = '<b>Calciatori: il consenso</b><span class="small muted" style="display:block;margin:2px 0 8px">Dalla pagina <b>fantatitano.site/#/giocatori</b> e dal banner in Home. Vale solo quello che verifichi tu: il codice arriva in DM a @fantatitano dal profilo del calciatore, o te lo scrive la sua società.</span>';
   if (adesioni === null) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Per vederle esegui nell'SQL Editor la SQL <b>041</b>.</p></div>`;
@@ -601,13 +855,27 @@ function resto(adesioni, stato, ordine) {
     const st = stato(a);
     const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
     const legato = a.player_id && S.playersById.get(a.player_id);
-    const tags = [a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
+    // staff: dalla nota (modulo p2) o scelto qui, per chi ha usato il modulo da giocatore (Amati, 11/12)
+    const memo = scelti.get(String(a.id)) || {};
+    const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
+    // del futsal: squadra «… Futsal» dal modulo, o giocatore del futsal (id «f…») segnato a mano (Rossini, 02/12)
+    const futsal = / Futsal$/.test(a.squadra || '') || /^f\d+$/.test(a.player_id || '');
+    const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
       a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
       a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : ''].filter(Boolean);
-    const memo = scelti.get(String(a.id)) || {};
     const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
-    const scegli = st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
-      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}</select>
+    const scegli = st === 'attesa' && futsal ? `<span class="small"><b>Futsal:</b> la verifica si apre con i personaggi del futsal (prossima settimana). Il codice tienilo da parte.</span>
+      <div class="azioni"><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
+      : st === 'attesa' && staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
+      <input class="field-input mono" id="ades-staff-${a.id}" data-ades-gioc="${a.id}" data-staff="1" value="${esc(memo.pid || chiaveStaff(a))}" autocomplete="off" spellcheck="false">
+      <span class="small muted">Non è nel listone: con questa chiave va in STAFF_ATTIVI (src/config.js) e compare nella scheda della squadra.</span>
+      ${ruoloStaff(a) ? '' : `<span class="small">Ha usato il modulo da giocatore (testo ${esc((a.versione || '').split(' · ')[0] || '?')}): il ruolo nello staff lo scrivi tu in STAFF_ATTIVI. <button class="chip" type="button" data-ades-giocatore="${a.id}">È un giocatore</button></span>`}
+      <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
+      <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
+      ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
+      <div class="azioni"><button class="chip" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
+      : st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
+      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}${/^Personaggio/.test(a.nota || '') ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
       <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
       <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
       ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
@@ -615,8 +883,10 @@ function resto(adesioni, stato, ordine) {
     return `<div class="adm-ades">
       <div class="riga1"><b>${esc(a.nome)}</b><span class="stato-ades ${st}">${pill}</span></div>
       <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(S.nomeVero(legato).lastName)} ${esc(S.nomeVero(legato).firstName)}` : ''}</span>
+      <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(S.nomeVero(legato).lastName)} ${esc(S.nomeVero(legato).firstName)}` : staff && a.player_id ? ` · staff <b class="mono">${esc(a.player_id)}</b>` : ''}</span>
       ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
+      ${st === 'ritirato' && /^Personaggio/.test(a.nota || '') && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
+    ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da ${STAFF_ATTIVI[a.player_id] ? 'STAFF_ATTIVI' : 'PERSONAGGI_ATTIVI'} (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : ''}
       ${scegli}
       <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
     </div>`;
@@ -717,6 +987,7 @@ function daConfermare(list) {
       <div class="riga"><span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || '')}</span></span>
         <span class="tag"><i class="sos">da confermare</i></span></div>
       <div class="dati"><span>iscritto ${quando(u.iscritto)}</span><span>ultima mail ${quando(u.mail_inviata)}</span></div>
+      ${suggerisciEmail(u.email) ? `<p class="small refuso-mail">E-mail scritta male? Forse <b>${esc(suggerisciEmail(u.email))}</b>: a questo indirizzo non arriva niente. «Conferma io» lo fa entrare lo stesso, con l'e-mail come l'ha scritta.</p>` : ''}
       <div class="azioni"><button class="chip" data-conferma="${esc(u.id)}" data-mail="${esc(u.email || '')}">Conferma io</button></div>
     </div>`).join('')}</div>
     <p class="small muted">«Conferma io» attiva l'account senza la mail di conferma e gli scrive che può entrare con la sua e-mail e la sua password, senza crearne un altro.</p>
@@ -731,6 +1002,21 @@ function daConfermare(list) {
  * tasto: il database li rifiuterebbe tutti. Qui si nascondono soltanto i
  * tasti che non servono: a decidere resta il database.
  */
+/** A che gioco gioca (078, Alex 01/12): leghe del calcio, squadra e leghe del futsal. */
+function giochiDi(u) {
+  const calcio = `calcio: ${u.leghe ? plurale(u.leghe, 'lega', 'leghe') : 'nessuna lega'}`;
+  const futsal = u.futsal_squadra === undefined ? '' : u.futsal_squadra
+    ? ` · futsal: «${esc(u.futsal_squadra)}»${u.futsal_leghe ? `, ${plurale(u.futsal_leghe, 'lega', 'leghe')}` : ''}` : ' · futsal: no';
+  return calcio + futsal;
+}
+/** Quante persone per gioco, su tutti gli iscritti all'app. */
+function giochiConteggi(c) {
+  if (c === undefined) return '';
+  if (c === null) return '<p class="small muted">Per i numeri di calcio e futsal serve la SQL <b>078</b>.</p>';
+  const v = [['Iscritti', c.persone], ['Calcio', c.calcio], ['Futsal', c.futsal], ['Tutti e due', c.entrambi], ['Nessuno', c.nessuno]];
+  return `<div class="adm-giochi">${v.map(([k, n]) => `<span><b>${n ?? 0}</b>${k}</span>`).join('')}</div>
+    <p class="small muted" style="margin:-2px 2px 8px">Calcio = in almeno una lega del fantacalcio; futsal = ha la squadra del FantaFutsal.</p>`;
+}
 function persone(list) {
   if (!list) return `<p class="small muted">Sto cercando…</p>`;
   if (!list.length) return `<p class="small muted">Nessuno con questo nome${S.isOwner() ? ' o indirizzo' : ''}.</p>`;
@@ -738,13 +1024,13 @@ function persone(list) {
   return `<div class="vlist">${list.map((u) => `<div class="adm-u">
     <div class="riga">
       <span class="nm"><b>${esc(u.nome || '—')}</b><span>${esc(u.email || 'e-mail non disponibile')}</span></span>
-      <span class="tag">${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
+      <span class="tag">${u.leghe ? '<i class="calcio">calcio</i>' : ''}${u.futsal_squadra ? '<i class="futsal">futsal</i>' : ''}${u.id === prop ? '<i class="adm">proprietario</i>' : ''}${u.is_admin && u.id !== prop ? '<i class="adm">admin</i>' : ''}${u.is_judge ? '<i class="giu">giudice</i>' : ''}${u.sospeso ? '<i class="sos">sospeso</i>' : ''}</span>
     </div>
     <div class="dati">
       <span>iscritto ${quando(u.iscritto)}</span>
       <span>ultimo accesso ${quando(u.ultimo_accesso)}</span>
       <span>${u.email_confermata ? 'e-mail confermata' : '<b>e-mail NON confermata</b>'}</span>
-      <span>${u.leghe} ${u.leghe === 1 ? 'lega' : 'leghe'}</span>
+      <span>${giochiDi(u)}</span>
     </div>
     ${u.id === prop ? '' : `<div class="azioni">
       <button class="chip" data-ruolo="is_judge:${esc(u.id)}:${u.is_judge ? 'off' : 'on'}">${u.is_judge ? 'Togli giudice' : 'Fai giudice'}</button>
@@ -795,6 +1081,70 @@ function leghe(list) {
 }
 
 /**
+ * LE LEGHE DEL FANTAFUTSAL (079). Alex, 01/12: «vedere anche sul futsal chi
+ * crea leghe e se ce ne sono di private». Sopra quelle del calcio, perché
+ * sono poche: quante sono, quante private, chi le ha create.
+ */
+const plur = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`;
+
+/**
+ * I PREMI DELLE CLASSIFICHE DEL FUTSAL (futsal-17, Alex 10/12: «non riesco a
+ * modificarli»). Il riquadro «Premi» della generale, delle Serie e della Coppa
+ * si riempie da qui; finché una classifica non ne ha, nell'app resta «Premi in
+ * arrivo a breve». Stesso posto della stessa classifica = si sostituisce.
+ */
+const CLASSIFICHE_FS = [['generale', 'Classifica generale'], ['guaita', 'Serie Guaita'], ['cesta', 'Serie Cesta'], ['montale', 'Serie Montale'], ['coppa', 'Coppa FantaFutsal']];
+let pfBozza = null;
+function premiFutsal(list) {
+  const testa = `<div class="a-sec"><b>Premi futsal</b><span>${Array.isArray(list) ? plur(list.length, 'premio', 'premi') : ''}</span></div>`;
+  if (list === undefined) return `${testa}<p class="small muted">Sto guardando…</p>`;
+  if (list === 'assente') return `${testa}<p class="small muted">Manca la tabella sul database (futsal-17): i premi si scrivono appena è applicata.</p>`;
+  if (!Array.isArray(list)) return `${testa}<p class="small muted">I premi non si leggono, per ora: riprova più tardi.</p>`;
+  const b = pfBozza || {};
+  const righe = CLASSIFICHE_FS.map(([k, nome]) => {
+    const sue = list.filter((x) => x.classifica === k).sort((x, y) => x.posto - y.posto);
+    return `<div class="adm-u"><div class="riga"><span class="nm"><b>${nome}</b><span>${sue.length ? plur(sue.length, 'premio', 'premi') : 'nell\'app: «Premi in arrivo a breve»'}</span></span></div>
+      ${sue.map((x) => `<div class="dati"><span><b>${x.posto}º posto</b> · ${esc(x.premio)}${x.offerto_da ? ` · offerto da ${esc(x.offerto_da)}` : ''}</span></div>
+        <div class="azioni"><button class="chip" data-pf-mod="${k}|${x.posto}">Modifica</button><button class="chip" data-pf-del="${k}|${x.posto}">Togli</button></div>`).join('')}</div>`;
+  }).join('');
+  return `${testa}<div class="vlist adm-pf">${righe}</div>
+    <div class="a-card adm-pf-form"><b>${pfBozza ? 'Modifica il premio' : 'Aggiungi un premio'}</b>
+      <label class="lbl" for="pf-cl">Classifica</label>
+      <select class="select" id="pf-cl">${CLASSIFICHE_FS.map(([k, nome]) => `<option value="${k}"${b.classifica === k ? ' selected' : ''}>${nome}</option>`).join('')}</select>
+      <label class="lbl" for="pf-posto">Posto</label>
+      <input class="field-input" id="pf-posto" type="number" min="1" max="10" inputmode="numeric" value="${esc(String(b.posto || 1))}">
+      <label class="lbl" for="pf-premio">Premio</label>
+      <input class="field-input" id="pf-premio" maxlength="120" placeholder="es. una cena per due" value="${esc(b.premio || '')}" autocomplete="off">
+      <label class="lbl" for="pf-da">Offerto da <span class="muted">(facoltativo)</span></label>
+      <input class="field-input" id="pf-da" maxlength="80" placeholder="es. il nome del locale" value="${esc(b.offerto_da || '')}" autocomplete="off">
+      <div class="azioni"><button class="a-btn" id="pf-salva">Salva</button>${pfBozza ? '<button class="a-btn sec" id="pf-annulla">Annulla</button>' : ''}</div>
+    </div>
+    <p class="small muted">Lo stesso posto della stessa classifica si sostituisce. Il premio compare nell'app alla prossima apertura del futsal; i premi sono una promessa fra persone: l'app li mostra, non li consegna.</p>`;
+}
+
+function legheFutsal(list) {
+  const testa = `<div class="a-sec"><b>FantaFutsal</b><span>${Array.isArray(list) ? plur(list.length, 'lega', 'leghe') : ''}</span></div>`;
+  if (list == null) return `${testa}<p class="small muted">Sto guardando…</p>`;
+  if (list === 'assente') return `${testa}<p class="small muted">Manca la funzione sul database (079): le leghe del futsal compaiono appena è applicata.</p>`;
+  if (!Array.isArray(list)) return `${testa}<p class="small muted">Le leghe del futsal non si leggono, per ora: riprova più tardi.</p>`;
+  if (!list.length) return `${testa}<p class="small muted">Nessuna lega del futsal, per ora.</p>`;
+  const private_ = list.filter((l) => !l.pubblica).length;
+  const creatori = new Set(list.map((l) => l.creatore || '—')).size;
+  const stato = (l) => (l.tipo === 'testa' ? (l.avvio_giornata ? `scontri dalla ${l.avvio_giornata}ª` : `parte dalla ${l.dalla_giornata || 1}ª`) : `punti dalla ${l.dalla_giornata || 1}ª`);
+  return `${testa}<p class="small muted adm-fs-conti">${plur(private_, 'privata', 'private')} · ${plur(list.length - private_, 'pubblica', 'pubbliche')} · create da ${plur(creatori, 'persona', 'persone')}</p>
+    <div class="vlist adm-fs-leghe">${list.map((l) => {
+    const premio = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];
+    return `<div class="adm-u">
+      <div class="riga"><span class="nm"><b>${esc(l.nome)}</b><span>creata da ${esc(l.creatore || '—')}${l.creatore_squadra ? ` («${esc(l.creatore_squadra)}»)` : ''} · ${quando(l.creata)}</span></span>
+        <span class="tag">${l.pubblica ? '<i class="adm">pubblica</i>' : '<i class="giu">privata</i>'}</span></div>
+      <div class="dati"><span>${plur(l.membri, 'squadra', 'squadre')}${l.pubblica ? ` su ${l.max_membri}` : ''}</span>
+        <span>${l.tipo === 'testa' ? 'testa a testa' : 'a somma di punti'}</span>
+        <span>${stato(l)}</span>
+        ${premio ? `<span>in palio: ${esc(premio.premio)}</span>` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+
+/**
  * Gli sponsor, dalla console.
  *
  * Il modulo e' uno solo: vuoto crea, con un id modifica. Due moduli separati
@@ -809,17 +1159,29 @@ const oggiISO = () => new Date().toISOString().slice(0, 10);
  * l'app dieci volte in un giorno vale uno. E' un numero piu' piccolo e piu'
  * difendibile — al primo controllo di uno sponsor serio, l'altro si sgonfia.
  */
-function rendiconto(id) {
-  const r = S.rendicontoSponsor(id);
+function rendiconto(x) {
+  const r = S.rendicontoSponsor(x.id);
   if (!r.viste && !r.tocchi) return '<span class="sp-conti muted">nessuna vista ancora registrata</span>';
-  const pct = r.ctr === null ? '—' : `${(r.ctr * 100).toFixed(1).replace('.', ',')}%`;
+  const pct = (c) => (c === null ? '—' : `${(c * 100).toFixed(1).replace('.', ',')}%`);
   const pl = (n, uno, molti) => `<b>${n}</b> ${n === 1 ? uno : molti}`;
-  return `<span class="sp-conti">${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct}
-    <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>`;
+  // PER POSTO (081): chi paga vuole sapere quale spazio rende. Il totale
+  // resta in cima, sotto la Home e la cornice (formazione del calcio e
+  // squadra del futsal).
+  const posto = (chiave, nome) => {
+    const p = S.rendicontoSponsor(x.id, chiave);
+    return `<span class="sp-conti sp-posto">${nome}: ${pl(p.viste, 'vista', 'viste')} · ${pl(p.tocchi, 'tocco', 'tocchi')} · ${pct(p.ctr)}
+      <span class="muted">(7 giorni: ${p.viste7} / ${p.tocchi7})</span></span>`;
+  };
+  return `<span class="sp-conti">Totale: ${pl(r.viste, 'vista', 'viste')} · ${pl(r.tocchi, 'tocco', 'tocchi')} · ${pct(r.ctr)}
+    <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>
+    ${x.livello === 'partner'
+    // i partner (101): la fila in Home e nel futsal; poi la pagina, per tutti
+    ? `${posto('fila', 'Fila in Home')}${posto('fila_futsal', 'Fila nel futsal')}`
+    : `${posto('home', 'Home')}${['formazione', 'futsal'].map((k) => (x.cornice || S.rendicontoSponsor(x.id, k).viste ? posto(k, k === 'futsal' ? 'Futsal' : 'Formazione') : '')).join('')}`}${S.rendicontoSponsor(x.id, 'pagina').viste ? posto('pagina', 'Pagina sponsor') : ''}`;
 }
 function sponsor() {
   const elenco = S.sponsorTutti();
-  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '' };
+  const b = spBozza || { nome: '', claim: '', logo: '', link: '', dal: oggiISO(), al: '', attivo: true, lega: '', livello: 'principale', cornice: false, colore: '', scritta: '', simbolo: '', simboloSx: '' };
   const oggi = oggiISO();
   const stato = (x) => (!x.attivo ? ['spento', 'sos'] : x.dal > oggi ? ['programmato', ''] : x.al && x.al < oggi ? ['scaduto', 'sos'] : ['in corso', 'ok']);
   // A CHI APPARTIENE LO SPAZIO (021). Nell'elenco conta piu' di quello che
@@ -827,14 +1189,14 @@ function sponsor() {
   // distinguono solo da qui.
   const elencoLeghe = cache.leghe || [];
   const nomeLega = (id) => elencoLeghe.find((l) => l.id === id)?.nome || 'una lega';
-  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.claim ? ` · ${x.claim}` : '');
+  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.livello === 'partner' ? ' · partner: fila piccola + pagina sponsor' : x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
   return `<div class="adm-sp">
     ${elenco.length ? elenco.map((x) => { const [testo, cls] = stato(x); return `<div class="adm-u">
       <div class="riga">
         <div class="nm"><b>${esc(x.nome)}</b><span>${esc(dove(x))} · dal ${esc(x.dal)}${x.al ? ` al ${esc(x.al)}` : ' (senza scadenza)'}</span></div>
         <span class="tag"><i class="${cls}">${testo}</i></span>
       </div>
-      ${rendiconto(x.id)}
+      ${rendiconto(x)}
       ${S.isOwner() ? `<div class="azioni">
         <button class="chip" data-sp-mod="${esc(x.id)}">Modifica</button>
         <button class="chip" data-sp-del="${esc(x.id)}">Elimina</button>
@@ -855,6 +1217,22 @@ function sponsor() {
       ${elencoLeghe.map((l) => `<option value="${esc(l.id)}"${b.lega === l.id ? ' selected' : ''}>Solo in ${esc(l.nome)}</option>`).join('')}
     </select>
     <p class="small muted" style="margin:4px 2px 0">Legato a una lega, lo vede solo chi ci gioca dentro — è quello che compra chi paga per la propria lega. «Tutta l'app» è il banner di sempre.</p>
+    <label class="lbl" for="sp-livello">Livello</label>
+    <select class="field-input" id="sp-livello">
+      <option value="principale"${b.livello === 'partner' ? '' : ' selected'}>Principale: fascia grande in Home (e cornice, se accesa)</option>
+      <option value="partner"${b.livello === 'partner' ? ' selected' : ''}>Partner: fila piccola «Con il sostegno di» in Home e futsal</option>
+    </select>
+    <p class="small muted" style="margin:4px 2px 0">Il principale è uno alla volta (il più recente). I partner possono essere quanti si vuole: stanno tutti nella fila, che cambia ordine ogni giorno. Tutti compaiono nella pagina «I nostri sponsor» e nel menu. Per i partner il logo va quadrato.</p>
+    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione (calcio e futsal, solo principale)</label>
+    <div class="sp-date">
+      <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
+      <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>
+    </div>
+    <div class="sp-date">
+      <span><label class="lbl" for="sp-simbolo-sx">Prodotto a sinistra</label><input class="field-input" id="sp-simbolo-sx" value="${esc(b.simboloSx || '')}" placeholder="vuoto = come a destra"></span>
+      <span><label class="lbl" for="sp-simbolo">Prodotto a destra</label><input class="field-input" id="sp-simbolo" value="${esc(b.simbolo || '')}" placeholder="/media/sponsor/nome-prodotto.png"></span>
+    </div>
+    <p class="small muted" style="margin:4px 2px 0">La cornice ha la scritta sopra (o il nome, se manca), il nome sui lati con un prodotto a metà (immagine orizzontale, sfondo trasparente, entra un po' nel campo) e la riga sotto. Su un colore chiaro le scritte diventano nere: la scritta allora va scura. Viste e tocchi si contano a parte.</p>
     <label class="lbl"><input type="checkbox" id="sp-attivo" ${b.attivo ? 'checked' : ''}> Acceso</label>
     <div class="chips" style="margin-top:10px"><button class="a-btn" id="sp-salva">${b.id ? 'Salva le modifiche' : 'Aggiungi'}</button>
       ${b.id ? '<button class="chip" id="sp-annulla">Annulla</button>' : ''}</div>`
@@ -954,7 +1332,8 @@ export const adminConsole = {
       <button class="${aTab === 'squadre' ? 'on' : ''}" data-atab="squadre">Squadre</button>
       <button class="${aTab === 'leghe' ? 'on' : ''}" data-atab="leghe">Leghe</button>
       <button class="${aTab === 'sponsor' ? 'on' : ''}" data-atab="sponsor">Sponsor</button>
-      <button class="${aTab === 'shop' ? 'on' : ''}" data-atab="shop">Shop</button></div></div>`;
+      <button class="${aTab === 'shop' ? 'on' : ''}" data-atab="shop">Shop</button>${S.isOwner() ? `
+      <button class="${aTab === 'attivita' ? 'on' : ''}" data-atab="attivita">Attività</button>` : ''}</div></div>`;
     let corpo = '';
     // Sul telefono i blocchi restano in colonna, nell'ordine di sempre (lo
     // dice il CSS con `order`); dal computer diventano un cruscotto: i numeri
@@ -965,21 +1344,22 @@ export const adminConsole = {
         <section class="d-kpi">${numeri(cache.numeri)}</section>
         <section class="d-acc">${accessi(cache.accessi)}</section>
         <section class="d-con">${consegne(cache.numeri)}</section>
-        <section class="d-gio">${gioco(cache.gioco)}</section>
+        <section class="d-gio">${duello(cache.duello)}${inviti(cache.inviti)}${invitiFutsal(cache.invitiFs)}</section>
         <section class="d-err">${errori(cache.errori)}</section>
         <section class="d-isc">${andamento(cache.persone)}</section>
       </div>`;
     }
     else if (aTab === 'formazioni') corpo = formazioni(cache.formazioni ?? null);
     else if (aTab === 'persone') {
-      corpo = `${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
+      corpo = `${giochiConteggi(cache.giochi)}${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
         ${persone(cache.persone)}`;
     } else if (aTab === 'squadre') {
       corpo = `<input class="field-input" id="adm-cerca" placeholder="Cerca per squadra, fantallenatore o lega" value="${esc(cerca)}" autocomplete="off">
         ${squadre(cache.squadre)}`;
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
-    else corpo = leghe(cache.leghe);
+    else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
+    else corpo = `${premiFutsal(cache.premiFs)}${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
       ${corpo}
@@ -996,7 +1376,9 @@ export const adminConsole = {
         if (aTab === 'numeri' && !cache.numeri) { cache.numeri = await S.adminRiepilogo(); ctx.render(); }
         if (aTab === 'numeri' && cache.adesioni === undefined && S.isOwner()) { await ricaricaConsensi(); ctx.render(); }
         if (aTab === 'numeri' && cache.errori === undefined) { cache.errori = await S.caricaErrori(7); ctx.render(); }
-        if (aTab === 'numeri' && cache.gioco === undefined) { cache.gioco = await S.adminGiocoConteggi(14); ctx.render(); }
+        if (aTab === 'numeri' && cache.duello === undefined) { cache.duello = await S.adminDuelloConteggi(14); ctx.render(); }
+        if (aTab === 'numeri' && cache.inviti === undefined) { cache.inviti = await S.adminTraguardoInviti(); ctx.render(); }
+        if (aTab === 'numeri' && cache.invitiFs === undefined) { cache.invitiFs = await S.adminFutsalTraguardo(); ctx.render(); }
         if (aTab === 'numeri' && cache.accessi === undefined) { cache.accessi = await S.adminAccessi(14); ctx.render(); }
         // l'andamento si disegna sull'elenco delle persone: la scheda dei
         // numeri lo chiede una volta e poi resta in cache come le altre
@@ -1006,9 +1388,32 @@ export const adminConsole = {
           try { cache.formazioni = await S.adminFormazioni(S.giornataDaSchierare()); } catch (e) { cache.formazioni = { errore: e.message }; }
           ctx.render();
         }
+        if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
+          caricoAttivita = true;
+          try {
+            const [att, prov, nat, arr] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null), S.adminArrivi().catch(() => null)]);
+            cache.attivita = att && { ...att, provenienza: prov, natale: nat, arrivi: arr };
+          } finally { caricoAttivita = false; }
+          ctx.render();
+        }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
+        if (aTab === 'leghe' && cache.premiFs === undefined) {
+          cache.premiFs = null;
+          try { cache.premiFs = await S.futsalPremi(); } catch (e) { cache.premiFs = /futsal_premi|does not exist|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
+          ctx.render();
+        }
+        if (aTab === 'leghe' && cache.legheFutsal === undefined) {
+          cache.legheFutsal = null;
+          try { cache.legheFutsal = await S.adminFutsalLeghe(200); } catch (e) { cache.legheFutsal = /admin_futsal_leghe|function|schema cache/i.test(e.message || '') ? 'assente' : { errore: e.message }; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.proprietario === undefined) { cache.proprietario = await S.proprietarioApp(); ctx.render(); }
         if (aTab === 'persone' && !cache.persone) { cache.persone = await S.adminPersone(cerca, 100); ctx.render(); }
+        if (aTab === 'persone' && cache.giochi === undefined) {
+          // senza la 078 la funzione non c'e': lo si dice, non e' un errore
+          try { cache.giochi = await S.adminGiochiConteggi(); } catch { cache.giochi = null; }
+          ctx.render();
+        }
         if (aTab === 'persone' && cache.daConfermare === undefined) {
           // senza la 030 la funzione non c'e': lo si dice, non e' un errore
           try { cache.daConfermare = await S.adminDaConfermare(); } catch (e) { cache.daConfermare = /admin_da_confermare|function|schema cache/i.test(e.message || '') ? 'assente' : null; }
@@ -1051,11 +1456,14 @@ export const adminConsole = {
       const memo = scelti.get(id) || {};
       if (f && f.files?.[0]) memo.file = f.files[0];
       if (g) memo.pid = g.value;
+      // «allenatore o staff» dal menu: la riga diventa quella dello staff, con la chiave proposta
+      if (g && g.value === '__staff') { memo.staff = true; memo.pid = undefined; scelti.set(id, memo); ctx.render(); return; }
       scelti.set(id, memo);
     });
     root.querySelector('main').addEventListener('click', async (e) => {
       const t = e.target.closest('[data-atab]');
-      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; ctx.render(); return; }
+      // Attività si rilegge a ogni tocco: il giorno del lancio i numeri cambiano di minuto in minuto
+      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; ctx.render(); return; }
       const sf = e.target.closest('[data-shop-filtro]');
       if (sf) { shopTutti = sf.dataset.shopFiltro === 'tutti'; cache.shop = undefined; ctx.render(); return; }
       const ss = e.target.closest('[data-shop-stato]');
@@ -1084,6 +1492,32 @@ export const adminConsole = {
         } catch (err) { ctx.toast(err.message || 'Non è stato possibile'); fc.disabled = false; }
         return;
       }
+      const pfm = e.target.closest('[data-pf-mod]');
+      if (pfm) {
+        const [cl, posto] = pfm.dataset.pfMod.split('|');
+        pfBozza = { ...(Array.isArray(cache.premiFs) ? cache.premiFs : []).find((x) => x.classifica === cl && String(x.posto) === posto) };
+        ctx.render(); root.querySelector('#pf-premio')?.focus(); return;
+      }
+      if (e.target.closest('#pf-annulla')) { pfBozza = null; ctx.render(); return; }
+      const pfd = e.target.closest('[data-pf-del]');
+      if (pfd) {
+        const [cl, posto] = pfd.dataset.pfDel.split('|');
+        const nome = (CLASSIFICHE_FS.find(([k]) => k === cl) || [])[1] || cl;
+        if (!confirm(`Togliere il premio del ${posto}º posto (${nome})? Sparisce dall'app.`)) return;
+        try { await S.togliPremioFutsal(cl, Number(posto)); cache.premiFs = await S.futsalPremi(); ctx.toast('Tolto'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile'); }
+        return;
+      }
+      if (e.target.closest('#pf-salva')) {
+        const v = (id) => root.querySelector(id)?.value.trim() || '';
+        const dati = { classifica: v('#pf-cl'), posto: Number(v('#pf-posto')), premio: v('#pf-premio'), offerto_da: v('#pf-da') };
+        if (!CLASSIFICHE_FS.some(([k]) => k === dati.classifica)) { ctx.toast('Scegli la classifica'); return; }
+        if (!Number.isInteger(dati.posto) || dati.posto < 1 || dati.posto > 10) { ctx.toast('Il posto va da 1 a 10'); return; }
+        if (!dati.premio) { ctx.toast('Scrivi il premio'); return; }
+        try { await S.salvaPremioFutsal(dati); pfBozza = null; cache.premiFs = await S.futsalPremi(); ctx.toast('Premio salvato'); ctx.render(); }
+        catch (err) { ctx.toast(err.message || 'Non è stato possibile salvare'); }
+        return;
+      }
       const mod = e.target.closest('[data-sp-mod]');
       if (mod) { spBozza = { ...S.sponsorTutti().find((x) => x.id === mod.dataset.spMod) }; ctx.render(); return; }
       const del = e.target.closest('[data-sp-del]');
@@ -1099,8 +1533,9 @@ export const adminConsole = {
         const v = (id) => root.querySelector(id)?.value.trim() || '';
         const dati = { id: spBozza?.id, nome: v('#sp-nome'), claim: v('#sp-claim'), logo: v('#sp-logo'),
           link: v('#sp-link'), dal: v('#sp-dal') || oggiISO(), al: v('#sp-al'), attivo: !!root.querySelector('#sp-attivo')?.checked,
-          lega: v('#sp-lega') };
+          lega: v('#sp-lega'), livello: v('#sp-livello') === 'partner' ? 'partner' : 'principale', haLivello: !!spBozza?.haLivello, cornice: !!root.querySelector('#sp-cornice')?.checked, colore: v('#sp-colore'), scritta: v('#sp-scritta'), simbolo: v('#sp-simbolo'), simboloSx: v('#sp-simbolo-sx') };
         if (!dati.nome) { ctx.toast('Serve almeno il nome'); return; }
+        if (dati.colore && !/^#[0-9a-f]{6}$/i.test(dati.colore)) { ctx.toast('Il colore va scritto come #111111'); return; }
         if (dati.al && dati.al < dati.dal) { ctx.toast('La fine viene prima dell\'inizio'); return; }
         try { await S.salvaSponsor(dati); spBozza = null; ctx.toast('Salvato'); ctx.render(); }
         catch (err) { ctx.toast(err.message || 'Non è stato possibile salvare'); }
@@ -1184,21 +1619,27 @@ export const adminConsole = {
         catch (err) { ctx.toast(err.message || 'Non è stato possibile'); ri.disabled = false; }
         return;
       }
+      const tg = e.target.closest('[data-ades-giocatore]');
+      if (tg) { const memo = scelti.get(tg.dataset.adesGiocatore) || {}; memo.staff = false; memo.pid = undefined; scelti.set(tg.dataset.adesGiocatore, memo); ctx.render(); return; }
       const av = e.target.closest('[data-ades-ver]');
       if (av) {
         const [id, come] = av.dataset.adesVer.split('|');
         const a = (cache.adesioni || []).find((x) => String(x.id) === id); if (!a) return;
         const memo = scelti.get(id) || {};
-        const pid = root.querySelector(`[data-ades-gioc="${id}"]`)?.value || memo.pid;
-        const p = pid && S.playersById.get(pid); if (!p) { ctx.toast('Scegli prima quale giocatore è'); return; }
+        const pid = (root.querySelector(`[data-ades-gioc="${id}"]`)?.value || memo.pid || '').trim();
+        const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
+        const p = !staff && pid && S.playersById.get(pid);
+        if (staff ? !chiaveStaffOk(pid) : !p) { ctx.toast(staff ? 'La chiave dello staff è staff_società_cognome, minuscole senza spazi' : 'Scegli prima quale giocatore è'); return; }
         const file = root.querySelector(`[data-ades-file="${id}"]`)?.files?.[0] || memo.file;
         if (!file) { ctx.toast('Allega lo screenshot del messaggio: è la prova della verifica'); return; }
         if (file.size > 20 * 1024 * 1024) { ctx.toast('Lo screenshot supera 20 MB'); return; }
-        const chi = `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}`;
-        if (!confirm(`Confermi che ${a.nome} è ${chi}, verificato ${come === 'societa' ? 'dalla società' : 'via Instagram'}? ${a.scelta === 'aderisco' ? 'Avrà il bollino «Ha aderito».' : 'Nell\'app comparirà come «Giocatore».'}`)) return;
+        const via = come === 'societa' ? 'dalla società' : 'via Instagram';
+        const domanda = staff ? `Confermi che ${a.nome} è ${ruoloStaff(a) ? staff.toLowerCase() : 'dello staff'} (${a.squadra}), verificato ${via}? La chiave del personaggio sarà ${pid}.`
+          : `Confermi che ${a.nome} è ${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}, verificato ${via}? ${a.scelta === 'aderisco' ? 'Avrà il bollino «Ha aderito».' : 'Nell\'app comparirà come «Giocatore».'}`;
+        if (!confirm(domanda)) return;
         av.disabled = true;
         try {
-          await S.verificaAdesione(a, come, p.id, file);
+          await S.verificaAdesione(a, come, staff ? pid : p.id, file);
           scelti.delete(id);
           // un «non voglio comparire» verificato chiude i «ci sto» di prima dello stesso giocatore
           if (a.scelta === 'escludimi') {

@@ -46,3 +46,16 @@ Lo script ritaglia la sagoma, la centra e genera:
 
 Lo script accetta sia un originale nero su bianco (soglia automatica, così gli artefatti
 JPEG non lasciano un velo sullo sfondo) sia un PNG già ritagliato con trasparenza.
+
+
+# Firma e-mail (Gmail)
+
+Cartella `media/email/`: immagini della firma di Alex in Gmail, lette da
+`https://fantatitano.site/media/email/…`. Non rinominarle e non toglierle:
+le mail già inviate le caricano da qui.
+
+| File | Cosa |
+|---|---|
+| `logo.png` | icona dell'app (corona bianca su azzurro), 144×144, mostrata a 72 px |
+| `facebook.png`, `instagram.png`, `appstore.png` | icone azzurre #197DBC, 48×48, mostrate a 24 px |
+| `instagram-futsal.png` | icona arancio #FF4B2B per @fantatitano.futsal |

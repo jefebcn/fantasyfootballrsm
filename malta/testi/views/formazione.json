@@ -1,0 +1,6 @@
+[
+  ["\">FM ${fmNum(r.media)}</i>", "\">FA ${fmNum(r.media)}</i>"],
+  ["fm-nd\">FM –</span>", "fm-nd\">FA –</span>"],
+  [")}\">FM ${fmNum(r.media)}</span>", ")}\">FA ${fmNum(r.media)}</span>"],
+  ["'<span class=\"cap\">V</span>'", "'<span class=\"cap\">VC</span>'"]
+]

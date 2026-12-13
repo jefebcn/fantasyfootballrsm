@@ -3,6 +3,7 @@
  * Ogni funzione ritorna dati già nel formato usato da state.js.
  */
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_JS, SUPABASE_TIMEOUT_MS, FUNZIONE_AVVISI } from './config.js';
+import { origine } from './origine.js';
 
 let sb = null; let cfg = null; let providers = {}; let external = false; let settings = null;
 export function config() {
@@ -141,7 +142,7 @@ export function translate(error) {
   if (m.includes('redirect') || m.includes('not allowed')) return 'Indirizzo di ritorno non autorizzato: va aggiunto ai Redirect URLs su Supabase.';
   if (m.includes('signups not allowed')) return 'Le registrazioni sono chiuse su questo progetto.';
   if (m.includes('more than one relationship') || m.includes('pgrst201')) return 'Il database ha più di un collegamento fra queste tabelle e la richiesta è ambigua: va indicata la chiave da usare.';
-  if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Nessuna connessione al server.';
+  if (m.includes('failed to fetch') || m.includes('networkerror') || m.includes('load failed') || m.includes('network request failed')) return 'Nessuna connessione al server.';
   // la formazione dopo il lock (004): il database la rifiuta con la regola di sicurezza
   if (m.includes('row-level security') && m.includes('"lineups"')) return 'La consegna per questa giornata è chiusa: la formazione non è stata salvata.';
   if (m.includes('invalid input syntax for type uuid')) return 'Il database non è pronto per Clerk: esegui la migrazione 001-identita-esterna.sql nell\'SQL Editor.';
@@ -194,7 +195,7 @@ export async function revocaApple(codice) {
 export const conApple = (u) => !!(u?.app_metadata?.providers || []).includes('apple') || !!(u?.identities || []).some((i) => i.provider === 'apple');
 export async function signInPassword(email, password) { return authCall(sb.auth.signInWithPassword({ email, password })); }
 export async function signUpPassword(email, password, displayName, redirectTo) {
-  const data = await authCall(sb.auth.signUp({ email, password, options: { data: { display_name: displayName }, emailRedirectTo: redirectTo } }));
+  const data = await authCall(sb.auth.signUp({ email, password, options: { data: { display_name: displayName, iscritto_da: origine() }, emailRedirectTo: redirectTo } }));
   // Con la conferma e-mail attiva la sessione non c'è: serve aprire il link ricevuto.
   // MA se l'e-mail ha GIA' un account Supabase non lo dice (per non rivelare
   // chi e' iscritto): risponde come a un'iscrizione riuscita, con l'utente
@@ -205,7 +206,7 @@ export async function signUpPassword(email, password, displayName, redirectTo) {
   const giaIscritto = !data.session && Array.isArray(data.user?.identities) && data.user.identities.length === 0;
   return { user: data.user, needsConfirmation: !data.session && !giaIscritto, giaIscritto };
 }
-export async function signInLink(email, redirectTo) { return authCall(sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: true } })); }
+export async function signInLink(email, redirectTo) { return authCall(sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo, shouldCreateUser: true, data: { iscritto_da: origine() } } })); }
 export async function verifyOtp(email, token) { return authCall(sb.auth.verifyOtp({ email, token: token.trim(), type: 'email' })); }
 export async function resendConfirmation(email, redirectTo) { return authCall(sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectTo } })); }
 export async function resetPassword(email, redirectTo) { return authCall(sb.auth.resetPasswordForEmail(email, { redirectTo })); }
@@ -306,7 +307,7 @@ export async function reclutatiDi(userIds) {
 
 // ---------------------------------------------------------------- leghe
 export async function myLeagues(userId) {
-  const rows = must(await sb.from('league_members').select('role, league:leagues!league_members_league_id_fkey(id, name, short_name, invite_code, started, rules, created_at, created_by)').eq('user_id', userId));
+  const rows = must(await sb.from('league_members').select('role, league:leagues!league_members_league_id_fkey(id, name, short_name, invite_code, started, rules, created_at, created_by, pubblica)').eq('user_id', userId));
   return rows.filter((r) => r.league).map((r) => ({ ...r.league, myRole: r.role }));
 }
 export async function createLeague(name, shortName, teamName, color, initials) { return must(await sb.rpc('create_league', { p_name: name, p_short: shortName, p_team: teamName, p_color: color, p_initials: initials })); }
@@ -329,7 +330,17 @@ export async function adminRiepilogo() { return must(await sb.rpc('admin_riepilo
 // admin_persone e non admin_utenti: la 015 ha aggiunto la colonna "sospeso"
 // all'elenco, e un tipo di ritorno non si cambia con create or replace —
 // spiegato per esteso nella migrazione.
-export async function adminPersone(cerca, limite = 50) { return must(await sb.rpc('admin_persone', { p_cerca: cerca || null, p_limite: limite })) || []; }
+export async function adminPersone(cerca, limite = 50) {
+  const lista = must(await sb.rpc('admin_persone', { p_cerca: cerca || null, p_limite: limite })) || [];
+  // squadra e leghe del futsal di ognuno (078): senza la SQL la lista resta com'era
+  if (lista.length) {
+    const { data, error } = await sb.rpc('admin_persone_giochi', { p_ids: lista.map((u) => u.id) });
+    if (!error && Array.isArray(data)) { const g = new Map(data.map((x) => [x.id, x])); for (const u of lista) { const x = g.get(u.id); if (x) { u.futsal_squadra = x.futsal_squadra; u.futsal_leghe = x.futsal_leghe; } } }
+  }
+  return lista;
+}
+// Quante persone giocano a calcio, a futsal, a tutti e due (078).
+export async function adminGiochiConteggi() { return (must(await sb.rpc('admin_giochi_conteggi')) || [])[0] || null; }
 // Chi si e' iscritto e non ha confermato l'e-mail, e la conferma a mano (030).
 export async function adminDaConfermare() { return must(await sb.rpc('admin_da_confermare')) || []; }
 export async function adminConfermaEmail(id) { return must(await sb.rpc('admin_conferma_email', { p_user: id })); }
@@ -357,11 +368,67 @@ export async function salvaBozza(leagueId, memberId, matchday, lineup) {
   return !error;
 }
 export async function adminLeghe(limite = 50) { return must(await sb.rpc('admin_leghe', { p_limite: limite })) || []; }
+// 079: le leghe del FantaFutsal, private e pubbliche, con chi le ha create
+export async function adminFutsalLeghe(limite = 200) { return must(await sb.rpc('admin_futsal_leghe', { p_limite: limite })) || []; }
+// futsal-17: i premi delle classifiche del futsal (generale, Serie, Coppa); li scrive chi amministra
+export async function futsalPremi() { return must(await sb.from('futsal_premi').select('classifica,posto,premio,offerto_da').order('classifica').order('posto')) || []; }
+export async function salvaPremioFutsal({ classifica, posto, premio, offerto_da }) {
+  must(await sb.from('futsal_premi').upsert({ classifica, posto, premio, offerto_da: offerto_da || null, aggiornato_at: new Date().toISOString() }, { onConflict: 'classifica,posto' }));
+}
+export async function togliPremioFutsal(classifica, posto) { must(await sb.from('futsal_premi').delete().eq('classifica', classifica).eq('posto', posto)); }
 /** Chi e' il proprietario dell'app (033). Senza la 033 la funzione non c'e': nessuno. */
 export async function proprietarioApp() { const { data, error } = await sb.rpc('proprietario_app'); return error ? null : data || null; }
 export async function adminImpostaRuolo(userId, ruolo, on) { return must(await sb.rpc('admin_imposta_ruolo', { p_user: userId, p_ruolo: ruolo, p_on: on })); }
 
 export async function updateLeague(id, patch) { return must(await sb.from('leagues').update(patch).eq('id', id).select().single()); }
+// la bacheca della lega (064): gli ultimi 50 messaggi, scriverne uno, cancellarlo
+// I pronostici della giornata (071): i propri, una riga per partita; la
+// classifica e le percentuali arrivano solo per le giornate chiuse.
+export async function mieiPronostici(userId) { return must(await sb.from('pronostici').select('matchday, casa, ospite, segno, gol_casa, gol_ospite').eq('user_id', userId)) || []; }
+export async function salvaPronostico(riga) { return must(await sb.from('pronostici').upsert({ ...riga, updated_at: new Date().toISOString() }, { onConflict: 'user_id,matchday,casa,ospite' })); }
+export async function togliPronostico(userId, n, casa, ospite) { return must(await sb.from('pronostici').delete().eq('user_id', userId).eq('matchday', n).eq('casa', casa).eq('ospite', ospite)); }
+/**
+ * La classifica dei pronostici. inCorso (075) e' la giornata chiusa che non ha
+ * ancora tutti i risultati: da' i punti ma non conta per la serie. Se il
+ * database non ha ancora la 075 la funzione col quarto argomento non c'e':
+ * si richiede senza, e la classifica arriva senza serie.
+ */
+export async function pronosticiClassifica(risultati, lega = null, inCorso = null) {
+  const r = await sb.rpc('pronostici_classifica', { p_risultati: risultati, p_lega: lega, p_in_corso: inCorso });
+  if (r.error && /could not find|does not exist|schema cache|p_in_corso/i.test(r.error.message || '')) return must(await sb.rpc('pronostici_classifica', { p_risultati: risultati, p_lega: lega })) || [];
+  return must(r) || [];
+}
+export async function pronosticiPercentuali(n) { return must(await sb.rpc('pronostici_percentuali', { p_giornata: n })) || []; }
+/**
+ * Le 4 sfide di Natale (085). I pacchi si leggono solo propri; si aprono e si
+ * sceglie solo con le funzioni del database, che estraggono le carte una
+ * volta sola e bloccano la scelta.
+ */
+export async function nataleSfida(n) { return must(await sb.from('natale_sfide').select('sfida, nome, apre_at, chiude_at').eq('sfida', n).maybeSingle()); }
+export async function nataleMiei(n) { return must(await sb.from('natale_pacchi').select('reparto, carte, scelta, scelto_at').eq('sfida', n)) || []; }
+export async function nataleApri(n, reparto) { return must(await sb.rpc('natale_apri', { p_sfida: n, p_reparto: reparto })) || []; }
+export async function nataleScegli(n, reparto, carta) { return must(await sb.rpc('natale_scegli', { p_sfida: n, p_reparto: reparto, p_carta: carta })); }
+export async function nataleClassifica(n) { return must(await sb.rpc('natale_classifica', { p_sfida: n })) || []; }
+/**
+ * Palleggi con Tito (087): il via lo dà il database (seme e ora), i tocchi li
+ * controlla la funzione Edge «palleggi», che rifà la partita e salva i palleggi.
+ */
+export async function palleggiVia() { return (must(await sb.rpc('natale_palleggi_via')) || [])[0] || null; }
+export async function palleggiClassifica() { return must(await sb.rpc('natale_palleggi_classifica')) || []; }
+export async function palleggiTocchi(id) { return (must(await sb.rpc('natale_palleggi_tocchi', { p_id: id })) || [])[0] || null; }
+export async function palleggiFine(id, tocchi) {
+  const { data, error } = await sb.functions.invoke('palleggi', { body: { id, tocchi } });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context.json()).errore || msg; } catch { /* nessun corpo */ }
+    throw new Error(msg);
+  }
+  if (data?.errore) throw new Error(data.errore);
+  return data;
+}
+export async function messaggiLega(leagueId) { return must(await sb.from('lega_messaggi').select('id, member_id, testo, created_at').eq('league_id', leagueId).order('created_at', { ascending: false }).limit(50)); }
+export async function scriviMessaggio(leagueId, memberId, testo) { return must(await sb.from('lega_messaggi').insert({ league_id: leagueId, member_id: memberId, testo })); }
+export async function cancellaMessaggio(id) { return must(await sb.from('lega_messaggi').delete().eq('id', id)); }
 export async function deleteLeague(id) { return must(await sb.from('leagues').delete().eq('id', id)); }
 export async function abbandonaLega(id) { return must(await sb.rpc('abbandona_lega', { p_league: id })); }
 export async function rigeneraCodiceVice(memberId) { return must(await sb.rpc('rigenera_codice_vice', { p_member: memberId })); }
@@ -409,24 +476,52 @@ export async function loadLeague(id) {
   // Insieme, non in fila: un `await` dentro l'elenco di Promise.all aspetta
   // ogni richiesta prima di far partire la successiva (vedi insieme()).
   const [league, members, rosters, lineups, contest] = await Promise.all([
-    insieme(sb.from('leagues').select('*').eq('id', id).single()),
+    insieme(sb.from('leagues').select('*').eq('id', id).maybeSingle()),
     insieme(sb.from('league_members').select('*, profile:profiles!league_members_user_id_fkey(display_name), vice:profiles!league_members_vice_user_id_fkey(display_name)').eq('league_id', id).order('created_at')),
     tutte(() => sb.from('rosters').select('member_id, player_id, price_paid').eq('league_id', id).is('released_at', null).order('member_id').order('player_id')),
     tutte(() => sb.from('lineups').select('member_id, matchday, lineup, submitted_at').eq('league_id', id).order('matchday').order('member_id')),
     insieme(sb.from('contestazioni').select('*').eq('league_id', id).order('created_at', { ascending: false })),
   ]);
+  // La lega puo' sparire tra l'elenco e questa lettura (eliminata da un
+  // admin, 090, o due caricamenti che si accavallano al login): con .single()
+  // era «Cannot coerce the result to a single JSON object» (errori_app 5/12).
+  // Ora si segnala e chi chiama passa a un'altra lega.
+  if (!league) throw Object.assign(new Error('Questa lega non c\'è più'), { code: 'LEGA_SPARITA' });
   const managers = members.map(toManager);
+  // 061: il codice del vice sta in codici_vice e la policy fa leggere solo i propri.
+  // Senza la tabella (database non ancora aggiornato) resta quello di league_members.
+  const codici = await sb.from('codici_vice').select('member_id, codice');
+  if (!codici.error) for (const r of codici.data || []) { const m = managers.find((x) => x.id === r.member_id); if (m) m.viceCode = r.codice; }
   const rosterMap = Object.fromEntries(managers.map((m) => [m.id, []]));
   for (const r of rosters) (rosterMap[r.member_id] ||= []).push({ playerId: r.player_id, pricePaid: r.price_paid });
   const lineupMap = {}; for (const l of lineups) lineupMap[`${l.matchday}:${l.member_id}`] = { ...l.lineup, submittedAt: l.submitted_at };
   const contestazioni = contest.map((c) => ({ id: c.id, at: c.created_at, by: c.member_id, matchId: c.match_id, playerId: c.player_id, minute: c.minute, text: c.text, status: c.status, note: c.note, resolvedAt: c.resolved_at }));
-  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12 }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
+  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12, chatLink: 'chat_link' in league ? league.chat_link || '' : null }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
 }
 export async function upsertLineup(leagueId, memberId, matchday, lineup) {
   // submittedAt e source non vanno nel JSON della formazione: il primo lo
   // riscrive il server qui sotto, il secondo e' roba del client.
   const { submittedAt: _sa, source: _src, ...body } = lineup;
   return must(await sb.from('lineups').upsert({ league_id: leagueId, member_id: memberId, matchday, lineup: body, submitted_at: new Date().toISOString() }));
+}
+/*
+ * Lo stemma nel bucket «stemmi» (098, 08/12). Il nome e' l'impronta della
+ * foto: cambia solo se cambia la foto, cosi' il file resta in cache un anno.
+ * Ognuno scrive solo nella sua cartella. Se il bucket non c'e' o il caricamento
+ * non riesce, null: lo stemma resta una data URL come prima.
+ */
+export async function caricaStemma(dataUrl, userId) {
+  try {
+    const m = /^data:(image\/(jpeg|png|webp));base64,(.+)$/.exec(String(dataUrl || ''));
+    if (!m || !userId || !sb.storage) return null;
+    const bytes = Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0));
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].slice(0, 16)
+      .map((b) => b.toString(16).padStart(2, '0')).join('');
+    const nome = `${userId}/${hash}.${m[2] === 'jpeg' ? 'jpg' : m[2]}`;
+    const { error } = await sb.storage.from('stemmi').upload(nome, new Blob([bytes], { type: m[1] }), { contentType: m[1], cacheControl: '31536000', upsert: false });
+    if (error && !/exists|duplicate|409/i.test(`${error.message} ${error.statusCode || ''}`)) return null;
+    return `stemmi/${nome}`;
+  } catch { return null; }
 }
 export async function updateMember(id, patch) { return must(await sb.from('league_members').update(patch).eq('id', id).select().single()); }
 export async function removeMember(id) { return must(await sb.from('league_members').delete().eq('id', id)); }
@@ -526,6 +621,27 @@ export async function togliSqualifica(playerId, matchday) {
   return must(await sb.from('squalifiche').delete().eq('player_id', playerId).eq('matchday', matchday));
 }
 /**
+ * Gli indisponibili (091): infortunati e fuori, giornata per giornata.
+ * Senza la 091 la tabella non c'e': nessun bollino, come prima.
+ */
+export async function caricaIndisponibili() {
+  const { data, error } = await sb.from('indisponibili').select('player_id, matchday, motivo, nota, fonte');
+  if (error) return [];
+  return (data || []).map((r) => ({ playerId: r.player_id, matchday: r.matchday, motivo: r.motivo, nota: r.nota || '', fonte: r.fonte }));
+}
+export async function scriviIndisponibile(playerId, matchday, motivo, nota, userId) {
+  return must(await sb.from('indisponibili').upsert({ player_id: playerId, matchday, motivo, nota: nota || null, fonte: 'admin', created_by: userId }));
+}
+export async function togliIndisponibile(playerId, matchday) {
+  return must(await sb.from('indisponibili').delete().eq('player_id', playerId).eq('matchday', matchday));
+}
+/** Il calciatore si segna fuori col codice del personaggio (091), anche senza account. */
+export async function segnalaAssenza(codice, dal, giornate, motivo) {
+  const { data, error } = await sb.rpc('segnala_assenza', { p_codice: codice, p_dal: dal, p_giornate: giornate, p_motivo: motivo });
+  if (error) throw new Error(/segnala_assenza|function|schema cache/i.test(error.message || '') ? 'La segnalazione non è ancora attiva: scrivici su Instagram' : error.message);
+  return data;
+}
+/**
  * La pagina #/giocatori (041, 044): scrive chiunque, anche senza account.
  * Il codice di verifica lo sceglie il telefono: e' solo un'etichetta per
  * ritrovare la richiesta quando arriva il DM, non un segreto. Se per caso e'
@@ -550,6 +666,22 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
     throw new Error(/adesioni_giocatori|relation|schema cache/i.test(error.message) ? 'Il modulo non è ancora attivo: riprova fra qualche giorno' : error.message);
   }
   throw new Error('Non è stato possibile inviare: riprova fra poco');
+}
+/**
+ * «Vuoi il tuo personaggio?» (082). Il codice lo vede il calciatore PRIMA di
+ * inviare (lo manda in DM appena si apre Instagram), quindi si scrive quello:
+ * se per caso e' gia' preso (indice unico) risponde { preso: true } e la
+ * pagina ne mostra un altro.
+ */
+export async function inviaPersonaggio({ nome, squadra, numero, ruolo, instagram, versione, codice }) {
+  // allenatori e staff (p2, 11/12): il ruolo al posto della maglia; la console li riconosce da qui
+  const { error } = await sb.from('adesioni_giocatori').insert({
+    nome, squadra: squadra || null, scelta: 'aderisco', nota: ruolo ? `Personaggio · staff · ${ruolo}` : `Personaggio · maglia ${numero}`,
+    maggiorenne: true, instagram: instagram || null, versione, codice,
+  });
+  if (!error) return { codice };
+  if (error.code === '23505') return { preso: true };
+  throw new Error(/adesioni_giocatori|relation|schema cache|consensi_testi|foreign key/i.test(error.message) ? 'Il modulo non è ancora attivo: riprova fra qualche giorno' : error.message);
 }
 /** Le richieste arrivate, per la console. null se la 041 non c'e'. */
 export async function caricaAdesioni() {
@@ -596,6 +728,27 @@ export async function respingiAdesione(id) {
 export async function ritiraAdesione(id) {
   return must(await sb.from('adesioni_giocatori').update({ ritirato_at: new Date().toISOString() }).eq('id', id));
 }
+/**
+ * Il personaggio nel profilo (084). mieiPersonaggi: le richieste del proprio
+ * account, null se la 084 non c'e' ancora (il profilo allora tace).
+ * collegaPersonaggio: { ok, id } o { ok: false, motivo }.
+ */
+export async function mieiPersonaggi() {
+  const { data, error } = await sb.rpc('miei_personaggi');
+  if (error) return null;
+  return data || [];
+}
+const nonAncora = (m) => (/function|schema cache|does not exist/i.test(m) ? 'Non è ancora attivo: riprova fra qualche giorno' : m);
+export async function collegaPersonaggio(codice) {
+  const { data, error } = await sb.rpc('collega_personaggio', { p_codice: codice });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
+export async function ritiraPersonaggio(id) {
+  const { data, error } = await sb.rpc('ritira_personaggio', { p_id: id });
+  if (error) throw new Error(nonAncora(error.message));
+  return data;
+}
 /** Il registro dei passaggi, con le impronte (044). Solo chi amministra. */
 export async function caricaRegistro() {
   const { data, error } = await sb.from('consensi_registro').select('id, adesione_id, evento, chi, quando, impronta_prec, impronta, dati').order('id', { ascending: true }).limit(5000);
@@ -629,6 +782,17 @@ export async function caricaConteggiBanner() {
   if (error) return null;
   return data || [];
 }
+/**
+ * Le partite del campionato in diretta (083): le righe dell'ultimo giorno e
+ * mezzo. null se la tabella non c'e' ancora o la rete non risponde: l'app va
+ * avanti con la diretta che aveva (all'apertura, nessuna).
+ */
+export async function caricaLive() {
+  if (!sb) return null;
+  const dal = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const { data, error } = await sb.from('partite_live').select('giornata, casa, ospite, gc, go, stato, referto, aggiornato_at').gte('aggiornato_at', dal);
+  return error || !Array.isArray(data) ? null : data;
+}
 /** I giocatori col bollino «Ha aderito» (044). Senza la 044: nessuno. */
 export async function caricaAderenti() {
   const { data, error } = await sb.rpc('giocatori_aderenti');
@@ -640,7 +804,11 @@ export async function impostaInterruttore(chiave, acceso, userId) {
 }
 
 // ---------------------------------------------------------------- sponsor
-const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.logo_url || '', link: r.link || '', dal: r.dal, al: r.al, attivo: r.attivo !== false, lega: r.lega_id || '' });
+const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.logo_url || '', link: r.link || '', dal: r.dal, al: r.al, attivo: r.attivo !== false, lega: r.lega_id || '',
+  // principale o partner (101); senza la colonna e' principale, come prima
+  livello: r.livello === 'partner' ? 'partner' : 'principale', haLivello: 'livello' in r,
+  // la cornice intorno al campo della formazione (081)
+  cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '', simbolo: r.simbolo_url || '', simboloSx: r.simbolo_sx_url || '' });
 /**
  * Gli sponsor che il database lascia vedere.
  *
@@ -655,6 +823,16 @@ export async function salvaSponsor(s, userId) {
     dal: s.dal, al: s.al || null, attivo: s.attivo !== false, creato_da: userId,
     // vuoto = tutta l'app: e' il comportamento di prima della 021
     lega_id: s.lega || null };
+  // Le colonne della 081 si mandano solo se servono: finche' la migrazione non
+  // e' applicata, uno sponsor senza cornice si salva come prima.
+  // Il livello (101) come la cornice: si manda se e' partner, o se la riga lo
+  // ha gia' (si sta tornando a principale). Prima della migrazione uno
+  // sponsor principale si salva come sempre.
+  if (s.livello === 'partner' || s.haLivello) riga.livello = s.livello === 'partner' ? 'partner' : 'principale';
+  if (s.cornice || s.colore || s.scritta || s.simbolo || s.simboloSx) {
+    Object.assign(riga, { cornice: !!s.cornice, colore: s.colore || null, scritta_url: s.scritta || null,
+      simbolo_url: s.simbolo || null, simbolo_sx_url: s.simboloSx || null });
+  }
   if (s.id) return daRiga(must(await sb.from('sponsor').update(riga).eq('id', s.id).select().single()));
   return daRiga(must(await sb.from('sponsor').insert(riga).select().single()));
 }
@@ -669,13 +847,16 @@ export async function eliminaSponsor(id) { return must(await sb.from('sponsor').
  * La tabella non e' scrivibile da nessuno: si passa solo da questa funzione,
  * che dentro il database controlla il tipo e la finestra dello sponsor.
  */
-export function segnaSponsor(id, tipo) {
-  return sb.rpc('conta_sponsor', { p_sponsor: id, p_tipo: tipo }).then(() => true).catch(() => false);
+export function segnaSponsor(id, tipo, posto = 'home') {
+  // La Home passa dalla firma a due argomenti, che c'e' da prima della 081:
+  // cosi' conta anche se la migrazione non e' ancora applicata.
+  const args = posto === 'home' ? { p_sponsor: id, p_tipo: tipo } : { p_sponsor: id, p_tipo: tipo, p_posto: posto };
+  return sb.rpc('conta_sponsor', args).then(() => true).catch(() => false);
 }
 /** Il rendiconto, per la console: una riga per sponsor per giorno. */
 export async function caricaConteggiSponsor() {
   return must(await sb.from('sponsor_conteggi').select('*').order('giorno', { ascending: false }))
-    .map((r) => ({ sponsorId: r.sponsor_id, giorno: r.giorno, viste: r.viste || 0, tocchi: r.tocchi || 0 }));
+    .map((r) => ({ sponsorId: r.sponsor_id, giorno: r.giorno, posto: r.posto || 'home', viste: r.viste || 0, tocchi: r.tocchi || 0 }));
 }
 
 // ---------------------------------------------------------------- errori (022)
@@ -698,9 +879,49 @@ export async function salvaPartitaGioco(giorno, tentativi, vinto) {
   const { error } = await sb.rpc('salva_partita_gioco', { p_giorno: giorno, p_tentativi: tentativi, p_vinto: vinto });
   return !error;
 }
-/** Quanti giocano a «Chi è?», giorno per giorno (048). null se la 048 non c'e'. */
-export async function adminGiocoConteggi(giorni = 14) {
-  const { data, error } = await sb.rpc('admin_gioco_conteggi', { p_giorni: giorni });
+/** Duello (093): la partita di oggi, per la classifica del mese. */
+export async function salvaDuello(giorno, scelte, fila, chiusa, tentativo = 1) {
+  if (!sb) return false;
+  const { error } = await sb.rpc('salva_duello', { p_giorno: giorno, p_scelte: scelte, p_fila: fila, p_chiusa: chiusa, p_tentativo: tentativo });
+  return !error;
+}
+/** I miei tentativi di un giorno salvati sul server, in ordine (094); null se non si legge. */
+export async function mioDuello(giorno) {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('mio_duello', { p_giorno: giorno });
+  return error ? null : data || [];
+}
+/** La classifica del mese: tutti, o solo la lega. null se la 093 non c'e'. */
+export async function duelloClassifica(mese, lega) {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('duello_classifica', { p_mese: mese, p_lega: lega || null });
+  return error ? null : data || [];
+}
+/**
+ * Il traguardo inviti (070): amici portati e quanti sono attivi (hanno
+ * confermato la formazione in 2 giornate diverse). null senza server o senza
+ * la 070: il riquadro allora non lo mostra.
+ */
+export async function traguardoInviti() {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('traguardo_inviti');
+  return error ? null : data;
+}
+/** Per la console (070): chi ha portato amici attivi, dal piu' avanti. */
+// futsal-15: chi ha portato amici al FantaFutsal (solo amministratori)
+export async function adminFutsalTraguardo() { return must(await sb.rpc('futsal_traguardo_elenco')) || []; }
+export async function adminTraguardoInviti() {
+  if (!sb) return null;
+  const { data, error } = await sb.rpc('traguardo_inviti_elenco');
+  return error ? null : data || [];
+}
+/**
+ * Quanti giocano a Duello, giorno per giorno. Con la 100 anche nuovi e chi
+ * riprova (admin_duello_giorni); senza, i conti della 093. null se mancano tutte e due.
+ */
+export async function adminDuelloConteggi(giorni = 14) {
+  let { data, error } = await sb.rpc('admin_duello_giorni', { p_giorni: giorni });
+  if (error) ({ data, error } = await sb.rpc('admin_duello_conteggi', { p_giorni: giorni }));
   if (error) return null;
   return data || [];
 }
@@ -725,6 +946,41 @@ export async function adminShopStato(id, stato) { return must(await sb.rpc('admi
 export function segnaAccesso() {
   if (!sb) return Promise.resolve(false);
   return sb.rpc('segna_accesso').then(({ error }) => !error, () => false);
+}
+/** Le sezioni aperte (076): solo il nome, il server conta +1 per giorno. */
+export function segnaSezioni(sezioni) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_sezioni', { p_sezioni: sezioni }).then(({ error }) => !error, () => false);
+}
+/** Da dove si usa il gioco (077): app-ios, app-android, sito-home o sito. */
+export function segnaProvenienza(dove) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_provenienza', { p_dove: dove }).then(({ error }) => !error, () => false);
+}
+/** Arrivo da un link di un sito amico (095): +1 al totale del giorno, anche senza accesso. */
+export function segnaArrivo(fonte, pagina) {
+  if (!sb) return Promise.resolve(false);
+  return sb.rpc('segna_arrivo', { p_fonte: fonte, p_pagina: pagina || '' }).then(({ error }) => !error, () => false);
+}
+/** Arrivi dai link dei siti amici, solo per il proprietario (095). null se manca. */
+export async function adminArrivi() {
+  const { data, error } = await sb.rpc('admin_arrivi');
+  return error ? null : data || null;
+}
+/** App Store, app Android o sito: solo totali, solo per il proprietario (077). null se manca. */
+export async function adminProvenienza() {
+  const { data, error } = await sb.rpc('admin_provenienza');
+  return error ? null : data || null;
+}
+/** Quante persone giocano ai giochi di Natale, solo per il proprietario (089). null se manca. */
+export async function adminNatale() {
+  const { data, error } = await sb.rpc('admin_natale');
+  return error ? null : data || null;
+}
+/** Cosa fanno le persone, solo per il proprietario (076). null se la 076 non c'e' o non sei tu. */
+export async function adminAttivita(giorni = 14) {
+  const { data, error } = await sb.rpc('admin_attivita', { p_giorni: giorni });
+  return error ? null : data || null;
 }
 /** Quanti aprono l'app, per l'admin (051). null se la 051 non c'e'. */
 export async function adminAccessi(giorni = 14) {
@@ -789,14 +1045,55 @@ export async function tutte(richiesta) {
 }
 
 // ---------------------------------------------------------------- dato globale
-export async function loadGlobal(withLog) {
-  const [ov, ev, ap, st, lk, log] = await Promise.all([
+/*
+ * I DATI DELLE PARTITE IN CACHE (08/12: Supabase oltre il piano gratuito,
+ * egress 110%). Eventi e presenze sono la lettura piu' pesante dell'app
+ * (~550 KB a ogni apertura, piu' di mille volte al giorno) e cambiano solo
+ * quando entrano i referti. Il server tiene un numero che cresce a ogni
+ * modifica di eventi, presenze e correzioni (migrazione 096,
+ * versione_partite): se e' uguale a quello salvato sul telefono, si usano i
+ * dati salvati. Senza la funzione (o senza localStorage) si scarica tutto
+ * come prima. Il Giudice scarica sempre tutto.
+ * La versione si legge PRIMA dei dati: se cambia nel mezzo, la volta dopo
+ * non coincide e si riscarica.
+ */
+const CACHE_PARTITE = 'fcs:partite';
+async function versionePartite() {
+  try {
+    const { data, error } = await sb.rpc('versione_partite');
+    return !error && typeof data === 'number' ? data : null;
+  } catch { return null; }
+}
+async function partiteConCache(giudice) {
+  const v = giudice ? null : await versionePartite();
+  if (v !== null) {
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_PARTITE) || 'null');
+      if (c && c.v === v && c.url === (cfg && cfg.url) && Array.isArray(c.ev)) return [c.ov, c.ev, c.ap];
+    } catch { /* cache rotta: si riscarica */ }
+  }
+  const dati = await Promise.all([
     tutte(() => sb.from('match_overrides').select('*').order('match_id')),
-    tutte(() => sb.from('match_events').select('*').order('minute').order('id')),
+    // solo le colonne che servono: created_at e created_by erano il 40% del peso
+    tutte(() => sb.from('match_events').select('id, match_id, player_id, club_id, minute, type').order('minute').order('id')),
     tutte(() => sb.from('match_appearances').select('*').order('match_id').order('player_id')),
+  ]);
+  if (v !== null) {
+    try { localStorage.setItem(CACHE_PARTITE, JSON.stringify({ v, url: cfg && cfg.url, ov: dati[0], ev: dati[1], ap: dati[2] })); } catch { /* telefono pieno: niente cache */ }
+  }
+  return dati;
+}
+export async function loadGlobal(withLog) {
+  // Le partite corrette a mano dal Giudice (073). Se la tabella non c'e' o non
+  // si legge, null: l'app non sa cosa e' a mano e non aggiorna niente da sola.
+  const aManoP = withLog ? Promise.resolve(sb.from('referti_a_mano').select('match_id'))
+    .then((r) => (r.error ? null : (r.data || []).map((x) => x.match_id)), () => null) : null;
+  const [[ov, ev, ap], st, lk, log, aMano] = await Promise.all([
+    partiteConCache(withLog),
     insieme(sb.from('matchday_status').select('*')),
     insieme(sb.from('matchday_locks').select('*')),
     withLog ? insieme(sb.from('change_log').select('*').order('at', { ascending: false }).limit(300)) : [],
+    aManoP,
   ]);
   const matchOverrides = {}; for (const o of ov) matchOverrides[o.match_id] = { status: o.status, homeGoals: o.home_goals, awayGoals: o.away_goals, ...(o.video_url ? { videoUrl: o.video_url } : {}) };
   const matchEvents = {}; for (const e of ev) (matchEvents[e.match_id] ||= []).push({ id: e.id, matchId: e.match_id, playerId: e.player_id, clubId: e.club_id, minute: e.minute, type: e.type });
@@ -806,7 +1103,7 @@ export async function loadGlobal(withLog) {
   // Il lock che il SERVER applica alle policy: serve per accorgersi se si e'
   // scostato dal calendario dell'app, non per usarlo al posto suo.
   const lockServer = {}; for (const r of lk) lockServer[r.matchday] = r.lock_at;
-  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog };
+  return { matchOverrides, matchEvents, appearanceOverrides, matchdayStatus, lockServer, changeLog, aMano };
 }
 
 /** Riscrive sul server il calendario dei lock. Solo il Giudice Dati. */
@@ -824,6 +1121,9 @@ export async function replaceAppearances(matchId, list) {
 }
 export async function insertEvent(matchId, ev, userId) { return must(await sb.from('match_events').insert({ match_id: matchId, player_id: ev.playerId, club_id: ev.clubId, minute: ev.minute, type: ev.type, created_by: userId }).select().single()); }
 export async function deleteEvent(id) { return must(await sb.from('match_events').delete().eq('id', id)); }
+/** La partita e' stata corretta a mano: l'aggiornamento automatico dei referti non la tocca (073). */
+export async function togliAMano(gare) { return must(await sb.from('referti_a_mano').delete().in('match_id', gare)); }
+export async function segnaAMano(matchId) { return must(await sb.from('referti_a_mano').upsert({ match_id: matchId, at: new Date().toISOString() })); }
 /** Chiude la giornata senza essere il Giudice Dati: il controllo sta nella
  *  funzione (008), non nei permessi della tabella, che restano come sono. */
 export async function chiudiGiornata(n) { return must(await sb.rpc('chiudi_giornata', { p_matchday: n })); }
@@ -882,9 +1182,14 @@ export async function aggiornaReferti(base, userId, gare) {
 }
 
 // ---------------------------------------------------------------- realtime
-let channel = null;
+let channel = null; let canaleDi;
 export function subscribe(leagueId, onChange) {
+  // loadAll passa di qui a ogni ricarica: se la lega e' la stessa il canale
+  // aperto va gia' bene, e chiuderlo e riaprirlo ogni volta costava una
+  // riconnessione e qualche modifica persa nel mezzo (Alex, 03/12).
+  if (channel && canaleDi === (leagueId || null)) return;
   if (channel) { sb.removeChannel(channel); channel = null; }
+  canaleDi = leagueId || null;
   channel = sb.channel('fcs');
   for (const t of ['match_overrides', 'match_events', 'match_appearances', 'matchday_status']) channel.on('postgres_changes', { event: '*', schema: 'public', table: t }, () => onChange('global'));
   if (leagueId) for (const t of ['lineups', 'rosters', 'league_members', 'contestazioni']) channel.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: `league_id=eq.${leagueId}` }, () => onChange('league'));

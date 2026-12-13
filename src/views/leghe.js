@@ -2,6 +2,7 @@ import * as S from '../state.js';
 import { esc, premioHtml, icon, crest, logo, pic, sec, t } from '../ui.js';
 import { COLORI_SQUADRA } from '../colore.js';
 import * as AV from '../notifiche.js';
+import { riquadroNatale } from '../natale.js';
 
 
 let form = 'none'; // 'create' | 'join' | 'pubblica'
@@ -48,9 +49,9 @@ const coloreACaso = () => COLORI_SQUADRA[Math.floor(Math.random() * COLORI_SQUAD
 /** Tre punti su cosa rende diverso il Voto Titano: la schermata senza lega era vuota. */
 function comeFunziona() {
   const punti = [
-    ['voti', 'Niente pagelle', 'Il voto nasce dagli eventi del referto FSGC, non dal giudizio di un giornalista.'],
+    ['voti', 'Niente pagelle', 'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.'],
     ['probabili', 'Una giornata per settimana', 'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.'],
-    ['quotazioni', 'Rosa da 25', 'Listone del campionato sammarinese e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).'],
+    ['quotazioni', 'Rosa da 25', 'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).'],
   ];
   return sec(t('Come funziona')) + `<div class="a-card howto">${punti.map(([ic, tit, d]) => `<div class="how"><i>${pic(ic, 'menu')}</i><span><b>${t(tit)}</b><span>${t(d)}</span></span></div>`).join('')}</div>`;
 }
@@ -103,7 +104,7 @@ function elencoPubbliche(inCima, quanteMie = 0) {
     // Quella in cui sei gia' non e' spenta: si tocca e ci entri a giocare.
     return `<button class="pubcard${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : `data-pubblica="${l.id}"`} ${!l.dentro && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
         <span class="pc-txt">
-          <span class="pc-sotto"><i>${t('Campionato sammarinese')}</i></span>
+          <span class="pc-sotto"><i>${t('Campionato del Titano')}</i></span>
           <b class="pc-nome">${esc(l.name)}</b>
           <span class="pc-pills">
             <span class="pc-pill">${t('{membri} squadre · {budget} cr.', { membri: `${l.membri}${l.max_membri < 1000 ? `/${l.max_membri}` : ''}`, budget: l.budget })}</span>
@@ -153,13 +154,13 @@ function schede(v) {
 function righeMie(lista, cur, titolo) {
   if (!lista.length) return '';
   return `<div class="vlist"><div class="vhead">${titolo} <span>${lista.length}</span></div>${lista.map((l) => {
-    const mia = S.laHoCreataIo(l);
+    const mia = S.possoEliminare(l);
     return `<div class="lgrow">
       <button class="vr" data-league="${l.id}">${crest({ color: l.id === cur ? 'var(--primary)' : 'var(--c-pietra-400)', initials: (l.short_name || l.name).slice(0, 2).toUpperCase() }, 'sm')}<span class="nm"><b>${esc(l.name)}</b><span>${t('{ruolo} · {stato} · codice {codice}', { ruolo: l.myRole === 'admin' ? t('admin') : t('fantallenatore'), stato: l.started ? t('in corso') : t('in attesa delle rose'), codice: esc(l.invite_code) })}</span></span><span class="ev"></span><span class="fv" style="font-size:12px">${l.id === cur ? icon('check', 'ic sm') : ''}</span></button>
       <button class="lgvia" data-via="${mia ? 'elimina' : 'esci'}:${l.id}" aria-label="${mia ? t('Elimina {lega}', { lega: esc(l.name) }) : t('Esci da {lega}', { lega: esc(l.name) })}" title="${mia ? t('Elimina la lega') : t('Esci dalla lega')}">${icon(mia ? 'trash' : 'exit', 'ic sm')}</button>
     </div>`;
   }).join('')}</div>
-  <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una lega per entrarci. Il tasto a destra {azione}.', { azione: lista.some((l) => S.laHoCreataIo(l)) ? t('elimina quelle che hai creato tu ed esce dalle altre') : t('ti fa uscire dalla lega') })}</p>`;
+  <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una lega per entrarci. Il tasto a destra {azione}.', { azione: lista.some((l) => S.possoEliminare(l)) ? t('elimina quelle di cui sei admin ed esce dalle altre') : t('ti fa uscire dalla lega') })}</p>`;
 }
 const cartaPubblica = () => (S.isAdmin() ? `<button class="startcard larga${form === 'pubblica' ? ' on' : ''}" data-form="pubblica">${pic('trofei', 'lega')}<b>${t('Crea una lega pubblica')}</b><span>${t('Aperta a tutti, senza codice: ognuno si fa la sua rosa e vince chi fa più punti')}</span></button>` : '');
 /** Private: le leghe fra amici, e i riquadri per crearne una o entrare col codice. */
@@ -208,6 +209,7 @@ export const leghe = {
     // che hai davanti si legge due volte.
     ? t('Per giocare serve una lega. Ce n\'è una aperta a tutti: entri e giochi, senza codice e senza aspettare nessuno.')
     : t('Per giocare serve una lega: creala tu e invita gli altri con un codice, oppure entra in una che esiste già.')}</p></div>`}
+      ${/* le sfide di Natale non chiedono una lega (085) */ mine.length ? '' : riquadroNatale()}
       ${schede(vistaAttuale(mine))}
       ${vistaAttuale(mine) === 'pubbliche' ? elencoPubbliche(!mine.length, mine.length)
     : vistaAttuale(mine) === 'admin' ? schedaAdmin(mine, cur)
@@ -276,7 +278,7 @@ export const leghe = {
         const lega = S.myLeagues().find((x) => x.id === id); if (!lega) return;
         if (azione === 'elimina') {
           // Si fa riscrivere il nome: cancella anche le squadre degli altri.
-          const risposta = prompt(t('Eliminare "{lega}" cancella per sempre squadre, rose e formazioni di tutti, e non si puo\' annullare.\n\nPer confermare scrivi il nome della lega:\n{lega}', { lega: lega.name }));
+          const risposta = prompt(t('Eliminare "{lega}" cancella per sempre squadre, rose e formazioni di tutti, e non si può annullare.\n\nPer confermare scrivi il nome della lega:\n{lega}', { lega: lega.name }));
           if (risposta === null) return;
           if (risposta.trim().toLowerCase() !== lega.name.trim().toLowerCase()) { ctx.toast(t('Nome non corrispondente: non ho eliminato niente')); return; }
           try { await S.deleteLeague(id); ctx.toast(t('Lega eliminata')); } catch (err) { ctx.toast(t(err.message)); }

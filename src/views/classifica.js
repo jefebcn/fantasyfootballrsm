@@ -1,4 +1,5 @@
 import * as S from '../state.js';
+import { premioApp, PREMI_VERI_ATTIVI } from '../premi.js';
 import { esc, premioHtml, fmt, badge, crest, stemmaClub, empty, icon, dateIt, timeIt, freccia, t, lingua } from '../ui.js';
 import { movimenti, conversionParams } from '../engine.js';
 
@@ -25,12 +26,12 @@ function campionato() {
     : '';
   const forma = (f) => f.map((e) => `<i class="fm fm-${e.toLowerCase()}" title="${e === 'V' ? t('vittoria') : e === 'N' ? t('pareggio') : t('sconfitta')}">${sigla(e)}</i>`).join('');
   return `${nota}
-    <div class="a-sec"><b>${t('Campionato Sammarinese')}</b><span>${c.inCorso ? t('{g}ª in corso', { g: c.inCorso.giornata }) : t('dopo la {n}ª giornata', { n: c.ultima })}</span></div>
+    <div class="a-sec"><b>${t('Campionato del Titano')}</b><span>${c.inCorso ? t('{g}ª in corso', { g: c.inCorso.giornata }) : t('dopo la {n}ª giornata', { n: c.ultima })}</span></div>
     <div class="cls camp">${c.righe.map((r) => `<div class="crow">
       <i class="pos">${r.pos}</i>${stemmaClub(r.club)}
       <span class="nm"><b>${esc(r.club.name)}</b><span>${t('{g} G · {v}V {n}N {p}P · {gf}–{gs}', { g: r.g, v: r.v, n: r.n, p: r.p, gf: r.gf, gs: r.gs })}</span>${r.forma.length ? `<span class="forma">${forma(r.forma)}</span>` : ''}</span>
       <span class="pt"><b>${r.pt}</b><span>${t('punti')}</span></span></div>`).join('')}</div>
-    <p class="tie">${t('Risultati della FSGC · 3 punti la vittoria, 1 il pareggio · a pari punti: differenza reti, poi gol fatti.')}</p>`;
+    <p class="tie">${t('Risultati ufficiali · 3 punti la vittoria, 1 il pareggio · a pari punti: differenza reti, poi gol fatti.')}</p>`;
 }
 
 /**
@@ -122,6 +123,20 @@ function incontri(n) {
  * Restano una promessa fra persone: l'app li scrive e li mostra, non li
  * gestisce e non li paga, e lo dice invece di lasciarlo capire.
  */
+/**
+ * Cosa vince chi arriva primo, in app (src/premi.js). Chiusa di base: si apre
+ * toccandola, per non spingere giu' la classifica. I premi veri dei partner
+ * si annunciano solo nella lega pubblica, l'unica che organizziamo noi, e
+ * solo come «in arrivo» finche' il legale non dice.
+ */
+function premiApp(n) {
+  if (n >= S.base.matchdays.length && S.isFrozen(n)) return '';
+  const pr = premioApp(S.legaPubblica());
+  const veri = S.legaPubblica() && !PREMI_VERI_ATTIVI ? `<p class="small muted">${t('Premi veri offerti dai partner: in arrivo, dopo la verifica delle regole sui concorsi a premio.')}</p>` : '';
+  return `<details class="a-card premi-app"><summary><span class="pa-ico" aria-hidden="true">🏆</span><b>${t(pr.titolo)}</b><span class="small muted">${t('cosa si vince')}</span></summary>
+    <p class="small">${t('Lo vince {chi}:', { chi: t(pr.chi) })}</p><ul>${pr.cosa.map((c) => `<li>${t(c)}</li>`).join('')}</ul>${veri}</details>`;
+}
+
 function premiCard({ vincitori = true } = {}) {
   const pr = S.premiOra();
   const admin = S.isLeagueAdmin();
@@ -157,13 +172,24 @@ function tabellaPunti(st, me, inCorso, mosse) {
       <i class="pos">${r.position}</i>${inCorso ? freccia(mosse.get(r.managerId)) : ''}${crest(m, 'sm')}
       <span class="nm"><b>${esc(m.teamName)}</b><span>${esc(m.owner)} · ${t(r.played === 1 ? '{n} giornata' : '{n} giornate', { n: r.played })}</span></span>
       <span class="pt"><b>${fmt(r.punti)}</b><span>${t('punti')}</span></span>${icon('chev', 'ic sm cls-chev')}</a>`; }).join('')}</div>
-    <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una squadra per vedere la sua formazione: si vede dal lock della giornata.')}</p>
+    <p class="small muted" style="margin:-4px 2px 0">${t('Tocca una squadra per vedere la sua formazione: si vede dalla chiusura della giornata.')}</p>
     <a class="a-btn sec" href="#/formazioni" style="text-decoration:none">${icon('users', 'ic sm')}${t('Le formazioni di tutti')}</a>
     <div class="a-card dett"><div class="dhead"><b>${t('Dettaglio')}</b><span>${t('giornate · media · migliore')}</span></div>
       ${st.map((r) => { const m = S.managersById.get(r.managerId);
     return `<div class="drow${r.managerId === me?.id ? ' io' : ''}"><span class="nm">${r.position}. ${esc(m.teamName)}</span>
         <span class="v">${r.played}</span><span class="v">${fmt(r.media)}</span><span class="v fp">${fmt(r.migliore)}</span></div>`; }).join('')}</div>
     <p class="tie">${t('<b>A pari punti</b> conta la giornata migliore; se è pari anche quella si resta pari merito, allo stesso posto. Chi non consegna la formazione fa zero in quella giornata (art. 8.4).')}</p>`;
+}
+
+/**
+ * A stagione finita (l'ultima giornata congelata) l'albo d'oro in cima alla
+ * classifica: il podio, con i fantapunti. Prima della fine non c'è.
+ */
+function albo(st, n, stato) {
+  if (n < S.base.matchdays.length || stato !== 'frozen' || !st.length) return '';
+  const posto = ['🥇', '🥈', '🥉'];
+  return `<div class="a-card albo"><div class="ph"><b>${t('Stagione finita · albo d\'oro')}</b></div>
+    ${st.slice(0, 3).map((r, i) => { const m = S.managersById.get(r.managerId); return `<div class="crow"><i class="pos">${posto[i]}</i>${crest(m, 'sm')}<span class="nm"><b>${esc(m.teamName)}</b><span>${esc(m.owner)}</span></span><span class="pt"><b>${S.aPunti() ? fmt(r.fantapunti) : r.points}</b><span>${S.aPunti() ? t('fantapunti') : t('punti')}</span></span></div>`; }).join('')}</div>`;
 }
 
 export const classifica = {
@@ -271,6 +297,8 @@ export const classifica = {
     if (S.aPunti()) {
       return `<main class="a-body">
         ${segPunti}${avviso}
+        ${albo(st, n, stato)}
+        ${premiApp(n)}
         ${premiCard()}
         ${tabellaPunti(st, me, inCorso, mosse)}
       </main>`;
@@ -278,6 +306,8 @@ export const classifica = {
 
     return `<main class="a-body">
       ${seg}${avviso}
+      ${albo(st, n, stato)}
+      ${premiApp(n)}
       <div class="cls">${st.map((r) => { const m = S.managersById.get(r.managerId);
         const io = r.managerId === me.id;
         return `<div class="crow${io ? ' io' : ''}">

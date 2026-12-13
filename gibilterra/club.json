@@ -1,0 +1,13 @@
+{
+  "College 1975": { "id": "college1975", "sigla": "COL", "colore": "#1B3A8F" },
+  "Europa": { "id": "europa", "sigla": "EUR", "colore": "#107A35" },
+  "Europa Point": { "id": "europapoint", "sigla": "EPT", "colore": "#303090" },
+  "Glacis United": { "id": "glacis", "sigla": "GLA", "colore": "#7A1F6E" },
+  "Hound Dogs": { "id": "hounddogs", "sigla": "HDO", "colore": "#3A8A3A" },
+  "Lincoln Red Imps": { "id": "lincoln", "sigla": "LRI", "colore": "#D71920" },
+  "Lions Gibraltar": { "id": "lions", "sigla": "LIO", "colore": "#E8730F" },
+  "Lynx": { "id": "lynx", "sigla": "LYN", "colore": "#F0D010" },
+  "Magpies": { "id": "magpies", "sigla": "MAG", "colore": "#222222" },
+  "Mons Calpe": { "id": "monscalpe", "sigla": "MCA", "colore": "#B5122B" },
+  "St Joseph's": { "id": "stjosephs", "sigla": "SJO", "colore": "#4A5FD0" }
+}

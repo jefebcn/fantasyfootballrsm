@@ -1,0 +1,14 @@
+{
+  "Balzan": { "id": "balzan", "sigla": "BAL", "colore": "#C8102E" },
+  "Birkirkara": { "id": "birkirkara", "sigla": "BKR", "colore": "#E2B007" },
+  "Birzebbuga St.Peter's": { "id": "birzebbuga", "sigla": "BZB", "colore": "#1F4E9C" },
+  "Gzira United": { "id": "gzira", "sigla": "GZI", "colore": "#7A1F3D" },
+  "Mosta": { "id": "mosta", "sigla": "MOS", "colore": "#1D4F8A" },
+  "Zabbar St.Patrick": { "id": "zabbar", "sigla": "ZAB", "colore": "#2E8B57" },
+  "Floriana": { "id": "floriana", "sigla": "FLO", "colore": "#2E8B57" },
+  "Hamrun Spartans": { "id": "hamrun", "sigla": "HAM", "colore": "#B03A2E" },
+  "Hibernians": { "id": "hibernians", "sigla": "HIB", "colore": "#222222" },
+  "Marsaxlokk": { "id": "marsaxlokk", "sigla": "MXK", "colore": "#3B8ED0" },
+  "Sliema Wanderers": { "id": "sliema", "sigla": "SLI", "colore": "#3AA6E0" },
+  "Valletta": { "id": "valletta", "sigla": "VAL", "colore": "#C9A227" }
+}

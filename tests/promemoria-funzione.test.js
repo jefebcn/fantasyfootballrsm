@@ -27,26 +27,32 @@ let rompi = null;
 // per le prove dell'iPhone: un lock fra 5 ore e chi va avvisato
 let lockFinti = [];
 let genteFinta = [];
+// il FantaFutsal ha giornate e iscritti suoi (futsal-03)
+let lockFutsalFinti = [];
+let genteFutsalFinta = [];
+let genteMercatoFinta = [];
 const segnati = { morti: [], rifare: [], rpc: [] };
 
 globalThis.__banco = {
   webpush,
   ambiente,
   createClient: () => ({
-    from: () => {
+    from: (tabella) => {
       if (rompi) throw new Error(rompi);
       return {
         // select() normale e' una promessa; con { head: true } e' la conta,
         // che la funzione incatena con .is().
         select: (_c, opts) => (opts?.head
           ? { is: async () => ({ count: 2, error: null }) }
-          : Promise.resolve({ data: lockFinti, error: null })),
+          : Promise.resolve({ data: tabella === 'futsal_lock' ? lockFutsalFinti : lockFinti, error: null })),
         update: () => ({ in: async (_c, lista) => { segnati.morti.push(...lista); return {}; } }),
       };
     },
     rpc: async (nome, p) => {
       segnati.rpc.push({ nome, p });
-      if (nome === 'promemoria_da_rifare' || nome === 'avvisi_da_rifare') { segnati.rifare.push(...p.p_endpoints); return { data: p.p_endpoints.length, error: null }; }
+      if (nome === 'promemoria_da_rifare' || nome === 'avvisi_da_rifare' || nome === 'futsal_promemoria_da_rifare') { segnati.rifare.push(...p.p_endpoints); return { data: p.p_endpoints.length, error: null }; }
+      if (nome === 'futsal_da_avvisare') return { data: genteFutsalFinta, error: null };
+      if (nome === 'futsal_mercato_da_avvisare') return { data: genteMercatoFinta, error: null };
       return { data: genteFinta, error: null };
     },
   }),
@@ -88,7 +94,7 @@ const buone = {
 
 /** Rimette l'ambiente da zero: i casi non si devono sporcare fra loro. */
 const con = (env) => {
-  rompi = null; lockFinti = []; genteFinta = []; segnati.morti = []; segnati.rifare = []; segnati.rpc = [];
+  rompi = null; lockFinti = []; genteFinta = []; lockFutsalFinti = []; genteFutsalFinta = []; genteMercatoFinta = []; segnati.morti = []; segnati.rifare = []; segnati.rpc = [];
   for (const k of Object.keys(ambiente)) delete ambiente[k];
   Object.assign(ambiente, env);
 };
@@ -237,6 +243,21 @@ test('APNS_SANDBOX=1 usa il server di prova di Apple', async () => {
   assert.match(viste[0].url, /^https:\/\/api\.sandbox\.push\.apple\.com\//);
 });
 
+test('futsal: avvisa chi non ha la formazione e porta alla formazione futsal', async () => {
+  conIphone();
+  lockFinti = [];
+  lockFutsalFinti = [{ giornata: 8, lock_at: new Date(Date.now() + 5 * 3600000).toISOString() }];
+  genteFutsalFinta = [{ user_id: 'u1', endpoint: 'apns:abcd1234', p256dh: '', auth: '', squadra: 'Titani Futsal' }];
+  let corpo;
+  const viste = await conFetch(200, '', async () => { corpo = (await risposta()).corpo; });
+  assert.equal(viste.length, 1);
+  const msg = JSON.parse(viste[0].init.body);
+  assert.match(msg.aps.alert.title, /Futsal, 8ª giornata/);
+  assert.match(msg.aps.alert.body, /Titani Futsal/);
+  assert.equal(msg.url, './#/futsal/formazione');
+  assert.match(corpo, /"futsal":\{"giornate":\[8\],"spedite":1\}/);
+});
+
 // ---- GLI ALTRI AVVISI (052): il gol e la giornata finita ----
 const telefono = { endpoint: 'apns:abcd1234', p256dh: 'apns', auth: 'apns', team_name: 'I Draghi', league_name: 'Titano Open' };
 const conCorpo = async (corpo, fn) => { let r; const viste = await conFetch(200, '', async () => { const x = await chiama('segreto', corpo); r = { stato: x.status, corpo: await x.text() }; }); return { ...r, viste }; };
@@ -292,4 +313,20 @@ test('un POST senza tipo e\' il promemoria di sempre', async () => {
   con(buone);
   const r = await chiama('segreto', { qualcosa: 1 });
   assert.match(await r.text(), /nessun lock nella finestra/);
+});
+
+test('futsal: «mercato aperto» per la prossima giornata, anche senza promemoria in finestra', async () => {
+  conIphone();
+  lockFinti = [];
+  lockFutsalFinti = [{ giornata: 13, lock_at: new Date(Date.now() + 3 * 86400000).toISOString() }];
+  genteMercatoFinta = [{ user_id: 'u1', endpoint: 'apns:abcd1234', p256dh: '', auth: '', squadra: 'Titani Futsal' }];
+  let corpo;
+  const viste = await conFetch(200, '', async () => { corpo = (await risposta()).corpo; });
+  assert.equal(viste.length, 1);
+  const msg = JSON.parse(viste[0].init.body);
+  assert.match(msg.aps.alert.title, /mercato aperto per la 13ª/);
+  assert.match(msg.aps.alert.body, /Titani Futsal/);
+  assert.equal(msg.url, './#/futsal/squadra');
+  assert.ok(segnati.rpc.some((r) => r.nome === 'futsal_mercato_da_avvisare' && r.p.p_giornata === 13));
+  assert.match(corpo, /"mercatoAperto":1/);
 });

@@ -1,0 +1,9 @@
+[
+ ["name: 'Fantatitano', shortName: 'Fantatitano'", "name: 'FantaTitano Malta', shortName: 'FantaTitano'"],
+ ["'Incolla il link d\\'invito del gruppo WhatsApp (chat.whatsapp.com/…) o Telegram (t.me/…)'", "'Paste the invite link of the WhatsApp (chat.whatsapp.com/…) or Telegram (t.me/…) group'"],
+ ["'Non fai parte di questa lega'", "'You are not in this league'"],
+ ["throw new Error('Nessuna lega')", "throw new Error('No league')"],
+ ["`Giocatore ${ordineEsclusi", "`Player ${ordineEsclusi"],
+ ["'squalificato dal giudice sportivo'", "'suspended by the disciplinary judge'"],
+ ["`espulso alla ${n - 1}ª giornata`", "`sent off in round ${n - 1}`"]
+]

@@ -1,0 +1,10 @@
+[
+  ["'Account sospeso'", "'Cuenta suspendida'"],
+  ["<h1>Account sospeso</h1>", "<h1>Cuenta suspendida</h1>"],
+  ["`${esc(chi)}, il` : 'Il'} tuo account è stato sospeso da chi amministra l'app.", "`${esc(chi)}, tu` : 'Tu'} cuenta ha sido suspendida por los administradores de la app."],
+  ["Finché la sospensione resta non puoi schierare la formazione, aprire contestazioni né entrare in altre leghe. Le squadre e i punti che hai fatto non vengono cancellati.", "Mientras dure la suspensión no puedes configurar tu alineación, abrir reclamaciones ni unirte a otras ligas. Tus equipos y los puntos que has conseguido no se borran."],
+  ["Succede quasi sempre per un nome o un contenuto che qualcuno ha segnalato. Se pensi che sia un errore, scrivilo: si guarda e si rimedia.", "Casi siempre ocurre porque alguien ha denunciado un nombre o un contenido. Si crees que es un error, escríbenos: lo revisaremos y lo arreglaremos."],
+  ["${icon('chat', 'ic sm')}Scrivi a chi amministra", "${icon('chat', 'ic sm')}Escribir a los administradores"],
+  [">Impostazioni, dati e account<", ">Ajustes, datos y cuenta<"],
+  [">Esci dall'account<", ">Cerrar sesión<"]
+]

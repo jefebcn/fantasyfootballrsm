@@ -6,6 +6,9 @@
 #
 #   ./prove/import-in-giro.sh
 set -uo pipefail
+# Con pipefail, «git log | grep -q» fallisce a caso: grep -q esce alla prima
+# riga trovata e git log, che scrive ancora, muore di SIGPIPE. Per questo qui
+# si usa «grep ... >/dev/null», che legge tutto.
 cd "$(dirname "$0")/.."
 RADICE=$(pwd)
 rosso() { printf '\033[31m%s\033[0m\n' "$*"; }
@@ -29,7 +32,9 @@ nuovo() { # un'origine e una copia di lavoro nuove, dall'ultima versione di qui
 commit_origine() { git -C "$T/o.git" rev-list --count HEAD; }
 # lo script si prende da QUI (la versione che si sta provando), ma gira dentro
 # la copia di lavoro, dove ci sono gli altri script che chiama
-gira() { (cd "$T/w" && env "$@" bash "$RADICE/scripts/importa-in-giro.sh") > "$T/uscita" 2>&1; echo $?; }
+# il futsal di default non fa niente (le prove sue sono in fondo): se no
+# andrebbe davvero sulla FSGC
+gira() { (cd "$T/w" && env FUTSAL=true STORIE_FS="touch $T/storie" "$@" bash "$RADICE/scripts/importa-in-giro.sh") > "$T/uscita" 2>&1; echo $?; }
 # "l'import" che porta un dato nuovo: sempre lo stesso, quindi al secondo giro
 # non c'e' piu' niente di nuovo — come la FSGC quando non ha pubblicato
 CAMBIA="sed -i 's/^export const GIORNATE = 30;$/export const GIORNATE = 30; \/\/ nuovo/' src/calendario-dati.js"
@@ -40,9 +45,9 @@ esito=$(gira IMPORTA="$CAMBIA" VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 
 [ "$esito" = 0 ]; et $? "finisce bene"
 [ "$(grep -c '::group::giro' "$T/uscita")" = 1 ]; et $? "fa un giro solo ($(grep -c '::group::giro' "$T/uscita"))"
 [ "$(commit_origine)" = $((prima + 1)) ]; et $? "e pubblica i dati nuovi: un commit sull'origine"
-git -C "$T/o.git" log -1 --format=%an | grep -q "importatore FSGC"; et $? "firmato dall'importatore"
-git -C "$T/o.git" log -1 --format=%s | grep -q "dati: import automatico"; et $? "col messaggio di sempre"
-git -C "$T/o.git" show HEAD --stat | grep -q "sw.js"; et $? "e con la versione nuova del service worker, se no i telefoni tengono i dati vecchi"
+git -C "$T/o.git" log -1 --format=%an | grep "importatore FSGC" >/dev/null; et $? "firmato dall'importatore"
+git -C "$T/o.git" log -1 --format=%s | grep "dati: import automatico" >/dev/null; et $? "col messaggio di sempre"
+git -C "$T/o.git" show HEAD --stat | grep "sw.js" >/dev/null; et $? "e con la versione nuova del service worker, se no i telefoni tengono i dati vecchi"
 
 echo "== nei giorni di partita resta acceso =="
 nuovo; prima=$(commit_origine)
@@ -72,7 +77,7 @@ nuovo; prima=$(commit_origine); rm -f "$T/n"
 MEZZO="n=\$(cat $T/n 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > $T/n; if [ \$n -eq 2 ]; then echo '// mezzo' >> src/calendario-dati.js; false; fi"
 esito=$(gira IMPORTA="$MEZZO" VIDEO=true PROVE=true FINESTRA="echo si" PAUSA=1 DURATA=5)
 [ "$(cat "$T/n")" -ge 3 ]; et $? "dopo il giro fallito si riprova ($(cat "$T/n") giri)"
-[ "$(commit_origine)" = "$prima" ] && ! git -C "$T/o.git" show HEAD:src/calendario-dati.js | grep -q "// mezzo"
+[ "$(commit_origine)" = "$prima" ] && ! git -C "$T/o.git" show HEAD:src/calendario-dati.js | grep "// mezzo" >/dev/null
 et $? "e la riga scritta a meta' non arriva online: nessun commit"
 
 echo "== GitHub non risponde all'aggiornamento: il giro non va avanti su una copia vecchia =="
@@ -93,8 +98,47 @@ nuovo; prima=$(commit_origine); rm -f "$T/n"
 # al secondo giro, prima di importare, arriva un commit "da fuori" sull'origine
 ALTRO="n=\$(cat $T/n 2>/dev/null || echo 0); n=\$((n+1)); echo \$n > $T/n; if [ \$n -eq 2 ]; then git clone -q $T/o.git $T/altro && git -C $T/altro -c user.name=x -c user.email=x@x commit -q --allow-empty -m 'da fuori' && git -C $T/altro push -q; rm -rf $T/altro; fi; $CAMBIA"
 esito=$(gira IMPORTA="$ALTRO" VIDEO=true PROVE=true FINESTRA="echo si" PAUSA=1 DURATA=4)
-git -C "$T/o.git" log --format=%s | grep -q "da fuori"; et $? "il commit arrivato da fuori resta"
+git -C "$T/o.git" log --format=%s | grep "da fuori" >/dev/null; et $? "il commit arrivato da fuori resta"
 [ "$esito" = 0 ]; et $? "e il giro non si rompe: riparte dall'ultima versione"
+
+echo "== il futsal: referti nuovi, quotazioni e orari sul database prima di pubblicare =="
+FS="bash scripts/importa-futsal-giro.sh"
+# lo script del futsal si prende da QUI, come quello del giro
+cp "$RADICE/scripts/importa-futsal-giro.sh" "$T/fs.sh"; FS="bash $T/fs.sh"
+SOLO_REF="echo '// referto nuovo' >> src/futsal-dati.js"
+CON_SQL="echo '// referto nuovo' >> src/futsal-dati.js; echo '-- quotazioni nuove' >> supabase/migrations/futsal-05-quotazioni.sql"
+nuovo; prima=$(commit_origine); rm -f "$T/storie"
+esito=$(gira IMPORTA=true VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$SOLO_REF")
+[ "$esito" = 0 ] && [ "$(commit_origine)" = $((prima + 1)) ] && git -C "$T/o.git" show HEAD:src/futsal-dati.js | grep "referto nuovo" >/dev/null
+et $? "un referto nuovo del futsal (senza quotazioni nuove) va online da solo"
+[ ! -f "$T/storie" ]; et $? "e nessuna storia automatica del futsal (tolte, Alex 03/12)"
+rm -f "$T/storie"
+
+nuovo; prima=$(commit_origine)
+esito=$(gira IMPORTA=true VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$CON_SQL" CARICA_FS="touch $T/caricato")
+[ -f "$T/caricato" ] && git -C "$T/o.git" show HEAD:supabase/migrations/futsal-05-quotazioni.sql | grep "quotazioni nuove" >/dev/null
+et $? "quotazioni nuove: prima sul database, poi online insieme ai referti"
+
+nuovo; prima=$(commit_origine)
+esito=$(gira IMPORTA="$CAMBIA" VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$CON_SQL" CARICA_FS=false)
+[ "$esito" = 0 ] && [ "$(commit_origine)" = $((prima + 1)) ] && ! git -C "$T/o.git" show HEAD:src/futsal-dati.js | grep "referto nuovo" >/dev/null
+et $? "il database non risponde: il futsal resta com'era, il calcio esce lo stesso"
+grep -q "database non ha preso" "$T/uscita"; et $? "e lo dice"
+
+nuovo; prima=$(commit_origine)
+esito=$(gira IMPORTA=true VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$CON_SQL")
+[ "$(commit_origine)" = "$prima" ]; et $? "senza SUPABASE_DB_URL le quotazioni non si pubblicano a metà (app sì, database no)"
+
+nuovo; prima=$(commit_origine)
+# l'import perde l'ultimo referto (archivio perso, FSGC a metà)
+PERDE="python3 -c \"import re;p='src/futsal-dati.js';s=open(p).read();i=s.rindex('\n  {g:');j=s.index('\n',i+1);open(p,'w').write(s[:i]+s[j:])\""
+esito=$(gira IMPORTA=true VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$PERDE")
+[ "$(commit_origine)" = "$prima" ] && grep -q "referti sono scesi" "$T/uscita"; et $? "referti in meno dopo l'import: non si pubblica"
+
+nuovo; prima=$(commit_origine); rm -f "$T/storie"
+esito=$(gira IMPORTA="$CAMBIA" VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS=false)
+[ "$esito" = 0 ] && [ "$(commit_origine)" = $((prima + 1)) ]; et $? "la FSGC del futsal non risponde: il calcio esce lo stesso"
+[ ! -f "$T/storie" ]; et $? "e senza referti futsal nuovi niente storie"
 
 echo
 if [ $ko -eq 0 ]; then verde "tutto a posto ($ok controlli)"; else rosso "$ko problemi su $((ok+ko))"; fi

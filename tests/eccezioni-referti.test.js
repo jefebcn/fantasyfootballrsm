@@ -64,3 +64,23 @@ test('ogni eccezione del file è già nei tabellini pubblicati', () => {
     assert.equal(presente, x.azione !== 'togli', `${dove}: la correzione non è in src/eventi-dati.js`);
   }
 });
+
+// 13/12: la FSGC ha corretto da sola il marcatore del 78' di San Giovanni-Folgore,
+// e la nostra voce «aggiungi» lo aveva messo una seconda volta (tre gol invece di due).
+test('«aggiungi» di un evento che il referto ha già: non si conta due volte', () => {
+  const [eventi, mancate] = applica('7:domagnano:virtus', EVENTI, [voce({ azione: 'aggiungi', giocatore: 'virtus_14', minuto: 19, evento: 'goal' })]);
+  assert.deepEqual(eventi, EVENTI);
+  assert.equal(mancate.length, 1);
+});
+
+test('nei tabellini pubblicati nessun gol o assist compare due volte', () => {
+  for (const r of REFERTI) {
+    const visti = new Set();
+    for (const [chi, minuto, tipo] of r.eventi) {
+      if (tipo !== 'goal' && tipo !== 'assist') continue;
+      const k = `${chi} ${minuto}' ${tipo}`;
+      assert.ok(!visti.has(k), `${r.g}ª ${r.casa}-${r.ospite}: ${k} due volte`);
+      visti.add(k);
+    }
+  }
+});

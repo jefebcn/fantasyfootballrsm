@@ -21,11 +21,12 @@ Attività pianificate fisse, con orari di Roma. La chiusura di solito è il lune
    - Contengono le decisioni del Giudice Sportivo: ammoniti, «ammoniti con diffida», squalificati con il numero di giornate.
    - La tabella si carica con JavaScript: l'elenco si legge con Playwright, il PDF con `pdftotext -layout`.
    - Esce di solito 1-2 giorni dopo la giornata.
-2. **Referti** (`src/futsal-dati.js`, REFERTI): espulsioni (`red`) e doppie ammonizioni della giornata prima, quando il comunicato non è ancora uscito.
-3. **Schede giocatore** (`fsgc.sm/it/giocatore/<cognome-nome>/<id>`).
-4. **Media locali**, con ricerca web: Insider.sm, libertas.sm, San Marino RTV. GiornaleSM risponde 403 dal cloud.
-5. **Canali dei club** (Instagram, Facebook): non si leggono in automatico, solo se Alex gira un post.
-6. **Database del gioco**: `futsal_formazioni` dice quanti hanno schierato un giocatore. L'app non ha un campo «indisponibile».
+2. **Messaggi diretti** a @fantatitano.futsal da giocatori o staff della squadra (Alex li gira in chat): valgono come notizia, ma si cita la fonte e non si pubblicano dettagli privati senza l'ok di Alex.
+3. **Referti** (`src/futsal-dati.js`, REFERTI): espulsioni (`red`) e doppie ammonizioni della giornata prima, quando il comunicato non è ancora uscito.
+4. **Schede giocatore** (`fsgc.sm/it/giocatore/<cognome-nome>/<id>`).
+5. **Media locali**, con ricerca web: Insider.sm, libertas.sm, San Marino RTV. GiornaleSM risponde 403 dal cloud.
+6. **Canali dei club** (Instagram, Facebook): non si leggono in automatico, solo se Alex gira un post.
+7. **Database del gioco**: `futsal_formazioni` dice quanti hanno schierato un giocatore. L'app non ha un campo «indisponibile».
 
 ## Regole
 - **Stati:** confermato fuori, in dubbio, rientro possibile, nessuna notizia affidabile. Niente probabilità e niente infortuni inventati: senza una fonte certa si scrive «in dubbio» e si spiega perché.
@@ -55,7 +56,7 @@ Si aggiorna a ogni controllo: si aggiungono righe, si cambia lo stato, le righe 
 
 | Giocatore | Squadra | Stato | Fonte e data | Scadenza | Segnalato |
 |---|---|---|---|---|---|
-| Matteo Chezzi (f100) | La Fiorita | in dubbio: caviglia destra, uscito il 9/12 in Nazionale–Ungheria; nessun aggiornamento trovato | Insider.sm 10/12 | 14ª, lun 14/12 20:05 | 12/12 |
+| Matteo Chezzi (f100) | La Fiorita | confermato fuori per la 14ª e «per un po'» (durata non nota); prima era in dubbio per la caviglia destra (uscito il 9/12 in Nazionale) | messaggio diretto a @fantatitano.futsal da un giocatore della La Fiorita, 13/12 23:21 (prima Insider.sm 10/12) | 14ª, lun 14/12 20:05 | 12/12, 13/12 |
 | Michele Casadei (f16) | Tre Fiori | squalificato 1 giornata (doppia ammonizione) | CU 30 del 9/12 | 14ª | 12/12 |
 | Andrea Tamagnini (f91) | Tre Fiori | squalificato 1 giornata (somma di ammonizioni) | CU 30 del 9/12 | 14ª | 12/12 |
 | Manuel Molari (f152) | Folgore | squalificato 1 giornata (somma di ammonizioni) | CU 30 del 9/12 | 14ª | 12/12 |

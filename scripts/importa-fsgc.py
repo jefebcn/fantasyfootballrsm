@@ -576,6 +576,11 @@ def applica_eccezioni(chiave, eventi, eccezioni):
         if tipo not in TIPI_EVENTO:
             mancate.append(x); continue
         if az == 'aggiungi':
+            # gia' nel referto: la FSGC l'ha corretto da sola, la voce e' vecchia.
+            # Aggiungerla lo conterebbe due volte (13/12: il gol del 78' di
+            # Augusto Garcia Rufer in San Giovanni-Folgore, contato doppio)
+            if [chi, minuto, tipo] in out:
+                mancate.append(x); continue
             out.insert(0, [chi, minuto, tipo]); continue
         if az == 'cambia':
             # l'evento di quel giocatore a quel minuto: se ce n'e' piu' d'uno, un cartellino

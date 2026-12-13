@@ -45,9 +45,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const { ctx, p, errori, w } = await nuovo();
     await p.goto(`${BASE}/#/personaggio`, { waitUntil: 'load' }); await w(1400);
     const codice = await p.evaluate(() => document.querySelector('#pg-codice')?.textContent.trim());
-    await p.fill('#pg-nome', 'Mattia Ciacci');
-    await p.selectOption('#pg-squadra', { index: 1 });
-    await p.fill('#pg-numero', '26'); await p.fill('#pg-ig', 'mattia');
+    // il nome si sceglie dalla rosa della squadra (dal 13/12, niente nomi scritti a mano)
+    await p.selectOption('#pg-squadra', 'Domagnano'); await w(200);
+    await p.selectOption('#pg-gioc', { index: 2 }); await p.fill('#pg-ig', 'mattia');
     await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io');
     const [pop] = await Promise.all([ctx.waitForEvent('page').catch(() => null), p.click('#pg-invia')]);
     if (pop) await pop.close();

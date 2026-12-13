@@ -18,26 +18,5 @@
     "Se una voce non trova il suo evento l'import lo scrive (ATTENZIONE) e la prova",
     "tests/eccezioni-referti.test.js fallisce: niente correzioni perse in silenzio."
   ],
-  "eccezioni": [
-    {
-      "giornata": 13,
-      "casa": "sangiovanni",
-      "ospite": "folgore",
-      "giocatore": "folgore_14",
-      "minuto": 78,
-      "evento": "goal",
-      "azione": "togli",
-      "nota": "gol del 78' di Augusto Garcia Rufer, non di Azael: il referto FSGC sbaglia il marcatore (Alex, 13/12)"
-    },
-    {
-      "giornata": 13,
-      "casa": "sangiovanni",
-      "ospite": "folgore",
-      "giocatore": "folgore_23",
-      "minuto": 78,
-      "evento": "goal",
-      "azione": "aggiungi",
-      "nota": "gol del 78' di Augusto Garcia Rufer, non di Azael: il referto FSGC sbaglia il marcatore (Alex, 13/12)"
-    }
-  ]
+  "eccezioni": []
 }

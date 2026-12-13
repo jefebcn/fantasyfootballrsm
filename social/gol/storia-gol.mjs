@@ -418,8 +418,10 @@ export function chipDelGol(storia) {
  *   - la barra del risultato, poi al massimo tre chip (chipDelGol);
  *   - il credito su una riga e «Controlla la tua rosa» in fondo.
  * Il giocatore sta a destra, grande e nitido, sopra la stessa foto sfocata e
- * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: al
- * suo posto lo stemma in filigrana, cosi' nessun compagno sembra il marcatore.
+ * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: la foto
+ * di gruppo intera, cosi' nessun compagno sembra il marcatore (Alex, 13/12:
+ * niente stemma davanti). Il velo scuro solo dove serve: a sinistra sotto
+ * il testo e in fondo, il resto e' foto.
  * Zone di Instagram: 250px liberi in alto (profilo, chiusura) e 320 in basso
  * (risposta, icone); tutto il testo sta fra 262 e 1600.
  *
@@ -440,20 +442,18 @@ export function htmlFoto(storia, foto, radice = '../..') {
   const src = /^https?:/.test(foto.file) ? foto.file : new URL(foto.file, 'file:///').href;
   const centro = Math.round((foto.centro ?? 0.5) * 100);
   const lui = foto.tipo !== 'squadra' && !storia.autogol;
-  const col = storia.squadra.color || '#4B06FC';
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+    return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(${radice}/media/font/anton-400-latin.woff2)}
 @font-face{font-family:Lato;font-weight:700;src:url(${radice}/media/font/lato-700-latin.woff2)}
 @font-face{font-family:Lato;font-weight:900;src:url(${radice}/media/font/lato-900-latin.woff2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{font-family:Lato,sans-serif;color:#fff;background:#0E0A24;position:relative}
-.fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(16px) brightness(.42) saturate(.85)}
-.eroe{position:absolute;left:300px;top:200px;width:780px;height:1500px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 300px);mask-image:linear-gradient(90deg,transparent 0,#000 300px)}
-.eroe img{width:100%;height:100%;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 180px,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 180px,#000 72%,transparent 100%)}
-.alone{position:absolute;right:-220px;top:420px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,${col}99 0,${col}33 45%,transparent 70%)}
-.stemmone{position:absolute;right:-300px;top:640px;width:1000px;height:1100px;object-fit:contain;opacity:.2;transform:rotate(-8deg)}
-.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.9) 0,rgba(14,10,36,.55) 42%,rgba(14,10,36,0) 68%),linear-gradient(180deg,rgba(14,10,36,0) 0,rgba(14,10,36,0) 58%,rgba(14,10,36,.85) 76%,#0E0A24 88%)}
+.fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(14px) brightness(.62) saturate(.9)}
+.intera{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;object-position:${centro}% 30%;filter:brightness(.85)}
+.eroe{position:absolute;left:300px;top:140px;width:780px;height:1780px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 300px);mask-image:linear-gradient(90deg,transparent 0,#000 300px)}
+.eroe img{width:100%;height:100%;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%)}
+.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.78) 0,rgba(14,10,36,.35) 40%,rgba(14,10,36,0) 60%),linear-gradient(180deg,rgba(14,10,36,.35) 0,rgba(14,10,36,0) 14%,rgba(14,10,36,0) 72%,rgba(14,10,36,.6) 86%,rgba(14,10,36,.85) 100%)}
 .su{position:absolute;left:64px;right:64px;top:262px;display:flex;flex-direction:column;align-items:flex-start}
 .marchio{display:flex;align-items:center;gap:12px;font:400 50px/1 Anton;letter-spacing:.01em}
 .marchio img{width:58px;filter:brightness(0) saturate(100%) invert(91%) sepia(62%) saturate(758%) hue-rotate(20deg)}
@@ -470,11 +470,11 @@ h2.due{white-space:normal}
 .chip{min-width:440px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 58px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
 .chip:first-child{background:#D9F51F;color:#0E0A24}
 .giu{position:absolute;left:64px;right:64px;bottom:320px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.credito{align-self:flex-start;font:700 26px/1 Lato;color:#B9B5CE}
-.credito small{font:400 22px Lato;color:#8A85A3}
+.credito{align-self:flex-start;font:700 26px/1 Lato;color:#E4E1F0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.credito small{font:400 22px Lato;color:#C9C5DA}
 .cta{background:#D9F51F;color:#0E0A24;border-radius:999px;padding:0 60px;height:108px;display:flex;align-items:center;font:400 62px/1 Anton;white-space:nowrap}
 </style></head><body><img class="fondo" src="${esc(src)}" alt="">
-${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<div class="alone"></div><img class="stemmone" src="${radice}/media/stemmi/${encodeURIComponent(storia.squadra.id)}.webp" alt="">`}
+${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="intera" src="${esc(src)}" alt="">`}
 <div class="velo"></div>
 <div class="su"><div class="marchio"><img src="${radice}/media/logo-mask.png" alt=""><span>FANTA<i>TITANO</i></span></div>
 <div class="eti">${storia.g}ª giornata · ${storia.minuto}'</div>

@@ -52,7 +52,7 @@ test('storia con la foto della squadra o autogol: niente ritaglio grande, il nom
   const s = fattiDelGol(r, 0, { tutti: true });
   const html = htmlFoto({ ...s, n: 0 }, { file: '/tmp/foto.jpg', credito: '©FSGC/Novelli', centro: 0.5, tipo: 'squadra' });
   assert.doesNotMatch(html, /class="eroe"/);
-  assert.match(html, /class="stemmone"/);
+  assert.match(html, /class="intera"/); assert.doesNotMatch(html, /stemmone/);
   assert.match(html, /<h2>Tre Penne<\/h2><div class="chi">Autogol di Azael Garcia Rufer<\/div>/);
   const conLui = fattiDelGol({ ...r, eventi: [['folgore_14', 60, 'goal']] }, 0, { tutti: true });
   assert.doesNotMatch(htmlFoto({ ...conLui, n: 0 }, { file: '/tmp/f.jpg', credito: '©FSGC/Novelli', tipo: 'squadra' }), /class="eroe"/,

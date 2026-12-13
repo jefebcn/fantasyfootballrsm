@@ -5,7 +5,8 @@
   "Una foto si puo' riusare: un giocatore ne ha una o due. Le didascalie FSGC spesso raccontano la partita",
   "e non dicono chi c'e' nella foto: per questo niente scelta automatica dalle didascalie.",
   "Per le squadre solo foto di gruppo: un giocatore solo in primo piano col nome di un compagno sotto sembrerebbe il marcatore.",
-  "Solo calcio: niente foto di articoli futsal, femminile o giovanili (le squadre hanno lo stesso nome ma giocatori diversi)."
+  "Solo calcio: niente foto di articoli futsal, femminile o giovanili (le squadre hanno lo stesso nome ma giocatori diversi).",
+  "pochi: foto con uno, due o tre giocatori riconoscibili. Si usa solo se la squadra non ne ha una di gruppo, e allora esce sfocata, come sfondo (Alex 01/12: mai un altro giocatore col nome del marcatore)."
  ],
  "fiorentino": [
   {
@@ -70,7 +71,8 @@
    "credito": "©FSGC/MovieByDaniels",
    "centro": 0.45,
    "nota": "tre giocatori della Juvenes Dogana esultano, maglia biancorossa a righe (casa)",
-   "didascalia": "Colagiovanni ed Aprea a segno nell'1-1 tra Cailungo e Juvenes Dogana"
+   "didascalia": "Colagiovanni ed Aprea a segno nell'1-1 tra Cailungo e Juvenes Dogana",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   },
   {
    "id": 55623024453,
@@ -89,7 +91,8 @@
    "credito": "©FSGC/Pierini",
    "centro": 0.5,
    "nota": "Loiodice e Kamouni festeggiano, maglie nere",
-   "didascalia": "Loiodice e Kamouni - oggi entrambi a segno - festeggiano: il Tre Penne vince 3-2 con il San Giovanni"
+   "didascalia": "Loiodice e Kamouni - oggi entrambi a segno - festeggiano: il Tre Penne vince 3-2 con il San Giovanni",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "cosmos": [
@@ -107,7 +110,8 @@
    "credito": "©FSGC/Montanari",
    "centro": 0.55,
    "nota": "due giocatori del Cosmos, maglie gialloverdi",
-   "didascalia": "doppiette per Guidotti e Cremonini nella goleada del Cosmos, inaugurata da Lisi (in foto)"
+   "didascalia": "doppiette per Guidotti e Cremonini nella goleada del Cosmos, inaugurata da Lisi (in foto)",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "folgore": [
@@ -126,7 +130,8 @@
    "centro": 0.55,
    "nota": "Sahud Scutella e Azael Garcia Rufer si abbracciano, maglia bianca",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   },
   {
    "id": 55638696081,
@@ -135,7 +140,8 @@
    "centro": 0.52,
    "nota": "Fabbri, Sahud Scutella e Azael Garcia Rufer, maglia bianca",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638696081/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638696081/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   },
   {
    "id": 55637615812,
@@ -144,7 +150,8 @@
    "centro": 0.62,
    "nota": "Sahud Scutella e Garcia Rufer abbracciati, maglie bianche, nebbia",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "trefiori": [
@@ -162,7 +169,8 @@
    "credito": "©FSGC/Montanari",
    "centro": 0.6,
    "nota": "due giocatori del Tre Fiori esultano, maglie granata",
-   "didascalia": "Il Tre Fiori di Danilo Girolomoni è atteso dal derby con il Fiorentino"
+   "didascalia": "Il Tre Fiori di Danilo Girolomoni è atteso dal derby con il Fiorentino",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   },
   {
    "id": 55623521664,
@@ -233,7 +241,8 @@
    "centro": 0.5,
    "nota": "due giocatori della Virtus esultano, maglia rosa da trasferta",
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55623409476/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55623409476/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "domagnano": [
@@ -264,7 +273,8 @@
    "centro": 0.82,
    "nota": "Elia e Renzi S. del Faetano, gialloblu",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55637718487/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55637718487/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "sangiovanni": [
@@ -275,7 +285,8 @@
    "centro": 0.5,
    "nota": "Klyvchuk e Giambalvo del San Giovanni, rossonera",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247871/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247871/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ],
  "murata": [
@@ -286,7 +297,8 @@
    "centro": 0.72,
    "nota": "Ruocco (70) e Raimondi (55) del Murata",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640886249/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640886249/",
+   "pochi": "uno, due o tre giocatori riconoscibili: sotto il nome di un altro sembrerebbe lui (Baldazzi, 13/12)"
   }
  ]
 }

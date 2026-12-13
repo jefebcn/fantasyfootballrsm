@@ -13,6 +13,8 @@ import * as clerk from './auth-clerk.js';
 import * as AV from './notifiche.js';
 import { appleMostrabile, appleNativo, accediNativo, annullato } from './apple.js';
 import { t } from './lingua.js';
+import { origine } from './origine.js';
+import { mappaLive, chiaveLive, partitaLive, presenzeLive } from './live.js';
 
 const PREFS_KEY = 'fcs:prefs';
 export const base = buildSeason();
@@ -48,7 +50,7 @@ let prefs = load(PREFS_KEY, { theme: 'system', installedDismissed: false, curren
 let onError = (e) => console.error(e);
 export function setErrorHandler(fn) { onError = fn; }
 
-function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [] }; }
+function emptyGlobal() { return { matchEvents: {}, matchOverrides: {}, appearanceOverrides: {}, matchdayStatus: {}, lockServer: {}, changeLog: [], aMano: null }; }
 function emptyLeague() { return { lineups: {}, contestazioni: [], scambi: [], offerte: [] }; }
 function load(key, def) { try { const raw = localStorage.getItem(key); return raw ? { ...def, ...JSON.parse(raw) } : { ...def }; } catch { return { ...def }; } }
 function persistPrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* quota */ } }
@@ -91,6 +93,7 @@ export async function init() {
       remote.onAuth(async (u) => { const was = user?.id; user = u; if (u?.id !== was) { await loadAll(); notify(); segnaAccesso(); } });
     }
     ready = true;
+    segnaArrivo();
     if (user && !prefs.onboarded) { prefs.onboarded = true; persistPrefs(); }
     await loadAll();
     programmaAlLock();
@@ -103,10 +106,30 @@ export async function init() {
     // «Benvenuto, per giocare serve una lega» come se avesse perso la
     // squadra (prove/sessione-persa.cjs). Meglio la schermata con «Riprova».
     const err = await remote.seSessionePersa(e).catch(() => e);
+    // Rete che balla (1/12, 4G con due tacche): un secondo tentativo da capo,
+    // ricaricando la pagina, prima di mostrare l'errore. Riprovare nella stessa
+    // pagina non basta: il rinnovo della sessione rimasto appeso tiene bloccato
+    // il client di Supabase e anche il secondo giro scade.
+    if (erroreDiRete(err) && ricaricaUnaVolta()) return;
     connError = err; ready = false; onError(err);
   }
 }
 export async function retry() { await init(); notify(); return ready; }
+
+const RETE = /non raggiungibile|non pronto|nessuna risposta|failed to fetch|load failed|networkerror|network request failed|dynamically imported module|importing a module script failed/i;
+/** Errore di collegamento (timeout, rete assente), non un errore dei dati. */
+export const erroreDiRete = (e) => RETE.test(e?.message || '');
+const RIAVVIO = 'fcs:riavvio-rete';
+/** Ricarica l'app, ma non piu' di una volta ogni due minuti (niente giri infiniti). */
+export function ricaricaUnaVolta() {
+  try {
+    if (typeof location === 'undefined') return false;
+    if (Date.now() - Number(sessionStorage.getItem(RIAVVIO) || 0) < 120000) return false;
+    sessionStorage.setItem(RIAVVIO, String(Date.now()));
+  } catch { return false; }
+  location.reload();
+  return true;
+}
 
 async function loadAll() {
   if (!user) { prof = null; leagues = []; g = emptyGlobal(); L = emptyLeague(); base.managers = []; base.rosters = {}; base.league = NO_LEAGUE; refreshManagers(); return; }
@@ -118,7 +141,9 @@ async function loadAll() {
   const finestreP = remote.caricaFinestre().catch(() => []);
   const esclusiP = remote.caricaEsclusi().catch(() => []);
   const squalificheP = remote.caricaSqualifiche().catch(() => []);
+  const indisponibiliP = remote.caricaIndisponibili().catch(() => []);
   const aderentiP = remote.caricaAderenti().catch(() => []);
+  const liveP = remote.caricaLive().catch(() => null);
   prof = (await remote.ensureProfile(user)) || { id: user.id, display_name: user.email, is_judge: false };
   await consegnaReclutatore();
   // INSIEME, NON IN FILA. Le leghe, i voti di tutti, lo sponsor e — per il
@@ -129,13 +154,26 @@ async function loadAll() {
   const contestP = prof.is_judge ? remote.allContestazioni().catch((e) => { onError(e); return null; }) : null;
   [leagues, g] = await Promise.all([legheP, remote.loadGlobal(prof.is_judge)]);
   if (!leagues.some((l) => l.id === prefs.currentLeagueId)) { prefs.currentLeagueId = leagues[0]?.id || null; persistPrefs(); }
-  if (prefs.currentLeagueId) {
+  // Gli scambi arrivano dalla 006 e il mercato dalla 007: su un progetto che
+  // non le ha ancora applicate le tabelle non ci sono, e l'app deve
+  // funzionare comunque — senza quelle schede, non con un errore.
+  const esito = (pr) => pr.then((v) => ({ ok: true, v }), () => ({ ok: false }));
+  // Una lega sparita nel frattempo (LEGA_SPARITA, backend.js) esce
+  // dall'elenco e si apre la prossima, invece della schermata d'errore.
+  let caricata = null;
+  while (prefs.currentLeagueId && !caricata) {
     const id = prefs.currentLeagueId;
-    // Gli scambi arrivano dalla 006 e il mercato dalla 007: su un progetto che
-    // non le ha ancora applicate le tabelle non ci sono, e l'app deve
-    // funzionare comunque — senza quelle schede, non con un errore.
-    const esito = (pr) => pr.then((v) => ({ ok: true, v }), () => ({ ok: false }));
-    const [data, scambi, offerte] = await Promise.all([remote.loadLeague(id), esito(remote.loadScambi(id)), esito(remote.loadOfferte(id))]);
+    try {
+      caricata = await Promise.all([remote.loadLeague(id), esito(remote.loadScambi(id)), esito(remote.loadOfferte(id))]);
+    } catch (e) {
+      if (e?.code !== 'LEGA_SPARITA') throw e;
+      leagues = leagues.filter((l) => l.id !== id);
+      prefs.currentLeagueId = leagues[0]?.id || null; persistPrefs();
+    }
+  }
+  if (caricata) {
+    const id = prefs.currentLeagueId;
+    const [data, scambi, offerte] = caricata;
     base.managers = data.managers; base.rosters = data.rosters;
     base.league = { ...data.league, rules: { ...DEFAULT_RULES, ...data.league.rulesOverride }, managerCount: data.managers.length };
     // Il badge dei Reclutatori (023). A parte, e senza far cadere niente: su
@@ -177,7 +215,10 @@ async function loadAll() {
   esclusi = await esclusiP;
   applicaNomi();
   squalifiche = await squalificheP;
+  indisponibili = await indisponibiliP;
   aderenti = new Set(await aderentiP);
+  diretta = mappaLive(await liveP);
+  programmaLive();
   remote.subscribe(prefs.currentLeagueId, debounced);
   // Il Giudice Dati allinea il calendario dei lock senza doverselo ricordare:
   // e' un dato derivato dal calendario, identico a ogni giro, e l'RPC riscrive
@@ -204,10 +245,24 @@ async function loadAll() {
       finally { refertiInCorso = false; }
     }
   }
-  // I referti gia' in lega e poi completati dalla FSGC non si toccano da
-  // soli (vedi refertiDaAggiornare): al Giudice lo si dice, una volta.
+  // I referti gia' in lega e poi completati dalla FSGC si aggiornano da soli,
+  // se nessuno li ha corretti a mano e il referto nuovo e' affidabile (vedi
+  // refertiDaAggiornareDaSoli). Gli altri restano col tasto: al Giudice lo si
+  // dice, una volta. Solo col codice aggiornato: un'app vecchia ha referti
+  // vecchi, e riscriverebbe in lega la versione di prima.
   if (prof?.is_judge && !cambiatiDetti && !refertiInCorso) {
     cambiatiDetti = true;
+    const auto = refertiDaAggiornareDaSoli();
+    if (auto.length && await codiceAggiornato()) {
+      refertiInCorso = true;
+      try {
+        const esito = await remote.aggiornaReferti(base, user.id, auto);
+        g = await remote.loadGlobal(prof.is_judge);
+        avvisoReferti = avvisoReferti ? { gare: [...avvisoReferti.gare, ...esito.gare], giornate: giornateDi([...avvisoReferti.gare, ...esito.gare]),
+          presenze: avvisoReferti.presenze + esito.presenze, eventi: avvisoReferti.eventi + esito.eventi } : esito;
+      } catch (e) { onError(e); }
+      finally { refertiInCorso = false; }
+    }
     const n = refertiDaAggiornare().length;
     if (n) avvisoCambiati = n;
   }
@@ -222,8 +277,44 @@ async function loadAll() {
     finally { lockInCorso = false; }
   }
 }
-let timer = null;
-function debounced() { clearTimeout(timer); timer = setTimeout(() => refresh(), 400); }
+/*
+ * LE MODIFICHE IN DIRETTA (Alex, 03/12: «l'app a volte lagga»). Ogni gol,
+ * presenza o correzione scritta nel database arriva a tutti i telefoni aperti.
+ * Prima, dopo 400 ms, ognuno ricaricava TUTTO (leghe, sponsor, mercato: una
+ * quindicina di richieste) e ridisegnava la pagina: di domenica, con le partite
+ * in corso, succedeva di continuo.
+ * Adesso: si aspettano 3 secondi, cosi' una raffica di modifiche fa un giro
+ * solo; con l'app in secondo piano non si scarica niente, si recupera quando
+ * torna davanti; e una modifica delle partite ('global') ricarica solo i dati
+ * delle partite. Le modifiche della lega (formazioni, rose) rifanno tutto.
+ */
+export const ATTESA_DIRETTA = 3000;
+let timer = null; let daRicaricare = null;
+function debounced(tipo) {
+  daRicaricare = daRicaricare === 'league' || tipo !== 'global' ? 'league' : 'global';
+  if (typeof document !== 'undefined' && document.hidden) return;   // la recupera visibilitychange
+  clearTimeout(timer); timer = setTimeout(scaricaModifiche, ATTESA_DIRETTA);
+}
+function scaricaModifiche() {
+  const tipo = daRicaricare; daRicaricare = null;
+  if (tipo === 'global') return aggiornaPartite();
+  if (tipo) return refresh();
+  return null;
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && daRicaricare) { clearTimeout(timer); timer = setTimeout(scaricaModifiche, 300); }
+  });
+}
+/** Solo i dati delle partite (eventi, presenze, correzioni, stato delle giornate). */
+async function aggiornaPartite() {
+  if (!ready || !user || !prof) return;
+  try { g = await remote.loadGlobal(prof.is_judge); } catch (e) {
+    if (!transitorio(e)) onError(e);
+    return;
+  }
+  notify();
+}
 /*
  * IL TELEFONO CHE SI RISVEGLIA (Alex, 29/11: «tocco la notifica, si apre
  * l'app e dà sempre errore server»). Una notifica riporta su l'app dopo ore:
@@ -238,6 +329,17 @@ function debounced() { clearTimeout(timer); timer = setTimeout(() => refresh(), 
 const TRANSITORIO = /failed to fetch|networkerror|load failed|network request failed|network connection was lost|nessuna connessione|permission denied|jwt expired/i;
 export const RIPROVA_MS = 1500;
 export const transitorio = (e) => TRANSITORIO.test(String(e?.message || e || ''));
+/**
+ * Il link della chat di gruppo (074): solo inviti di WhatsApp o Telegram, la
+ * stessa regola del vincolo nel database. Vuoto lo toglie.
+ */
+export const CHAT_VALIDA = /^https:\/\/(chat\.whatsapp\.com|wa\.me|t\.me)\/[A-Za-z0-9_+/=?-]+$/;
+export async function impostaChatLega(link) {
+  const v = String(link || '').trim();
+  if (v && (v.length > 200 || !CHAT_VALIDA.test(v))) throw new Error('Incolla il link d\'invito del gruppo WhatsApp (chat.whatsapp.com/…) o Telegram (t.me/…)');
+  await remote.updateLeague(base.league.id, { chat_link: v || null });
+  await refresh();
+}
 export async function refresh() {
   if (!ready) return;
   try { await loadAll(); } catch (e) {
@@ -469,7 +571,10 @@ export async function updateMyTeam(patch) {
   if (patch.teamName !== undefined) { body.team_name = patch.teamName; body.initials = iniziali(patch.teamName); }
   if (patch.owner !== undefined) body.owner_name = patch.owner;
   if (patch.color !== undefined) body.color = patch.color;
-  if (patch.crestUrl !== undefined) body.crest_url = patch.crestUrl;
+  if (patch.crestUrl !== undefined) {
+    // nel bucket se si puo' (098), se no la data URL come prima
+    body.crest_url = (patch.crestUrl && await remote.caricaStemma(patch.crestUrl, m.userId)) || patch.crestUrl;
+  }
   if (patch.kit !== undefined) body.kit = patch.kit;
   await remote.updateMember(m.id, body); await refresh();
 }
@@ -489,10 +594,13 @@ export async function salvaRegole(patch) {
   await loadAll(); notify();
 }
 
-/** Solo chi ha creato la lega può eliminarla (regola sul server, non qui). */
-export const soPossoEliminareLega = () => !!base.league.createdBy && base.league.createdBy === currentUser()?.id;
+/** Elimina la lega chi l'ha creata e, nelle private, ogni admin (Alex 03/12,
+ *  regola sul server nella 090). La pubblica resta a chi l'ha creata. */
+export const soPossoEliminareLega = () => (!!base.league.createdBy && base.league.createdBy === currentUser()?.id)
+  || (me()?.role === 'admin' && !base.league.pubblica);
 /** Vale anche per una lega diversa da quella aperta: serve all'elenco. */
 export const laHoCreataIo = (l) => !!l?.created_by && l.created_by === currentUser()?.id;
+export const possoEliminare = (l) => laHoCreataIo(l) || (l?.myRole === 'admin' && !l?.pubblica);
 
 export async function deleteLeague(id = base.league.id) {
   if (!id) throw new Error('Nessuna lega');
@@ -517,9 +625,14 @@ export const leghePubbliche = () => remote.leghePubbliche();
 // --- console amministrativa (014)
 export const adminRiepilogo = () => remote.adminRiepilogo();
 export const adminPersone = (cerca, limite) => remote.adminPersone(cerca, limite);
+export const adminGiochiConteggi = () => remote.adminGiochiConteggi();
 export const adminDaConfermare = () => remote.adminDaConfermare();
 export const adminConfermaEmail = (id) => remote.adminConfermaEmail(id);
 export const adminLeghe = (limite) => remote.adminLeghe(limite);
+export const adminFutsalLeghe = (limite) => remote.adminFutsalLeghe(limite);
+export const futsalPremi = () => remote.futsalPremi();
+export const salvaPremioFutsal = (p) => remote.salvaPremioFutsal(p);
+export const togliPremioFutsal = (classifica, posto) => remote.togliPremioFutsal(classifica, posto);
 // --- moderazione (015)
 export const adminSquadre = (cerca, limite) => remote.adminSquadre(cerca, limite);
 export const adminFormazioni = (n) => remote.adminFormazioni(n);
@@ -716,11 +829,46 @@ export function refertiDaAggiornare() {
       || firmaEventi(eventi.get(m.id) || []) !== firmaEventi(eventsOf(m.id))))
     .map((m) => m.id);
 }
+/*
+ * QUALI SI AGGIORNANO DA SOLE. Il 29/11 quattro partite della 10ª erano in
+ * lega con i soli gol (caricate a partita in corso) e una col marcatore
+ * sbagliato: il referto giusto c'era, ma aspettava il tasto del Giudice.
+ *
+ * Si aggiorna da sola una partita che il Giudice non ha toccato a mano
+ * (referti_a_mano, 073: se non si legge, nessuna) e il cui referto nuovo
+ * regge: tanti gol quanti il risultato, i ventidue titolari, e non meno
+ * eventi o presenze di quelli in lega. Una pagina FSGC rotta (il 29/11 quella
+ * di Murata-Cailungo della 9ª aveva perso i gol) non cancella niente.
+ */
+function refertoAffidabile(id) {
+  const m = base.matches.find((x) => x.id === id);
+  const ev = base.events.filter((e) => e.matchId === id);
+  const ap = base.appearances.filter((a) => a.matchId === id);
+  const gol = ev.filter((e) => e.type === 'goal' || e.type === 'own_goal').length;
+  return !!m && m.realHomeGoals != null && m.realAwayGoals != null && gol === m.realHomeGoals + m.realAwayGoals
+    && ap.filter((a) => a.started).length >= 22
+    && ev.length >= eventsOf(id).length && ap.length >= appearancesOf(id).length;
+}
+export function refertiDaAggiornareDaSoli() {
+  if (!Array.isArray(g.aMano)) return [];
+  const aMano = new Set(g.aMano);
+  return refertiDaAggiornare().filter((id) => !aMano.has(id) && refertoAffidabile(id));
+}
+/** Segna la partita come corretta a mano, perche' l'aggiornamento automatico non la tocchi.
+ *  Senza la tabella (073 non applicata) non c'e' niente da segnare: niente si aggiorna da solo. */
+async function segnaAMano(matchId) {
+  if (!Array.isArray(g.aMano)) return;
+  if (!g.aMano.includes(matchId)) g.aMano = [...g.aMano, matchId];
+  await remote.segnaAMano(matchId);
+}
 /** Riscrive in lega le partite cambiate col referto della FSGC. Le modifiche a mano su quelle partite si perdono. */
 export async function aggiornaReferti() {
   const gare = refertiDaAggiornare();
   if (!gare.length) return { gare: [], giornate: [], presenze: 0, eventi: 0 };
   const esito = await remote.aggiornaReferti(base, user.id, gare);
+  // riscritte col referto: le correzioni a mano non ci sono piu', e da qui
+  // la partita torna ad aggiornarsi da sola
+  if (Array.isArray(g.aMano)) await remote.togliAMano(gare);
   await refresh();
   return esito;
 }
@@ -743,7 +891,7 @@ function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.ch
 export const store = {
   get: () => ({ theme: prefs.theme, installedDismissed: prefs.installedDismissed, onboarded: prefs.onboarded,
     avvisi: prefs.avvisi, sfondoFoto: prefs.sfondoFoto !== false, avvisatoPer: prefs.avvisatoPer || 0, guidaVista: !!prefs.guidaVista,
-    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori }),
+    pushChiesto: prefs.pushChiesto || null, bannerCalciatori: !!prefs.bannerCalciatori, bannerPersonaggio: !!prefs.bannerPersonaggio }),
   set: (patch) => { Object.assign(prefs, patch); persistPrefs(); notify(); },
 };
 export function resetAll() { localStorage.removeItem(PREFS_KEY); }
@@ -817,17 +965,73 @@ export function match(id) { const m = base.matches.find((x) => x.id === id); ret
 export function eventsOf(matchId) { return g.matchEvents[matchId] || []; }
 export function appearancesOf(matchId) { return g.appearanceOverrides[matchId] || []; }
 
+// ---------------------------------------------------------------- diretta (083)
+/**
+ * LA DIRETTA DI UNA PARTITA (Alex, 01/12): punteggio, titolari ed eventi che
+ * la FSGC scrive mentre si gioca (src/live.js). Vale solo finche' la partita
+ * non ha il suo referto in lega e la giornata non e' congelata: da li' in
+ * poi conta solo il referto. Nessuna scrittura: e' tutta da vedere.
+ */
+let diretta = new Map();
+export function liveDi(m) {
+  if (!m) return null;
+  const d = diretta.get(chiaveLive(m.matchday, m.homeClubId, m.awayClubId));
+  if (!d || g.matchdayStatus[m.matchday] === 'frozen') return null;
+  if ((g.matchEvents[m.id] || []).length || (g.appearanceOverrides[m.id] || []).length) return null;
+  return d;
+}
+/** Presenze ed eventi della diretta di m (memo: si rifanno solo quando arriva una diretta nuova). */
+function presenzeDiretta(m) {
+  return memo(`live:${m.id}`, () => presenzeLive(liveDi(m), m));
+}
+/** Gli eventi da mostrare: quelli del referto, o quelli della diretta finche' il referto non c'e'. */
+export function eventiDi(matchId) {
+  const veri = eventsOf(matchId); if (veri.length) return veri;
+  const m = match(matchId); return m && liveDi(m) ? presenzeDiretta(m).events : [];
+}
+/** Quante partite della giornata n si stanno guardando in diretta adesso. */
+export function inDiretta(n) { return matchesOf(n).filter((m) => liveDi(m)).length; }
+/**
+ * La diretta si ricarica da sola mentre si gioca: ogni 30 secondi, a pagina
+ * visibile, da 10 minuti prima del calcio d'inizio a 3 ore e mezza dopo
+ * (come il turno dei gol). Fuori da quelle ore non chiede niente.
+ */
+let timerLive = null;
+const LIVE_OGNI = 30 * 1000;
+function siGioca(ora = Date.now()) {
+  return base.matches.some((m) => { const k = Date.parse(m.kickoffAt); return Number.isFinite(k) && ora >= k - 10 * 60000 && ora <= k + 210 * 60000; });
+}
+function programmaLive() {
+  clearTimeout(timerLive);
+  if (typeof document === 'undefined' || !user) return;
+  timerLive = setTimeout(async () => {
+    if (!document.hidden && siGioca()) {
+      // null: la rete non ha risposto, si tiene quella di prima
+      const righe = await remote.caricaLive().catch(() => null);
+      if (righe) {
+        const nuova = mappaLive(righe);
+        if (JSON.stringify([...nuova]) !== JSON.stringify([...diretta])) { diretta = nuova; notify(); }
+      }
+    }
+    programmaLive();
+  }, LIVE_OGNI);
+}
+
+const ultimaGiornata = () => base.matchdays.at(-1)?.number ?? 30;
+
 /**
  * La prima giornata che si chiude nel futuro: quella su cui si puo' ancora
  * agire. Viene dal CALENDARIO e da nient'altro, e per questo non si pianta.
  *
- * Campionato finito, nessun lock nel futuro: si resta sulla trentesima, e le
- * schermate diranno onestamente che e' chiusa.
+ * Campionato finito, nessun lock nel futuro: si resta sull'ultima giornata
+ * del calendario (la 30ª a San Marino), e le schermate diranno onestamente
+ * che e' chiusa. Non un 30 fisso: Malta ha solo le giornate gia' pubblicate
+ * dalla MFA, e passata l'ultima l'app restava ferma sul caricamento (04/12).
  */
 export function giornataAperta() {
   return memo('aperta', () => {
     for (const md of base.matchdays) if (now() < new Date(md.lockAt)) return md.number;
-    return 30;
+    return ultimaGiornata();
   });
 }
 /**
@@ -851,7 +1055,7 @@ export function primaGiornata() {
     const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
     if (!nata || Number.isNaN(+nata)) return 1;
     for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
-    return 30;
+    return ultimaGiornata();
   });
 }
 
@@ -881,7 +1085,7 @@ export function currentMatchday() {
   });
 }
 export const hasData = (n) => !!g.matchdayStatus[n]
-  || matchesOf(n).some((m) => g.matchOverrides[m.id] || (g.matchEvents[m.id] || []).length);
+  || matchesOf(n).some((m) => g.matchOverrides[m.id] || (g.matchEvents[m.id] || []).length || liveDi(m));
 /**
  * La prossima da giocare. E' la prima ancora aperta: passato il lock non c'e'
  * piu' niente da fare su quella giornata, che i suoi voti siano arrivati o no.
@@ -1066,6 +1270,48 @@ export async function togliSqualifica(playerId, n) {
   squalifiche = squalifiche.filter((q) => !(q.playerId === playerId && q.matchday === n)); notify();
 }
 /*
+ * GLI INDISPONIBILI (091): infortunati e fuori. Nessuno li pubblica (il
+ * referto dice chi ha giocato, mai perche' e' uscito): li segna chi
+ * amministra, o il calciatore stesso col codice del personaggio (#/fuori).
+ */
+let indisponibili = [];
+/** null se c'e', altrimenti { motivo, nota, fonte }. */
+export function indisponibile(playerId, n = giornataDaSchierare()) {
+  if (!playerId || !n) return null;
+  const r = indisponibili.find((q) => q.playerId === playerId && q.matchday === n);
+  return r ? { motivo: r.motivo, nota: r.nota, fonte: r.fonte } : null;
+}
+/**
+ * Chi non gioca la giornata, per il bollino: prima la squalifica, poi
+ * l'indisponibilita'. { tipo: 'sq'|'inf'|'out', etichetta, sigla, motivo } o null.
+ */
+export function fuori(playerId, n = giornataDaSchierare()) {
+  const sq = squalifica(playerId, n);
+  if (sq) return { tipo: 'sq', etichetta: 'SQUALIFICATO', sigla: 'SQ', motivo: sq.motivo };
+  const ind = indisponibile(playerId, n);
+  if (!ind) return null;
+  return ind.motivo === 'infortunato'
+    ? { tipo: 'inf', etichetta: 'INFORTUNATO', sigla: 'INF', motivo: ind.nota || 'infortunato' }
+    : { tipo: 'out', etichetta: 'INDISPONIBILE', sigla: 'OUT', motivo: ind.nota || 'indisponibile' };
+}
+/** Gli indisponibili di una giornata, per il pannello. */
+export const indisponibiliDi = (n) => indisponibili.filter((q) => q.matchday === n);
+export async function scriviIndisponibile(playerId, n, motivo = 'infortunato', nota = '') {
+  await remote.scriviIndisponibile(playerId, n, motivo, nota, user.id);
+  indisponibili = [...indisponibili.filter((q) => !(q.playerId === playerId && q.matchday === n)), { playerId, matchday: n, motivo, nota, fonte: 'admin' }];
+  notify();
+}
+export async function togliIndisponibile(playerId, n) {
+  await remote.togliIndisponibile(playerId, n);
+  indisponibili = indisponibili.filter((q) => !(q.playerId === playerId && q.matchday === n)); notify();
+}
+export async function segnalaAssenza(codice, dal, giornate, motivo) {
+  const r = await remote.segnalaAssenza(codice, dal, giornate, motivo);
+  // il bollino si vede subito anche a chi l'ha appena mandata
+  if (r?.ok) { indisponibili = await remote.caricaIndisponibili().catch(() => indisponibili); notify(); }
+  return r;
+}
+/*
  * IL CONSENSO DEI CALCIATORI (041, 044). La richiesta la scrive chiunque da
  * #/giocatori; vale solo quando chi amministra l'ha verificata (DM dal suo
  * Instagram o conferma della societa') e l'ha legata a un giocatore del
@@ -1074,6 +1320,14 @@ export async function togliSqualifica(playerId, n) {
 export const haAderito = (playerId) => aderenti.has(playerId);
 export const VERSIONE_CONSENSO = 'v1 · 17/10/2026';
 export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione: VERSIONE_CONSENSO });
+/** Il testo del modulo #/personaggio: il personaggio e' immagine, la v1 no. p1 (082), p2 con lo staff (102). */
+export const VERSIONE_PERSONAGGIO = 'p2 · 11/12/2026';
+export const inviaPersonaggio = (dati) => remote.inviaPersonaggio({ ...dati, versione: VERSIONE_PERSONAGGIO });
+export const nuovoCodice = () => remote.nuovoCodice();
+// il personaggio nel profilo (084): solo con l'accesso fatto
+export const mieiPersonaggi = async () => (remote.isConfigured() && currentUser() ? remote.mieiPersonaggi() : null);
+export const collegaPersonaggio = (codice) => remote.collegaPersonaggio(codice);
+export const ritiraPersonaggio = (id) => remote.ritiraPersonaggio(id);
 export const caricaAdesioni = () => remote.caricaAdesioni();
 export const segnaAdesioneLetta = (id) => remote.segnaAdesioneLetta(id);
 export async function verificaAdesione(a, come, playerId, file) {
@@ -1094,7 +1348,8 @@ export async function ritiraAdesione(a) {
   await remote.ritiraAdesione(a.id);
   if (a.player_id) {
     aderenti.delete(a.player_id);
-    if (a.scelta === 'aderisco' && !esclusi.includes(a.player_id)) await escludiGiocatore(a.player_id, `ritiro #${a.id}`);
+    // chi ritira il personaggio (082) torna all'avatar di sempre, non diventa «Giocatore»
+    if (a.scelta === 'aderisco' && !/^Personaggio/.test(a.nota || '') && !esclusi.includes(a.player_id)) await escludiGiocatore(a.player_id, `ritiro #${a.id}`);
   }
   notify();
 }
@@ -1126,6 +1381,7 @@ export const caricaConteggiBanner = () => remote.caricaConteggiBanner();
 let accessoInCorso = false;
 const giornoItalia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export function segnaAccesso() {
+  segnaProvenienza();
   if (!user || accessoInCorso) return;
   const k = `ft.accesso.${user.id}`; const oggi = giornoItalia();
   try { if (localStorage.getItem(k) === oggi) return; } catch { /* senza memoria si chiede lo stesso: il server tiene una riga al giorno */ }
@@ -1149,7 +1405,78 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
   // del token arrivano insieme alla pagina, non prima
   if (ready) setTimeout(() => { if (!document.hidden) { programmaAlLock(); refresh(); } }, 800);
 });
+/**
+ * Da dove si usa il gioco (077, Alex 30/11): app dell'App Store, app Android
+ * o sito. Il telefono lo dice una volta per persona e per posto; vale anche
+ * per chi era iscritto da prima.
+ */
+let provenienzaInCorso = false;
+/**
+ * Arrivi dai link dei siti amici (095, Alex 06/12): Titan Pulse porta qui con
+ * ?utm_source=titanpulse&utm_content=home|articolo|calcio|futsal. Si conta
+ * anche chi non e' iscritto, una volta per apertura (solo il totale, non chi);
+ * poi i parametri spariscono dall'indirizzo, cosi' non finiscono nei link
+ * condivisi da chi e' arrivato cosi'.
+ */
+function segnaArrivo() {
+  let q; try { q = new URLSearchParams(location.search); } catch { return; }
+  const fonte = (q.get('utm_source') || '').toLowerCase();
+  if (!/^[a-z0-9-]{2,30}$/.test(fonte)) return;
+  let gia = false;
+  try { gia = sessionStorage.getItem('ft.arrivo') === fonte; sessionStorage.setItem('ft.arrivo', fonte); } catch { /* senza memoria si conta lo stesso */ }
+  if (!gia) remote.segnaArrivo(fonte, (q.get('utm_content') || '').toLowerCase());
+  try {
+    for (const k of [...q.keys()]) if (k.startsWith('utm_')) q.delete(k);
+    const resto = q.toString();
+    history.replaceState(history.state, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+  } catch { /* l'indirizzo resta com'e' */ }
+}
+function segnaProvenienza() {
+  if (!user || provenienzaInCorso) return;
+  const dove = origine(); const k = `ft.origine.${user.id}`;
+  try { if (localStorage.getItem(k) === dove) return; } catch { /* senza memoria si dice lo stesso: il server tiene la prima volta */ }
+  provenienzaInCorso = true;
+  remote.segnaProvenienza(dove).then((ok) => {
+    // se non riesce (senza la 077, rete giu') riprova alla prossima apertura, non a ogni ritorno
+    if (!ok) return;
+    provenienzaInCorso = false;
+    try { localStorage.setItem(k, dove); } catch { /* lo ridice la prossima volta */ }
+  });
+}
+export const adminProvenienza = () => remote.adminProvenienza();
+export const adminArrivi = () => remote.adminArrivi();
+export const adminNatale = () => remote.adminNatale();
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
+export const adminAttivita = (giorni) => remote.adminAttivita(giorni);
+/**
+ * Le sezioni aperte (076, Alex 30/11: sapere cosa fanno le persone). Come
+ * gli sponsor: il server conta solo un totale per sezione e per giorno, senza
+ * chi. Il telefono dice ogni sezione una volta al giorno (cosi' il numero e'
+ * «quanti telefoni l'hanno aperta») e le manda a gruppi, dopo qualche
+ * secondo, con una chiamata sola.
+ */
+let sezioniInCoda = new Set(), sezioniTimer = null;
+export function segnaSezione(sez) {
+  if (!user || !sez) return false;
+  const k = `ft.sezioni.${giornoItalia()}`;
+  let fatte = [];
+  try { fatte = JSON.parse(localStorage.getItem(k) || '[]'); } catch { /* senza memoria si manda lo stesso */ }
+  if (fatte.includes(sez) || sezioniInCoda.has(sez)) return true;
+  sezioniInCoda.add(sez);
+  clearTimeout(sezioniTimer);
+  sezioniTimer = setTimeout(() => {
+    const lista = [...sezioniInCoda]; sezioniInCoda = new Set();
+    remote.segnaSezioni(lista).then((ok) => {
+      if (!ok) return;
+      try {
+        for (const x of Object.keys(localStorage)) if (x.startsWith('ft.sezioni.') && x !== k) localStorage.removeItem(x);
+        const ora = JSON.parse(localStorage.getItem(k) || '[]');
+        localStorage.setItem(k, JSON.stringify([...new Set([...ora, ...lista])]));
+      } catch { /* domani si ricomincia, pazienza */ }
+    });
+  }, 4000);
+  return true;
+}
 export const verificaRegistro = () => remote.verificaRegistro();
 export const testoConsenso = (v) => remote.testoConsenso(v);
 export const caricaProva = (id) => remote.caricaProva(id);
@@ -1175,11 +1502,45 @@ export function sponsorInVetrina() {
   // un altro perche' e' arrivato prima nell'elenco, avrebbe pagato per uno
   // spazio che non e' suo.
   const qui = currentLeagueId();
-  const mio = qui ? sponsor.find((s) => s.lega === qui && inFinestra(s)) : null;
+  // I PARTNER (101) NON ENTRANO QUI: la fascia grande e la cornice sono del
+  // principale. Senza questo filtro il partner arrivato per ultimo (l'elenco
+  // e' in ordine di data) avrebbe preso il posto di chi paga di piu'.
+  const principali = sponsor.filter((s) => s.livello !== 'partner');
+  const mio = qui ? principali.find((s) => s.lega === qui && inFinestra(s)) : null;
   if (mio) return mio;
   // Gli sponsor legati a UN'ALTRA lega non si mostrano mai: a chi amministra
   // il database li manda comunque, perche' li deve poter gestire.
-  return sponsor.find((s) => !s.lega && inFinestra(s)) || null;
+  return principali.find((s) => !s.lega && inFinestra(s)) || null;
+}
+/**
+ * Lo sponsor del FantaFutsal (081): solo quelli di tutta l'app. Le leghe del
+ * calcio nel futsal non ci sono, quindi uno sponsor comprato per una lega del
+ * calcio non deve finire intorno al campo del futsal.
+ */
+export function sponsorDiTuttaLApp() {
+  if (prudente()) return null;
+  const oggi = now().toISOString().slice(0, 10);
+  return sponsor.find((s) => s.livello !== 'partner' && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
+}
+/**
+ * I partner (101): la fila «Con il sostegno di» in Home e nel futsal, e la
+ * pagina «I nostri sponsor». Quelli di tutta l'app, piu' quelli della lega in
+ * cui si e' (come la 021); `soloApp` per il futsal, dove le leghe del calcio
+ * non ci sono.
+ *
+ * L'ordine GIRA OGNI GIORNO: con tre partner, chi sta primo cambia da un
+ * giorno all'altro. Nessuno compra il primo posto della fila, quindi nessuno
+ * deve tenerlo per sempre solo perche' e' arrivato prima.
+ */
+export function sponsorPartner({ soloApp = false } = {}) {
+  if (prudente()) return [];
+  const oggi = now().toISOString().slice(0, 10);
+  const qui = soloApp ? '' : currentLeagueId();
+  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)))
+    .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))));
+  if (lista.length < 2) return lista;
+  const giro = Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000) % lista.length;
+  return [...lista.slice(giro), ...lista.slice(0, giro)];
 }
 /** Tutti quelli che il database lascia vedere: per la console. */
 export const sponsorTutti = () => sponsor.slice();
@@ -1187,10 +1548,15 @@ export const sponsorTutti = () => sponsor.slice();
 export const segnalaErrore = (r) => (authKind() === 'supabase' ? remote.segnalaErrore(r) : Promise.resolve(false));
 export const caricaErrori = (giorni) => remote.caricaErrori(giorni);
 export const salvaPartitaGioco = (giorno, tentativi, vinto) => (authKind() === 'supabase' ? remote.salvaPartitaGioco(giorno, tentativi, vinto).catch(() => false) : Promise.resolve(false));
-export const adminGiocoConteggi = (giorni) => remote.adminGiocoConteggi(giorni);
+export const adminDuelloConteggi = (giorni) => remote.adminDuelloConteggi(giorni);
+// Duello (093): sul server solo con un account vero; senza, si gioca sul telefono
+export const salvaDuello = (giorno, scelte, fila, chiusa, tentativo = 1) => (authKind() === 'supabase' ? remote.salvaDuello(giorno, scelte, fila, chiusa, tentativo).catch(() => false) : Promise.resolve(false));
+export const mioDuello = (giorno) => (authKind() === 'supabase' ? remote.mioDuello(giorno).catch(() => null) : Promise.resolve(null));
+export const duelloClassifica = (mese, lega) => (authKind() === 'supabase' ? remote.duelloClassifica(mese, lega).catch(() => null) : Promise.resolve(null));
 // Il traguardo inviti (070, docs/CRESCITA.md)
 export const traguardoInviti = () => (user ? remote.traguardoInviti().catch(() => null) : Promise.resolve(null));
 export const adminTraguardoInviti = () => remote.adminTraguardoInviti().catch(() => null);
+export const adminFutsalTraguardo = () => remote.adminFutsalTraguardo().catch(() => null);
 // Lo shop (056). Si ordina solo con un account vero sul server: in prova
 // (senza server) la pagina si vede ma il tasto non c'e'.
 export const shopDisponibile = () => !!(remote.config() && user);
@@ -1221,11 +1587,16 @@ export async function eliminaSponsor(id) { await remote.eliminaSponsor(id); awai
  */
 const VISTO_KEY = 'fcs:sponsor-visto';
 const visteDiSessione = new Set();
-export function contaSponsor(id, tipo) {
-  if (!id || (tipo !== 'vista' && tipo !== 'tocco')) return false;
+const POSTI_SPONSOR = new Set(['home', 'formazione', 'futsal', 'fila', 'fila_futsal', 'pagina']);
+export function contaSponsor(id, tipo, posto = 'home') {
+  if (!id || (tipo !== 'vista' && tipo !== 'tocco') || !POSTI_SPONSOR.has(posto)) return false;
   if (tipo === 'vista') {
     const oggi = now().toISOString().slice(0, 10);
-    const marchio = `${id}:${oggi}`;
+    // OGNI POSTO HA LA SUA VISTA (081): chi apre la Home e poi la formazione
+    // ha visto due spazi diversi. La Home tiene la chiave di prima (solo
+    // l'id), cosi' chi l'ha gia' vista oggi col codice vecchio non riconta.
+    const chiave = posto === 'home' ? id : `${id}@${posto}`;
+    const marchio = `${chiave}:${oggi}`;
     if (visteDiSessione.has(marchio)) return false;
     // GLI SPONSOR VISTI OGGI, NON L'ULTIMO. Prima qui c'era un marchio solo,
     // perche' lo sponsor in vetrina era uno per tutti. Dalla 021 ogni lega
@@ -1241,12 +1612,12 @@ export function contaSponsor(id, tipo) {
       const v = grezzo && grezzo.startsWith('{') ? JSON.parse(grezzo) : null;
       if (v && v.giorno === oggi && Array.isArray(v.ids)) visti = v;
     } catch { /* memoria illeggibile: si riparte da oggi */ }
-    if (visti.ids.includes(id)) return false;
+    if (visti.ids.includes(chiave)) return false;
     visteDiSessione.add(marchio);
-    visti.ids.push(id);
+    visti.ids.push(chiave);
     try { localStorage.setItem(VISTO_KEY, JSON.stringify(visti)); } catch { /* niente storage: basta l'insieme di sessione */ }
   }
-  remote.segnaSponsor(id, tipo);      // non si aspetta: e' un contatore, non un salvataggio
+  remote.segnaSponsor(id, tipo, posto);      // non si aspetta: e' un contatore, non un salvataggio
   return true;
 }
 
@@ -1262,13 +1633,14 @@ export async function caricaConteggiSponsor() {
  * I giorni senza righe non esistono nella tabella — nessuno li scrive — quindi
  * "giorni" conta i giorni in cui qualcosa e' successo, non quelli passati.
  */
-export function rendicontoSponsor(id) {
-  const righe = conteggi.filter((r) => r.sponsorId === id);
+export function rendicontoSponsor(id, posto) {
+  // Senza posto: il totale di tutti gli spazi. Con il posto (081): solo quello.
+  const righe = conteggi.filter((r) => r.sponsorId === id && (!posto || (r.posto || 'home') === posto));
   const somma = (rr, k) => rr.reduce((t, r) => t + (r[k] || 0), 0);
   const limite = new Date(now().getTime() - 7 * 86400000).toISOString().slice(0, 10);
   const ultimi = righe.filter((r) => r.giorno >= limite);
   const viste = somma(righe, 'viste');
-  return { viste, tocchi: somma(righe, 'tocchi'), giorni: righe.length,
+  return { viste, tocchi: somma(righe, 'tocchi'), giorni: new Set(righe.map((r) => r.giorno)).size,
     viste7: somma(ultimi, 'viste'), tocchi7: somma(ultimi, 'tocchi'),
     // La percentuale di tocco su zero viste non e' zero: non esiste.
     ctr: viste ? somma(righe, 'tocchi') / viste : null };
@@ -1370,15 +1742,21 @@ export function weekPhase() { const n = currentMatchday(); const nxt = matchday(
 export function statisticheStagione() {
   return memo(`stagione:${currentMatchday()}`, () => {
     const out = new Map();
-    const di = (id) => { if (!out.has(id)) out.set(id, { presenze: 0, somma: 0, gol: 0, assist: 0 }); return out.get(id); };
+    const di = (id) => { if (!out.has(id)) out.set(id, { presenze: 0, somma: 0, gol: 0, assist: 0, minuti: 0, cartellini: 0, voti: [] }); return out.get(id); };
     for (let n = 1; n <= currentMatchday(); n++) {
-      for (const [id, r] of ratingsOf(n)) if (r && !r.isSV) { const x = di(id); x.presenze++; x.somma += r.fantaVote; }
+      for (const [id, r] of ratingsOf(n)) if (r && !r.isSV) { const x = di(id); x.presenze++; x.somma += r.fantaVote; x.minuti += r.minutes || 0; x.voti.push(r.fantaVote); }
       for (const m of matchesOf(n)) for (const e of eventsOf(m.id)) {
         if (e.type === 'goal') di(e.playerId).gol++;
         else if (e.type === 'assist' || e.type === 'assist_set') di(e.playerId).assist++;
+        else if (e.type === 'yellow' || e.type === 'second_yellow' || e.type === 'red_direct') di(e.playerId).cartellini++;
       }
     }
-    for (const x of out.values()) x.media = x.presenze ? Math.round((x.somma / x.presenze) * 100) / 100 : 0;
+    const tondo = (v) => Math.round(v * 100) / 100;
+    for (const x of out.values()) {
+      x.media = x.presenze ? tondo(x.somma / x.presenze) : 0;
+      // la forma: la media degli ultimi tre fantavoti, per chi sta salendo adesso
+      const ultimi = x.voti.slice(-3); x.forma = ultimi.length ? tondo(ultimi.reduce((a, b) => a + b, 0) / ultimi.length) : 0;
+    }
     return out;
   });
 }
@@ -1386,7 +1764,110 @@ export function ratingsOf(n) {
   return memo(`ratings:${n}`, () => {
     const map = new Map();
     for (const m of matchesOf(n)) { const evs = eventsOf(m.id); for (const a of appearancesOf(m.id)) { const player = playersById.get(a.playerId); if (!player) continue; map.set(a.playerId, { ...computeRating({ player, appearance: a, events: evs, match: m, rules: rules() }), minutes: a.minutesPlayed, matchId: m.id }); } }
+    // La diretta (083): i fantapunti «se finisse adesso» delle partite che non
+    // hanno ancora il referto in lega. live: true li fa riconoscere a schermo.
+    for (const m of matchesOf(n)) {
+      const d = liveDi(m); if (!d) continue;
+      const { appearances, events } = presenzeDiretta(m); const pm = partitaLive(m, d);
+      for (const a of appearances) { const player = playersById.get(a.playerId); if (!player || map.has(a.playerId)) continue; map.set(a.playerId, { ...computeRating({ player, appearance: a, events, match: pm, rules: rules() }), minutes: a.minutesPlayed, matchId: m.id, live: true }); }
+    }
     return map;
+  });
+}
+
+// ---------------------------------------------------------------- MVP e squadra della settimana
+/**
+ * Chi vince il confronto fra due giocatori con un voto: fantavoto piu' alto,
+ * poi piu' gol, piu' minuti, e alla fine il cognome, perche' a pari tutto la
+ * scelta non deve cambiare da un telefono all'altro.
+ */
+function migliore(a, b) {
+  return (b.voto - a.voto) || (b.gol - a.gol) || (b.minuti - a.minuti)
+    || String(a.p.lastName).localeCompare(String(b.p.lastName), 'it') || String(a.p.id).localeCompare(String(b.p.id));
+}
+/** Chi ha un voto vero nella giornata n, con gol e minuti per gli spareggi. */
+function conVoto(n) {
+  const out = [];
+  for (const [id, r] of ratingsOf(n)) {
+    const p = playersById.get(id);
+    if (!p || !r || r.isSV) continue;
+    const gol = eventsOf(r.matchId).filter((e) => e.playerId === id && e.type === 'goal').length;
+    out.push({ p, id, matchId: r.matchId, voto: r.fantaVote, gol, minuti: r.minutes || 0 });
+  }
+  return out;
+}
+/**
+ * L'MVP di ogni partita (Alex, 29/11: uno per partita): il fantavoto piu'
+ * alto fra chi ha giocato. Solo a partita finita e con le presenze in lega:
+ * a meta' partita, o col referto dei soli gol, il premio andrebbe a chi ha
+ * segnato per primo e poi cambierebbe sotto gli occhi.
+ * Mappa matchId -> { playerId, voto }.
+ */
+export function mvpPartite(n) {
+  return memo(`mvp:${n}`, () => {
+    const finite = new Set(matchesOf(n).filter((m) => m.status === 'played').map((m) => m.id));
+    const per = new Map();
+    for (const x of conVoto(n)) {
+      if (!finite.has(x.matchId)) continue;
+      const ora = per.get(x.matchId);
+      if (!ora || migliore(ora, x) > 0) per.set(x.matchId, x);
+    }
+    return new Map([...per].map(([m, x]) => [m, { playerId: x.id, voto: x.voto }]));
+  });
+}
+/** true se il giocatore e' l'MVP di una partita della giornata n. */
+export const eMvp = (playerId, n) => [...mvpPartite(n).values()].some((x) => x.playerId === playerId);
+/**
+ * I personaggi «incredibili»: gli MVP dell'ultima giornata cominciata. Restano
+ * cosi' fino a quando parte la giornata dopo (Alex, 29/11), che porta i suoi.
+ */
+export function mvpAttuali() {
+  return new Set([...mvpPartite(currentMatchday()).values()].map((x) => x.playerId));
+}
+/** Quante volte ogni giocatore e' stato MVP in stagione: playerId -> numero. */
+export function mvpStagione() {
+  return memo(`mvp-stagione:${currentMatchday()}`, () => {
+    const out = new Map();
+    for (let n = 1; n <= currentMatchday(); n++) for (const x of mvpPartite(n).values()) out.set(x.playerId, (out.get(x.playerId) || 0) + 1);
+    return out;
+  });
+}
+/** Il modulo della squadra della settimana: portiere, 3 dietro, 4 in mezzo, 3 davanti. */
+export const MODULO_SETTIMANA = { P: 1, D: 3, C: 4, A: 3 };
+/**
+ * La squadra della settimana della giornata n: i migliori fantavoti per ruolo
+ * nel 3-4-3, fra le partite finite. Il «Titano della giornata» e' il migliore
+ * di tutti. null finche' non c'e' un portiere e almeno un giocatore per ruolo.
+ */
+export function squadraSettimana(n) {
+  return memo(`sds:${n}`, () => {
+    const finite = new Set(matchesOf(n).filter((m) => m.status === 'played').map((m) => m.id));
+    const tutti = conVoto(n).filter((x) => finite.has(x.matchId)).sort(migliore);
+    const ruoli = {};
+    for (const r of Object.keys(MODULO_SETTIMANA)) ruoli[r] = tutti.filter((x) => x.p.role === r).slice(0, MODULO_SETTIMANA[r]);
+    if (Object.values(ruoli).some((l) => !l.length)) return null;
+    const mvp = mvpPartite(n);
+    const mvpIds = new Set([...mvp.values()].map((x) => x.playerId));
+    const righe = (l) => l.map((x) => ({ playerId: x.id, role: x.p.role, voto: x.voto, matchId: x.matchId, mvp: mvpIds.has(x.id) }));
+    const scelti = Object.values(ruoli).flat();
+    return {
+      giornata: n,
+      ruoli: Object.fromEntries(Object.entries(ruoli).map(([r, l]) => [r, righe(l)])),
+      titano: scelti.slice().sort(migliore)[0].id,
+      totale: Math.round(scelti.reduce((s, x) => s + x.voto, 0) * 10) / 10,
+      partite: finite.size, gare: matchesOf(n).length,
+    };
+  });
+}
+/** Quante volte ogni giocatore e' entrato nella squadra della settimana. */
+export function presenzeSettimana() {
+  return memo(`sds-stagione:${currentMatchday()}`, () => {
+    const out = new Map();
+    for (let n = 1; n <= currentMatchday(); n++) {
+      const s = squadraSettimana(n); if (!s) continue;
+      for (const l of Object.values(s.ruoli)) for (const x of l) out.set(x.playerId, (out.get(x.playerId) || 0) + 1);
+    }
+    return out;
   });
 }
 
@@ -1803,13 +2284,13 @@ export function setMatch(matchId, patch) {
   const next = { ...(g.matchOverrides[matchId] || {}), ...pulito }; g.matchOverrides[matchId] = next; notify();
   return write(() => remote.upsertMatch(matchId, next, user.id));
 }
-export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(() => remote.replaceAppearances(matchId, list)); }
+export function setAppearances(matchId, list) { assertOpen(matchId); g.appearanceOverrides[matchId] = list; notify(); return write(async () => { await remote.replaceAppearances(matchId, list); await segnaAMano(matchId); }); }
 export function addEvent(matchId, ev) {
   assertOpen(matchId); const tmp = { id: `tmp${Date.now()}`, matchId, ...ev };
   g.matchEvents[matchId] = [...eventsOf(matchId), tmp].sort((a, b) => a.minute - b.minute); notify();
-  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); });
+  return write(async () => { const row = await remote.insertEvent(matchId, ev, user.id); g.matchEvents[matchId] = g.matchEvents[matchId].map((e) => (e.id === tmp.id ? { ...e, id: row.id } : e)); await segnaAMano(matchId); });
 }
-export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(() => remote.deleteEvent(eventId)); }
+export function removeEvent(matchId, eventId) { assertOpen(matchId); g.matchEvents[matchId] = eventsOf(matchId).filter((e) => e.id !== eventId); notify(); return write(async () => { await remote.deleteEvent(eventId); await segnaAMano(matchId); }); }
 /**
  * La giornata e' pronta per essere chiusa?
  *

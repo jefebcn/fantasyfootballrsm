@@ -13,7 +13,7 @@ Oggi l'app gira **gratis**, ma su piani pensati per progetti personali.
 |---|---|---|
 | Vercel | **Pro, già pagato** | nessun costo in più: il piano commerciale c'è già, ed è quello che serve col banner sponsor |
 | Supabase | Free, €0 | Free regge ancora un po' (500 MB, 50k utenti/mese); **Pro 25 $/mese** quando servono i backup giornalieri e più spazio |
-| Resend | Free, 100 e-mail/giorno | 20 $/mese oltre |
+| Resend | **Pro dal 1/12/2026**: 20 $/mese, 50.000 e-mail/mese, senza tetto giornaliero | — |
 | Dominio | **1 €** il primo anno (~20 € al rinnovo) | uguale |
 | Play Console | 25 $ una tantum, già pagati | — |
 
@@ -270,13 +270,39 @@ In ordine, e sono tutte cose piccole:
    suo controllo. Una riga senza lega resta quello che era: il banner di
    tutta l'app. Adesso la lega brandizzata (§3b) è **da vendere**, non da
    costruire.
+6. **Cornice intorno al campo della formazione** (migrazione 081, 1/12/2026,
+   per il primo sponsor, Pepitos Eyewear). Console → Sponsor: «Anche intorno
+   al campo della formazione», colore della cornice, scritta del marchio
+   (immagine chiara) e un prodotto a metà di ogni lato, dritto e un po' dentro
+   il campo (per Pepitos: occhiali da bici Extrem a sinistra, da vista Lilli a
+   destra). Le fasce sopra e sotto portano allo sponsor, dentro il
+   campo nessun collegamento. Vale anche nel FantaFutsal, intorno al campo
+   della squadra (solo sponsor di tutta l'app). **Viste e tocchi per posto**:
+   Home, Formazione e Futsal si contano a parte (colonna `posto` dei conteggi), e la console li mostra
+   sotto il totale: è il numero che dice quale spazio rende.
+7. **Sponsor partner** (migrazione 101, 10/12/2026, per il secondo sponsor,
+   Il Matterello). Due livelli: il **principale** (uno alla volta) ha la
+   fascia grande e la cornice; i **partner** (quanti si vuole, pagano meno)
+   stanno in una fila piccola «Con il sostegno di» sotto la fascia, in Home e
+   nella Home del futsal, con l'ordine che gira ogni giorno. Tutti sono nella
+   pagina «I nostri sponsor» (`#/sponsor`) e in fondo al menu. Console →
+   Sponsor → Livello; per i partner il logo va quadrato (va in un tondo).
+   Posti nuovi dei conteggi: `fila`, `fila_futsal`, `pagina`. È la regola del
+   §3a messa in codice: a chi paga meno si vende meno spazio, non lo stesso
+   spazio a meno.
+   **Accordo con Il Matterello**: almeno 6 mesi (in app dal 10/12/2026),
+   senza data di fine nella console finché non c'è il rinnovo; testo
+   dell'accordo da firmare in Claude Docs («Accordo di sponsorizzazione – Il
+   Matterello e Fantatitano», data e importo da compilare). Resoconto
+   mensile di viste e tocchi (fila, fila futsal, pagina). Promemoria del
+   rinnovo il 10/05/2027.
 
 ## 6. Le cose legali da sistemare prima del primo euro
 
 - **Chi fattura allo sponsor.** L'informativa dichiara come titolare del
-  trattamento Mediterranean Digital Solutions Ltd. Se a incassare è un'altra
-  entità — o una persona fisica — le due cose vanno allineate prima di
-  firmare, non dopo.
+  trattamento Alex Conti, persona fisica a San Marino (dal 02/12). Se a
+  incassare è un'altra entità — una società — le due cose vanno allineate
+  prima di firmare, non dopo.
 - **Il concorso a premi**: `legale/montepremi-bozza.md`, da chiudere prima di
   annunciare il montepremi dentro lo Store (policy di Play compresa).
 - **La fatturazione di Google Play.** Ora che l'app passa dallo Store come

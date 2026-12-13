@@ -31,7 +31,7 @@ function schermate() {
     {
       disegno: `<div class="fsb-palla">${palla()}</div>`,
       titolo: 'Benvenuto nel <em>FantaFutsal</em>',
-      testo: 'Il fanta del <b>Campionato Sammarinese di Futsal</b>: giocatori veri, punti veri dai referti ufficiali FSGC. Ecco come si gioca, in un minuto.',
+      testo: 'Il fanta del <b>futsal di San Marino</b>: giocatori veri, punti veri dai referti ufficiali. Ecco come si gioca, in un minuto.',
     },
     {
       disegno: `<div class="fsb-maglie">${maglia('#FFFFFF', '4')}${maglia('#FF4B2B', '5', 'centro')}${maglia('#FFFFFF', '9')}<span class="fsb-bollo">${R.budget}<small>crediti</small></span></div>`,
@@ -46,7 +46,7 @@ function schermate() {
     {
       disegno: `<div class="fsb-referto"><p><span>Convocato</span><b>${fmt(R.voto)}</b></p><p><span>Gol</span><b>${segno(R.gol)}</b></p><p><span>Vittoria</span><b>${segno(R.esito.vittoria)}</b></p><p><span>Ammonizione</span><b>${segno(R.ammonizione)}</b></p><p class="fsb-tot"><span>Totale</span><b>${fmt(R.voto + R.gol + R.esito.vittoria + R.ammonizione)}</b></p></div>`,
       titolo: 'Punti dai <em>referti</em>',
-      testo: `Ogni convocato parte da <b>${fmt(R.voto)}</b>, poi contano risultato, gol e cartellini. La Porta prende ${segno(R.portaInviolata)} se resta inviolata. La sera vedi il risultato con «voti in arrivo», i voti arrivano col referto FSGC.`,
+      testo: `Ogni convocato parte da <b>${fmt(R.voto)}</b>, poi contano risultato, gol e cartellini. La Porta prende ${segno(R.portaInviolata)} se resta inviolata. La sera vedi il risultato con «voti in arrivo», i voti arrivano col referto ufficiale.`,
     },
     {
       disegno: `<div class="fsb-mercato"><div class="su">${maglia('#FFFFFF', '7')}<b>Compra</b><span>▲ 6,5</span></div><div class="giu">${maglia('#111111', '10')}<b>Vendi</b><span>▼ 4,0</span></div></div>`,
@@ -56,7 +56,7 @@ function schermate() {
     {
       disegno: `<div class="fsb-sfida"><span class="i1">${icona('classifiche')}</span><span class="i2">${icona('coppa')}</span><span class="i3">${icona('amici')}</span></div>`,
       titolo: 'Sfida gli <em>altri</em>',
-      testo: 'Classifica generale, campionato dei tifosi, le tre Serie, la <b>Coppa Titano</b> e le leghe con gli amici: tutte con la stessa squadra.',
+      testo: 'Classifica generale, campionato dei tifosi, le tre Serie, la <b>Coppa FantaFutsal</b> e le leghe con gli amici: tutte con la stessa squadra.',
     },
   ];
 }

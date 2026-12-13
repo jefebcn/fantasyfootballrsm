@@ -249,7 +249,37 @@ select public.futsal_esci_lega((select id from public.futsal_leghe where codice 
 select pg_temp.entra('fut_bea');
 select pg_temp.esige('la lega non avviata passa a Bea, che la può avviare',
   (select creata_da from public.futsal_leghe where codice = :'codice2') = 'fut_bea');
+-- futsal-16: il testa a testa parte da solo quando chiude la sua prima giornata
+select pg_temp.entra('fut_alex');
+select (public.futsal_crea_lega('Parte da sola', 'testa')).codice as codice3 \gset
+select (public.futsal_crea_lega('Alex da solo', 'testa')).codice as codice4 \gset
+select pg_temp.entra('fut_bea');
+select public.futsal_entra_lega(:'codice3');
+do $$ begin
+  perform public.futsal_avvio_automatico();
+  raise exception 'FALLITA: un utente ha lanciato l''avvio automatico';
+exception when others then if sqlerrm like 'FALLITA:%' then raise; end if;
+  raise notice 'ok  l''avvio automatico lo lancia solo il server';
+end $$;
 reset role;
+select dalla_giornata as g3 from public.futsal_leghe where codice = :'codice3' \gset
+select lock_at as lock3 from public.futsal_lock where giornata = :g3 \gset
+select public.futsal_avvio_automatico();
+select pg_temp.esige('prima della chiusura non parte', (select avvio_giornata from public.futsal_leghe where codice = :'codice3') is null);
+update public.futsal_lock set lock_at = now() - interval '1 minute' where giornata = :g3;
+set role authenticated;
+select pg_temp.entra('fut_bea');
+select public.futsal_entra_lega(:'codice3');
+select pg_temp.esige('chiusa la giornata, chi passa dal codice la trova partita da quella giornata',
+  (select avvio_giornata from public.futsal_leghe where codice = :'codice3') = :g3);
+select pg_temp.esige('con le squadre di quel momento',
+  (select membri_avvio from public.futsal_leghe where codice = :'codice3') = array['fut_alex', 'fut_bea']);
+reset role;
+select public.futsal_avvio_automatico();
+select pg_temp.esige('con una squadra sola non parte',
+  (select avvio_giornata from public.futsal_leghe where codice = :'codice4') is null);
+update public.futsal_lock set lock_at = :'lock3' where giornata = :g3;
+delete from public.futsal_leghe where codice in (:'codice3', :'codice4');
 
 -- promemoria (futsal-03): chi e' iscritto, ha un telefono e non ha consegnato
 insert into public.push_subscriptions (endpoint, user_id, p256dh, auth) values

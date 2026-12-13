@@ -14,6 +14,7 @@
  * Con 120 righe di listone sono ~45 KB di markup invece di ~170 KB, e il
  * browser riusa la stessa geometria invece di ridisegnarla riga per riga.
  */
+import { PERSONAGGI_ATTIVI, PERSONAGGI_URL } from './config.js';
 
 /** FNV-1a: basta che sia stabile e ben mescolata, non che sia crittografica. */
 function hash(s) {
@@ -139,17 +140,46 @@ const CARICATURE = Array.from({ length: 130 }, (_, i) => 101 + i);
  * elencati a mano, guardandoli. Il 198 sembra uno di loro e non lo e': maglia
  * gialla, niente guanti.
  */
-const PORTIERI = [103, 104, 112, 113, 114, 129, 130, 143, 144,
+const PORTIERI = [103, 104, 112, 113, 114, 129, 218, 143, 144,
   158, 160, 174, 182, 186, 199, 206, 218, 219];
-const MOVIMENTO = CARICATURE.filter((n) => !PORTIERI.includes(n));
+/**
+ * Disegni tolti. Il 130 (portiere in tuffo) ha la testa storta (Alex, 1/12):
+ * al suo posto nell'elenco c'e' il 218, cosi' gli altri portieri tengono la
+ * loro figura e cambia solo chi aveva il 130. Fuori anche dal movimento.
+ */
+const SCARTATI = [130];
+const MOVIMENTO = CARICATURE.filter((n) => !PORTIERI.includes(n) && !SCARTATI.includes(n));
 
 export const caricatura = (p) => {
   const gruppo = p?.role === 'P' ? PORTIERI : MOVIMENTO;
   return gruppo[hash(String(p?.id || 'x')) % gruppo.length];
 };
 
+/**
+ * Gli MVP dell'ultima giornata (src/state.js, mvpAttuali): il loro personaggio
+ * diventa «incredibile» (Alex, 29/11) — aura dorata, raggi e scintille, dagli
+ * stili .av-mvp — fino a quando comincia la giornata dopo. Lo imposta app.js a
+ * ogni disegno, cosi' ogni schermata lo vede uguale senza passarlo a mano.
+ */
+// Un personaggio che non si carica (file non ancora nel bucket, rete giu')
+// torna alla caricatura: gli handler inline li blocca la CSP, quindi uno solo
+// per tutto il documento, in cattura (l'errore di un'immagine non risale).
+if (typeof document !== 'undefined') {
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img?.classList?.contains('av-pg') && img.dataset.riserva && !img.src.endsWith(img.dataset.riserva)) img.src = img.dataset.riserva;
+  }, true);
+}
+let mvp = new Set();
+export function impostaMvp(ids) { mvp = ids instanceof Set ? ids : new Set(ids || []); }
+export const mvpOra = (id) => mvp.has(id);
+
 export function avatar(p, club, cls = '') {
+  if (p?.id && mvp.has(p.id)) cls = `${cls} av-mvp`.trim();
   const n = caricatura(p);
+  // il suo personaggio, se ha detto si' (082); se il file non arriva, la caricatura di sempre
+  const pg = p?.id && PERSONAGGI_ATTIVI[p.id];
+  if (pg) return `<img class="av-fig av-cal av-pg ${cls}" src="${PERSONAGGI_URL}${pg}" data-riserva="media/avatar/${n}.webp" alt="" decoding="async" loading="lazy">`;
   if (n) return `<img class="av-fig av-cal ${cls}" src="media/avatar/${n}.webp" alt="" decoding="async" loading="lazy">`;
   const h = hash(String(p?.id || 'x'));
   // Il portiere veste diverso dai compagni: è la regola del gioco, non un vezzo.

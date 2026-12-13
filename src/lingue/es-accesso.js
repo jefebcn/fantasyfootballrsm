@@ -128,7 +128,7 @@ export const ACCESSO = {
   'Con i tuoi amici': 'Con tus amigos',
   'Crei una lega, fate l\'asta con 500 crediti e ogni settimana sfidi gli altri. Senza un gruppo c\'è la lega pubblica: la rosa la compri subito.': 'Creas una liga, hacen la subasta con 500 créditos y cada semana desafías a los demás. Si no tienes grupo, está la liga pública: el plantel lo compras al instante.',
   'Non solo campionato': 'No solo el campeonato',
-  'La Coppa Fantatitano si gioca sulle partite della Coppa Titano, con i gironi e poi l\'eliminazione diretta.': 'La Copa Fantatitano se juega con los partidos de la Copa Titano, con grupos y después eliminación directa.',
+  'La Coppa Fantatitano si gioca sulle partite di coppa, con i gironi e poi l\'eliminazione diretta.': 'La Copa Fantatitano se juega con los partidos de copa, con grupos y después eliminación directa.',
   'Niente da pagare': 'Nada que pagar',
   'Nessun abbonamento e nessun acquisto per vincere: contano solo la tua squadra e i voti del referto.': 'Sin suscripciones ni compras para ganar: solo cuentan tu equipo y los votos del acta.',
   'Hai tempo fino al martedì per contestare un evento. Alle 20:00 la giornata diventa definitiva e non si tocca più.':
@@ -168,6 +168,7 @@ export const ACCESSO = {
   'Avanti': 'Siguiente',
   'Ho già un account · Accedi': 'Ya tengo una cuenta · Iniciar sesión',
   'Scarica l\'app dall\'App Store': 'Descarga la app en el App Store',
+  'Scarica l\'app da Google Play': 'Descarga la app en Google Play',
   // la guida di TITO dopo la registrazione (src/views/guida.js)
   'Passo {n} di {tot}': 'Paso {n} de {tot}',
   'Come si gioca': 'Cómo se juega',
@@ -232,14 +233,14 @@ export const ACCESSO = {
   'Colori e stemma si scelgono dopo, in «La mia squadra».':
     'Los colores y el escudo se eligen después, en «Mi equipo».',
   'Niente pagelle': 'Sin notas de periodistas',
-  'Il voto nasce dagli eventi del referto FSGC, non dal giudizio di un giornalista.':
-    'El puntaje nace de los eventos del acta de la FSGC, no de la opinión de un periodista.',
+  'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.':
+    'El puntaje nace de los eventos del acta oficial, no de la opinión de un periodista.',
   'Una giornata per settimana': 'Una fecha por semana',
   'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.':
     'Se entrega la alineación antes de las 15 del día del primer partido, normalmente el viernes. El martes la fecha se cierra.',
   'Rosa da 25': 'Plantel de 25',
-  'Listone del campionato sammarinese e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
-    'Listado del campeonato sanmarinense y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
+  'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
+    'Listado del campeonato del Titano y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
   '<b>Come funziona una lega pubblica.</b> Ci entra chiunque, senza codice. I giocatori non sono esclusivi: possono stare nella rosa di tutti, altrimenti dal ventesimo iscritto non resterebbero più portieri. Non ci sono scontri diretti: ogni giornata i tuoi fantapunti si sommano, e vince chi ne ha di più. La rosa si compra dal negozio fino alla prima giornata di ognuno, poi resta quella per la stagione.':
     '<b>Cómo funciona una liga pública.</b> Entra cualquiera, sin código. Los jugadores no son exclusivos: pueden estar en el plantel de todos; si no, a partir del inscrito número veinte ya no quedarían arqueros. No hay duelos directos: en cada fecha tus fantapuntos se suman, y gana quien tenga más. El plantel se compra en la tienda hasta la primera fecha de cada uno, y después queda ese para toda la temporada.',
   'Nome della lega': 'Nombre de la liga',
@@ -258,7 +259,7 @@ export const ACCESSO = {
   'Gioca': 'Jugar',
   'Al completo': 'Completa',
   'Entra': 'Entrar',
-  'Campionato sammarinese': 'Campeonato sanmarinense',
+  'Campionato del Titano': 'Campeonato del Titano',
   '{membri} squadre · {budget} cr.': '{membri} equipos · {budget} cr.',
   'In palio: {premio}': 'En juego: {premio}',
   'Entra in una lega aperta': 'Entra en una liga abierta',
@@ -285,7 +286,7 @@ export const ACCESSO = {
   'Esci dalla lega': 'Salir de la liga',
   'Tocca una lega per entrarci. Il tasto a destra {azione}.':
     'Toca una liga para entrar. El botón de la derecha {azione}.',
-  'elimina quelle che hai creato tu ed esce dalle altre': 'elimina las que creaste tú y te saca de las demás',
+  'elimina quelle di cui sei admin ed esce dalle altre': 'elimina las que administras y te saca de las demás',
   'ti fa uscire dalla lega': 'te saca de la liga',
   'Crea una lega pubblica': 'Crear una liga pública',
   'Aperta a tutti, senza codice: ognuno si fa la sua rosa e vince chi fa più punti':
@@ -361,6 +362,11 @@ export const ACCESSO = {
   'URL o chiave non validi': 'URL o clave no válidos',
   'Niente collegamento': 'Sin conexión',
   'Il server non risponde.': 'El servidor no responde.',
+  'C\'è nebbia sul Titano': 'Hay niebla en el Titano',
+  'Il segnale si è perso tra le tre torri e la risposta non è arrivata in tempo. Tranquillo: la tua squadra è al sicuro.':
+    'La señal se perdió entre las tres torres y la respuesta no llegó a tiempo. Tranquilo: tu equipo está a salvo.',
+  'Controlla la connessione: se hai poco campo, prova col Wi-Fi o spostati dove prende meglio, poi tocca «Riprova».':
+    'Revisa la conexión: si tienes poca cobertura, prueba con el Wi-Fi o muévete donde haya mejor señal, y luego toca «Reintentar».',
   'Controlla la connessione e riprova. Se il problema resta, potrebbe essere il server della lega a essere irraggiungibile: i dati non vanno persi, sono sul server.':
     'Revisa la conexión y vuelve a intentarlo. Si el problema sigue, puede que el servidor de la liga no esté disponible: los datos no se pierden, están en el servidor.',
   'Riprova': 'Reintentar',
@@ -389,4 +395,7 @@ export const ACCESSO = {
   'Salvo…': 'Guardando…',
   'Fatto: d\'ora in poi entri con la nuova password': 'Listo: desde ahora entras con la nueva contraseña',
   'Password aggiornata': 'Contraseña actualizada',
+  'Intendevi <b>{email}</b>?': '¿Querías decir <b>{email}</b>?',
+  'Sì, correggi': 'Sí, corrígela',
+  'No, è giusta': 'No, está bien',
 };

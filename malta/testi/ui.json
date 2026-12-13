@@ -1,0 +1,15 @@
+[
+  ["aria-label=\"Fantatitano\"", "aria-label=\"FantaTitano Malta\""],
+  ["'Autogol'", "'Own goal'"],
+  ["'2ª ammonizione'", "'Second yellow'"],
+  ["'Rosso diretto'", "'Straight red'"],
+  ["'Rigore parato'", "'Penalty saved'"],
+  ["'Rigore procurato'", "'Penalty won'"],
+  ["'Rigore causato'", "'Penalty conceded'"],
+  ["'Assist da fermo'", "'Set-piece assist'"],
+  ["<span class=\"fv sv\">S.V.</span>", "<span class=\"fv sv\">NR</span>"],
+  ["<em>art. 4 / 10</em></span><span>S.V.</span>", "<em>art. 4 / 10</em></span><span>NR</span>"],
+  ["'Reclutatore d\\'oro'", "'Gold recruiter'"],
+  ["'Reclutatore d\\'argento'", "'Silver recruiter'"],
+  ["'Reclutatore'", "'Recruiter'"]
+]

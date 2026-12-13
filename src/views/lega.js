@@ -62,6 +62,17 @@ async function caricaTraguardo(ctx) {
   if (t) { traguardo = t; ctx.render(); }
 }
 
+// ---------------------------------------------------------------- chat del gruppo (074)
+// Una riga discreta (Alex, 29/11: «non deve essere una cosa principale»): il
+// tasto per chi e' nella lega, e per l'admin il modo di collegarla. Se la
+// colonna non c'e' ancora nel database (chatLink null) non si vede niente.
+function chatGruppo(admin) {
+  const link = S.base.league.chatLink;
+  if (link === null || link === undefined) return '';
+  if (link) return `<div class="chat-gruppo"><a class="chip" href="${esc(link)}" target="_blank" rel="noopener">${icon('chat', 'ic sm')} Chat del gruppo</a>${admin ? '<button class="chip" id="chat-mod">Cambia link</button>' : ''}</div>`;
+  return admin ? '<div class="chat-gruppo"><button class="chip" id="chat-mod">' + icon('chat', 'ic sm') + ' Collega la chat del gruppo</button></div>' : '';
+}
+
 // ---------------------------------------------------------------- bacheca (064)
 // I messaggi si caricano quando si apre la pagina; non cambiano con la lega,
 // quindi si tengono per id di lega.
@@ -95,6 +106,7 @@ export const lega = {
       <div class="a-card" style="display:flex;flex-direction:column;gap:6px"><b style="font:700 18px var(--font-display)">${esc(L.name)}</b><span class="small muted">${ms.length} partecipanti · ${started ? 'rose assegnate' : 'in attesa delle rose'}</span>
         ${L.inviteCode && !S.legaPubblica() ? `<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="small muted">Codice invito</span><b class="num lega-codice" style="font-size:20px;letter-spacing:.12em">${esc(L.inviteCode)}</b><button class="chip" id="share-code" style="margin-left:auto">${icon('share', 'ic sm')} Invita</button></div>` : ''}
         ${S.legaPubblica() ? `<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="small muted">Aperta a tutti, senza codice</span><button class="chip" id="share-code" style="margin-left:auto">${icon('share', 'ic sm')} Invita</button></div>` : ''}</div>
+      ${chatGruppo(admin)}
       ${reclutatore()}
       ${bacheca(admin, me)}
       ${sec('Partecipanti', `${ms.length}/${S.maxMembri()}`)}
@@ -105,7 +117,7 @@ export const lega = {
       ${admin ? `${sec('Rose', 'art. 2')}
       <div class="a-card" style="display:flex;flex-direction:column;gap:10px"><p class="small muted">Il draft assegna 25 giocatori a testa (3P 8D 8C 6A) per quotazione, entro 500 crediti. Poi correggi ogni rosa a mano, o inseriscila tutta a mano dopo l'asta.</p><button class="a-btn${started ? ' sec' : ''}" id="draft">${icon('cart', 'ic sm')}${started ? 'Rigenera le rose' : 'Genera le rose'}</button>${started ? '<p class="small muted" style="text-align:center">Rigenerare sostituisce le rose attuali.</p>' : ''}</div>
       ${started ? `<div class="a-sec"><b>Modifica rose</b><span>tocca un giocatore per rimuoverlo</span></div>${ms.map((m) => `<div class="vlist"><div class="vhead">${esc(m.teamName)} <span>${rosterCount(m)}/25 · crediti ${m.credits}</span></div>${(S.base.rosters[m.id] || []).map((r) => { const p = S.playersById.get(r.playerId); return `<button class="vr" data-rm="${m.id}:${r.playerId}">${roleChip(p.role)}<span class="nm"><b>${esc(p.name)}</b><span>${esc(S.clubsById.get(p.clubId).name)} · pagato ${r.pricePaid}</span></span><span class="ev"></span><span class="fv" style="font-size:12px;color:var(--negative-ink)">✕</span></button>`; }).join('')}<button class="vr" data-add="${m.id}" style="color:var(--primary)"><span class="rl rl-piu">+</span><span class="nm"><b>Aggiungi giocatore</b></span><span class="ev"></span><span></span></button></div>`).join('')}` : ''}` : ''}
-      ${S.soPossoEliminareLega() ? `${sec('Elimina la lega', 'solo chi l\'ha creata')}
+      ${S.soPossoEliminareLega() ? `${sec('Elimina la lega', S.legaPubblica() ? 'solo chi l\'ha creata' : 'solo gli admin')}
       <div class="a-card pericolo"><p class="small">Eliminare <b>${esc(L.name)}</b> cancella per sempre squadre, rose, formazioni e contestazioni di tutti. Non si torna indietro.</p>
         <button class="a-btn danger" id="elimina">Elimina la lega</button></div>` : ''}
     </main>`;
@@ -114,6 +126,16 @@ export const lega = {
     caricaBacheca(ctx);
     caricaTraguardo(ctx);
     root.querySelector('main').addEventListener('click', async (e) => {
+      if (e.target.closest('#chat-mod')) {
+        ctx.sheet(`<h3>Chat del gruppo</h3><p class="small muted">Incolla il link d'invito del gruppo WhatsApp (in WhatsApp: info del gruppo › Invita tramite link) o di Telegram. Lo vede solo chi è nella lega. Lascia vuoto per toglierlo.</p>
+          <input class="field-input" id="chat-link" inputmode="url" autocomplete="off" placeholder="https://chat.whatsapp.com/…" value="${esc(S.base.league.chatLink || '')}">
+          <button class="a-btn" id="chat-salva" style="margin-top:12px">Salva</button>`);
+        document.getElementById('chat-salva').onclick = async () => {
+          try { await S.impostaChatLega(document.getElementById('chat-link').value); ctx.sheet(null); ctx.toast('Chat del gruppo aggiornata'); }
+          catch (err) { ctx.toast(err.message || 'Non salvato: riprova'); }
+        };
+        return;
+      }
       if (e.target.closest('#b-invia')) {
         const area = root.querySelector('#b-testo'); const testo = area.value.trim();
         if (!testo) return;
@@ -139,7 +161,7 @@ export const lega = {
       // pubblica ne ha venti. Il link della pubblica porta solo l'app e chi
       // lo manda: chi lo apre senza leghe trova per prima la pubblica, col
       // suo tasto «Entra». (Per i link gia' mandati col codice c'e' la 029.)
-      if (e.target.closest('#share-code, #share-recl')) { const L = S.base.league; const c = L.pubblica ? null : L.inviteCode; const text = L.pubblica ? `Entra con me nella lega pubblica "${L.name}" di Fantatitano, il fantacalcio del campionato sammarinese: è aperta a tutti, ti basta iscriverti — ${S.linkInvito()}` : c ? `Entra nella lega "${L.name}" di Fantatitano con il codice ${c} — ${S.linkInvito(c)}` : `Gioca con me a Fantatitano, il fantacalcio del campionato sammarinese — ${S.linkInvito()}`; if (navigator.share) { try { await navigator.share({ text }); } catch { /* annullato */ } } else { await navigator.clipboard?.writeText(text); ctx.toast('Invito copiato'); } return; }
+      if (e.target.closest('#share-code, #share-recl')) { const L = S.base.league; const c = L.pubblica ? null : L.inviteCode; const text = L.pubblica ? `Entra con me nella lega pubblica "${L.name}" di Fantatitano, il fantacalcio del campionato del Titano: è aperta a tutti, ti basta iscriverti — ${S.linkInvito()}` : c ? `Entra nella lega "${L.name}" di Fantatitano con il codice ${c} — ${S.linkInvito(c)}` : `Gioca con me a Fantatitano, il fantacalcio del campionato del Titano — ${S.linkInvito()}`; if (navigator.share) { try { await navigator.share({ text }); } catch { /* annullato */ } } else { await navigator.clipboard?.writeText(text); ctx.toast('Invito copiato'); } return; }
       const r = e.target.closest('[data-role]'); if (r) { const [id, role] = r.dataset.role.split(':'); try { await S.setMemberRole(id, role); ctx.toast('Ruolo aggiornato'); } catch (err) { ctx.toast(err.message); } return; }
       const k = e.target.closest('[data-kick]'); if (k && confirm('Rimuovere questo partecipante dalla lega?')) { try { await S.removeMember(k.dataset.kick); } catch (err) { ctx.toast(err.message); } return; }
       if (e.target.closest('#elimina')) {

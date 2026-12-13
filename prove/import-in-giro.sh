@@ -111,7 +111,7 @@ nuovo; prima=$(commit_origine); rm -f "$T/storie"
 esito=$(gira IMPORTA=true VIDEO=true PROVE=true FINESTRA="echo no" PAUSA=1 DURATA=60 FUTSAL="$FS" IMPORTA_FS="$SOLO_REF")
 [ "$esito" = 0 ] && [ "$(commit_origine)" = $((prima + 1)) ] && git -C "$T/o.git" show HEAD:src/futsal-dati.js | grep "referto nuovo" >/dev/null
 et $? "un referto nuovo del futsal (senza quotazioni nuove) va online da solo"
-[ -f "$T/storie" ]; et $? "e dopo il push partono le storie del futsal"
+[ ! -f "$T/storie" ]; et $? "e nessuna storia automatica del futsal (tolte, Alex 03/12)"
 rm -f "$T/storie"
 
 nuovo; prima=$(commit_origine)

@@ -1,0 +1,10 @@
+[
+  ["'Account sospeso'", "'Account suspended'"],
+  ["<h1>Account sospeso</h1>", "<h1>Account suspended</h1>"],
+  ["`${esc(chi)}, il` : 'Il'} tuo account è stato sospeso da chi amministra l'app.", "`${esc(chi)}, your` : 'Your'} account has been suspended by the app administrators."],
+  ["Finché la sospensione resta non puoi schierare la formazione, aprire contestazioni né entrare in altre leghe. Le squadre e i punti che hai fatto non vengono cancellati.", "While the suspension lasts you cannot set your line-up, open disputes or join other leagues. Your teams and the points you have scored are not deleted."],
+  ["Succede quasi sempre per un nome o un contenuto che qualcuno ha segnalato. Se pensi che sia un errore, scrivilo: si guarda e si rimedia.", "It almost always happens because someone reported a name or some content. If you think it is a mistake, write to us: we will look into it and put it right."],
+  ["${icon('chat', 'ic sm')}Scrivi a chi amministra", "${icon('chat', 'ic sm')}Write to the administrators"],
+  [">Impostazioni, dati e account<", ">Settings, data and account<"],
+  [">Esci dall'account<", ">Log out<"]
+]

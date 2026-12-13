@@ -1,0 +1,115 @@
+{
+ "fonte": "Gibraltar FA (gibraltarfa.com, dati COMET)",
+ "classifica": [
+  {
+   "posizione": 1,
+   "squadra": "lincoln-red-imps",
+   "giocate": 10,
+   "vinte": 8,
+   "pari": 1,
+   "perse": 1,
+   "differenza": 24,
+   "punti": 25
+  },
+  {
+   "posizione": 2,
+   "squadra": "st-josephs",
+   "giocate": 9,
+   "vinte": 7,
+   "pari": 2,
+   "perse": 0,
+   "differenza": 30,
+   "punti": 23
+  },
+  {
+   "posizione": 3,
+   "squadra": "magpies",
+   "giocate": 11,
+   "vinte": 5,
+   "pari": 5,
+   "perse": 1,
+   "differenza": 13,
+   "punti": 20
+  },
+  {
+   "posizione": 4,
+   "squadra": "glacis-united",
+   "giocate": 11,
+   "vinte": 6,
+   "pari": 2,
+   "perse": 3,
+   "differenza": 9,
+   "punti": 20
+  },
+  {
+   "posizione": 5,
+   "squadra": "mons-calpe",
+   "giocate": 10,
+   "vinte": 6,
+   "pari": 2,
+   "perse": 2,
+   "differenza": 8,
+   "punti": 20
+  },
+  {
+   "posizione": 6,
+   "squadra": "lions-gibraltar",
+   "giocate": 10,
+   "vinte": 5,
+   "pari": 1,
+   "perse": 4,
+   "differenza": 4,
+   "punti": 16
+  },
+  {
+   "posizione": 7,
+   "squadra": "europa",
+   "giocate": 11,
+   "vinte": 4,
+   "pari": 3,
+   "perse": 4,
+   "differenza": 2,
+   "punti": 15
+  },
+  {
+   "posizione": 8,
+   "squadra": "europa-point",
+   "giocate": 11,
+   "vinte": 4,
+   "pari": 1,
+   "perse": 6,
+   "differenza": -9,
+   "punti": 13
+  },
+  {
+   "posizione": 9,
+   "squadra": "lynx",
+   "giocate": 11,
+   "vinte": 1,
+   "pari": 1,
+   "perse": 9,
+   "differenza": -16,
+   "punti": 4
+  },
+  {
+   "posizione": 10,
+   "squadra": "college-1975",
+   "giocate": 11,
+   "vinte": 1,
+   "pari": 1,
+   "perse": 9,
+   "differenza": -27,
+   "punti": 4
+  },
+  {
+   "posizione": 11,
+   "squadra": "hound-dogs",
+   "giocate": 11,
+   "vinte": 1,
+   "pari": 1,
+   "perse": 9,
+   "differenza": -38,
+   "punti": 4
+  }
+ ]
+}

@@ -152,7 +152,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   // ---- home: la banda della squadra, i campionati principali, i leader
   await vai('#/futsal', 1300);
   const home = await testo();
-  et(/Campionati principali/i.test(home) && /Tifosi Murata/i.test(home) && /Serie Guaita/i.test(home) && /Coppa Titano/i.test(home), 'la home elenca Generale, Tifosi, Serie e Coppa');
+  et(/Campionati principali/i.test(home) && /Tifosi Murata/i.test(home) && /Serie Guaita/i.test(home) && /Coppa FantaFutsal/i.test(home), 'la home elenca Generale, Tifosi, Serie e Coppa');
   et(/su 12/.test(home), 'con il posto fra 12 iscritti');
   et(/Leader della \d+ª/i.test(home), 'e i leader dell\'ultima giornata giocata');
   await foto('09-home', true);

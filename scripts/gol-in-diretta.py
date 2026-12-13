@@ -15,8 +15,14 @@ Con --dati-db i dati del database (aderenti, possesso) si rileggono ogni mezz'or
     python3 scripts/gol-in-diretta.py --dati db.json --uscita /tmp/gol
     python3 scripts/gol-in-diretta.py --dati-db --pubblica --per 19000    (su GitHub)
 
+Gli autogol non diventano storie (Alex, 13/12).
 Con --avvisa ogni gol nuovo (non gli autogol) diventa anche una notifica per
 chi ha il marcatore fra i titolari (052, Alex 04/11).
+
+Con --live quello che si legge (punteggio, titolari, eventi, cambi) va anche
+nella tabella partite_live (083, Alex 01/12): l'app ne fa i risultati e i
+fantapunti provvisori in diretta. Si scrive solo quando qualcosa cambia, e
+solo per le partite del campionato (fsgc.calendario() legge quello).
 
 OGNI GOL DELLA GIORNATA HA LA SUA STORIA (Alex, 20/11: «le storie dei gol
 valgono come eccezione, bisogna pubblicare ogni storia relativa a ogni gol»):
@@ -165,6 +171,43 @@ def avvisa_gol(tag, giocatore, giornata, minuto):
         return f'AVVISO ERRORE {tag}: {e}'
 
 
+def url_supabase():
+    """L'indirizzo del database: lo stesso dell'app (src/config.js), o SUPABASE_URL."""
+    import os, re
+    u = ''.join(os.environ.get('SUPABASE_URL', '').split())
+    if u:
+        return u.rstrip('/')
+    m = re.search(r"SUPABASE_URL\s*=\s*'([^']+)'", (RADICE / 'src' / 'config.js').read_text())
+    return m.group(1).rstrip('/') if m else ''
+
+
+def riga_live(c, t):
+    """La riga di partite_live (083) per una partita: quello che la FSGC dice adesso."""
+    return {'giornata': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'gc': c['gc'], 'go': c['go'],
+            'stato': 'finished' if t.get('stato') == 'finished' else 'live',
+            'referto': {'titolari': t.get('titolari') or [[], []], 'eventi': t.get('eventi') or [],
+                        'cambi': t.get('cambi') or []}}
+
+
+def scrivi_live(riga):
+    """La scrive (o la aggiorna) con la chiave di servizio. Torna la riga da stampare."""
+    import os, urllib.request
+    chiave = ''.join(os.environ.get('SUPABASE_SERVICE_KEY', '').split())
+    url = url_supabase()
+    tag = f"{riga['giornata']}-{riga['casa']}-{riga['ospite']}"
+    if not chiave or not url:
+        return f'LIVE saltata {tag}: SUPABASE_SERVICE_KEY mancante'
+    corpo = json.dumps({**riga, 'aggiornato_at': datetime.now().astimezone().isoformat()}).encode()
+    req = urllib.request.Request(f'{url}/rest/v1/partite_live?on_conflict=giornata,casa,ospite', data=corpo, method='POST',
+                                 headers={'apikey': chiave, 'authorization': f'Bearer {chiave}', 'content-type': 'application/json',
+                                          'prefer': 'resolution=merge-duplicates,return=minimal'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return f"LIVE {tag} {riga['gc']}-{riga['go']} {riga['stato']} ({len(riga['referto']['eventi'])} eventi) {r.status}"
+    except Exception as e:
+        return f'LIVE ERRORE {tag}: {e}'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--uscita', default=str(RADICE / 'social' / 'gol' / 'diretta'))
@@ -174,6 +217,7 @@ def main():
     ap.add_argument('--dati-db', action='store_true', help='rilegge aderenti e possesso dal database (scripts/dati-storie.mjs)')
     ap.add_argument('--pubblica', action='store_true')
     ap.add_argument('--avvisa', action='store_true', help='notifica il gol a chi ha il marcatore fra i titolari (052)')
+    ap.add_argument('--live', action='store_true', help='scrive punteggio e referto parziale in partite_live (083), per l\'app')
     ap.add_argument('--per', type=int, default=0, help='secondi, poi esce: su GitHub il turno dopo prende il posto')
     ap.add_argument('--foto', action='store_true', help='storie con la foto FSGC del marcatore o della squadra (scripts/foto_gol.py)')
     ap.add_argument('--stabile', type=int, default=STABILE, help='secondi di marcatore fermo prima della storia')
@@ -241,6 +285,17 @@ def main():
             except Exception as e:
                 dice('ERRORE', chiave, e)
                 continue
+            # La diretta nell'app (083): solo se e' cambiato qualcosa dall'ultima
+            # scrittura, e mai prima del calcio d'inizio (la pagina dice 0-0 e
+            # le probabili non sono titolari).
+            if a.live and (t.get('stato') in ('live', 'finished') or ora >= quando(c)) and c['gc'] is not None:
+                riga = riga_live(c, t)
+                firma = json.dumps(riga, sort_keys=True)
+                if stato.setdefault('live', {}).get(chiave) != firma:
+                    esito = scrivi_live(riga)
+                    dice(esito)
+                    if not esito.startswith(('LIVE ERRORE', 'LIVE saltata')):
+                        stato['live'][chiave] = firma
             ref = {'g': c['g'], 'casa': c['casa'], 'ospite': c['ospite'], 'arbitro': t.get('arbitro'),
                    'titolari': t.get('titolari'), 'eventi': t['eventi'], 'cambi': t.get('cambi', [])}
             # CHI e' un gol: l'n-esimo della sua squadra in quella partita. Non
@@ -258,9 +313,9 @@ def main():
             # La pagina com'era a ogni cambio dei gol, negli artefatti del
             # lavoro: se una storia esce sbagliata si rilegge la pagina di quel
             # momento con tabellino(..., html=) invece di indovinare (29/11).
-            firma = sorted(gol.values())
-            if stato.setdefault('firme', {}).get(chiave) != firma:
-                stato['firme'][chiave] = firma
+            firma_gol = sorted(gol.values())
+            if stato.setdefault('firme', {}).get(chiave) != firma_gol:
+                stato['firme'][chiave] = firma_gol
                 pagine = uscita / 'pagine'
                 pagine.mkdir(exist_ok=True)
                 (pagine / f"{chiave}-{datetime.now().strftime('%H%M%S')}.html").write_text(html, encoding='utf-8')
@@ -325,6 +380,13 @@ def main():
                     pid, m, tipo = dettagli[x]
                     if tipo == 'goal':      # l'autogol no: non si festeggia un malus
                         dice(avvisa_gol(x, pid, c['g'], m))
+            # Alex, 13/12 («per autogoal non storia»): l'autogol non diventa una
+            # storia. Si segna come visto, cosi' non torna al giro dopo; conta
+            # lo stesso nel risultato e nel numero dei gol della squadra.
+            for x in [x for x in nuovi if dettagli[x][2] != 'goal']:
+                dice('AUTOGOL, niente storia', x)
+                visti.append(x)
+                nuovi.remove(x)
             if nuovi:
                 f = uscita / f'{chiave}.json'
                 f.write_text(json.dumps(ref, ensure_ascii=False))
@@ -341,8 +403,9 @@ def main():
                         # marcatore, poi la sua squadra se quella non si scarica. La grafica
                         # senza foto resta solo se non si scarica niente.
                         scelte = []
+                        usate = stato.setdefault('foto_usate', {}).setdefault(str(c['g']), [])
                         try:
-                            scelte = [FG.foto_per(pid, articoli, giocatori) if tipo == 'goal' else None,
+                            scelte = [FG.foto_per(pid, articoli, giocatori, usate) if tipo == 'goal' else None,
                                       FG.foto_squadra(sq, articoli, giocatori)]
                         except Exception as e:
                             dice('ERRORE foto', x, e)
@@ -353,7 +416,10 @@ def main():
                             visti_f.add(sc['id'])
                             try:
                                 mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
-                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo']}
+                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo'],
+                                                 'sfocata': sc.get('sfocata', False)}
+                                if sc['tipo'] == 'giocatore':
+                                    usate.append(sc['id'])
                                 break
                             except Exception as e:
                                 dice('ERRORE foto', x, sc.get('tipo'), e)

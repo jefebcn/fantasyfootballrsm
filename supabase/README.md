@@ -493,7 +493,7 @@ Letto da `/auth/v1/settings` e dalle API REST del progetto:
 | Tabelle dello schema | 11 su 11 presenti | niente |
 | Accesso con e-mail | attivo | niente |
 | Nuove registrazioni | aperte | niente |
-| **Conferma e-mail** | **accesa** (`mailer_autoconfirm: false`) | spegnerla, vedi §1 |
+| Conferma e-mail | **spenta** dal 02/12/2026 (`mailer_autoconfirm: true`): troppe conferme a mano dalla console, 60 da ottobre | niente; all'iscrizione l'app chiede «Intendevi …?» sugli indirizzi scritti male (`src/email-refusi.js`) |
 | **Google** | **spento** | configurarlo, vedi §3 |
 | **Apple** | **spento** | configurarlo, vedi §3 — voluto, serve l'Apple Developer Program (99 $/anno) |
 | Indirizzi di ritorno | non leggibili via API | verificarli a mano, vedi §2 |
@@ -518,7 +518,7 @@ I pulsanti social compaiono solo se il provider è attivo sul progetto.
 ### 1. Password — consigliata per il pilota
 **Authentication → Sign In / Providers → Email**
 - *Enable Email provider*: acceso
-- **"Confirm email": SPENTO**
+- **"Confirm email": SPENTO** (fatto il 02/12/2026; nel pannello nuovo sta nel riquadro «User Signups» in cima alla pagina dei provider, non dentro «Email»)
 
 Con la conferma spenta, chi crea l'account entra subito, senza ricevere nessuna e-mail.
 È la strada che evita ogni problema di recapito. Per una lega chiusa va bene: per entrare
@@ -638,6 +638,47 @@ un nome vero non vede quel campo.
   direzione prudente: scrittura aperta (nessuno chiuso fuori), lettura chiusa (nessuno sbircia).
 - **Congelamento** (art. 9.2): un trigger rifiuta qualunque scrittura sul dato di una giornata
   con `matchday_status = 'frozen'`, anche per il Giudice Dati.
+- **Referti che si aggiornano da soli** (073, applicata il 29/11 come 074 e 075): quando entra il Giudice Dati, le partite di
+  giornate aperte diverse dal referto FSGC si riscrivono da sole, tranne quelle in
+  `referti_a_mano` (le segna l'app a ogni correzione dalla schermata Giudice) e quelle con un
+  referto che non regge (gol diversi dal risultato, meno di 22 titolari, meno righe di quelle
+  in lega). Quelle restano col tasto «Aggiorna i referti cambiati». Senza la tabella non si
+  aggiorna niente da solo.
+- **Chat del gruppo** (074): `leagues.chat_link`, solo link d'invito WhatsApp o Telegram
+  (vincolo `leagues_chat_link_valido`). Lo scrive l'admin della lega con `leagues_update`;
+  senza la colonna il tasto nella pagina della lega non compare.
+- **Serie dei pronostici** (075): `pronostici_classifica` restituisce anche `serie` e
+  `record` (giornate di fila con almeno metà dei segni giusti) e prende `p_in_corso`, la
+  giornata che sta giocando: dà i punti ma per la serie conta a fine giornata. Le app non
+  aggiornate chiamano con tre argomenti e trovano la stessa funzione.
+- **Cosa fanno le persone** (076, applicata il 30/11): `uso_sezioni` (giorno, sezione, volte),
+  solo totali senza chi; l'app chiama `segna_sezioni(text[])` a gruppi, una volta al giorno
+  per sezione e telefono. `admin_attivita(giorni)` risponde SOLO al proprietario
+  (`is_owner`): giorno per giorno, sezioni, percorso da iscritto a giocatore, futsal, ore.
+  Senza la 076 la scheda «Attività» della console dice «Serve la SQL 076».
+- **Da dove arrivano** (077, da applicare): l'app dice `app-ios`, `app-android`,
+  `sito-home` o `sito` (`src/origine.js`, da `window.Capacitor`: niente aggiornamento sugli
+  store). All'iscrizione la parola va in `raw_user_meta_data.iscritto_da`, e l'avviso del
+  nuovo iscritto la scrive nell'oggetto e nel testo («Arriva da»); accesso con Apple = app
+  iPhone finché `APPLE_WEB` è spento. `provenienza` segna la prima volta in ciascun posto,
+  anche per chi era iscritto da prima; `admin_provenienza()` dà solo totali e SOLO al
+  proprietario. La funzione dell'avviso è la stessa in `avviso-nuovi-iscritti.sql`.
+- **Partite in diretta** (083, da applicare): `partite_live`, una riga per partita del
+  campionato in corso (punteggio, titolari, eventi, cambi) scritta solo dal turno dei gol
+  (`scripts/gol-in-diretta.py --live`, chiave di servizio); la leggono tutti. L'app ne fa i
+  fantapunti provvisori «se finisse adesso» (`src/live.js`), solo da vedere: conta il referto.
+- **Personaggio nel profilo** (084, da applicare): `adesioni_giocatori.utente`, scritto dal
+  database (`current_user_id`) per chi manda il modulo con l'accesso; chi l'ha mandato senza
+  lo collega dal Profilo col codice (`collega_personaggio`, 10 codici sbagliati al giorno);
+  `miei_personaggi()` e `ritira_personaggio(id)` per il tasto «Ritira». Il ritiro finisce nel
+  registro (044) con l'account; togliere il disegno da `PERSONAGGI_ATTIVI` resta a mano (la
+  console lo segnala).
+- **Le 4 sfide di Natale** (085, applicata il 02/12): `natale_sfide` (date), `natale_gruppo`
+  (le carte di ogni reparto), `natale_pacchi` (ognuno legge solo i suoi). Si scrive solo con
+  `natale_apri(sfida, reparto)`, che estrae 3 carte a caso una volta sola, e
+  `natale_scegli(sfida, reparto, carta)`, una volta e prima di `chiude_at`.
+  `natale_classifica(sfida)` dà nomi e carte degli altri solo a sfida chiusa; i punti li fa
+  l'app (`src/views/natale.js`) col motore del futsal. Per ora c'è la sfida 1, Scarta i Regali.
 - Senza un progetto collegato l'app non entra: non esiste più nessuna modalità demo.
 
 

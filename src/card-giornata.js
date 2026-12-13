@@ -30,6 +30,9 @@ async function immagine(src) {
   if (!src) return null;
   try {
     const img = new Image();
+    // stemma e personaggio arrivano dal bucket: senza CORS il canvas si
+    // «sporca» e la card non si salva piu'
+    if (/^https?:/.test(src)) img.crossOrigin = 'anonymous';
     img.src = src;
     await img.decode();
     return img;
@@ -112,7 +115,7 @@ function testata(cx, logo) {
   cx.fillStyle = BIANCO; cx.textBaseline = 'alphabetic';
   cx.font = `64px ${TITOLI}`; cx.fillText('FANTATITANO', x + lato + 30, y + 70);
   cx.globalAlpha = 0.82; cx.font = `700 28px ${TESTO}`;
-  cx.fillText('Il fantacalcio del Campionato Sammarinese', x + lato + 32, y + 112);
+  cx.fillText('Il fantacalcio del campionato del Titano', x + lato + 32, y + 112);
   cx.globalAlpha = 1;
 }
 

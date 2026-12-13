@@ -47,7 +47,9 @@ const BASE = process.env.BASE || 'http://localhost:4173';
     return una.match_id;
   });
   await p.reload({ waitUntil: 'load' }); await w(1500);
-  await p.evaluate(() => { location.hash = '#/voti/4'; }); await w(1200);
+  await p.evaluate(() => { location.hash = '#/voti/4'; });
+  // aspetta la pagina, non un tempo fisso: su GitHub a volte ci mette di più
+  await p.waitForFunction(() => document.querySelectorAll('.vlist').length >= 8, null, { timeout: 15000 }).catch(() => {});
   const partite = await p.evaluate(() => document.querySelectorAll('.vlist').length);
   if (errori.length) ko.push(`errori sulla pagina: ${errori.join(' | ')}`);
   if (partite < 8) ko.push(`si vedono ${partite} partite della 4a, non 8 (presenza in piu' su ${gara})`);

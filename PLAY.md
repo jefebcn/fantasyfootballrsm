@@ -30,7 +30,7 @@ giornata:
 
 | | |
 |---|---|
-| Otto screenshot 1080×1920 | `store/*.jpg`, rigenerabili con `node scripts/schermate-store.cjs` |
+| Sei screenshot 1080×1920 (3 calcio, 3 futsal) | `store/*.jpg`, vedi `store/scheda-play.md` |
 | Grafica d'intestazione 1024×500 | `store/grafica-1024x500.jpg` |
 | Nome, descrizioni, categoria, Data safety | `store/scheda-play.md`, gia' dentro i limiti |
 | Pagina per cancellare l'account | `cancella-account.html` — **Play la pretende**, vedi il punto 2 |
@@ -47,7 +47,7 @@ che si puo' scrivere solo dopo, perche' quel valore lo produce Play.
   completa — Google l'ha resa obbligatoria e senza quella non si pubblica — e
   **con che nome** l'account è intestato, perché quel nome si vede nello Store
   e l'informativa dell'app dichiara come titolare del trattamento
-  Mediterranean Digital Solutions Ltd: se l'account è personale, le due cose
+  Alex Conti (dal 02/12): se l'account è intestato a una società, le due cose
   raccontano storie diverse a chi legge.
 - Il **dominio** che serve l'app: `fantatitano.site` — **fatto**, punta a
   Vercel con HTTPS e il dominio nudo è quello primario (vedi lo stato qui
@@ -399,6 +399,11 @@ annunciare il montepremi nello Store** va risolto quello che sta in
 
 ## 7. Dopo la pubblicazione
 
+- **Pubblicata (09/12)**: https://play.google.com/store/apps/details?id=app.fantatitano.site
+  Sul sito, solo per Android nel browser (non dentro la TWA, non su Malta e
+  Gibilterra): banner in Home, tasto nella presentazione e voce di
+  `link.html`, da `src/play.js`. Il `referrer` (utm_source=sito/instagram)
+  si legge in Play Console › Statistiche › Acquisizione.
 - Gli aggiornamenti del sito arrivano **da soli**: il pacchetto su Play non va
   ricaricato per una modifica all'app
 - Si ricarica solo per cambiare icona, nome, o le impostazioni del guscio

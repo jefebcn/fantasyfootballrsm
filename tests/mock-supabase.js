@@ -63,7 +63,7 @@ function builder(table) {
         // __MOCK_RETE_GIU__: il telefono è senza rete, le scritture delle formazioni non arrivano
         if (table === 'lineups' && op !== 'select' && typeof window !== 'undefined' && window.__MOCK_RETE_GIU__) { res({ data: null, error: { message: 'TypeError: Load failed' } }); return; }
         let data = null; const rows = T(table);
-        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
+        const pk = { lineups: ['league_id', 'member_id', 'matchday'], match_overrides: ['match_id'], referti_a_mano: ['match_id'], match_appearances: ['match_id', 'player_id'], matchday_status: ['matchday'], matchday_locks: ['matchday'], formazioni_bozze: ['league_id', 'member_id', 'matchday'], profiles: ['id'], app_interruttori: ['chiave'], giocatori_esclusi: ['player_id'], squalifiche: ['player_id', 'matchday'], indisponibili: ['player_id', 'matchday'], futsal_iscritti: ['user_id'], futsal_formazioni: ['user_id', 'giornata'], futsal_membri: ['lega_id', 'user_id'], futsal_risultati_provvisori: ['giornata', 'casa'], futsal_premi: ['classifica', 'posto'], pronostici: ['user_id', 'matchday', 'casa', 'ospite'] }[table] || ['id'];
         const withDefaults = (r) => ({ id: uid(), created_at: now(), ...r });
         // __MOCK_SESSIONE_PERSA__: il token e' scaduto e la rete non l'ha
         // rinnovato, le richieste partono come anonimo. Come Supabase vero: i
@@ -87,12 +87,14 @@ function builder(table) {
           // come Supabase: al massimo max_rows righe per richiesta (1000), il
           // resto non arriva e nessuno lo dice. Le prove possono abbassarlo.
           data = data.slice(0, globalThis.__MAX_RIGHE__ ?? 1000); }
+        // 085: dei pacchi di Natale si leggono solo i propri (RLS)
+        if (op === 'select' && table === 'natale_pacchi') data = data.filter((r) => r.user_id === userId);
         if (op === 'insert') { const list = (Array.isArray(payload) ? payload : [payload]).map(withDefaults); guardFrozen(table, list); if (table === 'adesioni_giocatori') list.forEach((r) => sigillo(r, null)); if (table === 'prove_consenso') list.forEach((r) => { r.id = T('prove_consenso').length + 1; r.impronta = Math.random().toString(16).slice(2).padEnd(64, '0'); r.caricata_at = now(); r.caricata_da = userId; }); rows.push(...list); data = list.map(expand); }
         if (op === 'upsert' && table === 'profiles') globalThis.__mockProfiloScritto = true;
         if (op === 'upsert') { const list = (Array.isArray(payload) ? payload : [payload]); guardFrozen(table, list); for (const r of list) { const i = rows.findIndex((x) => pk.every((k) => x[k] === r[k])); if (i >= 0) rows[i] = { ...rows[i], ...r }; else rows.push(withDefaults(r)); } data = list; }
         if (op === 'upsert' && table === 'lineups') inAvanti(Array.isArray(payload) ? payload : [payload]);
         if (op === 'update') { data = []; for (const r of rows) if (filters.every((f) => f(r))) { const prima = { ...r }; Object.assign(r, payload); if (table === 'adesioni_giocatori') sigillo(r, prima); data.push(expand(r)); } }
-        if (op === 'delete') { const del = apply(rows); guardFrozen(table, del); tables[table] = rows.filter((r) => !del.includes(r)); data = del; }
+        if (op === 'delete') { let del = apply(rows); if (table === 'leagues') del = del.filter((l) => l.created_by === userId || (!l.pubblica && T('league_members').some((m) => m.league_id === l.id && m.user_id === userId && m.role === 'admin'))); /* 090: RLS, le righe non permesse restano senza errore */ guardFrozen(table, del); tables[table] = rows.filter((r) => !del.includes(r)); data = del; }
         if (single || maybe) data = data[0] || null;
         if (single && !data) throw new Error('no rows');
         if (op !== 'select') persisti();
@@ -109,6 +111,7 @@ function sigillo(r, prima) {
   if (!prima) {
     r.id = T('adesioni_giocatori').length + 1;
     Object.assign(r, { created_at: now(), ip: '127.0.0.1', dispositivo: (typeof navigator !== 'undefined' && navigator.userAgent) || 'prova', stato: r.stato || 'attesa' });
+    r.utente = userId || null; // 084: l'account lo scrive il database, non il telefono
   } else if (r.stato === 'verificato' && prima.stato !== 'verificato') { r.verificato_at = now(); r.verificato_da = userId; }
   const ev = !prima ? 'inviata' : (r.ritirato_at && !prima.ritirato_at) ? 'ritirata'
     : (r.stato === 'verificato' && prima.stato !== 'verificato') ? 'verificata' : (r.stato === 'respinto' && prima.stato !== 'respinto') ? 'respinta' : null;
@@ -226,6 +229,44 @@ export function createClient(_url, _key, opts) {
           } catch { /* quota */ }
           return { data: null, error: null };
         }
+        // 091: il calciatore si segna fuori col codice del personaggio, anche senza account
+        if (name === 'segnala_assenza') {
+          let cod = String(args.p_codice || '').replace(/\s/g, '').toUpperCase();
+          if (/^[A-Z0-9]{4}$/.test(cod)) cod = 'FT-' + cod;
+          const a = T('adesioni_giocatori').find((r) => r.codice === cod && /^Personaggio/.test(r.nota || '') && r.stato === 'verificato' && r.player_id && !r.ritirato_at);
+          if (!a) return { data: { ok: false, motivo: 'Codice non trovato, o personaggio non ancora verificato' }, error: null };
+          const k = Math.max(0, Math.min(args.p_giornate ?? 1, 5));
+          const righe = T('indisponibili');
+          if (k === 0) {
+            for (let i = righe.length - 1; i >= 0; i--) if (righe[i].player_id === a.player_id && righe[i].matchday >= args.p_dal && righe[i].fonte === 'giocatore') righe.splice(i, 1);
+          } else {
+            for (let g = args.p_dal; g < args.p_dal + k; g++) if (!righe.some((r) => r.player_id === a.player_id && r.matchday === g))
+              righe.push({ player_id: a.player_id, matchday: g, motivo: args.p_motivo === 'indisponibile' ? 'indisponibile' : 'infortunato', nota: 'segnalato dal giocatore', fonte: 'giocatore' });
+          }
+          persisti(); return { data: { ok: true, player_id: a.player_id, giornate: k }, error: null };
+        }
+        // 084: il personaggio nel profilo, come le funzioni vere
+        if (name === 'miei_personaggi' || name === 'collega_personaggio' || name === 'ritira_personaggio') {
+          if (!userId) throw new Error('permission denied for function ' + name);
+          const pg = (r) => /^Personaggio/.test(r.nota || '');
+          if (name === 'miei_personaggi') {
+            return { data: T('adesioni_giocatori').filter((r) => pg(r) && r.utente === userId).slice().reverse()
+              .map(({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at }) => ({ id, nome, squadra, codice, stato, player_id, created_at, ritirato_at: ritirato_at || null })), error: null };
+          }
+          if (name === 'collega_personaggio') {
+            let c = String(args.p_codice || '').replace(/\s/g, '').toUpperCase(); if (/^[A-Z0-9]{4}$/.test(c)) c = 'FT-' + c;
+            const r = T('adesioni_giocatori').find((x) => pg(x) && x.codice === c);
+            if (!r) return { data: { ok: false, motivo: 'Nessuna richiesta del personaggio con questo codice' }, error: null };
+            if (r.utente === userId) return { data: { ok: true, id: r.id }, error: null };
+            if (r.utente) return { data: { ok: false, motivo: 'Questa richiesta è già collegata a un altro account' }, error: null };
+            if (r.ritirato_at) return { data: { ok: false, motivo: 'Questa richiesta è già stata ritirata' }, error: null };
+            r.utente = userId; persisti(); return { data: { ok: true, id: r.id }, error: null };
+          }
+          const r = T('adesioni_giocatori').find((x) => pg(x) && x.id === args.p_id && x.utente === userId && !x.ritirato_at);
+          if (!r) throw new Error('Non c\'è una richiesta tua da ritirare');
+          const prima = { ...r }; r.ritirato_at = now(); sigillo(r, prima); persisti();
+          return { data: r.ritirato_at, error: null };
+        }
         if (name === 'verifica_registro') return { data: { righe: T('consensi_registro').length, integro: true, prima_rotta: null }, error: null };
         // Il contatore dello sponsor (018) sta PRIMA del controllo
         // dell'account: nel vero si puo' chiamare anche da anonimo, e una
@@ -259,9 +300,28 @@ export function createClient(_url, _key, opts) {
           if (sp.lega_id && !T('league_members').some((m) => m.league_id === sp.lega_id && m.user_id === userId)) {
             return { data: null, error: null };
           }
-          let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi);
-          if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
+          // 081: il posto. La firma a due argomenti conta la Home; la cornice
+          // (formazione e futsal) conta solo se lo sponsor l'ha accesa.
+          const posto = args.p_posto || 'home';
+          if (!['home', 'formazione', 'futsal', 'fila', 'fila_futsal', 'pagina'].includes(posto)) throw new Error('posto sconosciuto: ' + posto);
+          if ((posto === 'formazione' || posto === 'futsal') && !sp.cornice) return { data: null, error: null };
+          // 101: i posti del principale non contano un partner, la fila non conta il principale
+          const partner = sp.livello === 'partner';
+          if (['home', 'formazione', 'futsal'].includes(posto) && partner) return { data: null, error: null };
+          if ((posto === 'fila' || posto === 'fila_futsal') && !partner) return { data: null, error: null };
+          let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi && (x.posto || 'home') === posto);
+          if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, posto, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
           if (args.p_tipo === 'vista') riga.viste++; else riga.tocchi++;
+          persisti(); return { data: null, error: null };
+        }
+        // 095: arrivi dai link dei siti amici, anche senza accesso
+        if (name === 'segna_arrivo') {
+          if (args.p_fonte !== 'titanpulse') return { data: null, error: null };
+          const pagina = /^[a-z0-9-]{1,20}$/.test(String(args.p_pagina || '').toLowerCase()) ? String(args.p_pagina).toLowerCase() : 'altro';
+          const giorno = new Date().toISOString().slice(0, 10);
+          let r = T('arrivi').find((x) => x.giorno === giorno && x.fonte === args.p_fonte && x.pagina === pagina);
+          if (!r) { r = { giorno, fonte: args.p_fonte, pagina, volte: 0 }; T('arrivi').push(r); }
+          r.volte++;
           persisti(); return { data: null, error: null };
         }
         if (!userId) throw new Error('non autenticato');
@@ -339,6 +399,29 @@ export function createClient(_url, _key, opts) {
             .forEach((l) => prima.set(l.submitted_at, Math.min(prima.get(l.submitted_at) ?? Infinity, l.matchday)));
           return new Set(prima.values()).size;
         };
+        // futsal-15: il traguardo inviti del futsal. Attivo = squadra salvata per una
+        // giornata g e una chiusura (futsal_lock) dalla g in poi già passata
+        const inCampoFs = (u) => T('futsal_formazioni').some((f) => f.user_id === u
+          && T('futsal_lock').some((l) => l.giornata >= f.giornata && new Date(l.lock_at).getTime() <= Date.now()));
+        if (name === 'futsal_traguardo_inviti') {
+          const amici = T('futsal_iscritti').filter((x) => x.invitato_da && x.invitato_da === userId);
+          return { data: { amici: amici.length, attivi: amici.filter((x) => inCampoFs(x.user_id)).length, aura: 3, maglietta: 10 }, error: null };
+        }
+        if (name === 'futsal_aure') {
+          const n = new Map();
+          T('futsal_iscritti').filter((x) => x.invitato_da && inCampoFs(x.user_id)).forEach((x) => n.set(x.invitato_da, (n.get(x.invitato_da) || 0) + 1));
+          return { data: [...n].filter(([, k]) => k >= 3).map(([id]) => id), error: null };
+        }
+        if (name === 'futsal_traguardo_elenco') {
+          if (!prof?.is_admin) throw new Error("Serve essere amministratore dell'app");
+          const per = new Map();
+          T('futsal_iscritti').filter((x) => x.invitato_da).forEach((x) => {
+            const r0 = T('futsal_iscritti').find((y) => y.user_id === x.invitato_da);
+            const r = per.get(x.invitato_da) || { utente: x.invitato_da, nome: T('profiles').find((y) => y.id === x.invitato_da)?.display_name || null, squadra: r0?.squadra || null, amici: 0, attivi: 0 };
+            r.amici++; if (inCampoFs(x.user_id)) r.attivi++; per.set(x.invitato_da, r);
+          });
+          return { data: [...per.values()].sort((a, b) => b.attivi - a.attivi || b.amici - a.amici), error: null };
+        }
         if (name === 'traguardo_inviti') {
           const amici = T('profiles').filter((x) => x.invitato_da && x.invitato_da === userId);
           return { data: { amici: amici.length, attivi: amici.filter((x) => giornateConfermate(x.id) >= 2).length, soglia: 3, giornate: 2 }, error: null };
@@ -425,6 +508,15 @@ export function createClient(_url, _key, opts) {
               leghe: T('league_members').filter((m) => m.user_id === p2.id).length,
               squadre: T('league_members').filter((m) => m.user_id === p2.id).length })), error: null };
         }
+        if (name === 'admin_persone_giochi') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: (args.p_ids || []).slice(0, 200).map((id) => ({ id, futsal_squadra: T('futsal_iscritti').find((x) => x.user_id === id)?.squadra ?? null, futsal_leghe: T('futsal_membri').filter((m) => m.user_id === id).length })), error: null };
+        }
+        if (name === 'admin_giochi_conteggi') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          const g = T('profiles').map((p2) => ({ c: T('league_members').some((m) => m.user_id === p2.id), f: T('futsal_iscritti').some((x) => x.user_id === p2.id) }));
+          return { data: [{ persone: g.length, calcio: g.filter((x) => x.c).length, futsal: g.filter((x) => x.f).length, entrambi: g.filter((x) => x.c && x.f).length, nessuno: g.filter((x) => !x.c && !x.f).length }], error: null };
+        }
         // 030: chi non ha confermato l'e-mail (sul vero database: auth.users
         // senza email_confirmed_at). Le prove lo mettono in «da_confermare».
         if (name === 'admin_da_confermare') {
@@ -440,6 +532,67 @@ export function createClient(_url, _key, opts) {
           if (!r) T('gioco_partite').push({ user_id: userId, giorno: g, tentativi: t, vinto: !!args.p_vinto });
           else if (t >= r.tentativi) { r.tentativi = t; r.vinto = r.vinto || !!args.p_vinto; }
           persisti(); return { data: null, error: null };
+        }
+        // 085: le sfide di Natale, con le stesse regole del database
+        if (name === 'natale_apri' || name === 'natale_scegli' || name === 'natale_classifica') {
+          const sf = T('natale_sfide').find((x) => x.sfida === args.p_sfida);
+          const chiusa = sf && new Date(sf.chiude_at) <= new Date();
+          const mio = (r) => T('natale_pacchi').find((x) => x.user_id === userId && x.sfida === args.p_sfida && x.reparto === r);
+          if (name === 'natale_apri') {
+            const c = mio(args.p_reparto); if (c) return { data: c.carte, error: null };
+            if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+            if (new Date(sf.apre_at) > new Date()) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            const g = T('natale_gruppo').filter((x) => x.sfida === args.p_sfida && x.reparto === args.p_reparto).map((x) => x.carta).sort(() => Math.random() - 0.5).slice(0, 3);
+            if (g.length !== 3) return { data: null, error: { message: 'Pacco vuoto' } };
+            T('natale_pacchi').push({ user_id: userId, sfida: args.p_sfida, reparto: args.p_reparto, carte: g, scelta: null, aperto_at: now(), scelto_at: null });
+            persisti(); return { data: g, error: null };
+          }
+          if (name === 'natale_scegli') {
+            const c = mio(args.p_reparto);
+            if (chiusa) return { data: null, error: { message: 'La sfida è chiusa' } };
+            if (!c || c.scelta || !c.carte.includes(args.p_carta)) return { data: null, error: { message: 'Scelta non valida o già fatta' } };
+            c.scelta = args.p_carta; c.scelto_at = now(); persisti(); return { data: null, error: null };
+          }
+          const per = new Map();
+          for (const p of T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && x.scelta)) (per.get(p.user_id) || per.set(p.user_id, []).get(p.user_id)).push(p);
+          // 099: Il Colpo (sfida 2) ha un pacco solo
+          const serve = args.p_sfida === 2 ? 1 : 3;
+          const righe = [...per].filter(([, ps]) => ps.length === serve).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
+            porta: ps.find((x) => x.reparto === 'P')?.scelta ?? null, difesa: ps.find((x) => x.reparto === 'D')?.scelta ?? null, attacco: ps.find((x) => x.reparto === 'A')?.scelta ?? null,
+            finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
+          return { data: righe.filter((r) => chiusa || r.mio), error: null };
+        }
+        // 087: Palleggi con Tito, con le stesse regole del database
+        if (name === 'natale_palleggi_via') {
+          const sf = T('natale_sfide').find((x) => x.sfida === 4);
+          if (!sf) return { data: null, error: { message: 'Sfida sconosciuta' } };
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const prova = new Date(sf.apre_at) > new Date();
+          if (prova && !admin) return { data: null, error: { message: 'La sfida non è ancora aperta' } };
+          if (new Date(sf.chiude_at) <= new Date()) return { data: null, error: { message: 'La sfida è chiusa' } };
+          for (const x of T('natale_palleggi').filter((x) => x.user_id === userId && x.stato === 'in corso')) { x.stato = 'scartata'; x.motivo = 'lasciata a metà'; }
+          const r = { id: T('natale_palleggi').length + 1, user_id: userId, seme: Math.floor(Math.random() * 4294967296), via_at: now(), stato: 'in corso', palleggi: null, tocchi: null, prova };
+          T('natale_palleggi').push(r); persisti();
+          return { data: [{ id: r.id, seme: r.seme, via_at: r.via_at }], error: null };
+        }
+        if (name === 'natale_palleggi_classifica') {
+          const admin = !!T('profiles').find((x) => x.id === userId)?.is_admin;
+          const per = new Map();
+          const sf4 = T('natale_sfide').find((x) => x.sfida === 4);
+          const prima = sf4 && new Date(sf4.apre_at) > new Date();
+          for (const x of T('natale_palleggi').filter((x) => x.stato === 'valida' && x.palleggi > 0 && (!x.prova || (admin && prima)))) {
+            const m = per.get(x.user_id);
+            if (!m || x.palleggi > m.r.palleggi) per.set(x.user_id, { r: x, n: (m?.n || 0) + 1 }); else m.n++;
+          }
+          const righe = [...per].map(([u, { r, n }]) => ({ nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore', record: r.palleggi, fatto_at: r.fine_at, partite: n, mio: u === userId, partita: admin ? r.id : null }));
+          righe.sort((a, b) => b.record - a.record || a.fatto_at.localeCompare(b.fatto_at));
+          return { data: righe, error: null };
+        }
+        if (name === 'natale_palleggi_tocchi') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_admin) return { data: null, error: { message: 'Solo chi amministra l\'app' } };
+          const r = T('natale_palleggi').find((x) => x.id === args.p_id);
+          return { data: r ? [{ seme: r.seme, tocchi: r.tocchi, palleggi: r.palleggi, durata_ms: r.durata_ms, via_at: r.via_at, fine_at: r.fine_at }] : [], error: null };
         }
         // 071: i pronostici, con gli stessi conti del database (solo giornate chiuse)
         if (name === 'pronostici_classifica' || name === 'pronostici_percentuali') {
@@ -461,6 +614,17 @@ export function createClient(_url, _key, opts) {
             const r = ris.find((y) => y.g === p.matchday && y.c === p.casa && y.o === p.ospite); if (!r) continue;
             const x = per.get(p.user_id) || per.set(p.user_id, { user_id: p.user_id, segni: 0, esatti: 0, giocate: 0 }).get(p.user_id);
             x.giocate++; if (p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X')) x.segni++; if (p.gol_casa === r.gc && p.gol_ospite === r.go) x.esatti++;
+          }
+          // 075: la serie e il record, con gli stessi conti del database
+          const giornate = [...new Set(ris.map((r) => r.g))].filter((g) => g !== (args.p_in_corso ?? null)).sort((a, b) => b - a);
+          for (const x of per.values()) {
+            const giuste = giornate.map((g) => {
+              const partite = ris.filter((r) => r.g === g);
+              const ok = partite.filter((r) => { const p = T('pronostici').find((q) => q.user_id === x.user_id && q.matchday === g && q.casa === r.c && q.ospite === r.o); return p && p.segno === (r.gc > r.go ? '1' : r.gc < r.go ? '2' : 'X'); }).length;
+              return ok * 2 >= partite.length;
+            });
+            const rotta = giuste.indexOf(false); x.serie = rotta < 0 ? giuste.length : rotta;
+            let run = 0; x.record = 0; for (const v of giuste) { run = v ? run + 1 : 0; x.record = Math.max(x.record, run); }
           }
           const righe = [...per.values()].map((x) => ({ ...x, punti: x.segni + 2 * x.esatti })).sort((a, b) => b.punti - a.punti || b.esatti - a.esatti);
           return { data: righe.map((x) => ({ ...x, posto: righe.findIndex((y) => y.punti === x.punti && y.esatti === x.esatti) + 1, mio: x.user_id === userId,
@@ -503,11 +667,85 @@ export function createClient(_url, _key, opts) {
             tornati: [...prima].filter((u) => sette.has(u)).length, dal: T('accessi').map((x) => x.giorno).sort()[0] || null,
             giorni: Array.from({ length: n }, (_, k) => ({ giorno: giorno(k), persone: persone(k, k).size })) }, error: null };
         }
-        if (name === 'admin_gioco_conteggi') {
+        // 076: le sezioni aperte (totali senza chi) e cosa fanno le persone, solo il proprietario
+        if (name === 'segna_sezioni') {
+          const g = new Date().toISOString().slice(0, 10);
+          for (const sez of new Set(args.p_sezioni || [])) {
+            const r = T('uso_sezioni').find((x) => x.giorno === g && x.sezione === sez);
+            if (r) r.volte++; else T('uso_sezioni').push({ giorno: g, sezione: sez, volte: 1 });
+          }
+          persisti(); return { data: null, error: null };
+        }
+        // 077: da dove si usa il gioco; i totali solo al proprietario
+        if (name === 'segna_provenienza') {
+          const k = { 'app-ios': 'app_ios_at', 'app-android': 'app_android_at', 'sito-home': 'sito_home_at', sito: 'sito_at' }[args.p_dove];
+          if (!userId || !k) return { data: null, error: null };
+          let r = T('provenienza').find((x) => x.user_id === userId);
+          if (!r) { r = { user_id: userId, prima: args.p_dove, prima_at: new Date().toISOString() }; T('provenienza').push(r); }
+          r[k] = r[k] || new Date().toISOString();
+          persisti(); return { data: null, error: null };
+        }
+        if (name === 'admin_provenienza') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const v = T('provenienza'); const n = (k) => v.filter((x) => x[k]).length;
+          return { data: { dal: v.map((x) => x.prima_at).sort()[0] || null, iscritti: T('profiles').length, visti: v.length,
+            usano: { 'app-ios': n('app_ios_at'), 'app-android': n('app_android_at'), 'sito-home': n('sito_home_at'), sito: n('sito_at') },
+            solo_sito: v.filter((x) => !x.app_ios_at && !x.app_android_at).length,
+            iscritti_da: { sette: { sito: v.length }, trenta: { sito: v.length }, tutti: { sito: v.length } } }, error: null };
+        }
+        // 095: i totali degli arrivi solo al proprietario
+        if (name === 'admin_arrivi') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const v = T('arrivi'); const per = new Map();
+          for (const x of v) { const k = `${x.fonte}|${x.pagina}`; const r = per.get(k) || { fonte: x.fonte, pagina: x.pagina, oggi: 0, sette: 0, trenta: 0, tutti: 0 }; r.oggi += x.volte; r.sette += x.volte; r.trenta += x.volte; r.tutti += x.volte; per.set(k, r); }
+          return { data: { dal: v.map((x) => x.giorno).sort()[0] || null, righe: [...per.values()].sort((a, b) => b.tutti - a.tutti) }, error: null };
+        }
+        if (name === 'admin_natale') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const oggi = new Date().toISOString().slice(0, 10);
+          return { data: { iscritti: T('profiles').length, persone: 4, oggi: 3,
+            sfide: [{ sfida: 1, nome: 'Scarta i Regali', apre_at: '2026-12-03T11:00:00Z', chiude_at: '2099-12-07T19:05:00Z', persone: 4, oggi: 3, pacchi: 11, scelte: 8 },
+              { sfida: 4, nome: 'Palleggi con Tito', apre_at: '2099-12-20T23:00:00Z', chiude_at: '2099-12-24T20:00:00Z', persone: 0, oggi: 0, pacchi: 0, scelte: 0, partite: 0, record: null }],
+            giorni: [{ giorno: oggi, persone: 3 }] }, error: null };
+        }
+        if (name === 'admin_attivita') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
+          const n = Math.max(7, Math.min(Number(args.p_giorni) || 14, 60));
+          const giorno = (k) => new Date(Date.now() - k * 864e5).toISOString().slice(0, 10);
+          const sez = new Map();
+          for (const r of T('uso_sezioni').filter((x) => x.giorno > giorno(7))) {
+            const x = sez.get(r.sezione) || sez.set(r.sezione, { sezione: r.sezione, oggi: 0, sette: 0 }).get(r.sezione);
+            x.sette += r.volte; if (r.giorno === giorno(0)) x.oggi += r.volte;
+          }
+          return { data: {
+            dal: giorno(n - 1), aperto_7: new Set(T('accessi').map((x) => x.user_id)).size, fatto_7: 0,
+            giorni: Array.from({ length: n }, (_, k) => ({ giorno: giorno(k), aperture: T('accessi').filter((x) => x.giorno === giorno(k)).length,
+              duello: new Set(T('duello_partite').filter((x) => x.giorno === giorno(k)).map((x) => x.user_id)).size })),
+            sezioni_dal: T('uso_sezioni').map((x) => x.giorno).sort()[0] || null,
+            sezioni: [...sez.values()].sort((a, b) => b.sette - a.sette),
+            percorso: { iscritti: T('profiles').length, in_lega: new Set(T('league_members').map((x) => x.user_id)).size, rosa: 0, formazione: 0, notifiche: 0, futsal: 0, futsal_formazione: 0,
+              duello: new Set(T('duello_partite').map((x) => x.user_id)).size },
+            duello: { persone: new Set(T('duello_partite').map((x) => x.user_id)).size, sette: 0, oggi: 0 },
+            coppa: { turni: [] },
+            futsal: { iscritti: 0, oggi: 0, leghe: 0, leghe_private: 0, in_lega: 0, giornate: [] },
+            ore: Array(24).fill(0),
+          }, error: null };
+        }
+        if (name === 'admin_duello_giorni') {
           if (!amministro()) throw new Error('solo admin');
-          const per = new Map();
-          for (const r of T('gioco_partite')) { const x = per.get(r.giorno) || per.set(r.giorno, { giorno: r.giorno, giocatori: 0, vinti: 0, somma: 0 }).get(r.giorno); x.giocatori++; if (r.vinto) { x.vinti++; x.somma += r.tentativi; } }
-          return { data: [...per.values()].sort((a, b) => (a.giorno < b.giorno ? 1 : -1)).map(({ somma, ...x }) => ({ ...x, media_tentativi: x.vinti ? Math.round((somma / x.vinti) * 10) / 10 : null })), error: null };
+          const primo = new Map(), per = new Map();
+          for (const r of T('duello_partite')) if (!primo.has(r.user_id) || r.giorno < primo.get(r.user_id)) primo.set(r.user_id, r.giorno);
+          for (const r of T('duello_partite')) {
+            const g = per.get(r.giorno) || per.set(r.giorno, new Map()).get(r.giorno);
+            const x = g.get(r.user_id) || g.set(r.user_id, { fila: 0, tentativi: 0 }).get(r.user_id);
+            x.fila = Math.max(x.fila, r.fila || 0); x.tentativi = Math.max(x.tentativi, r.tentativo || 1);
+          }
+          return { data: [...per.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([giorno, g]) => {
+            const v = [...g.entries()];
+            return { giorno, giocatori: v.length, media_fila: Math.round((v.reduce((a, [, x]) => a + x.fila, 0) / v.length) * 10) / 10,
+              migliore: Math.max(...v.map(([, x]) => x.fila)), riprovano: v.filter(([, x]) => x.tentativi > 1).length,
+              nuovi: v.filter(([u]) => primo.get(u) === giorno).length };
+          }), error: null };
         }
         // 056: lo shop. Stessi conti della funzione vera: il prezzo lo decide
         // il server, la spedizione si paga una volta, l'admin cambia lo stato.
@@ -634,6 +872,16 @@ export function createClient(_url, _key, opts) {
             max_membri: l.max_membri || 12, budget: l.rules?.budget ?? 500, premi: l.premi || [],
             started: !!l.started, creata: l.created_at,
             creatore: T('profiles').find((x) => x.id === l.created_by)?.display_name || null })), error: null };
+        }
+        if (name === 'admin_futsal_leghe') {
+          if (!amministro()) throw new Error("Serve essere amministratore dell'app");
+          return { data: T('futsal_leghe').slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).map((l) => ({
+            id: l.id, nome: l.nome, tipo: l.tipo || 'somma', pubblica: !!l.pubblica,
+            membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length,
+            max_membri: l.max_membri || 50, premi: l.premi || [], avvio_giornata: l.avvio_giornata ?? null,
+            dalla_giornata: l.dalla_giornata ?? null, creata: l.created_at || now(),
+            creatore: T('profiles').find((x) => x.id === l.creata_da)?.display_name || null,
+            creatore_squadra: T('futsal_iscritti').find((x) => x.user_id === l.creata_da)?.squadra || null })), error: null };
         }
         // 033: il proprietario, come nel vero database
         if (name === 'proprietario_app') {
@@ -903,10 +1151,60 @@ export function createClient(_url, _key, opts) {
         if (name === 'futsal_leghe_pubbliche') {
           return { data: T('futsal_leghe').filter((l) => l.pubblica).map((l) => ({ id: l.id, nome: l.nome, premi: l.premi || [], membri: T('futsal_membri').filter((m) => m.lega_id === l.id).length, max_membri: l.max_membri, dalla_giornata: l.dalla_giornata, creata: l.created_at, dentro: T('futsal_membri').some((m) => m.lega_id === l.id && m.user_id === userId) })).reverse(), error: null };
         }
+        // Duello (093): come il server, le scelte si allungano e una partita chiusa non si riapre
+        if (name === 'salva_duello') {
+          const g = String(args.p_giorno || ''); const sc = String(args.p_scelte || ''); const f = Number(args.p_fila);
+          const k = Number(args.p_tentativo ?? 1);
+          if (!userId || !g || !/^[ab]{1,60}$/.test(sc) || !(f >= 0 && f <= sc.length) || !(k >= 1 && k <= 3)) return { data: null, error: null };
+          // 094: il tentativo 2 solo dopo il 1 chiuso, il 3 dopo il 2, e solo dal 7/12
+          if (k > 1 && (g < '2026-12-07' || !T('duello_partite').some((x) => x.user_id === userId && x.giorno === g && (x.tentativo || 1) === k - 1 && x.chiusa))) return { data: null, error: null };
+          const r = T('duello_partite').find((x) => x.user_id === userId && x.giorno === g && (x.tentativo || 1) === k);
+          if (!r) T('duello_partite').push({ user_id: userId, giorno: g, tentativo: k, scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
+          else if (!r.chiusa && sc.startsWith(r.scelte) && f >= r.fila) Object.assign(r, { scelte: sc, fila: f, chiusa: !!args.p_chiusa, aggiornato_at: now() });
+          persisti(); return { data: null, error: null };
+        }
+        if (name === 'mio_duello') {
+          const righe = T('duello_partite').filter((x) => x.user_id === userId && x.giorno === args.p_giorno).sort((x, y) => (x.tentativo || 1) - (y.tentativo || 1));
+          return { data: righe.map((r) => ({ scelte: r.scelte, fila: r.fila, chiusa: r.chiusa, tentativo: r.tentativo || 1 })), error: null };
+        }
+        if (name === 'duello_classifica') {
+          const mese = String(args.p_mese || now()).slice(0, 7); const somme = new Map();
+          // 094: di ogni giorno il tentativo migliore
+          const migliori = new Map();
+          for (const r of T('duello_partite').filter((x) => x.giorno.startsWith(mese))) {
+            const k = `${r.user_id}|${r.giorno}`; if (!migliori.has(k) || migliori.get(k).fila < r.fila) migliori.set(k, r);
+          }
+          for (const r of migliori.values()) {
+            if (args.p_lega && !T('league_members').some((m) => m.league_id === args.p_lega && m.user_id === r.user_id)) continue;
+            const s0 = somme.get(r.user_id) || { totale: 0, migliore: 0, giorni: 0 };
+            somme.set(r.user_id, { totale: s0.totale + r.fila, migliore: Math.max(s0.migliore, r.fila), giorni: s0.giorni + 1 });
+          }
+          const righe = [...somme].filter(([, v]) => v.totale > 0).sort((x, y) => y[1].totale - x[1].totale || y[1].migliore - x[1].migliore)
+            .map(([u, v], i) => ({ pos: i + 1, nome: T('profiles').find((p) => p.id === u)?.display_name || 'Giocatore', ...v, mio: u === userId }));
+          return { data: righe, error: null };
+        }
         throw new Error('rpc sconosciuta ' + name);
       } catch (e) { return { data: null, error: { message: e.message } }; }
     },
     channel() { const c = { on() { return c; }, subscribe() { return c; } }; return c; },
     removeChannel() {},
+    // la funzione Edge «palleggi» (087): rifà la partita col motore dell'app
+    functions: {
+      async invoke(nome, { body } = {}) {
+        if (nome !== 'palleggi') return { data: null, error: { message: `funzione sconosciuta ${nome}` } };
+        const P = await import('/src/palleggi.js');
+        const r = T('natale_palleggi').find((x) => x.id === body.id && x.user_id === userId);
+        if (!r) return { data: { errore: 'Partita sconosciuta' }, error: null };
+        if (r.stato !== 'in corso') return { data: { errore: 'Partita già chiusa: ne hai cominciata un\'altra?' }, error: null };
+        const v = P.rifai(r.seme, body.tocchi);
+        const passati = Date.now() - Date.parse(r.via_at);
+        Object.assign(r, { fine_at: now(), tocchi: body.tocchi, durata_ms: v.durata });
+        if (!v.ok) Object.assign(r, { stato: 'scartata', motivo: v.motivo });
+        else if (passati + 1000 < v.durata) Object.assign(r, { stato: 'scartata', motivo: 'più veloce dell\'orologio' });
+        else Object.assign(r, { stato: 'valida', palleggi: v.punti, motivo: null });   // i punti, come il server
+        persisti();
+        return { data: { stato: r.stato, palleggi: r.stato === 'valida' ? r.palleggi : null, motivo: r.motivo }, error: null };
+      },
+    },
   };
 }

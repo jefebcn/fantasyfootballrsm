@@ -1,20 +1,23 @@
 /** Shell applicativa: router hash, app bar, drawer, bottom nav, toast, sheet. */
 import { SPRITE } from './sprite.js';
-import { AVATAR_SPRITE } from './avatar.js';
+import { AVATAR_SPRITE, impostaMvp } from './avatar.js';
 import { esc, icon, marchio, pic, mask, crest, plurale, t } from './ui.js';
 import * as S from './state.js';
 import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { VERSIONE } from './versione.js';
+import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
 import { futsalAttivo, leggiInterruttore, selettore, menuFutsal, formazioneMancante, maskFs, COLORE_BARRA } from './views/futsal.js';
 import { logoFs, caricaFs } from './futsal-grafica.js';
 import * as FS from './futsal-server.js';
 import { formazioneInSospeso } from './views/formazione.js';
 import { iconeLancio } from './lancio-futsal.js';
+import { menuSponsor } from './sponsor-partner.js';
 
 const root = document.getElementById('app');
+const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
 let current = null; // { view, params }
 let drawerOpen = false;
 
@@ -24,7 +27,7 @@ const ROUTES = [
   ['classifica', views.classifica], ['voti', views.voti], ['voti/:n', views.voti],
   ['live/:id', views.live], ['formazione/:id', views.formazioneDi], ['formazione/:id/:n', views.formazioneDi], ['formazioni', views.formazioniTutte], ['formazioni/:n', views.formazioniTutte], ['listone', views.listone], ['negozio', views.negozio], ['giocatore/:id', views.giocatore],
   ['confronto/:a', views.confronto], ['confronto/:a/:b', views.confronto],
-  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['consenso/:id', views.attestato],
+  ['video', views.video], ['regolamento', views.regolamento], ['regole', views.regole], ['scheda', views.scheda], ['impostazioni', views.impostazioni], ['impostazioni/avanzate', views.avanzate], ['scambi', views.scambi], ['privacy', views.privacy], ['termini', views.termini], ['archiviazione', views.archiviazione], ['licenze', views.licenze], ['cancella-account', views.cancella], ['giocatori', views.adesione], ['personaggio', views.personaggio], ['fuori', views.fuori], ['consenso/:id', views.attestato],
   ['admin', views.adminGiornata], ['admin/partita/:id', views.adminPartita], ['admin/contestazioni', views.adminContestazioni],
   ['admin/congela', views.adminCongela], ['admin/console', views.adminConsole], ['admin/registro', views.adminRegistro], ['mercato', views.mercato], ['asta', views.asta],
   // Il futsal (FUTSAL.md): nascosto finche' non si accende con ?futsal=1, vedi gate()
@@ -32,11 +35,19 @@ const ROUTES = [
   ['futsal/formazione', views.futsalFormazione], ['futsal/formazione/:n', views.futsalFormazione], ['futsal/giornata', views.futsalGiornata], ['futsal/giornata/:n', views.futsalGiornata],
   ['futsal/statistiche', views.futsalStatistiche], ['futsal/giocatore/:id', views.futsalGiocatore], ['futsal/listone', views.futsalListone], ['futsal/regolamento', views.futsalRegolamento], ['futsal/benvenuto', views.futsalBenvenuto],
   ['futsal/classifica', views.futsalClassifica], ['futsal/classifica/:vista', views.futsalClassifica], ['futsal/coppa', views.futsalCoppa], ['futsal/leghe', views.futsalLeghe], ['futsal/lega/:id', views.futsalLega],
-  ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['shop', views.shop],
+  // Le 4 sfide di Natale (085): la pagina dell'evento, coi colori del futsal
+  ['futsal/natale', views.futsalNatale], ['futsal/natale/palleggi', views.futsalPalleggi],
+  ['login', views.login], ['leghe', views.leghe], ['lega', views.lega], ['gestione', views.gestione], ['squadra', views.squadra], ['vice/:code', views.vice], ['setup', views.setup], ['offline', views.offline], ['sospeso', views.sospeso], ['benvenuto', views.onboarding], ['guida', views.guida], ['gioco', views.gioco], ['duello', views.duello], ['shop', views.shop],
+  // I nostri sponsor (101): principale e partner
+  ['sponsor', views.sponsorPagina],
   // La Coppa Fantatitano (src/views/coppa.js): sulle sole partite della Coppa Titano vera
   ['coppa', views.coppa],
   // I pronostici della giornata (071): anche senza lega
   ['pronostici', views.pronostici],
+  // La sfida di Natale 2, Il Colpo (099): calcio a 11, anche senza lega
+  ['natale/colpo', views.colpo],
+  // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
+  ['settimana', views.settimana], ['settimana/:n', views.settimana],
 ];
 
 function resolve(hash) {
@@ -46,9 +57,9 @@ function resolve(hash) {
     if (pp.length !== hp.length && !(pattern === '' && path === '')) continue;
     const params = {}; let ok = true;
     pp.forEach((seg, i) => { if (seg.startsWith(':')) params[seg.slice(1)] = decodeURIComponent(hp[i]); else if (seg !== hp[i]) ok = false; });
-    if (ok) return { view, params, path };
+    if (ok) return { view, params, path, pattern };
   }
-  return { view: views.dashboard, params: {}, path: '' };
+  return { view: views.dashboard, params: {}, path: '', pattern: '' };
 }
 
 export function go(hash) { location.hash = hash.startsWith('#') ? hash : `#/${hash.replace(/^\//, '')}`; }
@@ -105,10 +116,16 @@ if (typeof window !== 'undefined') {
   addEventListener('hashchange', () => { if (daAggiornare) aggiornaInSilenzio(); });
   setInterval(() => { if (daAggiornare && Date.now() - ultimoTocco > 60 * 1000) aggiornaInSilenzio(); }, 15 * 1000);
 }
-export function sheet(html) {
+/**
+ * Il foglio dal basso. `{ chiudi: true }` aggiunge la X in alto a sinistra, che
+ * resta in vista anche scorrendo: nei fogli lunghi (i cambi della formazione)
+ * per chiudere bisognava risalire o toccare il fondo scuro (Alex, 03/12).
+ */
+export function sheet(html, { chiudi = false } = {}) {
   const sc = document.getElementById('sheet-scrim'), sh = document.getElementById('sheet');
-  if (!html) { sc.classList.remove('on'); sh.classList.remove('on'); sh.innerHTML = ''; return; }
-  sh.innerHTML = `<div class="handle"></div>${html}`; sc.classList.add('on'); sh.classList.add('on');
+  if (!html) { sc.classList.remove('on'); sh.classList.remove('on', 'con-x'); sh.innerHTML = ''; return; }
+  const x = chiudi ? `<div class="sheet-barra"><button class="sheet-x" data-sheet-chiudi aria-label="${t('Chiudi')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>` : '';
+  sh.innerHTML = `${x}<div class="handle"></div>${html}`; sh.classList.toggle('con-x', chiudi); sc.classList.add('on'); sh.classList.add('on');
   // Da nascosto (display:none) il foglio si tiene lo scorrimento del foglio
   // di prima: un foglio nuovo si apriva a meta', senza la sua intestazione.
   sh.scrollTop = 0;
@@ -259,11 +276,12 @@ function drawer() {
     <div class="d-sec"><span class="chip">Il gioco</span></div>
     ${voce('#/futsal', 'home', 'Home futsal')}${voce('#/futsal/squadra', 'squadra', 'La mia squadra', 'rosa, schema e mercato')}${voce('#/futsal/regolamento', 'regolamento', 'Regolamento', 'rosa, schemi, mercato e punti')}
     <div class="d-sec"><span class="chip">Competizioni</span></div>
-    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa Titano')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
+    ${voce('#/futsal/classifica', 'classifiche', 'Classifiche', 'generale, Serie e tifosi')}${voce('#/futsal/coppa', 'coppa', 'Coppa FantaFutsal')}${voce('#/futsal/leghe', 'amici', 'Campionati con gli amici')}
     <div class="d-sec"><span class="chip">Partite e giocatori</span></div>
     ${voce('#/futsal/giornata', 'calendario', 'Calendario e voti')}${voce('#/futsal/statistiche', 'statistiche', 'Statistiche', 'giocatori, porte e squadre')}
     <div class="d-sec"><span class="chip">Altro</span></div>
     ${voce('#/', 'calcio', 'Torna al calcio', 'Fantatitano')}${voce('#/impostazioni', 'impostazioni', 'Impostazioni', 'account e privacy')}
+    ${menuSponsor({ soloApp: true })}
     <button class="d-esci-fondo" data-logout>${maskFs('esci')}Esci dall'account</button>
     <div class="d-foot">Versione ${VERSIONE}<br>FANTATITANO™ Futsal · marchio depositato</div>
   </div></div>`;
@@ -281,7 +299,7 @@ function drawer() {
       : `<a class="a-btn" href="#/rosa/formazione" style="text-decoration:none">${icon('shirt', 'ic sm')}${t('Schiera la formazione')}</a>`;
   })()}</div>` : ''}
     ${vociInstalla()}
-    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata'))}
+    ${/* La Coppa Fantatitano (Alex, 22/11: «non trovo come accedere»): in cima, non in fondo alla lega */ item('#/coppa', 'coppa', t('Coppa Fantatitano'), t('nuova'))}${pronosticiAttivi() ? item('#/pronostici', 'star', t('Pronostici'), t('1 X 2 della giornata')) : ''}
     ${item('#/gestione', { l: 'impostazioni' }, t('Gestione lega'), t('tutte le sezioni'))}${item('#/squadra', { l: 'la-mia-squadra' }, t('La mia squadra'), t('stemma, maglia e nomi'))}${/* Lo shop (Alex, 12/11) */ item('#/shop', 'cart', t('Shop'), t('il top Fantatitano'))}
     ${/* Le impostazioni erano l'ultima riga del menu, senza icona, sotto due
           schermate di voci: Alex, l'8 ottobre, non le ha trovate. Stanno qui,
@@ -291,6 +309,7 @@ function drawer() {
     <div class="d-sec"><span class="chip">${t('La lega')}</span></div>
     ${item('#/lega', { m: 'leghe' }, t('La tua lega'), S.base.league.inviteCode ? t('codice {codice}', { codice: esc(S.base.league.inviteCode) }) : '')}${item('#/lega', { m: 'squadre' }, t('Partecipanti'), String(S.base.managers.length))}${item('#/regolamento', { m: 'guide' }, t('Regole del gioco'))}${item('#/classifica', { m: 'statistiche' }, t('Classifiche'))}
     <div class="d-sec"><span class="chip">${t('In campo')}</span></div>
+    ${item('#/settimana', 'star', t('Squadra della settimana'), t('e gli MVP di ogni partita'))}
     ${S.base.league.id ? item('#/formazioni', 'users', t('Formazioni di tutti'), t('dalla chiusura di ogni giornata')) : ''}
     ${S.legaPubblica() ? item('#/negozio', { l: 'rose' }, t('La tua rosa'), `${S.rosterIds(S.me()?.id).length}/25`) : ''}${item('#/listone', { m: 'quotazioni' }, t('Listone'), String(S.base.players.length))}${S.legaPubblica()
     // Il mercato degli svincolati e' una gara per chi e' rimasto libero: in
@@ -303,6 +322,7 @@ function drawer() {
     ${item('#/admin/console', { l: 'strumenti' }, t('Console'), t('persone, leghe e numeri'))}` : ''}
     ${S.isJudge() ? `<div class="d-sec admin"><span class="chip">${t('Giudice Dati')}</span></div>
     ${item('#/admin', { m: 'voti' }, t('Inserisci eventi'), t('G{n}', { n: ph.matchday }))}${item('#/admin/contestazioni', 'flag', t('Contestazioni'), t('{n} aperte', { n: S.contestazioni().filter((c) => c.status === 'open').length }))}${item('#/admin/congela', 'calc', t('Calcola giornata'), t('la chiude per sempre'))}${item('#/admin/registro', 'archive', t('Registro modifiche'))}` : ''}
+    ${menuSponsor()}
     <button class="d-esci-fondo" data-logout>${icon('exit', 'ic sm')}${t('Esci dall\'account')}</button>
     <div class="d-foot">${t('Versione {v}', { v: VERSIONE })}<br>FANTATITANO™ · ${t('marchio depositato')}</div>
   </div></div>`;
@@ -316,7 +336,7 @@ const STATE_ROUTE = { unconfigured: 'setup', offline: 'offline', anonymous: 'log
 // A chi e' sospeso restano le impostazioni e le pagine che ci stanno dentro:
 // da li' si scaricano i propri dati e si cancella l'account, che sono diritti
 // e non si sospendono insieme al resto.
-const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'pronostici'], anonymous: ['login', 'benvenuto'],
+const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'sponsor', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
   sospeso: ['impostazioni', 'impostazioni/avanzate', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account'] };
 // Le pagine legali si leggono SEMPRE: senza account, senza collegamento,
 // anche prima di configurare il server. Un'informativa raggiungibile solo a
@@ -325,7 +345,7 @@ const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/
 // privacy.html e termini.html, vedi scripts/genera-legali.cjs).
 // e la pagina per i calciatori (041): chi chiede di non comparire non deve
 // prima farsi un account
-const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori'];
+const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori', 'personaggio', 'fuori'];
 let invitoAccompagnato = false;
 function gate(path) {
   if (SEMPRE.includes(path)) return null;
@@ -391,15 +411,41 @@ function sport(path, prevPath) {
     }
   }
 }
+let prevPathSegnato;
+/**
+ * Una pagina alla volta. Cambiare root.innerHTML toglie anche la casella in
+ * cui si stava scrivendo, e il telefono le fa scattare «change» proprio in
+ * quel momento: se quel gestore ridisegna (la ricerca della classifica
+ * futsal), il secondo innerHTML parte dentro il primo e Chrome si ferma con
+ * «The node to be removed is no longer a child of this node» (Console,
+ * 06/12). Qui la richiesta arrivata a meta' si fa subito dopo.
+ */
+let disegnando = false, ancora = false;
 export function render() {
+  if (disegnando) { ancora = true; return; }
+  disegnando = true;
+  try {
+    for (let giri = 0; giri < 3; giri++) { ancora = false; disegna(); if (!ancora) break; }
+  } finally { disegnando = false; ancora = false; }
+}
+function disegna() {
   const g = gate(resolve(location.hash).path); if (g !== null && g !== resolve(location.hash).path) { location.hash = `#/${g}`; return; }
-  const { view, params, path } = resolve(location.hash);
+  const { view, params, path, pattern } = resolve(location.hash);
   const ctx = { params, path, go, toast, sheet, render };
+  // quale sezione si apre (076): il nome della schermata senza numeri e id,
+  // contato in totale e senza chi; le schermate dell'admin non contano
+  // (chi non e' ancora entrato non conta: la stessa schermata si riprova al giro dopo)
+  if (path !== prevPathSegnato) {
+    const sez = pattern.split('/').filter((x) => !x.startsWith(':')).join('/') || 'home';
+    if (sez.startsWith('admin') || S.segnaSezione(sez)) prevPathSegnato = path;
+  }
   const prevPath = current?.path;
   if (path === 'login' && prevPath !== 'login') views.resetLogin();
   if (prevPath !== undefined) { const m = root.querySelector('.a-body'); if (m) scrollMemo[prevPath] = m.scrollTop; }
   current = { view, params, path };
   document.title = `${t(view.title)} · Fantatitano`;
+  // all'ingresso (chi non e' entrato, e Google) il titolo intero di index.html
+  if (['login', 'benvenuto'].includes(path)) document.title = TITOLO_SITO;
   sport(path, prevPath);
   // senza barra in basso e' il corpo a dover stare sopra la tacca del telefono:
   // con la barra ci pensa lei, e sommarli lascerebbe un vuoto in fondo.
@@ -413,6 +459,9 @@ export function render() {
   // «null is not an object (evaluating 'me.id')» su Rosa). Qui una volta per
   // tutte, invece che in ogni schermata.
   const fuori = view.serveSquadra && !S.me();
+  // Gli MVP dell'ultima giornata hanno il personaggio speciale su ogni
+  // schermata (src/avatar.js). Senza dati del campionato non c'e' nessuno.
+  try { impostaMvp(S.appState() === 'ready' ? S.mvpAttuali() : null); } catch { impostaMvp(null); }
   const corpo = fuori
     ? `<main class="a-body"><div class="empty"><p>${t('Non fai parte di questa lega.')}</p><a class="a-btn" href="#/leghe" style="text-decoration:none">${t('Le mie leghe')}</a></div></main>`
     : view.render(ctx);
@@ -435,7 +484,7 @@ document.addEventListener('click', (e) => {
   const sw = e.target.closest('[data-switch]'); if (sw) { drawerOpen = false; S.switchLeague(sw.dataset.switch).then(() => go('')).catch((err) => toast(err?.message || t('Nessuna connessione al server.'))); return; }
   if (e.target.closest('[data-back]')) { e.preventDefault(); if (history.length > 1) history.back(); else go(''); return; }
   const tg = e.target.closest('.vr[data-toggle]'); if (tg) { const vb = tg.nextElementSibling; if (vb?.classList.contains('vb')) vb.classList.toggle('on'); return; }
-  if (e.target.id === 'sheet-scrim') sheet(null);
+  if (e.target.id === 'sheet-scrim' || e.target.closest('[data-sheet-chiudi]')) sheet(null);
 });
 /**
  * Dove la richiesta di sistema c'e', si apre quella. Dove non c'e' — iPhone,
@@ -619,11 +668,11 @@ function seguiAltezza() {
 function avvisaReferti() {
   const n = S.prendiAvvisoCambiati();
   const partite = (k) => (k === 1 ? t('una partita') : t('{n} partite', { n: k }));
-  const cambiati = n ? t('Referti FSGC completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
+  const cambiati = n ? t('Referti ufficiali completati: {partite} da aggiornare in Impostazioni avanzate → Giudice Dati', { partite: partite(n) }) : '';
   const a = S.prendiAvvisoReferti();
   if (!a) { if (cambiati) toast(cambiati); return; }
   const g = a.giornate.length === 1 ? t('giornata {n}', { n: a.giornate[0] }) : t('giornate {n}', { n: a.giornate.join(', ') });
-  toast(t('Referti FSGC: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
+  toast(t('Referti ufficiali: {partite} in lega ({giornate}) · {eventi} eventi', { partite: partite(a.gare.length), giornate: g, eventi: a.eventi }) + (cambiati ? ` · ${cambiati}` : ''));
 }
 
 async function boot() {

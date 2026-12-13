@@ -1,0 +1,11 @@
+[
+  ["['Art. 7.4', 'Rigore parato', 'Vale +3,0 al portiere e −3,0 al tiratore. Sul palo o fuori: −3,0 al tiratore e nessun bonus al portiere.'],", "['Art. 7.4', 'Penalti parado', 'Vale +3.0 para el portero según el reglamento, pero no puntúa en Gibraltar: el acta de la GFA no registra los penaltis parados. Tampoco se registran los fallados, así que no restan nada.'],"],
+  ["['Art. 7.5', 'Porta inviolata', 'Spetta solo se la squadra chiude senza subire gol e il giocatore ha disputato almeno 60 minuti.'],", "['Art. 7.5', 'Portería a cero', 'Solo si el equipo no encaja goles y el jugador ha jugado al menos 60 minutos.'],"],
+  ["['Art. 6.2', 'Capitano', 'Raddoppia bonus e malus, non il voto base. Se è S.V. subentra il vice.'],", "['Art. 6.2', 'Capitán', 'Dobla bonus y penalizaciones, no la nota base. Si el capitán es NR, entra el vicecapitán.'],"],
+  ["['Art. 8.5', 'Sostituzioni automatiche', 'Un titolare S.V. è sostituito dal primo panchinaro del suo ruolo con voto. Massimo tre.'],", "['Art. 8.5', 'Sustituciones automáticas', 'Un titular NR es sustituido por el primer jugador del banquillo del mismo puesto con nota. Máximo tres.'],"],
+  ["['Art. 9.2', 'Congelamento', 'Martedì alle 20:00 la giornata diventa definitiva, anche se emergono errori.'],", "['Art. 9.2', 'Congelación', 'El martes a las 20:00 la jornada pasa a ser definitiva, aunque salgan errores.'],"],
+  ["['Art. 11', 'Conversione in gol',", "['Art. 11', 'Conversión en goles',"],
+  ["['Art. 4', 'Esito collettivo', 'Vittoria +0,5, sconfitta −0,5; metà tra 20 e 59 minuti. Senza pagelle serve differenziare.'],", "['Art. 4', 'Resultado colectivo', 'Victoria +0.5, derrota −0.5; la mitad entre 20 y 59 minutos. Sin notas de jugadores, ayuda a distinguirlos.'],"],
+  ["<span>Voto Titano</span></a>", "<span>Nota Gibraltar</span></a>"],
+  ["${row.position}<sup>ª</sup>", "${row.position}<sup>º</sup>"]
+]

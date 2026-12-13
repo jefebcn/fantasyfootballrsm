@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- FantaTitano Gibraltar: presentazione di una pagina (A4) per la GFA, come quella di Malta.
+     PDF: node scripts/gibilterra-one-pager.cjs  →  docs/gibilterra/FantaTitano-Gibraltar-one-pager.pdf
+     Numeri: San Marino veri al 1/12/2026; Gibilterra da data/gibilterra/ (al 2/12/2026). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FantaTitano Gibraltar one-pager</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+body { margin: 0; background: #fff; }
+a { color: #B0000A; }
+.pagina { width: 794px; height: 1123px; box-sizing: border-box; background: #fff; color: #1A1A1A; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; overflow: hidden; }
+.testa { background: #DA000C; color: #fff; padding: 26px 48px 22px; display: flex; flex-direction: column; gap: 14px; border-bottom: 8px solid #F8D80E; }
+.anton { font-family: 'Anton', Impact, sans-serif; font-weight: 400; }
+h2 { margin: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
+.griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.box { border: 1.5px solid #EED3D4; border-radius: 12px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.box.oro { border: 0; background: #FCF3C9; }
+.box b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 38px; line-height: 1; color: #DA000C; }
+.box.oro b { font-size: 32px; color: #1A1A1A; }
+.box span { font-size: 12px; line-height: 1.35; font-weight: 600; }
+p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.nota { color: #3D3D3D; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <div class="testa">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><path d="M10 94 V52 H90 V94 H59 V79 A9 9 0 0 0 41 79 V94 Z"/><path d="M13 52 V29 H17 V23 H22 V29 H26 V23 H31 V29 H35 V52 Z"/><path d="M65 52 V29 H69 V23 H74 V29 H78 V23 H83 V29 H87 V52 Z"/><path d="M37 52 V17 H40 V10 H45 V17 H48 V10 H52 V17 H55 V10 H60 V17 H63 V52 Z"/></g></svg>
+          <span class="anton" style="font-size:34px;line-height:1;letter-spacing:.01em">FANTA<span style="color:#F8D80E">TITANO</span></span>
+        </div>
+        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Fantasy Football of Gibraltar League</span>
+      </div>
+      <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:right">Proposal for the<br>Gibraltar Football Association<br>December 2026</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <h1 class="anton" style="margin:0;font-size:38px;line-height:1.05;letter-spacing:.005em">Free fantasy football for the Gibraltar Football League</h1>
+      <p style="font-size:15px;font-weight:500;max-width:640px">Fans pick a squad of real GFL players and score points every round from the official GFA match reports. Free to play, in English and Spanish, on web, iPhone and Android.</p>
+    </div>
+  </div>
+
+  <div style="flex-grow:1;padding:18px 48px 0;display:flex;flex-direction:column;gap:14px">
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+        <h2>Already working in San Marino</h2>
+        <span style="font-size:11px;font-weight:600;color:#5C5C5C">Real figures, 1 December 2026</span>
+      </div>
+      <div class="griglia">
+        <div class="box"><b>350+</b><span>registered players in 11 weeks</span></div>
+        <div class="box"><b>195</b><span>teams in the public league</span></div>
+        <div class="box"><b>2,000+</b><span>line-ups submitted, about 77 per round</span></div>
+        <div class="box"><b>18</b><span>private leagues among friends</span></div>
+      </div>
+      <p class="nota">116 new players joined in the last 30 days. San Marino has about 34,000 people, a community the size of Gibraltar's: there, roughly one resident in a hundred already plays.</p>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <h2>Gibraltar is ready to play</h2>
+      <div class="griglia">
+        <div class="box oro"><b>11</b><span>GFL clubs</span></div>
+        <div class="box oro"><b>58</b><span>matches of this season already scored</span></div>
+        <div class="box oro"><b>831</b><span>goals, cards and substitutions read</span></div>
+        <div class="box oro"><b>300</b><span>players with role and price</span></div>
+      </div>
+      <p class="nota">Everything comes from the match reports on gibraltarfa.com, from 21 August to 29 November. A working preview in English and Spanish is online at <a href="https://gibraltar.fantatitano.site" style="font-weight:700">gibraltar.fantatitano.site</a>.</p>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <h2>How it works</h2>
+        <ol style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.42">
+          <li><b>Build a squad</b> of GFL players within a credit budget.</li>
+          <li><b>Pick a line-up</b> before every round.</li>
+          <li><b>Score points</b> from the official match report: every rating starts at 6 and moves with goals, cards and the result, shown line by line.</li>
+          <li><b>Play with friends</b> in private leagues, or in the public league open to everyone.</li>
+        </ol>
+      </section>
+      <section style="background:#DA000C;color:#fff;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F8D80E">Our target</span>
+        <span class="anton" style="font-size:44px;line-height:1">350</span>
+        <span style="font-size:13px;font-weight:600;line-height:1.4">players in Gibraltar in the first season, starting with the second half of the GFL.</span>
+        <span style="font-size:11px;line-height:1.4;opacity:.92">A target, not a result: it is what San Marino reached in 11 weeks.</span>
+      </section>
+    </div>
+
+    <section style="border-top:1.5px solid #EED3D4;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+      <h2>What we are asking</h2>
+      <p>Permission to use the match data published on gibraltarfa.com and the official club crests (the preview uses placeholder badges). If the GFA could also share assists and penalties, which the published reports leave out, the game would follow the matches even more closely. It stays free for fans, and we are open to working together on promotion and any partnership the GFA and the clubs would like.</p>
+    </section>
+  </div>
+
+  <div style="padding:10px 48px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:11.5px;line-height:1.45;color:#3D3D3D">
+    <span><b style="color:#1A1A1A">Alex Conti</b>, founder of FantaTitano<br><a href="mailto:support@fantatitano.site">support@fantatitano.site</a> · <a href="https://gibraltar.fantatitano.site">gibraltar.fantatitano.site</a></span>
+    <span style="text-align:right;max-width:300px">FantaTitano Gibraltar is not affiliated with the Gibraltar Football Association or the GFL clubs.</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -70,6 +70,17 @@ for (const s of storie) {
     process.exitCode = 1;
     continue;
   }
+  // 13/12 (Hassler): la storia e' uscita col font di riserva, perche' la foto
+  // e' stata fatta prima che Anton e Lato arrivassero. Senza i font non esce:
+  // come per le immagini, si riprova al giro dopo.
+  const senzaFont = await p.evaluate(() => ['400 100px Anton', '700 40px Lato', '900 40px Lato']
+    .filter((f) => ![...document.fonts].some((x) => x.status === 'loaded' && f.includes(x.family.replace(/"/g, ''))
+      && f.startsWith(String(x.weight === 'normal' ? 400 : x.weight)))));
+  if (senzaFont.length) {
+    console.error(`ERRORE ${s.id}: font non caricati ${senzaFont.join(', ')}`);
+    process.exitCode = 1;
+    continue;
+  }
   await p.screenshot({ path: join(uscita, `${s.id}.jpg`), type: 'jpeg', quality: 90 });
   console.log(`STORIA ${join(uscita, `${s.id}.jpg`)}  [${m}]  ${foto ? `${s.sigla} · foto ${foto.tipo || ''} ${foto.credito}` : s.nominabile ? s.marcatore : '(squadra)'}`);
 }

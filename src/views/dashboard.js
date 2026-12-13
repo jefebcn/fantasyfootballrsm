@@ -2,17 +2,24 @@ import * as S from '../state.js';
 import { videoGiornata, giornateConVideo } from '../video.js';
 import * as AV from '../notifiche.js';
 import * as N from '../notizie.js';
-import { esc, premioHtml, fmt, icon, logo, badge, crest, stemmaClub, pic, tile, sec, dateIt, timeIt, plurale, freccia, t, lingua } from '../ui.js';
+import { esc, premioHtml, fmt, icon, logo, badge, crest, avatar, stemmaClub, pic, tile, sec, dateIt, timeIt, plurale, freccia, t, lingua } from '../ui.js';
 import { locale } from '../lingua.js';
 import { movimenti, anteprimaClassifica } from '../engine.js';
 import { personaggio, scelto, figura } from '../personaggio.js';
-import { partitaDiOggi } from './gioco.js';
-import { INVITO_CALCIATORI } from '../config.js';
+import { duelloDiOggi } from './duello.js';
+import { INVITO_CALCIATORI, INVITO_PERSONAGGIO, PERSONAGGI_URL, esempiPersonaggi, pronosticiAttivi } from '../config.js';
+import { filaPartner, contaFila } from '../sponsor-partner.js';
+import { ricordaPersonaggio } from './personaggio.js';
 import { riquadroRichiesta, rispondi } from './chiedi-avvisi.js';
 import { eNotte } from '../sole.js';
 import { ARTICOLI, euro } from '../shop.js';
 import { COPPA_CALENDARIO, COPPA_REFERTI } from '../coppa-dati.js';
 import { chiusuraTurno, turnoAperto, turnoConcluso } from '../coppa-fanta.js';
+import { marcatori } from './live.js';
+import { etichettaLive } from '../live.js';
+import { riquadroNatale } from '../natale.js';
+import { androidNelBrowser, linkPlay } from '../play.js';
+let mostraInstalla = null;   // l'ascoltatore di «installable» della home, uno solo
 
 const RULES = [
   ['Art. 7.4', 'Rigore parato', 'Vale +3,0 al portiere e −3,0 al tiratore. Sul palo o fuori: −3,0 al tiratore e nessun bonus al portiere.'],
@@ -147,7 +154,13 @@ function corrente(f, n, me, riposo, bloccato = null) {
   const saved = S.savedLineup(n, me.id);
   const aperta = st === 'open' || st === 'scheduled';
   const resta = aperta ? manca(md.lockAt) : '';
-  const centro = resta ? `<span class="score attesa">${resta}</span>` : `<span class="score vs">VS</span>`;
+  // IN DIRETTA (083, Alex 01/12): al posto del VS il risultato dello scontro
+  // se finisse adesso, col puntino rosso, e il tasto per seguirlo.
+  const vivi = !aperta && S.inDiretta(n);
+  const r = vivi ? S.fixtureResult(f) : null;
+  const centro = resta ? `<span class="score attesa">${resta}</span>`
+    : r?.played && !r.forfait ? `<span class="score live">${r.homeGoals} – ${r.awayGoals}<small><i class="live-dot"></i>${fmt(r.homeScore)} – ${fmt(r.awayScore)}</small></span>`
+      : `<span class="score vs">VS</span>`;
   // Finite le partite e inseriti gli eventi i punteggi ci sono gia': manca solo
   // dire che sono definitivi, e finora quel passo lo faceva il solo Giudice
   // Dati, quindi la lega restava in sospeso ad aspettare una persona. Adesso il
@@ -160,11 +173,13 @@ function corrente(f, n, me, riposo, bloccato = null) {
   // uno.
   const cta = aperta
     ? tasto('#/rosa/formazione', saved ? t('Modifica la formazione') : t('Inserisci formazione'))
-    : tasto(`#/voti/${n}`, t('Voti della giornata'));
+    : vivi ? tasto(`#/live/${f.id}`, t('Segui la diretta'))
+      : tasto(`#/voti/${n}`, t('Voti della giornata'));
   const nota = aperta
     ? (saved ? t('Formazione salvata {data} · si chiude {giorno} alle {ora}', { data: dateIt(saved.submittedAt), giorno: dateIt(md.lockAt), ora: timeIt(md.lockAt) })
       : t('Si chiude {giorno} alle {ora}', { giorno: dateIt(md.lockAt), ora: timeIt(md.lockAt) }))
-    : bloccato ? attesaProssima(bloccato) : '';
+    : vivi ? t('Fantapunti provvisori: cambiano a ogni gol, contano quelli del referto.')
+      : bloccato ? attesaProssima(bloccato) : '';
   // Il tocco sulle due squadre apre il pre-match a tutto campo — la stessa
   // pagina del link "Probabili e altro", che da solo non si vedeva.
   // L'avviso del tavolino era una scheda a parte («Giornata 10: manca la
@@ -176,6 +191,24 @@ function corrente(f, n, me, riposo, bloccato = null) {
     <div class="mact">${cta}</div>
     <a class="mcta" href="#/live/${f.id}">${pic('probabili-formazioni', 'lega', 'mini')}${t('Probabili e altro')}${icon('chev', 'ic sm')}</a>
   </div>`;
+}
+
+/**
+ * SI GIOCA ADESSO (083, Alex 01/12): le partite vere del campionato in
+ * diretta, col risultato e i marcatori, finche' il referto non arriva.
+ * Fuori dalle partite non c'e'.
+ */
+function direttaCampionato() {
+  const n = S.giornataInGioco();
+  if (!n || !S.inDiretta(n)) return '';
+  const righe = S.matchesOf(n).filter((m) => S.liveDi(m) && m.status !== 'played').map((m) => {
+    const d = S.liveDi(m); const h = S.clubsById.get(m.homeClubId), a = S.clubsById.get(m.awayClubId);
+    const chi = marcatori(m);
+    return `<div class="rr"><div><b>${stemmaClub(h, 'xs')}${esc(h.name)} — ${esc(a.name)}${stemmaClub(a, 'xs')}</b><span>${chi || t('ancora nessun gol')}</span></div>
+      <span class="sc live${d.finita ? ' finale' : ''}">${d.gc} – ${d.go}<small>${d.finita ? '' : '<i class="live-dot"></i>'}${t(etichettaLive(d))}</small></span><span></span></div>`;
+  });
+  if (!righe.length) return '';
+  return sec(t('Si gioca adesso'), t('{n}ª giornata', { n })) + `<div class="real diretta">${righe.join('')}</div>`;
 }
 
 /**
@@ -253,16 +286,31 @@ function giocaAnche() {
     tessere.push({ cls: 'cf-home', href: '#/coppa', ico: icon('coppa'), nome: t('Coppa'), stato });
   }
   const n = S.giornataDaSchierare(); const md = S.matchday(n);
-  if (md && S.now() < new Date(md.lockAt)) tessere.push({ cls: 'pr-home', href: '#/pronostici', ico: icon('star'), nome: t('Pronostici'), stato: t('giornata {n}', { n }), nuova: true });
-  const g = partitaDiOggi();
+  if (pronosticiAttivi() && md && S.now() < new Date(md.lockAt)) tessere.push({ cls: 'pr-home', href: '#/pronostici', ico: icon('star'), nome: t('Pronostici'), stato: t('giornata {n}', { n }), nuova: true });
+  // Il Duello al posto di «Chi è?» (Alex, 06/12): quello lo giocavano in pochi
+  const g = duelloDiOggi();
   if (g) {
-    const stato = !g.finito ? (g.tentativi ? t('Continua') : t('Gioca')) : g.vinto ? t('Indovinato in {n}', { n: g.tentativi }) : t('Non indovinato');
-    tessere.push({ cls: `ce-home piccola${g.finito ? ' fatto' : ''}`, href: '#/gioco', ico: '?', nome: `${t('Chi è?')} <small>#${g.numero}</small>`, stato });
+    const stato = !g.finito ? (g.iniziato ? t('{n} di fila', { n: g.fila }) : t('Gioca')) : t('{n} di fila', { n: g.fila });
+    tessere.push({ cls: `du-home${g.finito ? ' fatto' : ''}`, href: '#/duello', ico: '<b class="du-ico">VS</b>', nome: `${t('Duello')} <small>#${g.numero}</small>`, stato, nuova: !g.iniziato });
   }
   if (!tessere.length) return '';
   return sec(t('Gioca anche')) + `<div class="gioca n${tessere.length}">${tessere.map((x) => `<a class="gtile ${x.cls}" href="${x.href}">
     <span class="gt-ico" aria-hidden="true">${x.ico}</span>${x.nuova ? `<em class="gt-nuova">${t('nuova')}</em>` : ''}
     <b>${x.nome}</b><span>${esc(x.stato)}</span></a>`).join('')}</div>`;
+}
+
+/**
+ * Il Titano della giornata in home (Alex, 29/11): il migliore dell'ultima
+ * giornata con il suo personaggio da MVP, e il tasto per la squadra della
+ * settimana. Compare col primo referto di una partita finita.
+ */
+function titanoGiornata() {
+  const n = S.currentMatchday(); const sds = S.squadraSettimana(n);
+  if (!sds) return '';
+  const p = S.playersById.get(sds.titano); if (!p) return '';
+  const c = S.clubsById.get(p.clubId) || {};
+  const voto = Object.values(sds.ruoli).flat().find((x) => x.playerId === sds.titano)?.voto;
+  return `<a class="a-card sds-home" href="#/settimana/${n}"><span class="av-w">${avatar(p, c)}</span><span class="nm"><span class="sds-chips"><span class="chip">${t('Titano della {n}ª', { n })}</span><i class="mvp-tag">MVP</i></span><b>${esc(p.name)}</b><span>${esc(c.name || '')} · ${t('fantavoto {v}', { v: fmt(voto) })}</span></span><span class="sds-vai">${t('Squadra della settimana')} ${icon('chev', 'ic sm')}</span></a>`;
 }
 
 /**
@@ -290,12 +338,31 @@ function bannerShop() {
   </div>`;
 }
 
+/**
+ * «Vuoi il tuo personaggio?» (Alex, 01/12): subito sotto la copertina, perche'
+ * si veda appena si apre l'app, con un esempio diverso a ogni apertura
+ * (scelto una volta per caricamento: i ridisegni della Home non lo cambiano).
+ * Sparisce con «Non gioco» o quando da questo telefono la richiesta e' partita.
+ */
+const esempioBanner = Math.random();
+function invitoPersonaggio() {
+  if (!INVITO_PERSONAGGIO || S.store.get().bannerPersonaggio || ricordaPersonaggio()) return '';
+  const tutti = esempiPersonaggi(); const e = tutti[Math.floor(esempioBanner * tutti.length)];
+  return `<div class="a-card invito-pg">
+    <i class="cp-ico pg-mini"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="" width="56" height="64" decoding="async"></i>
+    <div class="cp-txt"><b>${t('Vuoi il tuo personaggio?')}</b>
+      <span>${t('Giochi nel campionato del Titano? Ti disegniamo un personaggio che ti somiglia, con la maglia della tua squadra.')}</span>
+      <div class="cp-btn"><a class="a-btn" href="#/personaggio" data-pg="si">${t('Lo voglio')}</a><button class="a-btn sec" data-pg="no">${t('Non gioco')}</button></div>
+    </div>
+  </div>`;
+}
+
 function invitoCalciatori() {
   if (!INVITO_CALCIATORI || S.store.get().bannerCalciatori) return '';
   try { if (localStorage.getItem('ft.adesione')) return ''; } catch { /* niente */ }
   return `<div class="a-card invito-calc">
     <i class="cp-ico cp-logo">${logo()}</i>
-    <div class="cp-txt"><b>${t('Giochi nel campionato sammarinese?')}</b>
+    <div class="cp-txt"><b>${t('Giochi nel campionato del Titano?')}</b>
       <span>${t('Allora sei già nel listone di Fantatitano, con nome e statistiche. Dicci se ti va bene comparire, oppure se preferisci di no: bastano due minuti.')}</span>
       <div class="cp-btn"><button class="a-btn" data-calc="si">${t('Ci gioco')}</button><button class="a-btn sec" data-calc="no">${t('Non gioco')}</button></div>
     </div>
@@ -425,7 +492,7 @@ function daCalcolare(ph, bloccato = null) {
   if (!q) return '';
   return sec(t('Da calcolare'), t('{n}ª giornata', { n: q.giornata })) + `<div class="mcard">
     <p class="mnota">${q.presto
-    ? t('Si calcola da {giorno} alle {ora}: prima la FSGC completa i referti, con cambi e cartellini', { giorno: dateIt(q.da), ora: timeIt(q.da) })
+    ? t('Si calcola da {giorno} alle {ora}: prima vengono completati i referti, con cambi e cartellini', { giorno: dateIt(q.da), ora: timeIt(q.da) })
     : q.pronta
       ? t('Tutte le {n} partite hanno gli eventi: da qui i punteggi diventano definitivi', { n: q.partite })
       : t('Mancano gli eventi di {n} partite su {tot}', { n: q.mancanti, tot: q.partite })}</p>
@@ -582,16 +649,16 @@ function notiziaBreve() {
 /** Notizie vere del campionato: la prima e' gia' andata nella riga in cima. */
 function notizie() {
   const list = N.disponibili().slice(1); if (!list.length) return '';
-  const meta = (n) => `${esc(quando(n.data))}${n.data ? ' · ' : ''}${esc(N.fonte())}`;
+  const meta = (n, foto) => `${esc(quando(n.data))}${n.data ? ' · ' : ''}${esc(N.fonte())}${foto && n.credito ? ` · ${esc(n.credito)}` : ''}`;
   const [prima, ...altre] = list.slice(0, 5);
   const grande = `<a class="nbig" href="${esc(prima.link)}" target="_blank" rel="noopener noreferrer" data-it-ok>
-    ${prima.foto ? `<span class="ph"><img src="${esc(prima.foto)}" alt="" decoding="async"></span>` : ''}
+    ${prima.foto ? `<span class="ph"><img src="${esc(prima.foto)}" alt="" decoding="async">${prima.credito ? `<small class="cr">${esc(prima.credito)}</small>` : ''}</span>` : ''}
     <span class="tx"><b>${esc(prima.titolo)}</b>${prima.sommario ? `<span>${esc(prima.sommario)}</span>` : ''}<em>${meta(prima)}</em></span></a>`;
   const righe = altre.map((n) => `<a class="ni" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" data-it-ok>
     ${n.fotoMini || n.foto ? `<span class="th"><img src="${esc(n.fotoMini || n.foto)}" alt="" loading="lazy" decoding="async"></span>` : ''}
-    <span class="tx"><b>${esc(n.titolo)}</b><em>${meta(n)}</em></span></a>`).join('');
+    <span class="tx"><b>${esc(n.titolo)}</b><em>${meta(n, n.fotoMini || n.foto)}</em></span></a>`).join('');
   return sec(t('Notizie'), esc(N.fonte())) + grande + `<div class="news">${righe}
-    <a class="lcta" href="https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15" target="_blank" rel="noopener noreferrer">${t('Tutte le notizie su {fonte}', { fonte: esc(N.fonte()) })}${icon('out', 'ic sm')}</a></div>`;
+    <a class="lcta" href="${esc(N.fonteUrl())}" target="_blank" rel="noopener noreferrer">${t('Tutte le notizie su {fonte}', { fonte: esc(N.fonte()) })}${icon('out', 'ic sm')}</a></div>`;
 }
 
 /**
@@ -653,7 +720,11 @@ export const dashboard = {
     const noRoster = S.rosterIds(me.id).length === 0;
     // Le mie giocate finora: l'ultima e' la "giornata precedente", le cinque in
     // fondo sono lo storico. La corrente e' quella ancora da giocare.
-    const mie = S.resultsUntil(ph.matchday).filter((r) => r.homeManagerId === me.id || r.awayManagerId === me.id);
+    // La giornata in diretta (083) sta gia' nella card corrente col suo
+    // risultato «se finisse adesso»: qui non e' ancora «precedente».
+    const inDiretta = S.giornataInGioco();
+    const mie = S.resultsUntil(ph.matchday).filter((r) => (r.homeManagerId === me.id || r.awayManagerId === me.id)
+      && !(r.matchday === inDiretta && S.inDiretta(r.matchday)));
     const last = mie.slice(-5).reverse();
     const ultima = mie[mie.length - 1] || null;
     // LA CARD E' LA GIORNATA CHE DEVI GIOCARE, sempre: quella ancora aperta.
@@ -686,8 +757,11 @@ export const dashboard = {
     return `<main class="a-body home">
       <div id="install-slot"></div>
       ${copertina(me, row, ph)}
+      ${invitoPersonaggio()}
       ${invitoNegozio()}
+      ${/* Le 4 sfide di Natale (085), dal 2 al 24/12: sotto gli inviti, sopra la giornata */ riquadroNatale()}
       ${giornata}
+      ${direttaCampionato()}
       ${/* l'avviso del tavolino sta gia' nella card, accanto al tasto */ giornata.includes('href="#/rosa/formazione"') ? '' : daConsegnare()}
       ${richiestaPromemoria()}
       ${noRoster && !S.legaPubblica() ? tile({ href: S.isLeagueAdmin() ? '#/lega' : '#/leghe', lead: icon('warn'), leadKind: 'warn',
@@ -698,9 +772,11 @@ export const dashboard = {
       ${lockDaSistemare()}
       ${S.aPunti() ? '' : conclusa(ultima)}
       ${giocaAnche()}
+      ${titanoGiornata()}
       ${notiziaBreve()}
       ${invitoPubblica()}
       ${fasciaSponsor()}
+      ${filaPartner('fila')}
       ${classificaBreve(me)}
       ${ultimiCinque(last, me)}
       ${prossimePartite(ph)}
@@ -726,6 +802,13 @@ export const dashboard = {
     const slot = root.querySelector('#install-slot');
     const show = () => {
       if (S.store.get().installedDismissed || !slot) return;
+      // Android nel browser: c'e' l'app vera su Google Play (Alex, 09/12), al
+      // posto dell'«Installa» del browser. La ✕ lo toglie come l'altro.
+      if (androidNelBrowser()) {
+        slot.innerHTML = `<div class="install">${logo()}<div style="flex:1"><b>${t('Scarica l\'app')}</b>${t('Gratis su Google Play: si apre a tutto schermo e arrivano le notifiche.')}</div><a class="ok" href="${linkPlay('sito', 'banner')}" target="_blank" rel="noopener">${t('Scarica')}</a><button class="no" id="inst-no" aria-label="${t('Nascondi per ora')}">✕</button></div>`;
+        slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
+        return;
+      }
       // Su iPhone l'evento beforeinstallprompt non arriva mai, quindi il banner
       // non compariva mai: si installa a mano, da Condividi. E la differenza non
       // e' solo lo schermo intero — le notifiche a telefono chiuso su iPhone
@@ -742,6 +825,9 @@ export const dashboard = {
       if (ok) ok.onclick = async () => { const p = window.__installPrompt; if (!p) return; p.prompt(); await p.userChoice; window.__installPrompt = null; slot.innerHTML = ''; };
       slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
     };
+    // uno solo in tutto: a ogni ridisegno della home se ne aggiungeva un altro (03/12)
+    document.removeEventListener('installable', mostraInstalla);
+    mostraInstalla = show;
     show(); document.addEventListener('installable', show, { once: true });
     root.querySelector('[data-shop-nascondi]')?.addEventListener('click', (e) => {
       try { const v = JSON.parse(localStorage.getItem('fcs:shop')) || {}; v.nascosto = Date.now(); localStorage.setItem('fcs:shop', JSON.stringify(v)); } catch { /* privato: sparisce fino al prossimo giro */ }
@@ -752,6 +838,13 @@ export const dashboard = {
       if (e.target.closest('[data-calc="si"]')) { S.contaBannerUnaVolta('ci_gioco'); location.hash = '#/giocatori'; return; }
       if (e.target.closest('[data-calc="no"]')) { S.contaBannerUnaVolta('non_gioco'); S.store.set({ bannerCalciatori: true }); ctx.toast(t('Va bene, non lo mostro più')); }
     });
+    root.querySelector('.invito-pg')?.addEventListener('click', (e) => {
+      if (e.target.closest('[data-pg="no"]')) { S.store.set({ bannerPersonaggio: true }); ctx.toast(t('Va bene, non lo mostro più')); }
+    });
+    // l'esempio non c'e' (ancora non caricato, rete giu'): la corona al suo posto
+    const mini = root.querySelector('.pg-mini img');
+    const senza = () => { const i = mini.closest('i'); i.classList.remove('pg-mini'); i.classList.add('cp-logo'); i.innerHTML = logo(); };
+    if (mini) { if (mini.complete && !mini.naturalWidth) senza(); else mini.addEventListener('error', senza, { once: true }); }
     root.querySelector('.chiedi-push')?.addEventListener('click', (e) => {
       const b = e.target.closest('[data-push]'); if (b) rispondi(b, ctx, () => ctx.render());
     });
@@ -793,6 +886,7 @@ export const dashboard = {
       // scheda (target=_blank), quindi questa resta viva e la chiamata parte.
       spon.addEventListener('click', () => S.contaSponsor(spon.dataset.sponsor, 'tocco'));
     }
+    contaFila(root);   // i partner (101), con le stesse regole
     N.carica(() => ctx.render());
     // Le leghe pubbliche: una volta per apertura, e si ridisegna quando
     // arrivano. Se non ce ne sono, il banner non compare e non si e' perso

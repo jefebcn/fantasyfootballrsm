@@ -1,12 +1,12 @@
 /**
- * Notizie del calcio sammarinese (San Marino RTV, via /api/notizie).
+ * Notizie di calcio e futsal (Titan Pulse, via /api/notizie).
  *
  * Non si mostra mai il testo integrale: titolo, una riga di sommario e il
  * rimando all'articolo sul loro sito, con la fonte in chiaro. L'ultimo
  * risultato buono resta in localStorage, così se il feed non risponde si
  * vede comunque qualcosa invece del vuoto.
  */
-const CHIAVE = 'fcs:notizie';
+const CHIAVE = 'fcs:notizie2';   // «2»: le copie salvate quando la fonte era RTV non si mostrano più
 const FRESCO_MS = 15 * 60 * 1000;
 
 let memoria = null;
@@ -19,7 +19,8 @@ const scriviCache = (dati) => { try { localStorage.setItem(CHIAVE, JSON.stringif
 
 /** Quello che si può disegnare subito, senza aspettare la rete. */
 export function disponibili() { return (memoria || leggiCache())?.notizie || []; }
-export function fonte() { return (memoria || leggiCache())?.fonte || 'San Marino RTV'; }
+export function fonte() { return (memoria || leggiCache())?.fonte || 'Titan Pulse'; }
+export function fonteUrl() { return (memoria || leggiCache())?.fonteUrl || 'https://titanpulse.site/notizie'; }
 
 /**
  * Carica se serve. `poi` viene chiamata solo quando c'è davvero qualcosa di

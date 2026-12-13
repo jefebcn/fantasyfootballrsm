@@ -17,6 +17,8 @@ alter table auth.users add column if not exists created_at timestamptz default n
 alter table auth.users add column if not exists last_sign_in_at timestamptz;
 alter table auth.users add column if not exists email_confirmed_at timestamptz;
 alter table auth.users add column if not exists confirmation_sent_at timestamptz;
+-- come su Supabase: il provider dell'accesso (apple, email) sta qui (077)
+alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb;
 create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;

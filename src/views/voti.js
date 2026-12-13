@@ -80,9 +80,10 @@ export const voti = {
       // miei diceva "Voti in arrivo" a referto caricato da due settimane
       // (schermo di Alex, 6 ottobre). Ora quella gara, col filtro, sparisce.
       const nota = notaStato(m, tutte.length);
+      const mvp = S.mvpPartite(n).get(m.id)?.playerId;
       if (!rows.length && !nota) return '';
       const title = m.status === 'played' ? `${esc(h.name)} ${m.homeGoals} – ${m.awayGoals} ${esc(a.name)}` : `${esc(h.name)} — ${esc(a.name)}`;
-      return `<div class="vlist"><div class="vhead">${title} <span>${m.venue ? esc(m.venue) : ''}</span></div>${nota}${rows.map(({ ap, p, r }) => voteRow(p, S.clubsById.get(p.clubId), r ? { ...r, events: evs[p.id] || [] } : null, { minutes: ap.minutesPlayed, extra: st === 'provisional' ? `<a href="#" data-contest="${p.id}" data-match="${m.id}">${t('Segnala un errore')}</a>` : '' })).join('')}</div>`;
+      return `<div class="vlist"><div class="vhead">${title} <span>${m.venue ? esc(m.venue) : ''}</span></div>${nota}${rows.map(({ ap, p, r }) => voteRow(p, S.clubsById.get(p.clubId), r ? { ...r, events: evs[p.id] || [] } : null, { minutes: ap.minutesPlayed, mvp: p.id === mvp, extra: st === 'provisional' ? `<a href="#" data-contest="${p.id}" data-match="${m.id}">${t('Segnala un errore')}</a>` : '' })).join('')}</div>`;
     }).join('');
     return `<main class="a-body">
       <div class="topbar">${st === 'live' ? barraLive(n) : badge(st, st === 'provisional' ? t('fino a mar 18:00') : '')}<select id="gsel-v" class="select" aria-label="${t('Giornata')}">${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}" ${i + 1 === n ? 'selected' : ''}>${t('Giornata {n}', { n: i + 1 })}</option>`).join('')}</select></div>

@@ -114,3 +114,22 @@ test('la media è della squadra e il capocannoniere ha una riga sola', () => {
   const numeri = f.filter((x) => x.chiave === 'stagione' || x.chiave === 'marcatori');
   assert.equal(numeri.length, 1);
 });
+
+test('le storie usano solo foto controllate: di fronte o verificate, mai scartate', () => {
+  // Alex, 13/12: «controlla sempre che esca con la persona giusta e che si veda».
+  // Una foto aggiunta senza controllo non esce: c'e' la foto di squadra.
+  const fuori = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json
+s = importlib.util.spec_from_file_location('f', 'scripts/foto_gol.py'); f = importlib.util.module_from_spec(s); s.loader.exec_module(f)
+g = f.giocatori(); d = json.load(open('social/gol/foto-giocatori.json'))
+out = []
+for pid in d:
+    if pid.startswith('_'): continue
+    x = f.foto_per(pid, None, g)
+    if x and x['tipo'] == 'giocatore' and (x.get('scartata') or not (x.get('fronte') or x.get('verificata'))): out.append(pid)
+f._elenco = lambda nome, _v=f._elenco: {'prova_1': [{'id': 1, 'foto': 'https://x/y.jpg', 'credito': '©FSGC', 'centro': 0.5}]} if nome == 'foto-giocatori.json' else _v(nome)
+x = f.foto_per('prova_1', None, {})
+if x and x['tipo'] == 'giocatore': out.append('prova_1 non controllata')
+print(json.dumps(out))`], { encoding: 'utf8' }));
+  assert.deepEqual(fuori, []);
+});

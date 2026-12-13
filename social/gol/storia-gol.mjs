@@ -418,7 +418,7 @@ export function chipDelGol(storia) {
  *   - GOL! in lime, il COGNOME enorme in bianco, la squadra sotto;
  *   - la barra del risultato, poi al massimo tre chip (chipDelGol);
  *   - il credito su una riga e «Controlla la tua rosa» in fondo.
- * Il giocatore sta a destra, nitido, col viso sopra il cognome (Alex 13/12), sopra la stessa foto sfocata e
+ * Il giocatore sta a destra, nitido e libero dalle scritte (Alex 13/12: le scritte in 640px a sinistra), sopra la stessa foto sfocata e
  * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: la foto
  * di gruppo intera, cosi' nessun compagno sembra il marcatore (Alex, 13/12:
  * niente stemma davanti). Il velo scuro solo dove serve: a sinistra sotto
@@ -461,14 +461,14 @@ body{font-family:Lato,sans-serif;color:#fff;background:#0E0A24;position:relative
 .marchio i{font-style:normal;color:#D9F51F}
 .eti{margin-top:40px;background:#D9F51F;color:#0E0A24;font:900 34px/1 Lato;letter-spacing:.02em;padding:15px 24px;border-radius:12px;text-transform:uppercase}
 h1{font:400 168px/.86 Anton;color:#D9F51F;margin-top:30px;text-shadow:0 6px 30px rgba(0,0,0,.4)}
-h2{font:400 230px/.9 Anton;margin-top:6px;white-space:nowrap;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+h2{width:640px;font:400 230px/.9 Anton;margin-top:6px;white-space:nowrap;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.55)}
 h2.due{white-space:normal}
 .chi{font:700 50px/1.15 Lato;color:#DCD8EE;margin-top:14px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .ris{margin-top:44px;display:inline-flex;align-items:center;gap:18px;background:rgba(14,10,36,.86);border:2px solid rgba(255,255,255,.12);border-radius:999px;padding:14px 26px;font:900 34px/1 Lato;text-transform:uppercase;white-space:nowrap}
 .ris b{background:#0E0A24;color:#D9F51F;font:400 50px/1 Anton;padding:8px 18px;border-radius:12px}
 .stemma.pic{width:54px;height:58px;object-fit:contain}
 .chips{margin-top:46px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.chip{min-width:460px;height:114px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 66px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
+.chip{min-width:460px;max-width:640px;height:114px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 66px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
 .chip:first-child{background:#D9F51F;color:#0E0A24}
 .giu{position:absolute;left:64px;right:64px;bottom:250px;display:flex;flex-direction:column;align-items:center;gap:26px}
 .credito{align-self:flex-start;font:700 28px/1 Lato;color:#E4E1F0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
@@ -484,13 +484,13 @@ ${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="
 <div class="chips">${chip.map((t) => `<div class="chip">${esc(t)}</div>`).join('')}</div></div>
 <div class="giu"><div class="credito">Foto ${esc(credito)} <small>· dati dai referti ufficiali</small></div><div class="cta">CONTROLLA LA TUA ROSA</div></div>
 <script>(async()=>{await Promise.all(['400 100px Anton','700 40px Lato','900 40px Lato'].map((f)=>document.fonts.load(f).catch(()=>{})));await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
-// il cognome riempie la riga senza uscire: si stringe fino a 120px, poi va su due righe
-const h=document.querySelector('h2');let f=230;while(h.scrollWidth>952&&f>120){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>952)h.classList.add('due');
+// il cognome sta nella colonna di sinistra (640px), la destra e' del giocatore (Alex 13/12): si stringe fino a 110px, poi va su due righe
+const h=document.querySelector('h2');let f=230;while(h.scrollWidth>640&&f>110){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>640)h.classList.add('due');
 document.querySelectorAll('.chip').forEach((c)=>{let g=66;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});
-// Alex 13/12: il giocatore si deve vedere. Il viso va nella zona libera in alto a
-// destra, sopra il cognome (che occupa tutta la riga): il punto «centro» a x 820,
-// l'altezza del viso (15% della foto se verticale, 28% se orizzontale) 180px sopra il cognome.
-const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const r=e.naturalWidth/e.naturalHeight,fy=r<1?.15:.28,Y=Math.min(430,h.getBoundingClientRect().top-170),H=Math.max(780/r,1300),W=H*r,L=Math.min(300,Math.max(1080-W,820-${centro}/100*W));Object.assign(e.style,{left:L+'px',top:(Y-fy*H)+'px',width:W+'px',height:H+'px'})}
+// Alex 13/12: il giocatore si deve vedere. Le scritte stanno nella colonna di
+// sinistra (640px); il punto «centro» va a x 880 e il viso (15% della foto se
+// verticale, 28% se orizzontale) a y 500, nella colonna libera di destra.
+const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const r=e.naturalWidth/e.naturalHeight,fy=r<1?.15:.28,Y=500,H=Math.max(780/r,1300),W=H*r,L=Math.min(300,Math.max(1080-W,880-${centro}/100*W));Object.assign(e.style,{left:L+'px',top:(Y-fy*H)+'px',width:W+'px',height:H+'px'})}
 document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }

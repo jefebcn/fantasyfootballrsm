@@ -274,6 +274,7 @@ const RIDIPINGI = `<script>
     }
     x.putImageData(dati, 0, 0);
   }
+  await Promise.all(['400 100px Anton', '700 40px Lato', '900 40px Lato'].map((f) => document.fonts.load(f).catch(() => {})));
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
   document.body.dataset.pronto = '1';
@@ -482,7 +483,7 @@ ${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="
 <div class="ris">${stemma(storia.casa, 'pic')}<span>${esc(storia.casa.name)}</span><b>${gc}-${go}</b><span>${esc(storia.ospite.name)}</span>${stemma(storia.ospite, 'pic')}</div>
 <div class="chips">${chip.map((t) => `<div class="chip">${esc(t)}</div>`).join('')}</div></div>
 <div class="giu"><div class="credito">Foto ${esc(credito)} <small>· dati dai referti ufficiali</small></div><div class="cta">CONTROLLA LA TUA ROSA</div></div>
-<script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
+<script>(async()=>{await Promise.all(['400 100px Anton','700 40px Lato','900 40px Lato'].map((f)=>document.fonts.load(f).catch(()=>{})));await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
 // il cognome riempie la riga senza uscire: si stringe fino a 120px, poi va su due righe
 const h=document.querySelector('h2');let f=230;while(h.scrollWidth>952&&f>120){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>952)h.classList.add('due');
 document.querySelectorAll('.chip').forEach((c)=>{let g=58;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});

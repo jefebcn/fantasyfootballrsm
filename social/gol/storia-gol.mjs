@@ -392,7 +392,7 @@ export function chipDelGol(storia) {
       case 'marcatori': return `${x.valore}° GOL · CAPOCANNONIERE`;
       case 'stagione': return x.valore === '1°' ? 'PRIMO GOL IN CAMPIONATO' : `${x.valore}° GOL IN CAMPIONATO`;
       case 'fanta': return `${x.valore} SQUADRE IN ROSA`;
-      case 'assist': return `ASSIST DI ${x.valore}`.toUpperCase();
+      case 'assist': return `ASSIST DI ${x.testo}`.toUpperCase();
       case 'minuto': return x.testo.startsWith('il gol piu') ? 'GOL PIÙ VELOCE DELLA STAGIONE' : x.testo.toUpperCase();
       case 'momento':
         if (x.valore === 'VANTAGGIO' || x.valore === 'PAREGGIO') return x.valore;

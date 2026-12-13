@@ -51,6 +51,13 @@ test('storia con la foto: al massimo tre chip, prima il marcatore, poi il fantac
   assert.ok(!chip.some((c) => /POSTO|MEDIA/.test(c)));
 });
 
+test('il chip dell assist nomina chi ha fatto l assist, non «ASSIST DI ASSIST» (Scarpellini, 13/12)', () => {
+  const r = { g: 13, casa: 'juvenes', ospite: 'academy', eventi: [['juvenes_10', 9, 'goal'], ['juvenes_11', 9, 'assist']], titolari: [[], []], cambi: [] };
+  const chip = chipDelGol(fattiDelGol(r, 0, { tutti: true }));
+  assert.ok(chip.includes(`ASSIST DI ${sigla('juvenes_11')}`.toUpperCase()), chip.join(' | '));
+  assert.ok(!chip.some((c) => /ASSIST DI ASSIST/.test(c)));
+});
+
 test('storia con la foto della squadra o autogol: niente ritaglio grande, il nome è della squadra', () => {
   const r = { g: 13, casa: 'folgore', ospite: 'trepenne', eventi: [['folgore_14', 60, 'own_goal']], titolari: [[], []], cambi: [] };
   const s = fattiDelGol(r, 0, { tutti: true });

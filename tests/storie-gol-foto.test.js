@@ -163,3 +163,15 @@ print(json.dumps([a['id'], b['id'], (c or {}).get('tipo')]))`], { encoding: 'utf
   assert.equal(r[1], 2);
   assert.notEqual(r[2], 'giocatore');
 });
+
+test('foto di squadra con pochi giocatori: prima una di gruppo, se no sfocata, mai uno nitido col nome di un altro (Baldazzi, 13/12)', () => {
+  const r = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json
+s = importlib.util.spec_from_file_location('f', 'scripts/foto_gol.py'); f = importlib.util.module_from_spec(s); s.loader.exec_module(f)
+print(json.dumps([[c, (f.foto_squadra(c) or {}).get('sfocata')] for c in ('murata', 'folgore')]))`], { encoding: 'utf8' }));
+  assert.deepEqual(r, [['murata', true], ['folgore', false]]);
+  const s = fattiDelGol({ g: 13, casa: 'murata', ospite: 'faetano', eventi: [['murata_10', 71, 'goal']], titolari: [[], []], cambi: [] }, 0, { tutti: true });
+  const html = htmlFoto({ ...s, n: 0 }, { file: '/tmp/foto.jpg', credito: '©FSGC/Onofri', centro: 0.7, tipo: 'squadra', sfocata: true });
+  assert.doesNotMatch(html, /class="intera"|class="eroe"/);
+  assert.match(html, /blur\(36px\)/);
+});

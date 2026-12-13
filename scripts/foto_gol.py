@@ -160,8 +160,12 @@ def foto_per(pid, articoli=None, tutti=None, usate=()):
 
 
 def foto_squadra(club, articoli=None, tutti=None):
-    for x in _elenco('foto-squadre.json').get(club, [])[:1]:
-        return {**x, 'tipo': 'squadra'}
+    # Prima una foto di gruppo. Con pochi giocatori riconoscibili («pochi»)
+    # sotto il nome del marcatore sembrerebbe lui (Raimondi per Baldazzi,
+    # 13/12): se la squadra non ha altro, esce sfocata, solo come sfondo.
+    foto = _elenco('foto-squadre.json').get(club, [])
+    for x in sorted(foto, key=lambda y: bool(y.get('pochi')))[:1]:
+        return {**x, 'tipo': 'squadra', 'sfocata': bool(x.get('pochi'))}
     return None
 
 

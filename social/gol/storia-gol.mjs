@@ -420,7 +420,8 @@ export function chipDelGol(storia) {
  *   - il credito su una riga e «Controlla la tua rosa» in fondo.
  * Il giocatore sta a destra, nitido e libero dalle scritte (Alex 13/12: le scritte in 640px a sinistra), sopra la stessa foto sfocata e
  * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: la foto
- * di gruppo intera, cosi' nessun compagno sembra il marcatore (Alex, 13/12:
+ * di gruppo intera, cosi' nessun compagno sembra il marcatore (con pochi giocatori,
+ * «sfocata»: solo lo sfondo sfocato, Baldazzi 13/12) (Alex, 13/12:
  * niente stemma davanti). Il velo scuro solo dove serve: a sinistra sotto
  * il testo e in fondo, il resto e' foto.
  * Zone di Instagram: 250px liberi in alto (profilo, chiusura) e 320 in basso
@@ -450,7 +451,7 @@ export function htmlFoto(storia, foto, radice = '../..') {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{font-family:Lato,sans-serif;color:#fff;background:#0E0A24;position:relative}
-.fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(14px) brightness(.62) saturate(.9)}
+.fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(${foto.sfocata ? 36 : 14}px) brightness(.62) saturate(.9)}
 .intera{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;object-position:${centro}% 30%;filter:brightness(.85)}
 .eroe{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 300px,#000 600px);mask-image:linear-gradient(90deg,transparent 300px,#000 600px)}
 .eroe img{position:absolute;left:300px;top:140px;width:780px;height:1780px;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 88%,transparent 100%)}
@@ -475,7 +476,7 @@ h2.due{white-space:normal}
 .credito small{font:400 22px Lato;color:#C9C5DA}
 .cta{background:#D9F51F;color:#0E0A24;border-radius:999px;padding:0 60px;height:120px;display:flex;align-items:center;font:400 68px/1 Anton;white-space:nowrap}
 </style></head><body><img class="fondo" src="${esc(src)}" alt="">
-${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="intera" src="${esc(src)}" alt="">`}
+${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : foto.sfocata ? '' : `<img class="intera" src="${esc(src)}" alt="">`}
 <div class="velo"></div>
 <div class="su"><div class="marchio"><img src="${radice}/media/logo-mask.png" alt=""><span>FANTA<i>TITANO</i></span></div>
 <div class="eti">${storia.g}ª giornata · ${storia.minuto}'</div>

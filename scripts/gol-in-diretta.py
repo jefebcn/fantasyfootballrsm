@@ -298,8 +298,9 @@ def main():
                         # marcatore, poi la sua squadra se quella non si scarica. La grafica
                         # senza foto resta solo se non si scarica niente.
                         scelte = []
+                        usate = stato.setdefault('foto_usate', {}).setdefault(str(c['g']), [])
                         try:
-                            scelte = [FG.foto_per(pid, articoli, giocatori) if tipo == 'goal' else None,
+                            scelte = [FG.foto_per(pid, articoli, giocatori, usate) if tipo == 'goal' else None,
                                       FG.foto_squadra(sq, articoli, giocatori)]
                         except Exception as e:
                             dice('ERRORE foto', x, e)
@@ -311,6 +312,8 @@ def main():
                             try:
                                 mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
                                                  'centro': sc.get('centro', 0.5), 'tipo': sc['tipo']}
+                                if sc['tipo'] == 'giocatore':
+                                    usate.append(sc['id'])
                                 break
                             except Exception as e:
                                 dice('ERRORE foto', x, sc.get('tipo'), e)

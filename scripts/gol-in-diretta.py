@@ -311,7 +311,8 @@ def main():
                             visti_f.add(sc['id'])
                             try:
                                 mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
-                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo']}
+                                                 'centro': sc.get('centro', 0.5), 'tipo': sc['tipo'],
+                                                 'sfocata': sc.get('sfocata', False)}
                                 if sc['tipo'] == 'giocatore':
                                     usate.append(sc['id'])
                                 break

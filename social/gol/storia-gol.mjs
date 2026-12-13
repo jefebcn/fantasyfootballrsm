@@ -375,77 +375,118 @@ body{font-family:Lato,sans-serif;color:#fff;background:#04173B;position:relative
 }
 
 /**
- * LA STORIA CON LA FOTO (Alex, 7/11): dietro una foto vera della FSGC — il
- * marcatore se c'e', se no la sua squadra — col credito «Foto ©FSGC/...»
- * scritto sull'immagine; sopra l'etichetta della giornata e del minuto, «GOL
- * DEL DOMAGNANO», e sotto le righe dei numeri: il risultato, il marcatore
- * («D. Babboni», un dato come il minuto), i fatti del gol. Lo stile e' quello
- * delle storie e delle copertine con foto della settimana.
+ * I chip della storia con la foto (Alex, 13/12): al massimo tre dati grandi,
+ * nell'ordine in cui contano. Primo, pieno in lime, il fatto piu' raro del
+ * marcatore (tripletta, capocannoniere, 2° gol in campionato); poi il dato di
+ * Fantatitano (quante squadre lo hanno in rosa); poi il momento della partita.
+ * I numeri della squadra (classifica, media, gol di squadra, precedente)
+ * vanno nel recap, non qui.
+ */
+export function chipDelGol(storia) {
+  const di = (k) => storia.fatti.filter((x) => x.chiave === k).sort((a, b) => b.peso - a.peso)[0];
+  const testo = (x) => {
+    if (!x) return null;
+    switch (x.chiave) {
+      case 'match': return x.valore;
+      case 'marcatori': return `${x.valore}° GOL · CAPOCANNONIERE`;
+      case 'stagione': return x.valore === '1°' ? 'PRIMO GOL IN CAMPIONATO' : `${x.valore}° GOL IN CAMPIONATO`;
+      case 'fanta': return `${x.valore} SQUADRE IN ROSA`;
+      case 'assist': return `ASSIST DI ${x.valore}`.toUpperCase();
+      case 'minuto': return x.testo.startsWith('il gol piu') ? 'GOL PIÙ VELOCE DELLA STAGIONE' : x.testo.toUpperCase();
+      case 'momento':
+        if (x.valore === 'VANTAGGIO' || x.valore === 'PAREGGIO') return x.valore;
+        if (x.valore.startsWith('+')) return `ALLUNGO ${x.valore}`;
+        return x.testo.toUpperCase();
+      default: return null;
+    }
+  };
+  // la doppietta e la tripletta sono gia' il titolo: il primo chip dice altro
+  const giocatore = ['marcatori', 'stagione'].map(di).filter(Boolean).sort((a, b) => b.peso - a.peso)[0];
+  const veloce = storia.fatti.find((x) => x.chiave === 'minuto' && x.testo.startsWith('il gol piu'));
+  const ordine = [giocatore || veloce, di('fanta'), di('momento'), veloce, di('assist'), di('minuto')];
+  const out = [];
+  for (const x of ordine) { const t = testo(x); if (t && !out.includes(t) && out.length < 3) out.push(t); }
+  return out;
+}
+
+/**
+ * LA STORIA CON LA FOTO, rifatta il 13/12 (Alex: «il protagonista e' il
+ * marcatore, non la squadra»). Si legge in un secondo: chi ha segnato, per
+ * chi, il risultato, cosa cambia nel fantacalcio.
+ *   - in alto a sinistra il marchio piccolo e «13ª GIORNATA · 9'»;
+ *   - GOL! in lime, il COGNOME enorme in bianco, la squadra sotto;
+ *   - la barra del risultato, poi al massimo tre chip (chipDelGol);
+ *   - il credito su una riga e «Controlla la tua rosa» in fondo.
+ * Il giocatore sta a destra, grande e nitido, sopra la stessa foto sfocata e
+ * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: la foto
+ * di gruppo intera, cosi' nessun compagno sembra il marcatore (Alex, 13/12:
+ * niente stemma davanti). Il velo scuro solo dove serve: a sinistra sotto
+ * il testo e in fondo, il resto e' foto.
+ * Zone di Instagram: 250px liberi in alto (profilo, chiusura) e 320 in basso
+ * (risposta, icone); tutto il testo sta fra 262 e 1600.
  *
- * foto: { file (percorso o indirizzo), credito, centro (0-1, dove tagliare) }
+ * foto: { file (percorso o indirizzo), credito, centro (0-1, dove tagliare),
+ *         tipo ('giocatore' | 'squadra') }
  */
 export function htmlFoto(storia, foto, radice = '../..') {
   RADICE = radice;
-  // Il minuto c'e' gia' due volte (etichetta e riga del marcatore) e il
-  // sottotitolo dice gia' «in pieno recupero»: la riga «In pieno recupero 93'»
-  // lo ripeteva una terza (Alex, 20/11). Resta solo «il gol piu' veloce della
-  // stagione», che aggiunge qualcosa.
-  const senzaDoppi = storia.fatti.filter((x) => x.chiave !== 'minuto' || x.testo.startsWith('il gol piu'));
-  const fatti = scegli({ ...storia, fatti: senzaDoppi }, 4);
-  const fanta = fatti.find((x) => x.chiave === 'fanta');
-  const righe = fatti.filter((x) => x !== fanta).slice(0, 3);
   const [gc, go] = storia.punteggio;
-  const art = (ARTICOLO[storia.squadra.id] || 'del ').trim().toUpperCase();
-  // il titolo cambia da una storia all'altra (Alex, 20/11): GOL DEL, SEGNA IL,
-  // RETE DEL, ESULTA IL, COLPO DEL... con l'articolo giusto per ogni squadra
-  const il = { virtus: 'LA', folgore: 'LA', libertas: 'LA', juvenes: 'LA', lafiorita: '', academy: "L'" }[storia.squadra.id] ?? 'IL';
-  const TITOLI = [`GOL ${art}`, `SEGNA ${il}`, `RETE ${art}`, `ESULTA ${il}`, `COLPO ${art}`, `A SEGNO ${il}`];
-  const titolo = storia.autogol ? `GOL ${art}` : TITOLI[(storia.n || 0) % TITOLI.length];
-  const tempo = storia.minuto > 90 ? 'in pieno recupero' : storia.minuto > 45 ? 'secondo tempo' : 'primo tempo';
-  const maiusc = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  const chi = storia.autogol ? `Autogol di ${esc(storia.sigla)}` : `Marcatore: ${esc(storia.sigla)}`;
-  const nomeSq = storia.squadra.name.toUpperCase();
-  const grande = nomeSq.length > 12 ? 118 : nomeSq.length > 9 ? 140 : 160;
-  // Il marchio in alto scende a 270px (Alex, 20/11, screenshot): piu' su finiva
-  // sotto la testata di Instagram («La tua storia» e la foto profilo).
+  const chip = chipDelGol(storia);
+  const match = storia.fatti.find((x) => x.chiave === 'match');
+  const urlo = storia.autogol ? 'GOL!' : match ? `${match.valore}!` : 'GOL!';
+  // il cognome: «S. Calp» -> CALP; gli omonimi hanno il nome intero (sigla)
+  const cognome = storia.sigla.replace(/^\p{Lu}\.\s+/u, '');
+  const grande = storia.autogol ? storia.squadra.name : cognome;
+  const sotto = storia.autogol ? `Autogol di ${storia.sigla}` : storia.squadra.name;
+  const credito = String(foto.credito).replace(/^©FSGC\/\s*/, '©FSGC / ');
   const src = /^https?:/.test(foto.file) ? foto.file : new URL(foto.file, 'file:///').href;
   const centro = Math.round((foto.centro ?? 0.5) * 100);
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+  const lui = foto.tipo !== 'squadra' && !storia.autogol;
+    return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(${radice}/media/font/anton-400-latin.woff2)}
 @font-face{font-family:Lato;font-weight:700;src:url(${radice}/media/font/lato-700-latin.woff2)}
 @font-face{font-family:Lato;font-weight:900;src:url(${radice}/media/font/lato-900-latin.woff2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{font-family:Lato,sans-serif;color:#fff;background:#0A0A0C;position:relative}
-.foto{position:absolute;left:0;top:0;width:1080px;height:1400px;object-fit:cover;object-position:${centro}% 25%}
-.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.62) 0,rgba(10,10,12,.3) 340px,rgba(10,10,12,0) 460px,rgba(10,10,12,0) 640px,rgba(10,10,12,.55) 900px,#0A0A0C 1330px)}
-.testa{position:absolute;left:60px;top:270px;display:flex;align-items:center;gap:14px;font:400 58px/1 Anton;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.testa img{width:66px;filter:brightness(0) saturate(100%) invert(91%) sepia(62%) saturate(758%) hue-rotate(20deg)}
-.testa i{font-style:normal;color:#D9F51F}
-.giu{position:absolute;left:60px;right:60px;bottom:74px;display:flex;flex-direction:column}
-.eti{align-self:flex-start;background:#D9F51F;color:#0A0A0C;font:900 32px/1 Lato;letter-spacing:.02em;padding:14px 22px;border-radius:12px;text-transform:uppercase}
-h1{font:400 150px/.95 Anton;margin-top:26px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
-h2{font:400 ${grande}px/.95 Anton;color:#D9F51F;margin-top:4px}
-.sotto{font:700 38px/1.2 Lato;color:#CDCADE;margin:22px 0 26px}
-.riga{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#1C192C;border-radius:16px;padding:0 30px;height:64px;margin-bottom:12px;font:700 32px/1 Lato}
-.riga b{font:400 42px/1 Anton;color:#D9F51F;white-space:nowrap}
-.ris{justify-content:center;gap:28px;font:900 30px/1 Lato;text-transform:uppercase}
-.ris b{background:#0A0A0C;padding:8px 22px;border-radius:12px;font-size:40px}
-.stemma.pic{width:44px;height:48px;object-fit:contain;vertical-align:middle;margin:0 12px}
-.pill{align-self:center;margin-top:16px;background:#4B06FC;border-radius:999px;padding:16px 40px;font:400 44px/1 Anton;text-transform:uppercase}
-.piede{display:flex;justify-content:space-between;margin-top:22px;font:700 26px Lato;color:#9692AA}
-.nota{margin-top:10px;font:400 22px Lato;color:#6F6B85}
-</style></head><body><img class="foto" src="${esc(src)}" alt=""><div class="velo"></div>
-<div class="testa"><img src="${radice}/media/logo-mask.png" alt=""><span>FANTA<i>TITANO</i></span></div>
-<div class="giu"><div class="eti">${storia.g}ª giornata · ${storia.minuto}'</div>
-<h1>${esc(titolo.trim())}</h1><h2>${esc(nomeSq)}</h2>
-<div class="sotto">${esc(storia.casa.name)}–${esc(storia.ospite.name)}, ${tempo}</div>
-<div class="riga ris"><span>${stemma(storia.casa, 'pic')}${esc(storia.casa.name)}</span><b>${gc}-${go}</b><span>${esc(storia.ospite.name)}${stemma(storia.ospite, 'pic')}</span></div>
-<div class="riga"><span>${chi}</span><b>${storia.minuto}'</b></div>
-${righe.map((x) => `<div class="riga"><span>${esc(maiusc(x.testo))}</span><b>${esc(x.valore)}</b></div>`).join('\n')}
-${fanta ? `<div class="pill">In rosa in ${esc(fanta.valore)} squadre Fantatitano</div>` : ''}
-<div class="piede"><span>Foto ${esc(foto.credito)}</span><span>Link in bio</span></div><div class="nota">${NOTA}</div></div>
-<script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));document.body.dataset.pronto='1';})();<\/script>
+body{font-family:Lato,sans-serif;color:#fff;background:#0E0A24;position:relative}
+.fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(14px) brightness(.62) saturate(.9)}
+.intera{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;object-position:${centro}% 30%;filter:brightness(.85)}
+.eroe{position:absolute;left:300px;top:140px;width:780px;height:1780px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 300px);mask-image:linear-gradient(90deg,transparent 0,#000 300px)}
+.eroe img{width:100%;height:100%;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%)}
+.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.78) 0,rgba(14,10,36,.35) 40%,rgba(14,10,36,0) 60%),linear-gradient(180deg,rgba(14,10,36,.35) 0,rgba(14,10,36,0) 14%,rgba(14,10,36,0) 72%,rgba(14,10,36,.6) 86%,rgba(14,10,36,.85) 100%)}
+.su{position:absolute;left:64px;right:64px;top:262px;display:flex;flex-direction:column;align-items:flex-start}
+.marchio{display:flex;align-items:center;gap:12px;font:400 50px/1 Anton;letter-spacing:.01em}
+.marchio img{width:58px;filter:brightness(0) saturate(100%) invert(91%) sepia(62%) saturate(758%) hue-rotate(20deg)}
+.marchio i{font-style:normal;color:#D9F51F}
+.eti{margin-top:40px;background:#D9F51F;color:#0E0A24;font:900 34px/1 Lato;letter-spacing:.02em;padding:15px 24px;border-radius:12px;text-transform:uppercase}
+h1{font:400 168px/.86 Anton;color:#D9F51F;margin-top:30px;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+h2{font:400 230px/.9 Anton;margin-top:6px;white-space:nowrap;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+h2.due{white-space:normal}
+.chi{font:700 50px/1.15 Lato;color:#DCD8EE;margin-top:14px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.ris{margin-top:34px;display:inline-flex;align-items:center;gap:18px;background:rgba(14,10,36,.86);border:2px solid rgba(255,255,255,.12);border-radius:999px;padding:12px 22px;font:900 30px/1 Lato;text-transform:uppercase;white-space:nowrap}
+.ris b{background:#0E0A24;color:#D9F51F;font:400 44px/1 Anton;padding:8px 18px;border-radius:12px}
+.stemma.pic{width:46px;height:50px;object-fit:contain}
+.chips{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.chip{min-width:440px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 58px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
+.chip:first-child{background:#D9F51F;color:#0E0A24}
+.giu{position:absolute;left:64px;right:64px;bottom:320px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.credito{align-self:flex-start;font:700 26px/1 Lato;color:#E4E1F0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.credito small{font:400 22px Lato;color:#C9C5DA}
+.cta{background:#D9F51F;color:#0E0A24;border-radius:999px;padding:0 60px;height:108px;display:flex;align-items:center;font:400 62px/1 Anton;white-space:nowrap}
+</style></head><body><img class="fondo" src="${esc(src)}" alt="">
+${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="intera" src="${esc(src)}" alt="">`}
+<div class="velo"></div>
+<div class="su"><div class="marchio"><img src="${radice}/media/logo-mask.png" alt=""><span>FANTA<i>TITANO</i></span></div>
+<div class="eti">${storia.g}ª giornata · ${storia.minuto}'</div>
+<h1>${esc(urlo)}</h1><h2>${esc(grande)}</h2><div class="chi">${esc(sotto)}</div>
+<div class="ris">${stemma(storia.casa, 'pic')}<span>${esc(storia.casa.name)}</span><b>${gc}-${go}</b><span>${esc(storia.ospite.name)}</span>${stemma(storia.ospite, 'pic')}</div>
+<div class="chips">${chip.map((t) => `<div class="chip">${esc(t)}</div>`).join('')}</div></div>
+<div class="giu"><div class="credito">Foto ${esc(credito)} <small>· dati dai referti ufficiali</small></div><div class="cta">CONTROLLA LA TUA ROSA</div></div>
+<script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
+// il cognome riempie la riga senza uscire: si stringe fino a 120px, poi va su due righe
+const h=document.querySelector('h2');let f=230;while(h.scrollWidth>952&&f>120){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>952)h.classList.add('due');
+document.querySelectorAll('.chip').forEach((c)=>{let g=58;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});
+document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }
 

@@ -274,6 +274,7 @@ const RIDIPINGI = `<script>
     }
     x.putImageData(dati, 0, 0);
   }
+  await Promise.all(['400 100px Anton', '700 40px Lato', '900 40px Lato'].map((f) => document.fonts.load(f).catch(() => {})));
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
   document.body.dataset.pronto = '1';
@@ -417,7 +418,7 @@ export function chipDelGol(storia) {
  *   - GOL! in lime, il COGNOME enorme in bianco, la squadra sotto;
  *   - la barra del risultato, poi al massimo tre chip (chipDelGol);
  *   - il credito su una riga e «Controlla la tua rosa» in fondo.
- * Il giocatore sta a destra, grande e nitido, sopra la stessa foto sfocata e
+ * Il giocatore sta a destra, nitido, col viso sopra il cognome (Alex 13/12), sopra la stessa foto sfocata e
  * scurita. Con la foto della squadra (non e' lui) niente ritaglio grande: la foto
  * di gruppo intera, cosi' nessun compagno sembra il marcatore (Alex, 13/12:
  * niente stemma davanti). Il velo scuro solo dove serve: a sinistra sotto
@@ -451,8 +452,8 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 body{font-family:Lato,sans-serif;color:#fff;background:#0E0A24;position:relative}
 .fondo{position:absolute;inset:-40px;width:1160px;height:2000px;object-fit:cover;object-position:${centro}% 30%;filter:blur(14px) brightness(.62) saturate(.9)}
 .intera{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;object-position:${centro}% 30%;filter:brightness(.85)}
-.eroe{position:absolute;left:300px;top:140px;width:780px;height:1780px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 300px);mask-image:linear-gradient(90deg,transparent 0,#000 300px)}
-.eroe img{width:100%;height:100%;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 90%,transparent 100%)}
+.eroe{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 300px,#000 600px);mask-image:linear-gradient(90deg,transparent 300px,#000 600px)}
+.eroe img{position:absolute;left:300px;top:140px;width:780px;height:1780px;object-fit:cover;object-position:${centro}% 22%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 88%,transparent 100%)}
 .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,36,.78) 0,rgba(14,10,36,.35) 40%,rgba(14,10,36,0) 60%),linear-gradient(180deg,rgba(14,10,36,.35) 0,rgba(14,10,36,0) 14%,rgba(14,10,36,0) 72%,rgba(14,10,36,.6) 86%,rgba(14,10,36,.85) 100%)}
 .su{position:absolute;left:64px;right:64px;top:262px;display:flex;flex-direction:column;align-items:flex-start}
 .marchio{display:flex;align-items:center;gap:12px;font:400 50px/1 Anton;letter-spacing:.01em}
@@ -482,12 +483,14 @@ ${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="
 <div class="ris">${stemma(storia.casa, 'pic')}<span>${esc(storia.casa.name)}</span><b>${gc}-${go}</b><span>${esc(storia.ospite.name)}</span>${stemma(storia.ospite, 'pic')}</div>
 <div class="chips">${chip.map((t) => `<div class="chip">${esc(t)}</div>`).join('')}</div></div>
 <div class="giu"><div class="credito">Foto ${esc(credito)} <small>· dati dai referti ufficiali</small></div><div class="cta">CONTROLLA LA TUA ROSA</div></div>
-<script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
+<script>(async()=>{await Promise.all(['400 100px Anton','700 40px Lato','900 40px Lato'].map((f)=>document.fonts.load(f).catch(()=>{})));await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
 // il cognome riempie la riga senza uscire: si stringe fino a 120px, poi va su due righe
 const h=document.querySelector('h2');let f=230;while(h.scrollWidth>952&&f>120){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>952)h.classList.add('due');
 document.querySelectorAll('.chip').forEach((c)=>{let g=66;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});
-// il punto «centro» della foto (dove c'e' il marcatore) va nel mezzo della parte nitida, non al bordo sfumato
-const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const W=1780*e.naturalWidth/e.naturalHeight;if(W>780){const p=Math.min(1,Math.max(0,(${centro}/100*W-480)/(W-780)));e.style.objectPosition=(p*100).toFixed(1)+'% 22%'}}
+// Alex 13/12: il giocatore si deve vedere. Il viso va nella zona libera in alto a
+// destra, sopra il cognome (che occupa tutta la riga): il punto «centro» a x 820,
+// l'altezza del viso (15% della foto se verticale, 28% se orizzontale) 180px sopra il cognome.
+const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const r=e.naturalWidth/e.naturalHeight,fy=r<1?.15:.28,Y=Math.min(430,h.getBoundingClientRect().top-170),H=Math.max(780/r,1300),W=H*r,L=Math.min(300,Math.max(1080-W,820-${centro}/100*W));Object.assign(e.style,{left:L+'px',top:(Y-fy*H)+'px',width:W+'px',height:H+'px'})}
 document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }

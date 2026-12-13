@@ -145,8 +145,12 @@ def foto_per(pid, articoli=None, tutti=None):
     inaugurata da Lisi (in foto)»): sceglierle in automatico ha messo un
     avversario in primo piano accanto al nome del marcatore."""
     # Prima una foto col viso o il gesto di fronte (Alex, 13/12: «di spalle
-    # indebolisce la storia»), segnata «fronte»: true; se non c'e', la prima.
-    foto = _elenco('foto-giocatori.json').get(pid, [])
+    # indebolisce la storia»), segnata «fronte»: true; poi una controllata a
+    # mano («verificata»: lui nel punto a fuoco, numero o nome leggibile).
+    # Mai una foto non controllata o «scartata» (Alex, 13/12: «controlla sempre
+    # che esca con la persona giusta e che si veda»): meglio la foto di squadra.
+    foto = [y for y in _elenco('foto-giocatori.json').get(pid, [])
+            if (y.get('fronte') or y.get('verificata')) and not y.get('scartata')]
     for x in sorted(foto, key=lambda y: not y.get('fronte'))[:1]:
         return {**x, 'tipo': 'giocatore'}
     club = (tutti or {}).get(pid, (None, None, pid.rsplit('_', 1)[0]))[2]

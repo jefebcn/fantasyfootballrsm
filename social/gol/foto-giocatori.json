@@ -8,7 +8,8 @@
   "a giocatore dagli album FSGC su Drive (1ª, 2ª, 3ª, 7ª, 8ª giornata e ottavi di Coppa Titano): la prima resta quella",
   "delle storie dei gol; qualita' 3 = nome grande e nitido, 2 = buono. Usate anche dal Testa a testa del mercoledi'.",
   "Omonimi della Folgore (Alex, 12/12: «Augusto e Azael non devono più essere confusi»): Augusto Garcia Rufer = folgore_23, n.11; Azael Garcia Rufer = folgore_14, n.23 (sulla maglia «GARCIA RUFER AZ»). Tre foto del 23 erano sotto Augusto: spostate. Il numero va controllato sulla distinta di quella partita (tests/foto-omonimi.test.js).",
-  "fronte: true = ritaglio verticale dal catalogo foto (Flickr FSGC, dic 2026), viso di fronte riconosciuto col numero; in bucket storie/foto-giocatori/<id>/. Le storie lo preferiscono."
+  "fronte: true = ritaglio verticale dal catalogo foto (Flickr FSGC, dic 2026), viso di fronte riconosciuto col numero; in bucket storie/foto-giocatori/<id>/. Le storie lo preferiscono.",
+  "verificata: foto controllata a mano il 13/12 (Alex: «controlla sempre che esca con la persona giusta e che si veda»): il giocatore nominato e' nel punto a fuoco della storia, col numero o il nome leggibile. scartata: perche' non si usa. Le storie usano solo foto fronte o verificata, mai le altre: una foto nuova va controllata prima (tests/storie-gol-foto.test.js)."
  ],
  "domagnano_23": [
   {
@@ -107,7 +108,8 @@
    "credito": "©FSGC/Palmieri",
    "centro": 0.45,
    "nota": "Brolli in maglia bianca al centro",
-   "didascalia": "Christian Brolli, capitano della Folgore, in azione durante la sfida di coppa con la Libertas"
+   "didascalia": "Christian Brolli, capitano della Folgore, in azione durante la sfida di coppa con la Libertas",
+   "verificata": "13/12"
   },
   {
    "id": 55637710042,
@@ -117,7 +119,8 @@
    "nota": "Brolli di spalle, 28, in area, maglia bianca",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55637710042/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519498599,
@@ -127,7 +130,8 @@
    "nota": "Brolli di spalle, 28, capitano maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519498599/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55619180874,
@@ -167,7 +171,8 @@
    "credito": "©FSGC/Novelli",
    "centro": 0.5,
    "nota": "Augusto Garcia Rufer che esulta, maglia rossa",
-   "didascalia": "L'esultanza alla Dan Ndoye di Augusto Garcia Rufer, salito a quattro reti in campionato"
+   "didascalia": "L'esultanza alla Dan Ndoye di Augusto Garcia Rufer, salito a quattro reti in campionato",
+   "verificata": "13/12"
   }
  ],
  "trepenne_14": [
@@ -177,7 +182,8 @@
    "credito": "©FSGC/Onofri",
    "centro": 0.5,
    "nota": "Ceccaroli, 11 nero, festeggia coi tifosi",
-   "didascalia": "Ceccaroli festeggia coi propri tifosi la rete del 2-0 Tre Penne"
+   "didascalia": "Ceccaroli festeggia coi propri tifosi la rete del 2-0 Tre Penne",
+   "verificata": "13/12"
   },
   {
    "id": 2395,
@@ -185,17 +191,19 @@
    "credito": "©FSGC/Onofri",
    "centro": 0.53,
    "nota": "il rigore di Ceccaroli",
-   "didascalia": "Il rigore di Ceccaroli che ha sigillato l'ultimo successo del Tre Penne"
+   "didascalia": "Il rigore di Ceccaroli che ha sigillato l'ultimo successo del Tre Penne",
+   "scartata": "nessun numero o nome leggibile, tre giocatori in maglia nera: non si sa chi sia Ceccaroli"
   },
   {
    "id": 55617547056,
    "foto": "https://drive.google.com/uc?export=download&id=1kN2GsAUrIgF11qzI1zqjTEEj244N7K2t",
    "credito": "©FSGC/Novelli",
-   "centro": 0.8,
+   "centro": 0.67,
    "nota": "Ceccaroli di spalle, 11, maglia nera, col pallone",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617547056/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55641094005,
@@ -235,7 +243,8 @@
    "credito": "©FSGC/Novelli",
    "centro": 0.66,
    "nota": "Pieri di spalle col 9, al tiro: il gol del 2-1",
-   "didascalia": "Il gol del 2-1 di Pieri, su assist di Peluso"
+   "didascalia": "Il gol del 2-1 di Pieri, su assist di Peluso",
+   "verificata": "13/12"
   },
   {
    "id": 2331,
@@ -243,7 +252,8 @@
    "credito": "©FSGC/Pierini",
    "centro": 0.3,
    "nota": "Pieri a sinistra, maglia nera",
-   "didascalia": "Riccardo Pieri (a sinistra) in azione contro Maurizio Parisi durante Cailungo-Tre Penne"
+   "didascalia": "Riccardo Pieri (a sinistra) in azione contro Maurizio Parisi durante Cailungo-Tre Penne",
+   "verificata": "13/12"
   },
   {
    "id": 55639696882,
@@ -253,7 +263,8 @@
    "nota": "Pieri di spalle, 9, esultanza di squadra, maglia nera",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639696882/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Pieri (9) è al bordo sinistro della foto: resta nella parte sfumata, nel chiaro domina Ferrari 5"
   },
   {
    "id": 55641093350,
@@ -271,9 +282,10 @@
    "id": 2317,
    "foto": "https://www.fsgc.sm/cdn/news/campionato-hassler-show-e-il-murata-vince-dopo-quasi-un-anno-lacademy-blocca-la-fiorita/2317/1200x670.jpg",
    "credito": "©FSGC/Onofri",
-   "centro": 0.62,
+   "centro": 0.53,
    "nota": "Hassler esulta, maglia rosa",
-   "didascalia": "Luca Hassler è l'assoluto protagonista del pomeriggio: l'attaccante del Murata segna tre gol nel 4-1 al Pennarossa"
+   "didascalia": "Luca Hassler è l'assoluto protagonista del pomeriggio: l'attaccante del Murata segna tre gol nel 4-1 al Pennarossa",
+   "verificata": "13/12"
   },
   {
    "id": 55493964867,
@@ -283,7 +295,8 @@
    "nota": "Hassler di spalle, 10, in corsa (maglia bianconera)",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55493964867/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55510809942,
@@ -293,7 +306,8 @@
    "nota": "Hassler di spalle, 10, esulta, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510809942/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55510812212,
@@ -323,7 +337,8 @@
    "credito": "©FSGC/Novelli",
    "centro": 0.42,
    "nota": "Federico Benedettini, 20 gialloblu",
-   "didascalia": "Federico Benedettini ha griffato una doppietta nel 5-2 del Tre Fiori sul Pennarossa"
+   "didascalia": "Federico Benedettini ha griffato una doppietta nel 5-2 del Tre Fiori sul Pennarossa",
+   "verificata": "13/12"
   },
   {
    "id": 55499300289,
@@ -333,7 +348,8 @@
    "nota": "Benedettini di spalle, 20 (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499300289/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55507458347,
@@ -343,7 +359,8 @@
    "nota": "Benedettini di spalle, 20, maglia granata, in corsa",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55507458347/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55642242611,
@@ -383,7 +400,8 @@
    "credito": "©FSGC/Palmieri",
    "centro": 0.6,
    "nota": "Gjoni al tiro, maglia verde",
-   "didascalia": "la rete di Gjoni ha deciso la supersfida in favore della Virtus"
+   "didascalia": "la rete di Gjoni ha deciso la supersfida in favore della Virtus",
+   "scartata": "nessun numero o nome visibile (controllo finale)"
   },
   {
    "id": 55639111870,
@@ -393,7 +411,8 @@
    "nota": "Gjoni di spalle, 97, braccia alzate, maglia rosa (nebbia)",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639111870/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518330737,
@@ -403,7 +422,8 @@
    "nota": "Gjoni di spalle, 97, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518330737/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_13": [
@@ -411,9 +431,10 @@
    "id": 2318,
    "foto": "https://www.fsgc.sm/cdn/news/coppa-titano-2026-2027-ci-siamo-/2318/1200x670.jpg",
    "credito": "©FSGC/Montanari",
-   "centro": 0.7,
+   "centro": 0.57,
    "nota": "Cuzzilla di spalle col nome e il 18, maglia granata",
-   "didascalia": "Il Tre Fiori di Danilo Girolomoni è atteso dal derby con il Fiorentino"
+   "didascalia": "Il Tre Fiori di Danilo Girolomoni è atteso dal derby con il Fiorentino",
+   "verificata": "13/12"
   },
   {
    "id": 55507457392,
@@ -423,17 +444,19 @@
    "nota": "Cuzzilla di spalle, 18, esulta",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55507457392/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55499510805,
    "foto": "https://drive.google.com/uc?export=download&id=1Nt8StkCsqeb30rErKv75tcTRkned60Ux",
    "credito": "©FSGC/Novelli",
-   "centro": 0.8,
+   "centro": 0.61,
    "nota": "Cuzzilla di spalle, 18 (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499510805/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508462921,
@@ -461,9 +484,10 @@
    "id": 2429,
    "foto": "https://www.fsgc.sm/cdn/news/campionato-tre-penne-fermato-sul-pari-e-agganciato-in-vetta-dalla-virtus/2429/1200x670.jpg",
    "credito": "©FSGC/Montanari",
-   "centro": 0.72,
+   "centro": 0.54,
    "nota": "Pesaresi a destra, maglia granata, contro Pieri",
-   "didascalia": "Pieri (a sinistra) contro Pesaresi: il big match tra Tre Penne e Tre Fiori finisce 0-0"
+   "didascalia": "Pieri (a sinistra) contro Pesaresi: il big match tra Tre Penne e Tre Fiori finisce 0-0",
+   "verificata": "13/12"
   },
   {
    "id": 55618570414,
@@ -473,7 +497,8 @@
    "nota": "Pesaresi di spalle, 12, maglia granata",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618570414/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55517354566,
@@ -483,7 +508,8 @@
    "nota": "Pesaresi di spalle, 12, maglia granata",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517354566/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_14": [
@@ -493,17 +519,19 @@
    "credito": "©FSGC/Montanari",
    "centro": 0.45,
    "nota": "Tomassini al centro che esulta, maglia verde scuro",
-   "didascalia": "Esulta David Tomassini (Cosmos, al centro): suo il gol decisivo per battere 1-0 il San Giovanni"
+   "didascalia": "Esulta David Tomassini (Cosmos, al centro): suo il gol decisivo per battere 1-0 il San Giovanni",
+   "verificata": "13/12"
   },
   {
    "id": 55517361896,
    "foto": "https://drive.google.com/uc?export=download&id=11ZfQ43dktxtgDkJNjBGpMMxHG4Af0aTv",
    "credito": "©FSGC/Montanari",
-   "centro": 0.55,
+   "centro": 0.31,
    "nota": "Tomassini di spalle, 14, in contrasto, maglia verde",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517361896/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55616543063,
@@ -513,7 +541,8 @@
    "nota": "Tomassini di tre quarti, 11, maglia verde",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616543063/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "juvenes_12": [
@@ -620,10 +649,11 @@
    "id": 55621886612,
    "foto": "https://drive.google.com/uc?export=download&id=1wyPZ9yde5UCLVAg7HoLXxA04yn7RUHWB",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.6,
+   "centro": 0.45,
    "nota": "Iuzzolino di spalle, 23 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55621886612/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55621886612/",
+   "verificata": "13/12"
   },
   {
    "id": 55622264453,
@@ -632,7 +662,8 @@
    "centro": 0.55,
    "nota": "Iuzzolino di spalle, 23 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55622264453/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55622264453/",
+   "verificata": "13/12"
   },
   {
    "id": 55523874006,
@@ -642,7 +673,8 @@
    "nota": "Iuzzolino di spalle, 23, maglia verde",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55523874006/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518994790,
@@ -683,7 +715,8 @@
    "centro": 0.2,
    "nota": "Quaranta di spalle, 40 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55621886442/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55621886442/",
+   "verificata": "13/12"
   },
   {
    "id": 55509912048,
@@ -693,7 +726,8 @@
    "nota": "Quaranta di spalle, 40, maglia verde",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509912048/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55615390307,
@@ -703,7 +737,8 @@
    "nota": "Quaranta di spalle, 40, maglia verde, in attesa",
    "didascalia": "Cailungo - Pennarossa — Dogana, 26 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615390307/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55623093469,
@@ -744,7 +779,8 @@
    "centro": 0.8,
    "nota": "Colagiovanni di spalle, 8 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55622882081/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55622882081/",
+   "verificata": "13/12"
   },
   {
    "id": 55518765729,
@@ -754,7 +790,8 @@
    "nota": "Colagiovanni di spalle, 8, in corsa, maglia nera",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518765729/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cailungo_11": [
@@ -765,7 +802,8 @@
    "centro": 0.25,
    "nota": "Nasr Ir di spalle, 3 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55622882566/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55622882566/",
+   "verificata": "13/12"
   },
   {
    "id": 55509956599,
@@ -775,7 +813,8 @@
    "nota": "Ir di spalle, 3 (Nasr Ir), maglia verde",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509956599/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55623025403,
@@ -785,7 +824,8 @@
    "nota": "Nasr Ir di spalle, 3, in pressing, maglia nera",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623025403/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55622883426,
@@ -895,20 +935,22 @@
    "id": 55622263757,
    "foto": "https://drive.google.com/uc?export=download&id=1jk1w1pC5PP_sg9nmAnibt56UAtUS97jn",
    "credito": "©FSGC/Montanari",
-   "centro": 0.68,
+   "centro": 0.57,
    "nota": "Molinari N. di spalle, 10 col nome (maglia bianca)",
    "didascalia": "Pennarossa - San Marino Academy — Montecchio, 31 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55622263757/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55622263757/",
+   "verificata": "13/12"
   },
   {
    "id": 55641269912,
    "foto": "https://drive.google.com/uc?export=download&id=13H62myUvGCoGgHCt22HKqBUDZSGJAA6H",
    "credito": "©FSGC/Novelli",
-   "centro": 0.15,
+   "centro": 0.25,
    "nota": "Molinari N. di spalle (iniziale N. = Nicolas), 10, in corsa, maglia bianca",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55641269912/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55642462669,
@@ -918,7 +960,8 @@
    "nota": "Molinari N. di spalle (iniziale N. = Nicolas), 10, col pallone, maglia bianca",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55642462669/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "academy_11": [
@@ -1210,10 +1253,11 @@
    "id": 55623409401,
    "foto": "https://drive.google.com/uc?export=download&id=15_Avd1A9tzpu28IjqS-mDrahv_Wxp4_B",
    "credito": "©FSGC/Montanari",
-   "centro": 0.82,
+   "centro": 0.62,
    "nota": "Ferraro di spalle, 17 col nome",
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55623409401/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55623409401/",
+   "verificata": "13/12"
   },
   {
    "id": 55517705396,
@@ -1223,7 +1267,8 @@
    "nota": "Ferraro di spalle, 17, maglia bianca, prepartita",
    "didascalia": "Domagnano - Faetano — Acquaviva, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517705396/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55618677745,
@@ -1233,7 +1278,8 @@
    "nota": "Ferraro di spalle, 17, esultanza di squadra",
    "didascalia": "Faetano - Domagnano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618677745/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55617929607,
@@ -1271,10 +1317,11 @@
    "id": 55638704581,
    "foto": "https://drive.google.com/uc?export=download&id=1D3gctZLSfLQSJeZ1aiuWWGwg50DgkdjL",
    "credito": "©FSGC",
-   "centro": 0.85,
+   "centro": 0.73,
    "nota": "Renzi S. di spalle, 44 col nome",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638704581/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638704581/",
+   "verificata": "13/12"
   },
   {
    "id": 55495512830,
@@ -1284,7 +1331,8 @@
    "nota": "Renzi S. di spalle, 44, schieramento (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495512830/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55619083658,
@@ -1294,7 +1342,8 @@
    "nota": "Renzi S. di spalle, 44, maglia nera (iniziale S. = Samuele)",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619083658/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55637718487,
@@ -1387,27 +1436,30 @@
    "centro": 0.25,
    "nota": "Chiaruzzi di spalle",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247541/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247541/",
+   "verificata": "13/12"
   },
   {
    "id": 55508570998,
    "foto": "https://drive.google.com/uc?export=download&id=1TCsKRoBZkFcGRk5Ny9-14l1kL-DpaiIz",
    "credito": "©FSGC",
-   "centro": 0.22,
+   "centro": 0.27,
    "nota": "Chiaruzzi di spalle, 14, maglia blu",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508570998/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55517515714,
    "foto": "https://drive.google.com/uc?export=download&id=1r4T-E7tSPyxKYcMq4WkWx6l4_cTXP1nU",
    "credito": "©FSGC/Montanari",
-   "centro": 0.9,
+   "centro": 0.8,
    "nota": "Chiaruzzi di spalle, 14, in corsa, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517515714/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55639562267,
@@ -1428,7 +1480,8 @@
    "centro": 0.45,
    "nota": "Giambalvo di spalle",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247796/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247796/",
+   "verificata": "13/12"
   },
   {
    "id": 55615397127,
@@ -1438,17 +1491,19 @@
    "nota": "Giambalvo di spalle, 4, maglia rossa, in corsa",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615397127/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55641270092,
    "foto": "https://drive.google.com/uc?export=download&id=1IlB0hOi6oxtCqERLdTh8BGhlykkQXiX0",
    "credito": "©FSGC/Novelli",
-   "centro": 0.85,
+   "centro": 0.7,
    "nota": "Giambalvo di spalle, 4, capitano in pressing, maglia rossa",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55641270092/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55616819985,
@@ -1476,10 +1531,11 @@
    "id": 55642247871,
    "foto": "https://drive.google.com/uc?export=download&id=1y8N0VfXp2fjY89AgrL8I3C1yDkLT9Mbh",
    "credito": "©FSGC/Novelli",
-   "centro": 0.67,
+   "centro": 0.6,
    "nota": "Klyvchuk di spalle",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247871/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642247871/",
+   "verificata": "13/12"
   },
   {
    "id": 55615396572,
@@ -1489,7 +1545,8 @@
    "nota": "Klyvchuk di spalle, 7, maglia rossa",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615396572/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "murata_20": [
@@ -1497,10 +1554,11 @@
    "id": 55640886249,
    "foto": "https://drive.google.com/uc?export=download&id=1FU9m8JxCsEyPL-JBN0RSVmAmTyLtu8ZP",
    "credito": "©FSGC/Onofri",
-   "centro": 0.7,
+   "centro": 0.57,
    "nota": "Ruocco di spalle, 70",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640886249/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640886249/",
+   "verificata": "13/12"
   },
   {
    "id": 55524221822,
@@ -1510,17 +1568,19 @@
    "nota": "Ruocco di spalle, 70, maglia rosa",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524221822/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Ruocco 70 è al bordo sinistro: resta nella parte sfumata anche spostando il centro"
   },
   {
    "id": 55622311652,
    "foto": "https://drive.google.com/uc?export=download&id=1JmKz_ViPZj315izAXV0HjLF1Xrp3yEZP",
    "credito": "©FSGC/Novelli",
-   "centro": 0.35,
+   "centro": 0.21,
    "nota": "Ruocco di spalle, 70, in corsa, maglia bianconera",
    "didascalia": "Tre Fiori - Murata — Fiorentino, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55622311652/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55525239556,
@@ -1551,7 +1611,8 @@
    "centro": 0.42,
    "nota": "Scarcella di spalle",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640888199/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640888199/",
+   "verificata": "13/12"
   },
   {
    "id": 55518330737,
@@ -1561,17 +1622,19 @@
    "nota": "Scarcella di spalle, 8, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518330737/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55640825388,
    "foto": "https://drive.google.com/uc?export=download&id=1uO0TaGhOs7Omxuol0Zx9GFO2zBmmsHzz",
    "credito": "©FSGC/Onofri",
-   "centro": 0.15,
+   "centro": 0.21,
    "nota": "Scarcella di spalle, 8, in corsa, maglia rosa (Murata)",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640825388/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519450618,
@@ -1714,17 +1777,19 @@
    "centro": 0.5,
    "nota": "Azzurro di spalle, 99, festa con Ledesma",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640828593/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640828593/",
+   "verificata": "13/12"
   },
   {
    "id": 55495144564,
    "foto": "https://drive.google.com/uc?export=download&id=1KG81p3hflgdmkgycXN_G4OfTcLqcMrRX",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.75,
+   "centro": 0.53,
    "nota": "Azzurro di spalle, 99, esulta (maglia celeste)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495144564/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508352707,
@@ -1734,7 +1799,8 @@
    "nota": "Azzurro di spalle, 99, maglia celeste",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508352707/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55639701212,
@@ -1837,7 +1903,8 @@
    "centro": 0.47,
    "nota": "Gregorio di spalle, 6",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55641097885/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55641097885/",
+   "verificata": "13/12"
   },
   {
    "id": 55510117812,
@@ -1847,7 +1914,8 @@
    "nota": "Gregorio di spalle, 6, maglia granata",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510117812/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Gregorio (6) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata"
   },
   {
    "id": 55523876346,
@@ -1857,7 +1925,8 @@
    "nota": "Gregorio di spalle, 6, maglia bianca",
    "didascalia": "Virtus - Libertas — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55523876346/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519341051,
@@ -1898,7 +1967,8 @@
    "centro": 0.25,
    "nota": "Greco di spalle, 34",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55641097750/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55641097750/",
+   "verificata": "13/12"
   }
  ],
  "libertas_3": [
@@ -1906,10 +1976,11 @@
    "id": 55640891329,
    "foto": "https://drive.google.com/uc?export=download&id=1gtAhxq0bcHCMr33A3MGxESrxKPSNpy4X",
    "credito": "©FSGC/Onofri",
-   "centro": 0.35,
+   "centro": 0.43,
    "nota": "Vandi di spalle, 20",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640891329/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640891329/",
+   "verificata": "13/12"
   },
   {
    "id": 55495851135,
@@ -1919,7 +1990,8 @@
    "nota": "Vandi di spalle, 20, in corsa (maglia granata)",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495851135/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55510118507,
@@ -1929,7 +2001,8 @@
    "nota": "Vandi di spalle, 20, maglia granata, palla al piede",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510118507/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519449938,
@@ -1970,7 +2043,8 @@
    "centro": 0.2,
    "nota": "Guglielmo di spalle, 8",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55639701402/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55639701402/",
+   "scartata": "è sul bordo sinistro: metà del corpo resta nella parte sfumata e il ritaglio non può spostarsi più a sinistra"
   },
   {
    "id": 55518332022,
@@ -1980,17 +2054,19 @@
    "nota": "Guglielmo di spalle, 8, maglia granata, con Socciarelli",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518332022/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "due giocatori della stessa squadra uguali in primo piano (controllo finale)"
   },
   {
    "id": 55639701197,
    "foto": "https://drive.google.com/uc?export=download&id=1r2aNnRM-uxO9op7JwlGeT0cn1GQj1FxJ",
    "credito": "©FSGC/Onofri",
-   "centro": 0.25,
+   "centro": 0.44,
    "nota": "Guglielmo di spalle, 8, maglia bianca",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639701197/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "libertas_9": [
@@ -1998,20 +2074,22 @@
    "id": 55639701952,
    "foto": "https://drive.google.com/uc?export=download&id=1EO7qU04VkSsxgdxwQasGTAvlmzIdeCRp",
    "credito": "©FSGC/Onofri",
-   "centro": 0.5,
+   "centro": 0.4,
    "nota": "Cristiani di spalle, 30",
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55639701952/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55639701952/",
+   "verificata": "13/12"
   },
   {
    "id": 55511129111,
    "foto": "https://drive.google.com/uc?export=download&id=1eJYFFjw-AgsI75oczkrAAAEow7yj5-xe",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.3,
+   "centro": 0.38,
    "nota": "Cristiani di spalle, 30, maglia granata",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511129111/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "cailungo_4": [
@@ -2022,7 +2100,8 @@
    "centro": 0.85,
    "nota": "Santi di spalle, 5",
    "didascalia": "Cailungo - Tre Fiori — Domagnano, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642660915/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642660915/",
+   "verificata": "13/12"
   },
   {
    "id": 55509914423,
@@ -2032,7 +2111,8 @@
    "nota": "Santi di spalle, 5, maglia verde",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509914423/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55523976833,
@@ -2042,7 +2122,8 @@
    "nota": "Santi di spalle, 5, maglia verde",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55523976833/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55616401701,
@@ -2083,7 +2164,8 @@
    "centro": 0.2,
    "nota": "Zonzini di spalle, 6",
    "didascalia": "Cailungo - Tre Fiori — Domagnano, 8 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55642389363/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55642389363/",
+   "verificata": "13/12"
   },
   {
    "id": 55622264343,
@@ -2093,17 +2175,19 @@
    "nota": "Zonzini di spalle, 6, in pressing, maglia nera",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55622264343/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55642242506,
    "foto": "https://drive.google.com/uc?export=download&id=1fXGCOD4oHqDFgQY9RLJPU7vAxJ8-bYY8",
    "credito": "©FSGC/Novelli",
-   "centro": 0.4,
+   "centro": 0.35,
    "nota": "Zonzini di spalle, 6, in corsa, maglia nera",
    "didascalia": "Cailungo - Tre Fiori — Domagnano, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55642242506/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_9": [
@@ -2114,7 +2198,8 @@
    "centro": 0.55,
    "nota": "Matteoni di spalle, 6, maglia gialloverde",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55640122823/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55640122823/",
+   "verificata": "13/12"
   },
   {
    "id": 55640183034,
@@ -2124,7 +2209,8 @@
    "nota": "Matteoni di spalle, 6, maglia gialloverde",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640183034/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_23": [
@@ -2153,10 +2239,11 @@
    "id": 55638987412,
    "foto": "https://drive.google.com/uc?export=download&id=1Up2JOFouh6_S_ST5i9hv5i8ny1MXe9De",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.3,
+   "centro": 0.47,
    "nota": "Arba di spalle, 90, maglia azzurra",
    "didascalia": "Juvenes Dogana - Pennarossa — Acquaviva, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638987412/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638987412/",
+   "verificata": "13/12"
   }
  ],
  "juvenes_15": [
@@ -2164,10 +2251,11 @@
    "id": 55638987412,
    "foto": "https://drive.google.com/uc?export=download&id=1uMla0BAeFdivjpCuaokKbfCTbTjRXKGu",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.8,
+   "centro": 0.68,
    "nota": "Merli di spalle, 30, maglia nera",
    "didascalia": "Juvenes Dogana - Pennarossa — Acquaviva, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638987412/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638987412/",
+   "verificata": "13/12"
   },
   {
    "id": 55526457515,
@@ -2177,7 +2265,8 @@
    "nota": "Merli di spalle col pallone, 30, maglia nera",
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526457515/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "juvenes_11": [
@@ -2188,27 +2277,30 @@
    "centro": 0.25,
    "nota": "Aprea di spalle che esulta, 77",
    "didascalia": "Juvenes Dogana - Pennarossa — Acquaviva, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638809834/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638809834/",
+   "verificata": "13/12"
   },
   {
    "id": 55621886032,
    "foto": "https://drive.google.com/uc?export=download&id=1AI5XimjxP5DWitjkzNM3Zur4kdHzzM5r",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.75,
+   "centro": 0.54,
    "nota": "Aprea di spalle, 77, in corsa, maglia biancorossa",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55621886032/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55623025393,
    "foto": "https://drive.google.com/uc?export=download&id=16coUeXtTGfNzSM62YxFd1vwiz5q17H5X",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.4,
+   "centro": 0.37,
    "nota": "Aprea di spalle, 77, esulta coi compagni, maglia biancorossa",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623025393/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "juvenes_14": [
@@ -2237,10 +2329,11 @@
    "id": 55638696411,
    "foto": "https://drive.google.com/uc?export=download&id=1uv_Ll5A3OKFgHcUrlZWANJEYlc1oswMJ",
    "credito": "©FSGC/Montanari",
-   "centro": 0.55,
+   "centro": 0.48,
    "nota": "Gori di spalle nella nebbia, 15, maglia rosa",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55638696411/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55638696411/",
+   "verificata": "13/12"
   },
   {
    "id": 55519724445,
@@ -2250,17 +2343,19 @@
    "nota": "Gori di spalle, 15, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519724445/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Gori (15) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata; nella parte chiara domina un compagno"
   },
   {
    "id": 55617957122,
    "foto": "https://drive.google.com/uc?export=download&id=1Br8j1kCD6MX83ndC0fgWLNe1dlkFMypi",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.85,
+   "centro": 0.74,
    "nota": "Gori di spalle, 15, maglia verde",
    "didascalia": "Virtus - Murata — Fiorentino, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617957122/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55639112985,
@@ -2281,7 +2376,8 @@
    "centro": 0.2,
    "nota": "Tampellini di spalle nella nebbia, 9",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55637615812/",
+   "scartata": "Tampellini (9) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata, e c'è nebbia"
   },
   {
    "id": 55510179215,
@@ -2291,7 +2387,8 @@
    "nota": "Tampellini di spalle, 9, esulta, maglia bianca",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510179215/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495116274,
@@ -2301,7 +2398,8 @@
    "nota": "Tampellini di spalle, 9, esulta (maglia rossonera)",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495116274/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "piccolo in mezzo al gruppo (controllo finale)"
   },
   {
    "id": 55639112825,
@@ -2339,10 +2437,11 @@
    "id": 55496253487,
    "foto": "https://drive.google.com/uc?export=download&id=1Qe-id9dou5-Nkj0RliQkNVIZGa0m05fJ",
    "credito": "©FSGC/Pierini",
-   "centro": 0.53,
+   "centro": 0.46,
    "nota": "Cremonini di spalle, 10, maglia gialloverde",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55496253487/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55496253487/",
+   "verificata": "13/12"
   },
   {
    "id": 55517746520,
@@ -2352,7 +2451,8 @@
    "nota": "Cremonini di spalle, 10, maglia verde",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517746520/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495851135,
@@ -2362,7 +2462,8 @@
    "nota": "Cremonini di spalle, 10, in corsa (maglia gialla)",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495851135/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "cosmos_20": [
@@ -2370,10 +2471,11 @@
    "id": 55497627630,
    "foto": "https://drive.google.com/uc?export=download&id=1T-AzZdH-Fp7g9ddSEAsuKo4RVsVQO7v2",
    "credito": "©FSGC/Pierini",
-   "centro": 0.4,
+   "centro": 0.46,
    "nota": "Grandicelli di spalle, 28",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55497627630/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55497627630/",
+   "verificata": "13/12"
   },
   {
    "id": 55640391910,
@@ -2383,17 +2485,19 @@
    "nota": "Grandicelli di spalle, 28, col pallone, maglia gialloverde",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640391910/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55496253632,
    "foto": "https://drive.google.com/uc?export=download&id=1xm_CxULbT7bfmn7bQwYjdtJgTyx7QFwG",
    "credito": "©FSGC/Pierini",
-   "centro": 0.7,
+   "centro": 0.42,
    "nota": "Grandicelli di spalle, 28 (maglia gialla)",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55496253632/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_8": [
@@ -2465,7 +2569,8 @@
    "centro": 0.55,
    "nota": "Tomassini di spalle, 10 «RAMON», col braccio di capitano",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55497346063/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55497346063/",
+   "verificata": "13/12"
   }
  ],
  "libertas_22": [
@@ -2473,20 +2578,22 @@
    "id": 55497408514,
    "foto": "https://drive.google.com/uc?export=download&id=1QI5mMPyMqpZJhza4M_jHimJ4l7uG8UPx",
    "credito": "©FSGC/Pierini",
-   "centro": 0.6,
+   "centro": 0.49,
    "nota": "Melandri di spalle, 7",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55497408514/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55497408514/",
+   "verificata": "13/12"
   },
   {
    "id": 55618967261,
    "foto": "https://drive.google.com/uc?export=download&id=1_h0euwfh9e6XZXYcMyOTp1elTGvvhGyb",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.55,
+   "centro": 0.46,
    "nota": "Melandri di tre quarti, 7, maglia granata, calcia",
    "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618967261/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "folgore_12": [
@@ -2568,7 +2675,8 @@
    "centro": 0.5,
    "nota": "Touré di spalle che esulta, 26",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336520/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336520/",
+   "scartata": "piccolo in mezzo al gruppo (controllo finale)"
   },
   {
    "id": 55509912048,
@@ -2578,7 +2686,8 @@
    "nota": "Touré di spalle, 26, maglia bianca",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509912048/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518328462,
@@ -2588,7 +2697,8 @@
    "nota": "Touré di spalle, 26, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518328462/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55495056478,
@@ -2626,10 +2736,11 @@
    "id": 55495336520,
    "foto": "https://drive.google.com/uc?export=download&id=1poq3XalVNGPTvXSn9jWK74aGs9GNuSFw",
    "credito": "©FSGC/Izzo",
-   "centro": 0.38,
+   "centro": 0.29,
    "nota": "Marini di spalle che esulta, 21",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336520/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336520/",
+   "verificata": "13/12"
   },
   {
    "id": 55510177360,
@@ -2639,7 +2750,8 @@
    "nota": "Marini di spalle, 21, maglia bianca",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510177360/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55639112350,
@@ -2649,7 +2761,8 @@
    "nota": "Marini di spalle, 21, col pallone, maglia bianca (nebbia)",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639112350/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55493965857,
@@ -2687,10 +2800,11 @@
    "id": 55495336010,
    "foto": "https://drive.google.com/uc?export=download&id=1WETThDWD7PFWSaloTi8eZdQ4_XaWOCdj",
    "credito": "©FSGC/Izzo",
-   "centro": 0.33,
+   "centro": 0.47,
    "nota": "Battistini di spalle, 25",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336010/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336010/",
+   "verificata": "13/12"
   },
   {
    "id": 55638836983,
@@ -2700,7 +2814,8 @@
    "nota": "Battistini di spalle, 25, in pressing, maglia bianca (nebbia)",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638836983/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519341646,
@@ -2710,7 +2825,8 @@
    "nota": "Battistini di spalle, 25, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519341646/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495115619,
@@ -2731,7 +2847,8 @@
    "centro": 0.68,
    "nota": "Fabbri di spalle che esulta, 6",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336010/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55495336010/",
+   "verificata": "13/12"
   },
   {
    "id": 55510177360,
@@ -2741,7 +2858,8 @@
    "nota": "Fabbri di spalle, 6, maglia bianca",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510177360/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519723515,
@@ -2751,7 +2869,8 @@
    "nota": "Fabbri di spalle, 6, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519723515/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_13": [
@@ -2762,7 +2881,8 @@
    "centro": 0.52,
    "nota": "Belward di spalle che indica il cielo, 80",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55496540752/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55496540752/",
+   "verificata": "13/12"
   },
   {
    "id": 55518995020,
@@ -2772,17 +2892,19 @@
    "nota": "Belward di spalle, 80, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518995020/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55616535883,
    "foto": "https://drive.google.com/uc?export=download&id=1DF4UrQqhMClMHAmvNuH2ru_7hMv7SQO1",
    "credito": "©FSGC/Mularoni",
-   "centro": 0.5,
+   "centro": 0.55,
    "nota": "Belward di spalle, 80, maglia azzurra, esulta coi compagni",
    "didascalia": "Cailungo - Pennarossa — Dogana, 26 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616535883/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55499297624,
@@ -2820,10 +2942,11 @@
    "id": 55497244306,
    "foto": "https://drive.google.com/uc?export=download&id=1AKJ17oI6n21uexRNlQPlboibb3fjSYiU",
    "credito": "©FSGC/Pierini",
-   "centro": 0.62,
+   "centro": 0.51,
    "nota": "Bartoli di spalle, 77, maglia nera",
    "didascalia": "San Giovanni - Tre Penne — Montecchio, 29 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55497244306/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55497244306/",
+   "verificata": "13/12"
   },
   {
    "id": 55617762609,
@@ -2833,17 +2956,19 @@
    "nota": "Bartoli di spalle, 77, maglia nera, saluto prepartita",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617762609/",
-   "qualita": 3
+   "qualita": 3,
+   "scartata": "è sul bordo sinistro: metà del corpo resta nella parte sfumata e il ritaglio non può spostarsi più a sinistra"
   },
   {
    "id": 55497631485,
    "foto": "https://drive.google.com/uc?export=download&id=1t37w-VQp_rCVb5yhPIoe1CBTnKnqg2R4",
    "credito": "©FSGC/Pierini",
-   "centro": 0.3,
+   "centro": 0.4,
    "nota": "Bartoli di spalle, 77, col pallone (maglia nera)",
    "didascalia": "San Giovanni - Tre Penne — Montecchio, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55497631485/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55617966095,
@@ -2864,7 +2989,8 @@
    "centro": 0.42,
    "nota": "Amadori di spalle che festeggia coi compagni, 9, maglia nera",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55495290499/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55495290499/",
+   "scartata": "piccolo in mezzo al gruppo (controllo finale)"
   },
   {
    "id": 55493169012,
@@ -2874,7 +3000,8 @@
    "nota": "Amadori di spalle, 9, esulta (maglia nera)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55493169012/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "piccolo in mezzo al gruppo (controllo finale)"
   },
   {
    "id": 55495291819,
@@ -2884,7 +3011,8 @@
    "nota": "Amadori di spalle, 9 (maglia nera)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495291819/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "domagnano_25": [
@@ -2956,7 +3084,8 @@
    "centro": 0.58,
    "nota": "Rigoni di spalle, 3, con compagni dopo il gol (maglia giallorossa)",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508799855/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508799855/",
+   "verificata": "13/12"
   },
   {
    "id": 55622412667,
@@ -2966,17 +3095,19 @@
    "nota": "Rigoni di spalle, 3, in corsa, maglia nera",
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55622412667/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518088350,
    "foto": "https://drive.google.com/uc?export=download&id=1pCd_n5t29s7Rsgx83bEZADQ3mT_SjpfW",
    "credito": "©FSGC/Ronconi",
-   "centro": 0.47,
+   "centro": 0.52,
    "nota": "Rigoni di spalle, 3, palla al piede, maglia bianca",
    "didascalia": "Domagnano - Faetano — Acquaviva, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518088350/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55494940256,
@@ -3017,17 +3148,19 @@
    "centro": 0.5,
    "nota": "Osmani di spalle, 55, palla al piede (maglia blu)",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55507422857/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55507422857/",
+   "verificata": "13/12"
   },
   {
    "id": 55525239601,
    "foto": "https://drive.google.com/uc?export=download&id=1rgTiSW5DJ4A_jaEgEKdyF-CUNtpRxEVy",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.8,
+   "centro": 0.68,
    "nota": "Osmani di spalle, 55, maglia blu",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525239601/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55508799310,
@@ -3037,7 +3170,8 @@
    "nota": "Osmani di spalle, 55, maglia blu",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508799310/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55525240611,
@@ -3078,7 +3212,8 @@
    "centro": 0.55,
    "nota": "D'Angeli di spalle, 11, palla al piede (maglia blu)",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508836670/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508836670/",
+   "verificata": "13/12"
   },
   {
    "id": 55517361461,
@@ -3088,17 +3223,19 @@
    "nota": "D'Angeli di spalle, 11, capitano palla al piede, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517361461/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55508465851,
    "foto": "https://drive.google.com/uc?export=download&id=1o72olXsxc_r27GtjMMFcxRLVVbPA-C8s",
    "credito": "©FSGC",
-   "centro": 0.4,
+   "centro": 0.34,
    "nota": "D'Angeli di spalle, 11, maglia blu, in corsa",
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508465851/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55517746515,
@@ -3129,7 +3266,8 @@
    "centro": 0.45,
    "nota": "Ben Kacem di spalle, 27, primo piano (maglia granata)",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508463296/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508463296/",
+   "verificata": "13/12"
   },
   {
    "id": 55517353426,
@@ -3139,17 +3277,19 @@
    "nota": "Ben Kacem di tre quarti, 27, maglia granata",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517353426/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55618776405,
    "foto": "https://drive.google.com/uc?export=download&id=1Gke096nGvHyUMFW-qjndMJiFslu_6O8y",
    "credito": "©FSGC/Mularoni",
-   "centro": 0.4,
+   "centro": 0.37,
    "nota": "Ben Kacem di spalle, 27, esultanza di squadra",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618776405/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508463091,
@@ -3190,7 +3330,8 @@
    "centro": 0.2,
    "nota": "Bernardi di spalle, 10 (maglia granata)",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508568903/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508568903/",
+   "scartata": "nome sulla maglia non leggibile con sicurezza (controllo finale)"
   },
   {
    "id": 55499515265,
@@ -3200,7 +3341,8 @@
    "nota": "Bernardi di spalle, 10, mani in testa (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499515265/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55623521664,
@@ -3210,7 +3352,8 @@
    "nota": "Bernardi di spalle, 10, esultanza di squadra, maglia gialla",
    "didascalia": "Tre Fiori - Murata — Fiorentino, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623521664/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55642242506,
@@ -3414,27 +3557,30 @@
    "centro": 0.55,
    "nota": "De Lucia di spalle, 34, esultanza di squadra (maglia verde-nera)",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508565389/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508565389/",
+   "verificata": "13/12"
   },
   {
    "id": 55499447904,
    "foto": "https://drive.google.com/uc?export=download&id=1nSmjaJ8iIpzqORNFluhbCERtrJfCZ_6q",
    "credito": "©FSGC/Montanari",
-   "centro": 0.62,
+   "centro": 0.52,
    "nota": "De Lucia di spalle, 34, col pallone (maglia rosa)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499447904/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55509468368,
    "foto": "https://drive.google.com/uc?export=download&id=14ykw1KXdcYta1Ky7dHhzH1mMRnQN9YEw",
    "credito": "©FSGC/Novelli",
-   "centro": 0.6,
+   "centro": 0.45,
    "nota": "De Lucia di spalle, 34, esulta",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509468368/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55509468333,
@@ -3455,7 +3601,8 @@
    "centro": 0.45,
    "nota": "Cecconi di spalle, 32 (maglia verde)",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55509802626/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55509802626/",
+   "verificata": "13/12"
   },
   {
    "id": 55495333345,
@@ -3465,7 +3612,8 @@
    "nota": "Cecconi di spalle, 32, in corsa col pallone (maglia verde)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495333345/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55615389397,
@@ -3475,7 +3623,8 @@
    "nota": "Cecconi di spalle, 32, maglia verde, in corsa",
    "didascalia": "Cailungo - Pennarossa — Dogana, 26 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615389397/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Cecconi è sul bordo sinistro, quasi tutto nella parte sfumata e piccolo; il ritaglio non può spostarsi"
   },
   {
    "id": 55510177705,
@@ -3516,7 +3665,8 @@
    "centro": 0.52,
    "nota": "Bernardi di spalle, 7, accanto a Costa (maglia verde)",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55508798077/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55508798077/",
+   "verificata": "13/12"
   },
   {
    "id": 55495333295,
@@ -3526,7 +3676,8 @@
    "nota": "Bernardi di spalle, 7, in corsa (maglia verde)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495333295/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "folgore_21": [
@@ -3534,10 +3685,11 @@
    "id": 55509957664,
    "foto": "https://drive.google.com/uc?export=download&id=1XjHjZTdqm32k1E5Tx-qWy42-moIzI_HM",
    "credito": "©FSGC/Onofri",
-   "centro": 0.15,
+   "centro": 0.28,
    "nota": "Pierri di spalle, 10, in corsa (maglia bianca)",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55509957664/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55509957664/",
+   "verificata": "13/12"
   }
  ],
  "folgore_18": [
@@ -3589,7 +3741,8 @@
    "centro": 0.45,
    "nota": "Zavoli D. di spalle, 5, maglia blu Academy",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511768076/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511768076/",
+   "verificata": "13/12"
   },
   {
    "id": 55525925493,
@@ -3599,17 +3752,19 @@
    "nota": "Zavoli D. di spalle, 5, maglia blu scuro (anche Ciacci 26)",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525925493/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511625996,
    "foto": "https://drive.google.com/uc?export=download&id=1BxpW_jbyRjsMVbwcp9TwyHKVxCBeZ1UQ",
    "credito": "©FSGC",
-   "centro": 0.4,
+   "centro": 0.46,
    "nota": "Zavoli di spalle, 5 (Zavoli D.), maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511625996/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511768036,
@@ -3627,10 +3782,11 @@
    "id": 55511128346,
    "foto": "https://drive.google.com/uc?export=download&id=1LxEL8-7NeUlkxwJrOY4AjDNS19LkH92n",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.25,
+   "centro": 0.35,
    "nota": "Socciarelli di spalle, 22, maglia granata Libertas",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511128346/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511128346/",
+   "verificata": "13/12"
   },
   {
    "id": 55519724000,
@@ -3640,17 +3796,19 @@
    "nota": "Socciarelli di spalle, 22, in corsa, maglia granata",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519724000/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511502270,
    "foto": "https://drive.google.com/uc?export=download&id=1BpooCp1IsYSBfSsUmyjGfKiJWOfhWqfD",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.92,
+   "centro": 0.81,
    "nota": "Socciarelli di spalle, 22, maglia granata",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511502270/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518332022,
@@ -3671,7 +3829,8 @@
    "centro": 0.45,
    "nota": "Capriotti di spalle, 9, esulta, maglia rosa Murata",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511794159/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511794159/",
+   "verificata": "13/12"
   },
   {
    "id": 55640887604,
@@ -3681,7 +3840,8 @@
    "nota": "Capriotti di spalle, 9, capitano, maglia rosa",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640887604/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55524222272,
@@ -3691,7 +3851,8 @@
    "nota": "Capriotti di spalle col pallone, 9, fascia, maglia rosa",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524222272/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511927963,
@@ -3722,7 +3883,8 @@
    "centro": 0.47,
    "nota": "Abouzziane di spalle, 7, esulta coi compagni, maglia azzurra Pennarossa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511823606/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511823606/",
+   "verificata": "13/12"
   },
   {
    "id": 55525991504,
@@ -3732,17 +3894,19 @@
    "nota": "Abouzziane di spalle in contrasto, 7, maglia rossa",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525991504/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55510814872,
    "foto": "https://drive.google.com/uc?export=download&id=1TJ-2MQyVPvro_pjPwVRYjrYLKN_EBgy4",
    "credito": "©FSGC/Onofri",
-   "centro": 0.38,
+   "centro": 0.5,
    "nota": "Abouzziane di spalle, 7, maglia blu, palla al piede",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510814872/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_24": [
@@ -3794,7 +3958,8 @@
    "centro": 0.48,
    "nota": "Ruiz di spalle, 33, maglia nera Tre Penne",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55509246851/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55509246851/",
+   "verificata": "13/12"
   }
  ],
  "cosmos_21": [
@@ -3802,10 +3967,11 @@
    "id": 55509356373,
    "foto": "https://drive.google.com/uc?export=download&id=1fdf-RqlAAf6D_EEWrLF0b5DnZrtYkaot",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.25,
+   "centro": 0.34,
    "nota": "Guidotti di spalle, 80, maglia gialla Cosmos",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55509356373/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55509356373/",
+   "verificata": "13/12"
   },
   {
    "id": 55508239767,
@@ -3815,7 +3981,8 @@
    "nota": "Guidotti di spalle, 80, maglia gialla",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508239767/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55509621015,
@@ -3825,7 +3992,8 @@
    "nota": "Guidotti di spalle, 80, maglia gialla",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509621015/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "academy_24": [
@@ -3836,7 +4004,8 @@
    "centro": 0.55,
    "nota": "Montali di spalle, 17, maglia blu Academy",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55510758907/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55510758907/",
+   "verificata": "13/12"
   },
   {
    "id": 55510758967,
@@ -3846,17 +4015,19 @@
    "nota": "Montali di spalle, 17, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510758967/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511928104,
    "foto": "https://drive.google.com/uc?export=download&id=1Z_3OfnNh2vNBFIa6mjND2AqKxwFSkjV9",
    "credito": "©FSGC",
-   "centro": 0.3,
+   "centro": 0.35,
    "nota": "Montali di spalle, 17, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511928104/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55512143205,
@@ -3874,10 +4045,11 @@
    "id": 55511768891,
    "foto": "https://drive.google.com/uc?export=download&id=13sUevuV_qCXRANCx2F0LQoR_oTmi8wKh",
    "credito": "©FSGC",
-   "centro": 0.55,
+   "centro": 0.41,
    "nota": "Molinari G. di spalle, 22, maglia blu Academy",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511768891/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511768891/",
+   "verificata": "13/12"
   }
  ],
  "trepenne_13": [
@@ -3909,7 +4081,8 @@
    "centro": 0.42,
    "nota": "Ulloa di spalle, 11, maglia gialla Cosmos",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55509246361/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55509246361/",
+   "verificata": "13/12"
   },
   {
    "id": 55517362236,
@@ -3919,7 +4092,8 @@
    "nota": "Ulloa di spalle, 11, palla al piede, maglia verde",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517362236/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55509620770,
@@ -3929,7 +4103,8 @@
    "nota": "Ulloa di spalle, 11, maglia gialla",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509620770/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_6": [
@@ -3940,17 +4115,19 @@
    "centro": 0.85,
    "nota": "Grandoni di spalle, 23, maglia bianca La Fiorita",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55510766767/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55510766767/",
+   "verificata": "13/12"
   },
   {
    "id": 55521643077,
    "foto": "https://drive.google.com/uc?export=download&id=1wEqx2NVblusnSuxlSyQeYoyjnK8Z9eIW",
    "credito": "©FSGC/Izzo",
-   "centro": 0.35,
+   "centro": 0.47,
    "nota": "Grandoni di spalle, 23, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55521643077/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511777736,
@@ -3960,7 +4137,8 @@
    "nota": "Grandoni di spalle, 23, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511777736/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55522659556,
@@ -3991,7 +4169,8 @@
    "centro": 0.65,
    "nota": "Cirillo di spalle, 47, esulta, maglia azzurra Pennarossa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55511823601/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55511823601/",
+   "verificata": "13/12"
   },
   {
    "id": 55498131607,
@@ -4001,7 +4180,8 @@
    "nota": "Cirillo di spalle, 47, in corsa (maglia rossa)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55498131607/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511823496,
@@ -4011,7 +4191,8 @@
    "nota": "Cirillo di spalle, 47, esulta, maglia blu",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511823496/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55499514740,
@@ -4073,7 +4254,8 @@
    "centro": 0.48,
    "nota": "Scarcella di spalle, 19, maglia nera (Tre Penne)",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55523976668/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523976668/",
+   "verificata": "13/12"
   },
   {
    "id": 55494479217,
@@ -4083,7 +4265,8 @@
    "nota": "Scarcella di spalle, 19, esulta (maglia nera)",
    "didascalia": "San Giovanni - Tre Penne — Montecchio, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494479217/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55615367442,
@@ -4093,7 +4276,8 @@
    "nota": "Scarcella di spalle, 19, maglia nera, esultanza di squadra",
    "didascalia": "Juvenes Dogana - Tre Penne — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615367442/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55617546766,
@@ -4114,7 +4298,8 @@
    "centro": 0.58,
    "nota": "Bottoni di spalle, 32, maglia gialla",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525838876/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525838876/",
+   "verificata": "13/12"
   },
   {
    "id": 55525822131,
@@ -4124,7 +4309,8 @@
    "nota": "Bottoni di spalle, 32, compagno esulta",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525822131/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55525839056,
@@ -4134,7 +4320,8 @@
    "nota": "Bottoni di spalle col pallone, 32",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525839056/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_5": [
@@ -4216,7 +4403,8 @@
    "centro": 0.6,
    "nota": "Donini tre quarti di spalle, 21, maglia gialla",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525944303/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525944303/",
+   "scartata": "sulla maglia c'è DOMINI 21 (Tommaso Domini, stessa partita di cosmos_15#0), non Donini: Luca Donini è il portiere n.15"
   }
  ],
  "fiorentino_22": [
@@ -4265,10 +4453,11 @@
    "id": 55521642392,
    "foto": "https://drive.google.com/uc?export=download&id=14SgU8OvcgjmRKc5AjHpwjXkIzAHHYgdk",
    "credito": "©FSGC/Izzo",
-   "centro": 0.25,
+   "centro": 0.14,
    "nota": "Pintore di spalle, 10, esulta con compagni (blu-rossa)",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55521642392/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55521642392/",
+   "verificata": "13/12"
   }
  ],
  "fiorentino_4": [
@@ -4368,10 +4557,11 @@
    "id": 55522659226,
    "foto": "https://drive.google.com/uc?export=download&id=1LYX1AZ1q1RPgYd-fmTqm1QwmtpmOSJ7A",
    "credito": "©FSGC/Izzo",
-   "centro": 0.75,
+   "centro": 0.87,
    "nota": "Steger di spalle, 77, maglia blu-rossa",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55522659226/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522659226/",
+   "verificata": "13/12"
   }
  ],
  "lafiorita_21": [
@@ -4382,7 +4572,8 @@
    "centro": 0.8,
    "nota": "Serges di spalle, 32, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55522813039/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522813039/",
+   "verificata": "13/12"
   },
   {
    "id": 55522763278,
@@ -4392,7 +4583,8 @@
    "nota": "Serges di spalle col pallone, 32, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522763278/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_22": [
@@ -4400,30 +4592,33 @@
    "id": 55521644327,
    "foto": "https://drive.google.com/uc?export=download&id=1EQnFB_txkYaFD6Mo51O3glL2oLOWSXfj",
    "credito": "©FSGC/Izzo",
-   "centro": 0.78,
+   "centro": 0.65,
    "nota": "Bonetti di spalle, 9, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55521644327/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55521644327/",
+   "verificata": "13/12"
   },
   {
    "id": 55499447509,
    "foto": "https://drive.google.com/uc?export=download&id=1i_zTm_udzd1wvdxVCgsoD8kU5dYJGcsY",
    "credito": "©FSGC/Montanari",
-   "centro": 0.65,
+   "centro": 0.52,
    "nota": "Bonetti di spalle, 9 (maglia bianca)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499447509/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511877598,
    "foto": "https://drive.google.com/uc?export=download&id=1x0ZPriIIP848P9m25zUtNtLPAhkXcfum",
    "credito": "©FSGC",
-   "centro": 0.5,
+   "centro": 0.76,
    "nota": "Bonetti di spalle, 9, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511877598/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55640122773,
@@ -4461,10 +4656,11 @@
    "id": 55522813509,
    "foto": "https://drive.google.com/uc?export=download&id=1VY6vm-cmgQTe9aLLK97A9xNcE41hGScZ",
    "credito": "©FSGC/Izzo",
-   "centro": 0.22,
+   "centro": 0.35,
    "nota": "Guidi di spalle, 90, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55522813509/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522813509/",
+   "verificata": "13/12"
   },
   {
    "id": 55511732948,
@@ -4474,17 +4670,19 @@
    "nota": "Guidi di spalle, 30, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511732948/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55510759832,
    "foto": "https://drive.google.com/uc?export=download&id=1wqo34nT8CLVjhPTTBX5TXqPHKu0A2v7V",
    "credito": "©FSGC",
-   "centro": 0.3,
+   "centro": 0.25,
    "nota": "Guidi di spalle, 30, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510759832/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511939234,
@@ -4502,10 +4700,11 @@
    "id": 55526171488,
    "foto": "https://drive.google.com/uc?export=download&id=1CddP2Xj0qqRd_A9j-4MR5KEBpj6akSX1",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.22,
+   "centro": 0.35,
    "nota": "Pedini di spalle, 11, maglia nera",
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55526171488/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55526171488/",
+   "verificata": "13/12"
   },
   {
    "id": 55617965910,
@@ -4515,7 +4714,8 @@
    "nota": "Pedini di spalle, 11, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617965910/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55517457558,
@@ -4525,7 +4725,8 @@
    "nota": "Pedini di spalle, 11, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517457558/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55526067666,
@@ -4689,27 +4890,30 @@
    "centro": 0.5,
    "nota": "Fratta di spalle, 5, maglia blu",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525394304/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525394304/",
+   "verificata": "13/12"
   },
   {
    "id": 55525239716,
    "foto": "https://drive.google.com/uc?export=download&id=1M3CHxfH4rcC1Sv8BqYGQvRtSlca5QQqs",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.3,
+   "centro": 0.41,
    "nota": "Fratta di spalle col pallone, 5, maglia blu",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525239716/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55525341568,
    "foto": "https://drive.google.com/uc?export=download&id=1ig0qzr-Ckt_d8xj3NuccEnz2OhXM780O",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.68,
+   "centro": 0.47,
    "nota": "Fratta di spalle in contrasto, 5, maglia blu",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525341568/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55525628825,
@@ -4730,7 +4934,8 @@
    "centro": 0.25,
    "nota": "Mozzillo di spalle, 5, maglia rosa",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525628250/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525628250/",
+   "verificata": "13/12"
   },
   {
    "id": 55510814472,
@@ -4740,7 +4945,8 @@
    "nota": "Mozzillo di spalle, 5, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510814472/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "academy_13": [
@@ -4751,7 +4957,8 @@
    "centro": 0.25,
    "nota": "Renzi di spalle, 8, maglia blu scuro",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525821466/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525821466/",
+   "verificata": "13/12"
   },
   {
    "id": 55525974264,
@@ -4761,7 +4968,8 @@
    "nota": "Renzi di spalle col pallone, 8, maglia blu scuro",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525974264/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "faetano_17": [
@@ -4772,7 +4980,8 @@
    "centro": 0.2,
    "nota": "Bernardi di spalle, 9, maglia gialla",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55525974119/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525974119/",
+   "scartata": "Bernardi (9) è al bordo sinistro della foto: anche col ritaglio tutto a sinistra il numero resta nella parte scurita e in chiaro domina un avversario"
   },
   {
    "id": 55495232913,
@@ -4782,17 +4991,19 @@
    "nota": "Bernardi di spalle, 9 (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495232913/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495116161,
    "foto": "https://drive.google.com/uc?export=download&id=1YemiC5Kp5l8Ym-vYD2eD8emlRpisZ0eS",
    "credito": "©FSGC/Ronconi",
-   "centro": 0.6,
+   "centro": 0.53,
    "nota": "Bernardi di spalle, 9 (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495116161/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_7": [
@@ -4803,17 +5014,19 @@
    "centro": 0.43,
    "nota": "Mengucci di spalle, 24, maglia gialla a righe",
    "didascalia": "Tre Fiori - Domagnano — Dogana, 11 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55523068440/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523068440/",
+   "verificata": "13/12"
   },
   {
    "id": 55499134916,
    "foto": "https://drive.google.com/uc?export=download&id=11Z2cSD0BtdO9JHlxLIYXDiFqpb8cmKiA",
    "credito": "©FSGC/Novelli",
-   "centro": 0.68,
+   "centro": 0.62,
    "nota": "Mengucci di spalle, 24, in barriera (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499134916/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55499514585,
@@ -4823,7 +5036,8 @@
    "nota": "Mengucci di spalle, 24 (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499514585/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "virtus_21": [
@@ -4834,17 +5048,19 @@
    "centro": 0.42,
    "nota": "Badalassi di spalle, 95, maglia verde",
    "didascalia": "Virtus - Libertas — Acquaviva, 12 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55523981693/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523981693/",
+   "verificata": "13/12"
   },
   {
    "id": 55638695531,
    "foto": "https://drive.google.com/uc?export=download&id=18RmsQld9xJObneHPBBHMCeGFFbbpS50O",
    "credito": "©FSGC/Montanari",
-   "centro": 0.3,
+   "centro": 0.4,
    "nota": "Badalassi di spalle, 95, col pallone, maglia rosa (nebbia)",
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638695531/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55522859617,
@@ -4854,7 +5070,8 @@
    "nota": "Badalassi di spalle in corsa, 95, maglia verde",
    "didascalia": "Virtus - Libertas — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522859617/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "virtus_15": [
@@ -4865,7 +5082,8 @@
    "centro": 0.27,
    "nota": "Buonocunto di spalle, 10, maglia verde",
    "didascalia": "Virtus - Libertas — Acquaviva, 12 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55523876916/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523876916/",
+   "verificata": "13/12"
   },
   {
    "id": 55524149660,
@@ -4875,7 +5093,8 @@
    "nota": "Buonocunto di spalle, 10, maglia verde",
    "didascalia": "Virtus - Libertas — Fiorentino, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524149660/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519496154,
@@ -4885,7 +5104,8 @@
    "nota": "Buonocunto di spalle, 10, capitano maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519496154/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519725785,
@@ -4913,20 +5133,22 @@
    "id": 55517509124,
    "foto": "https://drive.google.com/uc?export=download&id=1IGf4YXQP-AV0Sqrzl8LXJ-Yl99uPC3x8",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.72,
+   "centro": 0.55,
    "nota": "Prandelli di spalle, 9, maglia rossa, fascia da capitano",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517509124/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517509124/",
+   "verificata": "13/12"
   },
   {
    "id": 55508616079,
    "foto": "https://drive.google.com/uc?export=download&id=1zXT7owYRfIZ3Ob1lr8nYhunh1Ftnwqu9",
    "credito": "©FSGC/Montanari",
-   "centro": 0.6,
+   "centro": 0.52,
    "nota": "Prandelli di spalle, 9, maglia granata",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508616079/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55517739535,
@@ -4936,7 +5158,8 @@
    "nota": "Prandelli di spalle, 9, capitano al sorteggio, maglia granata",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517739535/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55508835730,
@@ -4957,7 +5180,8 @@
    "centro": 0.82,
    "nota": "Sami di spalle, 4, maglia rossa",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517459413/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517459413/",
+   "verificata": "13/12"
   },
   {
    "id": 55499300289,
@@ -4967,7 +5191,8 @@
    "nota": "Sami di spalle, 4 (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499300289/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55517508359,
@@ -4977,7 +5202,8 @@
    "nota": "Sami di spalle, 4, maglia granata",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517508359/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_20": [
@@ -4988,7 +5214,8 @@
    "centro": 0.3,
    "nota": "Terenzi di spalle, 28, maglia rossa",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55516341982/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55516341982/",
+   "verificata": "13/12"
   },
   {
    "id": 55618568934,
@@ -4998,7 +5225,8 @@
    "nota": "Terenzi di spalle, 28, maglia granata",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618568934/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55508834450,
@@ -5008,7 +5236,8 @@
    "nota": "Terenzi di spalle, 28, maglia granata",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508834450/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55623521664,
@@ -5070,7 +5299,8 @@
    "centro": 0.15,
    "nota": "Tomassoni di spalle, 21, maglia granata",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55519723940/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55519723940/",
+   "verificata": "13/12"
   }
  ],
  "virtus_9": [
@@ -5122,17 +5352,19 @@
    "centro": 0.3,
    "nota": "Amati di spalle, 21, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518993885/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518993885/",
+   "verificata": "13/12"
   },
   {
    "id": 55509466103,
    "foto": "https://drive.google.com/uc?export=download&id=1z1Id5yW_uUyZnrffzaQcqe2AS3lrFEZ1",
    "credito": "©FSGC/Novelli",
-   "centro": 0.78,
+   "centro": 0.69,
    "nota": "Amati di spalle, 21, maglia verde",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509466103/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519496349,
@@ -5142,7 +5374,8 @@
    "nota": "Amati di spalle, 21, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519496349/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519725405,
@@ -5163,7 +5396,8 @@
    "centro": 0.72,
    "nota": "Piscaglia di spalle, 3, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518328757/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518328757/",
+   "verificata": "13/12"
   }
  ],
  "murata_21": [
@@ -5174,17 +5408,19 @@
    "centro": 0.5,
    "nota": "Sacchini di spalle, 77, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55519342301/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55519342301/",
+   "verificata": "13/12"
   },
   {
    "id": 55639697657,
    "foto": "https://drive.google.com/uc?export=download&id=1yBLmXaMP7OrM5BqS_PbVT27edNjy3LUz",
    "credito": "©FSGC/Onofri",
-   "centro": 0.85,
+   "centro": 0.81,
    "nota": "Sacchini di spalle, 77, maglia rosa",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639697657/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55623521659,
@@ -5194,7 +5430,8 @@
    "nota": "Sacchini di spalle, 77, maglia bianconera",
    "didascalia": "Tre Fiori - Murata — Fiorentino, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623521659/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519494584,
@@ -5225,7 +5462,8 @@
    "centro": 0.75,
    "nota": "Sarti di spalle, 42, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518718623/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518718623/",
+   "verificata": "13/12"
   },
   {
    "id": 55519494584,
@@ -5235,7 +5473,8 @@
    "nota": "Sarti di spalle, 42, in corsa, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519494584/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_25": [
@@ -5243,10 +5482,11 @@
    "id": 55518765844,
    "foto": "https://drive.google.com/uc?export=download&id=1fVM5DfZRuFj9-BM--0wetW0woioU7PAk",
    "credito": "©FSGC/Pierini",
-   "centro": 0.35,
+   "centro": 0.45,
    "nota": "Calderone di spalle, 45, primo piano, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518765844/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518765844/",
+   "verificata": "13/12"
   },
   {
    "id": 55623414106,
@@ -5256,7 +5496,8 @@
    "nota": "Calderone di spalle, 45, in contrasto, maglia rossa",
    "didascalia": "Pennarossa - San Marino Academy — Montecchio, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623414106/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_4": [
@@ -5264,30 +5505,33 @@
    "id": 55518609006,
    "foto": "https://drive.google.com/uc?export=download&id=1vlIIFQCRj8c94yna9HWqWusT-mK7_vF3",
    "credito": "©FSGC/Pierini",
-   "centro": 0.7,
+   "centro": 0.56,
    "nota": "Evaristi L. di spalle, 6, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518609006/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518609006/",
+   "verificata": "13/12"
   },
   {
    "id": 55499514035,
    "foto": "https://drive.google.com/uc?export=download&id=1RS-uejPBDN6lLipKjduqRmz6fyBSC6SD",
    "credito": "©FSGC/Novelli",
-   "centro": 0.88,
+   "centro": 0.83,
    "nota": "Evaristi L. di spalle, 6 (maglia rossa)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499514035/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518995230,
    "foto": "https://drive.google.com/uc?export=download&id=1krGPrGphk6F2fLNgQdetjHlMyjpI8Kj6",
    "credito": "©FSGC/Pierini",
-   "centro": 0.6,
+   "centro": 0.5,
    "nota": "Evaristi L. di spalle, 6, calcia, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518995230/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55498131512,
@@ -5308,27 +5552,30 @@
    "centro": 0.5,
    "nota": "Evaristi M. di spalle, 8, maglia rossa, capitano",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518609816/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518609816/",
+   "verificata": "13/12"
   },
   {
    "id": 55511929233,
    "foto": "https://drive.google.com/uc?export=download&id=1x8XABbRPqwUJr-KAskJbtbZuD1vxBDiM",
    "credito": "©FSGC/Onofri",
-   "centro": 0.6,
+   "centro": 0.49,
    "nota": "Evaristi di spalle, 8, scritta EVARISTI M., maglia blu",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511929233/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518765494,
    "foto": "https://drive.google.com/uc?export=download&id=1kaVg8nLySr8eVkSyOEU-KaM-4g2nJ-J0",
    "credito": "©FSGC/Pierini",
-   "centro": 0.7,
+   "centro": 0.52,
    "nota": "Evaristi M. di spalle, 8, capitano calcia, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518765494/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511823496,
@@ -5359,17 +5606,19 @@
    "centro": 0.38,
    "nota": "Guida di spalle che esulta, 16, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518608881/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518608881/",
+   "verificata": "13/12"
   },
   {
    "id": 55511929283,
    "foto": "https://drive.google.com/uc?export=download&id=1oXHlWL1fWAfhrOSRe4-Sbt4H2B2_PnIv",
    "credito": "©FSGC/Onofri",
-   "centro": 0.58,
+   "centro": 0.39,
    "nota": "Guida di spalle, 16, maglia blu",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511929283/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518995150,
@@ -5379,7 +5628,8 @@
    "nota": "Guida di spalle, 16, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518995150/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55512198895,
@@ -5438,20 +5688,22 @@
    "id": 55518994635,
    "foto": "https://drive.google.com/uc?export=download&id=1teRYNYJBF-ZXYq7xK-PS_6A69qICN1WZ",
    "credito": "©FSGC/Pierini",
-   "centro": 0.3,
+   "centro": 0.43,
    "nota": "De Boni di spalle, 23, primo piano, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55518994635/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55518994635/",
+   "verificata": "13/12"
   },
   {
    "id": 55518994565,
    "foto": "https://drive.google.com/uc?export=download&id=1kxyXCSoScrDVfLXvgS87zEE13ok5CRfW",
    "credito": "©FSGC/Pierini",
-   "centro": 0.85,
+   "centro": 0.73,
    "nota": "De Boni di spalle, 23, maglia rossa",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518994565/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cailungo_26": [
@@ -5459,20 +5711,22 @@
    "id": 55517600007,
    "foto": "https://drive.google.com/uc?export=download&id=1XY22L08kxqbl-uAlG_eys9iq3T5Qs8am",
    "credito": "©FSGC/Pierini",
-   "centro": 0.62,
+   "centro": 0.5,
    "nota": "Benvenuti di spalle, 20, maglia nera",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517600007/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517600007/",
+   "verificata": "13/12"
   },
   {
    "id": 55616608789,
    "foto": "https://drive.google.com/uc?export=download&id=15iJnZ_PnjCzgM1HuXFT8B65xKMKYr-kl",
    "credito": "©FSGC/Mularoni",
-   "centro": 0.82,
+   "centro": 0.7,
    "nota": "Benvenuti di spalle, 20, maglia verde",
    "didascalia": "Cailungo - Pennarossa — Dogana, 26 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616608789/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "sangiovanni_24": [
@@ -5480,10 +5734,11 @@
    "id": 55517745850,
    "foto": "https://drive.google.com/uc?export=download&id=1STsSAsGeNDqWjW9RrkuE-T3FLP3ZbxMz",
    "credito": "©FSGC/Montanari",
-   "centro": 0.3,
+   "centro": 0.45,
    "nota": "Spennato di spalle, 9, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517745850/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517745850/",
+   "verificata": "13/12"
   }
  ],
  "sangiovanni_26": [
@@ -5494,7 +5749,8 @@
    "centro": 0.52,
    "nota": "Caverzan di spalle, 22, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517746040/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517746040/",
+   "verificata": "13/12"
   },
   {
    "id": 55616819155,
@@ -5504,7 +5760,8 @@
    "nota": "Caverzan di spalle, 22, maglia rossa (in rosa anche come Caverzani sangiovanni_9, stessa persona)",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616819155/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trepenne_16": [
@@ -5515,7 +5772,8 @@
    "centro": 0.28,
    "nota": "Loiodice di spalle che esulta, 8, maglia nera",
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517732400/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517732400/",
+   "verificata": "13/12"
   },
   {
    "id": 55616513063,
@@ -5525,7 +5783,8 @@
    "nota": "Loiodice di spalle, 8, abbraccio esultanza",
    "didascalia": "Juvenes Dogana - Tre Penne — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616513063/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55509357653,
@@ -5535,7 +5794,8 @@
    "nota": "Loiodice di spalle, 8, barriera, maglia nera",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509357653/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55616376286,
@@ -5556,7 +5816,8 @@
    "centro": 0.45,
    "nota": "Dormi di spalle, 10, maglia biancorossa (con Ghiggini)",
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55517349226/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55517349226/",
+   "verificata": "13/12"
   },
   {
    "id": 55493169012,
@@ -5566,7 +5827,8 @@
    "nota": "Dormi di spalle, 10 (maglia nera)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55493169012/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55494148991,
@@ -5576,7 +5838,8 @@
    "nota": "Dormi di spalle, 10 (maglia nera)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494148991/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_8": [
@@ -5587,7 +5850,8 @@
    "centro": 0.83,
    "nota": "Sirri di spalle, 23, maglia gialloblu",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499127971/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499127971/",
+   "verificata": "13/12"
   }
  ],
  "lafiorita_11": [
@@ -5595,10 +5859,11 @@
    "id": 55499447819,
    "foto": "https://drive.google.com/uc?export=download&id=12y326PIsH5rKsk9kVoH0GYk-WWD9CzL0",
    "credito": "©FSGC/Montanari",
-   "centro": 0.6,
+   "centro": 0.52,
    "nota": "Semprini di spalle, 11, maglia bianca",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499447819/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499447819/",
+   "verificata": "13/12"
   }
  ],
  "virtus_10": [
@@ -5606,10 +5871,11 @@
    "id": 55499383183,
    "foto": "https://drive.google.com/uc?export=download&id=1xChsJ5OeZuh36kfQQWyEUiCOva_0TN5b",
    "credito": "©FSGC/Montanari",
-   "centro": 0.4,
+   "centro": 0.55,
    "nota": "Lahrach di spalle, 24, maglia rosa",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499383183/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499383183/",
+   "verificata": "13/12"
   },
   {
    "id": 55618962396,
@@ -5619,7 +5885,8 @@
    "nota": "Lahrach di spalle, 24, maglia verde, col pallone",
    "didascalia": "Virtus - Murata — Fiorentino, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618962396/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55499283916,
@@ -5629,7 +5896,8 @@
    "nota": "Lahrach di spalle, 24, in barriera (maglia rosa)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499283916/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55619384070,
@@ -5647,10 +5915,11 @@
    "id": 55499283326,
    "foto": "https://drive.google.com/uc?export=download&id=12pJlKBPextZLapZTLW8d8xbiJNUPeGHc",
    "credito": "©FSGC/Montanari",
-   "centro": 0.4,
+   "centro": 0.49,
    "nota": "Barretta di spalle, 26, maglia bianca, capitano",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499283326/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499283326/",
+   "verificata": "13/12"
   },
   {
    "id": 55522762963,
@@ -5660,7 +5929,8 @@
    "nota": "Barretta di tre quarti al tiro, 26, maglia bianca",
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522762963/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55499283546,
@@ -5670,7 +5940,8 @@
    "nota": "Barretta di spalle, 26, col pallone (maglia bianca)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499283546/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55522763103,
@@ -5691,17 +5962,19 @@
    "centro": 0.15,
    "nota": "Berardi di spalle, 99, maglia bianca",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499663415/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499663415/",
+   "verificata": "13/12"
   },
   {
    "id": 55499382578,
    "foto": "https://drive.google.com/uc?export=download&id=1Mxtf27lKfTnkibM1wQ9W5N0g7jXsgXsb",
    "credito": "©FSGC/Montanari",
-   "centro": 0.82,
+   "centro": 0.7,
    "nota": "Berardi di spalle, 99, in corsa (maglia bianca)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499382578/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_8": [
@@ -5709,20 +5982,22 @@
    "id": 55499663955,
    "foto": "https://drive.google.com/uc?export=download&id=1QymhU-zwyn2BFlDK-kVyKDIAKIsM_NlT",
    "credito": "©FSGC/Montanari",
-   "centro": 0.6,
+   "centro": 0.52,
    "nota": "Paramatti di spalle, 6, maglia bianca",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55499663955/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55499663955/",
+   "verificata": "13/12"
   },
   {
    "id": 55511937999,
    "foto": "https://drive.google.com/uc?export=download&id=1PdZG00mR6ZG4fQHLLcemjX_002cLnXRB",
    "credito": "©FSGC",
-   "centro": 0.8,
+   "centro": 0.75,
    "nota": "Paramatti di spalle, 6, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511937999/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "domagnano_18": [
@@ -5774,7 +6049,8 @@
    "centro": 0.86,
    "nota": "Zaghini di spalle/tre quarti, n.23, maglia verde Cosmos",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55616818505/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616818505/",
+   "verificata": "13/12"
   },
   {
    "id": 55497346078,
@@ -5784,7 +6060,8 @@
    "nota": "Zaghini di spalle, 23 (maglia gialla)",
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55497346078/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55640122853,
@@ -5794,7 +6071,8 @@
    "nota": "Zaghini di spalle, 23, maglia gialloverde",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640122853/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55616543063,
@@ -5812,10 +6090,11 @@
    "id": 55616614494,
    "foto": "https://drive.google.com/uc?export=download&id=11gsCNGHIMx_wdL0KUCPUNIsnKoqEjGtu",
    "credito": "©FSGC/Palmieri",
-   "centro": 0.9,
+   "centro": 0.78,
    "nota": "D'Addario di spalle, n.2, maglia verde Cosmos",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55616614494/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616614494/",
+   "verificata": "13/12"
   },
   {
    "id": 55640122773,
@@ -5825,7 +6104,8 @@
    "nota": "D'Addario di spalle, 2, in corsa, maglia gialloverde",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640122773/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "domagnano_10": [
@@ -5836,7 +6116,8 @@
    "centro": 0.18,
    "nota": "Marconi di spalle, n.4, maglia bianca Domagnano, dopo gol",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55618934956/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55618934956/",
+   "verificata": "13/12"
   },
   {
    "id": 55638844248,
@@ -5846,7 +6127,8 @@
    "nota": "Marconi di spalle, 4, in barriera, maglia bianca",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638844248/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55522784363,
@@ -5856,7 +6138,8 @@
    "nota": "Marconi di spalle col pallone, 4, maglia bianca",
    "didascalia": "Tre Fiori - Domagnano — Dogana, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522784363/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55517859044,
@@ -5887,7 +6170,8 @@
    "centro": 0.42,
    "nota": "Valentini F. (Filippo) di spalle, n.6, maglia bianca Domagnano",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55619145934/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55619145934/",
+   "verificata": "13/12"
   },
   {
    "id": 55638843408,
@@ -5897,7 +6181,8 @@
    "nota": "Valentini F. di spalle (iniziale F. = Filippo), 6, maglia bianca",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638843408/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "domagnano_15": [
@@ -5949,7 +6234,8 @@
    "centro": 0.15,
    "nota": "Pizzolante di spalle, n.2, maglia rossa San Giovanni",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55616614414/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616614414/",
+   "scartata": "il 2 ha sulla maglia un cognome corto, non PIZZOLANTE (che è il 74); per di più al bordo sinistro"
   },
   {
    "id": 55517746775,
@@ -5959,7 +6245,8 @@
    "nota": "Pizzolante di spalle, 74, portiere maglia rossa",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517746775/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55523870528,
@@ -5969,7 +6256,8 @@
    "nota": "Pizzolante di spalle, 8, maglia blu",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55523870528/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "l'8 blu ha sulla maglia un altro cognome (corto), non PIZZOLANTE che è il 74"
   },
   {
    "id": 55525628820,
@@ -5990,7 +6278,8 @@
    "centro": 0.15,
    "nota": "Gregori di spalle, n.91, maglia rossa San Giovanni",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55616818120/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616818120/",
+   "scartata": "Gregori (91) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata"
   }
  ],
  "faetano_12": [
@@ -5998,20 +6287,22 @@
    "id": 55618935486,
    "foto": "https://drive.google.com/uc?export=download&id=1PVjodjzfy5n2QEge9NP-GeUmC8kfHM_t",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.75,
+   "centro": 0.69,
    "nota": "Marchese di spalle, n.3, maglia nera Faetano",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55618935486/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55618935486/",
+   "verificata": "13/12"
   },
   {
    "id": 55508615179,
    "foto": "https://drive.google.com/uc?export=download&id=1y2IzQFkvY9t-sX33f6_SkprHsXoWDsO7",
    "credito": "©FSGC/Montanari",
-   "centro": 0.55,
+   "centro": 0.49,
    "nota": "Marchese di spalle, 3, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508615179/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617929992,
@@ -6021,7 +6312,8 @@
    "nota": "Marchese di spalle, 3, maglia nera",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617929992/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508834445,
@@ -6042,17 +6334,19 @@
    "centro": 0.4,
    "nota": "Casadio di spalle, n.31, maglia nera Tre Penne (saluto pre-partita, compagni Ceccaroli e Bartoli)",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55617966255/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55617966255/",
+   "verificata": "13/12"
   },
   {
    "id": 55524026869,
    "foto": "https://drive.google.com/uc?export=download&id=11tQ_gjZYCkLrRyPckWR6jCYalK4lkN_z",
    "credito": "©FSGC/Pierini",
-   "centro": 0.75,
+   "centro": 0.88,
    "nota": "Casadio di spalle, 31, maglia nera",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524026869/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55639696882,
@@ -6062,7 +6356,8 @@
    "nota": "Casadio di spalle, 31, esultanza di squadra, maglia nera",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639696882/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55639697817,
@@ -6093,7 +6388,8 @@
    "centro": 0.25,
    "nota": "Peluso di spalle, n.10, esulta con i compagni, maglia nera Tre Penne",
    "didascalia": "Juvenes Dogana - Tre Penne — Montecchio, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55615367467/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55615367467/",
+   "verificata": "13/12"
   },
   {
    "id": 55640676781,
@@ -6103,17 +6399,19 @@
    "nota": "Peluso di spalle, 10, in corsa, maglia nera",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640676781/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55617693273,
    "foto": "https://drive.google.com/uc?export=download&id=1bmVtXK7ZFPjZeSlmY_4OWJZbeWeoMz7i",
    "credito": "©FSGC/Novelli",
-   "centro": 0.2,
+   "centro": 0.28,
    "nota": "Peluso di spalle, 10, esultanza di squadra",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617693273/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55640824433,
@@ -6131,10 +6429,11 @@
    "id": 55617348707,
    "foto": "https://drive.google.com/uc?export=download&id=1bJkuWG11zIssYCdQlddJwPX4kIG1LIiL",
    "credito": "©FSGC/Mularoni",
-   "centro": 0.73,
+   "centro": 0.56,
    "nota": "Dolcini di spalle, n.16, esulta con un compagno, maglia granata Tre Fiori",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55617348707/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55617348707/",
+   "verificata": "13/12"
   }
  ],
  "trepenne_5": [
@@ -6145,7 +6444,8 @@
    "centro": 0.4,
    "nota": "Ferrani di spalle, n.5, esultanza di squadra, maglia nera Tre Penne",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55616539432/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616539432/",
+   "verificata": "13/12"
   },
   {
    "id": 55615367442,
@@ -6155,7 +6455,8 @@
    "nota": "Ferrani di spalle, 5, maglia nera, esultanza di squadra",
    "didascalia": "Juvenes Dogana - Tre Penne — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615367442/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55639696882,
@@ -6165,7 +6466,8 @@
    "nota": "Ferrani di spalle, 5, esultanza di squadra, maglia nera",
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639696882/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617693273,
@@ -6206,27 +6508,30 @@
    "centro": 0.25,
    "nota": "Cecchetti di spalle, n.29, maglia biancorossa Juvenes",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55617694633/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55617694633/",
+   "verificata": "13/12"
   },
   {
    "id": 55526068596,
    "foto": "https://drive.google.com/uc?export=download&id=17gFAINvcXFs2XNIPIOkpMHMvvzyLD-8w",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.58,
+   "centro": 0.68,
    "nota": "Cecchetti di spalle in corsa, 29, maglia nera",
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526068596/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55517733370,
    "foto": "https://drive.google.com/uc?export=download&id=1Y7zirVaLugP21SVufAKUecAW8-5RGvFr",
    "credito": "©FSGC/Izzo",
-   "centro": 0.33,
+   "centro": 0.51,
    "nota": "Cecchetti di spalle, 29, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517733370/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617966095,
@@ -6244,10 +6549,11 @@
    "id": 55618775785,
    "foto": "https://drive.google.com/uc?export=download&id=1ULr7okv1_wtnkRYtwgBxuQzvuOVPEyi8",
    "credito": "©FSGC/Mularoni",
-   "centro": 0.8,
+   "centro": 0.62,
    "nota": "Mandorlini di spalle, n.6, esulta, maglia granata Tre Fiori",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
-   "pagina": "https://www.flickr.com/photos/153298317@N08/55618775785/"
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55618775785/",
+   "verificata": "13/12"
   },
   {
    "id": 55516341972,
@@ -6257,7 +6563,8 @@
    "nota": "Mandorlini di spalle, 6, in area, maglia granata",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55516341972/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cailungo_25": [
@@ -6269,7 +6576,8 @@
    "nota": "Bua di spalle, 9, (maglia verde)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495113094/",
-   "qualita": 3
+   "qualita": 3,
+   "scartata": "Bua (9) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata; nella parte chiara domina l'11 bianco"
   },
   {
    "id": 55494940396,
@@ -6279,7 +6587,8 @@
    "nota": "Bua di spalle, 9, (maglia verde)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494940396/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cailungo_13": [
@@ -6291,7 +6600,8 @@
    "nota": "Persichilli di spalle, 11 (maglia verde)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494940256/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "domagnano_24": [
@@ -6303,7 +6613,8 @@
    "nota": "Arlotti di spalle, 7, in conduzione (maglia bianca)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494940256/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "domagnano_13": [
@@ -6315,7 +6626,8 @@
    "nota": "Valentini G. di spalle, 14 (maglia bianca)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495333330/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495333540,
@@ -6325,7 +6637,8 @@
    "nota": "Valentini G. di spalle, 14 (maglia bianca)",
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495333540/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "murata_8": [
@@ -6337,7 +6650,8 @@
    "nota": "Martelli di spalle, 3 (maglia bianconera)",
    "didascalia": "Folgore - Murata — Acquaviva, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495115969/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_4": [
@@ -6349,17 +6663,19 @@
    "nota": "Tugliani di spalle, 4, col pallone (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494138202/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55508835730,
    "foto": "https://drive.google.com/uc?export=download&id=1WzFZ2M5fW9zJ6bRedDdFeSB9r_g0Mbld",
    "credito": "©FSGC/Montanari",
-   "centro": 0.9,
+   "centro": 0.8,
    "nota": "Tugliani di spalle, 4, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508835730/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55494141302,
@@ -6369,7 +6685,8 @@
    "nota": "Tugliani di spalle, 4, col pallone (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494141302/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "faetano_22": [
@@ -6413,17 +6730,19 @@
    "nota": "Venturini di spalle, 24, portiere in piedi (maglia arancio)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495118686/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495510655,
    "foto": "https://drive.google.com/uc?export=download&id=1WntDN_F0oStL2G_TxoGJBb4OSfLTo3Xp",
    "credito": "©FSGC/Ronconi",
-   "centro": 0.6,
+   "centro": 0.44,
    "nota": "Venturini di spalle, 24, portiere in piedi dietro la rete (maglia arancio)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495510655/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495231308,
@@ -6433,7 +6752,8 @@
    "nota": "Venturini di spalle, 24, portiere col pallone (maglia arancio)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495231308/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "juvenes_19": [
@@ -6445,7 +6765,8 @@
    "nota": "Montanari di spalle, 8 (maglia nera)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495119131/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "juvenes_17": [
@@ -6479,7 +6800,8 @@
    "nota": "Di Palma di spalle, 22 (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495292744/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_16": [
@@ -6491,7 +6813,8 @@
    "nota": "Golinucci di spalle, 8, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508568018/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55525975149,
@@ -6501,7 +6824,8 @@
    "nota": "Golinucci di spalle in corsa, 8, maglia gialla",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525975149/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55516582021,
@@ -6511,7 +6835,8 @@
    "nota": "Golinucci di spalle, 8, capitano maglia nera, prepartita",
    "didascalia": "Domagnano - Faetano — Acquaviva, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55516582021/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495512830,
@@ -6553,17 +6878,19 @@
    "nota": "Bertuccini di spalle, 29, schieramento (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495512830/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508616079,
    "foto": "https://drive.google.com/uc?export=download&id=1zXT7owYRfIZ3Ob1lr8nYhunh1Ftnwqu9",
    "credito": "©FSGC/Montanari",
-   "centro": 0.6,
+   "centro": 0.4,
    "nota": "Bertuccini di spalle, 29, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508616079/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508834720,
@@ -6573,7 +6900,8 @@
    "nota": "Bertuccini di tre quarti, 29, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508834720/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_20": [
@@ -6585,7 +6913,8 @@
    "nota": "Scalcione di spalle, 11, schieramento (maglia gialla)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495512830/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "piccolo in barriera (controllo finale)"
   }
  ],
  "juvenes_1": [
@@ -6597,7 +6926,8 @@
    "nota": "Colonna di spalle, 21, portiere (maglia verde acqua)",
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495512870/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55525051752,
@@ -6607,7 +6937,8 @@
    "nota": "Colonna portiere di spalle rinvio, 21, maglia arancione",
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525051752/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55526225184,
@@ -6617,7 +6948,8 @@
    "nota": "Colonna portiere di spalle rinvio, 21, maglia arancione",
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526225184/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495289369,
@@ -6649,7 +6981,8 @@
    "nota": "Del Frari di spalle, 27, esulta (maglia celeste)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55493994227/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55516340562,
@@ -6659,7 +6992,8 @@
    "nota": "Del Frari di spalle, 27, calcia punizione, maglia celeste",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55516340562/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55493994307,
@@ -6669,7 +7003,8 @@
    "nota": "Del Frari di spalle, 27, abbraccio esultanza (maglia celeste)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55493994307/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55495365205,
@@ -6691,27 +7026,30 @@
    "nota": "Canarezza di spalle, 27, batte il corner (maglia blu notte)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55494970816/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511937999,
    "foto": "https://drive.google.com/uc?export=download&id=1PdZG00mR6ZG4fQHLLcemjX_002cLnXRB",
    "credito": "©FSGC",
-   "centro": 0.8,
+   "centro": 0.61,
    "nota": "Canarezza di spalle, 27, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511937999/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511625996,
    "foto": "https://drive.google.com/uc?export=download&id=1BxpW_jbyRjsMVbwcp9TwyHKVxCBeZ1UQ",
    "credito": "©FSGC",
-   "centro": 0.85,
+   "centro": 0.72,
    "nota": "Canarezza di spalle, 27, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511625996/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "fiorentino_16": [
@@ -6723,7 +7061,8 @@
    "nota": "Grissen di spalle, 45, maglia celeste",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509508889/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55495084648,
@@ -6733,7 +7072,8 @@
    "nota": "Grissen di spalle, 45 (maglia celeste)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495084648/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "academy_9": [
@@ -6745,7 +7085,8 @@
    "nota": "Mirchev di spalle, 23, in corsa (maglia blu notte)",
    "didascalia": "San Marino Academy - Fiorentino — Fiorentino, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495145514/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "academy_25": [
@@ -6805,11 +7146,12 @@
    "id": 55499134916,
    "foto": "https://drive.google.com/uc?export=download&id=11Z2cSD0BtdO9JHlxLIYXDiFqpb8cmKiA",
    "credito": "©FSGC/Novelli",
-   "centro": 0.35,
+   "centro": 0.22,
    "nota": "Censoni di spalle, 8, in barriera (maglia gialla a righe)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499134916/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_14": [
@@ -6821,7 +7163,8 @@
    "nota": "Gjonaj di spalle, 20, calcia al volo (maglia rossa)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499132391/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_15": [
@@ -6829,11 +7172,12 @@
    "id": 55499294519,
    "foto": "https://drive.google.com/uc?export=download&id=13Rgj_6MU43lNrIFmWhfalPlvEOepNUGo",
    "credito": "©FSGC/Novelli",
-   "centro": 0.78,
+   "centro": 0.57,
    "nota": "Zahir di spalle, maglia ELEAS 10, col pallone (maglia rossa)",
    "didascalia": "Tre Fiori - Pennarossa — Montecchio, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55499294519/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_17": [
@@ -6863,11 +7207,12 @@
    "id": 55498280232,
    "foto": "https://drive.google.com/uc?export=download&id=1oDXGrtjS5BfU7s6tApuoLCCBzrEIw78S",
    "credito": "©FSGC/Montanari",
-   "centro": 0.4,
+   "centro": 0.33,
    "nota": "Mularoni di spalle, 8, in contrasto (maglia bianca)",
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55498280232/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55510758967,
@@ -6877,7 +7222,8 @@
    "nota": "Mularoni di spalle, 8, maglia bianca",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510758967/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_5": [
@@ -6885,11 +7231,12 @@
    "id": 55507457402,
    "foto": "https://drive.google.com/uc?export=download&id=1eCPBWXpdmqUY2goHCFxzfR3xR8IzoJ-Y",
    "credito": "©FSGC/Montanari",
-   "centro": 0.65,
+   "centro": 0.6,
    "nota": "Kokeri di spalle, 25, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55507457402/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55508835470,
@@ -6899,7 +7246,8 @@
    "nota": "Kokeri di spalle, 25, maglia gialla, colpo di testa",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508835470/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_24": [
@@ -6911,7 +7259,8 @@
    "nota": "Michelucci di spalle, 10, maglia gialla",
    "didascalia": "Faetano - Tre Fiori — Acquaviva, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508834450/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55637717152,
@@ -6921,7 +7270,8 @@
    "nota": "Michelucci di spalle, 10, maglia gialla",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55637717152/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55638829834,
@@ -6931,7 +7281,8 @@
    "nota": "Michelucci di spalle, 10, colpo di testa, maglia gialla",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638829834/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "virtus_11": [
@@ -6943,17 +7294,19 @@
    "nota": "Ciacci di spalle, 45, maglia rosa, con Piscitella",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519342626/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55509468368,
    "foto": "https://drive.google.com/uc?export=download&id=14ykw1KXdcYta1Ky7dHhzH1mMRnQN9YEw",
    "credito": "©FSGC/Novelli",
-   "centro": 0.65,
+   "centro": 0.53,
    "nota": "Ciacci di spalle, 45, esulta, maglia verde",
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509468368/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518328827,
@@ -6963,7 +7316,8 @@
    "nota": "Ciacci di spalle, 45, maglia rosa",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518328827/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518330227,
@@ -7039,7 +7393,8 @@
    "nota": "Montalti di spalle, 4, maglia verde",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509802706/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "cailungo_1": [
@@ -7051,27 +7406,30 @@
    "nota": "Tordella portiere di spalle, 71, maglia gialla",
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510177705/",
-   "qualita": 3
+   "qualita": 3,
+   "scartata": "è Tordella (FILIPPO TORDELLA 71 = Manuel Filippo, un solo giocatore), ma Cecconi 32 è più grande e davanti"
   },
   {
    "id": 55622883566,
    "foto": "https://drive.google.com/uc?export=download&id=1nFU2S8PM02us2dSvRVaxDwD2kH_lG2Us",
    "credito": "©FSGC/MovieByDaniels",
    "centro": 0.47,
-   "nota": "Tordella di spalle, 71, portiere maglia gialla",
+   "nota": "Tordella di spalle, 71, portiere maglia gialla (sulla maglia FILIPPO TORDELLA: è Manuel Filippo Tordella, un solo giocatore)",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55622883566/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518610441,
    "foto": "https://drive.google.com/uc?export=download&id=1vUCR7XILjK43NQJT_C_EoqU2A0OkK92y",
    "credito": "©FSGC/Pierini",
-   "centro": 0.6,
-   "nota": "Filippo Tordella di spalle, 71, portiere maglia gialla",
+   "centro": 0.45,
+   "nota": "Filippo Tordella di spalle, 71, portiere maglia gialla (sulla maglia FILIPPO TORDELLA: è Manuel Filippo Tordella, un solo giocatore)",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518610441/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55509914423,
@@ -7141,11 +7499,12 @@
    "id": 55510761667,
    "foto": "https://drive.google.com/uc?export=download&id=1U1SFhqULwlGL-QfBcNijyrTalC-gTxOA",
    "credito": "©FSGC",
-   "centro": 0.25,
+   "centro": 0.34,
    "nota": "Mularoni di spalle, 19, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510761667/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55510762087,
@@ -7155,7 +7514,8 @@
    "nota": "Mularoni di spalle, 19, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510762087/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511769981,
@@ -7165,7 +7525,8 @@
    "nota": "Mularoni di spalle, 19, maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511769981/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "foto verticale, ritaglio già al bordo: il 19 resta nella parte sfumata e nella parte chiara domina l'avversario bianco"
   }
  ],
  "lafiorita_7": [
@@ -7199,7 +7560,8 @@
    "nota": "Valentini di spalle, 11 (Valentini F.), maglia blu",
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511939234/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "libertas_18": [
@@ -7211,7 +7573,8 @@
    "nota": "Gori di spalle, 4, maglia granata",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511284379/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55524264435,
@@ -7221,7 +7584,8 @@
    "nota": "Gori di spalle, 4, maglia bianca",
    "didascalia": "Virtus - Libertas — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524264435/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55619389440,
@@ -7231,7 +7595,8 @@
    "nota": "Gori di spalle, 4, maglia granata",
    "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619389440/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "libertas_5": [
@@ -7243,27 +7608,30 @@
    "nota": "De Biagi di spalle, 28, scritta DE BIAGI A., esulta",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511128041/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511128031,
    "foto": "https://drive.google.com/uc?export=download&id=1X_4AWlcgmKa2cw5N1tWxUmZDXvMIjk0Y",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.62,
+   "centro": 0.52,
    "nota": "De Biagi di spalle, 28, scritta DE BIAGI A., esulta",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511128031/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55511284629,
    "foto": "https://drive.google.com/uc?export=download&id=1ia6rCFJkxiHaR0k3Yup7ZOZL4fxj2isP",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.7,
+   "centro": 0.38,
    "nota": "De Biagi di spalle, 28, scritta DE BIAGI A.",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511284629/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "juvenes_6": [
@@ -7271,21 +7639,23 @@
    "id": 55510118347,
    "foto": "https://drive.google.com/uc?export=download&id=1k4kSW1Wc3M7pedWoQB3jIFsjAlOLBd6v",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.15,
+   "centro": 0.35,
    "nota": "Sartini di spalle, 6 (Sartini S.), maglia celeste",
    "didascalia": "Libertas - Juvenes Dogana — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510118347/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617547416,
    "foto": "https://drive.google.com/uc?export=download&id=1yNRvsFd6mqxJ_gBUCoTvVQ8OCjpLhvRC",
    "credito": "©FSGC/Novelli",
-   "centro": 0.3,
+   "centro": 0.19,
    "nota": "Sartini S. di spalle, 6, maglia biancorossa (S. = Stefano)",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617547416/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617965135,
@@ -7295,7 +7665,8 @@
    "nota": "Sartini S. di spalle, 6, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617965135/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "murata_14": [
@@ -7307,7 +7678,8 @@
    "nota": "Pasolini di spalle, 22, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510809942/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_1": [
@@ -7319,17 +7691,19 @@
    "nota": "Manzaroli di spalle, 91, portiere maglia verde",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517600062/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55510812537,
    "foto": "https://drive.google.com/uc?export=download&id=1yPXPAeRENV2lmJhtjiFavY-AQVphN7_Z",
    "credito": "©FSGC/Onofri",
-   "centro": 0.3,
+   "centro": 0.48,
    "nota": "Manzaroli portiere di spalle, 91, maglia nera",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55510812537/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "murata_12": [
@@ -7341,7 +7715,8 @@
    "nota": "Peri di spalle, 24, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511929093/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55511931188,
@@ -7351,7 +7726,8 @@
    "nota": "Peri di spalle, 24, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511931188/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "murata_13": [
@@ -7359,11 +7735,12 @@
    "id": 55512194180,
    "foto": "https://drive.google.com/uc?export=download&id=1xskGiV_P0kj5lN2-IcYUZEGGKkEgo5-b",
    "credito": "©FSGC/Onofri",
-   "centro": 0.75,
+   "centro": 0.67,
    "nota": "Pyantkivskyi di spalle, 19, esulta, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55512194180/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519725785,
@@ -7373,7 +7750,8 @@
    "nota": "Pyantkivskyi di spalle, 19, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519725785/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "murata_23": [
@@ -7385,7 +7763,8 @@
    "nota": "Brisigotti di spalle, 11, palla al piede, maglia rosa",
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55512197640/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trepenne_10": [
@@ -7465,11 +7844,12 @@
    "id": 55508240462,
    "foto": "https://drive.google.com/uc?export=download&id=1tXn6bhnDfYHRSpWldhhwWccvV0YPQY3o",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.6,
+   "centro": 0.45,
    "nota": "Varrella di spalle, 5, barriera, maglia gialla",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508240462/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55526226620,
@@ -7479,7 +7859,8 @@
    "nota": "Varrella di spalle col pallone, 5, maglia gialla",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526226620/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55509246676,
@@ -7489,7 +7870,8 @@
    "nota": "Varrella di spalle, 5, maglia gialla",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509246676/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Varrella (5) al bordo sinistro della foto: anche spostando il ritaglio resta nella parte sfumata"
   }
  ],
  "cailungo_3": [
@@ -7501,7 +7883,8 @@
    "nota": "Francioni portiere di spalle, 18, maglia gialla",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524025634/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55524260970,
@@ -7511,7 +7894,8 @@
    "nota": "Francioni portiere rinvio, 18, maglia gialla",
    "didascalia": "Cailungo - Tre Penne — Acquaviva, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524260970/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_15": [
@@ -7523,7 +7907,8 @@
    "nota": "Domini di spalle col pallone, 21, maglia gialla",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524822202/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "cosmos_13": [
@@ -7535,17 +7920,19 @@
    "nota": "Lisi di spalle, 7, maglia gialla",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55524822702/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55525943323,
    "foto": "https://drive.google.com/uc?export=download&id=193ddFirDTNbkZYIaE0HBn-iUMY0ralrZ",
    "credito": "©FSGC/Montanari",
-   "centro": 0.62,
+   "centro": 0.56,
    "nota": "Lisi di spalle esulta coi compagni, 7",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525943323/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55526226775,
@@ -7555,7 +7942,8 @@
    "nota": "Lisi di spalle abbraccia compagno, 7",
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526226775/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "lafiorita_10": [
@@ -7653,7 +8041,8 @@
    "nota": "Casadei portiere di spalle rinvio, 44, maglia arancione",
    "didascalia": "Murata - San Giovanni — Montecchio, 12 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525240806/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55642394378,
@@ -7663,7 +8052,8 @@
    "nota": "Casadei di spalle, 44, portiere maglia blu col pallone",
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55642394378/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "academy_4": [
@@ -7675,7 +8065,8 @@
    "nota": "Amici portiere di spalle col pallone, 24, maglia arancione",
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525926703/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "academy_10": [
@@ -7919,7 +8310,8 @@
    "nota": "Rivas di spalle, 7, in barriera, maglia gialla",
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638844248/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "pennarossa_26": [
@@ -7949,11 +8341,12 @@
    "id": 55517705406,
    "foto": "https://drive.google.com/uc?export=download&id=1JgfQj_-HUnBgW_dKh7WnlKvHY9IQKpp2",
    "credito": "©FSGC/Ronconi",
-   "centro": 0.68,
+   "centro": 0.79,
    "nota": "Bracconi di spalle, 54, portiere maglia gialla, prepartita",
    "didascalia": "Domagnano - Faetano — Acquaviva, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517705406/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55618934981,
@@ -7963,7 +8356,8 @@
    "nota": "Bracconi portiere di spalle, 54, esultanza",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618934981/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55518090245,
@@ -7973,7 +8367,8 @@
    "nota": "Bracconi di spalle, 54, portiere in corsa",
    "didascalia": "Domagnano - Faetano — Acquaviva, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518090245/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_1": [
@@ -7985,7 +8380,8 @@
    "nota": "Nardi di spalle, 17, portiere rinvio, maglia gialla",
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517739155/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55617349552,
@@ -7995,7 +8391,8 @@
    "nota": "Nardi portiere di spalle, 17, maglia verde, rinvio",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617349552/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "folgore_15": [
@@ -8007,7 +8404,8 @@
    "nota": "De Nicolò di spalle, 14, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518328702/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "folgore_24": [
@@ -8037,11 +8435,12 @@
    "id": 55519344986,
    "foto": "https://drive.google.com/uc?export=download&id=1bvKUYOzifhY972x5KecMV6evcLn_QddW",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.42,
+   "centro": 0.36,
    "nota": "Gaiani di spalle, 8, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519344986/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "libertas_1": [
@@ -8053,7 +8452,8 @@
    "nota": "Gueye (Moussa G) di spalle, 95, portiere maglia celeste",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518332032/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519723715,
@@ -8063,7 +8463,8 @@
    "nota": "Gueye (Moussa G) di tre quarti, 95, portiere rinvio",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519723715/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "folgore_1": [
@@ -8075,7 +8476,8 @@
    "nota": "De Angelis di spalle, 1, portiere rinvio, maglia verde",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519727870/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "murata_4": [
@@ -8083,11 +8485,12 @@
    "id": 55519496154,
    "foto": "https://drive.google.com/uc?export=download&id=1ZQi8ZVMv8ntRKCAyzc8y71RDGutNgXHu",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.35,
+   "centro": 0.25,
    "nota": "Lombardi di spalle, 23, palla al piede, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519496154/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55518330737,
@@ -8097,7 +8500,8 @@
    "nota": "Lombardi di spalle, 23, in corsa, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518330737/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55519450618,
@@ -8107,7 +8511,8 @@
    "nota": "Lombardi di spalle, 23, maglia bianconera",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519450618/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "virtus_2": [
@@ -8119,17 +8524,19 @@
    "nota": "Guddo di spalle, 31, portiere maglia bianca",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519494574/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55519341176,
    "foto": "https://drive.google.com/uc?export=download&id=1sCEdl4Bi9blNNKO8IByqFEdwjfZFEXXx",
    "credito": "©FSGC/MovieByDaniels",
-   "centro": 0.6,
+   "centro": 0.44,
    "nota": "Guddo di spalle, 31, portiere maglia bianca",
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519341176/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cailungo_17": [
@@ -8141,7 +8548,8 @@
    "nota": "Boateng di spalle, 27, maglia nera",
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518719968/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "sangiovanni_25": [
@@ -8153,7 +8561,8 @@
    "nota": "Scarpellini di spalle, 23, in corsa, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55516348712/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "sangiovanni_5": [
@@ -8161,11 +8570,12 @@
    "id": 55517362301,
    "foto": "https://drive.google.com/uc?export=download&id=1hnFzVMBpL0UvtYgIcJfYasmNZXSsHnOi",
    "credito": "©FSGC/Montanari",
-   "centro": 0.6,
+   "centro": 0.52,
    "nota": "Vandi di spalle, 6, calcia, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517362301/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55517746545,
@@ -8175,7 +8585,8 @@
    "nota": "Vandi di spalle, 6, calcia, maglia gialla",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517746545/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "cosmos_1": [
@@ -8187,7 +8598,8 @@
    "nota": "Semprini di spalle, 27, portiere capitano maglia arancio",
    "didascalia": "San Giovanni - Cosmos — Montecchio, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55517361796/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   }
  ],
  "juvenes_23": [
@@ -8199,7 +8611,8 @@
    "nota": "Benedetti di spalle, 14, colpo di testa, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55515623172/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55617761244,
@@ -8209,7 +8622,8 @@
    "nota": "Benedetti di spalle, 14, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617761244/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trepenne_9": [
@@ -8243,7 +8657,8 @@
    "nota": "Fratticci di spalle, 2, maglia rossa",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615396537/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "sangiovanni_15": [
@@ -8255,7 +8670,8 @@
    "nota": "Amati di spalle, 20, maglia rossa",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616819745/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "Amati 20 al bordo sinistro: piccolo e nella parte sfumata anche spostando il centro"
   }
  ],
  "sangiovanni_23": [
@@ -8267,7 +8683,8 @@
    "nota": "Tumidei di spalle, 18, maglia rossa",
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616819025/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_23": [
@@ -8275,11 +8692,12 @@
    "id": 55617928637,
    "foto": "https://drive.google.com/uc?export=download&id=1BZScc2mlF0obNkfOW5XUOq9wXYm6OQME",
    "credito": "©FSGC/Caminiti",
-   "centro": 0.76,
+   "centro": 0.68,
    "nota": "Mereu di spalle, 28, maglia nera",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617928637/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55619146379,
@@ -8289,7 +8707,8 @@
    "nota": "Mereu di spalle, 28, maglia nera",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619146379/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "faetano_10": [
@@ -8301,7 +8720,8 @@
    "nota": "Salvi di spalle, 23, maglia nera",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619145534/",
-   "qualita": 3
+   "qualita": 3,
+   "scartata": "Salvi 23 al bordo sinistro: resta nella parte sfumata anche spostando il centro"
   }
  ],
  "faetano_11": [
@@ -8313,7 +8733,8 @@
    "nota": "Iaccarino di spalle, 18, maglia nera, in corsa",
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619147204/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "libertas_19": [
@@ -8325,7 +8746,8 @@
    "nota": "Gabellini di spalle, 87, maglia granata",
    "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619179749/",
-   "qualita": 2
+   "qualita": 2,
+   "scartata": "troppo piccolo (controllo finale)"
   }
  ],
  "trefiori_22": [
@@ -8337,7 +8759,8 @@
    "nota": "Ciccione di spalle, 7, esultanza",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617348677/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   },
   {
    "id": 55618776030,
@@ -8347,7 +8770,8 @@
    "nota": "Ciccione di spalle, 7, maglia granata",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618776030/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_17": [
@@ -8359,7 +8783,8 @@
    "nota": "Monceri di spalle, 25, esultanza di squadra",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618776405/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "trefiori_21": [
@@ -8371,7 +8796,8 @@
    "nota": "Sancisi N. di spalle, 3, esultanza (iniziale N. = Nicolo)",
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618776405/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "juvenes_9": [
@@ -8383,7 +8809,8 @@
    "nota": "Della Valle di spalle, 20, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55617547076/",
-   "qualita": 3
+   "qualita": 3,
+   "verificata": "13/12"
   },
   {
    "id": 55616539692,
@@ -8393,7 +8820,8 @@
    "nota": "Della Valle di spalle, 20, maglia biancorossa",
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616539692/",
-   "qualita": 2
+   "qualita": 2,
+   "verificata": "13/12"
   }
  ],
  "academy_22": [

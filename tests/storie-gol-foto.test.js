@@ -32,7 +32,9 @@ test('con la foto il marcatore e i suoi numeri ci sono anche senza consenso', ()
   assert.match(html, /object-position:46%/);
   assert.match(html, /class="eroe"/);
   // 13/12 (Rivas): il punto «centro» va nel mezzo della parte nitida, non dietro le scritte
-  assert.match(html, /\(46\/100\*W-480\)\/\(W-780\)/);
+  assert.match(html, /820-46\/100\*W/);
+  // 13/12 (Hassler): il viso sta sopra il cognome, non dietro: l'altezza parte dal posto del cognome
+  assert.match(html, /h\.getBoundingClientRect\(\)\.top-170/);
   assert.match(html, /CONTROLLA LA TUA ROSA/);
   assert.doesNotMatch(html, /Link in bio|fantatitano\.site/i);
 });
@@ -115,4 +117,23 @@ test('la media è della squadra e il capocannoniere ha una riga sola', () => {
   if (media) assert.equal(media.testo, 'media gol della squadra');
   const numeri = f.filter((x) => x.chiave === 'stagione' || x.chiave === 'marcatori');
   assert.equal(numeri.length, 1);
+});
+
+test('le storie usano solo foto controllate: di fronte o verificate, mai scartate', () => {
+  // Alex, 13/12: «controlla sempre che esca con la persona giusta e che si veda».
+  // Una foto aggiunta senza controllo non esce: c'e' la foto di squadra.
+  const fuori = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json
+s = importlib.util.spec_from_file_location('f', 'scripts/foto_gol.py'); f = importlib.util.module_from_spec(s); s.loader.exec_module(f)
+g = f.giocatori(); d = json.load(open('social/gol/foto-giocatori.json'))
+out = []
+for pid in d:
+    if pid.startswith('_'): continue
+    x = f.foto_per(pid, None, g)
+    if x and x['tipo'] == 'giocatore' and (x.get('scartata') or not (x.get('fronte') or x.get('verificata'))): out.append(pid)
+f._elenco = lambda nome, _v=f._elenco: {'prova_1': [{'id': 1, 'foto': 'https://x/y.jpg', 'credito': '©FSGC', 'centro': 0.5}]} if nome == 'foto-giocatori.json' else _v(nome)
+x = f.foto_per('prova_1', None, {})
+if x and x['tipo'] == 'giocatore': out.append('prova_1 non controllata')
+print(json.dumps(out))`], { encoding: 'utf8' }));
+  assert.deepEqual(fuori, []);
 });

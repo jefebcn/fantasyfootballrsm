@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { fattiDelGol, htmlFoto, sigla } from '../social/gol/storia-gol.mjs';
+import { chipDelGol, fattiDelGol, htmlFoto, sigla } from '../social/gol/storia-gol.mjs';
 
 const referto = {
   g: 8, casa: 'faetano', ospite: 'domagnano',
@@ -26,10 +26,37 @@ test('con la foto il marcatore e i suoi numeri ci sono anche senza consenso', ()
   assert.ok(con.fatti.some((f) => f.chiave === 'stagione'));
   assert.equal(con.sigla, 'D. Babboni');
   const html = htmlFoto({ ...con, n: 0 }, { file: '/tmp/foto.jpg', credito: '©FSGC/Palmieri', centro: 0.46 });
-  assert.match(html, /Marcatore: D\. Babboni/);
-  assert.match(html, /GOL DEL<\/h1><h2>DOMAGNANO/);
-  assert.match(html, /Foto ©FSGC\/Palmieri/);
+  // 13/12: il protagonista e' il marcatore, la squadra sta sotto
+  assert.match(html, /<h1>GOL!<\/h1><h2>Babboni<\/h2><div class="chi">Domagnano<\/div>/);
+  assert.match(html, /Foto ©FSGC \/ Palmieri/);
   assert.match(html, /object-position:46%/);
+  assert.match(html, /class="eroe"/);
+  assert.match(html, /CONTROLLA LA TUA ROSA/);
+  assert.doesNotMatch(html, /Link in bio|fantatitano\.site/i);
+});
+
+test('storia con la foto: al massimo tre chip, prima il marcatore, poi il fantacalcio, poi la partita', () => {
+  const r = { g: 13, casa: 'juvenes', ospite: 'academy', eventi: [['juvenes_10', 9, 'goal']], titolari: [[], []], cambi: [] };
+  const s = fattiDelGol(r, 0, { tutti: true, possesso: { juvenes_10: 11 }, squadre: 40 });
+  const chip = chipDelGol(s);
+  assert.ok(chip.length <= 3);
+  assert.match(chip[0], /GOL IN CAMPIONATO$/);
+  assert.equal(chip[1], '11 SQUADRE IN ROSA');
+  assert.equal(chip[2], 'VANTAGGIO');
+  // niente numeri della squadra (classifica, media) nei chip
+  assert.ok(!chip.some((c) => /POSTO|MEDIA/.test(c)));
+});
+
+test('storia con la foto della squadra o autogol: niente ritaglio grande, il nome è della squadra', () => {
+  const r = { g: 13, casa: 'folgore', ospite: 'trepenne', eventi: [['folgore_14', 60, 'own_goal']], titolari: [[], []], cambi: [] };
+  const s = fattiDelGol(r, 0, { tutti: true });
+  const html = htmlFoto({ ...s, n: 0 }, { file: '/tmp/foto.jpg', credito: '©FSGC/Novelli', centro: 0.5, tipo: 'squadra' });
+  assert.doesNotMatch(html, /class="eroe"/);
+  assert.match(html, /class="stemmone"/);
+  assert.match(html, /<h2>Tre Penne<\/h2><div class="chi">Autogol di Azael Garcia Rufer<\/div>/);
+  const conLui = fattiDelGol({ ...r, eventi: [['folgore_14', 60, 'goal']] }, 0, { tutti: true });
+  assert.doesNotMatch(htmlFoto({ ...conLui, n: 0 }, { file: '/tmp/f.jpg', credito: '©FSGC/Novelli', tipo: 'squadra' }), /class="eroe"/,
+    'foto di gruppo: nessun compagno in grande col nome del marcatore');
 });
 
 test('le foto scelte a mano: giocatore, poi squadra di gruppo, poi niente', () => {

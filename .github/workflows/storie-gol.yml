@@ -36,6 +36,13 @@ on:
   schedule:
     - cron: '37 * * * *'
   workflow_dispatch:
+  # STORIE A MANO (13/12): una storia corretta a mano (es. un referto
+  # sbagliato) si mette in social/gol/a-mano/<id>.jpg; quando arriva su main
+  # il lavoro «a-mano» la pubblica, una chiamata sola. Deve passare da questo
+  # file: pubblica-gol accetta solo storie-gol.yml su main.
+  push:
+    branches: [main]
+    paths: ['social/gol/a-mano/*.jpg']
 
 concurrency:
   group: storie-gol
@@ -48,7 +55,7 @@ permissions:
 
 jobs:
   diretta:
-    if: vars.STORIE_GOL != 'off'
+    if: github.event_name != 'push' && vars.STORIE_GOL != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -152,3 +159,27 @@ jobs:
           else
             echo "niente turno dopo: partite finite, il prossimo blocco lo prende il turno orario"
           fi
+
+  # Le storie nuove in social/gol/a-mano/ (aggiunte da questo push): il nome
+  # del file e' l'id della storia, cosi' pubblica-gol non la fa due volte.
+  a-mano:
+    if: github.event_name == 'push' && vars.STORIE_GOL != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pubblica le storie a mano
+        env:
+          STORIE_GOL: ${{ vars.STORIE_GOL }}
+          PRIMA: ${{ github.event.before }}
+        run: |
+          fallite=0
+          for f in $(git diff --name-only --diff-filter=A "$PRIMA" "$GITHUB_SHA" -- 'social/gol/a-mano/*.jpg'); do
+            node scripts/pubblica-storia.mjs "$f" "$(basename "$f" .jpg)" || fallite=1
+          done
+          exit $fallite

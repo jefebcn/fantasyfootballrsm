@@ -146,3 +146,20 @@ if x and x['tipo'] == 'giocatore': out.append('prova_1 non controllata')
 print(json.dumps(out))`], { encoding: 'utf8' }));
   assert.deepEqual(fuori, []);
 });
+
+test('nella stessa giornata il secondo gol non riusa la foto del primo (doppietta di Hassler, 13/12)', () => {
+  const r = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json
+s = importlib.util.spec_from_file_location('f', 'scripts/foto_gol.py'); f = importlib.util.module_from_spec(s); s.loader.exec_module(f)
+f._elenco = lambda nome, _v=f._elenco: {'prova_1': [
+    {'id': 1, 'foto': 'https://x/1.jpg', 'credito': '©FSGC', 'centro': 0.5, 'verificata': '13/12'},
+    {'id': 2, 'foto': 'https://x/2.jpg', 'credito': '©FSGC', 'centro': 0.5, 'verificata': '13/12'}]} if nome == 'foto-giocatori.json' else _v(nome)
+a = f.foto_per('prova_1', None, {})
+b = f.foto_per('prova_1', None, {}, [a['id']])
+c = f.foto_per('prova_1', None, {}, [1, 2])
+print(json.dumps([a['id'], b['id'], (c or {}).get('tipo')]))`], { encoding: 'utf8' }));
+  // la prima, poi l'altra; finite le sue, la foto di squadra (mai la stessa due volte)
+  assert.equal(r[0], 1);
+  assert.equal(r[1], 2);
+  assert.notEqual(r[2], 'giocatore');
+});

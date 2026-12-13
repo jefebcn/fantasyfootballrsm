@@ -136,7 +136,7 @@ def _elenco(nome):
     return {k: v for k, v in json.loads(f.read_text(encoding='utf-8')).items() if not k.startswith('_')} if f.exists() else {}
 
 
-def foto_per(pid, articoli=None, tutti=None):
+def foto_per(pid, articoli=None, tutti=None, usate=()):
     """La foto per il gol di pid: prima lui (social/gol/foto-giocatori.json),
     poi la sua squadra (foto-squadre.json). None: la storia esce con la grafica.
 
@@ -149,8 +149,10 @@ def foto_per(pid, articoli=None, tutti=None):
     # mano («verificata»: lui nel punto a fuoco, numero o nome leggibile).
     # Mai una foto non controllata o «scartata» (Alex, 13/12: «controlla sempre
     # che esca con la persona giusta e che si veda»): meglio la foto di squadra.
+    # usate: le foto gia' uscite in questa giornata (la doppietta di Hassler,
+    # 13/12, era uscita con la stessa foto del primo gol): si passa alla dopo.
     foto = [y for y in _elenco('foto-giocatori.json').get(pid, [])
-            if (y.get('fronte') or y.get('verificata')) and not y.get('scartata')]
+            if (y.get('fronte') or y.get('verificata')) and not y.get('scartata') and y.get('id') not in usate]
     for x in sorted(foto, key=lambda y: not y.get('fronte'))[:1]:
         return {**x, 'tipo': 'giocatore'}
     club = (tutti or {}).get(pid, (None, None, pid.rsplit('_', 1)[0]))[2]

@@ -7,7 +7,8 @@
   "Dal 17/11 (Alex: «inserire e catalogare più persone possibili, anche più foto per ognuno») fino a 6 foto",
   "a giocatore dagli album FSGC su Drive (1ª, 2ª, 3ª, 7ª, 8ª giornata e ottavi di Coppa Titano): la prima resta quella",
   "delle storie dei gol; qualita' 3 = nome grande e nitido, 2 = buono. Usate anche dal Testa a testa del mercoledi'.",
-  "Omonimi della Folgore (Alex, 12/12: «Augusto e Azael non devono più essere confusi»): Augusto Garcia Rufer = folgore_23, n.11; Azael Garcia Rufer = folgore_14, n.23 (sulla maglia «GARCIA RUFER AZ»). Tre foto del 23 erano sotto Augusto: spostate. Il numero va controllato sulla distinta di quella partita (tests/foto-omonimi.test.js)."
+  "Omonimi della Folgore (Alex, 12/12: «Augusto e Azael non devono più essere confusi»): Augusto Garcia Rufer = folgore_23, n.11; Azael Garcia Rufer = folgore_14, n.23 (sulla maglia «GARCIA RUFER AZ»). Tre foto del 23 erano sotto Augusto: spostate. Il numero va controllato sulla distinta di quella partita (tests/foto-omonimi.test.js).",
+  "fronte: true = ritaglio verticale dal catalogo foto (Flickr FSGC, dic 2026), viso di fronte riconosciuto col numero; in bucket storie/foto-giocatori/<id>/. Le storie lo preferiscono."
  ],
  "domagnano_23": [
   {
@@ -17,6 +18,16 @@
    "centro": 0.46,
    "nota": "Babboni, il 9 giallorosso al centro",
    "didascalia": "Palumbo (Murata, a sinistra) a duello con Babboni (Domagnano)"
+  },
+  {
+   "id": 55584352253,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_23/55584352253.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (9 sui pantaloncini, riscaldamento)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584352253/"
   }
  ],
  "virtus_14": [
@@ -77,6 +88,16 @@
    "didascalia": "Murata - Virtus — Montecchio, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519496349/",
    "qualita": 3
+  },
+  {
+   "id": 55524028574,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_14/55524028574.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (93 sui pantaloncini, tatuaggi)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524028574/"
   }
  ],
  "folgore_9": [
@@ -523,6 +544,16 @@
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623092709/",
    "qualita": 2
+  },
+  {
+   "id": 55526456935,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_12/55526456935.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (88 sui pantaloncini)",
+   "didascalia": "3ª giornata · juvenes-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55526456935/"
   }
  ],
  "folgore_14": [
@@ -572,6 +603,16 @@
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519498599/",
    "qualita": 2
+  },
+  {
+   "id": 55678403461,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_14/55678403461.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (23 sui pantaloncini rossi)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55678403461/"
   }
  ],
  "cailungo_10": [
@@ -766,6 +807,16 @@
    "nota": "Vallicasadei di spalle, 24 col nome",
    "didascalia": "Cailungo - Juvenes Dogana — Fiorentino, 30 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55622882396/"
+  },
+  {
+   "id": 55668036845,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/cailungo_21/55668036845.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (24 sui pantaloncini, maglia verde)",
+   "didascalia": "9ª giornata · murata-cailungo",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55668036845/"
   }
  ],
  "academy_5": [
@@ -827,6 +878,16 @@
    "didascalia": "Pennarossa - San Marino Academy — Montecchio, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623400833/",
    "qualita": 2
+  },
+  {
+   "id": 55525926333,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_5/55525926333.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (26 sui pantaloncini, fascia capitano, baffi)",
+   "didascalia": "3ª giornata · academy-faetano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525926333/"
   }
  ],
  "academy_26": [
@@ -909,6 +970,16 @@
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55512143205/",
    "qualita": 2
+  },
+  {
+   "id": 55524806697,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_11/55524806697.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (2 sui pantaloncini, blu, capelli ricci chiari)",
+   "didascalia": "3ª giornata · academy-faetano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524806697/"
   }
  ],
  "domagnano_5": [
@@ -970,6 +1041,16 @@
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619356225/",
    "qualita": 3
+  },
+  {
+   "id": 55525252816,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_5/55525252816.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (27 e fascia capitano)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525252816/"
   }
  ],
  "domagnano_9": [
@@ -991,6 +1072,16 @@
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623549508/",
    "qualita": 2
+  },
+  {
+   "id": 55584428844,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_9/55584428844.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (31 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584428844/"
   }
  ],
  "domagnano_14": [
@@ -1032,6 +1123,16 @@
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508466561/",
    "qualita": 2
+  },
+  {
+   "id": 55584352963,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_14/55584352963.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (21 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584352963/"
   }
  ],
  "domagnano_6": [
@@ -1092,6 +1193,16 @@
    "didascalia": "Cailungo - Domagnano — Montecchio, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495113129/",
    "qualita": 2
+  },
+  {
+   "id": 55525354783,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_6/55525354783.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (41 sui pantaloncini)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525354783/"
   }
  ],
  "domagnano_17": [
@@ -1225,6 +1336,16 @@
    "didascalia": "Folgore - Virtus — Montecchio, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639112785/",
    "qualita": 2
+  },
+  {
+   "id": 55583336037,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_27/55583336037.jpg",
+   "credito": "©FSGC/Novelli",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (20 sui pantaloncini, maglia rossonera Folgore)",
+   "didascalia": "5ª giornata · pennarossa-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55583336037/"
   }
  ],
  "sangiovanni_12": [
@@ -1246,6 +1367,16 @@
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55642462669/",
    "qualita": 3
+  },
+  {
+   "id": 55524222282,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/sangiovanni_12/55524222282.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (19 e LABUDIAK sulla schiena, maglia blu)",
+   "didascalia": "3ª giornata · murata-sangiovanni",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524222282/"
   }
  ],
  "sangiovanni_19": [
@@ -1512,6 +1643,16 @@
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55523046065/",
    "qualita": 2
+  },
+  {
+   "id": 55522659961,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_7/55522659961.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (29 sui pantaloncini)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522659961/"
   }
  ],
  "fiorentino_3": [
@@ -1553,6 +1694,16 @@
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509733760/",
    "qualita": 2
+  },
+  {
+   "id": 55579750982,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_3/55579750982.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (3 pantaloncini)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55579750982/"
   }
  ],
  "fiorentino_14": [
@@ -1635,6 +1786,16 @@
    "didascalia": "Fiorentino - Tre Fiori — Fiorentino, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55516341827/",
    "qualita": 2
+  },
+  {
+   "id": 55580714458,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_17/55580714458.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (20 pantaloncini, esultanza)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580714458/"
   }
  ],
  "fiorentino_13": [
@@ -1656,6 +1817,16 @@
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522814394/",
    "qualita": 2
+  },
+  {
+   "id": 55679633593,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_13/55679633593.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (17 sui pantaloncini celesti)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55679633593/"
   }
  ],
  "libertas_6": [
@@ -1965,6 +2136,16 @@
    "nota": "Nappello di spalle, 10, maglia blu scuro",
    "didascalia": "La Fiorita - Cosmos — Fiorentino, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639975626/"
+  },
+  {
+   "id": 55521644162,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/lafiorita_23/55521644162.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (10 sui pantaloncini, bianco)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55521644162/"
   }
  ],
  "pennarossa_5": [
@@ -2039,6 +2220,16 @@
    "nota": "Lunadei di spalle che esulta, 7",
    "didascalia": "Juvenes Dogana - Pennarossa — Acquaviva, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638809834/"
+  },
+  {
+   "id": 55586462401,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_14/55586462401.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (7 sui pantaloncini neri)",
+   "didascalia": "5ª giornata · cosmos-juvenes",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55586462401/"
   }
  ],
  "virtus_4": [
@@ -2254,6 +2445,16 @@
    "didascalia": "Cosmos - Libertas — Acquaviva, 29 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55497346948/",
    "qualita": 2
+  },
+  {
+   "id": 55679951500,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/cosmos_8/55679951500.jpg",
+   "credito": "©FSGC/Onofri",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (PALAZZI 24 sulla schiena)",
+   "didascalia": "10ª giornata · cosmos-sangiovanni",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55679951500/"
   }
  ],
  "libertas_12": [
@@ -2347,6 +2548,16 @@
    "didascalia": "Folgore - Libertas — Montecchio, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618679585/",
    "qualita": 2
+  },
+  {
+   "id": 55679531351,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_12/55679531351.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (schiena PANCOTTI 19, fascia capitano)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55679531351/"
   }
  ],
  "folgore_5": [
@@ -2715,6 +2926,26 @@
    "didascalia": "Domagnano - San Giovanni — Fiorentino, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55508466161/",
    "qualita": 3
+  },
+  {
+   "id": 55584653225,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_25/55584653225.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (11 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584653225/"
+  },
+  {
+   "id": 55524235277,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_25/55524235277.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (11 sui pantaloncini)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524235277/"
   }
  ],
  "domagnano_8": [
@@ -3071,6 +3302,16 @@
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618776405/",
    "qualita": 2
+  },
+  {
+   "id": 55525354003,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trefiori_9/55525354003.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (5 sui pantaloncini, calvo con barba)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525354003/"
   }
  ],
  "trefiori_4": [
@@ -3102,6 +3343,16 @@
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618405538/",
    "qualita": 2
+  },
+  {
+   "id": 55580868748,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trefiori_4/55580868748.jpg",
+   "credito": "©FSGC/Mularoni",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (2 sui pantaloncini, maglia gialla, saluto prepartita)",
+   "didascalia": "5ª giornata · sangiovanni-trefiori",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580868748/"
   }
  ],
  "virtus_19": [
@@ -3143,6 +3394,16 @@
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509468413/",
    "qualita": 2
+  },
+  {
+   "id": 55523866808,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_19/55523866808.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (7 sui pantaloncini, ricci chiari, tatuaggio)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523866808/"
   }
  ],
  "virtus_5": [
@@ -3308,6 +3569,16 @@
    "didascalia": "Folgore - Cailungo — Acquaviva, 5 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509802116/",
    "qualita": 2
+  },
+  {
+   "id": 55584365851,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_18/55584365851.jpg",
+   "credito": "©FSGC/Novelli",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (22 sui pantaloncini, fascetta)",
+   "didascalia": "5ª giornata · pennarossa-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584365851/"
   }
  ],
  "academy_7": [
@@ -3503,6 +3774,16 @@
    "didascalia": "Pennarossa - Murata — Acquaviva, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511978029/",
    "qualita": 3
+  },
+  {
+   "id": 55678560324,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/pennarossa_24/55678560324.jpg",
+   "credito": "©FSGC/Onofri",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (MEMA 43 sulla schiena, maglia blu)",
+   "didascalia": "10ª giornata · faetano-pennarossa",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55678560324/"
   }
  ],
  "trepenne_8": [
@@ -3608,6 +3889,16 @@
    "nota": "Pastorelli di spalle, 7, maglia nera Tre Penne",
    "didascalia": "Tre Penne - Cosmos — Dogana, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509400634/"
+  },
+  {
+   "id": 55583207967,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trepenne_13/55583207967.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (7 sui pantaloncini, maglia nera)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55583207967/"
   }
  ],
  "cosmos_18": [
@@ -3762,6 +4053,16 @@
    "didascalia": "Juvenes Dogana - Tre Penne — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55615367442/",
    "qualita": 3
+  },
+  {
+   "id": 55523763981,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trepenne_26/55523763981.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (17 sui pantaloncini, nera, baffi e fascia capelli)",
+   "didascalia": "3ª giornata · cailungo-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523763981/"
   }
  ],
  "trepenne_4": [
@@ -3895,6 +4196,16 @@
    "didascalia": "Cosmos - Pennarossa — Fiorentino, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55525942658/",
    "qualita": 2
+  },
+  {
+   "id": 55524822367,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/cosmos_5/55524822367.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (ROSSI 3 sulla schiena, maglia gialla)",
+   "didascalia": "3ª giornata · cosmos-pennarossa",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524822367/"
   }
  ],
  "cosmos_3": [
@@ -3937,6 +4248,16 @@
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522762493/",
    "qualita": 2
+  },
+  {
+   "id": 55522762438,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_22/55522762438.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (PESCIARELLI 7 sulla maglia in mano)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522762438/"
   }
  ],
  "fiorentino_21": [
@@ -3979,6 +4300,16 @@
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509511944/",
    "qualita": 2
+  },
+  {
+   "id": 55580597826,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_4/55580597826.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (23 pantaloncini, fascia)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580597826/"
   }
  ],
  "fiorentino_23": [
@@ -4010,6 +4341,26 @@
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522762963/",
    "qualita": 2
+  },
+  {
+   "id": 55579751107,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_23/55579751107.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (9 pantaloncini, esultanza)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55579751107/"
+  },
+  {
+   "id": 55522660871,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_23/55522660871.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (9 sui pantaloncini, stesso di 33)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522660871/"
   }
  ],
  "fiorentino_18": [
@@ -4246,6 +4597,16 @@
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526068011/",
    "qualita": 2
+  },
+  {
+   "id": 55525051682,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_10/55525051682.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (32 sui pantaloncini)",
+   "didascalia": "3ª giornata · juvenes-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525051682/"
   }
  ],
  "juvenes_5": [
@@ -4277,6 +4638,16 @@
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526224184/",
    "qualita": 2
+  },
+  {
+   "id": 55525926963,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_5/55525926963.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (4 sui pantaloncini + fascia + nastro blu al ginocchio)",
+   "didascalia": "3ª giornata · juvenes-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525926963/"
   }
  ],
  "sangiovanni_13": [
@@ -4298,6 +4669,16 @@
    "didascalia": "Cosmos - San Giovanni — Acquaviva, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616541758/",
    "qualita": 3
+  },
+  {
+   "id": 55579723592,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/sangiovanni_13/55579723592.jpg",
+   "credito": "©FSGC/Mularoni",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (ZANNI 99 sulla schiena, fascia capitano, maglia rossa)",
+   "didascalia": "5ª giornata · sangiovanni-trefiori",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55579723592/"
   }
  ],
  "sangiovanni_7": [
@@ -4669,6 +5050,16 @@
    "nota": "Raschi di spalle, 17, maglia bianca",
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519498559/"
+  },
+  {
+   "id": 55584557169,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_16/55584557169.jpg",
+   "credito": "©FSGC/Novelli",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (17 sui pantaloncini, baffi)",
+   "didascalia": "5ª giornata · pennarossa-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584557169/"
   }
  ],
  "libertas_8": [
@@ -4711,6 +5102,16 @@
    "didascalia": "Virtus - Murata — Fiorentino, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619174364/",
    "qualita": 2
+  },
+  {
+   "id": 55582652378,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_9/55582652378.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (6 sui pantaloncini, maglia verde)",
+   "didascalia": "5ª giornata · virtus-academy",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55582652378/"
   }
  ],
  "virtus_12": [
@@ -5020,6 +5421,16 @@
    "didascalia": "Pennarossa - Cailungo — Acquaviva, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55518766114/",
    "qualita": 2
+  },
+  {
+   "id": 55524822367,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/pennarossa_9/55524822367.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (nome M. A... sulla schiena, maglia rossa)",
+   "didascalia": "3ª giornata · cosmos-pennarossa",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524822367/"
   }
  ],
  "pennarossa_19": [
@@ -5343,6 +5754,16 @@
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618935951/",
    "qualita": 2
+  },
+  {
+   "id": 55525642045,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_18/55525642045.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (18 sui pantaloncini)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525642045/"
   }
  ],
  "cosmos_10": [
@@ -5498,6 +5919,26 @@
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619146069/",
    "qualita": 3
+  },
+  {
+   "id": 55584235996,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_15/55584235996.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (19 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584235996/"
+  },
+  {
+   "id": 55525642045,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_15/55525642045.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (19 sui pantaloncini)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525642045/"
   }
  ],
  "sangiovanni_2": [
@@ -5951,6 +6392,16 @@
    "didascalia": "Domagnano - Faetano — Dogana, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55619083658/",
    "qualita": 2
+  },
+  {
+   "id": 55580895588,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/faetano_22/55580895588.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (17 NICOLINI schiena)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580895588/"
   }
  ],
  "faetano_1": [
@@ -6007,6 +6458,16 @@
    "didascalia": "Juvenes Dogana - Faetano — Dogana, 28 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55495119131/",
    "qualita": 2
+  },
+  {
+   "id": 55582772688,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_17/55582772688.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (24 su pantaloncini neri, capelli ossigenati)",
+   "didascalia": "5ª giornata · cosmos-juvenes",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55582772688/"
   }
  ],
  "faetano_8": [
@@ -6327,6 +6788,16 @@
    "didascalia": "San Marino Academy - San Giovanni — Fiorentino, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55641270092/",
    "qualita": 2
+  },
+  {
+   "id": 55526210910,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_25/55526210910.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (9 sui pantaloncini, blu)",
+   "didascalia": "3ª giornata · academy-faetano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55526210910/"
   }
  ],
  "trefiori_18": [
@@ -6375,6 +6846,16 @@
    "didascalia": "Virtus - La Fiorita — Acquaviva, 30 agosto 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55498280157/",
    "qualita": 2
+  },
+  {
+   "id": 55521642777,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/lafiorita_17/55521642777.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (30 sui pantaloncini, bianco)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55521642777/"
   }
  ],
  "lafiorita_13": [
@@ -6515,6 +6996,16 @@
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623550268/",
    "qualita": 2
+  },
+  {
+   "id": 55524264420,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_18/55524264420.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (4 sui pantaloncini, ricci scuri)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524264420/"
   }
  ],
  "virtus_7": [
@@ -6527,6 +7018,16 @@
    "didascalia": "Fiorentino - Virtus — Montecchio, 4 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55509468333/",
    "qualita": 2
+  },
+  {
+   "id": 55524264415,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_7/55524264415.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (23 sui pantaloncini, tatuaggi)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524264415/"
   }
  ],
  "cailungo_7": [
@@ -6623,6 +7124,16 @@
    "didascalia": "Cailungo - Pennarossa — Dogana, 26 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616813845/",
    "qualita": 2
+  },
+  {
+   "id": 55522856652,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/cailungo_6/55522856652.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (33 sui pantaloncini, verde)",
+   "didascalia": "3ª giornata · cailungo-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522856652/"
   }
  ],
  "academy_28": [
@@ -6667,6 +7178,16 @@
    "didascalia": "La Fiorita - San Marino Academy — Montecchio, 6 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55511765311/",
    "qualita": 2
+  },
+  {
+   "id": 55522658976,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/lafiorita_7/55522658976.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (28 sui pantaloncini)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522658976/"
   }
  ],
  "academy_21": [
@@ -6927,6 +7448,16 @@
    "didascalia": "Tre Penne - Murata — Montecchio, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55639697777/",
    "qualita": 2
+  },
+  {
+   "id": 55616539817,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trepenne_10/55616539817.jpg",
+   "credito": "©FSGC/Novelli",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (20 sui pantaloncini neri, ricci e barba)",
+   "didascalia": "Coppa ottavi ritorno · juvenes-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55616539817/"
   }
  ],
  "cosmos_6": [
@@ -7047,6 +7578,16 @@
    "didascalia": "Fiorentino - La Fiorita — Montecchio, 11 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55522659271/",
    "qualita": 2
+  },
+  {
+   "id": 55579552886,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/lafiorita_10/55579552886.jpg",
+   "credito": "©FSGC/Novelli",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (20 sui pantaloncini)",
+   "didascalia": "5ª giornata · lafiorita-murata",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55579552886/"
   }
  ],
  "fiorentino_12": [
@@ -7069,6 +7610,16 @@
    "didascalia": "Tre Fiori - Fiorentino — Acquaviva, 28 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55618571434/",
    "qualita": 2
+  },
+  {
+   "id": 55522660441,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_12/55522660441.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (33 sui pantaloncini)",
+   "didascalia": "3ª giornata · fiorentino-lafiorita",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522660441/"
   }
  ],
  "juvenes_18": [
@@ -7081,6 +7632,16 @@
    "didascalia": "Juvenes Dogana - Folgore — Dogana, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526224849/",
    "qualita": 2
+  },
+  {
+   "id": 55526171488,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/juvenes_18/55526171488.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (23 sui pantaloncini)",
+   "didascalia": "3ª giornata · juvenes-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55526171488/"
   }
  ],
  "sangiovanni_1": [
@@ -7127,6 +7688,26 @@
    "didascalia": "San Marino Academy - Faetano — Montecchio, 13 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55526209380/",
    "qualita": 2
+  },
+  {
+   "id": 55525925738,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_10/55525925738.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (6 sui pantaloncini, blu)",
+   "didascalia": "3ª giornata · academy-faetano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525925738/"
+  },
+  {
+   "id": 55581507967,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_10/55581507967.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (6 sui pantaloncini bianchi)",
+   "didascalia": "5ª giornata · virtus-academy",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55581507967/"
   }
  ],
  "libertas_2": [
@@ -7159,6 +7740,16 @@
    "didascalia": "Fiorentino - Libertas — Acquaviva, 8 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640891334/",
    "qualita": 2
+  },
+  {
+   "id": 55523877376,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/libertas_2/55523877376.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (portiere rosso, FOIERA scritto sul guanto)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55523877376/"
   }
  ],
  "domagnano_21": [
@@ -7191,6 +7782,16 @@
    "didascalia": "Domagnano - Virtus — Acquaviva, 31 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55623474514/",
    "qualita": 2
+  },
+  {
+   "id": 55584653165,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_21/55584653165.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (20 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584653165/"
   }
  ],
  "domagnano_22": [
@@ -7233,6 +7834,16 @@
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638829834/",
    "qualita": 2
+  },
+  {
+   "id": 55584428824,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_22/55584428824.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (10 sui pantaloncini)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584428824/"
   }
  ],
  "faetano_14": [
@@ -7255,6 +7866,16 @@
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638844828/",
    "qualita": 2
+  },
+  {
+   "id": 55525975559,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/faetano_14/55525975559.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (ELIA 26 sulla schiena, giallo)",
+   "didascalia": "3ª giornata · academy-faetano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525975559/"
   }
  ],
  "domagnano_3": [
@@ -7267,6 +7888,26 @@
    "didascalia": "Faetano - Domagnano — Domagnano, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55638908324/",
    "qualita": 3
+  },
+  {
+   "id": 55584236701,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_3/55584236701.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (portiere verde 1)",
+   "didascalia": "5ª giornata · domagnano-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55584236701/"
+  },
+  {
+   "id": 55524235172,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/domagnano_3/55524235172.jpg",
+   "credito": "©FSGC/MovieByDaniels",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (1 sui pantaloncini, portiere rosso)",
+   "didascalia": "3ª giornata · trefiori-domagnano",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524235172/"
   }
  ],
  "faetano_25": [
@@ -7291,6 +7932,16 @@
    "didascalia": "Juvenes Dogana - Pennarossa — Acquaviva, 7 novembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55640386430/",
    "qualita": 2
+  },
+  {
+   "id": 55679709614,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/pennarossa_26/55679709614.jpg",
+   "credito": "©FSGC/Onofri",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (MALTONI 21 sulla schiena, maglia blu)",
+   "didascalia": "10ª giornata · faetano-pennarossa",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55679709614/"
   }
  ],
  "domagnano_2": [
@@ -7369,6 +8020,16 @@
    "didascalia": "Libertas - Folgore — Dogana, 9 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55519724000/",
    "qualita": 2
+  },
+  {
+   "id": 55493964982,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_24/55493964982.jpg",
+   "credito": "©FSGC/Izzo",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (7 sui pantaloncini)",
+   "didascalia": "1ª giornata · folgore-murata",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55493964982/"
   }
  ],
  "folgore_17": [
@@ -7561,6 +8222,16 @@
    "didascalia": "Tre Penne - Juvenes Dogana — Dogana, 8 settembre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55515623172/",
    "qualita": 2
+  },
+  {
+   "id": 55524026764,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trepenne_9/55524026764.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (28 sui pantaloncini, barba)",
+   "didascalia": "3ª giornata · cailungo-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524026764/"
   }
  ],
  "sangiovanni_6": [
@@ -7723,6 +8394,150 @@
    "didascalia": "Tre Penne - Juvenes Dogana — Montecchio, 27 ottobre 2026",
    "pagina": "https://www.flickr.com/photos/153298317@N08/55616539692/",
    "qualita": 2
+  }
+ ],
+ "academy_22": [
+  {
+   "id": 55582722459,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_22/55582722459.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (7 sui pantaloncini bianchi, ricci chiari)",
+   "didascalia": "5ª giornata · virtus-academy",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55582722459/"
+  }
+ ],
+ "academy_23": [
+  {
+   "id": 55582532276,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/academy_23/55582532276.jpg",
+   "credito": "©FSGC",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (21 sui pantaloncini bianchi)",
+   "didascalia": "5ª giornata · virtus-academy",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55582532276/"
+  }
+ ],
+ "cosmos_19": [
+  {
+   "id": 55525837686,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/cosmos_19/55525837686.jpg",
+   "credito": "©FSGC/Montanari",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (8 e nome TO... sulla schiena, maglia gialla)",
+   "didascalia": "3ª giornata · cosmos-pennarossa",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55525837686/"
+  }
+ ],
+ "fiorentino_1": [
+  {
+   "id": 55678522352,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_1/55678522352.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (portiere verde, 13 sui pantaloncini)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55678522352/"
+  }
+ ],
+ "fiorentino_15": [
+  {
+   "id": 55580779001,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_15/55580779001.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (8 pantaloncini)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580779001/"
+  }
+ ],
+ "fiorentino_19": [
+  {
+   "id": 55679531636,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_19/55679531636.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (22 sui pantaloncini celesti)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55679531636/"
+  }
+ ],
+ "fiorentino_6": [
+  {
+   "id": 55678523377,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_6/55678523377.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (19 sui pantaloncini celesti)",
+   "didascalia": "10ª giornata · folgore-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55678523377/"
+  }
+ ],
+ "fiorentino_8": [
+  {
+   "id": 55580714568,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/fiorentino_8/55580714568.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (66 pantaloncini)",
+   "didascalia": "5ª giornata · faetano-fiorentino",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55580714568/"
+  }
+ ],
+ "folgore_13": [
+  {
+   "id": 55526223079,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/folgore_13/55526223079.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (4 sui pantaloncini (una cifra))",
+   "didascalia": "3ª giornata · juvenes-folgore",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55526223079/"
+  }
+ ],
+ "murata_9": [
+  {
+   "id": 55524221947,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/murata_9/55524221947.jpg",
+   "credito": "©FSGC/Caminiti",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (55 e RAIMONDI sulla schiena, maglia rosa)",
+   "didascalia": "3ª giornata · murata-sangiovanni",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524221947/"
+  }
+ ],
+ "trepenne_21": [
+  {
+   "id": 55522856892,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/trepenne_21/55522856892.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (21 sui pantaloncini, maglia nera)",
+   "didascalia": "3ª giornata · cailungo-trepenne",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55522856892/"
+  }
+ ],
+ "virtus_13": [
+  {
+   "id": 55524264035,
+   "foto": "https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/foto-giocatori/virtus_13/55524264035.jpg",
+   "credito": "©FSGC/Pierini",
+   "centro": 0.5,
+   "fronte": true,
+   "nota": "di fronte, viso riconosciuto (17 sui pantaloncini, fascia capitano rosa)",
+   "didascalia": "3ª giornata · virtus-libertas",
+   "pagina": "https://www.flickr.com/photos/153298317@N08/55524264035/"
   }
  ]
 }

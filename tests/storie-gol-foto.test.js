@@ -31,6 +31,8 @@ test('con la foto il marcatore e i suoi numeri ci sono anche senza consenso', ()
   assert.match(html, /Foto ©FSGC \/ Palmieri/);
   assert.match(html, /object-position:46%/);
   assert.match(html, /class="eroe"/);
+  // 13/12 (Rivas): il punto «centro» va nel mezzo della parte nitida, non dietro le scritte
+  assert.match(html, /\(46\/100\*W-480\)\/\(W-780\)/);
   assert.match(html, /CONTROLLA LA TUA ROSA/);
   assert.doesNotMatch(html, /Link in bio|fantatitano\.site/i);
 });

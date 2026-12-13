@@ -463,16 +463,16 @@ h1{font:400 168px/.86 Anton;color:#D9F51F;margin-top:30px;text-shadow:0 6px 30px
 h2{font:400 230px/.9 Anton;margin-top:6px;white-space:nowrap;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.55)}
 h2.due{white-space:normal}
 .chi{font:700 50px/1.15 Lato;color:#DCD8EE;margin-top:14px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.ris{margin-top:34px;display:inline-flex;align-items:center;gap:18px;background:rgba(14,10,36,.86);border:2px solid rgba(255,255,255,.12);border-radius:999px;padding:12px 22px;font:900 30px/1 Lato;text-transform:uppercase;white-space:nowrap}
-.ris b{background:#0E0A24;color:#D9F51F;font:400 44px/1 Anton;padding:8px 18px;border-radius:12px}
-.stemma.pic{width:46px;height:50px;object-fit:contain}
-.chips{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.chip{min-width:440px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 58px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
+.ris{margin-top:44px;display:inline-flex;align-items:center;gap:18px;background:rgba(14,10,36,.86);border:2px solid rgba(255,255,255,.12);border-radius:999px;padding:14px 26px;font:900 34px/1 Lato;text-transform:uppercase;white-space:nowrap}
+.ris b{background:#0E0A24;color:#D9F51F;font:400 50px/1 Anton;padding:8px 18px;border-radius:12px}
+.stemma.pic{width:54px;height:58px;object-fit:contain}
+.chips{margin-top:46px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.chip{min-width:460px;height:114px;display:flex;align-items:center;justify-content:center;padding:0 46px;border-radius:999px;font:400 66px/1 Anton;white-space:nowrap;border:4px solid #D9F51F;background:rgba(14,10,36,.9);color:#D9F51F}
 .chip:first-child{background:#D9F51F;color:#0E0A24}
-.giu{position:absolute;left:64px;right:64px;bottom:320px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.credito{align-self:flex-start;font:700 26px/1 Lato;color:#E4E1F0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.giu{position:absolute;left:64px;right:64px;bottom:250px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.credito{align-self:flex-start;font:700 28px/1 Lato;color:#E4E1F0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .credito small{font:400 22px Lato;color:#C9C5DA}
-.cta{background:#D9F51F;color:#0E0A24;border-radius:999px;padding:0 60px;height:108px;display:flex;align-items:center;font:400 62px/1 Anton;white-space:nowrap}
+.cta{background:#D9F51F;color:#0E0A24;border-radius:999px;padding:0 60px;height:120px;display:flex;align-items:center;font:400 68px/1 Anton;white-space:nowrap}
 </style></head><body><img class="fondo" src="${esc(src)}" alt="">
 ${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="intera" src="${esc(src)}" alt="">`}
 <div class="velo"></div>
@@ -485,7 +485,9 @@ ${lui ? `<div class="eroe"><img src="${esc(src)}" alt=""></div>` : `<img class="
 <script>(async()=>{await document.fonts.ready;await Promise.all([...document.images].map((i)=>i.decode().catch(()=>{})));
 // il cognome riempie la riga senza uscire: si stringe fino a 120px, poi va su due righe
 const h=document.querySelector('h2');let f=230;while(h.scrollWidth>952&&f>120){f-=6;h.style.fontSize=f+'px'}if(h.scrollWidth>952)h.classList.add('due');
-document.querySelectorAll('.chip').forEach((c)=>{let g=58;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});
+document.querySelectorAll('.chip').forEach((c)=>{let g=66;while(c.scrollWidth>c.clientWidth+1&&g>36){g-=2;c.style.fontSize=g+'px'}});
+// il punto «centro» della foto (dove c'e' il marcatore) va nel mezzo della parte nitida, non al bordo sfumato
+const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const W=1780*e.naturalWidth/e.naturalHeight;if(W>780){const p=Math.min(1,Math.max(0,(${centro}/100*W-480)/(W-780)));e.style.objectPosition=(p*100).toFixed(1)+'% 22%'}}
 document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }

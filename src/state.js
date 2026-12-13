@@ -1197,6 +1197,8 @@ let aderenti = new Set();   // chi ha il bollino «Ha aderito» (044)
 export const nomiBrevi = () => !!interruttori.nomi_brevi;
 export const giocatoriEsclusi = () => esclusi.slice();
 export const nomeVero = (p) => (p && (p._vero || p)) || null;
+/** Ha chiesto di non comparire (041): non sta nella lista del modulo del personaggio. */
+export const escluso = (id) => esclusi.includes(id);
 function applicaNomi() {
   const fuori = new Set(esclusi);
   const ordineEsclusi = [...fuori].sort();

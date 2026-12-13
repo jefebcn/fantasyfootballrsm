@@ -1,7 +1,7 @@
 import * as S from '../state.js';
 import { esc, icon } from '../ui.js';
 import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
-import { SQUADRE as SQUADRE_FUTSAL } from '../futsal.js';
+import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
 
 /**
  * «VUOI IL TUO PERSONAGGIO?» (Alex, 01/12). Aperta anche senza account: il
@@ -29,6 +29,36 @@ export const ricordaPersonaggio = () => { try { return JSON.parse(localStorage.g
 const salva = (v) => { try { v ? localStorage.setItem(CHIAVE, JSON.stringify(v)) : localStorage.removeItem(CHIAVE); } catch { /* niente */ } };
 // il codice resta lo stesso finche' la pagina e' aperta: e' quello che si legge sopra il tasto
 let codice = null;
+
+/**
+ * IL NOME SI SCEGLIE, NON SI SCRIVE (Alex, 13/12: «non deve essere possibile
+ * mandare il nome a caso per intasare la lista»). Il giocatore sceglie se
+ * stesso dalla rosa della squadra: il listone del calcio (senza chi ha chiesto
+ * di non comparire) o la rosa del futsal. Chi non c'e' non invia: ci scrive su
+ * Instagram. Solo lo staff, che nel listone non c'e', scrive il nome.
+ */
+export function rosaDi(squadra) {
+  const f = String(squadra || '').match(/^(.+) Futsal$/);
+  const voce = (id, nome, cognome, numero) => ({ id, nome: `${nome} ${cognome}`.trim(), ordine: `${cognome} ${nome}`.trim(), numero: numero ? String(numero) : '' });
+  let rosa;
+  if (f) {
+    const club = SQUADRE_FUTSAL.find((q) => q.nome === f[1]);
+    rosa = club ? GIOCATORI_FUTSAL.filter((g) => g.club === club.id).map((g) => voce(g.id, g.nome, g.cognome, g.numero)) : [];
+  } else {
+    const club = S.base.clubs.find((c) => c.name === squadra);
+    rosa = club ? S.base.players.filter((p) => p.clubId === club.id && !p.doppioneDi && !S.escluso(p.id))
+      .map((p) => { const n = S.nomeVero(p); return voce(p.id, n.firstName, n.lastName, ''); }) : [];
+  }
+  return rosa.sort((a, b) => a.ordine.localeCompare(b.ordine, 'it'));
+}
+/** Il nome dello staff: lettere, almeno nome e cognome; tutto maiuscolo o minuscolo si sistema da solo. */
+export function nomeStaff(testo) {
+  let n = String(testo || '').trim().replace(/\s+/g, ' ');
+  if (n === n.toUpperCase() || n === n.toLowerCase()) n = n.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  const parole = n.split(' ');
+  const ok = n.length <= 60 && /^[\p{L}'’ -]+$/u.test(n) && parole.length >= 2 && parole.length <= 5 && parole.every((w) => w.replace(/['’-]/g, '').length >= 2);
+  return ok ? n : '';
+}
 
 // i ruoli dello staff, come compaiono nella scheda della squadra (tradotti con t() li')
 export const RUOLI_STAFF = ['Allenatore', 'Vice allenatore', 'Preparatore atletico', 'Preparatore dei portieri', 'Dirigente'];
@@ -63,19 +93,26 @@ function esempi() {
     ${pochi ? '' : `<div class="pg-punti" aria-hidden="true">${PERSONAGGI_ESEMPI.map((_, i) => `<i${i < 3 ? ' class="on"' : ''}></i>`).join('')}</div>`}`;
 }
 
+// La chat con @fantatitano. Il codice viaggia nel «ref» del link: Instagram
+// non lo scrive nel messaggio, ma quando i messaggi di @fantatitano saranno
+// collegati all'app (docs/INSTAGRAM-MESSAGGI.md) ci dice chi ha aperto la chat.
+const linkIg = (cod) => `https://ig.me/m/${IG}${cod ? `?ref=${encodeURIComponent(cod)}` : ''}`;
+
 function fatto(r) {
   return `<main class="a-body">
     <div class="a-card testo ades-fatto">
-      <p><b>Ricevuto${r.nome ? `, ${esc(r.nome.split(/\s+/)[0])}` : ''}. Manca un passo: dimostrarci che sei tu.</b></p>
+      <p class="pg-passo">Ultimo passo</p>
+      <p><b>${r.nome ? `${esc(r.nome.split(/\s+/)[0])}, manda` : 'Manda'} questo codice a @${IG} su Instagram, dal tuo profilo.</b> Finché non ci arriva la richiesta non vale e il personaggio non si fa.</p>
       <div class="ades-codice" id="pg-codice" aria-label="Codice di verifica">${esc(r.codice)}</div>
       <ol class="ades-passi">
-        <li>Manda questo codice in un messaggio privato a <b>@${IG}</b> su Instagram, <b>dal tuo profilo</b>.</li>
-        <li>Se non hai Instagram, chiedi al dirigente della tua squadra di scriverci il codice.</li>
+        <li>Tocca <b>Apri Instagram</b>: si apre la chat con @${IG}.</li>
+        <li>Incolla il codice, è già copiato, e premi invio.</li>
       </ol>
       <div class="ades-azioni">
-        <a class="a-btn" href="https://ig.me/m/${IG}" target="_blank" rel="noopener">${icon('chat', 'ic sm')}Apri Instagram</a>
+        <a class="a-btn" id="pg-apri" href="${linkIg(r.codice)}" target="_blank" rel="noopener">${icon('chat', 'ic sm')}Apri Instagram</a>
         <button class="a-btn sec" type="button" id="pg-copia">Copia il codice</button>
       </div>
+      <p class="small muted">Senza Instagram, chiedi al dirigente della tua squadra di scriverci il codice.</p>
       <p class="small muted">Appena verifichiamo che sei tu, il tuo personaggio entra nell'app al posto dell'avatar di sempre.</p>
       <p class="small muted">${S.currentUser()
     ? 'La richiesta è collegata al tuo account: la trovi nel Profilo, alla voce «Il tuo personaggio», dove puoi anche annullarla.'
@@ -102,8 +139,6 @@ export const personaggio = {
       </div>
       <form id="pg" class="pg-form" novalidate>
         <div class="a-card">
-          <label class="lbl" for="pg-nome">Nome e cognome</label>
-          <input class="field-input" id="pg-nome" maxlength="80" autocomplete="name" required>
           <label class="lbl" for="pg-squadra">Squadra</label>
           <select class="field-input" id="pg-squadra"><option value="">Scegli la squadra</option>
             <optgroup label="Calcio a 11">${club.map((c) => `<option>${esc(c.name)}</option>`).join('')}</optgroup>
@@ -115,11 +150,14 @@ export const personaggio = {
             <label><input type="radio" name="pg-chi" value="giocatore" checked>Giocatore</label>
             <label><input type="radio" name="pg-chi" value="staff">Allenatore o staff</label>
           </div>
-          <div id="pg-b-numero">
-            <label class="lbl" for="pg-numero">Numero di maglia</label>
-            <input class="field-input" id="pg-numero" inputmode="numeric" maxlength="2" autocomplete="off">
+          <div id="pg-b-gioc">
+            <label class="lbl" for="pg-gioc">Chi sei</label>
+            <select class="field-input" id="pg-gioc" disabled><option value="">Prima scegli la squadra</option></select>
+            <span class="small" id="pg-manca" hidden>Nella lista ci sono i giocatori dei referti ufficiali: se non ti trovi, scrivici su Instagram a <b>@${IG}</b> e ti aggiungiamo noi.</span>
           </div>
           <div id="pg-b-ruolo" hidden>
+            <label class="lbl" for="pg-nome">Nome e cognome</label>
+            <input class="field-input" id="pg-nome" maxlength="60" autocomplete="name">
             <label class="lbl" for="pg-ruolo">Ruolo nello staff</label>
             <select class="field-input" id="pg-ruolo"><option value="">Scegli il ruolo</option>${RUOLI_STAFF.map((r) => `<option>${esc(r)}</option>`).join('')}</select>
             <span class="small muted">Il tuo personaggio compare nella scheda della tua squadra e nei social.</span>
@@ -146,7 +184,7 @@ export const personaggio = {
             <p class="small">Toccando <b>Invia</b> si apre Instagram: manda questo codice in un messaggio privato a <b>@${IG}</b>, dal tuo profilo. Così sappiamo che sei tu.</p>
             <p class="small muted">Senza Instagram, chiedi al dirigente della tua squadra di scriverci il codice.</p>
           </div>
-          <a class="a-btn pg-invia" id="pg-invia" href="https://ig.me/m/${IG}" target="_blank" rel="noopener" aria-disabled="true">${icon('check', 'ic sm')}Invia e apri Instagram</a>
+          <a class="a-btn pg-invia" id="pg-invia" href="${linkIg(codice)}" target="_blank" rel="noopener" aria-disabled="true">${icon('check', 'ic sm')}Invia e apri Instagram</a>
           <p class="small muted" style="margin:10px 2px 0">Testo <span class="mono">${esc(S.VERSIONE_PERSONAGGIO)}</span>. Quello che mandi lo vede solo chi gestisce l'app. Il dettaglio è nell'<a href="#/privacy">informativa</a>.</p>
         </div>
       </form>
@@ -174,12 +212,22 @@ export const personaggio = {
       v('#pg-eta-nota').classList.toggle('pg-avviso', eta === 'no');
       v('#pg-futsal').hidden = !/ Futsal$/.test(v('#pg-squadra').value);
       const staff = v('input[name="pg-chi"]:checked')?.value === 'staff';
-      v('#pg-b-numero').hidden = staff; v('#pg-b-ruolo').hidden = !staff;
-      const dati = { nome: v('#pg-nome').value.trim().replace(/\s+/g, ' '), squadra: v('#pg-squadra').value,
-        numero: staff ? '' : v('#pg-numero').value.replace(/\D/g, ''), ruolo: staff ? v('#pg-ruolo').value : '',
+      v('#pg-b-gioc').hidden = staff; v('#pg-b-ruolo').hidden = !staff;
+      const squadra = v('#pg-squadra').value;
+      const sel = v('#pg-gioc');
+      if (sel.dataset.squadra !== squadra) {
+        sel.dataset.squadra = squadra;
+        const rosa = rosaDi(squadra);
+        sel.disabled = !squadra;
+        sel.innerHTML = squadra ? `<option value="">Scegli il tuo nome</option>${rosa.map((x) => `<option value="${esc(x.id)}">${esc(x.ordine)}${x.numero ? ` · ${esc(x.numero)}` : ''}</option>`).join('')}<option value="__manca">Non trovo il mio nome</option>`
+          : '<option value="">Prima scegli la squadra</option>';
+      }
+      v('#pg-manca').hidden = staff || sel.value !== '__manca';
+      const io = staff ? null : rosaDi(squadra).find((x) => x.id === sel.value);
+      const dati = { nome: staff ? nomeStaff(v('#pg-nome').value) : io?.nome || '', squadra,
+        giocatore: io?.id || '', numero: io?.numero || '', ruolo: staff ? v('#pg-ruolo').value : '',
         instagram: v('#pg-ig').value.trim().replace(/^@+/, '').replace(/^(.+)$/, '@$1') };
-      const ok = dati.nome.length >= 3 && dati.squadra
-        && (staff ? RUOLI_STAFF.includes(dati.ruolo) : +dati.numero >= 1 && +dati.numero <= 99)
+      const ok = !!dati.nome && !!dati.squadra && (staff ? RUOLI_STAFF.includes(dati.ruolo) : !!io)
         && eta === 'si' && v('#pg-si').checked && v('#pg-io').checked;
       btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
       return ok ? dati : null;
@@ -214,6 +262,9 @@ export const personaggio = {
         });
       });
     }
+    root.querySelector('#pg-apri')?.addEventListener('click', () => {
+      try { navigator.clipboard?.writeText(root.querySelector('#pg-codice')?.textContent.trim() || '')?.catch(() => {}); } catch { /* resta scritto a schermo */ }
+    });
     root.querySelector('#pg-copia')?.addEventListener('click', async () => {
       const t = root.querySelector('#pg-codice')?.textContent || '';
       try { await navigator.clipboard.writeText(t); ctx.toast('Codice copiato'); }

@@ -798,7 +798,9 @@ function candidati(a) {
   const parole = String(a.nome || '').toLowerCase().split(/\s+/).filter((w) => w.length > 1);
   const punti = (p) => { const n = `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}`.toLowerCase(); return parole.filter((w) => n.includes(w)).length; };
   const tutti = S.base.players.filter((p) => !p.doppioneDi && (!club || p.clubId === club.id));
-  return tutti.map((p) => ({ p, n: punti(p) })).sort((x, y) => y.n - x.n || S.nomeVero(x.p).lastName.localeCompare(S.nomeVero(y.p).lastName)).slice(0, club ? 40 : 15);
+  // dal 13/12 il modulo del personaggio sceglie il giocatore dalla rosa: e' nella nota
+  const scelto = (String(a.nota || '').match(/^Personaggio · giocatore (\S+)/) || [])[1];
+  return tutti.map((p) => ({ p, n: p.id === scelto ? 99 : punti(p) })).sort((x, y) => y.n - x.n || S.nomeVero(x.p).lastName.localeCompare(S.nomeVero(y.p).lastName)).slice(0, club ? 40 : 15);
 }
 /**
  * Allenatori e staff (p2, 102): la richiesta ha la nota «Personaggio · staff ·
@@ -818,12 +820,13 @@ function calciatori(adesioni) {
   if (adesioni === null) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Per vederle esegui nell'SQL Editor la SQL <b>041</b>.</p></div>`;
   if (!adesioni) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Sto guardando…</p></div>`;
   const stato = (a) => (a.ritirato_at ? 'ritirato' : a.stato || 'attesa');
+  const vecchia = (a) => stato(a) === 'attesa' && Date.now() - new Date(a.created_at).getTime() > 7 * 864e5;
   const ver = adesioni.filter((a) => stato(a) === 'verificato');
   const conta = `<div class="ades-conta"><div><b>${ver.filter((a) => a.scelta === 'aderisco').length}</b><span>ci stanno</span></div>
-    <div><b>${adesioni.filter((a) => stato(a) === 'attesa').length}</b><span>da verificare</span></div>
+    <div><b>${adesioni.filter((a) => stato(a) === 'attesa' && !vecchia(a)).length}</b><span>da verificare</span></div>
     <div><b>${ver.filter((a) => a.scelta === 'escludimi').length}</b><span>non vogliono</span></div></div>`;
   const ordine = { attesa: 0, verificato: 1, ritirato: 2, respinto: 3 };
-  return `<div class="a-card">${intest}${statBanner(adesioni)}${conta}${copertura(adesioni, stato)}${resto(adesioni, stato, ordine)}`;
+  return `<div class="a-card">${intest}${statBanner(adesioni)}${conta}${copertura(adesioni.filter((a) => !vecchia(a)), stato)}${resto(adesioni, stato, ordine, vecchia)}`;
 }
 
 /**
@@ -850,8 +853,8 @@ function copertura(adesioni, stato) {
   </div>`;
 }
 
-function resto(adesioni, stato, ordine) {
-  const righe = adesioni.slice().sort((x, y) => ordine[stato(x)] - ordine[stato(y)]).slice(0, 40).map((a) => {
+function resto(adesioni, stato, ordine, vecchia) {
+  const una = (a) => {
     const st = stato(a);
     const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
     const legato = a.player_id && S.playersById.get(a.player_id);
@@ -890,12 +893,17 @@ function resto(adesioni, stato, ordine) {
       ${scegli}
       <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
     </div>`;
-  }).join('');
+  };
+  // senza verifica da piu' di 7 giorni: il codice non e' mai arrivato (13/12, i nomi a caso). Non si
+  // cancellano (il registro dei consensi resta intero): scendono qui sotto, chiuse
+  const righe = adesioni.filter((a) => !vecchia(a)).sort((x, y) => ordine[stato(x)] - ordine[stato(y)]).slice(0, 40).map(una).join('');
+  const vecchie = adesioni.filter(vecchia);
+  const mai = vecchie.length ? `<details class="ades-mai"><summary class="small">Mai confermate: <b>${vecchie.length}</b> ${vecchie.length === 1 ? 'richiesta' : 'richieste'} senza codice da più di 7 giorni</summary>${vecchie.slice(0, 40).map(una).join('')}</details>` : '';
   const reg = cache.registro; const ok = cache.integro;
   const registro = `<div class="ades-reg"><span class="small">${reg == null ? 'Registro: esegui la SQL <b>044</b>'
     : `Registro: <b>${reg.length}</b> ${reg.length === 1 ? 'passaggio' : 'passaggi'} · ${ok ? (ok.integro ? '<b class="ok">catena integra</b>' : `<b class="ko">catena rotta alla riga ${ok.prima_rotta}</b>`) : 'verifica non disponibile'}`}</span>
     <div class="azioni"><button class="chip" data-ades-csv="consensi">Scarica consensi (CSV)</button><button class="chip" data-ades-csv="registro">Scarica registro (CSV)</button></div></div>`;
-  return `${registro}${adesioni.length ? `<div>${righe}</div>` : '<p class="small muted" style="margin:0">Nessuna richiesta, per ora.</p>'}</div>`;
+  return `${registro}${adesioni.length ? `<div>${righe}</div>${mai}` : '<p class="small muted" style="margin:0">Nessuna richiesta, per ora.</p>'}</div>`;
 }
 
 /**

@@ -2847,6 +2847,9 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .ades-testo ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .ades-testo p{margin:0}
 .ades-fatto{display:flex;flex-direction:column;gap:10px}
+.ades-mai{margin-top:10px}.ades-mai summary{cursor:pointer;color:var(--text-muted);padding:8px 0}
+/* «Ultimo passo» (13/12): dopo l'invio conta solo mandare il codice su Instagram */
+.a-card.testo .pg-passo{margin:0;font:400 34px/1 var(--font-title,'Anton',sans-serif);text-transform:uppercase;color:var(--primary)}
 .ades-codice{font:600 30px/1 var(--font-data);letter-spacing:.14em;text-align:center;padding:18px 8px;border:2px dashed var(--border-strong);border-radius:14px;background:var(--surface-2, var(--surface));user-select:all}
 .ades-passi{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .ades-azioni{display:flex;gap:8px}

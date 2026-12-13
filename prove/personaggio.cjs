@@ -89,9 +89,14 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     et(await p.evaluate(() => document.querySelectorAll('#pg-squadra optgroup[label="Futsal"] option').length === 15), 'le 15 squadre del futsal nel modulo');
     await p.selectOption('#pg-squadra', 'Fiorentino Futsal'); await w(200);
     et(await p.evaluate(() => !document.querySelector('#pg-futsal').hidden), 'squadra di futsal: si vede l\'avviso');
-    await p.fill('#pg-nome', 'Daniele Babboni'); await p.selectOption('#pg-squadra', { index: 1 }); await w(200);
+    // il nome non si scrive: si sceglie dalla rosa (13/12, niente «RONALDO IL FENOMENO»)
+    et(await p.evaluate(() => !document.querySelector('#pg-b-gioc input')), 'giocatore: nessun nome da scrivere');
+    et(await p.evaluate(() => document.querySelectorAll('#pg-gioc option').length > 5 && [...document.querySelectorAll('#pg-gioc option')].some((o) => / · \d+$/.test(o.textContent))), 'futsal: la rosa col numero di maglia');
+    await p.selectOption('#pg-squadra', 'Domagnano'); await w(200);
     et(await p.evaluate(() => document.querySelector('#pg-futsal').hidden), 'squadra di calcio: niente avviso del futsal');
-    await p.fill('#pg-numero', '9'); await p.fill('#pg-ig', 'danieleb');
+    await p.selectOption('#pg-gioc', '__manca'); await w(200);
+    et(await p.evaluate(() => !document.querySelector('#pg-manca').hidden), '«Non trovo il mio nome»: si dice di scriverci su Instagram');
+    await p.selectOption('#pg-gioc', 'domagnano_23'); await p.fill('#pg-ig', 'danieleb');
     await p.check('input[name="pg-eta"][value="no"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
     et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'sotto i 18 anni non si invia');
     await p.check('input[name="pg-eta"][value="si"]'); await w(200);
@@ -105,9 +110,11 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
       return (s.tables?.adesioni_giocatori || []).slice(-1)[0] || null;
     });
     et(riga && riga.codice === codice, `la richiesta ha il codice mostrato (${riga?.codice})`);
-    et(riga && riga.nota === 'Personaggio · maglia 9' && riga.scelta === 'aderisco' && riga.maggiorenne === true, `nota e scelta giuste (${riga?.nota})`);
+    et(riga && riga.nota === 'Personaggio · giocatore domagnano_23' && riga.scelta === 'aderisco' && riga.maggiorenne === true, `nota e scelta giuste (${riga?.nota})`);
+    et(riga && riga.nome === 'Daniele Babboni', `il nome e' quello del listone (${riga?.nome})`);
     et(riga && /^p2 /.test(riga.versione || ''), `testo del consenso p2 (${riga?.versione})`);
-    et(await p.evaluate((c) => document.querySelector('#pg-codice')?.textContent.trim() === c && /Ricevuto, Daniele/.test(document.body.innerText), codice), 'dopo l\'invio resta il codice, per chi torna senza averlo mandato');
+    et(await p.evaluate((c) => document.querySelector('#pg-codice')?.textContent.trim() === c && /Ultimo passo/i.test(document.body.innerText) && /Daniele, manda/.test(document.body.innerText), codice), 'dopo l\'invio «Ultimo passo» col codice, per chi torna senza averlo mandato');
+    et(await p.evaluate((c) => document.querySelector('#pg-apri')?.getAttribute('href') === `https://ig.me/m/fantatitano?ref=${c}`, codice), 'il tasto riapre la chat col codice nel link');
     et(!errori.length, `nessun errore nella pagina (${errori.join(' | ')})`);
     await ctx.close();
   }
@@ -121,10 +128,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await p.click('[data-tab="up"]'); await p.fill('#email', 'st@e.it'); await p.fill('#name', 'Alex');
     await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
     await p.evaluate(() => { location.hash = '#/personaggio'; }); await w(900);
-    et(await p.evaluate(() => !document.querySelector('#pg-b-numero').hidden && document.querySelector('#pg-b-ruolo').hidden), 'di partenza «Giocatore»: numero sì, ruolo no');
+    et(await p.evaluate(() => !document.querySelector('#pg-b-gioc').hidden && document.querySelector('#pg-b-ruolo').hidden), 'di partenza «Giocatore»: la rosa sì, nome e ruolo no');
     await p.check('input[name="pg-chi"][value="staff"]'); await w(200);
-    et(await p.evaluate(() => document.querySelector('#pg-b-numero').hidden && !document.querySelector('#pg-b-ruolo').hidden), '«Allenatore o staff»: il ruolo al posto del numero');
-    await p.fill('#pg-nome', 'Manuel Amàti'); await p.selectOption('#pg-squadra', 'Domagnano');
+    et(await p.evaluate(() => document.querySelector('#pg-b-gioc').hidden && !document.querySelector('#pg-b-ruolo').hidden), '«Allenatore o staff»: nome e ruolo al posto della rosa');
+    await p.fill('#pg-nome', 'RONALDO'); await p.selectOption('#pg-squadra', 'Domagnano'); await p.selectOption('#pg-ruolo', 'Allenatore');
+    await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'staff con una parola sola: non si invia');
+    await p.selectOption('#pg-ruolo', ''); await p.fill('#pg-nome', 'Manuel Amàti');
     await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
     et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'staff senza ruolo: non si invia');
     await p.selectOption('#pg-ruolo', 'Allenatore'); await w(200);
@@ -150,15 +160,25 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     et(v?.stato === 'verificato' && v.player_id === 'staff_domagnano_amati', `verificato con la chiave dello staff (${v?.stato} · ${v?.player_id})`);
 
     // chi è dello staff ma ha usato il modulo da giocatore (Amati, 11/12): in console
-    // «Non è nel listone: allenatore o staff» porta alla chiave, e si verifica lo stesso
-    await p.evaluate(() => { localStorage.removeItem('ft.personaggio'); location.hash = '#/personaggio'; }); await w(900);
-    await p.fill('#pg-nome', 'Luigi Bianchi'); await p.selectOption('#pg-squadra', 'Virtus'); await p.fill('#pg-numero', '99');
-    await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
-    await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
+    // «Non è nel listone: allenatore o staff» porta alla chiave, e si verifica lo stesso.
+    // Dal 13/12 il modulo non lo permette piu' (il giocatore si sceglie dalla rosa):
+    // la richiesta vecchia, col numero di maglia, si mette a mano nel finto database
+    await p.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('fcs:mock'));
+      const t = s.tables.adesioni_giocatori; const id = Math.max(0, ...t.map((r) => +r.id || 0)) + 1;
+      t.push({ id, nome: 'Luigi Bianchi', squadra: 'Virtus', scelta: 'aderisco', nota: 'Personaggio · maglia 99', maggiorenne: true,
+        codice: 'FT-LB99', versione: 'p2 · 11/12/2026', stato: 'attesa', letta: false, created_at: new Date().toISOString() });
+      // e uno scherzo di dieci giorni fa, mai confermato: scende in «Mai confermate» (13/12)
+      t.push({ id: id + 1, nome: 'RONALDO IL FENOMENO', squadra: 'Fiorentino', scelta: 'aderisco', nota: 'Personaggio · maglia 18', maggiorenne: true,
+        codice: 'FT-RO18', versione: 'p2 · 11/12/2026', stato: 'attesa', letta: false, created_at: new Date(Date.now() - 10 * 864e5).toISOString() });
+      localStorage.setItem('fcs:mock', JSON.stringify(s));
+    });
     await p.evaluate(() => { location.hash = '#/admin/console'; }); await p.reload({ waitUntil: 'load' });
     await p.waitForFunction(() => /Luigi Bianchi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
     const sel = await p.evaluate(() => { const r = [...document.querySelectorAll('.adm-ades')].find((x) => /Luigi Bianchi/.test(x.innerText)); return r?.querySelector('select[data-ades-gioc]')?.dataset.adesGioc; });
     et(!!sel && await p.evaluate((id) => !!document.querySelector(`select[data-ades-gioc="${id}"] option[value="__staff"]`), sel), 'richiesta da giocatore: nel menu c\'è «allenatore o staff»');
+    et(await p.evaluate(() => { const d = document.querySelector('details.ades-mai'); return !!d && !d.open && /RONALDO IL FENOMENO/.test(d.textContent)
+      && ![...document.querySelectorAll('.adm-ades')].some((x) => !x.closest('details') && /RONALDO/.test(x.textContent)); }), 'la richiesta mai confermata da 10 giorni sta chiusa in «Mai confermate»');
     await p.selectOption(`select[data-ades-gioc="${sel}"]`, '__staff'); await w(500);
     const k2 = await p.evaluate((id) => document.querySelector(`input[data-ades-gioc="${id}"][data-staff]`)?.value, sel);
     et(k2 === 'staff_virtus_bianchi', `scelto lo staff, compare la chiave (${k2})`);

@@ -94,6 +94,8 @@ export const PARTITE = [
   [13, "cailungo", "lafiorita", "RKIOPmNAUEc", "2026-12-14"],
   [13, "domagnano", "cosmos", "zj5-rvxbSn4", "2026-12-14"],
   [13, "juvenes", "academy", "_VgofmjsSTo", "2026-12-14"],
+  [13, "pennarossa", "virtus", "x8yZWKJyA7U", "2026-12-14"],
+  [13, "sangiovanni", "folgore", "fGrau2285J8", "2026-12-14"],
   [13, "trefiori", "fiorentino", "NZPX_64VBrM", "2026-12-14"],
 ];
 export const VIDEO_CANALE = [

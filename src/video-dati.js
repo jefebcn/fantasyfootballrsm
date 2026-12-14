@@ -91,6 +91,8 @@ export const PARTITE = [
   [12, "lafiorita", "trefiori", "J-uGLJXN-Lc", "2026-12-07"],
   [12, "libertas", "pennarossa", "jukHG4YIDbI", "2026-12-07"],
   [12, "virtus", "murata", "A0A0rqCtNvA", "2026-12-07"],
+  [13, "cailungo", "lafiorita", "RKIOPmNAUEc", "2026-12-14"],
+  [13, "domagnano", "cosmos", "zj5-rvxbSn4", "2026-12-14"],
   [13, "juvenes", "academy", "_VgofmjsSTo", "2026-12-14"],
   [13, "trefiori", "fiorentino", "NZPX_64VBrM", "2026-12-14"],
 ];

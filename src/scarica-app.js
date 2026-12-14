@@ -30,9 +30,10 @@ export function daMostrare({ utente, ua = '', tocchi = 0, host = '', dentroApp =
   if (!/^(www\.)?fantatitano\.site$|^localhost$|^127\.0\.0\.1$/.test(host)) return null;
   const s = sistema(ua, tocchi);
   if (!s) return null;
+  // Supabase da' sempre created_at: senza data (utente di prova, accesso
+  // d'altro tipo) non si sa se e' nuovo, e il foglio non si apre
   const nato = Date.parse(utente.created_at || utente.createdAt || '');
-  // senza data (accessi vecchi o di prova) non si sa se e' nuovo: si mostra
-  if (Number.isFinite(nato) && ora - nato > GIORNI * 86400000) return null;
+  if (!Number.isFinite(nato) || ora - nato > GIORNI * 86400000) return null;
   return s;
 }
 

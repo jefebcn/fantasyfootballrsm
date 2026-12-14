@@ -22,6 +22,7 @@ test('non compare: computer, dentro l app, gia visto, senza account, iscritti ve
   assert.equal(daMostrare({ ...base, ua: IPHONE, utente: null }), null);
   assert.equal(daMostrare({ ...base, ua: IPHONE, utente: { id: 'u2', created_at: '2026-11-01T10:00:00Z' } }), null);
   assert.equal(daMostrare({ ...base, ua: IPHONE, host: 'malta.fantatitano.site' }), null);
+  assert.equal(daMostrare({ ...base, ua: IPHONE, utente: { id: 'u3' } }), null);
 });
 
 test('il foglio ha i due store (prima quello del telefono), il link e «Continua dal sito»', () => {

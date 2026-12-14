@@ -14,6 +14,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 - Logo: lockup corona + FANTATITANO (chiaro/scuro, anche 4:3) generato e mandato ad Alex (solo scratchpad).
 
 ## Aperto / in corso
+- Storie dei gol, marcatore sbagliato: PR #198 (marcatore fermo 3 min, controllo goal/assist, storia rifatta se la FSGC corregge, pagine FSGC negli artefatti) aperta dal 29/11, non unita; aspetta «ok merge». Ricontrollo del 13/12: su 70 storie dall'1/12 una sbagliata (11ª Cailungo-Cosmos 85', Colagiovanni invece di Zonzini). In più 13ª San Giovanni-Folgore 78': storia di Azael, gol di Augusto Garcia Rufer, ma lì sbagliava anche il referto finale FSGC (corretto in `data/eccezioni-referti.json`, #373): nessun controllo automatico lo vede.
 - Bucket `personaggi`: i disegni vecchi hanno una cache non valida («3600», «no-cache»). Ricaricarli con `max-age=3600` SOLO dopo «ok carica».
 - Consenso verificato senza disegno (10): academy_13, cailungo_15, juvenes_12, murata_15, murata_17, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2.
 - Gol in diretta per la Coppa: `turno-gol.mjs`/`gol-in-diretta.py` coprono solo il campionato (proposto, non approvato).

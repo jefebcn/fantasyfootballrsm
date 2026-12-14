@@ -38,7 +38,7 @@ ferma()   { echo "::error::$1"; echo "==> IL DEPLOY NON PARTE: resta online la v
 # commit (un "Redeploy" a mano, per esempio dopo aver cambiato una variabile)
 # o se non e' nella copia di Vercel, si va avanti come sempre.
 ONLINE=(
-  index.html privacy.html termini.html cancella-account.html assistenza.html link.html
+  index.html privacy.html termini.html cancella-account.html assistenza.html link.html app.html 404.html
   manifest.webmanifest sw.js robots.txt sitemap.xml
   .well-known src styles media icons vendor design/tokens
   vercel.json .vercelignore package.json package-lock.json

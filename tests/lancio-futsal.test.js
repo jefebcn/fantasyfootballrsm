@@ -1,4 +1,5 @@
-// Le icone del lancio del Futsal (Alex, 21/11): solo dal 1° al 14 dicembre.
+// Le icone del lancio del Futsal (Alex, 21/11): dal 1° dicembre; chiuse prima,
+// a fine 11 dicembre (Alex, 11/12: il logo bicolore sembrava tagliato).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -6,12 +7,13 @@ import { inLancio, iconeLancio, futsalPerTutti } from '../src/lancio-futsal.js';
 
 const ora = (s) => Date.parse(s);
 
-test('vale dal 1° dicembre alle 8 al 14 compreso, ora italiana', () => {
+test('vale dal 1° dicembre alle 8 all\'11 compreso, ora italiana', () => {
   assert.equal(inLancio(ora('2026-11-30T23:59:00+01:00')), false);
   assert.equal(inLancio(ora('2026-12-01T07:59:00+01:00')), false);
   assert.equal(inLancio(ora('2026-12-01T08:00:00+01:00')), true);
-  assert.equal(inLancio(ora('2026-12-14T23:59:00+01:00')), true);
-  assert.equal(inLancio(ora('2026-12-15T00:00:00+01:00')), false);
+  assert.equal(inLancio(ora('2026-12-11T23:59:00+01:00')), true);
+  assert.equal(inLancio(ora('2026-12-12T00:00:00+01:00')), false);
+  assert.equal(inLancio(ora('2026-12-14T12:00:00+01:00')), false);
 });
 
 test('fuori dal lancio le icone restano quelle di sempre', () => {

@@ -57,6 +57,14 @@ rimedio a «chiavi VAPID non configurate».
 supabase functions deploy promemoria --no-verify-jwt
 ```
 
+La cartella ha due file: `index.ts` e `rosa.js` (i testi e la finestra degli
+avvisi sulla formazione consegnata, migrazione 103). Il deploy li porta tutti e
+due; chi incolla a mano nel pannello deve creare anche `rosa.js`.
+
+Ordine per gli avvisi sulla formazione (103): prima la migrazione, poi il
+deploy della funzione, poi il merge del workflow che chiama
+`scripts/avvisi-rosa.mjs`. Al contrario il passo orario diventa rosso.
+
 `--no-verify-jwt` perché la chiama un'azione pianificata, non una persona
 collegata: l'autorizzazione è il token del passo 2.
 

@@ -61,6 +61,10 @@
     {
       "source": "/link",
       "destination": "/link.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
     }
   ],
   "redirects": [

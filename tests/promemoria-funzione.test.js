@@ -73,7 +73,9 @@ const createClient = globalThis.__banco.createClient;
 const ambiente = globalThis.__banco.ambiente;
 let maniglia;
 globalThis.Deno = { env: { get: (n) => ambiente[n] }, serve: (h) => { maniglia = h; } };
-${code.replace(/^import .*?from ["']npm:.*?["'];?$/gm, '')}
+${code.replace(/^import .*?from ["']npm:.*?["'];?$/gm, '')
+  // i moduli accanto (rosa.js) da una data: URL non si trovano: indirizzo intero
+  .replace(/from ["']\.\/([\w-]+\.js)["']/g, (_, f) => `from '${new URL(`../supabase/functions/promemoria/${f}`, import.meta.url).href}'`)}
 export const chiama = (token, corpo) => maniglia(new Request('http://x/promemoria-', {
   method: corpo ? 'POST' : 'GET',
   headers: { ...(token === undefined ? {} : { 'x-promemoria-token': token }), ...(corpo ? { 'content-type': 'application/json' } : {}) },

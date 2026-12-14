@@ -94,9 +94,11 @@ export const PARTITE = [
   [13, "cailungo", "lafiorita", "RKIOPmNAUEc", "2026-12-14"],
   [13, "domagnano", "cosmos", "zj5-rvxbSn4", "2026-12-14"],
   [13, "juvenes", "academy", "_VgofmjsSTo", "2026-12-14"],
+  [13, "murata", "faetano", "y-7ZLDud3gk", "2026-12-14"],
   [13, "pennarossa", "virtus", "x8yZWKJyA7U", "2026-12-14"],
   [13, "sangiovanni", "folgore", "fGrau2285J8", "2026-12-14"],
   [13, "trefiori", "fiorentino", "NZPX_64VBrM", "2026-12-14"],
+  [13, "trepenne", "libertas", "X63MJP-8TYI", "2026-12-14"],
 ];
 export const VIDEO_CANALE = [
   ["H1-CTGMwnlE", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Virtus - Folgore 2-1", "2026-12-10"],

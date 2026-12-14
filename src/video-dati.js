@@ -91,6 +91,8 @@ export const PARTITE = [
   [12, "lafiorita", "trefiori", "J-uGLJXN-Lc", "2026-12-07"],
   [12, "libertas", "pennarossa", "jukHG4YIDbI", "2026-12-07"],
   [12, "virtus", "murata", "A0A0rqCtNvA", "2026-12-07"],
+  [13, "juvenes", "academy", "_VgofmjsSTo", "2026-12-14"],
+  [13, "trefiori", "fiorentino", "NZPX_64VBrM", "2026-12-14"],
 ];
 export const VIDEO_CANALE = [
   ["H1-CTGMwnlE", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Virtus - Folgore 2-1", "2026-12-10"],
@@ -99,5 +101,4 @@ export const VIDEO_CANALE = [
   ["EXVvHRR3eV0", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Cosmos - La Fiorita 3-0", "2026-12-10"],
   ["bCIReoZZbN4", "Campionato Sammarinese 2026-27, 12. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-07"],
   ["XKwaZ6lP0oo", "Campionato Sammarinese 2026-27, 12. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-07"],
-  ["-v76ZOJ5TQ0", "Amichevoli FIFA | San Marino-Gibilterra 3-0 | Highlights", "2026-12-07"],
 ];

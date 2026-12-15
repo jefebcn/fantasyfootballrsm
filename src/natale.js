@@ -29,7 +29,8 @@ export const PALLEGGI = { nome: 'Palleggi con Tito', apre: '2026-12-20T23:00:00Z
 export const palleggiScoperti = (ora = S.now().getTime()) => ora >= Date.parse(PALLEGGI.apre);
 /** Il calendario come si può mostrare adesso: la sorpresa si svela il 21/12. */
 export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => {
-  if (s.n === 2 && colpoInCorso(ora)) return { ...s, href: COLPO.href };
+  // dall'apertura in poi, anche a sfida finita: la classifica resta da guardare (e da fotografare per il premio)
+  if (s.n === 2 && COLPO.apre && ora >= Date.parse(COLPO.apre)) return { ...s, href: COLPO.href };
   return s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s;
 });
 

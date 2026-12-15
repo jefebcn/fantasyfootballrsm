@@ -17,7 +17,7 @@ test('la CSP limita gli script e vieta object e base estranei', () => {
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/);
 });
 
-for (const pagina of ['index.html', 'link.html', 'privacy.html', 'termini.html', 'assistenza.html', 'cancella-account.html']) {
+for (const pagina of ['index.html', 'link.html', 'coppia.html', 'privacy.html', 'termini.html', 'assistenza.html', 'cancella-account.html']) {
   test(`gli script dentro ${pagina} hanno l'impronta nella CSP`, () => {
     const html = readFileSync(new URL(`../${pagina}`, import.meta.url), 'utf8');
     for (const [, corpo] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {

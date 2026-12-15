@@ -240,6 +240,7 @@ for (const rel of Object.keys(TESTI)) {
 // pagine statiche in inglese (privacy, termini, cancellazione: scripts/genera-legali-malta.cjs; assistenza a mano)
 for (const f of (await readdir(join(MALTA, 'pagine'))).filter((x) => x.endsWith('.html'))) await copyFile(join(MALTA, 'pagine', f), join(USCITA, f));
 await rm(join(USCITA, 'link.html'), { force: true }); // link per Instagram di San Marino
+await rm(join(USCITA, 'coppia.html'), { force: true }); // Coppia di Natale: solo San Marino
 await scrivi('styles/malta.css', await comprimi(await readFile(join(MALTA, 'tema.css'), 'utf8'), 'css'));
 
 // --- immagini: La Valletta al posto del Titano, stemmi provvisori (malta/stemmi.py)

@@ -223,6 +223,7 @@ for (const rel of Object.keys(TESTI)) {
 // pagine statiche in inglese (privacy, termini, cancellazione: scripts/genera-legali-gibilterra.cjs; assistenza a mano)
 for (const f of (await readdir(join(SITO, 'pagine'))).filter((x) => x.endsWith('.html'))) await copyFile(join(SITO, 'pagine', f), join(USCITA, f));
 await rm(join(USCITA, 'link.html'), { force: true }); // link per Instagram di San Marino
+await rm(join(USCITA, 'coppia.html'), { force: true }); // Coppia di Natale: solo San Marino
 await scrivi('styles/gibilterra.css', await comprimi(await readFile(join(SITO, 'tema.css'), 'utf8'), 'css'));
 
 // --- spagnolo (Alex, 2/12): una seconda copia del codice in src-es/, con le frasi fisse e il

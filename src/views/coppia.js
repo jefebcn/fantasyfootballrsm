@@ -61,7 +61,13 @@ export function ordinaCoppie(righe) {
     .sort((a, b) => b.punti - a.punti || Date.parse(a.finito_at) - Date.parse(b.finito_at));
 }
 
-const link = (codice) => { const u = new URL(S.linkInvito()); u.hash = `#/natale/coppia?c=${codice}`; return u.toString(); };
+// fantatitano.site/coppia?c=…&da=…: una pagina vera (coppia.html), perche' le
+// app di chat fanno l'anteprima dai meta og: e la parte dopo # non la vedono
+const link = (codice) => {
+  const u = new URL(S.linkInvito()); u.pathname = '/coppia'; u.hash = '';
+  u.searchParams.delete('invito'); u.searchParams.set('c', codice);
+  return u.toString();
+};
 
 async function carica(ctx, forza = false) {
   const io = uid();

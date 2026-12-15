@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coppia di Natale · Fantatitano</title>
+<meta name="description" content="Facciamo coppia nella Coppia di Natale di Fantatitano? Un giocatore a sorpresa a testa, si sommano i fantapunti della 14ª: in palio 2 magliette.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fantatitano">
+<meta property="og:title" content="Facciamo coppia nella Coppia di Natale?">
+<meta property="og:description" content="Un giocatore a sorpresa a testa, si sommano i fantapunti della 14ª. In palio 2 magliette, una a testa.">
+<meta property="og:image" content="https://fantatitano.site/media/natale/coppia-anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tito sul divano con il posto libero accanto: Coppia di Natale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles/font.css">
+<!--
+  fantatitano.site/coppia?c=<CODICE>&da=<chi invita> (Alex, 15/12): il link
+  che il tasto «Invita un amico» della Coppia di Natale condivide.
+
+  PERCHE' UNA PAGINA A PARTE. WhatsApp, Instagram e Telegram fanno
+  l'anteprima leggendo i meta og: della pagina, e la parte dopo # non gli
+  arriva: con /#/natale/coppia vedevano la home generica. Qui l'anteprima e'
+  quella della sfida (media/natale/coppia-anteprima.jpg, 1200x630).
+
+  Chi lo apre viene portato subito a /?da=...#/natale/coppia?c=... da
+  src/coppia-link.js (file a parte: la CSP di vercel.json accetta solo gli
+  script inline elencati per impronta). Il codice e il «da» si controllano li'.
+  Sull'iPhone con l'app il link apre l'app (apple-app-site-association: /*),
+  che carica questa pagina e fa lo stesso giro.
+-->
+<style>
+  html,body{margin:0;background:#0A0A0C;color:#F4F2FA;font-family:'Lato',system-ui,sans-serif}
+  .pag{max-width:520px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top,0px)) 16px;text-align:center}
+  img{width:100%;height:auto;border-radius:14px}
+  a{display:inline-block;margin-top:22px;padding:14px 22px;background:#D9F51F;color:#0A0A0C;font-weight:900;text-decoration:none;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="pag">
+  <img src="/media/natale/coppia-anteprima.jpg" alt="Coppia di Natale" width="1200" height="630">
+  <a id="vai" href="/#/natale/coppia">Entra nella Coppia di Natale</a>
+</div>
+<script type="module" src="/src/coppia-link.js"></script>
+</body>
+</html>

@@ -72,11 +72,16 @@ $$;
 revoke all on function public.conta_sponsor(uuid, text, text) from public;
 grant execute on function public.conta_sponsor(uuid, text, text) to anon, authenticated;
 
+-- LA RIGA DI TIME OFF E' UN DATO, NON SCHEMA: si inserisce una volta in
+-- produzione (come il Matterello dalla console), non qui, se no le prove
+-- SQL che partono da una tabella sponsor vuota contano uno sponsor in piu'.
+-- Quella eseguita (Alex, 15/12):
+--
 -- lo sponsor: partner, solo futsal, con la cornice blu notte del suo logo e
 -- ai lati del campo un hamburger (sinistra) e una birra (destra), come gli
 -- occhiali di Pepitos (Alex, 15/12)
-insert into public.sponsor (nome, claim, logo_url, link, dal, attivo, livello, cornice, colore, scritta_url, simbolo_url, simbolo_sx_url, solo_futsal)
-select 'Time Off', 'Coffee bar & pub · Borgo Maggiore', '/media/sponsor/timeoff.png',
-       'https://www.instagram.com/_timeoff/', date '2026-12-15', true, 'partner', true, '#040519',
-       '/media/sponsor/timeoff-scritta-bianca.png', '/media/sponsor/timeoff-birra.png', '/media/sponsor/timeoff-burger.png', true
-where not exists (select 1 from public.sponsor where nome = 'Time Off');
+-- insert into public.sponsor (nome, claim, logo_url, link, dal, attivo, livello, cornice, colore, scritta_url, simbolo_url, simbolo_sx_url, solo_futsal)
+-- select 'Time Off', 'Coffee bar & pub · Borgo Maggiore', '/media/sponsor/timeoff.png',
+--        'https://www.instagram.com/_timeoff/', date '2026-12-15', true, 'partner', true, '#040519',
+--        '/media/sponsor/timeoff-scritta-bianca.png', '/media/sponsor/timeoff-birra.png', '/media/sponsor/timeoff-burger.png', true
+-- where not exists (select 1 from public.sponsor where nome = 'Time Off');

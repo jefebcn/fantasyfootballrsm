@@ -536,5 +536,16 @@ html.pl-pieno .toast{z-index:1002}
 .nt-coppia .nt-invito{margin-top:12px}
 .nt-coppia .nt-invito:first-child{margin-top:0}
 .nt-oppure{margin:12px 0 8px;text-align:center}
+.nt-insieme{margin:0 0 10px !important;font:500 14px/1.3 Montserrat,sans-serif}
+.nt-scelte{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.nt-scelte li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:rgba(255,255,255,.08);font:500 13px/1.25 Montserrat,sans-serif}
+.nt-scelte li span{color:#AFC0E6}
+.nt-scelte li b{font:400 15px/1.2 Anton,sans-serif;letter-spacing:.01em;text-align:right}
+.nt-scelte li em{color:#AFC0E6;font-style:italic}
+.nt-campo{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.nt-campo label{display:block;font:500 13px/1.3 Montserrat,sans-serif;color:#AFC0E6;margin-bottom:6px}
+.nt-campo span{display:flex;gap:8px}
+.nt-campo input{flex:1;min-width:0;padding:10px 12px;border:0;background:#fff;color:#0D1733;font:400 20px/1 Anton,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.natale.nt-cc .nt-coppia .nt-campo .a-btn{width:auto;flex:none;padding-inline:16px}
 .nt-lascia{display:block;margin:12px auto 0;background:none;border:0;color:#AFC0E6;font:500 13px/1.2 Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
 .nt-lascia:disabled{opacity:.5}

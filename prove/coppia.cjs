@@ -29,7 +29,6 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
       if (mock && !sessionStorage.getItem('seminato')) { localStorage.setItem('fcs:mock', mock); sessionStorage.setItem('seminato', '1'); }
       // la sfida è aperta: si mette il 16/12 alle 13
       const Vero = Date; const salto = Date.parse('2026-12-16T12:00:00Z') - Vero.now();
-      // eslint-disable-next-line no-global-assign
       Date = class extends Vero { constructor(...a) { super(...(a.length ? a : [Vero.now() + salto])); } static now() { return Vero.now() + salto; } };
     }, { mock, prefs });
     const p = await ctx.newPage(); p.on('dialog', (d) => d.accept());
@@ -100,6 +99,34 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
   vero(largo <= 375, `la pagina sborda: ${largo}px`);
   const troncati = await bruno.$$eval('.nt-carta b, .nt-sf-t b', (x) => x.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
   vero(troncati === 0, `${troncati} nomi troncati`);
+
+  const insieme = await bruno.$eval('.nt-insieme', (x) => x.textContent).catch(() => '');
+  vero(/Ti ha invitato Anna/.test(insieme), `Bruno non vede chi l'ha invitato: «${insieme}»`);
+  const scelte = await bruno.$$eval('.nt-scelte li', (x) => x.map((e) => e.textContent));
+  vero(scelte.length === 2 && scelte.every((t) => !/deve ancora/.test(t)), `le due scelte nella coppia di Bruno: ${scelte}`);
+
+  // 2b. Anna (stesso database) vede che ha invitato Bruno; da proprietaria lo
+  // vede anche nel pannello admin, scheda Attività
+  const comune = JSON.parse(await bruno.evaluate(() => localStorage.getItem('fcs:mock'))).tables;
+  await anna.evaluate((t) => { const s = JSON.parse(localStorage.getItem('fcs:mock')); s.tables = t; Object.assign(t.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true }); localStorage.setItem('fcs:mock', JSON.stringify(s)); }, comune);
+  await anna.reload({ waitUntil: 'load' }); await w(anna, 1600);
+  const diAnna = await anna.$eval('.nt-insieme', (x) => x.textContent).catch(() => '');
+  vero(/Hai invitato Bruno/.test(diAnna), `Anna non vede che ha invitato Bruno: «${diAnna}»`);
+  await anna.evaluate(() => { location.hash = '#/admin/console'; }); await w(anna, 1500);
+  await anna.click('[data-atab="attivita"]'); await w(anna, 1800);
+  const adm = await anna.$eval('.adm-coppie', (x) => x.textContent).catch(() => '');
+  vero(/Anna/.test(adm) && /Bruno/.test(adm) && /entrato/.test(adm) && !/non ha ancora scelto/.test(adm), `nel pannello admin la coppia Anna-Bruno: «${adm.replace(/\s+/g, ' ')}»`);
+  await anna.$eval('.adm-coppie', (x) => x.scrollIntoView({ block: 'center' })).catch(() => {}); await anna.screenshot({ path: `${OUT}/coppia-admin.png` });
+
+  // 2c. Carla il link non ce l'ha: scrive il codice di Dario a mano
+  const conDario = { ...comune, profiles: [...comune.profiles, { id: 'dario', display_name: 'Dario' }], natale_coppie: [...comune.natale_coppie, { sfida: 3, codice: 'DARIO1', a: 'dario', b: null }] };
+  const carla = await telefono(JSON.stringify({ tables: conDario, userId: null }), JSON.stringify({ onboarded: true, guidaVista: true, theme: 'system' }));
+  await carla.goto(`${BASE}/#/login`, { waitUntil: 'load' }); await w(carla, 1200);
+  await iscrivi(carla, 'carla@e.it', 'Carla');
+  await carla.evaluate(() => { location.hash = '#/natale/coppia'; }); await w(carla, 1600);
+  await carla.fill('#nt-cod', 'dario1'); await carla.click('[data-codice] button'); await w(carla, 1200);
+  const diCarla = await carla.$eval('.nt-insieme', (x) => x.textContent).catch(() => '');
+  vero(/Ti ha invitato Dario/.test(diCarla), `col codice scritto a mano Carla non entra: «${diCarla}»`);
 
   // 3. a sfida aperta la classifica degli altri non si vede
   const prima = await bruno.evaluate(async () => (await import('/src/backend.js')).nataleClassificaCoppie(3));

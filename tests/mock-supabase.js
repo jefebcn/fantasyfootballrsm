@@ -746,6 +746,18 @@ export function createClient(_url, _key, opts) {
           for (const x of v) { const k = `${x.fonte}|${x.pagina}`; const r = per.get(k) || { fonte: x.fonte, pagina: x.pagina, oggi: 0, sette: 0, trenta: 0, tutti: 0 }; r.oggi += x.volte; r.sette += x.volte; r.trenta += x.volte; r.tutti += x.volte; per.set(k, r); }
           return { data: { dal: v.map((x) => x.giorno).sort()[0] || null, righe: [...per.values()].sort((a, b) => b.tutti - a.tutti) }, error: null };
         }
+        if (name === 'admin_natale_coppie') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) return { data: null, error: { message: 'solo il proprietario' } };
+          const nomeDi = (u) => T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore';
+          const pk = (u) => T('natale_pacchi').find((x) => x.user_id === u && x.sfida === args.p_sfida && x.reparto === 'A');
+          const K = T('natale_coppie').filter((k) => k.sfida === args.p_sfida);
+          const coppie = K.map((k) => ({ codice: k.codice, creata_at: k.creata_at, unita_at: k.unita_at, invita: nomeDi(k.a), invitato: k.b ? nomeDi(k.b) : null,
+            scelta_a: pk(k.a)?.scelta ?? null, scelto_a_at: pk(k.a)?.scelto_at ?? null, scelta_b: k.b ? pk(k.b)?.scelta ?? null : null, scelto_b_at: k.b ? pk(k.b)?.scelto_at ?? null : null }));
+          const dentro = new Set(K.flatMap((k) => [k.a, k.b]).filter(Boolean));
+          return { data: { complete: coppie.filter((c) => c.invitato).length, in_attesa: coppie.filter((c) => !c.invitato).length,
+            pronte: coppie.filter((c) => c.invitato && c.scelta_a && c.scelta_b).length,
+            senza_coppia: T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && !dentro.has(x.user_id)).length, coppie }, error: null };
+        }
         if (name === 'admin_natale') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
           const oggi = new Date().toISOString().slice(0, 10);

@@ -30,13 +30,14 @@ const club = new Map(CLUBS.map((c) => [c.id, c]));
 const nomeSq = (id) => club.get(id)?.name || id;
 const uid = () => S.currentUser()?.id || null;
 
-const vuoto = () => ({ per: null, caricato: false, errore: null, sfida: null, pacco: null, coppia: null, invito: null, classifica: null });
+const vuoto = () => ({ preso: 0, per: null, caricato: false, errore: null, sfida: null, pacco: null, coppia: null, invito: null, classifica: null });
 let st = vuoto();
 let aprendo = false;
 let tocco = null;
 let appenaAperto = false;
 let caricando = false;
 let lavoro = false; // un tasto della coppia in corso
+let visto = null; let vistoCtx = null; // si ricarica tornando sull'app
 
 const chiude = () => Date.parse(st.sfida?.chiude_at || COPPIA.chiude);
 const chiusa = () => S.now().getTime() >= chiude();
@@ -76,7 +77,7 @@ async function carica(ctx, forza = false) {
       if (v && v.libera && !v.mia) invito = { codice: c, nome: v.nome };
       else dimenticaCoppia();
     } else if (c) dimenticaCoppia();
-    st = { per: io, caricato: true, errore: null, sfida, pacco: miei.find((p) => p.reparto === R) || null, coppia, invito, classifica };
+    st = { preso: Date.now(), per: io, caricato: true, errore: null, sfida, pacco: miei.find((p) => p.reparto === R) || null, coppia, invito, classifica };
   } catch (e) {
     st = { ...st, per: io, caricato: true, errore: e.message };
   }
@@ -98,6 +99,10 @@ function carta(id, { on = false, tocca = false, spenta = false, i = 0, mini = fa
   </${tag}>`;
 }
 
+/** Il codice scritto a mano: se il link si perde (per esempio aperto in un altro browser). */
+const campoCodice = () => `<form class="nt-campo" data-codice><label for="nt-cod">Hai un codice da un amico?</label>
+  <span><input id="nt-cod" name="c" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC123" required pattern="[A-Za-z0-9]{6}"><button class="a-btn sec" type="submit" ${lavoro ? 'disabled' : ''}>Entra</button></span></form>`;
+
 /** La coppia: da fare, in attesa dell'amico, o fatta. */
 function bloccoCoppia() {
   const k = st.coppia; const inv = st.invito;
@@ -108,7 +113,8 @@ function bloccoCoppia() {
     if (chiusa()) return '<div class="a-card nt-card nt-coppia"><p class="small muted" style="margin:0">Le coppie si sono chiuse: non eri in coppia con nessuno.</p></div>';
     return `<div class="a-card nt-card nt-coppia">${invitoHtml}
       ${inv ? '<p class="small muted nt-oppure">oppure fai coppia con un altro amico</p>' : '<p style="margin:0 0 10px">Si gioca in due: crea la coppia e manda il link a un amico. Se un amico ti ha già mandato il suo, aprilo.</p>'}
-      <button class="a-btn${inv ? ' sec' : ''}" type="button" data-crea ${lavoro ? 'disabled' : ''}>Crea la coppia</button></div>`;
+      <button class="a-btn${inv ? ' sec' : ''}" type="button" data-crea ${lavoro ? 'disabled' : ''}>Crea la coppia</button>
+      ${inv ? '' : campoCodice()}</div>`;
   }
   if (!k.compagno) {
     return `<div class="a-card nt-card nt-coppia">
@@ -117,13 +123,16 @@ function bloccoCoppia() {
       <p style="margin:12px 0 8px">Manda il link a un amico: quando lo apre ed entra, siete in coppia.</p>
       <div class="nt-codice"><span>Codice</span><b>${esc(k.codice)}</b></div>
       <button class="a-btn" type="button" data-invita="${esc(k.codice)}">Invita un amico</button>
-      ${invitoHtml}
+      ${invitoHtml || campoCodice()}
       <button class="nt-lascia" type="button" data-lascia ${lavoro ? 'disabled' : ''}>Lascia la coppia</button>`}</div>`;
   }
-  const sua = k.compagno_scelta;
+  const sua = k.compagno_scelta; const mia = st.pacco?.scelta;
+  const riga = (chi, id) => `<li><span>${esc(chi)}</span>${id ? `<b>${esc(nome(id))}${punti(id) != null ? ` · ${fmt(punti(id))} pt` : ''}</b>` : '<em>deve ancora scegliere</em>'}</li>`;
   return `<div class="a-card nt-card nt-coppia fatta">
+    <p class="nt-insieme">${k.creatore ? `Hai invitato <b>${esc(k.compagno)}</b>` : `Ti ha invitato <b>${esc(k.compagno)}</b>`}: giocate insieme</p>
     <div class="nt-due"><span class="nt-io">${esc(io)}</span><i>+</i><span class="nt-io">${esc(k.compagno)}</span></div>
-    <p class="small" style="margin:10px 0 0">${sua ? `${esc(k.compagno)} ha tenuto <b>${esc(nome(sua))}</b>${punti(sua) != null ? `: ${fmt(punti(sua))} pt` : ''}.` : `${esc(k.compagno)} non ha ancora scelto il suo giocatore.`}</p></div>`;
+    <ul class="nt-scelte">${riga('Tu', mia)}${riga(k.compagno, sua)}</ul>
+    ${mia && sua ? '<p class="small muted" style="margin:8px 0 0">Coppia pronta: ora contano i punti della 14ª.</p>' : ''}</div>`;
 }
 
 function bloccoPacco() {
@@ -204,7 +213,13 @@ export const coppia = {
     return html;
   },
   mount(root, ctx) {
-    carica(ctx);
+    // l'amico può entrare mentre la pagina è aperta: dati di più di 20 secondi si ricaricano
+    carica(ctx, !!st.preso && Date.now() - st.preso > 20000);
+    if (!visto) {
+      visto = () => { if (document.visibilityState === 'visible' && location.hash.startsWith(COPPIA.href) && Date.now() - st.preso > 20000) carica(vistoCtx, true); };
+      document.addEventListener('visibilitychange', visto);
+    }
+    vistoCtx = ctx;
     const passo = async (fn, ok) => {
       if (lavoro) return;
       lavoro = true; ctx.render();
@@ -218,9 +233,15 @@ export const coppia = {
       const c = ev.currentTarget.dataset.entra;
       passo(async () => { await remote.nataleCoppiaEntra(SFIDA, c); dimenticaCoppia(); }, 'Siete in coppia!');
     });
+    root.querySelector('[data-codice]')?.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const c = String(new FormData(ev.currentTarget).get('c') || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(c)) { ctx.toast('Il codice è di 6 lettere o numeri'); return; }
+      passo(async () => { await remote.nataleCoppiaEntra(SFIDA, c); dimenticaCoppia(); }, 'Siete in coppia!');
+    });
     root.querySelector('[data-lascia]')?.addEventListener('click', () => passo(() => remote.nataleCoppiaLascia(SFIDA), 'Coppia lasciata'));
     root.querySelector('[data-invita]')?.addEventListener('click', async (ev) => {
-      const testo = `Facciamo coppia nella Coppia di Natale di Fantatitano? Un giocatore a sorpresa a testa, sommiamo i punti della 14ª: in palio una maglietta a testa. Entra qui: ${link(ev.currentTarget.dataset.invita)}`;
+      const testo = `Facciamo coppia nella Coppia di Natale di Fantatitano? Un giocatore a sorpresa a testa, sommiamo i punti della 14ª: in palio una maglietta a testa. Entra qui: ${link(ev.currentTarget.dataset.invita)} (oppure scrivi il codice ${ev.currentTarget.dataset.invita} nella pagina della Coppia di Natale)`;
       if (navigator.share) { try { await navigator.share({ text: testo }); } catch { /* annullato */ } return; }
       try { await navigator.clipboard.writeText(testo); ctx.toast('Link copiato: mandalo al tuo amico'); } catch { ctx.toast(testo); }
     });

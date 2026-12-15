@@ -987,6 +987,11 @@ export async function adminNatale() {
   const { data, error } = await sb.rpc('admin_natale');
   return error ? null : data || null;
 }
+/** Chi gioca con chi nella Coppia di Natale, solo per il proprietario (104). null se manca. */
+export async function adminNataleCoppie(n = 3) {
+  const { data, error } = await sb.rpc('admin_natale_coppie', { p_sfida: n });
+  return error ? null : data || null;
+}
 /** Cosa fanno le persone, solo per il proprietario (076). null se la 076 non c'e' o non sei tu. */
 export async function adminAttivita(giorni = 14) {
   const { data, error } = await sb.rpc('admin_attivita', { p_giorni: giorni });

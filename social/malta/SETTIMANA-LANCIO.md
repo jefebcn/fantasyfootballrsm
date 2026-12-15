@@ -12,11 +12,12 @@ Niente foto di giocatori né stemmi: il via libera vale solo per il profilo. Le 
 | ven 11 | 12:00 | 8 Ultima giornata dell'Opening Round | calendario MFA (orari UTC+1) |
 | sab 12 | 12:00 | 4 How it works | rosa 3/8/8/6, 500 crediti, 11+7, 7 moduli |
 | dom 13 | 12:00 | 6 Malta Rating | `DEFAULT_RULES` di `src/engine.js` |
-| lun 14 | 12:00 | 2 Classifica finale dell'Opening Round | da fare lun 14 dopo la 16ª: `python3 scripts/importa-mfa.py --controlla` |
-| mar 15 | 12:00 | 5 12 clubs, 325 players | squadre MFA, listino del database |
-| mer 16 | 12:00 | 7 Capocannonieri dell'Opening Round | da fare lun 14, dagli eventi di `data/malta/partite.json` |
+| mar 15 | 12:00 | 2 Classifica finale dell'Opening Round | `classifica.json` dopo la 16ª (`importa-mfa.py --controlla`); slittato da lun 14 (giro partito tardi) |
+| mer 16 | 12:00 | 7 Capocannonieri dell'Opening Round | eventi `goal` di `data/malta/partite.json` = campo `gol` di `giocatori.json` |
+| gio 17 | 12:00 | 5 12 clubs, 325 players | squadre MFA, listino del database (spostato da mar 15) |
 
 Tutte le pubblicazioni, post e storie, alle 12:00 (Alex, 9/12); solo il primo post (mer 9) alle 19:00 perché mezzogiorno era già passato.
+Se le 12 saltano, si slitta al giorno dopo alle 12, mai a un'altra ora; il post che occupava quel giorno va avanti di due.
 
 ## Storie (1080×1920, `storie/`, stile `storie/storia.css`) e highlights
 
@@ -26,7 +27,7 @@ Tutte le pubblicazioni, post e storie, alle 12:00 (Alex, 9/12); solo il primo po
 | ven 11 | 12:00 | Partite della 16ª | RESULTS (`copertina-risultati.jpg`) |
 | sab 12 | 12:00 | How to play | HOW TO PLAY (`copertina-gioca.jpg`) |
 | dom 13 | 12:00 | Malta Rating | MALTA RATING (`copertina-rating.jpg`) |
-| lun 14 | 12:00 | Classifica finale dell'Opening Round | RESULTS |
+| mar 15 | 12:00 | Classifica finale dell'Opening Round (slittata da lun 14) | RESULTS |
 
 Gli highlights li crea Alex a mano su Instagram (nessuna API li crea): «In evidenza» sulla storia, poi la copertina dalla galleria.
 Copertine: `highlights/copertine.html?c=gioca|risultati|rating|fenek` → screenshot 1080×1920, icona nel cerchio centrale.
@@ -73,3 +74,15 @@ The Malta Rating is not someone's opinion: every player starts from 6.0 and the 
 
 malta.fantatitano.site
 #MaltaFootball #FantasyFootball #FantaTitano
+
+**2** Opening Round: final table 🏁
+Valletta finish top with 32 points, four clear of Marsaxlokk. Zabbar St.Patrick lead the Bottom 6 on 27. Next up: the Closing Round, and that is when FantaTitano Malta kicks off.
+
+malta.fantatitano.site
+#MaltaFootball #Malta #FantasyFootball #FantaTitano
+
+**7** Opening Round top scorers ⚽
+Franklin Sasere (Birkirkara) leads the way with 11 goals. Paul Mbong, Mario Fontanella and Oluwatobiloba Awosanya follow on 8. In FantaTitano Malta every goal counts for your squad.
+
+malta.fantatitano.site
+#MaltaFootball #Malta #FantasyFootball #FantaTitano

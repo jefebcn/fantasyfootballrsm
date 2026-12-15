@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { giornataFutsal, giornataParziale, votiDaMandare } from '../scripts/avvisi-futsal.mjs';
-import { migliore, testoVotiFutsal, BENE } from '../supabase/functions/promemoria/voti-futsal.js';
+import { giornataFutsal, giornataParziale, votiDaMandare, correzioniAdesso, correzioneNelTesto, CORREZIONI_DA_ANNUNCIARE } from '../scripts/avvisi-futsal.mjs';
+import { migliore, testoVotiFutsal, testoCorrezione, BENE } from '../supabase/functions/promemoria/voti-futsal.js';
 
 const leggi = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -78,4 +78,19 @@ test('primi voti (futsal-19): giornata a metà, testo con «finora», stesso tag
   assert.equal(n.corpo, 'Sono arrivati i primi referti ufficiali: guarda i punti di X.');
   assert.match(leggi('supabase/functions/promemoria/index.ts'), /futsal_voti_parziali_da_avvisare/);
   assert.match(leggi('.github/workflows/promemoria.yml'), /--parziale/);
+});
+
+test('referto corretto: di giorno, prima della scadenza, solo se il sito ha l\'evento giusto (futsal-20)', () => {
+  const c = { tag: 'futsal-correzione-14-x', giornata: 14, giocatori: ['f80'], evento: ['f272', 35, 'goal'], scade: '2026-12-22' };
+  assert.equal(correzioniAdesso(Date.parse('2026-12-16T10:00:00+01:00'), [c]).length, 1);
+  assert.equal(correzioniAdesso(Date.parse('2026-12-15T23:30:00+01:00'), [c]).length, 0, 'di notte no');
+  assert.equal(correzioniAdesso(Date.parse('2026-12-23T10:00:00+01:00'), [c]).length, 0, 'scaduta');
+  assert.ok(correzioneNelTesto('  {g:14,casa:"murata",eventi:[["f80", 35, "goal"], ["f272", 35, "goal"]]}', c));
+  assert.ok(!correzioneNelTesto('  {g:14,casa:"murata",eventi:[["f80", 35, "goal"], ["f80", 35, "goal"]]}', c));
+  assert.ok(!correzioneNelTesto('  {g:13,casa:"murata",eventi:[["f272", 35, "goal"]]}', c), 'giornata sbagliata');
+  for (const x of CORREZIONI_DA_ANNUNCIARE) assert.match(x.tag, /^futsal-correzione-[a-z0-9-]{1,60}$/);
+  const a = testoCorrezione({ squadra: 'Alex FC' }, { ...CORREZIONI_DA_ANNUNCIARE[0] });
+  assert.match(a.corpo, /Alex FC/);
+  assert.doesNotMatch(a.titolo + a.corpo, /FSGC|sammarinese/i);
+  assert.equal(a.url, './#/futsal/squadra/14');
 });

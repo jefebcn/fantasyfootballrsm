@@ -11,7 +11,7 @@
 import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2.58.0';
 import { inFinestra, raggruppa, testoRosa } from './rosa.js';
-import { testoVotiFutsal } from './voti-futsal.js';
+import { testoCorrezione, testoVotiFutsal } from './voti-futsal.js';
 
 /**
  * Da quante ore prima del lock si avvisa.
@@ -290,6 +290,46 @@ const gestisci = async (req: Request): Promise<Response> => {
     }
     if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
     return Response.json({ tipo, tag, spedite, scaduti: morti.length, da_rifare: rimessi,
+      ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
+  }
+
+  // REFERTO CORRETTO (futsal-20, Alex 15/12): solo a chi aveva in campo o come
+  // sesto uno dei giocatori toccati dalla correzione. La chiama
+  // scripts/avvisi-futsal.mjs quando il sito ha il referto corretto:
+  //   { tipo: 'futsal-correzione', giornata, giocatori: [id], tag: 'futsal-correzione-…', titolo, corpo }
+  if (richiesta && richiesta.tipo === 'futsal-correzione') {
+    const giornata = Number(richiesta.giornata);
+    const giocatori = Array.isArray(richiesta.giocatori) ? richiesta.giocatori.filter((x: unknown) => typeof x === 'string' && /^f\d+$/.test(x)) : [];
+    const tag = String(richiesta.tag || '');
+    if (!Number.isInteger(giornata) || giornata < 1 || giornata > 40 || !giocatori.length || !/^futsal-correzione-[a-z0-9-]{1,60}$/.test(tag)) {
+      return Response.json({ errore: 'giornata, giocatori o tag mancanti' }, { status: 400 });
+    }
+    const { data: righe, error } = await sb.rpc('futsal_correzione_da_avvisare', { p_giornata: giornata, p_giocatori: giocatori, p_tag: tag });
+    if (error) return Response.json({ errore: error.message }, { status: 500 });
+    let spedite = 0; const morti: string[] = []; const daRimettere: string[] = [];
+    for (const r of righe ?? []) {
+      const avviso = testoCorrezione(r, { ...richiesta, giornata, tag });
+      if (r.endpoint.startsWith('apns:')) {
+        if (!apns) { iphoneSaltati++; daRimettere.push(r.endpoint); continue; }
+        const esito = await spedisciApns(apns, r.endpoint.slice(5), avviso).catch(() => 'riprova');
+        if (esito === 'ok') spedite++; else if (esito === 'morto') morti.push(r.endpoint); else daRimettere.push(r.endpoint);
+        continue;
+      }
+      try {
+        await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify(avviso));
+        spedite++;
+      } catch (err) {
+        const code = (err as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) morti.push(r.endpoint); else daRimettere.push(r.endpoint);
+      }
+    }
+    let rimessi = 0;
+    if (daRimettere.length) {
+      const { data: n } = await sb.rpc('avvisi_da_rifare', { p_tag: tag, p_endpoints: daRimettere });
+      rimessi = Number(n ?? 0);
+    }
+    if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
+    return Response.json({ tipo: 'futsal-correzione', tag, spedite, scaduti: morti.length, da_rifare: rimessi,
       ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
   }
 

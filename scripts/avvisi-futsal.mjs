@@ -21,6 +21,12 @@
  * --parziale (futsal-19, Alex 15/12): i primi voti di una giornata a cui
  * manca ancora qualche referto. Solo a mano, dall'azione con l'opzione
  * «parziale»; l'avviso completo parte lo stesso quando arriva l'ultimo.
+ *
+ * CORREZIONI_DA_ANNUNCIARE (futsal-20, Alex 15/12): quando correggiamo a mano
+ * un referto (CORREZIONI in scripts/importa-futsal.py), un avviso solo a chi
+ * aveva in campo o come sesto uno dei giocatori toccati. Parte da solo alla
+ * prima corsa di giorno dopo che il sito ha il referto corretto; una volta
+ * sola, lo segna il database. Passata la settimana la riga si può togliere.
  */
 import { CALENDARIO, REFERTI } from '../src/futsal-dati.js';
 import * as F from '../src/futsal.js';
@@ -28,13 +34,36 @@ import { giornataFinita } from './avvisi.mjs';
 
 export const SITO = 'https://fantatitano.site/src/futsal-dati.js';
 
+export const CORREZIONI_DA_ANNUNCIARE = [
+  {
+    tag: 'futsal-correzione-14-celli', giornata: 14, giocatori: ['f80', 'f272'],
+    // la correzione è sul sito quando c'è questo evento (formato di src/futsal-dati.js)
+    evento: ['f272', 35, 'goal'], scade: '2026-12-22',
+    titolo: 'Futsal · referto corretto',
+    corpo: "Murata–Pennarossa: il gol del 35' è di Simone Celli, non di Samuel Toccaceli. I punti di {squadra} sono aggiornati.",
+  },
+];
+
+const oraRoma = (adesso) => Number(new Intl.DateTimeFormat('it-IT', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(adesso));
+
+/** Le correzioni da annunciare adesso: di giorno (9-22) e non scadute. */
+export const correzioniAdesso = (adesso = Date.now(), lista = CORREZIONI_DA_ANNUNCIARE) => {
+  const h = oraRoma(adesso);
+  if (h < 9 || h >= 22) return [];
+  return lista.filter((c) => adesso < Date.parse(`${c.scade}T23:59:59+01:00`));
+};
+
+/** Il testo pubblicato ha la correzione? (l'evento giusto nella giornata giusta) */
+export const correzioneNelTesto = (testo, c) =>
+  new RegExp(`\\{g:${c.giornata},[^\\n]*\\["${c.evento[0]}",\\s*${c.evento[1]},\\s*"${c.evento[2]}"\\]`).test(testo);
+
 /** La giornata del futsal da annunciare adesso, o null. */
 export const giornataFutsal = (adesso = Date.now(), calendario = CALENDARIO, referti = REFERTI) =>
   giornataFinita(adesso, calendario, referti);
 
 /** La giornata con alcuni referti ma non tutti, di giorno (9-22), o null. */
 export function giornataParziale(adesso = Date.now(), calendario = CALENDARIO, referti = REFERTI) {
-  const h = Number(new Intl.DateTimeFormat('it-IT', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(adesso));
+  const h = oraRoma(adesso);
   if (h < 9 || h >= 22) return null;
   let scelta = null;
   for (const g of new Set(calendario.map((p) => p[0]))) {
@@ -66,9 +95,38 @@ export async function nelSito(n, attesi = REFERTI.filter((r) => r.g === n).lengt
   return (pubblicati.REFERTI || []).filter((x) => x.g === n).length >= attesi;
 }
 
+/** URL e token della funzione dall'ambiente, o null. */
+function funzione() {
+  const url = String(process.env.SUPABASE_FUNCTIONS_URL || '').replace(/\s+/g, '').replace(/\/$/, '');
+  const token = String(process.env.PROMEMORIA_TOKEN || '').replace(/\s+/g, '');
+  const nome = String(process.env.PROMEMORIA_FUNZIONE || '').replace(/\s+/g, '') || 'promemoria';
+  return url && token ? { indirizzo: `${url}/${nome}`, token } : null;
+}
+
+async function annunciaCorrezioni(adesso, spedisci) {
+  const lista = correzioniAdesso(adesso);
+  if (!lista.length) return;
+  for (const c of lista) console.log(`futsal: correzione da annunciare ${c.tag} (giornata ${c.giornata})`);
+  if (!spedisci) return;
+  const f = funzione();
+  if (!f) { console.log('SUPABASE_FUNCTIONS_URL o PROMEMORIA_TOKEN non impostati: non spedisco'); return; }
+  const r = await fetch(SITO, { cache: 'no-store' }).catch(() => null);
+  const testo = r && r.ok ? await r.text() : '';
+  for (const c of lista) {
+    if (!correzioneNelTesto(testo, c)) { console.log(`${c.tag}: il sito non ha ancora il referto corretto, riprovo alla prossima corsa`); continue; }
+    const { tag, giornata, giocatori, titolo, corpo } = c;
+    const risposta = await fetch(f.indirizzo, {
+      method: 'POST', headers: { 'x-promemoria-token': f.token, 'content-type': 'application/json' },
+      body: JSON.stringify({ tipo: 'futsal-correzione', tag, giornata, giocatori, titolo, corpo }),
+    });
+    console.log(`HTTP ${risposta.status}`, await risposta.text());
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const adesso = process.env.ADESSO ? Date.parse(process.env.ADESSO) : Date.now();
   const parziale = process.argv.includes('--parziale');
+  if (!parziale) await annunciaCorrezioni(adesso, process.argv.includes('--spedisci')).catch((e) => console.log('correzioni:', e.message));
   const g = parziale ? giornataParziale(adesso) : giornataFutsal(adesso);
   if (!g) { console.log(`futsal: nessuna giornata da annunciare${parziale ? ' con i primi voti' : ''}`); process.exit(0); }
   const voti = votiDaMandare(g);
@@ -77,12 +135,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`futsal: giornata ${g} con ${parziale ? `${quanti} referti su ${CALENDARIO.filter((p) => p[0] === g).length}` : 'tutti i referti'}; i migliori: ${top.join(', ')}`);
   if (!process.argv.includes('--spedisci')) process.exit(0);
   if (!(await nelSito(g).catch(() => false))) { console.log('il sito non ha ancora questi referti: riprovo alla prossima corsa'); process.exit(0); }
-  const url = String(process.env.SUPABASE_FUNCTIONS_URL || '').replace(/\s+/g, '').replace(/\/$/, '');
-  const token = String(process.env.PROMEMORIA_TOKEN || '').replace(/\s+/g, '');
-  const nome = String(process.env.PROMEMORIA_FUNZIONE || '').replace(/\s+/g, '') || 'promemoria';
-  if (!url || !token) { console.log('SUPABASE_FUNCTIONS_URL o PROMEMORIA_TOKEN non impostati: non spedisco'); process.exit(0); }
-  const r = await fetch(`${url}/${nome}`, {
-    method: 'POST', headers: { 'x-promemoria-token': token, 'content-type': 'application/json' },
+  const f = funzione();
+  if (!f) { console.log('SUPABASE_FUNCTIONS_URL o PROMEMORIA_TOKEN non impostati: non spedisco'); process.exit(0); }
+  const r = await fetch(f.indirizzo, {
+    method: 'POST', headers: { 'x-promemoria-token': f.token, 'content-type': 'application/json' },
     body: JSON.stringify({ tipo: 'futsal-voti', giornata: g, voti, ...(parziale ? { parziale: true } : {}) }),
   });
   console.log(`HTTP ${r.status}`, await r.text());

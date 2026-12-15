@@ -127,10 +127,20 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
   await anna.evaluate((t) => { const s = JSON.parse(localStorage.getItem('fcs:mock')); s.tables = t; Object.assign(t.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true });
     // Eva ha scartato il pacco da sola, senza coppia: nel pannello va col suo nome (105)
     const eva = { ...t, profiles: [...t.profiles, { id: 'eva', display_name: 'Eva' }], natale_pacchi: [...t.natale_pacchi, { user_id: 'eva', sfida: 3, reparto: 'A', carte: ['x1', 'x2', 'x3'], scelta: null, aperto_at: new Date().toISOString() }] };
+    // Bruno non ha ancora scelto quando Anna apre la pagina: sceglie dopo, dal suo telefono
+    eva.natale_pacchi = eva.natale_pacchi.map((x) => (x.user_id !== s.userId && x.sfida === 3 ? { ...x, scelta: null, scelto_at: null } : x));
     s.tables = eva; localStorage.setItem('fcs:mock', JSON.stringify(s)); }, comune);
   await anna.reload({ waitUntil: 'load' }); await w(anna, 1600);
   const diAnna = await anna.$eval('.nt-insieme', (x) => x.textContent).catch(() => '');
   vero(/Hai invitato Bruno/.test(diAnna), `Anna non vede che ha invitato Bruno: «${diAnna}»`);
+  const primaScelta = await anna.$eval('.nt-scelte', (x) => x.textContent).catch(() => '');
+  vero(/deve ancora/.test(primaScelta), `prima della scelta di Bruno: «${primaScelta}»`);
+  // Bruno sceglie mentre la pagina di Anna resta aperta: senza ricaricare, entro 20 secondi la vede
+  const diBruno = comune.natale_pacchi.find((x) => x.user_id === comune.natale_coppie[0].b && x.sfida === 3 && x.reparto === 'A');
+  await anna.evaluate((b) => { Object.assign(globalThis.__MOCK_TABELLE__.natale_pacchi.find((x) => x.user_id === b.user_id && x.sfida === 3 && x.reparto === 'A'), { scelta: b.scelta, scelto_at: b.scelto_at }); }, diBruno);
+  await anna.waitForFunction(() => !/deve ancora/.test(document.querySelector('.nt-scelte')?.textContent || ''), null, { timeout: 25000 }).catch(() => {});
+  const dopo = await anna.$eval('.nt-scelte', (x) => x.textContent).catch(() => '');
+  vero(!/deve ancora/.test(dopo), `Anna non vede la scelta di Bruno senza ricaricare: «${dopo}»`);
   await anna.evaluate(() => { location.hash = '#/admin/console'; }); await w(anna, 1500);
   await anna.click('[data-atab="attivita"]'); await w(anna, 1800);
   const adm = await anna.$eval('.adm-coppie', (x) => x.textContent).catch(() => '');

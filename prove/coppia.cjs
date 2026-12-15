@@ -124,7 +124,10 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
   // 2b. Anna (stesso database) vede che ha invitato Bruno; da proprietaria lo
   // vede anche nel pannello admin, scheda Attività
   const comune = JSON.parse(await bruno.evaluate(() => localStorage.getItem('fcs:mock'))).tables;
-  await anna.evaluate((t) => { const s = JSON.parse(localStorage.getItem('fcs:mock')); s.tables = t; Object.assign(t.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true }); localStorage.setItem('fcs:mock', JSON.stringify(s)); }, comune);
+  await anna.evaluate((t) => { const s = JSON.parse(localStorage.getItem('fcs:mock')); s.tables = t; Object.assign(t.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true });
+    // Eva ha scartato il pacco da sola, senza coppia: nel pannello va col suo nome (105)
+    const eva = { ...t, profiles: [...t.profiles, { id: 'eva', display_name: 'Eva' }], natale_pacchi: [...t.natale_pacchi, { user_id: 'eva', sfida: 3, reparto: 'A', carte: ['x1', 'x2', 'x3'], scelta: null, aperto_at: new Date().toISOString() }] };
+    s.tables = eva; localStorage.setItem('fcs:mock', JSON.stringify(s)); }, comune);
   await anna.reload({ waitUntil: 'load' }); await w(anna, 1600);
   const diAnna = await anna.$eval('.nt-insieme', (x) => x.textContent).catch(() => '');
   vero(/Hai invitato Bruno/.test(diAnna), `Anna non vede che ha invitato Bruno: «${diAnna}»`);
@@ -132,6 +135,8 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
   await anna.click('[data-atab="attivita"]'); await w(anna, 1800);
   const adm = await anna.$eval('.adm-coppie', (x) => x.textContent).catch(() => '');
   vero(/Anna/.test(adm) && /Bruno/.test(adm) && /entrato/.test(adm) && !/non ha ancora scelto/.test(adm), `nel pannello admin la coppia Anna-Bruno: «${adm.replace(/\s+/g, ' ')}»`);
+  const soli = await anna.$eval('.adm-soli', (x) => x.textContent).catch(() => '');
+  vero(/Eva/.test(soli) && !/Anna|Bruno/.test(soli), `nel pannello admin i senza coppia: «${soli.replace(/\s+/g, ' ')}»`);
   await anna.$eval('.adm-coppie', (x) => x.scrollIntoView({ block: 'center' })).catch(() => {}); await anna.screenshot({ path: `${OUT}/coppia-admin.png` });
 
   // 2c. Carla il link non ce l'ha: scrive il codice di Dario a mano

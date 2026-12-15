@@ -458,6 +458,7 @@ function attivita(r) {
     <div class="adm-numeri">${kpi.map(([e, v, s]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? '—'}</b><span class="sotto">${esc(s)}</span></div>`).join('')}</div>
 
     ${natale(r.natale)}
+    ${coppieNatale(r.coppie)}
 
     <div class="a-sec"><b>Giorno per giorno</b><span>persone diverse per cosa</span></div>
     <div class="a-card adm-gioco adm-giorni"><table>
@@ -521,6 +522,31 @@ function natale(n) {
     ${giorni.length ? `<div class="a-card adm-barre">${giorni.map((g) => `<div class="riga"><span class="nm">${esc(dateIt(`${g.giorno}T12:00:00`))}</span>
       <span class="barra"><i style="width:${Math.round((g.persone / max) * 100)}%"></i></span><b>${g.persone}</b><small></small></div>`).join('')}</div>`
       : '<p class="small muted" style="margin:0 2px">Ancora nessuno ha giocato.</p>'}`;
+}
+
+/**
+ * La Coppia di Natale (104, Alex 15/12: «che si capisca chi ha invitato chi e
+ * che stanno giocando insieme»). Qui i nomi servono: chi invita, chi è
+ * entrato col suo link e quando, e se hanno già tenuto il giocatore.
+ */
+function coppieNatale(c) {
+  if (c === undefined) return '';
+  if (!c) return `<div class="a-sec"><b>Coppia di Natale</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>104</b>.</p>`;
+  const nome = (id) => (id ? S.base.players.find((p) => p.id === id)?.name || id : null);
+  const quando = (x) => (x ? `${dateIt(x)} ${timeIt(x)}` : '');
+  const scelta = (id) => (id ? `✓ ${esc(nome(id))}` : '<span class="muted">non ha ancora scelto</span>');
+  const coppie = c.coppie || [];
+  return `<div class="a-sec"><b>Coppia di Natale</b><span>chi ha invitato chi</span></div>
+    <div class="adm-numeri">${[
+      ['Coppie fatte', c.complete, 'amico entrato col link'],
+      ['Pronte', c.pronte, 'tutti e due hanno scelto'],
+      ['In attesa', c.in_attesa, 'link mandato, amico non entrato'],
+      ['Senza coppia', c.senza_coppia, 'pacco aperto, da soli'],
+    ].map(([e, v, s2]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? 0}</b><span class="sotto">${esc(s2)}</span></div>`).join('')}</div>
+    ${coppie.length ? `<div class="a-card adm-gioco adm-coppie"><table><thead><tr><th>Ha invitato</th><th>È entrato</th></tr></thead>
+      <tbody>${coppie.map((k) => `<tr><td><b>${esc(k.invita)}</b><br><small>${scelta(k.scelta_a)}</small><br><small class="muted">codice ${esc(k.codice)} · ${esc(quando(k.creata_at))}</small></td>
+        <td>${k.invitato ? `<b>${esc(k.invitato)}</b><br><small>${scelta(k.scelta_b)}</small><br><small class="muted">entrato ${esc(quando(k.unita_at))}</small>` : '<span class="muted">aspetta l\'amico</span>'}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna coppia.</p>'}`;
 }
 
 /**
@@ -1399,8 +1425,8 @@ export const adminConsole = {
         if (aTab === 'attivita' && cache.attivita === undefined && S.isOwner() && !caricoAttivita) {
           caricoAttivita = true;
           try {
-            const [att, prov, nat, arr] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null), S.adminArrivi().catch(() => null)]);
-            cache.attivita = att && { ...att, provenienza: prov, natale: nat, arrivi: arr };
+            const [att, prov, nat, arr, cop] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null), S.adminArrivi().catch(() => null), S.adminNataleCoppie().catch(() => null)]);
+            cache.attivita = att && { ...att, provenienza: prov, natale: nat, arrivi: arr, coppie: cop };
           } finally { caricoAttivita = false; }
           ctx.render();
         }

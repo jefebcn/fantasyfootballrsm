@@ -556,12 +556,58 @@ export function createClient(_url, _key, opts) {
           }
           const per = new Map();
           for (const p of T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && x.scelta)) (per.get(p.user_id) || per.set(p.user_id, []).get(p.user_id)).push(p);
-          // 099: Il Colpo (sfida 2) ha un pacco solo
-          const serve = args.p_sfida === 2 ? 1 : 3;
+          // 099 e 104: Il Colpo (sfida 2) e la Coppia di Natale (3) hanno un pacco solo
+          const serve = args.p_sfida === 2 || args.p_sfida === 3 ? 1 : 3;
           const righe = [...per].filter(([, ps]) => ps.length === serve).map(([u, ps]) => ({ user_id: u, nome: T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore',
             porta: ps.find((x) => x.reparto === 'P')?.scelta ?? null, difesa: ps.find((x) => x.reparto === 'D')?.scelta ?? null, attacco: ps.find((x) => x.reparto === 'A')?.scelta ?? null,
             finito_at: ps.map((x) => x.scelto_at).sort().at(-1), mio: u === userId }));
           return { data: righe.filter((r) => chiusa || r.mio), error: null };
+        }
+        // 104: la Coppia di Natale, con le stesse regole del database
+        if (name.startsWith('natale_coppia_') || name === 'natale_classifica_coppie') {
+          const sf = T('natale_sfide').find((x) => x.sfida === args.p_sfida);
+          const chiusa = sf && new Date(sf.chiude_at) <= new Date();
+          const K = T('natale_coppie');
+          const mia = () => K.find((k) => k.sfida === args.p_sfida && (k.a === userId || k.b === userId));
+          const nomeDi = (u) => T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore';
+          const sceltaDi = (u) => T('natale_pacchi').find((x) => x.user_id === u && x.sfida === args.p_sfida && x.reparto === 'A');
+          const no = (m) => ({ data: null, error: { message: m } });
+          const cod = String(args.p_codice || '').trim().toUpperCase();
+          const aperta = () => !sf ? 'Sfida sconosciuta' : new Date(sf.apre_at) > new Date() ? 'La sfida non è ancora aperta' : chiusa ? 'La sfida è chiusa' : null;
+          if (name === 'natale_coppia_crea') {
+            const m = mia(); if (m) return { data: m.codice, error: null };
+            const e = aperta(); if (e) return no(e);
+            const c = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, 'X');
+            K.push({ sfida: args.p_sfida, codice: c, a: userId, b: null, creata_at: now(), unita_at: null }); persisti();
+            return { data: c, error: null };
+          }
+          if (name === 'natale_coppia_entra') {
+            const e = aperta(); if (e) return no(e);
+            const k = K.find((x) => x.sfida === args.p_sfida && x.codice === cod);
+            if (!k) return no('Codice non trovato');
+            if (k.a === userId || k.b === userId) return { data: null, error: null };
+            if (k.b) return no('Questa coppia è già completa');
+            const m = mia();
+            if (m) { if (m.b || m.a !== userId) return no('Sei già in una coppia'); K.splice(K.indexOf(m), 1); }
+            k.b = userId; k.unita_at = now(); persisti(); return { data: null, error: null };
+          }
+          if (name === 'natale_coppia_lascia') {
+            const m = mia(); if (!m || m.b || m.a !== userId) return no('In due la coppia non si cambia');
+            K.splice(K.indexOf(m), 1); persisti(); return { data: null, error: null };
+          }
+          if (name === 'natale_coppia_vedi') {
+            const k = K.find((x) => x.sfida === args.p_sfida && x.codice === cod);
+            return { data: k ? [{ nome: nomeDi(k.a), libera: !k.b, mia: k.a === userId || k.b === userId }] : [], error: null };
+          }
+          if (name === 'natale_coppia_mia') {
+            const m = mia(); if (!m) return { data: [], error: null };
+            const altro = m.a === userId ? m.b : m.a; const p = altro && sceltaDi(altro);
+            return { data: [{ codice: m.codice, creatore: m.a === userId, compagno: altro ? nomeDi(altro) : null, compagno_scelta: p?.scelta ?? null, compagno_scelto_at: p?.scelto_at ?? null }], error: null };
+          }
+          const righe = K.filter((k) => k.sfida === args.p_sfida && k.b).map((k) => ({ k, pa: sceltaDi(k.a), pb: sceltaDi(k.b) }))
+            .filter(({ k, pa, pb }) => pa?.scelta && pb?.scelta && (chiusa || k.a === userId || k.b === userId))
+            .map(({ k, pa, pb }) => ({ codice: k.codice, nome_a: nomeDi(k.a), scelta_a: pa.scelta, nome_b: nomeDi(k.b), scelta_b: pb.scelta, finito_at: [pa.scelto_at, pb.scelto_at].sort().at(-1), mio: k.a === userId || k.b === userId }));
+          return { data: righe, error: null };
         }
         // 087: Palleggi con Tito, con le stesse regole del database
         if (name === 'natale_palleggi_via') {
@@ -699,6 +745,18 @@ export function createClient(_url, _key, opts) {
           const v = T('arrivi'); const per = new Map();
           for (const x of v) { const k = `${x.fonte}|${x.pagina}`; const r = per.get(k) || { fonte: x.fonte, pagina: x.pagina, oggi: 0, sette: 0, trenta: 0, tutti: 0 }; r.oggi += x.volte; r.sette += x.volte; r.trenta += x.volte; r.tutti += x.volte; per.set(k, r); }
           return { data: { dal: v.map((x) => x.giorno).sort()[0] || null, righe: [...per.values()].sort((a, b) => b.tutti - a.tutti) }, error: null };
+        }
+        if (name === 'admin_natale_coppie') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) return { data: null, error: { message: 'solo il proprietario' } };
+          const nomeDi = (u) => T('profiles').find((q) => q.id === u)?.display_name || 'Giocatore';
+          const pk = (u) => T('natale_pacchi').find((x) => x.user_id === u && x.sfida === args.p_sfida && x.reparto === 'A');
+          const K = T('natale_coppie').filter((k) => k.sfida === args.p_sfida);
+          const coppie = K.map((k) => ({ codice: k.codice, creata_at: k.creata_at, unita_at: k.unita_at, invita: nomeDi(k.a), invitato: k.b ? nomeDi(k.b) : null,
+            scelta_a: pk(k.a)?.scelta ?? null, scelto_a_at: pk(k.a)?.scelto_at ?? null, scelta_b: k.b ? pk(k.b)?.scelta ?? null : null, scelto_b_at: k.b ? pk(k.b)?.scelto_at ?? null : null }));
+          const dentro = new Set(K.flatMap((k) => [k.a, k.b]).filter(Boolean));
+          return { data: { complete: coppie.filter((c) => c.invitato).length, in_attesa: coppie.filter((c) => !c.invitato).length,
+            pronte: coppie.filter((c) => c.invitato && c.scelta_a && c.scelta_b).length,
+            senza_coppia: T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && !dentro.has(x.user_id)).length, coppie }, error: null };
         }
         if (name === 'admin_natale') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');

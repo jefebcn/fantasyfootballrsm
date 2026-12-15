@@ -1448,6 +1448,7 @@ function segnaProvenienza() {
 export const adminProvenienza = () => remote.adminProvenienza();
 export const adminArrivi = () => remote.adminArrivi();
 export const adminNatale = () => remote.adminNatale();
+export const adminNataleCoppie = () => remote.adminNataleCoppie(3);
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
 export const adminAttivita = (giorni) => remote.adminAttivita(giorni);
 /**

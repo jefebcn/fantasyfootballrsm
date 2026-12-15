@@ -21,7 +21,7 @@ import * as F from '../futsal.js';
 import { CLUBS } from '../data.js';
 import { esc, fmt, sec, dateIt, timeIt } from '../ui.js';
 import { magliaFs } from '../futsal-grafica.js';
-import { SFIDE, CHIUDE_REGALI, pacco, sfideOra, palleggiScoperti, PALLEGGI, COLPO, colpoInCorso } from '../natale.js';
+import { SFIDE, CHIUDE_REGALI, pacco, sfideOra, palleggiScoperti, PALLEGGI, COLPO, COPPIA, coppiaAperta } from '../natale.js';
 
 const SFIDA = 1;
 const GIORNATA = 13;
@@ -36,6 +36,8 @@ const scelta = new Map();      // reparto -> carta toccata, non ancora confermat
 const appenaAperti = new Set(); // per l'animazione dello strappo, una volta
 let caricando = false;
 
+// la fine di Scarta i Regali nel calendario (8/12): da lì la pagina mette in cima le sfide in corso
+const FINE_REGALI = '2026-12-08T23:00:00Z';
 const chiude = () => Date.parse(st.sfida?.chiude_at || CHIUDE_REGALI);
 const chiusa = () => S.now().getTime() >= chiude();
 const aperta = () => !chiusa() && (!st.sfida || S.now().getTime() >= Date.parse(st.sfida.apre_at));
@@ -185,20 +187,39 @@ export const futsalNatale = {
     const io = uid();
     if (st.per !== io) { st = { per: null, caricato: false, errore: null, sfida: null, pacchi: new Map(), classifica: null }; scelta.clear(); }
     const fatti = REPARTI.filter(([r]) => st.pacchi.get(r)?.scelta).length;
-    const html = `<main class="a-body fs natale">
-      ${palleggiScoperti() ? `<a class="nt-banda" href="${PALLEGGI.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco')}<span class="nt-banda-t"><small>Sfida 4 di 4</small><b>${esc(PALLEGGI.nome)}</b><span>Il minigioco di Natale: conta il record</span></span><span class="nt-banda-go">Gioca</span></a>` : ''}
-      ${colpoInCorso() ? `<a class="nt-banda nt-cc" href="${COLPO.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco', '', 'calcio')}<span class="nt-banda-t"><small><i class="nt-passo">Sfida 2 di 4</i>Calcio a 11</small><b>${esc(COLPO.nome)}</b><span>${S.now().getTime() < Date.parse(COLPO.chiude) ? 'Un pacco, 3 giocatori a sorpresa: tienine uno' : 'Pacco chiuso: guarda la classifica'}</span></span><span class="nt-banda-go">${S.now().getTime() < Date.parse(COLPO.chiude) ? 'Apri' : 'Classifica'}</span></a>` : ''}
-      <section class="nt-testa"><i class="nt-neve" aria-hidden="true"></i>
+    const ora = S.now().getTime();
+    // finita Scarta i Regali (8/12), in cima la sfida in corso; le classifiche
+    // delle sfide finite restano in fondo, da aprire (Alex, 15/12)
+    const finita1 = ora >= Date.parse(FINE_REGALI);
+    const banda = (cc, href, passo, nome, riga, go) => `<a class="nt-banda${cc ? ' nt-cc' : ''}" href="${href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco', '', cc ? 'calcio' : '')}<span class="nt-banda-t"><small>${cc ? `<i class="nt-passo">${passo}</i>Calcio a 11` : passo}</small><b>${esc(nome)}</b><span>${riga}</span></span><span class="nt-banda-go">${go}</span></a>`;
+    const colpoVisto = !!COLPO.apre && ora >= Date.parse(COLPO.apre);
+    const colpoFinito = ora >= Date.parse(COLPO.fine);
+    const bandaColpo = colpoVisto ? banda(true, COLPO.href, 'Sfida 2 di 4', COLPO.nome, ora < Date.parse(COLPO.chiude) ? 'Un pacco, 3 giocatori a sorpresa: tienine uno' : colpoFinito ? 'Finita: guarda la classifica' : 'Pacco chiuso: guarda la classifica', ora < Date.parse(COLPO.chiude) ? 'Apri' : 'Classifica') : '';
+    const bandaCoppia = coppiaAperta(ora) && ora < Date.parse(COPPIA.fine) ? banda(true, COPPIA.href, 'Sfida 3 di 4', COPPIA.nome, ora < Date.parse(COPPIA.chiude) ? 'In coppia con un amico, un giocatore a testa' : 'Coppie chiuse: guarda la classifica', ora < Date.parse(COPPIA.chiude) ? 'Gioca' : 'Classifica') : '';
+    const regali = `<section class="nt-testa${finita1 ? ' nt-finita' : ''}"><i class="nt-neve" aria-hidden="true"></i>
         <small>Sfida 1 di 4 · Futsal</small>
         <h1>Scarta i Regali</h1>
-        <p>Tre pacchi, tre carte a sorpresa in ognuno. Tienine una per pacco e fai più punti di tutti nella 13ª giornata.</p>
+        <p>${finita1 ? 'Finita: qui sotto le tue carte e la classifica.' : 'Tre pacchi, tre carte a sorpresa in ognuno. Tienine una per pacco e fai più punti di tutti nella 13ª giornata.'}</p>
         <span class="nt-premio">In palio ${esc(SFIDE[0].premio)}</span>
       </section>
-      ${!io ? `<div class="a-card nt-card"><p style="margin:0 0 10px">Per scartare i pacchi serve un account, gratis.</p><a class="a-btn" href="#/login">Entra</a></div>` : ''}
+      ${!io && !finita1 ? `<div class="a-card nt-card"><p style="margin:0 0 10px">Per scartare i pacchi serve un account, gratis.</p><a class="a-btn" href="#/login">Entra</a></div>` : ''}
       ${io && st.errore ? `<div class="a-card nt-card"><p class="small" style="margin:0">Non riesco a caricare i pacchi: ${esc(st.errore)}</p><button class="a-btn sec" type="button" data-riprova style="margin-top:10px">Riprova</button></div>` : ''}
       ${io && !st.caricato ? '<div class="a-card nt-card"><p class="small muted" style="margin:0">Carico i pacchi…</p></div>' : ''}
-      ${io && st.caricato && !st.errore ? `${sec('I tuoi pacchi', `${fatti} su 3`)}${squadraNatale()}<div class="nt-pacchi">${REPARTI.map(bloccoPacco).join('')}</div>` : ''}
-      ${classifica()}
+      ${io && st.caricato && !st.errore && (!finita1 || st.pacchi.size) ? `${sec('I tuoi pacchi', `${fatti} su 3`)}${squadraNatale()}<div class="nt-pacchi">${REPARTI.map(bloccoPacco).join('')}</div>` : ''}
+      ${classifica()}`;
+    const palleggi = palleggiScoperti() ? `<a class="nt-banda" href="${PALLEGGI.href}"><i class="nt-neve" aria-hidden="true"></i>${pacco('nt-banda-pacco')}<span class="nt-banda-t"><small>Sfida 4 di 4</small><b>${esc(PALLEGGI.nome)}</b><span>Il minigioco di Natale: conta il record</span></span><span class="nt-banda-go">Gioca</span></a>` : '';
+    const html = finita1 ? `<main class="a-body fs natale">
+      ${palleggi}
+      ${bandaCoppia}
+      ${colpoFinito ? '' : bandaColpo}
+      ${calendario()}
+      ${sec('Sfide finite', 'le classifiche')}
+      ${colpoFinito ? bandaColpo : ''}
+      ${regali}
+    </main>` : `<main class="a-body fs natale">
+      ${palleggi}
+      ${bandaColpo}
+      ${regali}
       ${regole()}
       ${calendario()}
     </main>`;

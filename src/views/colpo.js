@@ -58,34 +58,42 @@ function voto(p, m) {
   return r.isSV ? null : r.fantaVote;
 }
 
-/** I fantapunti nella 13ª: null finché la sua partita non è giocata, 0 se senza voto. */
-export function puntiColpo(id) {
+/**
+ * I fantapunti di un giocatore in una giornata: null finché la sua partita
+ * non è giocata, 0 se senza voto. Lo usa anche la Coppia di Natale (14ª).
+ */
+export function puntiIn(g, id) {
   const p = giocatori().get(id);
-  const m = p && partita13(p.clubId);
+  const m = p && S.base.matches.find((x) => x.matchday === g && (x.homeClubId === p.clubId || x.awayClubId === p.clubId));
   if (!m) return p ? 0 : null;
   if (E.SV_STATUSES.has(m.status)) return 0;
   if (m.status !== 'played') return null;
   return voto(p, m) ?? 0;
 }
+/** I fantapunti nella 13ª. */
+export const puntiColpo = (id) => puntiIn(GIORNATA, id);
 
-/** Media e gol della stagione fino alla 12ª, per la carta. */
-let numeri = null;
-function stagione(id) {
-  if (!numeri) {
-    numeri = new Map();
+/** Media e gol della stagione prima della giornata g, per la carta. */
+const numeri = new Map();
+export function stagioneFino(g, id) {
+  if (!numeri.has(g)) {
+    const n = new Map();
     const P = giocatori();
-    for (const m of S.base.matches.filter((x) => x.matchday < GIORNATA && x.status === 'played')) {
+    for (const m of S.base.matches.filter((x) => x.matchday < g && x.status === 'played')) {
       for (const a of S.base.appearances.filter((x) => x.matchId === m.id)) {
         const p = P.get(a.playerId); if (!p) continue;
         const v = voto(p, m); if (v == null) continue;
-        const s = numeri.get(p.id) || numeri.set(p.id, { n: 0, tot: 0, gol: 0 }).get(p.id);
+        const s = n.get(p.id) || n.set(p.id, { n: 0, tot: 0, gol: 0 }).get(p.id);
         s.n++; s.tot += v;
       }
     }
-    for (const e of S.base.events) if (e.type === 'goal' && numeri.has(e.playerId)) numeri.get(e.playerId).gol++;
+    const fatte = new Set(S.base.matches.filter((x) => x.matchday < g).map((x) => x.id));
+    for (const e of S.base.events) if (e.type === 'goal' && fatte.has(e.matchId) && n.has(e.playerId)) n.get(e.playerId).gol++;
+    numeri.set(g, n);
   }
-  return numeri.get(id) || { n: 0, tot: 0, gol: 0 };
+  return numeri.get(g).get(id) || { n: 0, tot: 0, gol: 0 };
 }
+const stagione = (id) => stagioneFino(GIORNATA, id);
 
 /** La classifica: più punti, poi chi ha scelto prima. */
 export function ordina(righe) {
@@ -167,7 +175,7 @@ function classifica() {
     }).join('')}</div>`;
 }
 
-function calendario() {
+export function calendario() {
   const oggi = S.now().getTime();
   return `${sec('Le 4 sfide')}
     <div class="nt-cal">${sfideOra(oggi).map((s) => {
@@ -250,4 +258,4 @@ export const colpo = {
 };
 
 /** Per le prove: si riparte da zero. */
-export function azzera() { st = { per: null, caricato: false, errore: null, sfida: null, pacco: null, classifica: null }; aprendo = false; tocco = null; appenaAperto = false; caricando = false; numeri = null; }
+export function azzera() { st = { per: null, caricato: false, errore: null, sfida: null, pacco: null, classifica: null }; aprendo = false; tocco = null; appenaAperto = false; caricando = false; numeri.clear(); }

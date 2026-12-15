@@ -57,3 +57,18 @@ export function testoVotiFutsal(riga, giornata, voti, parziale = false) {
   const fascia = m.capitano ? ', il tuo capitano' : '';
   return { ...base, corpo: `${m.nome} a ${numero(m.voto)}${gol}${fascia}: il migliore di ${squadra}${finora}. Guarda i tuoi punti.` };
 }
+
+/**
+ * «Referto corretto» (futsal-20, Alex 15/12): titolo e corpo li sceglie la
+ * correzione in scripts/avvisi-futsal.mjs; {squadra} diventa il nome della
+ * squadra di chi lo riceve.
+ */
+export function testoCorrezione(riga, avviso) {
+  const squadra = String((riga && riga.squadra) || 'la tua squadra');
+  const testo = (x, riserva) => String(x || riserva).slice(0, 200).replaceAll('{squadra}', squadra);
+  return {
+    titolo: testo(avviso && avviso.titolo, 'Futsal · referto corretto'),
+    corpo: testo(avviso && avviso.corpo, 'Un referto ufficiale è stato corretto: guarda i punti di {squadra}.'),
+    tag: String(avviso && avviso.tag), url: `./#/futsal/squadra/${Number(avviso && avviso.giornata)}`,
+  };
+}

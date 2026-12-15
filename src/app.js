@@ -8,6 +8,7 @@ import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { legaDallIndirizzo } from './collegamento.js';
 import * as scaricaApp from './scarica-app.js';
+import * as barraAndroid from './barra-android.js';
 import { appAndroid } from './origine.js';
 import { VERSIONE } from './versione.js';
 import { pronosticiAttivi } from './config.js';
@@ -513,6 +514,7 @@ function provaScaricaApp(path) {
   if (!S.currentUser() || NON_QUI.includes(path) || recuperoInCorso()) return;
   setTimeout(() => {
     if (current?.path !== path || document.getElementById('sheet')?.classList.contains('on')) return;
+    if (barraAndroid.forse({ sheet, t, dentroAppAndroid: appAndroid() })) return;
     scaricaApp.forse({ utente: S.currentUser(), sheet, toast, t, dentroApp: AV.installata() || appAndroid() });
   }, 900);
 }

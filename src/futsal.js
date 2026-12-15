@@ -18,9 +18,18 @@ export const SQUADRE = [
 ].map(([id, nome]) => ({ id, nome }));
 export const squadra = new Map(SQUADRE.map((s) => [s.id, s]));
 
+/**
+ * Il cognome intero di chi nei referti ufficiali ne ha solo uno dei due, chiesto
+ * dal giocatore stesso. Qui e non in futsal-dati.js, che l'import riscrive:
+ * cambia solo il nome mostrato, l'id e i voti restano quelli dei referti.
+ */
+const COGNOME_INTERO = {
+  f1007: 'Marzi Sanchez', // Ryan, secondo cognome (Alex, 15/12)
+};
+
 // Le righe col settimo campo non sono giocatori: si scartano (scripts/civette.mjs).
 export const GIOCATORI_FUTSAL = GIOCATORI.filter((g) => !g[6]).map(([id, club, nome, cognome, ruoloFsgc, numero]) => ({
-  id, club, nome, cognome, ruoloFsgc, numero, ruolo: RUOLO_GIOCO[ruoloFsgc] || 'A',
+  id, club, nome, cognome: COGNOME_INTERO[id] || cognome, ruoloFsgc, numero, ruolo: RUOLO_GIOCO[ruoloFsgc] || 'A',
 }));
 const perId = new Map(GIOCATORI_FUTSAL.map((g) => [g.id, g]));
 export const giocatore = (id) => perId.get(id);

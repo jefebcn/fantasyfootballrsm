@@ -104,6 +104,8 @@ grant execute on function public.conta_sponsor(uuid, text, text) to anon, authen
 --        '/media/sponsor/timeoff-scritta-bianca.png', '/media/sponsor/timeoff-birra.png',
 --        '/media/sponsor/timeoff-burger.png', true, 4, 1
 -- where not exists (select 1 from public.sponsor where nome = 'Time Off');
+-- -- poi (Alex, 15/12 sera): Time Off anche nella fila della Home del calcio
+-- update public.sponsor set solo_futsal = false where nome = 'Time Off';
 -- -- Pepitos: secondo, 4 giorni
 -- update public.sponsor set cornice_giorni = 4, cornice_ordine = 2 where nome = 'Pepitos Eyewear';
 -- -- il Matterello: terzo, 2 giorni, cornice gialla con logo + scritta in alto,

@@ -19,7 +19,7 @@ Aggiornato: 2026-12-09 sera · questa chat: Coppa nell'import, personaggio di Fe
 - Consenso verificato senza disegno (10): academy_13, cailungo_15, juvenes_12, murata_15, murata_17, sangiovanni_15, sangiovanni_5, trefiori_2, trefiori_20, trepenne_2.
 - Gol in diretta per la Coppa: `turno-gol.mjs`/`gol-in-diretta.py` coprono solo il campionato (proposto, non approvato).
 - Kit reale (fuori dal repo): la nota «Tre Fiori-Domagnano è il 15/12» va corretta: il 9/12 c'era l'andata (recupero).
-- Futsal: Rossini `f88`, Michelotti `f1211`, Busignani `f220` in attesa del personaggio. Listone: Caverzani `sangiovanni_9` / Caverzan `sangiovanni_26` forse la stessa persona (decide Alex).
+- Personaggi del futsal da mar 15/12 (Alex 15/12): verifica in console col listone del futsal, totale calcio + futsal, invito nella Home del futsal. In attesa: Rossini `f88`, Michelotti `f1211`, Busignani `f220`, G. Michelotti `f1208`, una richiesta «Domagnano Futsal» maglia 44 senza giocatore. Listone: Caverzani `sangiovanni_9` / Caverzan `sangiovanni_26` forse la stessa persona (decide Alex).
 - Malta lun 14/12 alle 9:37: promemoria per i post dell'Opening Round.
 - Personaggi di allenatori e staff (11/12, 102 online, #347 e #351 unite): primo LIVE Manuel Amati, allenatore del Domagnano (`staff_domagnano_amati`, verificato dalla console col suo testo p1 da giocatore: Alex non ha voluto aspettare il p2). Primo personaggio col testo p2: Emanuele Gregori (`sangiovanni_16`). File nel bucket solo dopo «ok carica».
 

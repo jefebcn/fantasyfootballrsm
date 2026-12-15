@@ -22,6 +22,8 @@ import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
 import { filaPartner, contaFila } from '../sponsor-partner.js';
 import { riquadroNatale } from '../natale.js';
+import { ricordaPersonaggio, PERSONAGGI_FUTSAL_DA } from './personaggio.js';
+import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
 
 /**
  * Lo stemma di una squadra del FantaFutsal. Con l'AURA DEL TITANO (3 amici
@@ -302,6 +304,24 @@ function avversario(club, n) {
 }
 
 // ---------------------------------------------------------------- home
+/**
+ * «Il tuo personaggio, ora anche nel futsal» (Alex, 15/12): da martedì 15/12
+ * («già da oggi»), sotto il Natale. Sparisce con «Non gioco» o quando da questo
+ * telefono la richiesta e' partita (come il banner della Home del calcio).
+ */
+const NO_PG_FS = 'ft.pg-futsal-no';
+function invitoPersonaggioFs(ora = Date.now()) {
+  if (ora < PERSONAGGI_FUTSAL_DA || ricordaPersonaggio()) return '';
+  try { if (localStorage.getItem(NO_PG_FS)) return ''; } catch { /* niente */ }
+  const e = esempiPersonaggi()[0];
+  return `<div class="a-card invito-pg fs-invito-pg">
+    ${e ? `<i class="cp-ico pg-mini"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="" width="56" height="64" decoding="async"></i>` : ''}
+    <div class="cp-txt"><b>Il tuo personaggio, ora anche nel futsal</b>
+      <span>Giochi nel futsal di San Marino? Ti disegniamo un personaggio che ti somiglia, con la maglia della tua squadra. Compare accanto al tuo nome nel FantaFutsal.</span>
+      <div class="cp-btn"><a class="a-btn" href="#/personaggio">Lo voglio</a><button class="a-btn sec" type="button" data-pg-fs-no>Non gioco</button></div>
+    </div>
+  </div>`;
+}
 // dopo il benvenuto («Crea la tua squadra») la home si apre sull'iscrizione
 let versoIscrizione = false;
 /** Il benvenuto rivisto dal Regolamento, o da chi ha già la squadra. */
@@ -332,6 +352,7 @@ export const futsalHome = {
       ${nuovo && !FB.visto() ? FB.benvenutoHtml() : ''}
       ${selettore('futsal')}
       ${riquadroNatale()}
+      ${invitoPersonaggioFs()}
       ${srv.attivo && F.conclusa(F.GIORNATE) ? fineStagione(ids) : ''}
       ${nuovo ? `<div class="fs-benvenuto">${logoFs('grande')}<p>Il fanta del futsal di San Marino</p></div>${comeSiGioca()}${iscrizione()}` : ''}
       ${io || !srv.attivo ? `<div class="fs-banda">
@@ -379,6 +400,7 @@ export const futsalHome = {
     }
     root.querySelector('#fs-modifica-squadra')?.addEventListener('click', (e) => { e.preventDefault(); foglioSquadra(ctx); });
     root.querySelectorAll('[data-vai-leghe]').forEach((a) => a.addEventListener('click', () => { vistaLeghe = a.dataset.vaiLeghe; }));
+    root.querySelector('[data-pg-fs-no]')?.addEventListener('click', () => { try { localStorage.setItem(NO_PG_FS, '1'); } catch { /* niente */ } ctx.render(); });
   },
 };
 

@@ -72,6 +72,7 @@
     }
   ],
   "redirects": [
+    { "source": "/:p(personaggi|personaggio)", "destination": "/#/personaggio", "permanent": false },
     {
       "source": "/:path*",
       "has": [

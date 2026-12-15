@@ -115,7 +115,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.waitForFunction(() => /passaggi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
   et(/Registro: 2 passaggi · catena integra/.test(await p.evaluate(() => document.body.innerText)), 'la console mostra il registro: 2 passaggi, catena integra');
   const cop = await p.evaluate(() => document.querySelector('.ades-tot')?.innerText || '');
-  et(/Sul listone: 1 su \d+ calciatori \([\d,]+%\) · ne mancano \d+/.test(cop) && /\b1\/\d+/.test(cop), `la console mostra la copertura del listone e il conto per squadra (${cop.split('\n')[0]})`);
+  et(/Sul listone: 1 su \d+ giocatori \([\d,]+%\) · ne mancano \d+/.test(cop) && /Calcio 1\/\d+ · Futsal 0\/\d+/.test(cop) && /\b1\/\d+/.test(cop), `la console mostra la copertura del listone e il conto per squadra (${cop.split('\n')[0]})`);
   if (process.env.SCATTO_COPERTURA) await p.locator('.ades-tot').screenshot({ path: process.env.SCATTO_COPERTURA }).catch(() => {});
   const [scarico] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('[data-ades-csv="consensi"]')]);
   const csv = scarico ? require('fs').readFileSync(await scarico.path(), 'utf8') : '';
@@ -137,7 +137,8 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(/^Giocatore \d+$/.test(await p.evaluate(async (id) => (await import('/src/state.js')).playersById.get(id).name, pid)), 'e il nome torna «Giocatore»');
   et(/Registro: 3 passaggi/.test(await p.evaluate(() => document.body.innerText)), 'e il ritiro è il terzo passaggio del registro');
 
-  // una richiesta del futsal (squadra senza «Futsal», segnata col giocatore f…): etichetta Futsal, verifica rimandata
+  // una richiesta del futsal (squadra senza «Futsal», segnata col giocatore f…): etichetta Futsal, si verifica
+  // scegliendo dal listone del futsal (Alex 15/12), e conta nel totale della squadra di futsal
   await p.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('fcs:mock'));
     s.tables.adesioni_giocatori.push({ id: 9042, nome: 'Nicolas Rossini', squadra: 'Fiorentino', player_id: 'f88', stato: 'attesa', scelta: 'aderisco', codice: 'FT-FUTS', created_at: new Date().toISOString() });
@@ -145,8 +146,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   });
   await p.reload({ waitUntil: 'load' });
   await p.waitForFunction(() => /Nicolas Rossini/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
-  const fs = await p.evaluate(() => { const r = [...document.querySelectorAll('.adm-ades')].find((x) => /Nicolas Rossini/.test(x.innerText)); return r ? { t: r.innerText, sel: !!r.querySelector('[data-ades-gioc]'), ver: !!r.querySelector('[data-ades-ver]') } : null; });
-  et(fs && /Fiorentino Futsal/.test(fs.t) && /prossima settimana/.test(fs.t) && !fs.sel && !fs.ver, `richiesta del futsal: etichetta e verifica rimandata (${JSON.stringify(fs)})`);
+  const fs = await p.evaluate(() => { const r = [...document.querySelectorAll('.adm-ades')].find((x) => /Nicolas Rossini/.test(x.innerText)); return r ? { t: r.innerText, sel: r.querySelector('[data-ades-gioc]')?.value || '', ver: !!r.querySelector('[data-ades-ver]'), staff: !!r.querySelector('option[value="__staff"]'), club: document.querySelector('.ades-club')?.innerText || '' } : null; });
+  et(fs && /Fiorentino Futsal/.test(fs.t) && fs.sel === 'f88' && fs.ver && !fs.staff && /Fiorentino Futsal 0\/\d+ \+1/.test(fs.club), `richiesta del futsal: etichetta, giocatore del futsal già scelto, verifica aperta e conto della squadra (${JSON.stringify(fs)})`);
+  await p.setInputFiles('[data-ades-file="9042"]', { name: 'dm-futsal.png', mimeType: 'image/png', buffer: PNG });
+  await p.click('[data-ades-ver="9042|instagram"]');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori.find((x) => x.id === 9042)?.stato === 'verificato', null, { timeout: 8000 }).catch(() => {});
+  const fsv = await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori.find((y) => y.id === 9042); return { stato: x?.stato, pid: x?.player_id, tot: document.querySelector('.ades-tot')?.innerText || '' }; });
+  et(fsv.stato === 'verificato' && fsv.pid === 'f88' && /Futsal 1\/\d+/.test(fsv.tot), `verificato il giocatore del futsal: chiave f88 e conta nel totale (${JSON.stringify(fsv)})`);
 
   et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
   await b.close();

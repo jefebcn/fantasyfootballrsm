@@ -8,6 +8,8 @@ const CHIAVE = 'fcs:mock';
 const salvato = (() => { try { return JSON.parse(localStorage.getItem(CHIAVE) || '{}'); } catch { return {}; } })();
 const tables = salvato.tables || {};
 const T = (n) => (tables[n] ||= []);
+// le prove scrivono «dall'altro telefono» mentre la pagina è aperta (coppia: la scelta dell'amico)
+if (typeof globalThis !== 'undefined') globalThis.__MOCK_TABELLE__ = tables;
 let userId = salvato.userId || null; const authListeners = [];
 const persisti = () => { try { localStorage.setItem(CHIAVE, JSON.stringify({ tables, userId })); } catch { /* quota */ } };
 const uid = () => 'u' + Math.random().toString(36).slice(2, 10);

@@ -38,6 +38,7 @@ let appenaAperto = false;
 let caricando = false;
 let lavoro = false; // un tasto della coppia in corso
 let visto = null; let vistoCtx = null; // si ricarica tornando sull'app
+let giro = null; // a pagina aperta, finché manca l'amico o la sua scelta (Alex 15/12: «non vedo la scelta dell'amico»)
 
 const chiude = () => Date.parse(st.sfida?.chiude_at || COPPIA.chiude);
 const chiusa = () => S.now().getTime() >= chiude();
@@ -226,6 +227,18 @@ export const coppia = {
       document.addEventListener('visibilitychange', visto);
     }
     vistoCtx = ctx;
+    // l'amico entra o sceglie dal suo telefono mentre questa pagina resta aperta:
+    // ogni 15 secondi si ricontrolla, solo finché manca qualcosa e la sfida è aperta
+    if (!giro) {
+      giro = setInterval(() => {
+        if (!location.hash.startsWith(COPPIA.href)) { clearInterval(giro); giro = null; return; }
+        const k = st.coppia;
+        if (document.visibilityState !== 'visible' || !k || chiusa() || lavoro || aprendo || caricando) return;
+        if (st.pacco && !st.pacco.scelta) return; // sta scegliendo: la pagina non si ridisegna sotto il dito
+        if (k.compagno && k.compagno_scelta) return;
+        if (Date.now() - st.preso >= 15000) carica(vistoCtx, true);
+      }, 5000);
+    }
     const passo = async (fn, ok) => {
       if (lavoro) return;
       lavoro = true; ctx.render();

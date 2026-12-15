@@ -65,6 +65,10 @@
     {
       "source": "/app",
       "destination": "/app.html"
+    },
+    {
+      "source": "/coppia",
+      "destination": "/coppia.html"
     }
   ],
   "redirects": [

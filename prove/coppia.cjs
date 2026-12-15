@@ -71,11 +71,27 @@ const gruppo = sql.match(/select 3, 'A', unnest\(array\[([^\]]+)\]/)[1].match(/'
   vero(/^[A-Z0-9]{6}$/.test(codice), `codice della coppia: «${codice}»`);
   vero(!!(await anna.$('[data-invita]')) && !!(await anna.$('[data-lascia]')), 'da sola mancano «Invita un amico» e «Lascia la coppia»');
   await anna.screenshot({ path: `${OUT}/coppia-attesa.png`, fullPage: true });
+  // «Invita un amico» condivide fantatitano.site/coppia?c=…&da=…: una pagina vera
+  // (coppia.html) con l'anteprima della sfida, che le chat non leggono dopo il #
+  await anna.evaluate(() => { navigator.share = (d) => { window.__condiviso = d; return Promise.resolve(); }; });
+  await anna.click('[data-invita]'); await w(anna, 300);
+  const condiviso = await anna.evaluate(() => window.__condiviso?.text || '');
+  const linkCondiviso = (condiviso.match(/https?:\/\/\S+\/coppia\?\S+/) || [''])[0];
+  const qInvito = new URL(linkCondiviso || 'http://x/').searchParams;
+  vero(qInvito.get('c') === codice && /^[A-Za-z0-9_-]{6,64}$/.test(qInvito.get('da') || ''), `link condiviso: «${linkCondiviso || condiviso}»`);
+  vero(!linkCondiviso.includes('#'), `il link condiviso ha ancora il #: ${linkCondiviso}`);
   const tenutaAnna = await scarta(anna, 1);
 
   // 2. Bruno apre il link senza account: iscrizione, poi torna alla coppia
   const bruno = await telefono(JSON.stringify({ ...JSON.parse(await anna.evaluate(() => localStorage.getItem('fcs:mock'))), userId: null }));
-  await bruno.goto(`${BASE}/#/natale/coppia?c=${codice}`, { waitUntil: 'load' }); await w(bruno, 1400);
+  const pagina = await bruno.request.get(`${BASE}/coppia.html`).then((r) => r.text());
+  vero(pagina.includes('og:image" content="https://fantatitano.site/media/natale/coppia-anteprima.jpg'), 'coppia.html senza l\'immagine di anteprima');
+  // il link vero (in locale /coppia.html: la riscrittura /coppia → /coppia.html e' di Vercel)
+  await bruno.goto(`${BASE}/coppia.html?${qInvito.toString()}`, { waitUntil: 'load' }); await w(bruno, 1400);
+  // chi apre per la prima volta vede la presentazione: conta che il codice sia tenuto da parte
+  const tenuto = await bruno.evaluate(() => localStorage.getItem('fcs:coppia') || '');
+  vero(tenuto.includes(codice), `dal link (${await bruno.evaluate(() => location.href)}) il codice non resta da parte: «${tenuto}»`);
+  vero(!(await bruno.evaluate(() => location.pathname)).includes('coppia'), 'il link resta su coppia.html invece di entrare nell\'app');
   if (await bruno.$('[data-tab="up"]')) await iscrivi(bruno, 'bruno@e.it', 'Bruno');
   else { await bruno.evaluate(() => { location.hash = '#/login'; }); await w(bruno, 800); await iscrivi(bruno, 'bruno@e.it', 'Bruno'); }
   await w(bruno, 800);

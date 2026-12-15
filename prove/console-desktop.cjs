@@ -27,7 +27,12 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.evaluate(() => { location.hash = '#/admin/console'; }); await w(800);
   // la console carica i numeri dal server: sulle macchine lente di GitHub 2 secondi
   // fissi non bastavano (15/11, «getComputedStyle: parameter 1 is not of type Element»)
-  await p.waitForSelector('.adm-dash .adm-n b', { timeout: 20000 }).catch(() => {});
+  // e ogni tanto neanche 20 (15/12): se i numeri non ci sono si riapre la console una volta
+  if (!(await p.waitForSelector('.adm-dash .adm-n b', { timeout: 20000 }).catch(() => null))) {
+    await p.evaluate(() => { location.hash = '#/'; }); await w(800);
+    await p.evaluate(() => { location.hash = '#/admin/console'; });
+    await p.waitForSelector('.adm-dash .adm-n b', { timeout: 30000 }).catch(() => {});
+  }
   await w(400);
 
   const misure = () => p.evaluate(() => {

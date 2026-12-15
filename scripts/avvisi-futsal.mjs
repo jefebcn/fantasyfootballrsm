@@ -17,6 +17,10 @@
  *   node scripts/avvisi-futsal.mjs              -> stampa la giornata e i migliori, o niente
  *   node scripts/avvisi-futsal.mjs --spedisci   -> e chiama la funzione (URL e token dall'ambiente)
  *   ADESSO=2026-12-09T12:00:00+01:00 node scripts/avvisi-futsal.mjs   -> per le prove
+ *
+ * --parziale (futsal-19, Alex 15/12): i primi voti di una giornata a cui
+ * manca ancora qualche referto. Solo a mano, dall'azione con l'opzione
+ * «parziale»; l'avviso completo parte lo stesso quando arriva l'ultimo.
  */
 import { CALENDARIO, REFERTI } from '../src/futsal-dati.js';
 import * as F from '../src/futsal.js';
@@ -27,6 +31,19 @@ export const SITO = 'https://fantatitano.site/src/futsal-dati.js';
 /** La giornata del futsal da annunciare adesso, o null. */
 export const giornataFutsal = (adesso = Date.now(), calendario = CALENDARIO, referti = REFERTI) =>
   giornataFinita(adesso, calendario, referti);
+
+/** La giornata con alcuni referti ma non tutti, di giorno (9-22), o null. */
+export function giornataParziale(adesso = Date.now(), calendario = CALENDARIO, referti = REFERTI) {
+  const h = Number(new Intl.DateTimeFormat('it-IT', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(adesso));
+  if (h < 9 || h >= 22) return null;
+  let scelta = null;
+  for (const g of new Set(calendario.map((p) => p[0]))) {
+    const partite = calendario.filter((p) => p[0] === g).length;
+    const entrati = referti.filter((r) => r.g === g).length;
+    if (entrati > 0 && entrati < partite && (!scelta || g > scelta)) scelta = g;
+  }
+  return scelta;
+}
 
 /** I voti veri della giornata: { giocatori: { id: [voto, nome, gol] }, porta: { club: [voto, nome] } }. */
 export function votiDaMandare(n, referti = REFERTI) {
@@ -51,11 +68,13 @@ export async function nelSito(n, attesi = REFERTI.filter((r) => r.g === n).lengt
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const adesso = process.env.ADESSO ? Date.parse(process.env.ADESSO) : Date.now();
-  const g = giornataFutsal(adesso);
-  if (!g) { console.log('futsal: nessuna giornata da annunciare'); process.exit(0); }
+  const parziale = process.argv.includes('--parziale');
+  const g = parziale ? giornataParziale(adesso) : giornataFutsal(adesso);
+  if (!g) { console.log(`futsal: nessuna giornata da annunciare${parziale ? ' con i primi voti' : ''}`); process.exit(0); }
   const voti = votiDaMandare(g);
   const top = Object.entries(voti.giocatori).sort((a, b) => b[1][0] - a[1][0]).slice(0, 3).map(([, x]) => `${x[1]} ${x[0]}`);
-  console.log(`futsal: giornata ${g} con tutti i referti; i migliori: ${top.join(', ')}`);
+  const quanti = REFERTI.filter((r) => r.g === g).length;
+  console.log(`futsal: giornata ${g} con ${parziale ? `${quanti} referti su ${CALENDARIO.filter((p) => p[0] === g).length}` : 'tutti i referti'}; i migliori: ${top.join(', ')}`);
   if (!process.argv.includes('--spedisci')) process.exit(0);
   if (!(await nelSito(g).catch(() => false))) { console.log('il sito non ha ancora questi referti: riprovo alla prossima corsa'); process.exit(0); }
   const url = String(process.env.SUPABASE_FUNCTIONS_URL || '').replace(/\s+/g, '').replace(/\/$/, '');
@@ -64,7 +83,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!url || !token) { console.log('SUPABASE_FUNCTIONS_URL o PROMEMORIA_TOKEN non impostati: non spedisco'); process.exit(0); }
   const r = await fetch(`${url}/${nome}`, {
     method: 'POST', headers: { 'x-promemoria-token': token, 'content-type': 'application/json' },
-    body: JSON.stringify({ tipo: 'futsal-voti', giornata: g, voti }),
+    body: JSON.stringify({ tipo: 'futsal-voti', giornata: g, voti, ...(parziale ? { parziale: true } : {}) }),
   });
   console.log(`HTTP ${r.status}`, await r.text());
   process.exit(r.ok ? 0 : 1);

@@ -23,3 +23,9 @@ test('di solito «Cognome N.», col nome intero solo se serve', () => {
   assert.equal(F.nomeBreve(per('Giovanni', 'Conti')), 'Conti Giovanni');
   assert.match(F.nomeBreve(F.GIOCATORI_FUTSAL.find((g) => g.cognome === 'Muccioli' && g.club === 'folgore')), /\(Folgore\)$/);
 });
+
+test('il cognome intero chiesto dal giocatore vale solo per il nome mostrato', () => {
+  const g = F.giocatore('f1007');
+  assert.equal(g.cognome, 'Marzi Sanchez');
+  assert.equal(F.nomeBreve(g), 'Marzi Sanchez R.');
+});

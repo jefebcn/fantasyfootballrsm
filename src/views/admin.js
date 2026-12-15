@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { ORIGINI } from '../origine.js';
 import { PERSONAGGI_ATTIVI, STAFF_ATTIVI } from '../config.js';
+import { GIOCATORI_FUTSAL, SQUADRE as SQUADRE_FUTSAL, giocatore as giocatoreFutsal } from '../futsal.js';
 import { TURNI as TURNI_COPPA } from '../coppa-fanta.js';
 import { suggerisciEmail } from '../email-refusi.js';
 import {} from '../engine.js';
@@ -824,14 +825,39 @@ function riservatezza(adesioni) {
  */
 const scelti = new Map();
 
+/**
+ * I personaggi del futsal (Alex, 15/12: si fanno da mercoledì 16/12): la
+ * richiesta ha la squadra «… Futsal» dal modulo, o un id del futsal («f…»)
+ * segnato a mano (Rossini, 02/12). Il giocatore si sceglie dal listone del
+ * futsal (src/futsal-dati.js) e la chiave e' il suo id, come in PERSONAGGI_ATTIVI.
+ */
+const delFutsal = (a) => / Futsal$/.test(a.squadra || '') || /^f\d+$/.test(a.player_id || '');
+const nomeSqFutsal = (club) => SQUADRE_FUTSAL.find((q) => q.id === club)?.nome || club;
+/** Nome, cognome e squadra di un id del listone, del calcio o del futsal; null se non c'e'. */
+function chiE(id) {
+  const f = /^f\d+$/.test(id || '') ? giocatoreFutsal(id) : null;
+  if (f) return { id: f.id, nome: f.nome, cognome: f.cognome, squadra: `${nomeSqFutsal(f.club)} Futsal`, numero: f.numero };
+  const p = id && S.playersById.get(id);
+  return p ? { id: p.id, nome: S.nomeVero(p).firstName, cognome: S.nomeVero(p).lastName, squadra: S.clubsById.get(p.clubId)?.name || '' } : null;
+}
+
 function candidati(a) {
-  const club = S.base.clubs.find((c) => c.name === a.squadra);
   const parole = String(a.nome || '').toLowerCase().split(/\s+/).filter((w) => w.length > 1);
-  const punti = (p) => { const n = `${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}`.toLowerCase(); return parole.filter((w) => n.includes(w)).length; };
-  const tutti = S.base.players.filter((p) => !p.doppioneDi && (!club || p.clubId === club.id));
+  const punti = (x) => { const n = `${x.nome} ${x.cognome}`.toLowerCase(); return parole.filter((w) => n.includes(w)).length; };
   // dal 13/12 il modulo del personaggio sceglie il giocatore dalla rosa: e' nella nota
-  const scelto = (String(a.nota || '').match(/^Personaggio · giocatore (\S+)/) || [])[1];
-  return tutti.map((p) => ({ p, n: p.id === scelto ? 99 : punti(p) })).sort((x, y) => y.n - x.n || S.nomeVero(x.p).lastName.localeCompare(S.nomeVero(y.p).lastName)).slice(0, club ? 40 : 15);
+  const scelto = (String(a.nota || '').match(/^Personaggio · giocatore (\S+)/) || [])[1] || (/^f\d+$/.test(a.player_id || '') ? a.player_id : '');
+  let tutti; let club;
+  if (delFutsal(a)) {
+    const fis = /^f\d+$/.test(a.player_id || '') ? giocatoreFutsal(a.player_id) : null;
+    club = fis?.club || SQUADRE_FUTSAL.find((q) => `${q.nome} Futsal` === a.squadra || q.nome === a.squadra)?.id;
+    // il numero di maglia scritto nel modulo («Personaggio · maglia 44») aiuta a trovarlo
+    const maglia = Number((String(a.nota || '').match(/maglia (\d+)/) || [])[1]);
+    tutti = GIOCATORI_FUTSAL.filter((g) => !club || g.club === club).map((g) => ({ ...chiE(g.id), bonus: maglia && Number(g.numero) === maglia ? 2 : 0 }));
+  } else {
+    club = S.base.clubs.find((c) => c.name === a.squadra);
+    tutti = S.base.players.filter((p) => !p.doppioneDi && (!club || p.clubId === club.id)).map((p) => ({ ...chiE(p.id), bonus: 0 }));
+  }
+  return tutti.map((x) => ({ p: x, n: x.id === scelto ? 99 : punti(x) + x.bonus })).sort((x, y) => y.n - x.n || x.p.cognome.localeCompare(y.p.cognome)).slice(0, club ? 40 : 15);
 }
 /**
  * Allenatori e staff (p2, 102): la richiesta ha la nota «Personaggio · staff ·
@@ -847,7 +873,7 @@ function chiaveStaff(a) {
 }
 const chiaveStaffOk = (k) => /^staff_[a-z0-9]+_[a-z0-9]+$/.test(k || '');
 function calciatori(adesioni) {
-  const intest = '<b>Calciatori: il consenso</b><span class="small muted" style="display:block;margin:2px 0 8px">Dalla pagina <b>fantatitano.site/#/giocatori</b> e dal banner in Home. Vale solo quello che verifichi tu: il codice arriva in DM a @fantatitano dal profilo del calciatore, o te lo scrive la sua società.</span>';
+  const intest = '<b>Giocatori (calcio e futsal): il consenso</b><span class="small muted" style="display:block;margin:2px 0 8px">Dalla pagina <b>fantatitano.site/#/giocatori</b> e dal banner in Home. Vale solo quello che verifichi tu: il codice arriva in DM a @fantatitano dal profilo del calciatore, o te lo scrive la sua società.</span>';
   if (adesioni === null) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Per vederle esegui nell'SQL Editor la SQL <b>041</b>.</p></div>`;
   if (!adesioni) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Sto guardando…</p></div>`;
   const stato = (a) => (a.ritirato_at ? 'ritirato' : a.stato || 'attesa');
@@ -868,17 +894,22 @@ function calciatori(adesioni) {
  * giocatore e si contano a parte, per squadra.
  */
 function copertura(adesioni, stato) {
-  const listone = S.base.players.filter((p) => !p.doppioneDi);
+  // calcio e futsal insieme (Alex, 15/12): il totale e' la somma dei due listoni
+  const listone = [...S.base.players.filter((p) => !p.doppioneDi).map((p) => ({ id: p.id, club: p.clubId, futsal: false })),
+    ...GIOCATORI_FUTSAL.map((g) => ({ id: g.id, club: g.club, futsal: true }))];
   const si = new Set(adesioni.filter((a) => stato(a) === 'verificato' && a.scelta === 'aderisco' && a.player_id).map((a) => a.player_id));
   const attesa = adesioni.filter((a) => stato(a) === 'attesa' && a.scelta === 'aderisco');
   const tot = listone.length; const n = listone.filter((p) => si.has(p.id)).length;
   const pct = (x) => (tot ? Math.round((x / tot) * 1000) / 10 : 0);
-  const club = S.base.clubs.map((c) => {
-    const suoi = listone.filter((p) => p.clubId === c.id);
-    return { nome: c.name, n: suoi.filter((p) => si.has(p.id)).length, tot: suoi.length, att: attesa.filter((a) => a.squadra === c.name).length };
+  const parte = (futsal) => { const l = listone.filter((p) => p.futsal === futsal); return `${l.filter((p) => si.has(p.id)).length}/${l.length}`; };
+  const attDi = (nome, futsal) => attesa.filter((a) => (futsal ? delFutsal(a) && (a.squadra === `${nome} Futsal` || chiE(a.player_id)?.squadra === `${nome} Futsal`) : !delFutsal(a) && a.squadra === nome)).length;
+  const club = [...S.base.clubs.map((c) => ({ id: c.id, nome: c.name, futsal: false })), ...SQUADRE_FUTSAL.map((q) => ({ id: q.id, nome: q.nome, futsal: true }))].map((c) => {
+    const suoi = listone.filter((p) => p.futsal === c.futsal && p.club === c.id);
+    return { nome: c.futsal ? `${c.nome} Futsal` : c.nome, n: suoi.filter((p) => si.has(p.id)).length, tot: suoi.length, att: attDi(c.nome, c.futsal) };
   }).filter((c) => c.tot).sort((a, b) => b.n - a.n || b.att - a.att || a.nome.localeCompare(b.nome));
   return `<div class="ades-tot">
-    <span class="small">Sul listone: <b>${n}</b> su <b>${tot}</b> calciatori (<b>${String(pct(n)).replace('.', ',')}%</b>) · ne mancano <b>${tot - n}</b>${attesa.length ? ` · altri <b>${attesa.length}</b> in attesa` : ''}</span>
+    <span class="small">Sul listone: <b>${n}</b> su <b>${tot}</b> giocatori (<b>${String(pct(n)).replace('.', ',')}%</b>) · ne mancano <b>${tot - n}</b>${attesa.length ? ` · altri <b>${attesa.length}</b> in attesa` : ''}</span>
+    <span class="small muted" style="display:block">Calcio <b>${parte(false)}</b> · Futsal <b>${parte(true)}</b></span>
     <div class="ades-barra" role="img" aria-label="${pct(n)}% del listone"><i style="width:${pct(n)}%"></i><i class="att" style="width:${pct(attesa.length)}%"></i></div>
     <div class="ades-club">${club.map((c) => `<span${c.n ? ' class="si"' : ''}>${esc(c.nome)} <b>${c.n}/${c.tot}</b>${c.att ? ` <small>+${c.att}</small>` : ''}</span>`).join('')}</div>
   </div>`;
@@ -888,19 +919,17 @@ function resto(adesioni, stato, ordine, vecchia) {
   const una = (a) => {
     const st = stato(a);
     const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
-    const legato = a.player_id && S.playersById.get(a.player_id);
+    const legato = a.player_id && chiE(a.player_id);
     // staff: dalla nota (modulo p2) o scelto qui, per chi ha usato il modulo da giocatore (Amati, 11/12)
     const memo = scelti.get(String(a.id)) || {};
     const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
     // del futsal: squadra «… Futsal» dal modulo, o giocatore del futsal (id «f…») segnato a mano (Rossini, 02/12)
-    const futsal = / Futsal$/.test(a.squadra || '') || /^f\d+$/.test(a.player_id || '');
+    const futsal = delFutsal(a);
     const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
       a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
       a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : ''].filter(Boolean);
     const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
-    const scegli = st === 'attesa' && futsal ? `<span class="small"><b>Futsal:</b> la verifica si apre con i personaggi del futsal (prossima settimana). Il codice tienilo da parte.</span>
-      <div class="azioni"><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
-      : st === 'attesa' && staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
+    const scegli = st === 'attesa' && staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
       <input class="field-input mono" id="ades-staff-${a.id}" data-ades-gioc="${a.id}" data-staff="1" value="${esc(memo.pid || chiaveStaff(a))}" autocomplete="off" spellcheck="false">
       <span class="small muted">Non è nel listone: con questa chiave va in STAFF_ATTIVI (src/config.js) e compare nella scheda della squadra.</span>
       ${ruoloStaff(a) ? '' : `<span class="small">Ha usato il modulo da giocatore (testo ${esc((a.versione || '').split(' · ')[0] || '?')}): il ruolo nello staff lo scrivi tu in STAFF_ATTIVI. <button class="chip" type="button" data-ades-giocatore="${a.id}">È un giocatore</button></span>`}
@@ -909,7 +938,8 @@ function resto(adesioni, stato, ordine, vecchia) {
       ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
       <div class="azioni"><button class="chip" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
       : st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
-      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(S.nomeVero(p).lastName)} ${esc(S.nomeVero(p).firstName)} · ${esc(S.clubsById.get(p.clubId)?.name || '')}</option>`).join('')}${/^Personaggio/.test(a.nota || '') ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
+      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(p.cognome)} ${esc(p.nome)}${p.numero ? ` · ${esc(p.numero)}` : ''} · ${esc(p.squadra)}</option>`).join('')}${/^Personaggio/.test(a.nota || '') && !futsal ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
+      ${futsal ? '<span class="small muted">Giocatore del futsal: la chiave del personaggio è il suo id (per PERSONAGGI_ATTIVI e il file nel bucket).</span>' : ''}
       <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
       <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
       ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
@@ -917,7 +947,7 @@ function resto(adesioni, stato, ordine, vecchia) {
     return `<div class="adm-ades">
       <div class="riga1"><b>${esc(a.nome)}</b><span class="stato-ades ${st}">${pill}</span></div>
       <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(S.nomeVero(legato).lastName)} ${esc(S.nomeVero(legato).firstName)}` : staff && a.player_id ? ` · staff <b class="mono">${esc(a.player_id)}</b>` : ''}</span>
+      <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(legato.cognome)} ${esc(legato.nome)}${futsal ? ` (futsal, <b class="mono">${esc(legato.id)}</b>)` : ''}` : staff && a.player_id ? ` · staff <b class="mono">${esc(a.player_id)}</b>` : ''}</span>
       ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
       ${st === 'ritirato' && /^Personaggio/.test(a.nota || '') && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
     ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da ${STAFF_ATTIVI[a.player_id] ? 'STAFF_ATTIVI' : 'PERSONAGGI_ATTIVI'} (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : ''}
@@ -1667,14 +1697,14 @@ export const adminConsole = {
         const memo = scelti.get(id) || {};
         const pid = (root.querySelector(`[data-ades-gioc="${id}"]`)?.value || memo.pid || '').trim();
         const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
-        const p = !staff && pid && S.playersById.get(pid);
+        const p = !staff && pid && chiE(pid);
         if (staff ? !chiaveStaffOk(pid) : !p) { ctx.toast(staff ? 'La chiave dello staff è staff_società_cognome, minuscole senza spazi' : 'Scegli prima quale giocatore è'); return; }
         const file = root.querySelector(`[data-ades-file="${id}"]`)?.files?.[0] || memo.file;
         if (!file) { ctx.toast('Allega lo screenshot del messaggio: è la prova della verifica'); return; }
         if (file.size > 20 * 1024 * 1024) { ctx.toast('Lo screenshot supera 20 MB'); return; }
         const via = come === 'societa' ? 'dalla società' : 'via Instagram';
         const domanda = staff ? `Confermi che ${a.nome} è ${ruoloStaff(a) ? staff.toLowerCase() : 'dello staff'} (${a.squadra}), verificato ${via}? La chiave del personaggio sarà ${pid}.`
-          : `Confermi che ${a.nome} è ${S.nomeVero(p).firstName} ${S.nomeVero(p).lastName}, verificato ${via}? ${a.scelta === 'aderisco' ? 'Avrà il bollino «Ha aderito».' : 'Nell\'app comparirà come «Giocatore».'}`;
+          : `Confermi che ${a.nome} è ${p.nome} ${p.cognome} (${p.squadra}), verificato ${via}? ${a.scelta === 'aderisco' ? (/^f\d+$/.test(p.id) ? `La chiave del personaggio sarà ${p.id}.` : 'Avrà il bollino «Ha aderito».') : 'Nell\'app comparirà come «Giocatore».'}`;
         if (!confirm(domanda)) return;
         av.disabled = true;
         try {

@@ -3075,6 +3075,11 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .fs-slot .nm .muted{color:var(--text-muted);font-weight:500}
 .fs-fascia{width:20px!important;height:20px!important;border-radius:50%!important;background:var(--accent);color:var(--on-accent)}
 .fs-err{border-left:4px solid var(--negative);margin:12px 0}
+.fs-cambi{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px;padding:10px 14px;border-left:4px solid var(--fs-evid)}
+.fs-cambi b{font:800 14px var(--font-display)}
+.fs-cambi span{font-size:13px;color:var(--text-muted)}
+.fs-cambi.meno{border-left-color:var(--negative)}
+.fs-cambi.meno span b{color:var(--negative)}
 .fs-err p{display:flex;gap:6px;align-items:center;font-size:13px;margin:4px 0}
 .fs-tot .nm b{font-size:15px}
 .fs-tot .fv{font-size:22px}

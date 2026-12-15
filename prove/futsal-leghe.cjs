@@ -230,6 +230,7 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   // cambi di mercato
   await vai('#/futsal/squadra', 1200);
   et(/0\s*cambi/i.test(await cruscotto()) && /squadra della 10ª/i.test(await testo()), 'C13 all\'11ª ritrova la rosa della 10ª, 0 cambi');
+  et(/1 cambio gratis a giornata · ogni altro −1 punto/.test(await testo()) && /Ti resta un cambio gratis per la 11ª/.test(await testo()), 'C13b la regola dei cambi si vede, con il cambio gratis ancora da usare');
   for (const sl of ['A:2', 'A:3']) {
     await p.click(`.fs-campo [data-slot="${sl}"], .fs-panca [data-slot="${sl}"]`); await w(400);
     await p.click('#sheet [data-az="vendi"]'); await w(450);
@@ -237,8 +238,12 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   }
   const cM1 = await cruscotto();
   et(/2\s*cambi\s*·\s*−1 pt/i.test(cM1), `C14 due cambi: uno gratis, il secondo −1 punto (${cM1})`);
+  et(/Hai fatto 2 cambi: un cambio oltre quello gratis, −1 punto sulla 11ª giornata/.test(await testo()) && !!(await p.$('.fs-cambi.meno')), 'C14b il riquadro dei cambi avvisa del punto perso');
   await foto('marco-due-cambi');
+  let avviso = '';
+  p.once('dialog', (d) => { avviso = d.message(); });
   await p.click('#fs-salva'); await w(1500);
+  et(/perdi 1 punto nella 11ª giornata/.test(avviso), `C14c prima di salvare chiede conferma del punto perso (${avviso})`);
 
   // ================= D) avvio, chi arriva tardi, chi esce
   await esci(); await entra('alex@e.it');

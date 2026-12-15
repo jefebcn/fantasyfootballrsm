@@ -618,6 +618,21 @@ const CAMPO = `<svg class="fs-righe" viewBox="0 0 100 150" preserveAspectRatio="
   <circle cx="50" cy="30" r="1" class="pieno"/><circle cx="50" cy="120" r="1" class="pieno"/>
 </svg>`;
 
+/**
+ * La regola dei cambi, ben visibile mentre il mercato è aperto (Alex, 15/12:
+ * un giocatore chiedeva un limite ai cambi, che c'era già ma stava in grigio).
+ */
+const nCambi = (k) => (k === 1 ? 'un cambio' : `${k} cambi`);
+function regolaCambi(bil, n) {
+  const g = R.cambiGratis, pt = (k) => `${k} punt${k === 1 ? 'o' : 'i'}`;
+  const resto = g - bil.cambi;
+  const ora = bil.malus
+    ? `Hai fatto ${nCambi(bil.cambi)}: ${nCambi(bil.cambi - g)} oltre ${g === 1 ? 'quello gratis' : 'quelli gratis'}, <b>−${pt(bil.malus)}</b> sulla ${n}ª giornata.`
+    : resto > 0 ? `Ti ${resto === 1 ? 'resta' : 'restano'} <b>${nCambi(resto)} gratis</b> per la ${n}ª giornata.`
+      : `Hai usato ${g === 1 ? 'il cambio gratis' : 'i cambi gratis'}: il prossimo ti toglie ${pt(R.malusCambio)}.`;
+  return `<div class="a-card fs-cambi${bil.malus ? ' meno' : ''}"><b>${g === 1 ? '1 cambio gratis' : `${g} cambi gratis`} a giornata · ogni altro −${pt(R.malusCambio)}</b><span>${ora}</span></div>`;
+}
+
 export const futsalSquadra = {
   title: 'La mia squadra', appbar: 'futsal', sub: (ctx) => `La mia squadra · ${Number(ctx.params.n) || daPreparare() || F.giornataCorrente()}ª giornata`,
   render(ctx) {
@@ -650,10 +665,11 @@ export const futsalSquadra = {
         <span><b>${n}ª</b>giornata</span>
         <span class="fs-merc ${m.stato}"><b>${m.fine ? 'Finita' : { aperto: 'Aperto', attesa: 'In attesa', chiuso: 'Chiuso' }[m.stato]}</b>${m.fine ? 'stagione' : 'mercato'}</span>
         <span class="${bil.residui < 0 ? 'neg' : ''}"><b>${cr(bil.residui)}</b>di ${cr(bil.patrimonio)} crediti</span>
-        <span><b>${bil.primo !== null && bil.primo < n ? bil.cambi : '∞'}</b>${bil.primo !== null && bil.primo < n ? `cambi${bil.malus ? ` · −${bil.malus} pt` : ''}` : 'cambi'}</span>
+        <span class="${bil.malus ? 'neg' : ''}"><b>${bil.primo !== null && bil.primo < n ? bil.cambi : '∞'}</b>${bil.primo !== null && bil.primo < n ? `cambi${bil.malus ? ` · −${bil.malus} pt` : ''}` : 'cambi'}</span>
       </div>
       ${!prima ? primaGiornata(n, m) : ''}
-      <p class="small muted fs-nota">${esc(m.testo)}.${m.aperto ? ` ${bil.primo !== null && bil.primo < n ? `${R.cambiGratis === 1 ? 'Un cambio gratis' : `${R.cambiGratis} cambi gratis`}, poi −${R.malusCambio} punto a cambio.` : 'Prima rosa: cambi illimitati e gratis.'}` : ' Puoi cambiare schema, chi va in campo, sesto uomo e capitano, ma non comprare o vendere.'}</p>
+      ${m.aperto && bil.primo !== null && bil.primo < n ? regolaCambi(bil, n) : ''}
+      <p class="small muted fs-nota">${esc(m.testo)}.${m.aperto ? (bil.primo !== null && bil.primo < n ? '' : ' Prima rosa: cambi illimitati e gratis.') : ' Puoi cambiare schema, chi va in campo, sesto uomo e capitano, ma non comprare o vendere.'}</p>
       <div class="seg seg-cls fs-schemi" role="tablist" aria-label="Schema">${Object.keys(R.schemi).map((k) => `<button data-schema="${k}" class="${b.schema === k ? 'on' : ''}">${k}${k === R.bonusDifesa.schema ? ' bonus' : ''}</button>`).join('')}</div>
       ${cornice(`<div class="fs-campo">${CAMPO}
         <div class="fs-linea">${linea('A', s.A)}</div>
@@ -699,6 +715,9 @@ export const futsalSquadra = {
       const c = F.chiusura(n);
       if (c && c.getTime() <= Date.now()) { ctx.toast(`La ${n}ª è chiusa: si gioca`); ctx.render(); return; }
       if (errori.length || (cambia && !m.aperto) || (cambia && bil.residui < 0)) { tentato = true; ctx.toast(errori.length ? 'Mancano ancora delle scelte' : !m.aperto ? 'Mercato chiuso' : 'Crediti insufficienti'); ctx.render(); return; }
+      // cambi oltre quelli gratis: lo si dice prima, non lo si scopre in classifica
+      const giaSalvata = salvataIn(n)?.D ? bilancioOra(n, perSalvare(daSalvata(salvataIn(n)))).malus : 0;
+      if (bil.malus > giaSalvata && cambia && !confirm(`Con questi cambi perdi ${bil.malus} punt${bil.malus === 1 ? 'o' : 'i'} nella ${n}ª giornata (${nCambi(R.cambiGratis)} gratis, poi −${R.malusCambio} a cambio). Salvi lo stesso?`)) return;
       if (!sulServer()) { scriviLocale(n, sal); timbro('Squadra salvata', 'sul telefono'); ctx.render(); return; }
       b.disabled = true;
       try { await FS.consegna(n, sal); timbro('Squadra salvata', `${n}ª giornata`); ctx.render(); } catch (err) { ctx.toast(err.message); b.disabled = false; return; }

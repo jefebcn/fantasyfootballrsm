@@ -517,3 +517,24 @@ html.pl-pieno .toast{z-index:1002}
 .natale.nt-cc .nt-sf.ora .nt-sf-n{background:#4B06FC}
 .natale.nt-cc .nt-sf-t b{font:400 16px/1.1 Anton,sans-serif;letter-spacing:.01em}
 .natale.nt-cc .nt-sf.sorpresa .nt-sf-t b::after{color:#4B06FC}
+/* Coppia di Natale (sfida 3, 104): il riquadro della coppia, blu notte e lime */
+.natale.nt-cc .nt-coppia{background:linear-gradient(150deg,#162657 0%,#0D1733 100%);color:#fff;border:0}
+.natale.nt-cc .nt-coppia p{color:#E8EEFC}
+.natale.nt-cc .nt-coppia .muted{color:#AFC0E6}
+.natale.nt-cc .nt-coppia b{color:#D9F51F}
+.natale.nt-cc .nt-coppia .a-btn{background:#D9F51F;color:#0D1733;border:0;font:400 17px/1 Anton,sans-serif;letter-spacing:.02em;width:100%}
+.natale.nt-cc .nt-coppia .a-btn.sec{background:transparent;color:#D9F51F;box-shadow:inset 0 0 0 2px #D9F51F}
+.nt-due{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nt-due i{font:400 26px/1 Anton,sans-serif;font-style:normal;color:#D9F51F}
+.nt-due span{font:400 22px/1.1 Anton,sans-serif;letter-spacing:.01em;padding:8px 12px 7px;background:#4B06FC;color:#fff;max-width:100%;overflow-wrap:anywhere}
+.nt-due .nt-vuoto{background:transparent;color:#AFC0E6;box-shadow:inset 0 0 0 2px #AFC0E6;border-style:dashed}
+.nt-codice{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 12px;background:rgba(255,255,255,.08)}
+.nt-codice span{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#AFC0E6}
+.nt-codice b{font:400 28px/1 Anton,sans-serif;letter-spacing:.18em}
+.nt-invito{margin:0 0 4px;padding:12px;background:#4B06FC;box-shadow:inset 4px 0 0 #D9F51F}
+.nt-invito p{margin:0 0 10px}
+.nt-coppia .nt-invito{margin-top:12px}
+.nt-coppia .nt-invito:first-child{margin-top:0}
+.nt-oppure{margin:12px 0 8px;text-align:center}
+.nt-lascia{display:block;margin:12px auto 0;background:none;border:0;color:#AFC0E6;font:500 13px/1.2 Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
+.nt-lascia:disabled{opacity:.5}

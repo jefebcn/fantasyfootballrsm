@@ -409,6 +409,13 @@ export async function nataleMiei(n) { return must(await sb.from('natale_pacchi')
 export async function nataleApri(n, reparto) { return must(await sb.rpc('natale_apri', { p_sfida: n, p_reparto: reparto })) || []; }
 export async function nataleScegli(n, reparto, carta) { return must(await sb.rpc('natale_scegli', { p_sfida: n, p_reparto: reparto, p_carta: carta })); }
 export async function nataleClassifica(n) { return must(await sb.rpc('natale_classifica', { p_sfida: n })) || []; }
+/** La Coppia di Natale (104): chi gioca con chi. Le regole stanno nel database. */
+export async function nataleCoppiaMia(n) { return (must(await sb.rpc('natale_coppia_mia', { p_sfida: n })) || [])[0] || null; }
+export async function nataleCoppiaCrea(n) { return must(await sb.rpc('natale_coppia_crea', { p_sfida: n })); }
+export async function nataleCoppiaEntra(n, codice) { return must(await sb.rpc('natale_coppia_entra', { p_sfida: n, p_codice: codice })); }
+export async function nataleCoppiaLascia(n) { return must(await sb.rpc('natale_coppia_lascia', { p_sfida: n })); }
+export async function nataleCoppiaVedi(n, codice) { return (must(await sb.rpc('natale_coppia_vedi', { p_sfida: n, p_codice: codice })) || [])[0] || null; }
+export async function nataleClassificaCoppie(n) { return must(await sb.rpc('natale_classifica_coppie', { p_sfida: n })) || []; }
 /**
  * Palleggi con Tito (087): il via lo dà il database (seme e ora), i tocchi li
  * controlla la funzione Edge «palleggi», che rifà la partita e salva i palleggi.

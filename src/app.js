@@ -16,6 +16,7 @@ import * as FS from './futsal-server.js';
 import { formazioneInSospeso } from './views/formazione.js';
 import { iconeLancio } from './lancio-futsal.js';
 import { menuSponsor } from './sponsor-partner.js';
+import { ricordaCoppia, coppiaInSospeso } from './natale.js';
 
 const root = document.getElementById('app');
 const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
@@ -47,6 +48,7 @@ const ROUTES = [
   ['pronostici', views.pronostici],
   // La sfida di Natale 2, Il Colpo (099): calcio a 11, anche senza lega
   ['natale/colpo', views.colpo],
+  ['natale/coppia', views.coppia],
   // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
   ['settimana', views.settimana], ['settimana/:n', views.settimana],
 ];
@@ -337,7 +339,7 @@ const STATE_ROUTE = { unconfigured: 'setup', offline: 'offline', anonymous: 'log
 // A chi e' sospeso restano le impostazioni e le pagine che ci stanno dentro:
 // da li' si scaricano i propri dati e si cancella l'account, che sono diritti
 // e non si sospendono insieme al resto.
-const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'sponsor', 'pronostici', 'natale/colpo'], anonymous: ['login', 'benvenuto'],
+const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/avanzate', 'admin/console', 'shop', 'sponsor', 'pronostici', 'natale/colpo', 'natale/coppia'], anonymous: ['login', 'benvenuto'],
   sospeso: ['impostazioni', 'impostazioni/avanzate', 'privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account'] };
 // Le pagine legali si leggono SEMPRE: senza account, senza collegamento,
 // anche prima di configurare il server. Un'informativa raggiungibile solo a
@@ -348,12 +350,26 @@ const ALLOWED = { 'no-league': ['leghe', 'guida', 'impostazioni', 'impostazioni/
 // prima farsi un account
 const SEMPRE = ['privacy', 'termini', 'archiviazione', 'licenze', 'cancella-account', 'giocatori', 'personaggio', 'fuori'];
 let invitoAccompagnato = false;
+let coppiaAccompagnata = false;
 function gate(path) {
   if (SEMPRE.includes(path)) return null;
+  // Un invito alla Coppia di Natale (104): chi non è ancora entrato passa
+  // dalla presentazione o dall'accesso, il codice resta e dopo ci torna.
+  if (path === 'natale/coppia') {
+    const c = new URLSearchParams(location.hash.split('?')[1] || '').get('c');
+    if (c) ricordaCoppia(c);
+  }
+  const versoCoppia = () => {
+    if (coppiaAccompagnata || path === 'natale/coppia' || !coppiaInSospeso()) return false;
+    coppiaAccompagnata = true;
+    return true;
+  };
   // Spento, il futsal non esiste: chi ci arriva da un indirizzo torna a casa.
   if (path.startsWith('futsal') && !futsalAttivo()) return '';
   const st = S.appState();
   let target = STATE_ROUTE[st];
+  // già entrato e già sulla pagina della coppia: niente altri accompagnamenti
+  if (path === 'natale/coppia' && (!target || st === 'no-league')) coppiaAccompagnata = true;
   // Chi apre l'app per la prima volta vede la presentazione; chi si è già registrato no.
   if (st === 'anonymous' && !S.store.get().onboarded && path !== 'login') target = 'benvenuto';
   if (!target) {
@@ -370,11 +386,14 @@ function gate(path) {
         if (gia.id !== S.currentLeagueId()) S.switchLeague(gia.id);
       } else if (path !== 'leghe') return 'leghe';
     }
+    if (versoCoppia()) return 'natale/coppia';
     return ['setup', 'offline', 'login', 'benvenuto'].includes(path) ? '' : null;
   }
   // Appena registrato, senza lega: prima la guida di TITO, una volta sola.
   // Non a chi arriva da un invito: sa gia' dove andare, e il modulo e' pronto.
-  if (st === 'no-league' && !S.store.get().guidaVista && !S.invitoInSospeso() && path !== 'guida') return 'guida';
+  if (st === 'no-league' && versoCoppia()) return 'natale/coppia';
+  // (e non a chi è sulla pagina della Coppia di Natale: la guida aspetta)
+  if (st === 'no-league' && !S.store.get().guidaVista && !S.invitoInSospeso() && path !== 'guida' && path !== 'natale/coppia') return 'guida';
   if (path === target || (ALLOWED[st] || []).includes(path)) return null;
   // Il futsal non chiede una lega di calcio: basta l'account.
   if (st === 'no-league' && path.startsWith('futsal')) return null;

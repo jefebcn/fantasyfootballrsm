@@ -45,4 +45,5 @@ export { pronostici } from './pronostici.js';
 export { settimana } from './settimana.js';
 export { futsalNatale } from './natale.js';
 export { colpo } from './colpo.js';
+export { coppia } from './coppia.js';
 export { futsalPalleggi } from './palleggi.js';

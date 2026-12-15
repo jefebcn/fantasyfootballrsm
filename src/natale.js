@@ -31,6 +31,7 @@ export const palleggiScoperti = (ora = S.now().getTime()) => ora >= Date.parse(P
 export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => {
   // dall'apertura in poi, anche a sfida finita: la classifica resta da guardare (e da fotografare per il premio)
   if (s.n === 2 && COLPO.apre && ora >= Date.parse(COLPO.apre)) return { ...s, href: COLPO.href };
+  if (s.n === 3 && coppiaAperta(ora)) return { ...s, href: COPPIA.href };
   return s.n === 4 && palleggiScoperti(ora) ? { ...s, nome: PALLEGGI.nome, sport: 'Minigioco nell\'app', href: PALLEGGI.href } : s;
 });
 
@@ -42,6 +43,32 @@ export const sfideOra = (ora = S.now().getTime()) => SFIDE.map((s) => {
  */
 export const COLPO = { nome: 'Il Colpo', apre: '2026-12-09T11:00:00Z', chiude: '2026-12-11T20:05:00Z', fine: '2026-12-14T23:00:00Z', href: '#/natale/colpo' };
 export const colpoInCorso = (ora = S.now().getTime()) => !!COLPO.apre && ora >= Date.parse(COLPO.apre) && ora < Date.parse(COLPO.fine);
+
+/**
+ * La sfida 3, COPPIA DI NATALE (104), calcio a 11: si gioca in due, con un
+ * amico invitato col link #/natale/coppia?c=CODICE. Chiude con la formazione
+ * della 14ª (sab 19/12 alle 14:50, natale_sfide.chiude_at); la classifica resta
+ * in vista fino al 20/12, poi il riquadro passa alla sfida 4. Aperta da Alex il
+ * 15/12 («appena è pronta»).
+ */
+export const COPPIA = { nome: 'Coppia di Natale', apre: '2026-12-15T00:00:00Z', chiude: '2026-12-19T13:50:00Z', fine: '2026-12-20T23:00:00Z', href: '#/natale/coppia' };
+export const coppiaAperta = (ora = S.now().getTime()) => ora >= Date.parse(COPPIA.apre);
+
+/**
+ * Il codice di un invito alla coppia aperto da chi non è ancora entrato: resta
+ * nel telefono finché entra (o al massimo fino alla fine della sfida), poi la
+ * pagina della coppia lo ritrova (src/app.js, gate).
+ */
+const COPPIA_KEY = 'fcs:coppia';
+export function ricordaCoppia(codice) {
+  const c = String(codice || '').trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(c)) return;
+  try { localStorage.setItem(COPPIA_KEY, c); } catch { /* niente storage: si riapre il link */ }
+}
+export function coppiaInSospeso() {
+  try { const c = localStorage.getItem(COPPIA_KEY); return c && /^[A-Z0-9]{6}$/.test(c) && S.now().getTime() < Date.parse(COPPIA.chiude) ? c : null; } catch { return null; }
+}
+export function dimenticaCoppia() { try { localStorage.removeItem(COPPIA_KEY); } catch { /* niente da togliere */ } }
 
 /** La chiusura di Scarta i Regali: la formazione della 13ª del futsal (natale_sfide.chiude_at). */
 export const CHIUDE_REGALI = '2026-12-07T19:05:00Z';
@@ -64,6 +91,12 @@ function stato(ora) {
   if (!COLPO.apre || ora < Date.parse(COLPO.apre)) return { riga: t('Prima sfida finita · le prossime si aprono qui'), tasto: t('Le sfide') };
   if (ora < Date.parse(COLPO.chiude)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('Sfida 2 di 4'), riga: t('Calcio a 11 · 3 giocatori a sorpresa, tienine uno · chiude {quando} alle {ora}', { quando: dateIt(COLPO.chiude), ora: timeIt(COLPO.chiude) }), tasto: t('Apri il pacco') };
   if (ora < Date.parse(COLPO.fine)) return { nome: COLPO.nome, href: COLPO.href, cc: true, passo: t('Sfida 2 di 4'), riga: t('Pacco chiuso: contano i fantapunti della 13ª del calcio'), tasto: t('Classifica') };
+  if (coppiaAperta(ora) && ora < Date.parse(COPPIA.fine)) {
+    const aperta = ora < Date.parse(COPPIA.chiude);
+    return { nome: COPPIA.nome, href: COPPIA.href, cc: true, passo: t('Sfida 3 di 4'),
+      riga: aperta ? t('Calcio a 11 · in coppia con un amico, un giocatore a testa · chiude {quando} alle {ora}', { quando: dateIt(COPPIA.chiude), ora: timeIt(COPPIA.chiude) }) : t('Coppie chiuse: contano i fantapunti della 14ª del calcio'),
+      tasto: aperta ? t('Gioca') : t('Classifica') };
+  }
   return { riga: t('Le prossime sfide si aprono qui'), tasto: t('Le sfide') };
 }
 

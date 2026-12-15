@@ -159,6 +159,16 @@ export const HOME = {
   'Scarica': 'Descargar',
   'Gratis su Google Play: si apre a tutto schermo e arrivano le notifiche.': 'Gratis en Google Play: se abre en pantalla completa y llegan las notificaciones.',
   Installa: 'Instalar',
+  // l'avviso dopo l'iscrizione e il banner dell'App Store (src/scarica-app.js)
+  'Scarica dall\'App Store': 'Descárgala en el App Store',
+  'Scarica da Google Play': 'Descárgala en Google Play',
+  'Gioca dall\'app di Fantatitano': 'Juega desde la app de Fantatitano',
+  'È gratis: si apre a tutto schermo e ti arrivano le notifiche quando segnano i tuoi giocatori. Entri con la stessa e-mail e la stessa password.': 'Es gratis: se abre en pantalla completa y te llegan las notificaciones cuando marcan tus jugadores. Entras con el mismo e-mail y la misma contraseña.',
+  'Oppure dal link': 'O desde el enlace',
+  'Copia il link': 'Copiar el enlace',
+  'Continua dal sito': 'Seguir en la web',
+  'Link copiato': 'Enlace copiado',
+  'Gratis sull\'App Store: si apre a tutto schermo e arrivano le notifiche.': 'Gratis en el App Store: se abre en pantalla completa y llegan las notificaciones.',
 
   // ultimi incontri, partite, video, classifica, notizie
   'Ultimi 5 incontri': 'Últimos 5 partidos',

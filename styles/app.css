@@ -4142,3 +4142,12 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .du-tot b{display:block;font:italic 900 18px/1 var(--font-display)}
 .du-tot small{opacity:.6;font-size:11px}
 .du-tu{margin-top:4px}
+/* L'avviso «Scarica l'app» dopo l'iscrizione (src/scarica-app.js, 15/12): i due store e il link /app. */
+.scarica-app .store-btns{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.scarica-app .store-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.25);font:700 15px var(--font-body);text-decoration:none}
+.scarica-app .store-btn:not(.primo){height:42px;font-size:13.5px;opacity:.85}
+.scarica-app .store-btn .ic{width:20px;height:20px}
+.scarica-app .scarica-link{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border-radius:12px;background:var(--surface-2,rgba(127,127,127,.12));font-size:13px}
+.scarica-app .scarica-link span{color:var(--text-muted)}
+.scarica-app .scarica-link b{flex:1;min-width:0;word-break:break-all}
+.scarica-app .scarica-link .a-btn{width:auto;height:34px;padding:0 12px;font-size:12px}

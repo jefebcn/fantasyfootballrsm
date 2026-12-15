@@ -59,7 +59,11 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/6
     await p.evaluate(() => { location.hash = '#/'; }); await w(900);
     const banner = await p.evaluate(() => document.querySelector('#install-slot')?.innerText || '');
     if (installata) et(banner === '', `${dove}: nessun banner "Installa" in dashboard`);
-    else et(/Aggiungi alla schermata Home/.test(banner) && !/Installa\s*$/.test(banner), `${dove}: la dashboard spiega come installare (${banner.split('\n')[0]})`);
+    // dal 15/12 su iPhone nel browser il banner porta all'App Store (src/scarica-app.js)
+    else {
+      const store = await p.evaluate(() => document.querySelector('#install-slot a.ok')?.href || '');
+      et(/App Store/.test(banner) && /apps\.apple\.com/.test(store), `${dove}: la dashboard porta all'App Store (${banner.split('\n')[0]})`);
+    }
 
     // il foglio delle notifiche
     await p.evaluate(() => { location.hash = '#/impostazioni'; }); await w(800);

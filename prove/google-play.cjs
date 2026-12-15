@@ -14,15 +14,21 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebK
 const DESKTOP = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const PLAY = 'https://play.google.com/store/apps/details?id=app.fantatitano.site';
 
-async function contesto(b, ua, { onboarded = true, twa = false } = {}) {
+async function contesto(b, ua, { onboarded = true, twa = false, barra = false } = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: ua !== DESKTOP, hasTouch: true, serviceWorkers: 'block', userAgent: ua });
-  await ctx.addInitScript(([onb, dentro]) => {
+  await ctx.addInitScript(([onb, dentro, conBarra]) => {
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');
     localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: onb, guidaVista: true, theme: 'light' }));
     localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
     if (dentro) sessionStorage.setItem('ft.twa', '1');
-  }, [onboarded, twa]);
+    // l'app vera si apre a tutto schermo (display-mode: standalone); con la
+    // barra del browser (impronta di assetlinks che manca) resta «browser»
+    if (dentro && !conBarra) {
+      const mm = window.matchMedia.bind(window);
+      window.matchMedia = (q) => (/display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q));
+    }
+  }, [onboarded, twa, barra]);
   return ctx;
 }
 
@@ -33,17 +39,20 @@ async function home(b, ua, nome, opz) {
   await p.goto(`${BASE}/#/`, { waitUntil: 'load' }); await w(1300);
   await p.click('[data-tab="up"]'); await p.fill('#email', `${nome}@e.it`); await p.fill('#name', 'Alex');
   await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
+  // con la barra l'avviso compare alla prima schermata dopo l'accesso: lo si legge e si chiude
+  const foglioBarra = await p.evaluate(() => !!document.querySelector('#sheet.on .barra-android'));
+  if (foglioBarra) { await p.click('#sheet.on [data-sheet-chiudi]'); await w(500); }
   await p.click('[data-form="create"]'); await p.fill('#lname', 'Torneo'); await p.fill('#team', 'Prova FC');
   await p.click('#go-create'); await w(1400);
   await p.evaluate(() => { location.hash = '#/'; }); await w(1500);
   const banner = await p.evaluate(() => {
     const a = document.querySelector('#install-slot .install a.ok');
-    return { c: !!document.querySelector('#install-slot .install'), href: a?.href || null, testo: document.querySelector('#install-slot')?.innerText.replace(/\s+/g, ' ') || '' };
+    return { c: !!document.querySelector('#install-slot .install'), href: a?.href || null, testo: document.querySelector('#install-slot')?.innerText.replace(/\s+/g, ' ') || '', barraDopo: !!document.querySelector('#sheet.on .barra-android') };
   });
   let sparito = null;
   if (banner.href) { await p.click('#install-slot #inst-no'); await w(500); sparito = await p.evaluate(() => !document.querySelector('#install-slot .install')); }
   await ctx.close();
-  return { ...banner, sparito, errori };
+  return { ...banner, barra: foglioBarra || banner.barraDopo, ripetuto: banner.barraDopo, sparito, errori };
 }
 
 async function intro(b, ua) {
@@ -67,6 +76,11 @@ async function intro(b, ua) {
 
   const t = await home(b, ANDROID, 'twa', { twa: true });
   et(!t.href, 'dentro l\'app Android (TWA) niente banner di Play');
+  et(!t.barra, 'app Android a tutto schermo: niente avviso della barra');
+  const tb = await home(b, ANDROID, 'twabarra', { twa: true, barra: true });
+  et(tb.barra, 'app Android aperta con la barra del browser: l\'avviso con i passi');
+  et(!tb.ripetuto, 'chiuso una volta, oggi non torna');
+  et(!tb.errori.length, `app con la barra: nessun errore (${tb.errori.join(' | ')})`);
   const d = await home(b, DESKTOP, 'desktop');
   et(!d.href, 'sul computer niente banner di Play');
 

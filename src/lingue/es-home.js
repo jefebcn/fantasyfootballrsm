@@ -172,6 +172,11 @@ export const HOME = {
   'Continua dal sito': 'Seguir en la web',
   'Link copiato': 'Enlace copiado',
   'Gratis sull\'App Store: si apre a tutto schermo e arrivano le notifiche.': 'Gratis en el App Store: se abre en pantalla completa y llegan las notificaciones.',
+  // l'app Android aperta con la barra del browser (src/barra-android.js)
+  'Fantatitano a schermo intero': 'Fantatitano a pantalla completa',
+  'L\'app si è aperta con la barra del browser in cima. L\'abbiamo sistemata: chiudi Fantatitano anche dalle app recenti e riaprila.': 'La app se ha abierto con la barra del navegador arriba. Ya lo hemos arreglado: cierra Fantatitano también desde las apps recientes y vuelve a abrirla.',
+  'Se la barra resta: Impostazioni → App → Fantatitano → Memoria → Cancella spazio di archiviazione, poi riapri l\'app. Squadra e accesso restano.': 'Si la barra sigue: Ajustes → Aplicaciones → Fantatitano → Almacenamiento → Borrar almacenamiento, y vuelve a abrir la app. Tu equipo y tu acceso se mantienen.',
+  'Ho capito': 'Entendido',
 
   // ultimi incontri, partite, video, classifica, notizie
   'Ultimi 5 incontri': 'Últimos 5 partidos',

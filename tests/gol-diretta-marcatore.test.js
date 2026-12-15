@@ -27,6 +27,13 @@ const py = (codice, dati = {}) => JSON.parse(execFileSync('python3', ['-c', PREL
   { encoding: 'utf8', input: JSON.stringify(dati) }));
 
 // Il tabellino di una pagina salvata, con l'indice vero dei giocatori.
+// Il parser delle pagine usa BeautifulSoup. Su GitHub c'e'; nel controllo
+// di Vercel (scripts/vercel-controlla.sh) no: senza questo le quattro prove
+// del parser sono rosse lassu' e fermano OGNI deploy (14-15/12). Dove bs4
+// manca saltano solo quelle; il resto del file gira dappertutto.
+const haBs4 = (() => { try { execFileSync('python3', ['-c', 'import bs4'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+const CON_BS4 = { skip: !haBs4 && 'manca bs4 (build di Vercel): il parser si prova in CI' };
+
 const tabellino = (html, squadre) => py(`
 t = fsgc.tabellino('salvata', fsgc.indice_giocatori(), tuple(dati['squadre']), html=dati['html'])
 print(json.dumps({'eventi': t['eventi'], 'sospetti': t['sospetti'], 'mancanti': t['mancanti'],
@@ -39,7 +46,7 @@ const FIORITA = readFileSync('tests/fsgc/la-fiorita-tre-penne-1129.html', 'utf8'
 const LIBERTAS = readFileSync('tests/fsgc/libertas-domagnano-1129.html', 'utf8');
 const gol = (t) => t.eventi.filter((e) => e[2] === 'goal' || e[2] === 'assist');
 
-test('Libertas–Domagnano: al 35\' Babboni e al 90\' Nanni, non Bonetti e Contadini', () => {
+test('Libertas–Domagnano: al 35\' Babboni e al 90\' Nanni, non Bonetti e Contadini', CON_BS4, () => {
   const t = tabellino(LIBERTAS, ['libertas', 'domagnano']);
   assert.deepEqual(gol(t), [['domagnano_9', 90, 'goal'], ['domagnano_23', 35, 'goal'], ['libertas_12', 19, 'goal']]);
   assert.deepEqual(t.mancanti, {});
@@ -49,7 +56,7 @@ test('Libertas–Domagnano: al 35\' Babboni e al 90\' Nanni, non Bonetti e Conta
   assert.match(t.controlli['domagnano_15-90-goal'], /non ha un evento goal/);
 });
 
-test('La Fiorita–Tre Penne: al 40\' il gol e\' di Pieri, Pastorelli fa l\'assist', () => {
+test('La Fiorita–Tre Penne: al 40\' il gol e\' di Pieri, Pastorelli fa l\'assist', CON_BS4, () => {
   const t = tabellino(FIORITA, ['lafiorita', 'trepenne']);
   assert.deepEqual(gol(t), [['lafiorita_17', 86, 'goal'], ['trepenne_13', 40, 'assist'], ['trepenne_24', 40, 'goal']]);
   assert.deepEqual(t.sospetti, []);
@@ -60,7 +67,7 @@ test('La Fiorita–Tre Penne: al 40\' il gol e\' di Pieri, Pastorelli fa l\'assi
 // Il blocco dell'assist e quello del gol, al 40', come sono sulla pagina.
 const ASSIST_E_GOL = /<div class="align-items-center">\s*<i class="fa-solid fa-handshake[^]*?pastorelli-lorenzo[^]*?<\/div>\s*<div class="align-items-center">\s*(<i class="fa-solid fa-futbol[^]*?pieri-riccardo[^]*?<\/a>\s*<\/div>)/;
 
-test('assist e gol nello stesso blocco: il gol resta a Pieri', () => {
+test('assist e gol nello stesso blocco: il gol resta a Pieri', CON_BS4, () => {
   assert.match(FIORITA, ASSIST_E_GOL, 'la pagina salvata ha i due blocchi del 40\'');
   // un solo <div> con dentro «Assist L. Pastorelli Gol R. Pieri»
   const unito = FIORITA.replace(ASSIST_E_GOL, (tutto) => tutto.replace(/<\/a>\s*<\/div>\s*<div class="align-items-center">/, '</a>'));
@@ -70,7 +77,7 @@ test('assist e gol nello stesso blocco: il gol resta a Pieri', () => {
   assert.equal(t.controlli['trepenne_24-40-goal'], null);
 });
 
-test('un «Gol» con l\'icona dell\'assist non diventa una storia', () => {
+test('un «Gol» con l\'icona dell\'assist non diventa una storia', CON_BS4, () => {
   const strano = FIORITA.replace(ASSIST_E_GOL, (tutto, g) => tutto.replace(g, g.replace('fa-futbol', 'fa-handshake')));
   const t = tabellino(strano, ['lafiorita', 'trepenne']);
   assert.deepEqual(t.sospetti.map((s) => s.slice(0, 3)), [['trepenne_24', 40, 'goal']]);

@@ -24,8 +24,8 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * per societa', STAFF_ATTIVI in src/config.js) e nei social.
  */
 const IG = 'fantatitano';
-/** Da quando si disegnano i personaggi del futsal (Alex, 15/12: «da mercoledì»). */
-export const PERSONAGGI_FUTSAL_DA = Date.parse('2026-12-16T08:00:00+01:00');
+/** Da quando si disegnano i personaggi del futsal (Alex, 15/12: «già da oggi»). */
+export const PERSONAGGI_FUTSAL_DA = Date.parse('2026-12-15T00:00:00+01:00');
 const CHIAVE = 'ft.personaggio';
 export const ricordaPersonaggio = () => { try { return JSON.parse(localStorage.getItem(CHIAVE) || 'null'); } catch { return null; } };
 const salva = (v) => { try { v ? localStorage.setItem(CHIAVE, JSON.stringify(v)) : localStorage.removeItem(CHIAVE); } catch { /* niente */ } };
@@ -146,7 +146,7 @@ export const personaggio = {
             <optgroup label="Calcio a 11">${club.map((c) => `<option>${esc(c.name)}</option>`).join('')}</optgroup>
             <optgroup label="Futsal">${futsal.map((n) => `<option>${esc(n)} Futsal</option>`).join('')}</optgroup>
           </select>
-          <span class="small" id="pg-futsal" hidden>${Date.now() < PERSONAGGI_FUTSAL_DA ? '<b>I personaggi del futsal si disegnano da mercoledì 16 dicembre:</b> manda pure il modulo, ti disegniamo con la maglia della tua squadra di futsal.' : '<b>Futsal:</b> ti disegniamo con la maglia della tua squadra di futsal, e il personaggio compare accanto al tuo nome nel FantaFutsal.'}</span>
+          <span class="small" id="pg-futsal" hidden><b>Futsal:</b> ti disegniamo con la maglia della tua squadra di futsal, e il personaggio compare accanto al tuo nome nel FantaFutsal.</span>
           <p class="lbl" id="pg-l-chi">Nella squadra sei</p>
           <div class="ades-seg" role="radiogroup" aria-labelledby="pg-l-chi">
             <label><input type="radio" name="pg-chi" value="giocatore" checked>Giocatore</label>

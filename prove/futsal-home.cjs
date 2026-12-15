@@ -87,14 +87,14 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.evaluate(() => { const m = document.querySelector('.a-body'); m.scrollTop = 760; }); await w(300);
   await p.screenshot({ path: path.join(USCITA, 'futsal-home-2.png') });
 
-  // «Il tuo personaggio, ora anche nel futsal» (Alex 15/12): solo da mercoledì 16/12 alle 8, e «Non gioco» lo toglie
+  // «Il tuo personaggio, ora anche nel futsal» (Alex 15/12): da martedì 15/12 (Alex: «già da oggi»), e «Non gioco» lo toglie
   await p.evaluate(() => { location.hash = '#/futsal'; }); await w(900);
-  et(!(await p.$('.fs-invito-pg')), 'personaggi del futsal: prima del 16/12 nessun invito in home');
+  et(!(await p.$('.fs-invito-pg')), 'personaggi del futsal: prima del 15/12 nessun invito in home');
   await p.clock.setFixedTime(new Date('2026-12-16T09:00:00+01:00'));
   await p.reload({ waitUntil: 'load' }); await w(1200);
   await p.evaluate(() => { location.hash = '#/futsal'; }); await w(1200);
   const inv = await p.$eval('.fs-invito-pg', (x) => ({ t: x.innerText, link: x.querySelector('a[href="#/personaggio"]') ? 1 : 0 })).catch(() => null);
-  et(inv && /ora anche nel futsal/.test(inv.t) && inv.link, `personaggi del futsal: dal 16/12 l'invito in home con «Lo voglio» (${inv ? inv.t.split('\n')[0] : 'niente'})`);
+  et(inv && /ora anche nel futsal/.test(inv.t) && inv.link, `personaggi del futsal: dal 15/12 l'invito in home con «Lo voglio» (${inv ? inv.t.split('\n')[0] : 'niente'})`);
   if (inv) await p.screenshot({ path: path.join(USCITA, 'futsal-invito-personaggio.png') });
   await p.click('[data-pg-fs-no]').catch(() => {}); await w(500);
   et(!(await p.$('.fs-invito-pg')), 'personaggi del futsal: «Non gioco» toglie l\'invito');

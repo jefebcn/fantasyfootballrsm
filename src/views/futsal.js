@@ -305,8 +305,8 @@ function avversario(club, n) {
 
 // ---------------------------------------------------------------- home
 /**
- * «Il tuo personaggio, ora anche nel futsal» (Alex, 15/12): da mercoledì 16/12
- * alle 8, sotto il Natale. Sparisce con «Non gioco» o quando da questo
+ * «Il tuo personaggio, ora anche nel futsal» (Alex, 15/12): da martedì 15/12
+ * («già da oggi»), sotto il Natale. Sparisce con «Non gioco» o quando da questo
  * telefono la richiesta e' partita (come il banner della Home del calcio).
  */
 const NO_PG_FS = 'ft.pg-futsal-no';

@@ -294,6 +294,22 @@ select pg_temp.esige('mercato aperto: lo sanno Alex e Bea',
   (select array_agg(user_id order by user_id) from public.futsal_mercato_da_avvisare(29)) = array['fut_alex', 'fut_bea']);
 select pg_temp.esige('e una volta sola', not exists (select 1 from public.futsal_mercato_da_avvisare(29)));
 select pg_temp.esige('senza quotazioni della giornata nessun avviso', not exists (select 1 from public.futsal_mercato_da_avvisare(39)));
+-- futsal-18: «voti arrivati» a chi ha una formazione in vigore, con la formazione, una volta sola
+select pg_temp.esige('voti arrivati: lo sa Alex, che ha la formazione, e non Bea',
+  (select array_agg(endpoint) from public.futsal_voti_da_avvisare(29)) = array['https://push.example/alex']);
+select pg_temp.esige('e una volta sola', not exists (select 1 from public.futsal_voti_da_avvisare(29)));
+select pg_temp.esige('un invio fallito si rimette in coda', public.avvisi_da_rifare('futsal-voti-29', array['https://push.example/alex']) = 1);
+select pg_temp.esige('e arriva con la formazione in vigore',
+  (select formazione ? 'titolari' from public.futsal_voti_da_avvisare(29)));
+set role authenticated;
+select pg_temp.entra('fut_bea');
+do $$ begin
+  perform public.futsal_voti_da_avvisare(28);
+  raise exception 'FALLITA: un utente ha letto chi avvisare dei voti';
+exception when others then if sqlerrm like 'FALLITA:%' then raise; end if;
+  raise notice 'ok  chi avvisare dei voti lo legge solo la funzione promemoria';
+end $$;
+reset role;
 set role authenticated;
 select pg_temp.entra('fut_bea');
 do $$ begin

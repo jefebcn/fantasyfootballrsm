@@ -129,6 +129,15 @@ quello in rete sia identico a quello nel repository.
 Fino a quel momento l'app **funziona lo stesso**, ma con la barra del
 browser in cima. È il difetto numero uno delle TWA pubblicate di fretta.
 
+**Chiave di firma aggiornata (rotazione in Play Console).** Se in *Firma
+dell'app* compare una «chiave di firma precedente», le installazioni nuove
+sono firmate con la chiave «In uso»: in `assetlinks.json` vanno **tutte e
+due** le impronte (mai togliere la vecchia, ci sono ancora telefoni con
+quella). Successo il 15/12/2026: un Android con l'app di Play si apriva con
+la barra; nuova impronta `2C:71:FF…A5:6F` aggiunta accanto a `C2:56:27…2A:B5`.
+Il controllo «Link diretti» di Play può dire «nessun problema» lo stesso:
+fa fede il confronto delle impronte.
+
 ## 4. Generare il pacchetto
 
 ### La via senza installare niente: PWABuilder

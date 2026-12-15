@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { giornataFutsal, votiDaMandare } from '../scripts/avvisi-futsal.mjs';
+import { giornataFutsal, giornataParziale, votiDaMandare } from '../scripts/avvisi-futsal.mjs';
 import { migliore, testoVotiFutsal, BENE } from '../supabase/functions/promemoria/voti-futsal.js';
 
 const leggi = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -63,4 +63,19 @@ test('niente nomi vietati nei testi e la funzione usa il modulo', () => {
   assert.doesNotMatch(testo, /sammarines|FSGC/i);
   assert.match(leggi('supabase/functions/promemoria/index.ts'), /futsal_voti_da_avvisare/);
   assert.match(leggi('.github/workflows/promemoria.yml'), /avvisi-futsal\.mjs --spedisci/);
+});
+
+test('primi voti (futsal-19): giornata a metà, testo con «finora», stesso tag sul telefono', () => {
+  assert.equal(giornataParziale(Date.parse('2026-12-08T17:00:00+01:00'), CAL, tutti.slice(0, 2)), 5);
+  assert.equal(giornataParziale(Date.parse('2026-12-08T17:00:00+01:00'), CAL, tutti), null, 'completa: va l\'avviso normale');
+  assert.equal(giornataParziale(Date.parse('2026-12-08T17:00:00+01:00'), CAL, []), null, 'nessun referto');
+  assert.equal(giornataParziale(Date.parse('2026-12-08T23:00:00+01:00'), CAL, tutti.slice(0, 2)), null, 'di notte no');
+  const a = testoVotiFutsal({ squadra: 'I Draghi', formazione: F }, 14, VOTI, true);
+  assert.equal(a.titolo, 'Futsal · primi voti della 14ª giornata');
+  assert.equal(a.corpo, 'Ercolani M. a 15 con 3 gol, il tuo capitano: il migliore di I Draghi finora. Guarda i tuoi punti.');
+  assert.equal(a.tag, 'futsal-voti-14');
+  const n = testoVotiFutsal({ squadra: 'X', formazione: { porta: 'cosmos', titolari: ['f2'] } }, 14, VOTI, true);
+  assert.equal(n.corpo, 'Sono arrivati i primi referti ufficiali: guarda i punti di X.');
+  assert.match(leggi('supabase/functions/promemoria/index.ts'), /futsal_voti_parziali_da_avvisare/);
+  assert.match(leggi('.github/workflows/promemoria.yml'), /--parziale/);
 });

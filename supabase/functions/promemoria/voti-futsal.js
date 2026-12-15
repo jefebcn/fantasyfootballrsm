@@ -32,18 +32,28 @@ export function migliore(formazione, voti) {
   return candidati[0] || null;
 }
 
-/** L'avviso per un dispositivo: { titolo, corpo, tag, url }. */
-export function testoVotiFutsal(riga, giornata, voti) {
+/**
+ * L'avviso per un dispositivo: { titolo, corpo, tag, url }.
+ * parziale (futsal-19): mancano ancora delle partite, il migliore è «finora».
+ * Il tag è lo stesso dell'avviso completo: sul telefono quello lo sostituisce.
+ */
+export function testoVotiFutsal(riga, giornata, voti, parziale = false) {
   const squadra = String((riga && riga.squadra) || 'la tua squadra');
   const m = migliore(riga && riga.formazione, voti);
-  const base = { titolo: `Futsal · voti della ${giornata}ª giornata`, tag: `futsal-voti-${giornata}`, url: `./#/futsal/squadra/${giornata}` };
+  const finora = parziale ? ' finora' : '';
+  const base = {
+    titolo: parziale ? `Futsal · primi voti della ${giornata}ª giornata` : `Futsal · voti della ${giornata}ª giornata`,
+    tag: `futsal-voti-${giornata}`, url: `./#/futsal/squadra/${giornata}`,
+  };
   if (!m || m.voto < BENE || !m.nome) {
-    return { ...base, corpo: `Sono arrivati i referti ufficiali: guarda i punti di ${squadra} e la classifica.` };
+    return { ...base, corpo: parziale
+      ? `Sono arrivati i primi referti ufficiali: guarda i punti di ${squadra}.`
+      : `Sono arrivati i referti ufficiali: guarda i punti di ${squadra} e la classifica.` };
   }
   if (m.porta) {
-    return { ...base, corpo: `Porta ${m.nome} a ${numero(m.voto)}, senza gol subiti: il meglio di ${squadra}. Guarda i tuoi punti.` };
+    return { ...base, corpo: `Porta ${m.nome} a ${numero(m.voto)}, senza gol subiti: il meglio di ${squadra}${finora}. Guarda i tuoi punti.` };
   }
   const gol = m.gol === 1 ? ' con un gol' : m.gol > 1 ? ` con ${m.gol} gol` : '';
   const fascia = m.capitano ? ', il tuo capitano' : '';
-  return { ...base, corpo: `${m.nome} a ${numero(m.voto)}${gol}${fascia}: il migliore di ${squadra}. Guarda i tuoi punti.` };
+  return { ...base, corpo: `${m.nome} a ${numero(m.voto)}${gol}${fascia}: il migliore di ${squadra}${finora}. Guarda i tuoi punti.` };
 }

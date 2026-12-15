@@ -184,9 +184,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await foto('18-profilo', true);
   await p.click('[data-tab="partite"]'); await w(400); await foto('19-profilo-partite');
   // le distinte: dalla partita del profilo si aprono quelle del referto
+  // quante righe: le due Porte più chi è in distinta nel referto vero (una
+  // distinta corta è un dato vero: il 14/12 una partita ne aveva 17 in tutto)
+  const quale = await p.$eval('.fs-log [data-partita]', (b) => b.dataset.partita);
   await p.click('.fs-log [data-partita]'); await w(450);
+  const attese = await p.evaluate(async (q) => { const F = await import('/src/futsal.js'); const [g, casa] = q.split('|'); const r = F.referto(Number(g), casa); return 2 + (r?.distinte || []).flat().filter((id) => F.giocatore(id)).length; }, quale);
   const dist = await p.evaluate(() => ({ righe: document.querySelectorAll('#sheet .fs-dist').length, evid: !!document.querySelector('#sheet .fs-evid') }));
-  et(dist.righe >= 20 && dist.evid, `una partita del profilo apre le due distinte complete, col giocatore evidenziato (${dist.righe} righe)`);
+  et(attese > 2 && dist.righe === attese && dist.evid, `una partita del profilo apre le due distinte complete, col giocatore evidenziato (${dist.righe} righe su ${attese})`);
   await foto('19b-distinte');
   await p.mouse.click(200, 60); await w(300);
   await vai('#/futsal/giocatore/P%3Apennarossa'); await foto('20-profilo-porta');

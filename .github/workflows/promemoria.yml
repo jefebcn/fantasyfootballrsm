@@ -26,6 +26,11 @@ on:
   schedule:
     - cron: '7 * * * *'        # ogni ora al minuto 7, per non accodarsi al resto
   workflow_dispatch:
+    inputs:
+      parziale:
+        description: 'Futsal: manda i primi voti di una giornata a cui manca ancora qualche referto'
+        type: boolean
+        default: false
 
 concurrency:
   group: promemoria
@@ -168,4 +173,6 @@ jobs:
           SUPABASE_FUNCTIONS_URL: ${{ secrets.SUPABASE_FUNCTIONS_URL }}
           PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
           PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
-        run: node scripts/avvisi-futsal.mjs --spedisci
+          # a mano, con l'opzione «parziale»: i primi voti prima dell'ultimo referto (futsal-19)
+          PARZIALE: ${{ inputs.parziale && '--parziale' || '' }}
+        run: node scripts/avvisi-futsal.mjs --spedisci $PARZIALE

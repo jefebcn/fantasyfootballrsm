@@ -528,7 +528,8 @@ function natale(n) {
 /**
  * La Coppia di Natale (104, Alex 15/12: «che si capisca chi ha invitato chi e
  * che stanno giocando insieme»). Qui i nomi servono: chi invita, chi è
- * entrato col suo link e quando, e se hanno già tenuto il giocatore.
+ * entrato col suo link e quando, e se hanno già tenuto il giocatore; sotto,
+ * chi ha aperto il pacco da solo (105), per ricordargli di fare coppia.
  */
 function coppieNatale(c) {
   if (c === undefined) return '';
@@ -537,6 +538,7 @@ function coppieNatale(c) {
   const quando = (x) => (x ? `${dateIt(x)} ${timeIt(x)}` : '');
   const scelta = (id) => (id ? `✓ ${esc(nome(id))}` : '<span class="muted">non ha ancora scelto</span>');
   const coppie = c.coppie || [];
+  const soli = c.soli || [];
   return `<div class="a-sec"><b>Coppia di Natale</b><span>chi ha invitato chi</span></div>
     <div class="adm-numeri">${[
       ['Coppie fatte', c.complete, 'amico entrato col link'],
@@ -547,7 +549,10 @@ function coppieNatale(c) {
     ${coppie.length ? `<div class="a-card adm-gioco adm-coppie"><table><thead><tr><th>Ha invitato</th><th>È entrato</th></tr></thead>
       <tbody>${coppie.map((k) => `<tr><td><b>${esc(k.invita)}</b><br><small>${scelta(k.scelta_a)}</small><br><small class="muted">codice ${esc(k.codice)} · ${esc(quando(k.creata_at))}</small></td>
         <td>${k.invitato ? `<b>${esc(k.invitato)}</b><br><small>${scelta(k.scelta_b)}</small><br><small class="muted">entrato ${esc(quando(k.unita_at))}</small>` : '<span class="muted">aspetta l\'amico</span>'}</td></tr>`).join('')}</tbody></table></div>`
-      : '<p class="small muted" style="margin:0 2px">Ancora nessuna coppia.</p>'}`;
+      : '<p class="small muted" style="margin:0 2px">Ancora nessuna coppia.</p>'}
+    ${soli.length ? `<div class="a-card adm-gioco adm-soli"><table><thead><tr><th>Senza coppia</th><th>Ha aperto il pacco</th></tr></thead>
+      <tbody>${soli.map((x) => `<tr><td><b>${esc(x.nome)}</b><br><small>${scelta(x.scelta)}</small></td><td><small class="muted">${esc(quando(x.aperto_at))}</small></td></tr>`).join('')}</tbody></table></div>
+      <p class="small muted" style="margin:-4px 2px 0">Hanno scartato il pacco ma non hanno creato né aperto una coppia: da soli non vincono, ricordagli di mandare il link a un amico.</p>` : ''}`;
 }
 
 /**

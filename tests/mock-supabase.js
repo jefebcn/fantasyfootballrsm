@@ -309,8 +309,11 @@ export function createClient(_url, _key, opts) {
           if ((posto === 'formazione' || posto === 'futsal') && !sp.cornice) return { data: null, error: null };
           // 101: i posti del principale non contano un partner, la fila non conta il principale
           const partner = sp.livello === 'partner';
-          if (['home', 'formazione', 'futsal'].includes(posto) && partner) return { data: null, error: null };
+          // 106: la cornice del futsal la puo' avere anche un partner; la fila
+          // del calcio non conta un partner «solo futsal»
+          if (['home', 'formazione'].includes(posto) && partner) return { data: null, error: null };
           if ((posto === 'fila' || posto === 'fila_futsal') && !partner) return { data: null, error: null };
+          if (posto === 'fila' && sp.solo_futsal) return { data: null, error: null };
           let riga = T('sponsor_conteggi').find((x) => x.sponsor_id === args.p_sponsor && x.giorno === oggi && (x.posto || 'home') === posto);
           if (!riga) { riga = { sponsor_id: args.p_sponsor, giorno: oggi, posto, viste: 0, tocchi: 0 }; T('sponsor_conteggi').push(riga); }
           if (args.p_tipo === 'vista') riga.viste++; else riga.tocchi++;

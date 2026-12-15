@@ -818,7 +818,9 @@ const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.l
   // principale o partner (101); senza la colonna e' principale, come prima
   livello: r.livello === 'partner' ? 'partner' : 'principale', haLivello: 'livello' in r,
   // la cornice intorno al campo della formazione (081)
-  cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '', simbolo: r.simbolo_url || '', simboloSx: r.simbolo_sx_url || '' });
+  cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '', simbolo: r.simbolo_url || '', simboloSx: r.simbolo_sx_url || '',
+  // solo nel FantaFutsal (106): la console non lo manda, quindi salvando resta com'e'
+  soloFutsal: r.solo_futsal === true });
 /**
  * Gli sponsor che il database lascia vedere.
  *

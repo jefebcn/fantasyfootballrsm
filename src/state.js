@@ -1526,6 +1526,35 @@ export function sponsorDiTuttaLApp() {
   return sponsor.find((s) => s.livello !== 'partner' && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
 }
 /**
+ * La cornice intorno al campo del futsal, A TURNO (106, Alex 15/12: «alterni
+ * tra quando c'e' la cornice con Pepitos oppure gli metti la cornice del Time
+ * Off»). Nel giro: il principale di tutta l'app, se ha la cornice, poi i
+ * partner di tutta l'app con la cornice accesa. La formazione del calcio
+ * resta solo del principale.
+ *
+ * Il turno cambia a ogni apertura dell'app, non a ogni disegno: render() gira
+ * anche per ridisegnare, e una cornice che cambia mentre si guarda il campo
+ * sembrerebbe un errore. Il numero del giro sta sul telefono (ft.giroCornice);
+ * se il telefono non lo lascia salvare, si parte dal principale.
+ */
+let corniceFutsalScelta = null;
+export function sponsorCorniceFutsal() {
+  const p = sponsorDiTuttaLApp();
+  if (prudente()) return null;
+  const oggi = now().toISOString().slice(0, 10);
+  const giro = [...(p && p.cornice ? [p] : []),
+    ...sponsor.filter((s) => s.livello === 'partner' && s.cornice && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi))
+      .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))))];
+  if (giro.length < 2) return giro[0] || p;
+  const gia = giro.find((s) => s.id === corniceFutsalScelta);
+  if (gia) return gia;
+  let n = 0;
+  try { n = (Number(localStorage.getItem('ft.giroCornice')) || 0) + 1; localStorage.setItem('ft.giroCornice', String(n)); } catch { n = 0; }
+  const scelto = giro[n % giro.length];
+  corniceFutsalScelta = scelto.id;
+  return scelto;
+}
+/**
  * I partner (101): la fila «Con il sostegno di» in Home e nel futsal, e la
  * pagina «I nostri sponsor». Quelli di tutta l'app, piu' quelli della lega in
  * cui si e' (come la 021); `soloApp` per il futsal, dove le leghe del calcio
@@ -1539,7 +1568,8 @@ export function sponsorPartner({ soloApp = false } = {}) {
   if (prudente()) return [];
   const oggi = now().toISOString().slice(0, 10);
   const qui = soloApp ? '' : currentLeagueId();
-  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)))
+  // un partner «solo futsal» (106) nella Home del calcio non c'e'
+  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)) && (soloApp || !s.soloFutsal))
     .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))));
   if (lista.length < 2) return lista;
   const giro = Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000) % lista.length;

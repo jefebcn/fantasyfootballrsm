@@ -659,7 +659,7 @@ export const futsalSquadra = {
         <div class="fs-linea">${linea('A', s.A)}</div>
         <div class="fs-linea">${linea('D', s.D)}</div>
         <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true })}</div>
-      </div>`, Stato.sponsorDiTuttaLApp(), 'futsal')}
+      </div>`, Stato.sponsorCorniceFutsal(), 'futsal')}
       <div class="fs-panca">
         <p><span>Sesto uomo · 100%</span><span>Panchina · ${fmt(R.panchina * 100, 0)}%</span></p>
         <div>${pan.map(({ slot, id }) => cartellino(slot, id, n, { sesto: id && id === b.sesto, peso: id ? (id === b.sesto ? '6°' : '½') : null })).join('')}</div>
@@ -774,7 +774,7 @@ function risultati(n) {
     <p class="small muted fs-nota">${r ? `${mancano ? `Punti parziali: ${mancano === 1 ? 'manca 1 partita' : `mancano ${mancano} partite`}. ` : ''}I punti dai referti ufficiali. R = riposa, prende la media${mancano ? ' a fine giornata' : ''}.` : 'La giornata è chiusa: i punti arrivano con i referti ufficiali, di solito il giorno dopo.'}</p>
     ${cornice(`<div class="fs-campo">${CAMPO}
       <div class="fs-linea">${linea('A', s.A)}</div><div class="fs-linea">${linea('D', s.D)}</div>
-      <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true, riga: r?.righe[0], modificabile: false })}</div></div>`, Stato.sponsorDiTuttaLApp(), 'futsal')}
+      <div class="fs-linea">${cartellino('P:0', b.porta, n, { porta: true, riga: r?.righe[0], modificabile: false })}</div></div>`, Stato.sponsorCorniceFutsal(), 'futsal')}
     <div class="fs-panca"><p><span>Sesto uomo · 100%</span><span>Panchina · ${fmt(R.panchina * 100, 0)}%</span></p><div>${pan}</div></div>
     ${r ? tabellaPunti(r, n) : ''}
     ${vai}

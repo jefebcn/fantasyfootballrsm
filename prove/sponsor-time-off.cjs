@@ -1,15 +1,16 @@
 /**
- * Time Off (106, Alex 15/12): partner solo del futsal, con la cornice del
- * futsal a turno con il principale.
+ * Time Off e il ciclo della cornice (106, Alex 15/12).
  *
  * Si guarda che:
  *   - nella Home del calcio Time Off non c'è (solo il Matterello nella fila);
  *   - nella Home del futsal c'è, a fianco del Matterello;
- *   - la cornice della formazione del calcio resta di Pepitos;
- *   - la cornice del futsal cambia a ogni apertura (Pepitos, Time Off, ...)
- *     e non cambia ridisegnando;
- *   - il contatore conta la cornice del futsal a Time Off, e non la fila
- *     del calcio.
+ *   - la cornice di TUTTE le formazioni (calcio e futsal) è quella del giorno
+ *     nel ciclo 4 Time Off · 4 Pepitos · 2 Matterello, la stessa nei due giochi;
+ *   - riaprendo l'app lo stesso giorno non cambia;
+ *   - chi esce dal ciclo lascia il posto al prossimo;
+ *   - lo sponsor comprato per la lega batte il ciclo, nel calcio;
+ *   - il contatore conta la cornice anche ai partner, e non la fila del
+ *     calcio a uno solo del futsal.
  */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4173';
@@ -18,8 +19,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 const giorno = (scarto) => { const d = new Date(); d.setDate(d.getDate() + scarto); return d.toISOString().slice(0, 10); };
 
 (async () => {
+  const { turnoCornice, giornoSanMarino } = await import('../src/ciclo-cornice.js');
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', deviceScaleFactor: Number(process.env.DSF) || 1 });
   await ctx.addInitScript(() => {
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');
@@ -39,18 +41,24 @@ const giorno = (scarto) => { const d = new Date(); d.setDate(d.getDate() + scart
 
   const PRINC = { id: 'aaaaaaaa-0000-4000-8000-000000000001', nome: 'Pepitos Eyewear', claim: 'Occhiali da sole e da vista', logo_url: '/media/sponsor/pepitos.png',
     link: 'https://pepitos.example/', dal: giorno(-9), al: null, attivo: true, livello: 'principale', cornice: true, colore: '#111111',
-    scritta_url: '/media/sponsor/pepitos-scritta-bianca.png', simbolo_url: '/media/sponsor/pepitos-occhiali.png' };
+    scritta_url: '/media/sponsor/pepitos-scritta-bianca.png', simbolo_url: '/media/sponsor/pepitos-occhiali.png', cornice_giorni: 4, cornice_ordine: 2 };
   const MATT = { id: 'aaaaaaaa-0000-4000-8000-000000000002', nome: 'Il Matterello', claim: 'Piada e cibarie · Dogana', logo_url: '/media/sponsor/matterello-simbolo.png',
-    link: 'https://matterello.example/', dal: giorno(-5), al: null, attivo: true, livello: 'partner', cornice: false };
+    link: 'https://matterello.example/', dal: giorno(-5), al: null, attivo: true, livello: 'partner', cornice: true, colore: '#e5af01', cornice_giorni: 2, cornice_ordine: 3,
+    scritta_url: '/media/sponsor/matterello-scritta.png', simbolo_sx_url: '/media/sponsor/matterello-piada.png', simbolo_url: '/media/sponsor/matterello-rotolo.png' };
   const TOFF = { id: 'aaaaaaaa-0000-4000-8000-000000000003', nome: 'Time Off', claim: 'Coffee bar & pub · Borgo Maggiore', logo_url: '/media/sponsor/timeoff.png',
     link: 'https://timeoff.example/', dal: giorno(0), al: null, attivo: true, livello: 'partner', cornice: true, colore: '#040519',
-    scritta_url: '/media/sponsor/timeoff-scritta-bianca.png', simbolo_url: '/media/sponsor/timeoff-birra.png', simbolo_sx_url: '/media/sponsor/timeoff-burger.png', solo_futsal: true };
-  await p.evaluate((righe) => {
+    scritta_url: '/media/sponsor/timeoff-scritta-bianca.png', simbolo_url: '/media/sponsor/timeoff-birra.png', simbolo_sx_url: '/media/sponsor/timeoff-burger.png',
+    solo_futsal: true, cornice_giorni: 4, cornice_ordine: 1 };
+  const atteso = (righe) => turnoCornice(righe.map((r) => ({ id: r.id, dal: r.dal, corniceGiorni: r.cornice_giorni || 0, corniceOrdine: r.cornice_ordine || 99 })), giornoSanMarino(new Date()))?.id;
+  const metti = (righe) => p.evaluate((righe) => {
     const s = JSON.parse(localStorage.getItem('fcs:mock'));
     s.tables.sponsor = righe; s.tables.sponsor_conteggi = [];
     localStorage.setItem('fcs:mock', JSON.stringify(s));
     localStorage.setItem('fcs:fs-benvenuto', '1');
-  }, [TOFF, MATT, PRINC]);
+    localStorage.removeItem('fcs:sponsor-visto');   // la vista del giorno si ricomincia a contare
+  }, righe);
+  const tutti = [TOFF, MATT, PRINC];
+  await metti(tutti);
   await p.reload({ waitUntil: 'load' }); await w(1600);
   await p.evaluate(() => { location.hash = '#/classifica'; }); await w(400);
   await p.evaluate(() => { location.hash = '#/'; }); await w(900);
@@ -58,47 +66,62 @@ const giorno = (scarto) => { const d = new Date(); d.setDate(d.getDate() + scart
   // HOME DEL CALCIO: solo il Matterello nella fila
   const fila = await p.evaluate(() => [...document.querySelectorAll('.prt-fila .prt-chip')].map((c) => c.innerText));
   et(fila.length === 1 && /Matterello/.test(fila[0]), `nella Home del calcio Time Off non c'è (${JSON.stringify(fila)})`);
-  // FORMAZIONE DEL CALCIO: Pepitos
-  await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(1400);
-  const fc = await p.evaluate(() => document.querySelector('.spon-cornice')?.dataset.sponsor || '');
-  et(fc === PRINC.id, 'la cornice della formazione del calcio resta di Pepitos');
 
-  // IL FUTSAL: la fila con tutti e due, e la cornice a turno
-  const corniceFutsal = async () => {
+  const corniceCalcio = async () => {
+    await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(1400);
+    return p.evaluate(() => document.querySelector('.spon-cornice')?.dataset.sponsor || '');
+  };
+  const corniceFutsal = async (foto) => {
     await p.evaluate(() => { location.hash = '#/futsal'; }); await w(1600);
     for (let i = 0; i < 4 && !(await p.$('.prt-fila')); i++) { const salta = await p.$('text=/^\\s*salta\\s*$/i'); if (!salta) break; await salta.click(); await w(700); }
     const chip = await p.evaluate(() => [...document.querySelectorAll('.prt-fila .prt-chip')].map((c) => c.innerText).join(' | '));
-    await p.evaluate(() => document.querySelector('.prt-fila')?.scrollIntoView({ block: 'center' })); await w(300);
-    await p.screenshot({ path: `${USCITA}/sponsor-time-off-fila.png` }).catch(() => {});
+    if (foto) { await p.evaluate(() => document.querySelector('.prt-fila')?.scrollIntoView({ block: 'center' })); await w(300); await p.screenshot({ path: `${USCITA}/sponsor-time-off-fila.png` }).catch(() => {}); }
     await p.evaluate(() => { location.hash = '#/futsal/squadra'; }); await w(1400);
     if (await p.$('#fs-iscriviti')) { await p.fill('#fs-squadra', 'MagicTrip'); await p.click('#fs-iscriviti'); await w(1400); }
-    const uno = await p.evaluate(() => document.querySelector('.spon-cornice')?.dataset.sponsor || '');
-    // ridisegnare non cambia la cornice
-    await p.evaluate(() => { location.hash = '#/futsal'; }); await w(800);
-    await p.evaluate(() => { location.hash = '#/futsal/squadra'; }); await w(1200);
-    const due = await p.evaluate(() => document.querySelector('.spon-cornice')?.dataset.sponsor || '');
-    return { chip, uno, due };
+    if (foto) await p.screenshot({ path: `${USCITA}/${foto}.png` }).catch(() => {});
+    return { chip, sp: await p.evaluate(() => document.querySelector('.spon-cornice')?.dataset.sponsor || '') };
   };
-  const a1 = await corniceFutsal();
-  et(/Matterello/.test(a1.chip) && /Time Off/.test(a1.chip), `nella Home del futsal Time Off sta a fianco del Matterello (${a1.chip})`);
-  et(a1.uno && a1.uno === a1.due, `la cornice non cambia mentre si gioca (${a1.uno} / ${a1.due})`);
-  await p.screenshot({ path: `${USCITA}/sponsor-time-off-1.png` }).catch(() => {});
+
+  // OGGI: la stessa cornice, quella del ciclo, nel calcio e nel futsal
+  const oggi = atteso(tutti);
+  const c1 = await corniceCalcio();
+  const f1 = await corniceFutsal('sponsor-time-off-1');
+  et(/Matterello/.test(f1.chip) && /Time Off/.test(f1.chip), `nella Home del futsal Time Off sta a fianco del Matterello (${f1.chip})`);
+  et(c1 === oggi && f1.sp === oggi, `oggi la cornice è quella del ciclo, nel calcio e nel futsal (atteso ${oggi}: ${c1} / ${f1.sp})`);
   await p.reload({ waitUntil: 'load' }); await w(1600);
-  const a2 = await corniceFutsal();
-  et(a2.uno && a2.uno !== a1.uno && [PRINC.id, TOFF.id].includes(a2.uno) && [PRINC.id, TOFF.id].includes(a1.uno),
-    `riaprendo l'app la cornice del futsal passa all'altro (${a1.uno} → ${a2.uno})`);
-  await p.screenshot({ path: `${USCITA}/sponsor-time-off-2.png` }).catch(() => {});
+  et((await corniceCalcio()) === oggi, 'riaprendo l\'app lo stesso giorno non cambia');
+
+  // CHI ESCE DAL CICLO lascia il posto: si toglie, uno alla volta, chi ha la
+  // cornice oggi, e si guarda che arrivi il prossimo previsto (cosi' si vedono
+  // tutti e tre, qualunque sia il giorno della prova)
+  let giro = tutti.slice(); const visti = new Set([oggi]);
+  for (let i = 0; i < 2; i++) {
+    giro = giro.map((r) => (r.id === atteso(giro) ? { ...r, cornice_giorni: 0 } : r));
+    await metti(giro); await p.reload({ waitUntil: 'load' }); await w(1600);
+    const dopo = atteso(giro); visti.add(dopo);
+    const c = await corniceCalcio(); const f = await corniceFutsal(`sponsor-ciclo-${i + 2}`);
+    et(c === dopo && f.sp === dopo, `fuori uno dal ciclo, arriva il prossimo (${dopo}: ${c} / ${f.sp})`);
+  }
+  et(visti.size === 3, 'si sono visti tutti e tre');
   const testo = await p.evaluate(() => document.querySelector('.spon-cornice')?.innerText || '');
-  et(a2.uno !== TOFF.id || /Time Off/.test(testo), 'la cornice di Time Off ha il suo nome');
+  et(testo.length > 0, 'la cornice ha il suo nome');
+
+  // LO SPONSOR DELLA LEGA batte il ciclo, nel calcio
+  const lega = await p.evaluate(() => JSON.parse(localStorage.getItem('fcs:mock')).tables.leagues?.[0]?.id || '');
+  const DILEGA = { id: 'aaaaaaaa-0000-4000-8000-000000000009', nome: 'Bar della Lega', dal: giorno(-1), al: null, attivo: true, livello: 'principale', cornice: true, colore: '#333333', lega_id: lega };
+  await metti([...tutti, DILEGA]); await p.reload({ waitUntil: 'load' }); await w(1600);
+  et(lega && (await corniceCalcio()) === DILEGA.id, 'lo sponsor comprato per la lega tiene la sua cornice');
 
   // I CONTI
+  await metti(tutti); await p.reload({ waitUntil: 'load' }); await w(1600);
+  await corniceCalcio(); await corniceFutsal();
   const cc = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.sponsor_conteggi || []));
   const riga = (id, posto) => cc.find((r) => r.sponsor_id === id && (r.posto || 'home') === posto);
-  et(riga(TOFF.id, 'futsal')?.viste >= 1, `la cornice del futsal si conta a Time Off (${JSON.stringify(riga(TOFF.id, 'futsal'))})`);
+  et(riga(oggi, 'formazione')?.viste >= 1 && riga(oggi, 'futsal')?.viste >= 1, `la cornice si conta a chi l'ha oggi, anche partner (${JSON.stringify([riga(oggi, 'formazione'), riga(oggi, 'futsal')])})`);
   et(riga(TOFF.id, 'fila_futsal')?.viste === 1, 'la fila del futsal si conta a Time Off');
-  await p.evaluate(async (id) => { const B = await import('/src/backend.js'); await B.segnaSponsor(id, 'vista', 'fila'); }, TOFF.id); await w(300);
+  await p.evaluate(async (id) => { const B = await import('/src/backend.js'); await B.segnaSponsor(id, 'vista', 'fila'); await B.segnaSponsor(id, 'vista', 'home'); }, TOFF.id); await w(300);
   const cc2 = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.sponsor_conteggi || []));
-  et(!cc2.find((r) => r.sponsor_id === TOFF.id && r.posto === 'fila'), 'la fila del calcio non si conta a uno solo del futsal');
+  et(!cc2.find((r) => r.sponsor_id === TOFF.id && (r.posto === 'fila' || r.posto === 'home')), 'né la fila del calcio né la fascia in Home a un partner solo del futsal');
 
   et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
   await b.close();

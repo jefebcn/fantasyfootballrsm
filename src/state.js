@@ -5,6 +5,7 @@
  * - Lega: membri, rose, formazioni, contestazioni.
  * Tutto ciò che il motore calcola è derivato e ricalcolabile da zero.
  */
+import { turnoCornice, giornoSanMarino } from './ciclo-cornice.js';
 import { chiusuraGiornata } from './chiusura.js';
 import { buildSeason, draftRosters as buildDraft, mulberry32 } from './data.js';
 import { computeRating, computeLineupResult, computeStandings, defaultLineup, validaAcquisto, offertaMassima, DEFAULT_RULES , recordLega as computeRecord, testaATesta as computeH2H, esitoScontro, classificaPunti as computeClassificaPunti, premiAssegnati as computePremi } from './engine.js';
@@ -1526,33 +1527,21 @@ export function sponsorDiTuttaLApp() {
   return sponsor.find((s) => s.livello !== 'partner' && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
 }
 /**
- * La cornice intorno al campo del futsal, A TURNO (106, Alex 15/12: «alterni
- * tra quando c'e' la cornice con Pepitos oppure gli metti la cornice del Time
- * Off»). Nel giro: il principale di tutta l'app, se ha la cornice, poi i
- * partner di tutta l'app con la cornice accesa. La formazione del calcio
- * resta solo del principale.
- *
- * Il turno cambia a ogni apertura dell'app, non a ogni disegno: render() gira
- * anche per ridisegnare, e una cornice che cambia mentre si guarda il campo
- * sembrerebbe un errore. Il numero del giro sta sul telefono (ft.giroCornice);
- * se il telefono non lo lascia salvare, si parte dal principale.
+ * Di chi e' la cornice intorno al campo, nella formazione del calcio
+ * (`futsal` falso) o nella squadra del futsal: il ciclo a giorni (106,
+ * src/ciclo-cornice.js). Nel calcio lo sponsor comprato per la lega in cui
+ * si e' batte il ciclo (021: quello spazio e' suo). Senza nessuno nel ciclo,
+ * come prima: il principale.
  */
-let corniceFutsalScelta = null;
-export function sponsorCorniceFutsal() {
-  const p = sponsorDiTuttaLApp();
+export function sponsorCornice({ futsal = false } = {}) {
   if (prudente()) return null;
   const oggi = now().toISOString().slice(0, 10);
-  const giro = [...(p && p.cornice ? [p] : []),
-    ...sponsor.filter((s) => s.livello === 'partner' && s.cornice && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi))
-      .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))))];
-  if (giro.length < 2) return giro[0] || p;
-  const gia = giro.find((s) => s.id === corniceFutsalScelta);
-  if (gia) return gia;
-  let n = 0;
-  try { n = (Number(localStorage.getItem('ft.giroCornice')) || 0) + 1; localStorage.setItem('ft.giroCornice', String(n)); } catch { n = 0; }
-  const scelto = giro[n % giro.length];
-  corniceFutsalScelta = scelto.id;
-  return scelto;
+  const inFinestra = (s) => s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi);
+  const qui = futsal ? '' : currentLeagueId();
+  const mio = qui ? sponsor.find((s) => s.livello !== 'partner' && s.lega === qui && inFinestra(s)) : null;
+  if (mio) return mio;
+  const giro = sponsor.filter((s) => s.cornice && s.corniceGiorni > 0 && !s.lega && inFinestra(s));
+  return turnoCornice(giro, giornoSanMarino(now())) || (futsal ? sponsorDiTuttaLApp() : sponsorInVetrina());
 }
 /**
  * I partner (101): la fila «Con il sostegno di» in Home e nel futsal, e la

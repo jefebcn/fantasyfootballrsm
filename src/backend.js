@@ -820,7 +820,9 @@ const daRiga = (r) => ({ id: r.id, nome: r.nome, claim: r.claim || '', logo: r.l
   // la cornice intorno al campo della formazione (081)
   cornice: r.cornice === true, colore: r.colore || '', scritta: r.scritta_url || '', simbolo: r.simbolo_url || '', simboloSx: r.simbolo_sx_url || '',
   // solo nel FantaFutsal (106): la console non lo manda, quindi salvando resta com'e'
-  soloFutsal: r.solo_futsal === true });
+  soloFutsal: r.solo_futsal === true,
+  // il ciclo della cornice (106): quanti giorni e in che ordine; 0 = fuori dal giro
+  corniceGiorni: Number(r.cornice_giorni) || 0, corniceOrdine: Number(r.cornice_ordine) || 99 });
 /**
  * Gli sponsor che il database lascia vedere.
  *

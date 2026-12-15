@@ -1245,7 +1245,7 @@ function rendiconto(x) {
     <span class="muted">(7 giorni: ${r.viste7} / ${r.tocchi7} · ${r.giorni} ${r.giorni === 1 ? 'giorno' : 'giorni'} con dati)</span></span>
     ${x.livello === 'partner'
     // i partner (101): la fila in Home e nel futsal; poi la pagina, per tutti
-    ? `${posto('fila', 'Fila in Home')}${posto('fila_futsal', 'Fila nel futsal')}`
+    ? `${x.soloFutsal ? '' : posto('fila', 'Fila in Home')}${posto('fila_futsal', 'Fila nel futsal')}${x.cornice ? `${posto('formazione', 'Cornice formazione (a turno)')}${posto('futsal', 'Cornice futsal (a turno)')}` : ''}`
     : `${posto('home', 'Home')}${['formazione', 'futsal'].map((k) => (x.cornice || S.rendicontoSponsor(x.id, k).viste ? posto(k, k === 'futsal' ? 'Futsal' : 'Formazione') : '')).join('')}`}${S.rendicontoSponsor(x.id, 'pagina').viste ? posto('pagina', 'Pagina sponsor') : ''}`;
 }
 function sponsor() {
@@ -1258,7 +1258,7 @@ function sponsor() {
   // distinguono solo da qui.
   const elencoLeghe = cache.leghe || [];
   const nomeLega = (id) => elencoLeghe.find((l) => l.id === id)?.nome || 'una lega';
-  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.livello === 'partner' ? ' · partner: fila piccola + pagina sponsor' : x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
+  const dove = (x) => (x.lega ? `solo in «${nomeLega(x.lega)}»` : 'tutta l\'app') + (x.livello === 'partner' ? ` · partner: fila piccola + pagina sponsor${x.soloFutsal ? ' · solo futsal' : ''}${x.cornice ? ` · cornice a turno${x.corniceGiorni ? ` (${x.corniceGiorni} giorni)` : ''}` : ''}` : x.cornice ? ' · Home + formazione + futsal' : ' · Home') + (x.claim ? ` · ${x.claim}` : '');
   return `<div class="adm-sp">
     ${elenco.length ? elenco.map((x) => { const [testo, cls] = stato(x); return `<div class="adm-u">
       <div class="riga">
@@ -1292,7 +1292,7 @@ function sponsor() {
       <option value="partner"${b.livello === 'partner' ? ' selected' : ''}>Partner: fila piccola «Con il sostegno di» in Home e futsal</option>
     </select>
     <p class="small muted" style="margin:4px 2px 0">Il principale è uno alla volta (il più recente). I partner possono essere quanti si vuole: stanno tutti nella fila, che cambia ordine ogni giorno. Tutti compaiono nella pagina «I nostri sponsor» e nel menu. Per i partner il logo va quadrato.</p>
-    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo della formazione (calcio e futsal, solo principale)</label>
+    <label class="lbl"><input type="checkbox" id="sp-cornice" ${b.cornice ? 'checked' : ''}> Anche intorno al campo (calcio e futsal; con più sponsor gira a giorni)</label>
     <div class="sp-date">
       <span><label class="lbl" for="sp-colore">Colore della cornice</label><input class="field-input" id="sp-colore" value="${esc(b.colore || '')}" maxlength="7" placeholder="#111111"></span>
       <span><label class="lbl" for="sp-scritta">Scritta (immagine chiara)</label><input class="field-input" id="sp-scritta" value="${esc(b.scritta || '')}" placeholder="/media/sponsor/nome-scritta.png"></span>

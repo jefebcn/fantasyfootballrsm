@@ -5,6 +5,7 @@
  * - Lega: membri, rose, formazioni, contestazioni.
  * Tutto ciò che il motore calcola è derivato e ricalcolabile da zero.
  */
+import { turnoCornice, giornoSanMarino } from './ciclo-cornice.js';
 import { chiusuraGiornata } from './chiusura.js';
 import { buildSeason, draftRosters as buildDraft, mulberry32 } from './data.js';
 import { computeRating, computeLineupResult, computeStandings, defaultLineup, validaAcquisto, offertaMassima, DEFAULT_RULES , recordLega as computeRecord, testaATesta as computeH2H, esitoScontro, classificaPunti as computeClassificaPunti, premiAssegnati as computePremi } from './engine.js';
@@ -1526,6 +1527,23 @@ export function sponsorDiTuttaLApp() {
   return sponsor.find((s) => s.livello !== 'partner' && !s.lega && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi)) || null;
 }
 /**
+ * Di chi e' la cornice intorno al campo, nella formazione del calcio
+ * (`futsal` falso) o nella squadra del futsal: il ciclo a giorni (106,
+ * src/ciclo-cornice.js). Nel calcio lo sponsor comprato per la lega in cui
+ * si e' batte il ciclo (021: quello spazio e' suo). Senza nessuno nel ciclo,
+ * come prima: il principale.
+ */
+export function sponsorCornice({ futsal = false } = {}) {
+  if (prudente()) return null;
+  const oggi = now().toISOString().slice(0, 10);
+  const inFinestra = (s) => s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi);
+  const qui = futsal ? '' : currentLeagueId();
+  const mio = qui ? sponsor.find((s) => s.livello !== 'partner' && s.lega === qui && inFinestra(s)) : null;
+  if (mio) return mio;
+  const giro = sponsor.filter((s) => s.cornice && s.corniceGiorni > 0 && !s.lega && inFinestra(s));
+  return turnoCornice(giro, giornoSanMarino(now())) || (futsal ? sponsorDiTuttaLApp() : sponsorInVetrina());
+}
+/**
  * I partner (101): la fila «Con il sostegno di» in Home e nel futsal, e la
  * pagina «I nostri sponsor». Quelli di tutta l'app, piu' quelli della lega in
  * cui si e' (come la 021); `soloApp` per il futsal, dove le leghe del calcio
@@ -1539,7 +1557,8 @@ export function sponsorPartner({ soloApp = false } = {}) {
   if (prudente()) return [];
   const oggi = now().toISOString().slice(0, 10);
   const qui = soloApp ? '' : currentLeagueId();
-  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)))
+  // un partner «solo futsal» (106) nella Home del calcio non c'e'
+  const lista = sponsor.filter((s) => s.livello === 'partner' && s.attivo && s.dal <= oggi && (!s.al || s.al >= oggi) && (!s.lega || (qui && s.lega === qui)) && (soloApp || !s.soloFutsal))
     .sort((a, b) => (a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : String(a.id).localeCompare(String(b.id))));
   if (lista.length < 2) return lista;
   const giro = Math.floor(Date.parse(`${oggi}T00:00:00Z`) / 86400000) % lista.length;

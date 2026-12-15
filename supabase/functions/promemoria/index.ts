@@ -298,16 +298,19 @@ const gestisci = async (req: Request): Promise<Response> => {
   // sono online, con i voti calcolati dal motore dell'app:
   //   { tipo: 'futsal-voti', giornata, voti: { giocatori: {id: [voto, nome, gol]}, porta: {club: [voto, nome]} } }
   // Il chi e il «una volta sola» li fa il database, il testo voti-futsal.js.
+  // Con parziale: true (futsal-19) sono i primi voti, prima dell'ultimo
+  // referto: altro tag nel database, cosi' l'avviso completo parte lo stesso.
   if (richiesta && richiesta.tipo === 'futsal-voti') {
     const giornata = Number(richiesta.giornata);
     if (!Number.isInteger(giornata) || giornata < 1 || giornata > 40) return Response.json({ errore: 'giornata mancante' }, { status: 400 });
     const voti = (richiesta.voti && typeof richiesta.voti === 'object' ? richiesta.voti : {}) as Record<string, unknown>;
-    const tag = `futsal-voti-${giornata}`;
-    const { data: righe, error } = await sb.rpc('futsal_voti_da_avvisare', { p_giornata: giornata });
+    const parziale = richiesta.parziale === true;
+    const tag = parziale ? `futsal-voti-${giornata}-parziale` : `futsal-voti-${giornata}`;
+    const { data: righe, error } = await sb.rpc(parziale ? 'futsal_voti_parziali_da_avvisare' : 'futsal_voti_da_avvisare', { p_giornata: giornata });
     if (error) return Response.json({ errore: error.message }, { status: 500 });
     let spedite = 0; const morti: string[] = []; const daRimettere: string[] = [];
     for (const r of righe ?? []) {
-      const avviso = testoVotiFutsal(r, giornata, voti);
+      const avviso = testoVotiFutsal(r, giornata, voti, parziale);
       if (r.endpoint.startsWith('apns:')) {
         if (!apns) { iphoneSaltati++; daRimettere.push(r.endpoint); continue; }
         const esito = await spedisciApns(apns, r.endpoint.slice(5), avviso).catch(() => 'riprova');

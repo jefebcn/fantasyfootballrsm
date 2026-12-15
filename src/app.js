@@ -7,6 +7,8 @@ import * as diagnostica from './diagnostica.js';
 import * as views from './views/index.js';
 import * as AV from './notifiche.js';
 import { legaDallIndirizzo } from './collegamento.js';
+import * as scaricaApp from './scarica-app.js';
+import { appAndroid } from './origine.js';
 import { VERSIONE } from './versione.js';
 import { pronosticiAttivi } from './config.js';
 import { apriNuovaPassword, segnaRecupero, recuperoInCorso } from './views/nuova-password.js';
@@ -497,6 +499,22 @@ function disegna() {
   if (view.mount && !fuori) view.mount(root, ctx);
   const body = root.querySelector('.a-body');
   if (body && scrollMemo[path] && prevPath === path) body.scrollTop = scrollMemo[path];
+  provaScaricaApp(path);
+}
+
+/**
+ * L'avviso «Scarica l'app» per chi si e' appena iscritto dal browser del
+ * telefono (src/scarica-app.js, Alex 15/12). Non sopra l'accesso, la guida di
+ * Tito o la scelta della password; aspetta che la schermata sia ferma e che
+ * non ci sia gia' un altro foglio aperto.
+ */
+const NON_QUI = ['login', 'benvenuto', 'guida', 'setup', 'offline', 'nuova-password'];
+function provaScaricaApp(path) {
+  if (!S.currentUser() || NON_QUI.includes(path) || recuperoInCorso()) return;
+  setTimeout(() => {
+    if (current?.path !== path || document.getElementById('sheet')?.classList.contains('on')) return;
+    scaricaApp.forse({ utente: S.currentUser(), sheet, toast, t, dentroApp: AV.installata() || appAndroid() });
+  }, 900);
 }
 
 document.addEventListener('click', (e) => {

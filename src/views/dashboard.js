@@ -19,6 +19,8 @@ import { marcatori } from './live.js';
 import { etichettaLive } from '../live.js';
 import { riquadroNatale } from '../natale.js';
 import { androidNelBrowser, linkPlay } from '../play.js';
+import { iphoneNelBrowser } from '../scarica-app.js';
+import { APP_STORE } from '../collegamento.js';
 let mostraInstalla = null;   // l'ascoltatore di «installable» della home, uno solo
 
 const RULES = [
@@ -806,6 +808,14 @@ export const dashboard = {
       // posto dell'«Installa» del browser. La ✕ lo toglie come l'altro.
       if (androidNelBrowser()) {
         slot.innerHTML = `<div class="install">${logo()}<div style="flex:1"><b>${t('Scarica l\'app')}</b>${t('Gratis su Google Play: si apre a tutto schermo e arrivano le notifiche.')}</div><a class="ok" href="${linkPlay('sito', 'banner')}" target="_blank" rel="noopener">${t('Scarica')}</a><button class="no" id="inst-no" aria-label="${t('Nascondi per ora')}">✕</button></div>`;
+        slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
+        return;
+      }
+      // iPhone nel browser: c'e' l'app dell'App Store (Alex, 15/12), meglio
+      // dell'«Aggiungi alla schermata Home» qui sotto, che resta per gli altri siti.
+      // (non insieme alla scheda delle notifiche: due avvisi in fila, prova promemoria-iphone)
+      if (iphoneNelBrowser(window, AV.installata()) && !root.querySelector('.chiedi-push.ios')) {
+        slot.innerHTML = `<div class="install">${logo()}<div style="flex:1"><b>${t('Scarica l\'app')}</b>${t('Gratis sull\'App Store: si apre a tutto schermo e arrivano le notifiche.')}</div><a class="ok" href="${APP_STORE}" target="_blank" rel="noopener">${t('Scarica')}</a><button class="no" id="inst-no" aria-label="${t('Nascondi per ora')}">✕</button></div>`;
         slot.querySelector('#inst-no').onclick = () => { S.store.set({ installedDismissed: true }); slot.innerHTML = ''; };
         return;
       }

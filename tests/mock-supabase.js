@@ -756,7 +756,8 @@ export function createClient(_url, _key, opts) {
           const dentro = new Set(K.flatMap((k) => [k.a, k.b]).filter(Boolean));
           return { data: { complete: coppie.filter((c) => c.invitato).length, in_attesa: coppie.filter((c) => !c.invitato).length,
             pronte: coppie.filter((c) => c.invitato && c.scelta_a && c.scelta_b).length,
-            senza_coppia: T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && !dentro.has(x.user_id)).length, coppie }, error: null };
+            senza_coppia: T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && !dentro.has(x.user_id)).length, coppie,
+            soli: T('natale_pacchi').filter((x) => x.sfida === args.p_sfida && !dentro.has(x.user_id)).map((x) => ({ nome: nomeDi(x.user_id), scelta: x.scelta ?? null, aperto_at: x.aperto_at || new Date().toISOString() })) }, error: null };
         }
         if (name === 'admin_natale') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');

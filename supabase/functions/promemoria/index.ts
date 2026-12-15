@@ -11,6 +11,7 @@
 import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2.58.0';
 import { inFinestra, raggruppa, testoRosa } from './rosa.js';
+import { testoVotiFutsal } from './voti-futsal.js';
 
 /**
  * Da quante ore prima del lock si avvisa.
@@ -289,6 +290,45 @@ const gestisci = async (req: Request): Promise<Response> => {
     }
     if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
     return Response.json({ tipo, tag, spedite, scaduti: morti.length, da_rifare: rimessi,
+      ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
+  }
+
+  // VOTI DEL FUTSAL ARRIVATI (futsal-18, Alex 15/12). La chiama ogni ora
+  // scripts/avvisi-futsal.mjs quando tutti i referti ufficiali della giornata
+  // sono online, con i voti calcolati dal motore dell'app:
+  //   { tipo: 'futsal-voti', giornata, voti: { giocatori: {id: [voto, nome, gol]}, porta: {club: [voto, nome]} } }
+  // Il chi e il «una volta sola» li fa il database, il testo voti-futsal.js.
+  if (richiesta && richiesta.tipo === 'futsal-voti') {
+    const giornata = Number(richiesta.giornata);
+    if (!Number.isInteger(giornata) || giornata < 1 || giornata > 40) return Response.json({ errore: 'giornata mancante' }, { status: 400 });
+    const voti = (richiesta.voti && typeof richiesta.voti === 'object' ? richiesta.voti : {}) as Record<string, unknown>;
+    const tag = `futsal-voti-${giornata}`;
+    const { data: righe, error } = await sb.rpc('futsal_voti_da_avvisare', { p_giornata: giornata });
+    if (error) return Response.json({ errore: error.message }, { status: 500 });
+    let spedite = 0; const morti: string[] = []; const daRimettere: string[] = [];
+    for (const r of righe ?? []) {
+      const avviso = testoVotiFutsal(r, giornata, voti);
+      if (r.endpoint.startsWith('apns:')) {
+        if (!apns) { iphoneSaltati++; daRimettere.push(r.endpoint); continue; }
+        const esito = await spedisciApns(apns, r.endpoint.slice(5), avviso).catch(() => 'riprova');
+        if (esito === 'ok') spedite++; else if (esito === 'morto') morti.push(r.endpoint); else daRimettere.push(r.endpoint);
+        continue;
+      }
+      try {
+        await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify(avviso));
+        spedite++;
+      } catch (err) {
+        const code = (err as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) morti.push(r.endpoint); else daRimettere.push(r.endpoint);
+      }
+    }
+    let rimessi = 0;
+    if (daRimettere.length) {
+      const { data: n } = await sb.rpc('avvisi_da_rifare', { p_tag: tag, p_endpoints: daRimettere });
+      rimessi = Number(n ?? 0);
+    }
+    if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
+    return Response.json({ tipo: 'futsal-voti', tag, spedite, scaduti: morti.length, da_rifare: rimessi,
       ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}) });
   }
 

@@ -157,3 +157,15 @@ jobs:
           PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
           PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
         run: node scripts/avvisi-rosa.mjs --spedisci
+
+      # «Voti arrivati» del futsal (futsal-18, Alex 15/12): quando tutti i
+      # referti ufficiali della giornata sono online, chi ha una formazione
+      # riceve l'avviso con il migliore della sua squadra. Una volta sola:
+      # lo segna il database.
+      - name: Avviso voti del futsal
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_FUNCTIONS_URL: ${{ secrets.SUPABASE_FUNCTIONS_URL }}
+          PROMEMORIA_TOKEN: ${{ secrets.PROMEMORIA_TOKEN }}
+          PROMEMORIA_FUNZIONE: ${{ secrets.PROMEMORIA_FUNZIONE }}
+        run: node scripts/avvisi-futsal.mjs --spedisci

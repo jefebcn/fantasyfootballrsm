@@ -216,6 +216,26 @@ def main():
     scrivi(cal, fatti, provvisori)
 
 
+# Referti FSGC sbagliati, corretti a mano su decisione di Alex. Ognuna vale solo
+# per un doppione (l'evento sbagliato compare più di una volta) e solo finché
+# l'evento giusto non c'è: se la FSGC corregge il referto, la riga non fa più
+# niente e si può togliere.
+CORREZIONI = {
+    # 14ª Murata–Pennarossa 3-4: il referto dà due gol a Samuel Toccaceli al 35'
+    # e nessuno a Simone Celli. Segnalato da Toccaceli (2 suoi, 1 Celli, 1 Verri),
+    # Alex 15/12: «sistema manualmente».
+    '14:murata:pennarossa': [(['f80', 35, 'goal'], ['f272', 35, 'goal'])],
+}
+
+
+def correggi(k, eventi):
+    eventi = [list(e) for e in eventi]
+    for da, a in CORREZIONI.get(k, []):
+        if a not in eventi and eventi.count(da) > 1:
+            eventi[len(eventi) - 1 - eventi[::-1].index(da)] = list(a)
+    return eventi
+
+
 def scrivi(cal, fatti, provvisori=None):
     # Listone: chi è comparso almeno una volta in distinta. Ruolo = quello che
     # la FSGC gli dà più spesso (3 su 201 cambiano fra una partita e l'altra).
@@ -241,7 +261,7 @@ def scrivi(cal, fatti, provvisori=None):
     for k, t in sorted(fatti.items(), key=lambda x: (int(x[0].split(':')[0]), x[0])):
         g, casa, ospite = k.split(':')
         righe_r.append('  {g:%s,casa:%s,ospite:%s,distinte:%s,eventi:%s}' % (
-            g, json.dumps(casa), json.dumps(ospite), json.dumps(t['distinte']), json.dumps(t['eventi'])))
+            g, json.dumps(casa), json.dumps(ospite), json.dumps(t['distinte']), json.dumps(correggi(k, t['eventi']))))
     (RADICE / 'src' / 'futsal-dati.js').write_text(
         '/**\n'
         ' * Campionato Sammarinese di Futsal: calendario, listone e referti.\n'

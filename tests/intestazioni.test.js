@@ -28,11 +28,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const conf = JSON.parse(readFileSync('vercel.json', 'utf8'));
-const perTutte = conf.headers.find((h) => h.source === '/(.*)');
+// la regola per tutte le pagine dell'app: tutte tranne /gioco/, il gioco Tre Torri, che ha la sua (tests/tre-torri.test.js)
+const perTutte = conf.headers.find((h) => h.source === '/((?!gioco/).*)');
 const valore = (nome) => perTutte?.headers.find((h) => h.key.toLowerCase() === nome.toLowerCase())?.value;
 
 test('ogni pagina ha le sue intestazioni di sicurezza', () => {
-  assert.ok(perTutte, 'manca la regola "/(.*)" in vercel.json');
+  assert.ok(perTutte, 'manca la regola "/((?!gioco/).*)" in vercel.json');
 });
 
 test('nessuno puo\' incorniciare l\'app', () => {

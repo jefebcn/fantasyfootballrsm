@@ -330,6 +330,7 @@ export const GIOCATORI = [
   ["f100","lafiorita","Matteo","Chezzi","Pivot",9],
   ["f102","lafiorita","Simone","Chezzi","Pivot",11],
   ["f361","lafiorita","Andrea","Ercolani","Pivot",88],
+  ["f90001","lafiorita","Matteo","Guidi","Universale",14],
   ["f262","lafiorita","Elia","Pasqualini","Universale",30],
   ["f45","lafiorita","Thomas","Pellegrini","Pivot",21],
   ["f807","lafiorita","Luca","Rossi","Portiere",22],

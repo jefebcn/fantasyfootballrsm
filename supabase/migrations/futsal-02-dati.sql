@@ -112,6 +112,7 @@ insert into public.futsal_giocatori (id, club, ruolo) values
   ('f100', 'lafiorita', 'A'),
   ('f102', 'lafiorita', 'A'),
   ('f361', 'lafiorita', 'A'),
+  ('f90001', 'lafiorita', 'A'),
   ('f262', 'lafiorita', 'A'),
   ('f45', 'lafiorita', 'A'),
   ('f807', 'lafiorita', 'P'),

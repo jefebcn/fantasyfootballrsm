@@ -75,6 +75,10 @@
       "destination": "https://fantatitano-gioco.vercel.app/"
     },
     {
+      "source": "/gioco/:path*/",
+      "destination": "https://fantatitano-gioco.vercel.app/:path*/"
+    },
+    {
       "source": "/gioco/:path*",
       "destination": "https://fantatitano-gioco.vercel.app/:path*"
     }

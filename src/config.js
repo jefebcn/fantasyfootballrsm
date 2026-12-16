@@ -208,6 +208,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f343', file: 'giocatori/f343.webp', nome: 'Bizzocchi', numero: 1 },
   { id: 'f474', file: 'giocatori/f474.webp', nome: 'Forcellini', numero: 1 },
   { id: 'f88', file: 'giocatori/f88.webp', nome: 'Rossini', numero: 10 },
+  { id: 'f272', file: 'giocatori/f272.webp', nome: 'Celli', numero: 8 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -307,6 +308,7 @@ export const PERSONAGGI_ATTIVI = {
   f343: 'giocatori/f343.webp', // futsal · Lorenzo Bizzocchi, La Fiorita (16/12)
   f474: 'giocatori/f474.webp', // futsal · David Forcellini, Virtus (16/12)
   f88: 'giocatori/f88.webp', // futsal · Nicolas Rossini, Fiorentino (16/12)
+  f272: 'giocatori/f272.webp', // futsal · Simone Celli, Pennarossa (16/12)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

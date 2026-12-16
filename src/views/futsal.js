@@ -549,9 +549,17 @@ function leader(n) {
 /** La maglia disegnata del futsal (src/futsal-grafica.js); col cognome sulle spalle dove c'e' spazio. */
 // Il giocatore che ha detto si' (adesioni_giocatori, come nel calcio) si vede col suo personaggio;
 // la maglia resta sotto e torna se il disegno non si carica (personaggioFs).
+// La Porta si veste col personaggio del suo portiere (Alex, 16/12): se ce l'hanno
+// in due, quello con piu' presenze in distinta; nessuno, resta la maglia P.
+const pgPorta = (club) => {
+  const con = F.portieri(club).filter((g) => personaggioFs(g.id));
+  if (con.length < 2) return con[0]?.id || '';
+  const st = F.statistichePortieri();
+  return con.sort((a, b) => (st.get(b.id)?.presenze || 0) - (st.get(a.id)?.presenze || 0))[0].id;
+};
 const maglietta = (club, num = '', cls = '', nome = '', id = '') => {
   const maglia = magliaFs({ colore: colore.get(club)?.color, numero: num, nome, porta: num === 'P' });
-  const pg = num === 'P' ? '' : personaggioFs(id);
+  const pg = personaggioFs(num === 'P' ? pgPorta(club) : id);
   return `<span class="fs-mg ${cls}${pg ? ' fs-conpg' : ''}">${pg}${maglia}</span>`;
 };
 

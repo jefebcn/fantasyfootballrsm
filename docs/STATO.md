@@ -12,6 +12,7 @@ Aggiornato: 2026-12-15 sera · ultime chat: sponsor Time Off e cornice a turno (
 - Il Colpo (sfida 2): vince Matteomore8 (Hassler L. 13,5, a pari punti con mattia albani e Fabio, vince chi ha scelto prima). Gli ha scritto Alex: i premi arrivano tutti insieme a fine sfide, appena disponibili (come detto a Pasqualini).
 
 ## Aperto / in corso
+- **Tre Torri dentro l'app (Alex, 16/12):** `/gioco/` serve il gioco (repository fantatitano-gioco, rewrite in `vercel.json`, fuori dal service worker) e nel selettore delle home c'è «THE GAME» in mezzo tra Calcio e Futsal, solo per il proprietario (`selettore` in `src/views/futsal.js`). Il gioco sotto `/gioco/` si apre solo al proprietario (controllo `is_owner()` nel gioco stesso). Prova `tests/tre-torri.test.js`. Sostituisce la vecchia PR #114. Database: `107-tretorri-progressi.sql` e `108-tretorri-fantasy.sql`, già applicate.
 - Personaggio di Nicola Molinari (academy_26, #10): anteprima mandata, nessuna riga di consenso; serve «ok carica» e conferma del consenso.
 - Link di Time Off: `instagram.com/_timeoff` non confermato da Alex (esiste anche @timeoff).
 - Prova browser `futsal-server` rossa anche su main (distinte 19 righe, ne vuole 20): dati del futsal, non blocca il deploy.

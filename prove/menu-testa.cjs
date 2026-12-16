@@ -48,6 +48,14 @@ const SOGLIA = 0.6;
       for (const it of document.querySelectorAll('.d-item')) {
         const box = it.querySelector('i'); const lab = it.querySelector('.et');
         if (!box || !lab) continue;
+        // voce su due righe (titolo e nota impilati, vociIntere in app.js): a
+        // stare al centro dell'icona e' il blocco intero, non il solo titolo
+        const blocco = it.classList.contains('due') && it.querySelector('.d-testo');
+        if (blocco) {
+          const rt = blocco.getBoundingClientRect(), rb = box.getBoundingClientRect();
+          righe.push({ t: lab.textContent.trim().slice(0, 20), d: +((rt.y + rt.height / 2) - (rb.y + rb.height / 2)).toFixed(2) });
+          continue;
+        }
         const cs = getComputedStyle(lab);
         g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
         const m = g.measureText(lab.textContent.trim());

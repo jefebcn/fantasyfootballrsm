@@ -124,6 +124,7 @@ export const PRONOSTICI = false;
 export const pronosticiAttivi = () => PRONOSTICI || (typeof window !== 'undefined' && window.__PRONOSTICI__ === true);
 export const PERSONAGGI_URL = `${SUPABASE_URL}/storage/v1/object/public/personaggi/`;
 export const PERSONAGGI_ESEMPI = [
+  { id: 'cailungo_5', file: 'giocatori/cailungo_5.webp', nome: 'De Paoli', numero: 2 },
   { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
   { id: 'domagnano_9', file: 'giocatori/domagnano_9.webp', nome: 'Nanni', numero: 31 },
   { id: 'domagnano_23', file: 'giocatori/domagnano_23.webp', nome: 'Babboni', numero: 9 },
@@ -313,6 +314,7 @@ export const PERSONAGGI_ATTIVI = {
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)
   cosmos_8: 'giocatori/cosmos_8.webp', // Mirko Palazzi (FT-73NA, 16/12)
+  cailungo_5: 'giocatori/cailungo_5.webp', // Federico De Paoli (FT-VL62, 16/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

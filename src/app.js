@@ -26,6 +26,21 @@ const root = document.getElementById('app');
 const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
 let current = null; // { view, params }
 let drawerOpen = false;
+// Titolo e nota a destra non ci stanno sempre sulla stessa riga: «Squadra
+// della settimana» + «e gli MVP di ogni partita» diventava «Squadra dell…»,
+// e su un telefono da 320px anche «Impostazioni». Si misura all'apertura del
+// menu (vale per ogni schermo e lingua): se il titolo e' tagliato la nota va
+// sotto, e un titolo senza nota va a capo.
+function vociIntere(d) {
+  d?.querySelectorAll('.d-item:not(.due)').forEach((v) => {
+    const et = v.querySelector(':scope > .et');
+    if (!et || et.scrollWidth <= et.clientWidth + 1) return;
+    const nota = v.querySelector(':scope > small');
+    const testo = document.createElement('span'); testo.className = 'd-testo';
+    et.before(testo); testo.append(et); if (nota) testo.append(nota);
+    v.classList.add('due');
+  });
+}
 
 const ROUTES = [
   ['', views.dashboard], ['rosa', views.rosa], ['rosa/formazione', views.formazione],
@@ -524,7 +539,7 @@ function provaScaricaApp(path) {
 }
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-open-drawer]')) { drawerOpen = true; root.querySelector('.a-drawer').classList.add('on'); return; }
+  if (e.target.closest('[data-open-drawer]')) { drawerOpen = true; const d = root.querySelector('.a-drawer'); d.classList.add('on'); vociIntere(d); return; }
   if (e.target.closest('[data-close-drawer]')) { drawerOpen = false; root.querySelector('.a-drawer').classList.remove('on'); return; }
   if (e.target.closest('.a-drawer a')) { drawerOpen = false; }
   if (e.target.closest('[data-installa]')) { drawerOpen = false; root.querySelector('.a-drawer')?.classList.remove('on'); installa(); return; }

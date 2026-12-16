@@ -198,6 +198,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f35', file: 'giocatori/f35.webp', nome: 'Contato', numero: 16 },
   { id: 'f1226', file: 'giocatori/f1226.webp', nome: 'Tani', numero: 11 },
   { id: 'f1000', file: 'giocatori/f1000.webp', nome: 'Timpani', numero: 11 },
+  { id: 'f149', file: 'giocatori/f149.webp', nome: 'Cola', numero: 9 },
+  { id: 'f1211', file: 'giocatori/f1211.webp', nome: 'Michelotti', numero: 4 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -286,6 +288,8 @@ export const PERSONAGGI_ATTIVI = {
   f35: 'giocatori/f35.webp', // futsal · Andrea Contato, Fiorentino (16/12, codici verificati da Alex)
   f1226: 'giocatori/f1226.webp', // futsal · Michele Tani, Murata (16/12, codici verificati da Alex)
   f1000: 'giocatori/f1000.webp', // futsal · Davide Timpani, Pennarossa (16/12, codici verificati da Alex)
+  f149: 'giocatori/f149.webp', // futsal · Nicholas Cola, Tre Penne (16/12)
+  f1211: 'giocatori/f1211.webp', // futsal · Yari Michelotti, Fiorentino (16/12)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

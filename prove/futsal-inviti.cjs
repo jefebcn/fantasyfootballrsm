@@ -85,6 +85,8 @@ const TIPI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
   // 2. Marco arriva dal link, si crea l'account e si iscrive: l'invito resta segnato
   await esci();
   await p.goto(link.replace(/^https?:\/\/[^/]+/, BASE), { waitUntil: 'load' }); await w(1300);
+  // sul runner lento la pagina puo' non essere ancora disegnata: si aspetta l'accesso o il modulo, non un tempo fisso
+  await p.waitForSelector('[data-tab="up"], #fs-squadra');
   if (await p.$('[data-tab="up"]')) await iscriviAccount('marco@e.it', 'Marco');
   await iscriviFutsal('Marco FC');
   let s = await mock();

@@ -54,10 +54,15 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   });
   await p.reload({ waitUntil: 'load' });
   await p.waitForSelector('[data-brevi]', { timeout: 8000 }).catch(() => {});
-  await p.waitForFunction(() => /Mario Rossi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
   const console1 = await p.evaluate(() => document.body.innerText);
   et(/Nomi brevi: spenti/.test(console1), 'la console mostra i nomi brevi spenti');
-  et(/Mario Rossi/.test(console1) && /Non vuole comparire/.test(console1), 'la richiesta del calciatore arriva in console');
+  // le richieste stanno nella scheda Consensi
+  await p.click('.adm-tabs [data-atab="consensi"]').catch(() => {});
+  await p.waitForFunction(() => /Mario Rossi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
+  const consensi1 = await p.evaluate(() => document.body.innerText);
+  et(/Mario Rossi/.test(consensi1) && /Non vuole comparire/.test(consensi1), 'la richiesta del calciatore arriva in console');
+  await p.click('.adm-tabs [data-atab="numeri"]').catch(() => {});
+  await p.waitForSelector('[data-brevi]', { timeout: 8000 }).catch(() => {});
 
   // un nome vero dal listone, per controllarlo prima e dopo
   const g = await p.evaluate(async () => { const S = await import('/src/state.js'); const x = S.base.players.find((q) => !q.doppioneDi); return { id: x.id, nome: x.name, cognome: x.lastName, iniziali: `${x.firstName[0]}.${x.lastName[0]}.` }; });

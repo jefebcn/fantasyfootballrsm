@@ -349,7 +349,7 @@ export const adminRegistro = {
  * chiavi del database su ogni telefono. Si manda un link per reimpostarla e
  * se la rifa' la persona — che e' anche l'unico modo in cui resta sua.
  */
-let aTab = 'numeri';        // 'numeri' | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' (solo proprietario)
+let aTab = 'numeri';        // 'numeri' | 'consensi' (solo proprietario) | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' (solo proprietario)
 let shopTutti = false;      // scheda Shop: solo gli ordini aperti, o anche consegnati e annullati
 let soloDaSistemare = true;  // scheda Formazioni: solo le squadre con qualcosa da fare
 // Le richieste dei calciatori, il registro dei passaggi e la sua verifica
@@ -806,7 +806,7 @@ function riservatezza(adesioni) {
     ${trovati.length ? `<div class="vlist">${trovati.map((p) => `<div class="adm-u"><span><b>${vero(p)}</b> <span class="small muted">${club(p)}</span></span>
       <button class="chip" data-escludi="${esc(p.id)}">Escludi</button></div>`).join('')}</div>` : ''}
   </div>
-  ${calciatori(adesioni)}`;
+  ${rimandoConsensi(adesioni)}`;
 }
 
 /**
@@ -824,6 +824,8 @@ function riservatezza(adesioni) {
  * «Verificato» rispondeva che mancava lo screenshot (Alex, 23/10).
  */
 const scelti = new Map();
+let ultimaScheda = '';      // l'ultima richiesta toccata: lì va lo screenshot incollato
+let incolla = null; let incollaMontato = false;
 
 /**
  * I personaggi del futsal (Alex, 15/12: si fanno da mercoledì 16/12): la
@@ -872,18 +874,142 @@ function chiaveStaff(a) {
   return `staff_${club?.id || 'x'}_${cognome || 'x'}`;
 }
 const chiaveStaffOk = (k) => /^staff_[a-z0-9]+_[a-z0-9]+$/.test(k || '');
-function calciatori(adesioni) {
-  const intest = '<b>Giocatori (calcio e futsal): il consenso</b><span class="small muted" style="display:block;margin:2px 0 8px">Dalla pagina <b>fantatitano.site/#/giocatori</b> e dal banner in Home. Vale solo quello che verifichi tu: il codice arriva in DM a @fantatitano dal profilo del calciatore, o te lo scrive la sua società.</span>';
-  if (adesioni === null) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Per vederle esegui nell'SQL Editor la SQL <b>041</b>.</p></div>`;
-  if (!adesioni) return `<div class="a-card">${intest}<p class="small muted" style="margin:0">Sto guardando…</p></div>`;
-  const stato = (a) => (a.ritirato_at ? 'ritirato' : a.stato || 'attesa');
-  const vecchia = (a) => stato(a) === 'attesa' && Date.now() - new Date(a.created_at).getTime() > 7 * 864e5;
-  const ver = adesioni.filter((a) => stato(a) === 'verificato');
-  const conta = `<div class="ades-conta"><div><b>${ver.filter((a) => a.scelta === 'aderisco').length}</b><span>ci stanno</span></div>
-    <div><b>${adesioni.filter((a) => stato(a) === 'attesa' && !vecchia(a)).length}</b><span>da verificare</span></div>
-    <div><b>${ver.filter((a) => a.scelta === 'escludimi').length}</b><span>non vogliono</span></div></div>`;
-  const ordine = { attesa: 0, verificato: 1, ritirato: 2, respinto: 3 };
-  return `<div class="a-card">${intest}${statBanner(adesioni)}${conta}${copertura(adesioni.filter((a) => !vecchia(a)), stato)}${resto(adesioni, stato, ordine, vecchia)}`;
+const statoAdes = (a) => (a.ritirato_at ? 'ritirato' : a.stato || 'attesa');
+// senza verifica da piu' di 7 giorni: il codice non e' mai arrivato (13/12, i nomi a caso). Non si
+// cancellano (il registro dei consensi resta intero): scendono in fondo, chiuse
+const vecchiaAdes = (a) => statoAdes(a) === 'attesa' && Date.now() - new Date(a.created_at).getTime() > 7 * 864e5;
+const daVerificareN = (adesioni) => (adesioni || []).filter((a) => statoAdes(a) === 'attesa' && !vecchiaAdes(a)).length;
+
+/**
+ * Nei Numeri resta solo un rimando: i consensi hanno la loro scheda (Alex,
+ * 16/12: «dal computer faccio fatica a capire chi devo verificare»).
+ */
+function rimandoConsensi(adesioni) {
+  if (!Array.isArray(adesioni)) return '';
+  const n = daVerificareN(adesioni);
+  const si = adesioni.filter((a) => statoAdes(a) === 'verificato' && a.scelta === 'aderisco').length;
+  return `<div class="a-card ades-rimando${n ? ' on' : ''}"><b>Consensi dei giocatori</b>
+    <span class="small muted">${n ? `<b>${n}</b> da verificare · ` : 'Niente da verificare · '}${si} ci stanno</span>
+    <div class="azioni"><button class="chip" data-atab="consensi">Apri i consensi</button></div></div>`;
+}
+
+/**
+ * LA SCHEDA DEI CONSENSI (Alex, 16/12: «ristrutturiamo, soprattutto dal
+ * computer: chi devo verificare, chi ha dato l'approvazione, dove metto lo
+ * screenshot di Instagram»). Dall'alto: i numeri, la ricerca (il codice del
+ * DM), le richieste DA VERIFICARE una per scheda coi tre passi (chi è, lo
+ * screenshot, come l'hai verificato), poi gli APPROVATI in tabella, i chiusi,
+ * le mai confermate, e in fondo copertura del listone, banner e registro.
+ * Lo screenshot si trascina sulla scheda o si incolla (⌘V / Ctrl+V).
+ */
+let cercaAdes = '';
+function consensi(adesioni) {
+  const intest = '<div class="a-sec adm-titolo"><b>Consensi dei giocatori</b><span>calcio e futsal</span></div><p class="small muted ades-intro">Arrivano da <b>fantatitano.site/#/giocatori</b> e dal banner in Home. Vale solo quello che verifichi tu: il codice arriva in DM a @fantatitano dal profilo del calciatore, o te lo scrive la sua società.</p>';
+  if (adesioni === null) return `<div class="ades-pagina">${intest}<p class="small muted">Per vederle esegui nell'SQL Editor la SQL <b>041</b>.</p></div>`;
+  if (!adesioni) return `<div class="ades-pagina">${intest}<p class="small muted">Sto guardando…</p></div>`;
+  const stato = statoAdes; const vecchia = vecchiaAdes;
+  const attesa = adesioni.filter((a) => stato(a) === 'attesa' && !vecchia(a));
+  const fatti = adesioni.filter((a) => stato(a) === 'verificato');
+  const chiusi = adesioni.filter((a) => stato(a) === 'ritirato' || stato(a) === 'respinto');
+  const vecchie = adesioni.filter(vecchia);
+  const conta = `<div class="ades-conta ades-conta4 ades-kpi">
+    <div class="att"><b>${attesa.length}</b><span>da verificare</span></div>
+    <div><b>${fatti.filter((a) => a.scelta === 'aderisco').length}</b><span>ci stanno</span></div>
+    <div><b>${fatti.filter((a) => a.scelta === 'escludimi').length}</b><span>non vogliono</span></div>
+    <div><b>${chiusi.length}</b><span>ritirati o respinti</span></div></div>`;
+  const cerca = `<input class="field-input ades-cerca" id="ades-cerca" type="search" placeholder="Cerca per codice, nome, Instagram o squadra" value="${esc(cercaAdes)}" autocomplete="off" spellcheck="false">`;
+  const sez = (titolo, n, sotto, corpo, cls = '') => `<section class="ades-sez ${cls}"><div class="a-sec"><b>${titolo}</b><span>${n}${sotto ? ` · ${sotto}` : ''}</span></div>${corpo}</section>`;
+  const da = sez('Da verificare', attesa.length, attesa.length ? 'le più recenti prima' : '',
+    attesa.length ? `<div class="ades-griglia">${attesa.map((a) => schedaAdes(a)).join('')}</div>`
+      : '<p class="small muted ades-vuoto">Nessuna richiesta da verificare. Quando arriva un codice in DM, cercalo qui sopra.</p>', 'ades-da');
+  const ok = sez('Approvati', fatti.length, 'verificati da te', fatti.length ? tabellaAdes(fatti) : '<p class="small muted ades-vuoto">Nessuno, per ora.</p>', 'ades-ok');
+  const chiusiH = chiusi.length ? `<details class="ades-chiusi"><summary class="small">Ritirati o respinti: <b>${chiusi.length}</b></summary>${tabellaAdes(chiusi)}</details>` : '';
+  const mai = vecchie.length ? `<details class="ades-mai"><summary class="small">Mai confermate: <b>${vecchie.length}</b> ${vecchie.length === 1 ? 'richiesta' : 'richieste'} senza codice da più di 7 giorni</summary><div class="ades-griglia">${vecchie.slice(0, 40).map((a) => schedaAdes(a)).join('')}</div></details>` : '';
+  const reg = cache.registro; const integro = cache.integro;
+  const registro = `<div class="a-card ades-reg"><b>Registro dei consensi</b><span class="small">${reg == null ? 'Esegui la SQL <b>044</b>'
+    : `<b>${reg.length}</b> ${reg.length === 1 ? 'passaggio' : 'passaggi'} · ${integro ? (integro.integro ? '<b class="ok">catena integra</b>' : `<b class="ko">catena rotta alla riga ${integro.prima_rotta}</b>`) : 'verifica non disponibile'}`}</span>
+    <div class="azioni"><button class="chip" data-ades-csv="consensi">Scarica consensi (CSV)</button><button class="chip" data-ades-csv="registro">Scarica registro (CSV)</button></div></div>`;
+  return `<div class="ades-pagina">${intest}${conta}${cerca}${da}${ok}${chiusiH}${mai}
+    <div class="ades-fondo"><div class="a-card"><b>Sul listone</b>${copertura(adesioni.filter((a) => !vecchia(a)), stato)}</div>
+      <div class="ades-fondo-dx"><div class="a-card">${statBanner(adesioni)}</div>${registro}</div></div></div>`;
+}
+
+/** Il testo su cui si cerca: nome, codice, Instagram, squadra e il giocatore legato. */
+function testoAdes(a) {
+  const l = a.player_id && chiE(a.player_id);
+  return [a.nome, a.codice, a.instagram, a.squadra, l && `${l.cognome} ${l.nome}`].filter(Boolean).join(' ').toLowerCase();
+}
+const nascostaAdes = (a) => (cercaAdes.trim() && !testoAdes(a).includes(cercaAdes.trim().toLowerCase()) ? ' hidden' : '');
+/** Il profilo Instagram scritto nel modulo, come indirizzo (solo lettere, numeri, punto e trattino basso). */
+function profiloIg(ig) {
+  const u = String(ig || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
+  return /^[A-Za-z0-9._]{1,30}$/.test(u) ? u : '';
+}
+
+/** Una richiesta da verificare: chi è, i tre passi, la conferma. */
+function schedaAdes(a) {
+  const st = statoAdes(a);
+  const memo = scelti.get(String(a.id)) || {};
+  const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
+  const futsal = delFutsal(a);
+  const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
+    a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
+    a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : '',
+    /^Personaggio/.test(a.nota || '') ? 'Personaggio' : ''].filter(Boolean);
+  const ig = profiloIg(a.instagram);
+  const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
+  const chi = staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
+      <input class="field-input mono" id="ades-staff-${a.id}" data-ades-gioc="${a.id}" data-staff="1" value="${esc(memo.pid || chiaveStaff(a))}" autocomplete="off" spellcheck="false">
+      <span class="small muted">Non è nel listone: con questa chiave va in STAFF_ATTIVI (src/config.js) e compare nella scheda della squadra.</span>
+      ${ruoloStaff(a) ? '' : `<span class="small">Ha usato il modulo da giocatore (testo ${esc((a.versione || '').split(' · ')[0] || '?')}): il ruolo nello staff lo scrivi tu in STAFF_ATTIVI. <button class="chip" type="button" data-ades-giocatore="${a.id}">È un giocatore</button></span>`}`
+    : `<label class="lbl" for="ades-gioc-${a.id}">Quale giocatore del listone è</label>
+      <select class="field-input" id="ades-gioc-${a.id}" data-ades-gioc="${a.id}">${lista.map(({ p }) =>
+    `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(p.cognome)} ${esc(p.nome)}${p.numero ? ` · ${esc(p.numero)}` : ''} · ${esc(p.squadra)}</option>`).join('')}${/^Personaggio/.test(a.nota || '') && !futsal ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
+      ${futsal ? '<span class="small muted">Giocatore del futsal: la chiave del personaggio è il suo id (per PERSONAGGI_ATTIVI e il file nel bucket).</span>' : ''}`;
+  const passi = st === 'attesa' ? `<ol class="ades-passi">
+      <li><span class="n">1</span><div>${chi}</div></li>
+      <li><span class="n">2</span><div><span class="lbl">Screenshot del messaggio (obbligatorio)</span>
+        <label class="ades-drop${memo.file ? ' pieno' : ''}" data-ades-drop="${a.id}" tabindex="0">
+          <input type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
+          ${memo.file ? `${memo.url ? `<img src="${esc(memo.url)}" alt="">` : ''}<span><b>${esc(memo.file.name || 'screenshot')} ✓</b><small>Allegato · tocca per cambiarlo</small></span>`
+    : `<span>${icon('img', 'ic')}<b>Trascina qui lo screenshot</b><small>o incollalo (⌘V / Ctrl+V) dopo aver toccato la scheda, o tocca per sceglierlo</small></span>`}
+        </label></div></li>
+      <li><span class="n">3</span><div><span class="lbl">Come l'hai verificato</span>
+        <div class="azioni"><button class="chip primario" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div></div></li>
+    </ol>` : '';
+  return `<div class="adm-ades ades-scheda" data-ades-scheda="${a.id}"${nascostaAdes(a)}>
+      <div class="riga1"><b>${esc(a.nome)}</b><span class="stato-ades ${st}">${vecchiaAdes(a) ? 'Senza codice da 7 giorni' : 'Da verificare'}</span></div>
+      <div class="ades-cod">${a.codice ? `<span>Codice <b class="mono">${esc(a.codice)}</b></span>` : '<span class="muted">Senza codice</span>'}
+        ${ig ? `<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">@${esc(ig)}</a>` : a.instagram ? `<span>${esc(a.instagram)}</span>` : '<span class="muted">senza Instagram</span>'}
+        <span class="muted">${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}</span></div>
+      <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+      ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
+      ${passi}
+      <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a></div>
+    </div>`;
+}
+
+/** Approvati e chiusi: una riga ciascuno, colonne dal computer. */
+function tabellaAdes(lista) {
+  const riga = (a) => {
+    const st = statoAdes(a);
+    const l = a.player_id && chiE(a.player_id);
+    const staff = ruoloStaff(a);
+    const come = a.verificato_come ? (a.verificato_come === 'societa' ? 'dalla società' : 'via Instagram') : '';
+    const pill = { verificato: 'Verificato', respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
+    const togli = st === 'ritirato' && /^Personaggio/.test(a.nota || '') && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
+      ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da ${STAFF_ATTIVI[a.player_id] ? 'STAFF_ATTIVI' : 'PERSONAGGI_ATTIVI'} (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : '';
+    return `<div class="adm-ades ades-riga" data-ades-riga="${a.id}"${nascostaAdes(a)}>
+      <div class="c-nome"><b>${esc(a.nome)}</b><span class="small muted">${a.codice ? `<span class="mono">${esc(a.codice)}</span> · ` : ''}${esc(a.instagram || 'senza Instagram')}</span></div>
+      <div class="c-gioc">${l ? `<b>${esc(l.cognome)} ${esc(l.nome)}</b><span class="small muted">${esc(l.squadra)}${/^f\d+$/.test(l.id) ? ` · <span class="mono">${esc(l.id)}</span>` : ''}</span>`
+    : staff || a.player_id ? `<b>Staff</b><span class="small muted mono">${esc(a.player_id || '')}</span>` : `<span class="small muted">${esc(a.squadra || '')}</span>`}</div>
+      <div class="c-scelta"><span class="tag-sc ${a.scelta === 'aderisco' ? 'si' : 'no'}">${a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole'}</span>${/^Personaggio/.test(a.nota || '') ? '<span class="small muted">personaggio</span>' : ''}</div>
+      <div class="c-quando"><span class="stato-ades ${st}">${pill}</span><span class="small muted">${come}${a.verificato_at ? ` · ${new Date(a.verificato_at).toLocaleDateString('it-IT')}` : ''}${st === 'ritirato' ? ` · ritirato il ${new Date(a.ritirato_at).toLocaleDateString('it-IT')}` : ''}</span></div>
+      <div class="azioni c-az"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
+      ${togli}
+    </div>`;
+  };
+  return `<div class="ades-tabella"><div class="ades-th"><span>Richiesta</span><span>Giocatore</span><span>Scelta</span><span>Verifica</span><span></span></div>${lista.map(riga).join('')}</div>`;
 }
 
 /**
@@ -913,58 +1039,6 @@ function copertura(adesioni, stato) {
     <div class="ades-barra" role="img" aria-label="${pct(n)}% del listone"><i style="width:${pct(n)}%"></i><i class="att" style="width:${pct(attesa.length)}%"></i></div>
     <div class="ades-club">${club.map((c) => `<span${c.n ? ' class="si"' : ''}>${esc(c.nome)} <b>${c.n}/${c.tot}</b>${c.att ? ` <small>+${c.att}</small>` : ''}</span>`).join('')}</div>
   </div>`;
-}
-
-function resto(adesioni, stato, ordine, vecchia) {
-  const una = (a) => {
-    const st = stato(a);
-    const pill = { attesa: 'Da verificare', verificato: `Verificato${a.verificato_come ? ` · ${a.verificato_come === 'societa' ? 'società' : 'Instagram'}` : ''}`, respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
-    const legato = a.player_id && chiE(a.player_id);
-    // staff: dalla nota (modulo p2) o scelto qui, per chi ha usato il modulo da giocatore (Amati, 11/12)
-    const memo = scelti.get(String(a.id)) || {};
-    const staff = ruoloStaff(a) || (memo.staff ? 'Staff' : '');
-    // del futsal: squadra «… Futsal» dal modulo, o giocatore del futsal (id «f…») segnato a mano (Rossini, 02/12)
-    const futsal = delFutsal(a);
-    const tags = [futsal && !/ Futsal$/.test(a.squadra || '') ? `${a.squadra} Futsal` : a.squadra, a.scelta === 'aderisco' ? 'Ci sto' : 'Non vuole comparire',
-      a.scelta === 'aderisco' ? (a.sponsor ? 'Sponsor sì' : 'Sponsor no') : '',
-      a.maggiorenne === false ? `Minorenne · genitore ${a.genitore || '?'}` : a.maggiorenne ? 'Maggiorenne' : ''].filter(Boolean);
-    const lista = candidati(a); const voluto = lista.some(({ p }) => p.id === memo.pid) ? memo.pid : lista[0]?.p.id;
-    const scegli = st === 'attesa' && staff ? `<label class="lbl" for="ades-staff-${a.id}">${esc(staff)}: la chiave del suo personaggio</label>
-      <input class="field-input mono" id="ades-staff-${a.id}" data-ades-gioc="${a.id}" data-staff="1" value="${esc(memo.pid || chiaveStaff(a))}" autocomplete="off" spellcheck="false">
-      <span class="small muted">Non è nel listone: con questa chiave va in STAFF_ATTIVI (src/config.js) e compare nella scheda della squadra.</span>
-      ${ruoloStaff(a) ? '' : `<span class="small">Ha usato il modulo da giocatore (testo ${esc((a.versione || '').split(' · ')[0] || '?')}): il ruolo nello staff lo scrivi tu in STAFF_ATTIVI. <button class="chip" type="button" data-ades-giocatore="${a.id}">È un giocatore</button></span>`}
-      <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
-      <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
-      ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
-      <div class="azioni"><button class="chip" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>`
-      : st === 'attesa' ? `<select class="field-input" data-ades-gioc="${a.id}" aria-label="Quale giocatore è">${lista.map(({ p }) =>
-      `<option value="${esc(p.id)}"${p.id === voluto ? ' selected' : ''}>${esc(p.cognome)} ${esc(p.nome)}${p.numero ? ` · ${esc(p.numero)}` : ''} · ${esc(p.squadra)}</option>`).join('')}${/^Personaggio/.test(a.nota || '') && !futsal ? '<option value="__staff">Non è nel listone: allenatore o staff</option>' : ''}</select>
-      ${futsal ? '<span class="small muted">Giocatore del futsal: la chiave del personaggio è il suo id (per PERSONAGGI_ATTIVI e il file nel bucket).</span>' : ''}
-      <label class="lbl" for="ades-file-${a.id}">Screenshot del messaggio (obbligatorio)</label>
-      <input class="field-input" type="file" accept="image/*" id="ades-file-${a.id}" data-ades-file="${a.id}">
-      ${memo.file ? `<span class="small">Allegato: <b>${esc(memo.file.name || 'screenshot')}</b> ✓</span>` : ''}
-      <div class="azioni"><button class="chip" data-ades-ver="${a.id}|instagram">Verificato via Instagram</button><button class="chip" data-ades-ver="${a.id}|societa">Dalla società</button><button class="chip" data-ades-resp="${a.id}">Non è lui</button></div>` : '';
-    return `<div class="adm-ades">
-      <div class="riga1"><b>${esc(a.nome)}</b><span class="stato-ades ${st}">${pill}</span></div>
-      <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <span class="small muted">${a.codice ? `Codice <b class="mono">${esc(a.codice)}</b> · ` : ''}${a.instagram ? `${esc(a.instagram)} · ` : 'senza Instagram · '}${new Date(a.created_at).toLocaleDateString('it-IT')}${a.versione ? ` · testo ${esc(a.versione.split(' · ')[0])}` : ''}${legato ? ` · è ${esc(legato.cognome)} ${esc(legato.nome)}${futsal ? ` (futsal, <b class="mono">${esc(legato.id)}</b>)` : ''}` : staff && a.player_id ? ` · staff <b class="mono">${esc(a.player_id)}</b>` : ''}</span>
-      ${a.contatto || a.nota ? `<span class="small">${esc([a.contatto, a.nota].filter(Boolean).join(' · '))}</span>` : ''}
-      ${st === 'ritirato' && /^Personaggio/.test(a.nota || '') && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
-    ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da ${STAFF_ATTIVI[a.player_id] ? 'STAFF_ATTIVI' : 'PERSONAGGI_ATTIVI'} (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : ''}
-      ${scegli}
-      <div class="azioni"><a class="chip" href="#/consenso/${a.id}">Attestato</a>${st === 'verificato' ? `<button class="chip" data-ades-rit="${a.id}">Ha ritirato il consenso</button>` : ''}</div>
-    </div>`;
-  };
-  // senza verifica da piu' di 7 giorni: il codice non e' mai arrivato (13/12, i nomi a caso). Non si
-  // cancellano (il registro dei consensi resta intero): scendono qui sotto, chiuse
-  const righe = adesioni.filter((a) => !vecchia(a)).sort((x, y) => ordine[stato(x)] - ordine[stato(y)]).slice(0, 40).map(una).join('');
-  const vecchie = adesioni.filter(vecchia);
-  const mai = vecchie.length ? `<details class="ades-mai"><summary class="small">Mai confermate: <b>${vecchie.length}</b> ${vecchie.length === 1 ? 'richiesta' : 'richieste'} senza codice da più di 7 giorni</summary>${vecchie.slice(0, 40).map(una).join('')}</details>` : '';
-  const reg = cache.registro; const ok = cache.integro;
-  const registro = `<div class="ades-reg"><span class="small">${reg == null ? 'Registro: esegui la SQL <b>044</b>'
-    : `Registro: <b>${reg.length}</b> ${reg.length === 1 ? 'passaggio' : 'passaggi'} · ${ok ? (ok.integro ? '<b class="ok">catena integra</b>' : `<b class="ko">catena rotta alla riga ${ok.prima_rotta}</b>`) : 'verifica non disponibile'}`}</span>
-    <div class="azioni"><button class="chip" data-ades-csv="consensi">Scarica consensi (CSV)</button><button class="chip" data-ades-csv="registro">Scarica registro (CSV)</button></div></div>`;
-  return `${registro}${adesioni.length ? `<div>${righe}</div>${mai}` : '<p class="small muted" style="margin:0">Nessuna richiesta, per ora.</p>'}</div>`;
 }
 
 /**
@@ -1395,7 +1469,8 @@ export const adminConsole = {
         <p class="small muted">Il primo amministratore si nomina dal database, non da qui: se si potesse dall'app, chiunque si darebbe i poteri da solo.</p></div></main>`;
     }
     const barra = `<div class="segwrap adm-tabs"><div class="seg seg-cls">
-      <button class="${aTab === 'numeri' ? 'on' : ''}" data-atab="numeri">Numeri</button>
+      <button class="${aTab === 'numeri' ? 'on' : ''}" data-atab="numeri">Numeri</button>${S.isOwner() ? `
+      <button class="${aTab === 'consensi' ? 'on' : ''}" data-atab="consensi">Consensi${daVerificareN(cache.adesioni) ? ` <small class="adm-tab-n">${daVerificareN(cache.adesioni)}</small>` : ''}</button>` : ''}
       <button class="${aTab === 'formazioni' ? 'on' : ''}" data-atab="formazioni">Consegne</button>
       <button class="${aTab === 'persone' ? 'on' : ''}" data-atab="persone">Persone</button>
       <button class="${aTab === 'squadre' ? 'on' : ''}" data-atab="squadre">Squadre</button>
@@ -1418,6 +1493,7 @@ export const adminConsole = {
         <section class="d-isc">${andamento(cache.persone)}</section>
       </div>`;
     }
+    else if (aTab === 'consensi') corpo = S.isOwner() ? consensi(cache.adesioni) : '';
     else if (aTab === 'formazioni') corpo = formazioni(cache.formazioni ?? null);
     else if (aTab === 'persone') {
       corpo = `${giochiConteggi(cache.giochi)}${daConfermare(cache.daConfermare)}<input class="field-input" id="adm-cerca" placeholder="Cerca per nome o e-mail" value="${esc(cerca)}" autocomplete="off">
@@ -1443,7 +1519,7 @@ export const adminConsole = {
     const carica = async () => {
       try {
         if (aTab === 'numeri' && !cache.numeri) { cache.numeri = await S.adminRiepilogo(); ctx.render(); }
-        if (aTab === 'numeri' && cache.adesioni === undefined && S.isOwner()) { await ricaricaConsensi(); ctx.render(); }
+        if ((aTab === 'numeri' || aTab === 'consensi') && cache.adesioni === undefined && S.isOwner()) { await ricaricaConsensi(); ctx.render(); }
         if (aTab === 'numeri' && cache.errori === undefined) { cache.errori = await S.caricaErrori(7); ctx.render(); }
         if (aTab === 'numeri' && cache.duello === undefined) { cache.duello = await S.adminDuelloConteggi(14); ctx.render(); }
         if (aTab === 'numeri' && cache.inviti === undefined) { cache.inviti = await S.adminTraguardoInviti(); ctx.render(); }
@@ -1523,16 +1599,58 @@ export const adminConsole = {
       const f = e.target.closest('[data-ades-file]'); const g = e.target.closest('[data-ades-gioc]');
       const id = f?.dataset.adesFile || g?.dataset.adesGioc; if (!id) return;
       const memo = scelti.get(id) || {};
-      if (f && f.files?.[0]) memo.file = f.files[0];
+      if (f && f.files?.[0]) { metti(id, f.files[0]); return; }
       if (g) memo.pid = g.value;
       // «allenatore o staff» dal menu: la riga diventa quella dello staff, con la chiave proposta
       if (g && g.value === '__staff') { memo.staff = true; memo.pid = undefined; scelti.set(id, memo); ctx.render(); return; }
       scelti.set(id, memo);
     });
+    // LO SCREENSHOT DAL COMPUTER (Alex, 16/12): si trascina sulla scheda o si
+    // incolla (⌘V / Ctrl+V) dopo averla toccata; con una sola richiesta da
+    // verificare va a quella. Si vede subito in piccolo, prima di confermare.
+    function metti(id, file) {
+      if (!file || !/^image\//.test(file.type || '')) { ctx.toast('Serve un\'immagine: lo screenshot del messaggio'); return; }
+      const memo = scelti.get(id) || {};
+      if (memo.url) URL.revokeObjectURL(memo.url);
+      memo.file = file; memo.url = URL.createObjectURL(file);
+      // il giocatore scelto nel menu resta quello, anche dopo il ridisegno
+      const g = root.querySelector(`[data-ades-gioc="${id}"]`); if (g && g.value && g.value !== '__staff') memo.pid = g.value;
+      scelti.set(id, memo); ultimaScheda = id; ctx.render();
+    }
+    const corpoMain = root.querySelector('main');
+    corpoMain.addEventListener('dragover', (e) => { const z = e.target.closest('[data-ades-drop]'); if (!z) return; e.preventDefault(); z.classList.add('sopra'); });
+    corpoMain.addEventListener('dragleave', (e) => { e.target.closest('[data-ades-drop]')?.classList.remove('sopra'); });
+    corpoMain.addEventListener('drop', (e) => {
+      const z = e.target.closest('[data-ades-drop]'); if (!z) return;
+      e.preventDefault(); metti(z.dataset.adesDrop, e.dataTransfer?.files?.[0]);
+    });
+    corpoMain.addEventListener('focusin', (e) => { const sc = e.target.closest('[data-ades-scheda]'); if (sc) ultimaScheda = sc.dataset.adesScheda; });
+    corpoMain.addEventListener('pointerdown', (e) => { const sc = e.target.closest('[data-ades-scheda]'); if (sc) ultimaScheda = sc.dataset.adesScheda; });
+    incolla = (e) => {
+      if (aTab !== 'consensi' || !root.isConnected) return;
+      const file = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type));
+      if (!file) return;
+      const schede = [...root.querySelectorAll('[data-ades-scheda]')].filter((x) => !x.hidden && x.querySelector('[data-ades-drop]'));
+      const id = schede.some((x) => x.dataset.adesScheda === ultimaScheda) ? ultimaScheda : schede.length === 1 ? schede[0].dataset.adesScheda : '';
+      if (!id) { ctx.toast('Tocca prima la richiesta a cui va lo screenshot, poi incollalo'); return; }
+      e.preventDefault(); metti(id, file);
+    };
+    if (!incollaMontato) { document.addEventListener('paste', (e) => incolla?.(e)); incollaMontato = true; }
+    // la ricerca filtra subito, senza ridisegnare (il cursore resta nel campo)
+    const ca = root.querySelector('#ades-cerca');
+    if (ca) {
+      ca.oninput = () => {
+        cercaAdes = ca.value; const q = cercaAdes.trim().toLowerCase();
+        for (const el of root.querySelectorAll('[data-ades-scheda],[data-ades-riga]')) {
+          const a = (cache.adesioni || []).find((x) => String(x.id) === (el.dataset.adesScheda || el.dataset.adesRiga));
+          el.hidden = !!q && !!a && !testoAdes(a).includes(q);
+        }
+      };
+    }
     root.querySelector('main').addEventListener('click', async (e) => {
       const t = e.target.closest('[data-atab]');
       // Attività si rilegge a ogni tocco: il giorno del lancio i numeri cambiano di minuto in minuto
-      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; ctx.render(); return; }
+      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; if (aTab === 'consensi' && Array.isArray(cache.adesioni)) ricaricaConsensi().then(() => ctx.render()).catch(() => {}); ctx.render(); return; }
       const sf = e.target.closest('[data-shop-filtro]');
       if (sf) { shopTutti = sf.dataset.shopFiltro === 'tutti'; cache.shop = undefined; ctx.render(); return; }
       const ss = e.target.closest('[data-shop-stato]');

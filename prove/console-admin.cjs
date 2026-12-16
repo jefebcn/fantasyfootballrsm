@@ -64,14 +64,14 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   const num = await p.evaluate(() => ({
     schede: document.querySelectorAll('.adm-numeri .adm-n').length,
     testo: document.body.innerText.replace(/\n/g, ' '),
-    tab: [...document.querySelectorAll('[data-atab]')].map((x) => x.innerText.trim()),
+    tab: [...document.querySelectorAll('.adm-tabs [data-atab]')].map((x) => x.innerText.trim()),
   }));
   et(num.schede >= 6, `da amministratore la console mostra i numeri (${num.schede} riquadri)`);
   // Sei da quando ci sono le formazioni (046), cinque dallo sponsor (017): il numero e' qui
   // perche' una scheda che sparisce senza che nessuno se ne accorga e' un
-  // pezzo di console che smette di esistere. Qui entra il proprietario: otto,
-  // con Attività (076), che gli altri admin non hanno (prove/attivita-admin.cjs).
-  et(num.tab.length === 8 && /Shop/i.test(num.tab.join(' ')) && /Sponsor/i.test(num.tab.join(' ')) && /Consegne/i.test(num.tab.join(' ')) && /Attivit/i.test(num.tab.join(' ')), `con otto schede (${num.tab.join(', ')})`);
+  // pezzo di console che smette di esistere. Qui entra il proprietario: nove,
+  // con Attività (076) e Consensi (16/12), che gli altri admin non hanno (prove/attivita-admin.cjs).
+  et(num.tab.length === 9 && /Consensi/i.test(num.tab.join(' ')) && /Shop/i.test(num.tab.join(' ')) && /Sponsor/i.test(num.tab.join(' ')) && /Consegne/i.test(num.tab.join(' ')) && /Attivit/i.test(num.tab.join(' ')), `con nove schede (${num.tab.join(', ')})`);
   // Le etichette escono in maiuscolo: il CSS ha text-transform e innerText
   // restituisce il testo RESO. Confronto senza distinguere le maiuscole.
   et(/iscritti/i.test(num.testo) && /leghe/i.test(num.testo), 'fra cui iscritti e leghe');

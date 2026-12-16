@@ -147,7 +147,6 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'academy_11', file: 'giocatori/academy_11.webp', nome: 'Forcellini', numero: 2 },
   { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
   { id: 'murata_2', file: 'giocatori/murata_2.webp', nome: 'Olivieri', numero: 99 },
-  { id: 'cailungo_8', file: 'giocatori/cailungo_8.webp', nome: 'Grieco', numero: 22 },
   { id: 'trepenne_8', file: 'giocatori/trepenne_8.webp', nome: 'Ruiz', numero: 33 },
   { id: 'sangiovanni_26', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
   { id: 'juvenes_10', file: 'giocatori/juvenes_10.webp', nome: 'Calp', numero: 32 },
@@ -216,7 +215,6 @@ export const PERSONAGGI_ATTIVI = {
   academy_11: 'giocatori/academy_11.webp', // Samuele Forcellini (FT-68L9, 04/12)
   folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
   murata_2: 'giocatori/murata_2.webp', // Alberto Olivieri (FT-T5RT, 04/12)
-  cailungo_8: 'giocatori/cailungo_8.webp', // Cristian Grieco (FT-3FT7, 04/12)
   trepenne_8: 'giocatori/trepenne_8.webp', // Brian Joel Ruiz (FT-AK2Z, 04/12)
   sangiovanni_26: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12)
   juvenes_10: 'giocatori/juvenes_10.webp', // Santiago Tomas Calp (FT-PUNY, 04/12)

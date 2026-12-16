@@ -165,6 +165,21 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   const fsv = await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori.find((y) => y.id === 9042); return { stato: x?.stato, pid: x?.player_id, tot: document.querySelector('.ades-tot')?.innerText || '' }; });
   et(fsv.stato === 'verificato' && fsv.pid === 'f88' && /Futsal 1\/\d+/.test(fsv.tot), `verificato il giocatore del futsal: chiave f88 e conta nel totale (${JSON.stringify(fsv)})`);
 
+  // ritiro e richiesta rifatta (Parisi, 16/12): l'avviso «togli il personaggio» solo se non c'è un'altra richiesta verificata
+  await p.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('fcs:mock')); const ieri = new Date(Date.now() - 864e5).toISOString();
+    s.tables.adesioni_giocatori.push(
+      { id: 9051, nome: 'Rifatto Vecchio', player_id: 'domagnano_9', stato: 'verificato', scelta: 'aderisco', nota: 'Personaggio · maglia 31', codice: 'FT-RIT1', verificato_come: 'instagram', verificato_at: ieri, ritirato_at: ieri, created_at: ieri },
+      { id: 9052, nome: 'Rifatto Nuovo', player_id: 'domagnano_9', stato: 'verificato', scelta: 'aderisco', nota: 'Personaggio · maglia 31', codice: 'FT-RIT2', verificato_come: 'instagram', verificato_at: ieri, created_at: ieri },
+      { id: 9053, nome: 'Ritirato Davvero', player_id: 'domagnano_23', stato: 'verificato', scelta: 'aderisco', nota: 'Personaggio · maglia 9', codice: 'FT-RIT3', verificato_come: 'instagram', verificato_at: ieri, ritirato_at: ieri, created_at: ieri });
+    localStorage.setItem('fcs:mock', JSON.stringify(s));
+  });
+  await p.reload({ waitUntil: 'load' });
+  await consensiTab();
+  await p.waitForFunction(() => /Ritirato Davvero/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {});
+  const avv = await p.evaluate(() => Object.fromEntries(['Rifatto Vecchio', 'Ritirato Davvero'].map((n) => { const r = [...document.querySelectorAll('.ades-riga')].find((x) => x.textContent.includes(n)); return [n, r ? !!r.querySelector('.pg-togli') : null]; })));
+  et(avv['Rifatto Vecchio'] === false && avv['Ritirato Davvero'] === true, `avviso del ritiro solo per chi non ha rifatto la richiesta (${JSON.stringify(avv)})`);
+
   et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
   await b.close();
   for (const t of ok) console.log('  ok  ' + t);

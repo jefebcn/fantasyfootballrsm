@@ -923,7 +923,7 @@ function consensi(adesioni) {
     attesa.length ? `<div class="ades-griglia">${attesa.map((a) => schedaAdes(a)).join('')}</div>`
       : '<p class="small muted ades-vuoto">Nessuna richiesta da verificare. Quando arriva un codice in DM, cercalo qui sopra.</p>', 'ades-da');
   const ok = sez('Approvati', fatti.length, 'verificati da te', fatti.length ? tabellaAdes(fatti) : '<p class="small muted ades-vuoto">Nessuno, per ora.</p>', 'ades-ok');
-  const chiusiH = chiusi.length ? `<details class="ades-chiusi"><summary class="small">Ritirati o respinti: <b>${chiusi.length}</b></summary>${tabellaAdes(chiusi)}</details>` : '';
+  const chiusiH = chiusi.length ? `<details class="ades-chiusi"><summary class="small">Ritirati o respinti: <b>${chiusi.length}</b></summary>${tabellaAdes(chiusi, adesioni)}</details>` : '';
   const mai = vecchie.length ? `<details class="ades-mai"><summary class="small">Mai confermate: <b>${vecchie.length}</b> ${vecchie.length === 1 ? 'richiesta' : 'richieste'} senza codice da più di 7 giorni</summary><div class="ades-griglia">${vecchie.slice(0, 40).map((a) => schedaAdes(a)).join('')}</div></details>` : '';
   const reg = cache.registro; const integro = cache.integro;
   const registro = `<div class="a-card ades-reg"><b>Registro dei consensi</b><span class="small">${reg == null ? 'Esegui la SQL <b>044</b>'
@@ -990,14 +990,16 @@ function schedaAdes(a) {
 }
 
 /** Approvati e chiusi: una riga ciascuno, colonne dal computer. */
-function tabellaAdes(lista) {
+function tabellaAdes(lista, tutte = lista) {
+  // un'altra richiesta valida per lo stesso giocatore (Parisi, 16/12): il personaggio resta
+  const rifatta = (a) => tutte.some((b) => b !== a && b.player_id === a.player_id && statoAdes(b) === 'verificato' && /^Personaggio/.test(b.nota || ''));
   const riga = (a) => {
     const st = statoAdes(a);
     const l = a.player_id && chiE(a.player_id);
     const staff = ruoloStaff(a);
     const come = a.verificato_come ? (a.verificato_come === 'societa' ? 'dalla società' : 'via Instagram') : '';
     const pill = { verificato: 'Verificato', respinto: 'Non è lui', ritirato: 'Ritirato' }[st];
-    const togli = st === 'ritirato' && /^Personaggio/.test(a.nota || '') && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
+    const togli = st === 'ritirato' && /^Personaggio/.test(a.nota || '') && !rifatta(a) && (PERSONAGGI_ATTIVI[a.player_id] || STAFF_ATTIVI[a.player_id])
       ? `<span class="small pg-togli">${icon('warn', 'ic sm')} Il personaggio è ancora nell'app: togli la riga da ${STAFF_ATTIVI[a.player_id] ? 'STAFF_ATTIVI' : 'PERSONAGGI_ATTIVI'} (src/config.js) e il file dal bucket, entro 7 giorni dal ritiro (${new Date(a.ritirato_at).toLocaleDateString('it-IT')})</span>` : '';
     return `<div class="adm-ades ades-riga" data-ades-riga="${a.id}"${nascostaAdes(a)}>
       <div class="c-nome"><b>${esc(a.nome)}</b><span class="small muted">${a.codice ? `<span class="mono">${esc(a.codice)}</span> · ` : ''}${esc(a.instagram || 'senza Instagram')}</span></div>

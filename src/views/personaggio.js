@@ -84,15 +84,21 @@ export const TESTO = `
   <h3>Cosa conserviamo</h3>
   <p>La tua scelta, il nome, la squadra, il numero di maglia o il ruolo nello staff, il profilo Instagram se lo hai dato, data e ora, l'indirizzo IP e il tipo di dispositivo da cui hai inviato, la versione di questo testo e come abbiamo verificato che sei tu, compreso lo screenshot del messaggio di verifica. Lo legge solo chi gestisce l'app. Lo teniamo finché il consenso vale e per 2 anni dopo un ritiro, come prova di cosa avevi scelto.</p>`;
 
-function esempi() {
-  const PERSONAGGI_ESEMPI = esempiPersonaggi((id) => S.playersById.get(id)?.lastName);
-  // fino a tre stanno tutti in vista: al centro e senza puntini
-  const pochi = PERSONAGGI_ESEMPI.length <= 3;
-  return `<div class="pg-giro${pochi ? ' pochi' : ''}" id="pg-giro">
-      ${PERSONAGGI_ESEMPI.map((e) => `<figure class="pg-es${e.stretto ? ' stretto' : ''}"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="${esc(e.nome ? `Il personaggio di ${e.nome}` : 'Un personaggio di esempio')}" width="104" height="128" loading="lazy" decoding="async">${e.nome
+// Due file da scorrere, ognuna per conto suo: sopra il calcio a 11, sotto il futsal (Alex, 16/12).
+// Fino a tre in una fila stanno tutti in vista, al centro.
+const FUTSAL_ID = /^f\d+$/;
+function fila(lista) {
+  if (!lista.length) return '';
+  const pochi = lista.length <= 3;
+  return `<div class="pg-giro${pochi ? ' pochi' : ''}">
+      ${lista.map((e) => `<figure class="pg-es${e.stretto ? ' stretto' : ''}"><img src="${esc(PERSONAGGI_URL + e.file)}" alt="${esc(e.nome ? `Il personaggio di ${e.nome}` : 'Un personaggio di esempio')}" width="104" height="128" loading="lazy" decoding="async">${e.nome
     ? `<figcaption>${esc(e.nome)}${e.numero ? ` <span>${esc(e.numero)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}
-    </div>
-    ${pochi ? '' : `<div class="pg-punti" aria-hidden="true">${PERSONAGGI_ESEMPI.map((_, i) => `<i${i < 3 ? ' class="on"' : ''}></i>`).join('')}</div>`}`;
+    </div>`;
+}
+function esempi() {
+  const tutti = esempiPersonaggi((id) => S.playersById.get(id)?.lastName);
+  const futsal = tutti.filter((e) => FUTSAL_ID.test(e.id || ''));
+  return `<div class="pg-file">${fila(tutti.filter((e) => !futsal.includes(e)))}${fila(futsal)}</div>`;
 }
 
 // La chat con @fantatitano. Il codice viaggia nel «ref» del link: Instagram
@@ -198,13 +204,6 @@ export const personaggio = {
     root.querySelectorAll('.pg-es img').forEach((img) => {
       if (img.complete && !img.naturalWidth) via(img); else img.addEventListener('error', () => via(img), { once: true });
     });
-    const giro = root.querySelector('#pg-giro');
-    giro?.addEventListener('scroll', () => {
-      const figs = giro.querySelectorAll('figure'); if (!figs.length) return;
-      const passo = figs[0].offsetWidth + 10; const primo = Math.round(giro.scrollLeft / passo);
-      const vis = Math.max(1, Math.floor(giro.clientWidth / passo));
-      root.querySelectorAll('.pg-punti i').forEach((p, i) => p.classList.toggle('on', i >= primo && i < primo + vis));
-    }, { passive: true });
 
     const f = root.querySelector('#pg');
     const btn = root.querySelector('#pg-invia');

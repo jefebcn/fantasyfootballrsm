@@ -203,6 +203,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f334', file: 'giocatori/f334.webp', nome: 'Cecchini', numero: 9 },
   { id: 'f361', file: 'giocatori/f361.webp', nome: 'Ercolani', numero: 88 },
   { id: 'f267', file: 'giocatori/f267.webp', nome: 'Burgagni', numero: 13 },
+  { id: 'f992', file: 'giocatori/f992.webp', nome: 'Menghi', numero: 3 },
+  { id: 'f417', file: 'giocatori/f417.webp', nome: 'Schiano', numero: 8 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -296,6 +298,8 @@ export const PERSONAGGI_ATTIVI = {
   f334: 'giocatori/f334.webp', // futsal · Lorenzo Cecchini, Juvenes (16/12)
   f361: 'giocatori/f361.webp', // futsal · Andrea Ercolani, La Fiorita (16/12)
   f267: 'giocatori/f267.webp', // futsal · Alexandro Burgagni, Cailungo (16/12)
+  f992: 'giocatori/f992.webp', // futsal · Mattia Menghi, Faetano (16/12)
+  f417: 'giocatori/f417.webp', // futsal · Lorenzo Schiano, Fiorentino (16/12)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

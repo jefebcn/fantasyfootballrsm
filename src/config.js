@@ -179,6 +179,25 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trefiori_23', file: 'giocatori/trefiori_23.webp', nome: 'Bernardi', numero: 10 },
   { id: 'cosmos_5', file: 'giocatori/cosmos_5.webp', nome: 'Rossi', numero: 3 },
   { id: 'murata_10', file: 'giocatori/murata_10.webp', nome: 'Baldazzi', numero: 4 },
+  { id: 'f234', file: 'giocatori/f234.webp', nome: 'Pelliccioni', numero: 6 },
+  { id: 'f990', file: 'giocatori/f990.webp', nome: 'Fortunati', numero: 2 },
+  { id: 'f720', file: 'giocatori/f720.webp', nome: 'Fortunati', numero: 13 },
+  { id: 'f80', file: 'giocatori/f80.webp', nome: 'Toccaceli', numero: 10 },
+  { id: 'f353', file: 'giocatori/f353.webp', nome: 'Pazzaglia', numero: 4 },
+  { id: 'f44', file: 'giocatori/f44.webp', nome: 'Moretti', numero: 8 },
+  { id: 'f147', file: 'giocatori/f147.webp', nome: 'Ercolani', numero: 7 },
+  { id: 'f145', file: 'giocatori/f145.webp', nome: 'Podeschi', numero: 7 },
+  { id: 'f180', file: 'giocatori/f180.webp', nome: 'Donati', numero: 4 },
+  { id: 'f261', file: 'giocatori/f261.webp', nome: 'Belloni', numero: 20 },
+  { id: 'f494', file: 'giocatori/f494.webp', nome: 'Ballarini', numero: 21 },
+  { id: 'f1215', file: 'giocatori/f1215.webp', nome: 'Abbruciati', numero: 15 },
+  { id: 'f286', file: 'giocatori/f286.webp', nome: 'Taddei', numero: 1 },
+  { id: 'f1051', file: 'giocatori/f1051.webp', nome: 'Semproli', numero: 11 },
+  { id: 'f215', file: 'giocatori/f215.webp', nome: 'Agostini', numero: 1 },
+  { id: 'f495', file: 'giocatori/f495.webp', nome: 'Littera', numero: 31 },
+  { id: 'f35', file: 'giocatori/f35.webp', nome: 'Contato', numero: 16 },
+  { id: 'f1226', file: 'giocatori/f1226.webp', nome: 'Tani', numero: 11 },
+  { id: 'f1000', file: 'giocatori/f1000.webp', nome: 'Timpani', numero: 11 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -248,6 +267,25 @@ export const PERSONAGGI_ATTIVI = {
   trefiori_23: 'giocatori/trefiori_23.webp', // Tommaso Bernardi (FT-WXUA, 11/12)
   cosmos_5: 'giocatori/cosmos_5.webp', // Francesco Rossi (FT-QY9U, 12/12)
   murata_10: 'giocatori/murata_10.webp', // Alberto Baldazzi (consenso in DM ad Alex, 15/12)
+  f234: 'giocatori/f234.webp', // futsal · Andrea Pelliccioni, Cosmos (16/12, codici verificati da Alex)
+  f990: 'giocatori/f990.webp', // futsal · Simone Fortunati, Faetano (16/12, codici verificati da Alex)
+  f720: 'giocatori/f720.webp', // futsal · Luca Fortunati, Faetano (16/12, codici verificati da Alex)
+  f80: 'giocatori/f80.webp', // futsal · Samuel Toccaceli, Pennarossa (16/12, codici verificati da Alex)
+  f353: 'giocatori/f353.webp', // futsal · Marco Pazzaglia, Folgore (16/12, codici verificati da Alex)
+  f44: 'giocatori/f44.webp', // futsal · Matteo Moretti, Libertas (16/12, codici verificati da Alex)
+  f147: 'giocatori/f147.webp', // futsal · Michele Ercolani, Folgore (16/12, codici verificati da Alex)
+  f145: 'giocatori/f145.webp', // futsal · Edoardo Podeschi, Virtus (16/12, codici verificati da Alex)
+  f180: 'giocatori/f180.webp', // futsal · Filippo Donati, Faetano (16/12, codici verificati da Alex)
+  f261: 'giocatori/f261.webp', // futsal · Fabio Belloni, Virtus (16/12, codici verificati da Alex)
+  f494: 'giocatori/f494.webp', // futsal · Thomas Ballarini, Folgore (16/12, codici verificati da Alex)
+  f1215: 'giocatori/f1215.webp', // futsal · Roberto Abbruciati, Folgore (16/12, codici verificati da Alex)
+  f286: 'giocatori/f286.webp', // futsal · Gabriele Taddei, Faetano (16/12, codici verificati da Alex)
+  f1051: 'giocatori/f1051.webp', // futsal · Mattia Semproli, Folgore (16/12, codici verificati da Alex)
+  f215: 'giocatori/f215.webp', // futsal · Davide Agostini, Domagnano (16/12, codici verificati da Alex)
+  f495: 'giocatori/f495.webp', // futsal · Nicholas Romeo Littera, Tre Penne (16/12, codici verificati da Alex)
+  f35: 'giocatori/f35.webp', // futsal · Andrea Contato, Fiorentino (16/12, codici verificati da Alex)
+  f1226: 'giocatori/f1226.webp', // futsal · Michele Tani, Murata (16/12, codici verificati da Alex)
+  f1000: 'giocatori/f1000.webp', // futsal · Davide Timpani, Pennarossa (16/12, codici verificati da Alex)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

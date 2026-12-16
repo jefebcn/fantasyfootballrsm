@@ -69,10 +69,19 @@
     {
       "source": "/coppia",
       "destination": "/coppia.html"
+    },
+    {
+      "source": "/gioco/",
+      "destination": "https://fantatitano-gioco.vercel.app/"
+    },
+    {
+      "source": "/gioco/:path*",
+      "destination": "https://fantatitano-gioco.vercel.app/:path*"
     }
   ],
   "redirects": [
     { "source": "/:p(personaggi|personaggio)", "destination": "/#/personaggio", "permanent": false },
+    { "source": "/gioco", "destination": "/gioco/", "permanent": false },
     {
       "source": "/:path*",
       "has": [

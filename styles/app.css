@@ -3116,6 +3116,8 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .sport-sw a{flex:1;text-align:center;text-decoration:none;color:var(--text-muted);font:600 13px var(--font-body);
   padding:9px 8px;border-radius:8px;min-height:38px;box-sizing:border-box}
 .sport-sw a.on{background:var(--primary);color:var(--on-primary)}
+/* THE GAME (Tre Torri, /gioco/): solo per il proprietario, in mezzo tra Calcio e Futsal */
+.sport-sw a.sport-gioco{color:var(--text);font-weight:800;letter-spacing:.5px}
 .fs .a-sec{margin-top:16px}
 .fs-hero{display:flex;flex-direction:column;gap:6px}
 .fs-hero h3{margin:2px 0 0}

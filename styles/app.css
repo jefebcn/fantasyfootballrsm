@@ -2876,9 +2876,8 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 .pg-giro.pochi .pg-es.stretto img{padding:15px 12px 8px}
 .pg-es figcaption{font:500 13px var(--font-display);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
 .pg-es figcaption span{color:var(--text-muted)}
-.pg-punti{display:flex;gap:5px;justify-content:center;margin:0 0 12px}
-.pg-punti i{width:6px;height:6px;border-radius:50%;background:var(--border-strong)}
-.pg-punti i.on{background:var(--primary)}
+.pg-file{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.pg-file .pg-giro{margin-bottom:0}
 .pg-avviso{color:var(--negative-ink, #e5484d)}
 .pg-cod{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .pg-cod p{margin:0;line-height:1.45}

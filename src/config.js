@@ -179,6 +179,9 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trefiori_23', file: 'giocatori/trefiori_23.webp', nome: 'Bernardi', numero: 10 },
   { id: 'cosmos_5', file: 'giocatori/cosmos_5.webp', nome: 'Rossi', numero: 3 },
   { id: 'murata_10', file: 'giocatori/murata_10.webp', nome: 'Baldazzi', numero: 4 },
+  { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
+  { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
+  { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -245,6 +248,9 @@ export const PERSONAGGI_ATTIVI = {
   trefiori_23: 'giocatori/trefiori_23.webp', // Tommaso Bernardi (FT-WXUA, 11/12)
   cosmos_5: 'giocatori/cosmos_5.webp', // Francesco Rossi (FT-QY9U, 12/12)
   murata_10: 'giocatori/murata_10.webp', // Alberto Baldazzi (consenso in DM ad Alex, 15/12)
+  f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
+  f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
+  academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

@@ -23,7 +23,6 @@ const lista = [
   ['7-futsal', f(`${REPO}/media/icone/futsal/pallone.svg`), 'futsal'],
   ['8-novita', f(`${ICO}/ico_lega_premi.png`)],
   ['9-giocatore-giornata', f(`${ICO}/ico_lega_rose.png`)],
-  ['9b-giocatore-giornata-podio', f(`${ICO}/ico_lega_classifica.png`)],
 ];
 
 const html = (img, tipo) => {

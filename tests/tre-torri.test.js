@@ -47,6 +47,11 @@ test('tre torri: /gioco/ e i suoi file vengono dal deploy del gioco', () => {
   const rw = (s) => conf.rewrites.find((x) => x.source === s)?.destination;
   assert.equal(rw('/gioco/'), `${DEPLOY}/`);
   assert.equal(rw('/gioco/:path*'), `${DEPLOY}/:path*`);
+  // le cartelle del gioco (/gioco/nuova/, /gioco/tre-torri/) finiscono con la barra: «:path*» da solo non le prende
+  // (16/12: /gioco/nuova/ dava la pagina non trovata dell'app), serve la regola con la barra, prima dell'altra
+  assert.equal(rw('/gioco/:path*/'), `${DEPLOY}/:path*/`);
+  const i = (s) => conf.rewrites.findIndex((x) => x.source === s);
+  assert.ok(i('/gioco/:path*/') < i('/gioco/:path*'), 'la regola con la barra va prima');
 });
 
 test('tre torri: le cartelle nascoste del sito non coprono il gioco', () => {

@@ -559,6 +559,12 @@ const pgPorta = (club) => {
   const st = F.statistichePortieri();
   return con.sort((a, b) => (st.get(b.id)?.presenze || 0) - (st.get(a.id)?.presenze || 0))[0].id;
 };
+// Nella scheda della Porta si dice di chi e' il personaggio (Alex, 16/12: «non trovo
+// come inserire la persona di quella porta»): si sceglie da solo, non a mano.
+const voltoPorta = (club) => {
+  const g = F.giocatore(pgPorta(club));
+  return `<p class="fs-mod-volto">${g ? `In campo la Porta veste il personaggio di <b>${esc(g.nome)} ${esc(g.cognome)}</b>, il suo portiere.` : 'Nessun portiere di questa squadra ha ancora il suo personaggio: appena uno lo crea, la Porta lo indossa da sola.'}</p>`;
+};
 const maglietta = (club, num = '', cls = '', nome = '', id = '') => {
   const maglia = magliaFs({ colore: colore.get(club)?.color, numero: num, nome, porta: num === 'P' });
   const pg = personaggioFs(num === 'P' ? pgPorta(club) : id);
@@ -898,6 +904,7 @@ function scheda(r, idx, id, n, ctx) {
   azioni.push(`<button data-az="vendi" ${mAperto ? '' : 'disabled'}>${icon('trash')}${r === 'P' ? 'Cambia' : 'Vendi'}</button>`);
   ctx.sheet(`<div class="fs-modale">
     <div class="fs-mod-top">${maglietta(club, r === 'P' ? 'P' : F.giocatore(id)?.numero, 'grande', r === 'P' ? '' : F.giocatore(id)?.cognome, r === 'P' ? '' : id)}<div><small>${r === 'P' ? 'Porta' : esc(F.giocatore(id)?.nome || '')}</small><b>${esc(r === 'P' ? nomeSq(id) : F.giocatore(id)?.cognome || '')}</b><span>${RUOLI[r]}${r === 'P' ? '' : ` · ${esc(F.giocatore(id)?.ruoloFsgc || '')}`} · ${esc(nomeSq(club))}</span></div></div>
+    ${r === 'P' ? voltoPorta(club) : ''}
     <div class="fs-mod-num"><span><b>${cr(V.quotazione(vid, n))}</b>crediti</span><span><b>${fmt(x.media)}</b>media</span><span><b>${piu(V.plusTotale(vid, n))}</b>plus</span><span><b>${pop && pop.squadre ? `${Math.round(pop.di(vid) * 100)}%` : '–'}</b>pop</span></div>
     <div class="fs-mod-az">${azioni.join('')}</div>
     <a class="a-btn sec fs-mod-prof" href="${profilo(vid)}">Profilo completo</a>

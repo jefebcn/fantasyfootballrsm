@@ -252,6 +252,17 @@ a.vr.fs-portiere{text-decoration:none;color:inherit}
 /* la maglia al posto della lettera del ruolo nelle liste: piccola, col ruolo nell'angolo */
 .fs-mgr,.fs-tab .fs-tab-g .fs-mgr{position:relative;flex:none;width:30px;margin-right:5px;display:inline-block;line-height:0}
 .fs-mgr .fs-mg{width:30px}
+/* il personaggio e' il protagonista (Alex, 16/12): nelle liste e nelle
+   statistiche esce dalla maglia piccola e la riga si alza per fargli posto */
+.fs-mgr:has(.fs-conpg),.fs-tab .fs-tab-g .fs-mgr:has(.fs-conpg),.fs-mgr .fs-conpg{width:44px}
+/* niente ingrandimento che sborda: il disegno ha la sua altezza vera, cosi'
+   resta dentro la sua riga e non tocca quello sopra o sotto (Alex, 16/12) */
+.fs-mgr .fs-conpg .fs-pg{width:44px;height:56px;aspect-ratio:auto}
+/* in panchina come in campo: il personaggio cresce verso l'alto */
+.fs-panca .fs-conpg .fs-pg{transform:scale(1.55);transform-origin:50% 100%}
+.fs-panca .fs-carta:has(.fs-conpg){padding-top:22px}
+.fs-mod-volto{margin:2px 2px 12px;font:500 13px/1.4 var(--font-body);color:var(--text-muted)}
+.fs-mod-volto b{color:var(--text);font-weight:700}
 .fs-mgr .rl,.fs-tab .fs-tab-g .fs-mgr .rl{position:absolute;right:-6px;bottom:-4px;width:17px;height:17px;display:grid;place-items:center;padding:0;font:800 9.5px/1 var(--font-body);border:1.5px solid #fff}
 /* niente spostamenti di lato (Alex, 21/11): la pagina scorre solo in verticale e i titoli lunghi vanno a capo */
 [data-sport="futsal"] .a-body{overflow-x:hidden}

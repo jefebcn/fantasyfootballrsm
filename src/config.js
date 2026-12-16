@@ -212,6 +212,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f258', file: 'giocatori/f258.webp', nome: 'Toccaceli', numero: 7 },
   { id: 'f159', file: 'giocatori/f159.webp', nome: 'Chiaruzzi', numero: 6 },
   { id: 'f90001', file: 'giocatori/f90001.webp', nome: 'Guidi', numero: 14 },
+  { id: 'f1210', file: 'giocatori/f1210.webp', nome: 'Giardi', numero: 3 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -315,6 +316,7 @@ export const PERSONAGGI_ATTIVI = {
   f258: 'giocatori/f258.webp', // futsal · Andrea Toccaceli, Fiorentino (16/12)
   f159: 'giocatori/f159.webp', // futsal · Filippo Chiaruzzi, Juvenes Dogana (16/12)
   f90001: 'giocatori/f90001.webp', // futsal · Matteo Guidi, La Fiorita (16/12, consenso confermato ad Alex)
+  f1210: 'giocatori/f1210.webp', // futsal · Jacopo Giardi, Fiorentino (16/12, verificato da Alex)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

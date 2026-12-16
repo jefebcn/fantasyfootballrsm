@@ -26,6 +26,8 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   p.on('dialog', (d) => d.accept());
   const errori = []; p.on('pageerror', (e) => errori.push(e.message));
   const w = (ms = 450) => p.waitForTimeout(ms);
+  // i consensi hanno la loro scheda nella console (Alex, 16/12)
+  const consensiTab = async () => { await p.waitForSelector('[data-atab="consensi"]', { timeout: 8000 }).catch(() => {}); await p.click('[data-atab="consensi"]').catch(() => {}); await w(700); };
   const spento = () => p.$eval('#ad-invia', (x) => x.disabled);
 
   // --- IL MODULO, senza account
@@ -84,6 +86,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     location.hash = '#/admin/console';
   });
   await p.reload({ waitUntil: 'load' });
+  await consensiTab();
   await p.waitForFunction(() => /Mario Rossi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
   const c1 = await p.evaluate(() => document.body.innerText);
   et(/Da verificare/.test(c1) && c1.includes(codice), 'la richiesta arriva in console, da verificare, col suo codice');
@@ -99,11 +102,11 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   // venerdi' mattina e' una formazione al minuto): lo screenshot scelto non
   // deve sparire (Alex, 23/10: «non mi fa salvare lo screen»)
   await p.evaluate(async () => (await import('/src/state.js')).refresh()); await w(500);
-  et(/Allegato: dm\.png/.test(await p.evaluate(() => document.body.innerText)), 'dopo un ridisegno lo screenshot scelto resta allegato');
+  et(/dm\.png ✓/.test(await p.evaluate(() => document.body.innerText)), 'dopo un ridisegno lo screenshot scelto resta allegato');
   await p.click('[data-ades-ver$="|instagram"]');
   await p.waitForFunction(() => /Verificato/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   const c2 = await p.evaluate(() => document.body.innerText);
-  et(/Verificato · Instagram/.test(c2), 'premuto «Verificato via Instagram» lo stato cambia');
+  et(/Verificato\s+via Instagram/.test(c2), 'premuto «Verificato via Instagram» lo stato cambia');
   et(await p.evaluate(async (id) => (await import('/src/state.js')).haAderito(id), pid), 'e il giocatore ha aderito');
   await p.evaluate((id) => { location.hash = `#/giocatore/${id}`; }, pid); await w(1000);
   et(/Ha aderito a Fantatitano/.test(await p.evaluate(() => document.querySelector('main')?.innerText || '')), 'sulla sua scheda c\'è il bollino');
@@ -112,8 +115,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   // --- LE PROVE: registro, CSV, attestato, ritiro
   await p.evaluate(() => { location.hash = '#/admin/console'; });
+  await consensiTab();
   await p.waitForFunction(() => /passaggi/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
-  et(/Registro: 2 passaggi · catena integra/.test(await p.evaluate(() => document.body.innerText)), 'la console mostra il registro: 2 passaggi, catena integra');
+  et(/Registro dei consensi\s+2 passaggi · catena integra/.test(await p.evaluate(() => document.body.innerText)), 'la console mostra il registro: 2 passaggi, catena integra');
   const cop = await p.evaluate(() => document.querySelector('.ades-tot')?.innerText || '');
   et(/Sul listone: 1 su \d+ giocatori \([\d,]+%\) · ne mancano \d+/.test(cop) && /Calcio 1\/\d+ · Futsal 0\/\d+/.test(cop) && /\b1\/\d+/.test(cop), `la console mostra la copertura del listone e il conto per squadra (${cop.split('\n')[0]})`);
   if (process.env.SCATTO_COPERTURA) await p.locator('.ades-tot').screenshot({ path: process.env.SCATTO_COPERTURA }).catch(() => {});
@@ -130,12 +134,13 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(!!(await p.$('.att-prova')), 'e lo screenshot della verifica');
   et(!!(await p.$('#att-pdf')), 'e si salva in PDF');
   await p.evaluate(() => { location.hash = '#/admin/console'; });
+  await consensiTab();
   await p.waitForSelector('[data-ades-rit]', { timeout: 8000 }).catch(() => {});
   await p.click('[data-ades-rit]');
   await p.waitForFunction(() => /Ritiro registrato/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
   et(!(await p.evaluate(async (id) => (await import('/src/state.js')).haAderito(id), pid)), 'ritirato: il bollino sparisce');
   et(/^Giocatore \d+$/.test(await p.evaluate(async (id) => (await import('/src/state.js')).playersById.get(id).name, pid)), 'e il nome torna «Giocatore»');
-  et(/Registro: 3 passaggi/.test(await p.evaluate(() => document.body.innerText)), 'e il ritiro è il terzo passaggio del registro');
+  et(/\b3 passaggi/.test(await p.evaluate(() => document.body.innerText)), 'e il ritiro è il terzo passaggio del registro');
 
   // una richiesta del futsal (squadra senza «Futsal», segnata col giocatore f…): etichetta Futsal, si verifica
   // scegliendo dal listone del futsal (Alex 15/12), e conta nel totale della squadra di futsal
@@ -145,10 +150,16 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     localStorage.setItem('fcs:mock', JSON.stringify(s));
   });
   await p.reload({ waitUntil: 'load' });
+  await consensiTab();
   await p.waitForFunction(() => /Nicolas Rossini/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
   const fs = await p.evaluate(() => { const r = [...document.querySelectorAll('.adm-ades')].find((x) => /Nicolas Rossini/.test(x.innerText)); return r ? { t: r.innerText, sel: r.querySelector('[data-ades-gioc]')?.value || '', ver: !!r.querySelector('[data-ades-ver]'), staff: !!r.querySelector('option[value="__staff"]'), club: document.querySelector('.ades-club')?.innerText || '' } : null; });
   et(fs && /Fiorentino Futsal/.test(fs.t) && fs.sel === 'f88' && fs.ver && !fs.staff && /Fiorentino Futsal 0\/\d+ \+1/.test(fs.club), `richiesta del futsal: etichetta, giocatore del futsal già scelto, verifica aperta e conto della squadra (${JSON.stringify(fs)})`);
-  await p.setInputFiles('[data-ades-file="9042"]', { name: 'dm-futsal.png', mimeType: 'image/png', buffer: PNG });
+  // dal computer lo screenshot si incolla (⌘V / Ctrl+V) sulla richiesta toccata (Alex, 16/12)
+  await p.click('[data-ades-scheda="9042"] .riga1');
+  await p.evaluate((b64) => { const f = new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], 'dm-futsal.png', { type: 'image/png' });
+    const dt = new DataTransfer(); dt.items.add(f); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }, PNG.toString('base64'));
+  await w(400);
+  et(/dm-futsal\.png ✓/.test(await p.evaluate(() => document.querySelector('[data-ades-scheda="9042"] .ades-drop')?.innerText || '')), 'lo screenshot incollato va sulla richiesta toccata, con l\'anteprima');
   await p.click('[data-ades-ver="9042|instagram"]');
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori.find((x) => x.id === 9042)?.stato === 'verificato', null, { timeout: 8000 }).catch(() => {});
   const fsv = await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori.find((y) => y.id === 9042); return { stato: x?.stato, pid: x?.player_id, tot: document.querySelector('.ades-tot')?.innerText || '' }; });

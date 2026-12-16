@@ -355,6 +355,12 @@ export const HOME = {
   'Squadra della settimana': 'Equipo de la semana',
   'La squadra della settimana': 'El equipo de la semana',
   'e gli MVP di ogni partita': 'y los MVP de cada partido',
+  // giocatore della giornata (src/views/giocatori-giornata.js, Alex 16/12)
+  'Giocatori della giornata': 'Jugadores de la fecha',
+  'scelti da voi': 'elegidos por vosotros',
+  'dei voti': 'de los votos',
+  'Il primo giocatore della giornata arriva col prossimo sondaggio.': 'El primer jugador de la fecha llega con la próxima encuesta.',
+  'Ogni giornata i quattro con più fantapunti vanno al voto nelle storie di Instagram di Fantatitano: chi vince il sondaggio resta qui.': 'Cada fecha, los cuatro con más fantapuntos van a votación en las historias de Instagram de Fantatitano: quien gana la encuesta se queda aquí.',
   'Titano della giornata': 'Titán de la fecha',
   'Titano della {n}ª': 'Titán de la fecha {n}',
   'fantavoto {v}': 'fantavoto {v}',

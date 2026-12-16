@@ -109,7 +109,7 @@ export const CALENDARIO = [
   [14,"cosmos","libertas","2026-12-14T21:45:00+01:00","Stadio di Acquaviva",2,4],
   [14,"trefiori","lafiorita","2026-12-14T21:45:00+01:00","Stadio di Fiorentino",1,5],
   [14,"murata","pennarossa","2026-12-14T22:00:00+01:00","Multieventi Sport Domus",3,4],
-  [14,"trepenne","juvenes","2026-12-15T22:00:00+01:00","Palestra di Acquaviva",null,null],
+  [14,"trepenne","juvenes","2026-12-15T22:00:00+01:00","Palestra di Acquaviva",1,4],
   [15,"sangiovanni","trepenne",null,null,null,null],
   [15,"juvenes","domagnano",null,null,null,null],
   [15,"cailungo","cosmos",null,null,null,null],
@@ -532,5 +532,6 @@ export const REFERTI = [
   {g:14,casa:"fiorentino",ospite:"sangiovanni",distinte:[["f1208", "f1211", "f1209", "f258", "f417", "f340", "f1212", "f377", "f35", "f385"], ["f423", "f1008", "f315", "f974", "f332", "f276", "f975", "f168", "f977", "f1227"]],eventi:[["f977", 58, "red"], ["f977", 58, "yellow"], ["f332", 50, "yellow"], ["f35", 30, "goal"], ["f276", 25, "goal"], ["f276", 22, "yellow"], ["f977", 21, "own_goal"], ["f315", 0, "yellow"]]},
   {g:14,casa:"murata",ospite:"pennarossa",distinte:[["f958", "f960", "f221", "f1224", "f546", "f1226", "f312", "f1223", "f969", "f212", "f1222"], ["f316", "f49", "f142", "f83", "f272", "f80", "f1000", "f255", "f125", "f228"]],eventi:[["f80", 58, "goal"], ["f80", 52, "yellow"], ["f125", 45, "yellow"], ["f221", 44, "goal"], ["f1226", 43, "yellow"], ["f546", 43, "goal"], ["f969", 37, "goal"], ["f80", 35, "goal"], ["f272", 35, "goal"], ["f1224", 32, "yellow"], ["f83", 31, "goal"]]},
   {g:14,casa:"trefiori",ospite:"lafiorita",distinte:[["f163", "f179", "f81", "f1236", "f1237", "f78", "f699", "f3"], ["f51", "f355", "f23", "f102", "f1243", "f807", "f26", "f262", "f361"]],eventi:[["f361", 60, "goal"], ["f355", 52, "goal"], ["f262", 39, "goal"], ["f355", 30, "goal"], ["f355", 12, "goal"], ["f699", 1, "goal"]]},
+  {g:14,casa:"trepenne",ospite:"juvenes",distinte:[["f1230", "f307", "f149", "f199", "f1042", "f198", "f223", "f398", "f302"], ["f1218", "f190", "f326", "f159", "f334", "f965", "f244", "f146", "f241"]],eventi:[["f190", 55, "goal"], ["f965", 34, "assist"], ["f149", 31, "goal"], ["f146", 33, "yellow"], ["f1218", 23, "yellow"], ["f326", 21, "goal"], ["f334", 12, "goal"], ["f334", 4, "goal"]]},
 ];
 export const PROVVISORI = {};

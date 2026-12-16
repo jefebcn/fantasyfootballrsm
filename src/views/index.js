@@ -43,6 +43,7 @@ export { sponsorPagina } from './sponsor.js';
 export { coppa } from './coppa.js';
 export { pronostici } from './pronostici.js';
 export { settimana } from './settimana.js';
+export { giocatoriGiornata } from './giocatori-giornata.js';
 export { futsalNatale } from './natale.js';
 export { colpo } from './colpo.js';
 export { coppia } from './coppia.js';

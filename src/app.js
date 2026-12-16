@@ -20,6 +20,7 @@ import { formazioneInSospeso } from './views/formazione.js';
 import { iconeLancio } from './lancio-futsal.js';
 import { menuSponsor } from './sponsor-partner.js';
 import { ricordaCoppia, coppiaInSospeso } from './natale.js';
+import { albo } from './views/giocatori-giornata.js';
 
 const root = document.getElementById('app');
 const TITOLO_SITO = document.title; // quello di index.html (Malta e Gibilterra hanno il loro)
@@ -54,6 +55,8 @@ const ROUTES = [
   ['natale/coppia', views.coppia],
   // La squadra della settimana e gli MVP di ogni partita (Alex, 29/11)
   ['settimana', views.settimana], ['settimana/:n', views.settimana],
+  // Il giocatore della giornata, scelto col sondaggio delle storie (Alex, 16/12)
+  ['giocatori-giornata', views.giocatoriGiornata],
 ];
 
 function resolve(hash) {
@@ -316,6 +319,7 @@ function drawer() {
     ${item('#/lega', { m: 'leghe' }, t('La tua lega'), S.base.league.inviteCode ? t('codice {codice}', { codice: esc(S.base.league.inviteCode) }) : '')}${item('#/lega', { m: 'squadre' }, t('Partecipanti'), String(S.base.managers.length))}${item('#/regolamento', { m: 'guide' }, t('Regole del gioco'))}${item('#/classifica', { m: 'statistiche' }, t('Classifiche'))}
     <div class="d-sec"><span class="chip">${t('In campo')}</span></div>
     ${item('#/settimana', 'star', t('Squadra della settimana'), t('e gli MVP di ogni partita'))}
+    ${albo().length ? item('#/giocatori-giornata', 'medal', t('Giocatori della giornata')) : ''}
     ${S.base.league.id ? item('#/formazioni', 'users', t('Formazioni di tutti'), t('dalla chiusura di ogni giornata')) : ''}
     ${S.legaPubblica() ? item('#/negozio', { l: 'rose' }, t('La tua rosa'), `${S.rosterIds(S.me()?.id).length}/25`) : ''}${item('#/listone', { m: 'quotazioni' }, t('Listone'), String(S.base.players.length))}${S.legaPubblica()
     // Il mercato degli svincolati e' una gara per chi e' rimasto libero: in

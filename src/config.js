@@ -245,6 +245,20 @@ export const PERSONAGGI_ATTIVI = {
   trefiori_23: 'giocatori/trefiori_23.webp', // Tommaso Bernardi (FT-WXUA, 11/12)
   cosmos_5: 'giocatori/cosmos_5.webp', // Francesco Rossi (FT-QY9U, 12/12)
   murata_10: 'giocatori/murata_10.webp', // Alberto Baldazzi (consenso in DM ad Alex, 15/12)
+  f234: 'giocatori/f234.webp', // futsal · Andrea Pelliccioni, Cosmos (16/12, codici verificati da Alex)
+  f990: 'giocatori/f990.webp', // futsal · Simone Fortunati, Faetano (16/12, codici verificati da Alex)
+  f720: 'giocatori/f720.webp', // futsal · Luca Fortunati, Faetano (16/12, codici verificati da Alex)
+  f80: 'giocatori/f80.webp', // futsal · Samuel Toccaceli, Pennarossa (16/12, codici verificati da Alex)
+  f353: 'giocatori/f353.webp', // futsal · Marco Pazzaglia, Folgore (16/12, codici verificati da Alex)
+  f44: 'giocatori/f44.webp', // futsal · Matteo Moretti, Libertas (16/12, codici verificati da Alex)
+  f147: 'giocatori/f147.webp', // futsal · Michele Ercolani, Folgore (16/12, codici verificati da Alex)
+  f145: 'giocatori/f145.webp', // futsal · Edoardo Podeschi, Virtus (16/12, codici verificati da Alex)
+  f180: 'giocatori/f180.webp', // futsal · Filippo Donati, Faetano (16/12, codici verificati da Alex)
+  f261: 'giocatori/f261.webp', // futsal · Fabio Belloni, Virtus (16/12, codici verificati da Alex)
+  f494: 'giocatori/f494.webp', // futsal · Thomas Ballarini, Folgore (16/12, codici verificati da Alex)
+  f1215: 'giocatori/f1215.webp', // futsal · Roberto Abbruciati, Folgore (16/12, codici verificati da Alex)
+  f286: 'giocatori/f286.webp', // futsal · Gabriele Taddei, Faetano (16/12, codici verificati da Alex)
+  f1051: 'giocatori/f1051.webp', // futsal · Mattia Semproli, Folgore (16/12, codici verificati da Alex)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

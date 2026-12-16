@@ -72,9 +72,11 @@ export function leggiInterruttore() {
 /** Le icone disegnate per il futsal (media/icone/futsal), colorate dalla CSS come quelle del calcio. */
 export const maskFs = (name, cls = '') => `<i class="mi ${cls}" style="--m:url(/media/icone/futsal/${name}.svg)"></i>`;
 
-/** Calcio | Futsal, in cima alle due home. */
+/** Calcio | Futsal, in cima alle due home. Per il solo proprietario in mezzo c'e' anche THE GAME (Alex, 16/12):
+ *  il gioco Tre Torri sotto /gioco/ (repository fantatitano-gioco), che si apre solo a lui. Nome provvisorio. */
+const theGame = () => (Stato.isOwner() ? `<a role="tab" class="sport-gioco" href="/gioco/nuova/">THE GAME</a>` : '');
 export const selettore = (sport) => `<div class="seg seg-cls sport-sw" role="tablist" aria-label="Sport">
-  <a role="tab" class="${sport === 'calcio' ? 'on' : ''}" href="#/">Calcio</a>
+  <a role="tab" class="${sport === 'calcio' ? 'on' : ''}" href="#/">Calcio</a>${theGame()}
   <a role="tab" class="${sport === 'futsal' ? 'on' : ''}" href="#/futsal">${maskFs('pallone')}Futsal</a></div>`;
 
 /** Il colore della barra del telefono dentro il futsal (styles/futsal-tema.css). */

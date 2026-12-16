@@ -54,6 +54,20 @@ test('tre torri: /gioco/ e i suoi file vengono dal deploy del gioco', () => {
   assert.ok(i('/gioco/:path*/') < i('/gioco/:path*'), 'la regola con la barra va prima');
 });
 
+test('tre torri: le regole di sicurezza dell\'app non bloccano il gioco', () => {
+  // 16/12: la CSP dell'app (script solo dell'app) valeva anche sotto /gioco/ e bloccava gli script nelle pagine del
+  // gioco e il WebAssembly dei modelli 3D. La regola generale non vale sotto /gioco/, che ne ha una sua con le
+  // stesse protezioni tranne il limite sugli script.
+  const tutte = conf.headers.find((h) => h.source === '/((?!gioco/).*)'), gioco = conf.headers.find((h) => h.source === '/gioco/(.*)');
+  assert.ok(tutte && gioco, 'mancano le due regole');
+  const re = new RegExp('^' + tutte.source + '$');
+  assert.ok(!re.test('/gioco/nuova/') && !re.test('/gioco/tre-torri/app.js') && re.test('/') && re.test('/app.html') && re.test('/giocatore'), 'la regola generale prende il gioco o lascia fuori l\'app');
+  const v = (k) => gioco.headers.find((x) => x.key === k)?.value || '';
+  assert.ok(!/script-src/.test(v('Content-Security-Policy')) && /frame-ancestors 'none'/.test(v('Content-Security-Policy')) && /object-src 'none'/.test(v('Content-Security-Policy')), v('Content-Security-Policy'));
+  assert.equal(v('X-Frame-Options'), 'DENY');
+  assert.equal(v('X-Content-Type-Options'), 'nosniff');
+});
+
 test('tre torri: le cartelle nascoste del sito non coprono il gioco', () => {
   // i rimandi verso la home valgono per le cartelle di lavoro in radice, non per /gioco/data.js o /gioco/img
   for (const r of conf.redirects) {

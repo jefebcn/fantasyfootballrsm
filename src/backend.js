@@ -377,6 +377,9 @@ export async function salvaPremioFutsal({ classifica, posto, premio, offerto_da 
 }
 export async function togliPremioFutsal(classifica, posto) { must(await sb.from('futsal_premi').delete().eq('classifica', classifica).eq('posto', posto)); }
 /** Chi e' il proprietario dell'app (033). Senza la 033 la funzione non c'e': nessuno. */
+/** Tre Torri (il gioco sotto /gioco/): chi ha fatto l'accesso lo può aprire? Il proprietario, o un tester della beta
+ *  con la beta aperta: lo dice tretorri_ammesso() del database (repository fantatitano-gioco, supabase/006). */
+export async function treTorriAmmesso() { const { data, error } = await sb.rpc('tretorri_ammesso'); return !error && data === true; }
 export async function proprietarioApp() { const { data, error } = await sb.rpc('proprietario_app'); return error ? null : data || null; }
 export async function adminImpostaRuolo(userId, ruolo, on) { return must(await sb.rpc('admin_imposta_ruolo', { p_user: userId, p_ruolo: ruolo, p_on: on })); }
 

@@ -24,7 +24,8 @@
  *
  * UN SOLO PULSANTE, PER IL PROPRIETARIO. Alex, 13/12: nessun pulsante finché il gioco non è annunciato.
  * Alex, 16/12: per il suo profilo sì, «THE GAME» in mezzo tra Calcio e Futsal (src/views/futsal.js, solo con
- * Stato.isOwner()); dentro /gioco/ il gioco controlla da sé che chi entra sia il proprietario. L'ultima prova
+ * Stato.vedeTreTorri(): il proprietario o un tester della beta, da tretorri_ammesso() del database); dentro /gioco/
+ * il gioco controlla da sé chi entra. L'ultima prova
  * qui sotto fallisce se un'altra pagina dell'app ci porta, o se il tasto perde il controllo del proprietario.
  */
 import { test } from 'node:test';
@@ -94,7 +95,7 @@ test('tre torri: sull\'iPhone si apre dentro l\'app, non nel browser', () => {
   assert.equal(new URL(cap.server.url).host, 'fantatitano.site');
 });
 
-test('tre torri: solo il tasto THE GAME del proprietario porta al gioco', () => {
+test('tre torri: solo il tasto THE GAME di chi lo può aprire porta al gioco', () => {
   // tutti i file dell'app che finiscono nel browser: la pagina e src/ (il minigioco #/gioco sta dopo il cancelletto)
   const file = ['index.html'];
   const giu = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) giu(p); else if (/\.(js|html)$/.test(f)) file.push(p); } };
@@ -103,5 +104,9 @@ test('tre torri: solo il tasto THE GAME del proprietario porta al gioco', () => 
   const trovati = file.filter((f) => verso.test(readFileSync(f, 'utf8')));
   assert.deepEqual(trovati, [join('src', 'views', 'futsal.js')], `portano al gioco: ${trovati.join(', ')}`);
   const riga = readFileSync(join('src', 'views', 'futsal.js'), 'utf8').split('\n').find((r) => verso.test(r));
-  assert.match(riga, /Stato\.isOwner\(\)\s*\?/, 'il tasto del gioco deve comparire solo al proprietario');
+  assert.match(riga, /Stato\.vedeTreTorri\(\)\s*\?/, 'il tasto del gioco deve comparire solo a chi lo può aprire');
+  // e chi lo può aprire lo dice solo il database: il proprietario, o un tester della beta (tretorri_ammesso)
+  const stato = readFileSync('src/state.js', 'utf8'), backend = readFileSync('src/backend.js', 'utf8');
+  assert.match(stato, /export const vedeTreTorri = \(\) => isOwner\(\) \|\| treTorri;/, 'vedeTreTorri deve guardare solo il proprietario e la risposta del database');
+  assert.match(backend, /sb\.rpc\('tretorri_ammesso'\)/, 'la risposta sui tester deve venire da tretorri_ammesso()');
 });

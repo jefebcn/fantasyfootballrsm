@@ -26,6 +26,8 @@ const NO_LEAGUE = { id: null, name: 'Fantatitano', shortName: 'Fantatitano', rul
 base.league = NO_LEAGUE; base.managers = []; base.rosters = {};
 
 let user = null, prof = null, leagues = [];
+// Tre Torri: se chi è dentro è un tester della beta (lo dice il database, una volta per accesso)
+let treTorri = false;
 let g = emptyGlobal(); let L = emptyLeague();
 /*
  * UNA FORMAZIONE CON UN GIOCATORE CHE NON ESISTE NON DEVE FERMARE L'APP.
@@ -133,7 +135,7 @@ export function ricaricaUnaVolta() {
 }
 
 async function loadAll() {
-  if (!user) { prof = null; leagues = []; g = emptyGlobal(); L = emptyLeague(); base.managers = []; base.rosters = {}; base.league = NO_LEAGUE; refreshManagers(); return; }
+  if (!user) { treTorri = false; prof = null; leagues = []; g = emptyGlobal(); L = emptyLeague(); base.managers = []; base.rosters = {}; base.league = NO_LEAGUE; refreshManagers(); return; }
   // le leghe e lo sponsor non aspettano nemmeno il profilo
   const legheP = remote.myLeagues(user.id);
   legheP.catch(() => {});   // se il profilo fallisce prima, l'errore e' quello, non questo
@@ -146,6 +148,8 @@ async function loadAll() {
   const aderentiP = remote.caricaAderenti().catch(() => []);
   const liveP = remote.caricaLive().catch(() => null);
   prof = (await remote.ensureProfile(user)) || { id: user.id, display_name: user.email, is_judge: false };
+  // il tasto THE GAME per i tester della beta: si chiede a parte e non ferma l'avvio
+  remote.treTorriAmmesso().then((v) => { if (v !== treTorri) { treTorri = v; notify(); } }).catch(() => {});
   await consegnaReclutatore();
   // INSIEME, NON IN FILA. Le leghe, i voti di tutti, lo sponsor e — per il
   // Giudice — le contestazioni non dipendono l'uno dall'altro: si chiedono
@@ -552,6 +556,8 @@ export const isLeagueAdmin = () => me()?.role === 'admin' || isJudge();
 export const isAdmin = () => !!prof?.is_admin;
 /** Il proprietario dell'app (033): uno solo, sopra gli amministratori. Si nomina solo da SQL. */
 export const isOwner = () => !!prof?.is_owner;
+/** Vede il tasto THE GAME (Tre Torri): il proprietario, o un tester della beta con la beta aperta (Alex, 16/12). */
+export const vedeTreTorri = () => isOwner() || treTorri;
 export const proprietarioApp = () => remote.proprietarioApp();
 /** Lega aperta a tutti: rose non esclusive, classifica a punti (013). */
 export const legaPubblica = () => !!base.league.pubblica;

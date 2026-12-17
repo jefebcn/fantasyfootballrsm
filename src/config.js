@@ -217,6 +217,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f1210', file: 'giocatori/f1210.webp', nome: 'Giardi', numero: 3 },
   { id: 'f991', file: 'giocatori/f991.webp', nome: 'Guidi', numero: 14 },
   { id: 'f174', file: 'giocatori/f174.webp', nome: 'Mularoni', numero: 3 },
+  { id: 'f1208', file: 'giocatori/f1208.webp', nome: 'Michelotti', numero: 1 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -323,6 +324,7 @@ export const PERSONAGGI_ATTIVI = {
   f1210: 'giocatori/f1210.webp', // futsal · Jacopo Giardi, Fiorentino (16/12, verificato da Alex)
   f991: 'giocatori/f991.webp', // futsal · Mattia Guidi, Faetano (16/12, verificato da Alex)
   f174: 'giocatori/f174.webp', // futsal · Rocco Mularoni, Folgore (17/12, verificato da Alex)
+  f1208: 'giocatori/f1208.webp', // futsal · Gianluca Michelotti, portiere Fiorentino (17/12, verificato da Alex)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

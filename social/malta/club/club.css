@@ -1,0 +1,21 @@
+/* Stile «club» di FantaTitano Malta (prova 17/12): illustrazione dipinta a tutto campo, vernice spray, nomi a pennello. */
+@font-face{font-family:Anton;src:url(../../../media/font/anton-400-latin.woff2)}
+@font-face{font-family:Montserrat;src:url(../font/montserrat-latin.woff2);font-weight:100 900}
+@font-face{font-family:Pennello;src:url(../font/PermanentMarker.woff2)}
+@font-face{font-family:Spray;src:url(../font/RubikSprayPaint.woff2)}
+:root{--acc:#EF2B43;--acc2:#CF142B;--notte:#140B2E;--croce:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(90 50 50)'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(180 50 50)'/%3E%3Cpath d='M50 47 L29 3 L50 17 L71 3Z' transform='rotate(270 50 50)'/%3E%3C/g%3E%3C/svg%3E")}
+html.lime{--acc:#C6F432;--acc2:#A5D61A}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:var(--notte);font-family:Montserrat;color:#fff}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.ombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,11,46,.35) 0%,rgba(20,11,46,0) 22%,rgba(20,11,46,0) 55%,rgba(20,11,46,.55) 78%,rgba(20,11,46,.92) 100%)}
+svg.spray{position:absolute;inset:0;width:1080px;height:1350px;pointer-events:none}
+.pennello{font-family:Pennello;color:#fff;line-height:.86;text-transform:uppercase;filter:url(#secco) drop-shadow(0 6px 18px rgba(20,11,46,.55))}
+.spraytxt{font-family:Spray;color:#fff;line-height:.9;text-transform:uppercase;filter:drop-shadow(0 6px 18px rgba(20,11,46,.45))}
+.lab{font-family:Anton;color:var(--acc);letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 10px rgba(20,11,46,.7)}
+.marchio{position:absolute;left:0;right:0;bottom:46px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.riga{display:flex;align-items:center;gap:12px;font-family:Anton;font-size:46px;line-height:1}
+.croce{width:48px;height:48px;background:#fff;-webkit-mask:var(--croce) center/contain no-repeat}
+.riga b{color:var(--acc);font-weight:400}
+.sito{font-family:Anton;font-size:22px;letter-spacing:.42em;opacity:.92}
+.nota{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:600;font-size:15px;letter-spacing:.08em;opacity:.7}

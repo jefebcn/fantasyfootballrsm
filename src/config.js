@@ -222,6 +222,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
   { id: 'cosmos_8', file: 'giocatori/cosmos_8.webp', nome: 'Palazzi', numero: 24 },
+  { id: 'murata_14', file: 'giocatori/murata_14.webp', nome: 'Pasolini', numero: 22 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -331,6 +332,7 @@ export const PERSONAGGI_ATTIVI = {
   cosmos_8: 'giocatori/cosmos_8.webp', // Mirko Palazzi (FT-73NA, 16/12)
   cailungo_5: 'giocatori/cailungo_5.webp', // Federico De Paoli (FT-VL62, 16/12)
   juvenes_17: 'giocatori/juvenes_17.webp', // Andrea Comuniello (FT-ZXPU, 16/12)
+  murata_14: 'giocatori/murata_14.webp', // Filippo Pasolini (FT-8YNA, 17/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

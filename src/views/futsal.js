@@ -72,10 +72,10 @@ export function leggiInterruttore() {
 /** Le icone disegnate per il futsal (media/icone/futsal), colorate dalla CSS come quelle del calcio. */
 export const maskFs = (name, cls = '') => `<i class="mi ${cls}" style="--m:url(/media/icone/futsal/${name}.svg)"></i>`;
 
-/** Calcio | Futsal, in cima alle due home. Per il proprietario e i tester della beta in mezzo c'e' anche THE GAME
- *  (Alex, 16/12): il gioco Tre Torri sotto /gioco/ (repository fantatitano-gioco), che controlla da se' chi entra.
- *  Nome provvisorio. */
-const theGame = () => (Stato.vedeTreTorri() ? `<a role="tab" class="sport-gioco" href="/gioco/nuova/">THE GAME</a>` : '');
+/** Calcio | Futsal, in cima alle due home. Per il proprietario e i tester della beta in mezzo c'e' anche il gioco
+ *  (Alex, 16/12), che dal 17/12 si chiama TITAN DECK: sotto /gioco/ (repository fantatitano-gioco), che controlla
+ *  da se' chi entra. Chi entra nella beta con un invito lo vede alla prossima apertura dell'app. */
+const theGame = () => (Stato.vedeTreTorri() ? `<a role="tab" class="sport-gioco" href="/gioco/nuova/">TITAN DECK</a>` : '');
 export const selettore = (sport) => `<div class="seg seg-cls sport-sw" role="tablist" aria-label="Sport">
   <a role="tab" class="${sport === 'calcio' ? 'on' : ''}" href="#/">Calcio</a>${theGame()}
   <a role="tab" class="${sport === 'futsal' ? 'on' : ''}" href="#/futsal">${maskFs('pallone')}Futsal</a></div>`;

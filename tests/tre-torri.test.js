@@ -23,7 +23,7 @@
  * per questo /gioco NON va escluso dai link universali, al contrario di /link.
  *
  * UN SOLO PULSANTE, PER IL PROPRIETARIO. Alex, 13/12: nessun pulsante finché il gioco non è annunciato.
- * Alex, 16/12: per il suo profilo sì, «THE GAME» in mezzo tra Calcio e Futsal (src/views/futsal.js, solo con
+ * Alex, 16/12: per il suo profilo sì, «THE GAME» (dal 17/12 «TITAN DECK») in mezzo tra Calcio e Futsal (src/views/futsal.js, solo con
  * Stato.vedeTreTorri(): il proprietario o un tester della beta, da tretorri_ammesso() del database); dentro /gioco/
  * il gioco controlla da sé chi entra. L'ultima prova
  * qui sotto fallisce se un'altra pagina dell'app ci porta, o se il tasto perde il controllo del proprietario.
@@ -95,7 +95,11 @@ test('tre torri: sull\'iPhone si apre dentro l\'app, non nel browser', () => {
   assert.equal(new URL(cap.server.url).host, 'fantatitano.site');
 });
 
-test('tre torri: solo il tasto THE GAME di chi lo può aprire porta al gioco', () => {
+test('tre torri: il tasto del gioco si chiama TITAN DECK (Alex, 17/12)', () => {
+  assert.match(readFileSync(join('src', 'views', 'futsal.js'), 'utf8'), /class="sport-gioco" href="\/gioco\/nuova\/">TITAN DECK<\/a>/);
+});
+
+test('tre torri: solo il tasto TITAN DECK di chi lo può aprire porta al gioco', () => {
   // tutti i file dell'app che finiscono nel browser: la pagina e src/ (il minigioco #/gioco sta dopo il cancelletto)
   const file = ['index.html'];
   const giu = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) giu(p); else if (/\.(js|html)$/.test(f)) file.push(p); } };

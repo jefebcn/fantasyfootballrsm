@@ -25,6 +25,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tabelle, traduci } from './gibilterra-testi.mjs';
 import { rifaiImpronte } from './impronte-sw.mjs';
+import { ordinaConIdFissi } from './id-fissi.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const USCITA = process.argv[2] ? resolve(process.argv[2]) : join(RADICE, 'gibilterra', 'pubblico');
@@ -69,7 +70,7 @@ const eta = (nascita) => {
 // (logaritmico), minuti giocati e gol di questa stagione.
 const quota = (r, v, minuti, gol) => Math.max(5, Math.min(40, Math.round(
   4 + 6 * Math.log10(Math.max(v || 0, 10000) / 10000) + minuti / 150 + gol * 1.6 + (r === 'A' ? 1 : 0))));
-const lista = [];
+let lista = [];
 for (const g of giocatori) {
   const tm = ruoli.giocatori[String(g.id)];
   const ruolo = ruoli.a_mano?.[String(g.id)] || tm?.ruolo || (g.portiere ? 'P' : null);
@@ -80,8 +81,9 @@ for (const n of ruoli.nuovi || []) {
   lista.push({ mfa: null, club: idClub[n.squadra], nome: n.nome, cognome: n.cognome, ruolo: n.ruolo, q: quota(n.ruolo, n.valore, 0, 0), eta: eta(n.nascita), minuti: 0 });
 }
 lista.sort((a, b) => a.club.localeCompare(b.club) || 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.minuti - a.minuti || a.cognome.localeCompare(b.cognome));
-const pid = new Map(); const perClub = {};
-for (const p of lista) { perClub[p.club] = (perClub[p.club] || 0) + 1; p.id = `${p.club}_${perClub[p.club]}`; if (p.mfa) pid.set(p.mfa, p.id); }
+// gli id restano quelli gia' dati (data/.../id-giocatori.json): l'ordine qui sopra vale solo per i nuovi
+lista = await ordinaConIdFissi(lista, join(DATI, 'id-giocatori.json'));
+const pid = new Map(lista.filter((p) => p.mfa).map((p) => [p.mfa, p.id]));
 await scrivi('src/listone-dati.js', `export const LISTONE = [\n${lista.map((p) => J([p.club, p.nome, p.cognome, p.ruolo, p.q, p.eta])).join(',\n')}\n];\n`);
 await scrivi('src/listone-extra.js', 'export const LISTONE_EXTRA = [];\n');
 

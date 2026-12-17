@@ -40,6 +40,7 @@ Aggiornato: 2026-12-09 · temi: sito sul database vero, foto profilo Instagram, 
 - Il nome cambia ordine fra distinta e risultato («Matias Nicolas GARCIA» / «GARCIA Matias Nicolas»): si lavora sull'id.
 - La fonte non numera le giornate: lo script le ricava (primo turno libero per le due squadre, così un recupero torna al suo turno). 11 per l'Opening Round, poi Top 6 e Bottom 6 in parallelo dalla 12ª.
 - Minuti: il recupero si scrive «90+2'» (= 92); 11 eventi hanno il minuto vuoto.
+- **Id dei giocatori fissi** (17/12): l'id è la posizione nella squadra (`valletta_18`), e i build ordinavano per minuti, così a ogni import scivolava (36 comprati su 101 mostravano un altro giocatore). Ora l'ordine sta in `data/malta/id-giocatori.json` (seme: numerazione del 9-15/12, quella delle rose e dei referti md6-15 nel database), i nuovi vanno in coda e il build li aggiunge al file: **committarlo dopo ogni import**. Un giocatore del file che sparisce ferma il build. Stesso file per Gibilterra (`data/gibilterra/`).
 
 ## Anteprima (1/12): `malta/`, `scripts/costruisci-malta.mjs`
 Il build parte dal sito di San Marino e sovrascrive solo dati, inglese, tema, marchio, sfondo, stemmi; se un pezzo di `src/` cambiato non combacia più, il build si ferma. Prova: `node prove/malta-anteprima.cjs`.

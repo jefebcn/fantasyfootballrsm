@@ -579,6 +579,12 @@
 "valore": 50000.0,
 "nascita": "1992-09-29"
 },
+"161932": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 350000.0,
+"nascita": "2001-06-28"
+},
 "91386": {
 "ruolo": "D",
 "posizione": "Centre-Back",
@@ -1017,6 +1023,12 @@
 "valore": 150000.0,
 "nascita": "2008-01-03"
 },
+"138714": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 10000.0,
+"nascita": "1991-05-18"
+},
 "142969": {
 "ruolo": "C",
 "posizione": "Attacking Midfield",
@@ -1040,6 +1052,12 @@
 "posizione": "Striker",
 "valore": 10000.0,
 "nascita": "2008-01-02"
+},
+"122591": {
+"ruolo": "P",
+"posizione": "Goalkeeper",
+"valore": 50000.0,
+"nascita": "1995-10-20"
 },
 "158917": {
 "ruolo": "D",
@@ -1497,6 +1515,12 @@
 "valore": 250000.0,
 "nascita": "1996-06-05"
 },
+"159022": {
+"ruolo": "C",
+"posizione": "Attacking Midfield",
+"valore": 200000.0,
+"nascita": "1997-09-04"
+},
 "162216": {
 "ruolo": "C",
 "posizione": "Attacking Midfield",
@@ -1641,17 +1665,17 @@
 "valore": 200000.0,
 "nascita": "2002-02-11"
 },
-"161932": {
-"ruolo": "P",
-"posizione": "Goalkeeper",
-"valore": 350000.0,
-"nascita": "2001-06-28"
-},
 "111460": {
 "ruolo": "C",
 "posizione": "Midfielder",
 "valore": 10000.0,
 "nascita": "2008-02-29"
+},
+"108581": {
+"ruolo": "C",
+"posizione": "Midfielder",
+"valore": 10000.0,
+"nascita": "2006-09-06"
 },
 "129511": {
 "ruolo": "A",
@@ -1682,12 +1706,6 @@
 "posizione": "Central Midfield",
 "valore": 350000.0,
 "nascita": "1996-07-13"
-},
-"122591": {
-"ruolo": "P",
-"posizione": "Goalkeeper",
-"valore": 50000.0,
-"nascita": "1995-10-20"
 },
 "162032": {
 "ruolo": "C",
@@ -1754,12 +1772,6 @@
 "posizione": "Centre-Forward",
 "valore": 300000.0,
 "nascita": "1994-04-14"
-},
-"159022": {
-"ruolo": "C",
-"posizione": "Attacking Midfield",
-"valore": 200000.0,
-"nascita": "1997-09-04"
 },
 "122671": {
 "ruolo": "C",
@@ -1934,16 +1946,6 @@
 "nascita": "2005-05-27"
 },
 {
-"squadra": 39606,
-"nome": "Tyron",
-"cognome": "Zammit",
-"numero": null,
-"ruolo": "C",
-"posizione": "Midfielder",
-"valore": 10000.0,
-"nascita": "2006-09-06"
-},
-{
 "squadra": 39646,
 "nome": "Bradley",
 "cognome": "Scalpello",
@@ -1962,16 +1964,6 @@
 "posizione": "Centre-Forward",
 "valore": 100000.0,
 "nascita": "1997-07-04"
-},
-{
-"squadra": 39648,
-"nome": "Julani",
-"cognome": "Archibald",
-"numero": "1",
-"ruolo": "P",
-"posizione": "Goalkeeper",
-"valore": 10000.0,
-"nascita": "1991-05-18"
 },
 {
 "squadra": 40419,

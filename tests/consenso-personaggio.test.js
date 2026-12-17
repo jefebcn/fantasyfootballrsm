@@ -1,7 +1,7 @@
 // Il testo del personaggio che si legge in #/personaggio deve essere, parola
-// per parola, quello che la 102 conserva con la sua impronta (p2): se uno
+// per parola, quello che la 111 conserva con la sua impronta (p3): se uno
 // cambia e l'altro no, l'attestato dimostrerebbe un testo che nessuno ha
-// letto. Cambiando il testo si cambia anche la versione (p3) e la migrazione.
+// letto. Cambiando il testo si cambia anche la versione (p4) e la migrazione.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,16 +12,30 @@ const frase = (nome) => src.match(new RegExp(`export const ${nome} = '((?:[^'\\\
 const pulisci = (h) => h.replace(/\$\{IG\}/g, 'fantatitano').replace(/<\/(h3|p|li)>/g, '\n').replace(/<[^>]+>/g, '')
   .split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 const testoPersonaggio = () => ['Le frasi che si spuntano', `[obbligatoria] ${frase('FRASE_SI')}`,
-  `[obbligatoria] ${frase('FRASE_IO')}`, pulisci(TESTO)].join('\n');
-const sql = readFileSync(new URL('../supabase/migrations/102-personaggio-staff.sql', import.meta.url), 'utf8');
+  `[facoltativa] ${frase('FRASE_PAGA')}`, `[obbligatoria] ${frase('FRASE_IO')}`, pulisci(TESTO)].join('\n');
+const sql = readFileSync(new URL('../supabase/migrations/111-personaggio-p3-pagamento.sql', import.meta.url), 'utf8');
 
-test('il testo del personaggio nell\'app e nella 102 è lo stesso', () => {
+test('il testo del personaggio nell\'app e nella 111 è lo stesso', () => {
   assert.equal(sql.match(/\$testo\$([\s\S]*?)\$testo\$/)[1], testoPersonaggio());
 });
 
-test('la versione del personaggio nell\'app è quella della 102', () => {
+test('la versione del personaggio nell\'app è quella della 111', () => {
   const v = readFileSync(new URL('../src/state.js', import.meta.url), 'utf8').match(/VERSIONE_PERSONAGGIO = '([^']+)'/)[1];
-  assert.ok(sql.includes(`select '${v}', t,`), `la 102 non inserisce la versione ${v}`);
+  assert.ok(sql.includes(`select '${v}', t,`), `la 111 non inserisce la versione ${v}`);
+});
+
+test('la casella dei contenuti a pagamento è facoltativa e mai già spuntata', () => {
+  assert.match(src, /<input type="checkbox" id="pg-paga">/);
+  assert.doesNotMatch(src, /id="pg-paga"[^>]*checked/);
+  // l'invio non la richiede: il tasto si accende con le due caselle obbligatorie
+  assert.doesNotMatch(src, /pg-paga'\)\.checked &&|&& v\('#pg-paga'\)\.checked/);
+  assert.match(src, /sponsor: v\('#pg-paga'\)\.checked/);
+});
+
+test('la p2 della 102 resta com\'era: chi l\'ha firmata ha letto quella', () => {
+  const p2 = readFileSync(new URL('../supabase/migrations/102-personaggio-staff.sql', import.meta.url), 'utf8');
+  assert.ok(p2.includes('select \'p2 · 11/12/2026\', t,'));
+  assert.match(p2, /Sponsor, premi, shop e pubblicità: lì il personaggio non compare senza un tuo accordo scritto a parte\./);
 });
 
 test('la p1 della 082 resta com\'era: chi l\'ha firmata ha letto quella', () => {

@@ -1,4 +1,4 @@
--- 112 · Testo p3 piu' generico (Alex, 17/12/2026): il gioco non e' ancora uscito
+-- 112 · Testo p4, la p3 piu' generica (Alex, 17/12/2026): il gioco non e' ancora uscito
 --
 -- La 111 descriveva i contenuti a pagamento come «casse di carte» del «gioco di
 -- carte di Fantatitano». Alex (17/12) preferisce non dare dettagli finche' il
@@ -7,13 +7,14 @@
 -- Resta chiaro cosa (disegno e nome), dove (dentro l'app, App Store e Google
 -- Play) e che e' separata e facoltativa (GDPR art. 7.4).
 --
--- La versione resta 'p3 · 17/12/2026': alle 12 del 17/12 nessuno l'aveva
--- ancora firmata, quindi si corregge in place, come prevede la 111. Se
--- qualcuno l'avesse gia' firmata, l'update non tocca niente (guardia sotto) e
--- il testo nuovo diventa una p4. Nessuna riga di adesioni_giocatori toccata.
+-- E' una p4 e non una correzione della p3: il 17/12 qualcuno ha firmato la
+-- p3 prima che uscisse questo testo, e la sua firma resta legata a quello che
+-- ha letto (la 111 non cambia). Il contenuto e' lo stesso della p3, con parole
+-- piu' generiche; per i contenuti a pagamento valgono p3 e p4 (e successive)
+-- con la casella spuntata. Nessuna riga di adesioni_giocatori toccata.
 
 insert into public.consensi_testi (versione, testo, impronta, dal)
-select 'p3 · 17/12/2026', t, encode(sha256(convert_to(t, 'UTF8')), 'hex'), now()
+select 'p4 · 17/12/2026', t, encode(sha256(convert_to(t, 'UTF8')), 'hex'), now()
   from (select replace($testo$Le frasi che si spuntano
 [obbligatoria] Voglio il mio personaggio e sono d'accordo che compaia in Fantatitano, nel gioco e nei social.
 [facoltativa] Il mio personaggio (disegno e nome) può comparire anche in contenuti digitali a pagamento dentro l'app di Fantatitano, come pacchetti di gioco acquistabili. Foto, video e voce no.
@@ -38,5 +39,5 @@ on conflict (versione) do update set testo = excluded.testo, impronta = excluded
   where public.consensi_testi.testo <> excluded.testo
     and not exists (select 1 from public.adesioni_giocatori a where a.versione = excluded.versione);
 
--- Controllo: p1, p2 e p3 ci sono, ognuna con la sua impronta.
+-- Controllo: p1, p2, p3 e p4 ci sono, ognuna con la sua impronta.
 select versione, impronta from public.consensi_testi where versione like 'p_ · %' order by versione;

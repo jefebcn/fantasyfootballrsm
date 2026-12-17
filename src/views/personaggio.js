@@ -16,9 +16,9 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * con l'accesso fatto la richiesta e' gia' dell'account, senza si collega
  * col codice che si legge qui sotto.
  *
- * Il testo del consenso e' la «p3» della 111 (p1 della 082 e p2 della 102
+ * Il testo del consenso e' la «p4» della 112 (p1 della 082, p2 della 102 e p3 della 111
  * restano com'erano per chi le ha firmate): se cambia qui, cambia anche li',
- * e appena qualcuno l'ha firmato diventa p4. La p2 apre il modulo ad
+ * e appena qualcuno l'ha firmato diventa p5. La p2 apre il modulo ad
  * allenatori e staff (Alex, 11/12: «prendiamo consensi anche a loro»): niente
  * numero di maglia ma il ruolo, e il personaggio sta nella scheda della
  * squadra (listone filtrato per societa', STAFF_ATTIVI in src/config.js) e
@@ -72,7 +72,7 @@ export const RUOLI_STAFF = ['Allenatore', 'Vice allenatore', 'Preparatore atleti
 // le due frasi che si spuntano: stanno anche nella 102, parola per parola
 export const FRASE_SI = 'Voglio il mio personaggio e sono d\'accordo che compaia in Fantatitano, nel gioco e nei social.';
 export const FRASE_IO = 'Dichiaro di essere la persona indicata.';
-// la casella facoltativa della p3: si salva come sponsor = true
+// la casella facoltativa (dalla p3; la p4 la dice con parole piu' generiche): si salva come sponsor = true
 export const FRASE_PAGA = 'Il mio personaggio (disegno e nome) può comparire anche in contenuti digitali a pagamento dentro l\'app di Fantatitano, come pacchetti di gioco acquistabili. Foto, video e voce no.';
 export const TESTO = `
   <h3>Cosa comprende</h3>

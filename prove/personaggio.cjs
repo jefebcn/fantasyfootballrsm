@@ -112,7 +112,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     et(riga && riga.codice === codice, `la richiesta ha il codice mostrato (${riga?.codice})`);
     et(riga && riga.nota === 'Personaggio · giocatore domagnano_23' && riga.scelta === 'aderisco' && riga.maggiorenne === true, `nota e scelta giuste (${riga?.nota})`);
     et(riga && riga.nome === 'Daniele Babboni', `il nome e' quello del listone (${riga?.nome})`);
-    et(riga && /^p3 /.test(riga.versione || ''), `testo del consenso p3 (${riga?.versione})`);
+    et(riga && /^p4 /.test(riga.versione || ''), `testo del consenso p4 (${riga?.versione})`);
     et(riga && riga.sponsor === false, `senza la casella dei contenuti a pagamento: sponsor falso (${riga?.sponsor})`);
     et(await p.evaluate((c) => document.querySelector('#pg-codice')?.textContent.trim() === c && /Ultimo passo/i.test(document.body.innerText) && /Daniele, manda/.test(document.body.innerText), codice), 'dopo l\'invio «Ultimo passo» col codice, per chi torna senza averlo mandato');
     et(await p.evaluate((c) => document.querySelector('#pg-apri')?.getAttribute('href') === `https://ig.me/m/fantatitano?ref=${c}`, codice), 'il tasto riapre la chat col codice nel link');
@@ -144,7 +144,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await p.check('#pg-paga'); await w(200);
     await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
     const riga = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock') || '{}').tables?.adesioni_giocatori || []).slice(-1)[0] || null);
-    et(riga && riga.nota === 'Personaggio · staff · Allenatore' && /^p3 /.test(riga.versione || ''), `staff: nota col ruolo e testo p3 (${riga?.nota} · ${riga?.versione})`);
+    et(riga && riga.nota === 'Personaggio · staff · Allenatore' && /^p4 /.test(riga.versione || ''), `staff: nota col ruolo e testo p4 (${riga?.nota} · ${riga?.versione})`);
     et(riga && riga.sponsor === true, `con la casella spuntata: sponsor vero, lo legge il gioco (${riga?.sponsor})`);
 
     await p.evaluate(() => {

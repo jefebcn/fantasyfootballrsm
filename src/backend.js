@@ -691,7 +691,7 @@ export async function inviaPersonaggio({ nome, squadra, giocatore, numero, ruolo
   const { error } = await sb.from('adesioni_giocatori').insert({
     nome, squadra: squadra || null, scelta: 'aderisco', nota,
     maggiorenne: true, instagram: instagram || null, versione, codice,
-    // p3: la casella facoltativa dei contenuti a pagamento di Tre Torri (lo legge il gioco)
+    // p3: la casella facoltativa dei contenuti a pagamento del gioco di carte (lo legge il gioco)
     sponsor: sponsor === true,
   });
   if (!error) return { codice };

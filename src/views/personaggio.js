@@ -23,7 +23,8 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * numero di maglia ma il ruolo, e il personaggio sta nella scheda della
  * squadra (listone filtrato per societa', STAFF_ATTIVI in src/config.js) e
  * nei social. La p3 (17/12) aggiunge la casella FACOLTATIVA per i contenuti a
- * pagamento di Tre Torri: separata e mai gia' spuntata, perche' un consenso
+ * pagamento del gioco di carte (nome non ancora deciso, quindi non scritto nel
+ * testo: cambiarlo non deve costare una p4): separata e mai gia' spuntata, perche' un consenso
  * legato per forza al personaggio gratuito non sarebbe libero (GDPR art. 7.4).
  * Si salva nella colonna `sponsor` di adesioni_giocatori, che Tre Torri legge.
  */
@@ -72,7 +73,7 @@ export const RUOLI_STAFF = ['Allenatore', 'Vice allenatore', 'Preparatore atleti
 export const FRASE_SI = 'Voglio il mio personaggio e sono d\'accordo che compaia in Fantatitano, nel gioco e nei social.';
 export const FRASE_IO = 'Dichiaro di essere la persona indicata.';
 // la casella facoltativa della p3: si salva come sponsor = true
-export const FRASE_PAGA = 'Il mio personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco Tre Torri, come le casse di carte acquistabili nell\'app. Foto, video e voce no.';
+export const FRASE_PAGA = 'Il mio personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco di carte di Fantatitano, come le casse di carte acquistabili nell\'app. Foto, video e voce no.';
 export const TESTO = `
   <h3>Cosa comprende</h3>
   <ul>
@@ -82,10 +83,10 @@ export const TESTO = `
   <h3>Come lo disegniamo</h3>
   <p>Partiamo da foto in cui ci sei tu. Le usiamo solo per fare il disegno, con un servizio a pagamento che non le usa per addestrarsi, e non le pubblichiamo.</p>
   <h3>Contenuti a pagamento, solo se spunti la casella</h3>
-  <p>Tre Torri è il gioco di carte dentro Fantatitano. Se spunti la casella facoltativa, il tuo personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco, come le casse di carte acquistabili nell'app su App Store e Google Play.</p>
-  <p>Se non la spunti, il personaggio compare solo nelle parti gratuite: lo facciamo lo stesso e il resto vale uguale.</p>
+  <p>Fantatitano ha anche un gioco di carte. Se spunti la casella facoltativa, il tuo personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco, come le casse di carte acquistabili nell'app su App Store e Google Play.</p>
+  <p>Se non la spunti, il personaggio compare solo nelle parti gratuite, anche del gioco di carte: lo facciamo lo stesso e il resto vale uguale.</p>
   <h3>Cosa non comprende</h3>
-  <p>Sponsor, premi, shop e pubblicità fuori da Tre Torri: lì il personaggio non compare senza un tuo accordo scritto a parte. Foto, video e voce restano fuori, anche in Tre Torri.</p>
+  <p>Sponsor, premi, shop e pubblicità fuori dal gioco di carte: lì il personaggio non compare senza un tuo accordo scritto a parte. Foto, video e voce restano fuori, anche nel gioco di carte.</p>
   <h3>Per chi</h3>
   <p>Solo per chi ha 18 anni o più.</p>
   <h3>Se cambi idea</h3>
@@ -193,7 +194,7 @@ export const personaggio = {
         </div>
         <div class="a-card pg-paga">
           <p class="lbl">Anche nei contenuti a pagamento? <span class="muted">Facoltativo</span></p>
-          <p class="small">Le carte di Tre Torri, il gioco dentro Fantatitano, possono uscire anche nelle casse acquistabili nell'app. Se sei d'accordo che ci sia anche la tua, spunta qui. <b>Se non la spunti, il personaggio lo facciamo lo stesso.</b></p>
+          <p class="small">Nel gioco di carte di Fantatitano le carte possono uscire anche nelle casse acquistabili nell'app. Se sei d'accordo che ci sia anche la tua, spunta qui. <b>Se non la spunti, il personaggio lo facciamo lo stesso.</b></p>
           <label class="ades-scelta"><input type="checkbox" id="pg-paga"> <span>${esc(FRASE_PAGA)}</span></label>
         </div>
         <div class="a-card">

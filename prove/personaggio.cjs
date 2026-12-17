@@ -145,7 +145,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
     const riga = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock') || '{}').tables?.adesioni_giocatori || []).slice(-1)[0] || null);
     et(riga && riga.nota === 'Personaggio · staff · Allenatore' && /^p3 /.test(riga.versione || ''), `staff: nota col ruolo e testo p3 (${riga?.nota} · ${riga?.versione})`);
-    et(riga && riga.sponsor === true, `con la casella spuntata: sponsor vero, lo legge Tre Torri (${riga?.sponsor})`);
+    et(riga && riga.sponsor === true, `con la casella spuntata: sponsor vero, lo legge il gioco (${riga?.sponsor})`);
 
     await p.evaluate(() => {
       const s = JSON.parse(localStorage.getItem('fcs:mock'));

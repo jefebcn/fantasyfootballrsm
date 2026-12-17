@@ -1,5 +1,5 @@
 // Il testo del personaggio che si legge in #/personaggio deve essere, parola
-// per parola, quello che la 111 conserva con la sua impronta (p3): se uno
+// per parola, quello che la 112 conserva con la sua impronta (p3): se uno
 // cambia e l'altro no, l'attestato dimostrerebbe un testo che nessuno ha
 // letto. Cambiando il testo si cambia anche la versione (p4) e la migrazione.
 import test from 'node:test';
@@ -13,15 +13,15 @@ const pulisci = (h) => h.replace(/\$\{IG\}/g, 'fantatitano').replace(/<\/(h3|p|l
   .split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 const testoPersonaggio = () => ['Le frasi che si spuntano', `[obbligatoria] ${frase('FRASE_SI')}`,
   `[facoltativa] ${frase('FRASE_PAGA')}`, `[obbligatoria] ${frase('FRASE_IO')}`, pulisci(TESTO)].join('\n');
-const sql = readFileSync(new URL('../supabase/migrations/111-personaggio-p3-pagamento.sql', import.meta.url), 'utf8');
+const sql = readFileSync(new URL('../supabase/migrations/112-personaggio-p3-generico.sql', import.meta.url), 'utf8');
 
-test('il testo del personaggio nell\'app e nella 111 è lo stesso', () => {
+test('il testo del personaggio nell\'app e nella 112 è lo stesso', () => {
   assert.equal(sql.match(/\$testo\$([\s\S]*?)\$testo\$/)[1], testoPersonaggio());
 });
 
-test('la versione del personaggio nell\'app è quella della 111', () => {
+test('la versione del personaggio nell\'app è quella della 112', () => {
   const v = readFileSync(new URL('../src/state.js', import.meta.url), 'utf8').match(/VERSIONE_PERSONAGGIO = '([^']+)'/)[1];
-  assert.ok(sql.includes(`select '${v}', t,`), `la 111 non inserisce la versione ${v}`);
+  assert.ok(sql.includes(`select '${v}', t,`), `la 112 non inserisce la versione ${v}`);
 });
 
 test('la casella dei contenuti a pagamento è facoltativa e mai già spuntata', () => {

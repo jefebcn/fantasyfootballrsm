@@ -62,7 +62,17 @@ function refreshManagers() { managersById.clear(); for (const m of base.managers
 const listeners = new Set();
 export function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 const cache = new Map();
-function notify() { cache.clear(); listeners.forEach((fn) => fn()); }
+// Mentre si carica la lega (loadAll) non si ridisegna: lo stato e' «pronto»
+// ma la squadra non c'e' ancora, e una risposta che arriva prima (il tasto
+// THE GAME, lo sponsor) faceva vedere «Non fai parte di questa lega» per due
+// o tre secondi all'apertura (Alex, 17/12, video da iPhone). Il ridisegno
+// chiesto nel frattempo parte una volta sola, a caricamento finito.
+let caricando = 0; let rimandato = false;
+function notify() {
+  cache.clear();
+  if (caricando) { rimandato = true; return; }
+  listeners.forEach((fn) => fn());
+}
 const memo = (key, fn) => { if (!cache.has(key)) cache.set(key, fn()); return cache.get(key); };
 
 // ---------------------------------------------------------------- avvio
@@ -135,6 +145,13 @@ export function ricaricaUnaVolta() {
 }
 
 async function loadAll() {
+  caricando++;
+  try { await caricaTutto(); } finally {
+    caricando--;
+    if (!caricando && rimandato) { rimandato = false; notify(); }
+  }
+}
+async function caricaTutto() {
   if (!user) { treTorri = false; prof = null; leagues = []; g = emptyGlobal(); L = emptyLeague(); base.managers = []; base.rosters = {}; base.league = NO_LEAGUE; refreshManagers(); return; }
   // le leghe e lo sponsor non aspettano nemmeno il profilo
   const legheP = remote.myLeagues(user.id);

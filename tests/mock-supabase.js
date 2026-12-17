@@ -209,6 +209,9 @@ export function createClient(_url, _key, opts) {
       try {
         // I calciatori col bollino (044): aperta anche a chi non ha un account.
         // L'ultima richiesta verificata di ognuno decide.
+        // il tasto THE GAME (tretorri_ammesso): con __TRETORRI_AMMESSO__ le
+        // prove fanno finta di essere un tester del gioco, come il proprietario
+        if (name === 'tretorri_ammesso') return { data: typeof window !== 'undefined' && window.__TRETORRI_AMMESSO__ === true, error: null };
         if (name === 'giocatori_aderenti') {
           const ultima = new Map();
           T('adesioni_giocatori').filter((r) => r.stato === 'verificato' && r.player_id)

@@ -113,6 +113,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
 
   // riaperta, la partita e' ancora quella
   await p.reload({ waitUntil: 'load' }); await w(1200);
+  // sul runner lento i dati possono arrivare dopo l'attesa fissa: la partita
+  // persa qui sotto si costruisce con i calciatori, che devono esserci
+  await p.waitForFunction(async () => { const S = await import('/src/state.js'); return S.base.players.length > 0 && !!S.me(); }, null, { timeout: 30000 });
   await p.evaluate(() => { location.hash = '#/gioco'; }); await w(800);
   et(await p.locator('.ce-rivela').count() === 1, 'riaperta: la partita di oggi e\' gia\' finita');
 

@@ -211,12 +211,26 @@ const OUT = process.env.USCITA || '/tmp';
   vero(largo <= 375, `la pagina sborda: ${largo}px`);
   await p.screenshot({ path: `${OUT}/palleggi-classifica.png`, fullPage: true });
 
+  // 4b. nel riquadro di Natale della home la tua posizione (17/12)
+  const riga = async () => { await p.evaluate(() => { location.hash = '#/futsal'; }); await p.reload({ waitUntil: 'load' }); for (let i = 0; i < 20 && !/Sei|Record da/.test(await p.$eval('a.nt-banda .nt-banda-riga', (x) => x.textContent).catch(() => '')); i++) await w(250); return p.$eval('a.nt-banda .nt-banda-riga', (x) => x.textContent).catch(() => ''); };
+  let r1 = await riga();
+  vero(new RegExp(`Sei 1º con ${record3} punti`).test(r1), `riquadro da primo: «${r1}»`);
+  await scrivi(`s.tables.natale_palleggi.push({ id: 98, user_id: 'bea', seme: 1, via_at: '2026-12-22T16:10:00Z', fine_at: '2026-12-22T16:11:00Z', stato: 'valida', palleggi: ${record3 + 10}, tocchi: [], durata_ms: 1 });`);
+  r1 = await riga();
+  vero(new RegExp(`Sei 2º con ${record3} punti · il 1º ne ha ${record3 + 10}`).test(r1), `riquadro da secondo: «${r1}»`);
+  await p.getByText('Salta', { exact: true }).click({ timeout: 1500 }).catch(() => {}); await w(400);   // la presentazione del futsal copre la home
+  await p.$eval('a.nt-banda', (x) => x.scrollIntoView({ block: 'center' })).catch(() => {});
+  await p.screenshot({ path: `${OUT}/palleggi-riquadro.png` });
+  await p.evaluate(() => { location.hash = '#/futsal/natale/palleggi'; }); await w(800);
+
   // 5. dopo la chiusura niente tasto Gioca, e il via non passa
   await p.evaluate(() => { localStorage.setItem('prova:ora', '2026-12-24T20:30:00Z'); });
   await p.reload({ waitUntil: 'load' }); await w(1600);
   vero(!(await p.$("[data-via]")) && /chiusa/i.test(await testo()), 'a sfida chiusa si può ancora giocare');
   const tardi = await p.evaluate(async () => { const r = await import('/src/backend.js'); try { await r.palleggiVia(); return 'partita'; } catch (e) { return e.message; } });
   vero(/chiusa/.test(tardi), `a sfida chiusa il via passa: ${tardi}`);
+  r1 = await riga();
+  vero(/Sei arrivato 2º/.test(r1), `riquadro a sfida chiusa: «${r1}»`);
 
   vero(err.length === 0, `errori nella pagina: ${err.join(' | ')}`);
   await b.close();

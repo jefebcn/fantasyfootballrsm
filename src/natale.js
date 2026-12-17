@@ -13,6 +13,7 @@ import * as S from './state.js';
 import { esc, dateIt, timeIt } from './ui.js';
 import { futsalPerTutti } from './lancio-futsal.js';
 import { t } from './lingua.js';
+import { palleggiClassifica } from './backend.js';
 
 export const SFIDE = [
   { n: 1, nome: 'Scarta i Regali', sport: 'Futsal · 13ª giornata', premio: 'una borraccia', da: '2026-12-03', a: '2026-12-08', href: '#/futsal/natale' },
@@ -79,11 +80,39 @@ const AL = Date.parse('2026-12-24T23:00:00Z');
 // solo dove il futsal di San Marino è aperto a tutti: non sul sito di Malta
 export const nataleInCorso = (ora = S.now().getTime()) => ora >= DAL && ora < AL && futsalPerTutti(ora);
 
+/**
+ * Palleggi nel riquadro: la tua posizione al posto della frase fissa (Alex, 17/12).
+ * La classifica si prende al massimo ogni 2 minuti; finché non c'è resta la
+ * frase fissa, e quando arriva si cambia solo la riga, senza ridisegnare la home.
+ */
+let pall = { righe: null, preso: 0, per: null, prendendo: false };
+const punti = (n) => (n === 1 ? t('1 punto') : t('{n} punti', { n }));
+function rigaPalleggi(fine) {
+  const io = S.currentUser()?.id || null;
+  if (io && !pall.prendendo && (pall.per !== io || Date.now() - pall.preso > 120000)) prendiPalleggi(io);
+  const righe = pall.per === io ? pall.righe : null;
+  if (!righe?.length) return null;
+  const pos = righe.findIndex((r) => r.mio) + 1;
+  const mio = righe[pos - 1];
+  if (fine) return pos ? t('Sei arrivato {pos}º con {punti}', { pos, punti: punti(mio.record) }) : null;
+  if (pos === 1) return t('Sei 1º con {punti}: difendi il record', { punti: punti(mio.record) });
+  if (pos) return t('Sei {pos}º con {punti} · il 1º ne ha {primo}', { pos, punti: punti(mio.record), primo: righe[0].record });
+  return t('Record da battere: {punti} · chiude il 24/12 alle 21', { punti: punti(righe[0].record) });
+}
+/** La pagina del gioco passa la classifica appena presa: tornando in home la posizione è già giusta. */
+export function ricordaPalleggi(io, righe) { if (io && Array.isArray(righe)) pall = { righe, preso: Date.now(), per: io, prendendo: false }; }
+async function prendiPalleggi(io) {
+  pall.prendendo = true;
+  try { pall = { righe: await palleggiClassifica(), preso: Date.now(), per: io, prendendo: false }; } catch { pall = { ...pall, preso: Date.now(), prendendo: false }; return; }
+  const riga = rigaPalleggi(Date.now() >= Date.parse(PALLEGGI.chiude));
+  if (riga) document.querySelectorAll('.nt-banda[data-pall] .nt-banda-riga').forEach((x) => { x.textContent = riga; });
+}
+
 /** La riga sotto il titolo e il tasto, secondo il momento. */
 function stato(ora) {
   if (palleggiScoperti(ora)) {
     const fine = ora >= Date.parse(PALLEGGI.chiude);
-    return { nome: PALLEGGI.nome, href: PALLEGGI.href, riga: fine ? t('Sfida chiusa: guarda chi ha fatto il record') : t('Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21'), tasto: fine ? t('Classifica') : t('Gioca') };
+    return { nome: PALLEGGI.nome, href: PALLEGGI.href, passo: t('Sfida 4 di 4'), pall: true, riga: rigaPalleggi(fine) || (fine ? t('Sfida chiusa: guarda chi ha fatto il record') : t('Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21')), tasto: fine ? t('Classifica') : t('Gioca') };
   }
   const chiude = Date.parse(CHIUDE_REGALI);
   if (ora < chiude) return { riga: t('3 pacchi, 3 carte a sorpresa in ognuno · chiude {quando} alle {ora}', { quando: dateIt(CHIUDE_REGALI), ora: timeIt(CHIUDE_REGALI) }), tasto: t('Apri i pacchi') };
@@ -109,10 +138,10 @@ export function riquadroNatale(ora = S.now().getTime()) {
   if (!nataleInCorso(ora)) return '';
   const s = stato(ora);
   const nome = s.nome || SFIDE[0].nome;
-  return `<a class="nt-banda${s.cc ? ' nt-cc' : ''}" href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
+  return `<a class="nt-banda${s.cc ? ' nt-cc' : ''}"${s.pall ? ' data-pall' : ''} href="${s.href || '#/futsal/natale'}" aria-label="${esc(t('Le 4 sfide di Natale: {nome}', { nome }))}">
     <i class="nt-neve" aria-hidden="true"></i>
     ${pacco('nt-banda-pacco', '', s.cc ? 'calcio' : 'futsal')}
-    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}${s.passo ? `<i class="nt-passo">${esc(s.passo)}</i>` : ''}</small><b>${esc(nome)}</b><span>${esc(s.riga)}</span></span>
+    <span class="nt-banda-t"><small>${t('Le 4 sfide di Natale')}${s.passo ? `<i class="nt-passo">${esc(s.passo)}</i>` : ''}</small><b>${esc(nome)}</b><span class="nt-banda-riga">${esc(s.riga)}</span></span>
     <span class="nt-banda-go">${esc(s.tasto)}</span>
   </a>`;
 }

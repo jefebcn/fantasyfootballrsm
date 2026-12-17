@@ -45,6 +45,8 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await p.evaluate(() => { location.hash = '#/'; });
     await p.reload({ waitUntil: 'load' }); await w(2000);
     await p.evaluate(() => document.fonts && document.fonts.ready); await w(300);
+    // sul runner lento la home puo' non essere ancora disegnata dopo 2 secondi
+    await p.waitForSelector('#install-slot', { state: 'attached', timeout: 20000 });
 
     const m = await p.evaluate(() => {
       const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect();

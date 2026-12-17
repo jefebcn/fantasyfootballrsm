@@ -16,17 +16,17 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * con l'accesso fatto la richiesta e' gia' dell'account, senza si collega
  * col codice che si legge qui sotto.
  *
- * Il testo del consenso e' la «p3» della 111 (p1 della 082 e p2 della 102
+ * Il testo del consenso e' la «p4» della 112 (p1 della 082, p2 della 102 e p3 della 111
  * restano com'erano per chi le ha firmate): se cambia qui, cambia anche li',
- * e appena qualcuno l'ha firmato diventa p4. La p2 apre il modulo ad
+ * e appena qualcuno l'ha firmato diventa p5. La p2 apre il modulo ad
  * allenatori e staff (Alex, 11/12: «prendiamo consensi anche a loro»): niente
  * numero di maglia ma il ruolo, e il personaggio sta nella scheda della
  * squadra (listone filtrato per societa', STAFF_ATTIVI in src/config.js) e
  * nei social. La p3 (17/12) aggiunge la casella FACOLTATIVA per i contenuti a
- * pagamento del gioco di carte (nome non ancora deciso, quindi non scritto nel
- * testo: cambiarlo non deve costare una p4): separata e mai gia' spuntata, perche' un consenso
+ * pagamento dentro l'app, con un testo generico (Alex, 17/12: il gioco non e'
+ * ancora uscito, niente nomi ne' dettagli): separata e mai gia' spuntata, perche' un consenso
  * legato per forza al personaggio gratuito non sarebbe libero (GDPR art. 7.4).
- * Si salva nella colonna `sponsor` di adesioni_giocatori, che Tre Torri legge.
+ * Si salva nella colonna `sponsor` di adesioni_giocatori, che il gioco legge.
  */
 const IG = 'fantatitano';
 /** Da quando si disegnano i personaggi del futsal (Alex, 15/12: «già da oggi»). */
@@ -72,8 +72,8 @@ export const RUOLI_STAFF = ['Allenatore', 'Vice allenatore', 'Preparatore atleti
 // le due frasi che si spuntano: stanno anche nella 102, parola per parola
 export const FRASE_SI = 'Voglio il mio personaggio e sono d\'accordo che compaia in Fantatitano, nel gioco e nei social.';
 export const FRASE_IO = 'Dichiaro di essere la persona indicata.';
-// la casella facoltativa della p3: si salva come sponsor = true
-export const FRASE_PAGA = 'Il mio personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco di carte di Fantatitano, come le casse di carte acquistabili nell\'app. Foto, video e voce no.';
+// la casella facoltativa (dalla p3; la p4 la dice con parole piu' generiche): si salva come sponsor = true
+export const FRASE_PAGA = 'Il mio personaggio (disegno e nome) può comparire anche in contenuti digitali a pagamento dentro l\'app di Fantatitano, come pacchetti di gioco acquistabili. Foto, video e voce no.';
 export const TESTO = `
   <h3>Cosa comprende</h3>
   <ul>
@@ -83,10 +83,10 @@ export const TESTO = `
   <h3>Come lo disegniamo</h3>
   <p>Partiamo da foto in cui ci sei tu. Le usiamo solo per fare il disegno, con un servizio a pagamento che non le usa per addestrarsi, e non le pubblichiamo.</p>
   <h3>Contenuti a pagamento, solo se spunti la casella</h3>
-  <p>Fantatitano ha anche un gioco di carte. Se spunti la casella facoltativa, il tuo personaggio (disegno e nome) può comparire anche in contenuti a pagamento del gioco, come le casse di carte acquistabili nell'app su App Store e Google Play.</p>
-  <p>Se non la spunti, il personaggio compare solo nelle parti gratuite, anche del gioco di carte: lo facciamo lo stesso e il resto vale uguale.</p>
+  <p>Se spunti la casella facoltativa, il tuo personaggio (disegno e nome) può comparire anche in contenuti digitali a pagamento dentro l'app di Fantatitano, come pacchetti di gioco acquistabili nell'app su App Store e Google Play.</p>
+  <p>Se non la spunti, il personaggio compare solo nelle parti gratuite: lo facciamo lo stesso e il resto vale uguale.</p>
   <h3>Cosa non comprende</h3>
-  <p>Sponsor, premi, shop e pubblicità fuori dal gioco di carte: lì il personaggio non compare senza un tuo accordo scritto a parte. Foto, video e voce restano fuori, anche nel gioco di carte.</p>
+  <p>Sponsor, premi, shop e pubblicità: lì il personaggio non compare senza un tuo accordo scritto a parte. Foto, video e voce restano fuori, anche nei contenuti a pagamento.</p>
   <h3>Per chi</h3>
   <p>Solo per chi ha 18 anni o più.</p>
   <h3>Se cambi idea</h3>
@@ -194,7 +194,7 @@ export const personaggio = {
         </div>
         <div class="a-card pg-paga">
           <p class="lbl">Anche nei contenuti a pagamento? <span class="muted">Facoltativo</span></p>
-          <p class="small">Nel gioco di carte di Fantatitano le carte possono uscire anche nelle casse acquistabili nell'app. Se sei d'accordo che ci sia anche la tua, spunta qui. <b>Se non la spunti, il personaggio lo facciamo lo stesso.</b></p>
+          <p class="small">Dentro l'app di Fantatitano potranno esserci anche contenuti di gioco a pagamento. Se sei d'accordo che ci sia anche il tuo personaggio, spunta qui. <b>Se non la spunti, il personaggio lo facciamo lo stesso.</b></p>
           <label class="ades-scelta"><input type="checkbox" id="pg-paga"> <span>${esc(FRASE_PAGA)}</span></label>
         </div>
         <div class="a-card">

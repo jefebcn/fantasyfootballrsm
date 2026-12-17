@@ -53,6 +53,7 @@ globalThis.__banco = {
       if (nome === 'promemoria_da_rifare' || nome === 'avvisi_da_rifare' || nome === 'futsal_promemoria_da_rifare') { segnati.rifare.push(...p.p_endpoints); return { data: p.p_endpoints.length, error: null }; }
       if (nome === 'futsal_da_avvisare') return { data: genteFutsalFinta, error: null };
       if (nome === 'futsal_mercato_da_avvisare') return { data: genteMercatoFinta, error: null };
+      if (nome === 'avvisi_palleggi') return { data: [], error: null };   // i Palleggi di Natale: tests/avvisi-palleggi.test.js
       return { data: genteFinta, error: null };
     },
   }),

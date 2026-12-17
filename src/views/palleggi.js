@@ -27,7 +27,7 @@
 import * as S from '../state.js';
 import * as remote from '../backend.js';
 import { esc, sec, dateIt, timeIt } from '../ui.js';
-import { SFIDE, PALLEGGI, palleggiScoperti, pacco } from '../natale.js';
+import { SFIDE, PALLEGGI, palleggiScoperti, pacco, ricordaPalleggi } from '../natale.js';
 import * as P from '../palleggi.js';
 import { vibra } from '../nativo.js';
 import { caricaScena } from '../palleggi-scena.js';
@@ -64,6 +64,7 @@ async function carica(ctx, forza = false) {
   caricando = true;
   try {
     st = { per: io, caricato: true, errore: null, classifica: await remote.palleggiClassifica() };
+    ricordaPalleggi(io, st.classifica);
   } catch (e) {
     st = { ...st, per: io, caricato: true, errore: e.message };
   }

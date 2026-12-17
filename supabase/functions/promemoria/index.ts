@@ -12,6 +12,7 @@ import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2.58.0';
 import { inFinestra, raggruppa, testoRosa } from './rosa.js';
 import { testoCorrezione, testoVotiFutsal } from './voti-futsal.js';
+import { avvisoPalleggi, testoPalleggi } from './natale.js';
 
 /**
  * Da quante ore prima del lock si avvisa.
@@ -484,9 +485,26 @@ const gestisci = async (req: Request): Promise<Response> => {
       if (esito === 'ok') { spedite++; mercatoAperto++; } else if (esito === 'morto') morti.push(g.endpoint);
     }
   }
+  // I PALLEGGI CON TITO (113, Alex 17/12): l'apertura e le ultime ore, a tutti
+  // i telefoni iscritti. Il quando lo dice natale.js, il «una volta sola» il
+  // database (avvisi_palleggi segna mentre restituisce).
+  let palleggi = 0;
+  const pall = avvisoPalleggi(ora);
+  if (pall) {
+    const { data: gente } = await sb.rpc('avvisi_palleggi', { p_tag: pall.tag });
+    const daRifare: string[] = [];
+    for (const g of gente ?? []) {
+      const esito = await spedisci(g, testoPalleggi(pall.tag, g));
+      if (esito === 'ok') { spedite++; palleggi++; } else if (esito === 'morto') morti.push(g.endpoint); else daRifare.push(g.endpoint);
+    }
+    if (daRifare.length) {
+      const { data: n } = await sb.rpc('avvisi_da_rifare', { p_tag: pall.tag, p_endpoints: daRifare });
+      rimessi += Number(n ?? 0);
+    }
+  }
   if (!candidate.length && !candidateFutsal.length) {
     if (morti.length) await sb.from('push_subscriptions').update({ failed_at: new Date().toISOString() }).in('endpoint', morti);
-    return Response.json({ spedite, iscritti, mercatoAperto, motivo: 'nessun lock nella finestra' });
+    return Response.json({ spedite, iscritti, mercatoAperto, ...(pall ? { palleggi } : {}), motivo: 'nessun lock nella finestra' });
   }
 
   for (const l of candidateFutsal) {
@@ -558,6 +576,7 @@ const gestisci = async (req: Request): Promise<Response> => {
 
   return Response.json({
     giornate: candidate.map((c) => c.matchday), spedite, iscritti, mercatoAperto, scaduti: morti.length, da_rifare: rimessi,
+    ...(pall ? { palleggi } : {}),
     ...(candidateFutsal.length ? { futsal: { giornate: candidateFutsal.map((c) => c.giornata), spedite: speditefutsal } } : {}),
     ...(iphoneSaltati ? { iphone_senza_chiave_apns: iphoneSaltati } : {}),
   });

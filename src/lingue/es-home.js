@@ -18,6 +18,13 @@ export const HOME = {
   'Coppie chiuse: contano i fantapunti della 14ª del calcio': 'Parejas cerradas: cuentan los fantapuntos de la fecha 14 del fútbol',
   'Sfida chiusa: guarda chi ha fatto il record': 'Desafío cerrado: mira quién hizo el récord',
   'Tieni il pallone in aria: conta il record · chiude il 24/12 alle 21': 'Mantén el balón en el aire: cuenta el récord · cierra el 24/12 a las 21',
+  'Sfida 4 di 4': 'Desafío 4 de 4',
+  '1 punto': '1 punto',
+  '{n} punti': '{n} puntos',
+  'Sei arrivato {pos}º con {punti}': 'Terminaste {pos}º con {punti}',
+  'Sei 1º con {punti}: difendi il record': 'Vas 1º con {punti}: defiende el récord',
+  'Sei {pos}º con {punti} · il 1º ne ha {primo}': 'Vas {pos}º con {punti} · el 1º tiene {primo}',
+  'Record da battere: {punti} · chiude il 24/12 alle 21': 'Récord a batir: {punti} · cierra el 24/12 a las 21',
   // la Coppa Fantatitano in Home (src/views/dashboard.js, cartaCoppa)
   nuova: 'nueva',
   '{n} squadre in coppa · quarti {quando}, gratis': '{n} equipos en la copa · cuartos {quando}, gratis',

@@ -51,10 +51,12 @@ async function avviaNativo() {
   try { permessoNativo = STATI[(await P.checkPermissions()).receive] || 'default'; } catch { /* resta default */ }
   ascolta(P, 'registration', (reg) => { tokenNativo = reg.value; aspettaToken?.(reg.value); });
   ascolta(P, 'registrationError', () => aspettaToken?.(null));
-  // tocco sulla notifica: si apre la schermata giusta (es. la formazione)
+  // tocco sulla notifica: si apre la schermata giusta (es. la formazione) o la
+  // pagina del link (la sfida di un amico in Titan Deck)
   ascolta(P, 'pushNotificationActionPerformed', (a) => {
-    const h = String(a.notification?.data?.url || '').split('#')[1];
-    if (h) location.hash = h;
+    const v = doveVaLaNotifica(a.notification?.data?.url, location.host);
+    if (v?.hash) location.hash = v.hash;
+    else if (v?.href && v.href !== location.href) location.href = v.href;
   });
   // il codice del dispositivo puo' cambiare: lo si chiede a ogni avvio
   if (permessoNativo === 'granted') P.register().catch(() => {});
@@ -286,4 +288,20 @@ function base64Url(s) {
   const b64 = (s + pad).replace(/-/g, '+').replace(/_/g, '/');
   const raw = atob(b64);
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+}
+
+/**
+ * Dove porta il tocco su una notifica dell'app iPhone. Un indirizzo con il # va
+ * a quella schermata dell'app (come sempre). Un indirizzo intero dello stesso
+ * sito senza # (Alex 17/12: il link della sfida di un amico in Titan Deck)
+ * apre quella pagina. Altri siti: niente.
+ */
+export function doveVaLaNotifica(url, host) {
+  const u = String(url || '');
+  const h = u.split('#')[1];
+  if (h) return { hash: h };
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' && x.host === host ? { href: x.href } : null;
+  } catch { return null; }
 }

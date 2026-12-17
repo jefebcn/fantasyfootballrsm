@@ -683,7 +683,7 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
  * se per caso e' gia' preso (indice unico) risponde { preso: true } e la
  * pagina ne mostra un altro.
  */
-export async function inviaPersonaggio({ nome, squadra, giocatore, numero, ruolo, instagram, versione, codice }) {
+export async function inviaPersonaggio({ nome, squadra, giocatore, numero, ruolo, instagram, versione, codice, sponsor = false }) {
   // allenatori e staff (p2, 11/12): il ruolo al posto della maglia; la console li riconosce da qui.
   // Dal 13/12 il giocatore si sceglie dalla rosa: il suo id nella nota, la console lo propone gia'.
   const nota = ruolo ? `Personaggio · staff · ${ruolo}`
@@ -691,6 +691,8 @@ export async function inviaPersonaggio({ nome, squadra, giocatore, numero, ruolo
   const { error } = await sb.from('adesioni_giocatori').insert({
     nome, squadra: squadra || null, scelta: 'aderisco', nota,
     maggiorenne: true, instagram: instagram || null, versione, codice,
+    // p3: la casella facoltativa dei contenuti a pagamento di Tre Torri (lo legge il gioco)
+    sponsor: sponsor === true,
   });
   if (!error) return { codice };
   if (error.code === '23505') return { preso: true };

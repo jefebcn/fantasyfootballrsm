@@ -1330,7 +1330,7 @@ export const haAderito = (playerId) => aderenti.has(playerId);
 export const VERSIONE_CONSENSO = 'v1 · 17/10/2026';
 export const inviaAdesione = (dati) => remote.inviaAdesione({ ...dati, versione: VERSIONE_CONSENSO });
 /** Il testo del modulo #/personaggio: il personaggio e' immagine, la v1 no. p1 (082), p2 con lo staff (102). */
-export const VERSIONE_PERSONAGGIO = 'p2 · 11/12/2026';
+export const VERSIONE_PERSONAGGIO = 'p3 · 17/12/2026';
 export const inviaPersonaggio = (dati) => remote.inviaPersonaggio({ ...dati, versione: VERSIONE_PERSONAGGIO });
 export const nuovoCodice = () => remote.nuovoCodice();
 // il personaggio nel profilo (084): solo con l'accesso fatto

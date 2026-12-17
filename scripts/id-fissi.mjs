@@ -22,9 +22,17 @@ export async function ordinaConIdFissi(lista, file) {
   const perChiave = new Map(lista.map((p) => [chiave(p), p]));
   if (perChiave.size !== lista.length) throw new Error('id-fissi: due giocatori con la stessa chiave');
   const club = [...new Set([...Object.keys(salvati), ...lista.map((p) => p.club)])].sort((a, b) => a.localeCompare(b));
-  const fuori = []; const nuovo = {}; let aggiunti = 0;
+  const fuori = []; const nuovo = {}; let aggiunti = 0; let entrati = 0;
+  const tutte = new Set(Object.values(salvati).flat());
   for (const c of club) {
     const vecchi = salvati[c] || [];
+    for (const [i, k] of vecchi.entries()) {
+      if (perChiave.has(k) || !k.startsWith('nuovo:')) continue;
+      // chi era solo nelle rose ed e' entrato nei referti (Archibald, 15/12): stesso posto, chiave nuova
+      const [nome, cognome] = k.slice(6).split('|');
+      const uguali = lista.filter((p) => p.mfa && p.club === c && p.cognome === cognome && p.nome.startsWith(nome) && !tutte.has(chiave(p)));
+      if (uguali.length === 1) { vecchi[i] = chiave(uguali[0]); tutte.add(vecchi[i]); entrati++; }
+    }
     const presi = new Set(vecchi);
     for (const k of vecchi) {
       const p = perChiave.get(k);
@@ -37,10 +45,10 @@ export async function ordinaConIdFissi(lista, file) {
   }
   const n = {};
   for (const p of fuori) { n[p.club] = (n[p.club] || 0) + 1; p.id = `${p.club}_${n[p.club]}`; }
-  if (aggiunti || !existsSync(file)) {
+  if (aggiunti || entrati || !existsSync(file)) {
     const testo = `{\n${Object.entries(nuovo).map(([c, v]) => `  ${JSON.stringify(c)}: [\n${v.map((k) => `    ${JSON.stringify(k)}`).join(',\n')}\n  ]`).join(',\n')}\n}\n`;
     await writeFile(file, testo);
-    console.log(`id-fissi: ${aggiunti} giocatori nuovi in coda (${file})`);
+    console.log(`id-fissi: ${aggiunti} giocatori nuovi in coda, ${entrati} dalle rose ai referti (${file})`);
   }
   return fuori;
 }

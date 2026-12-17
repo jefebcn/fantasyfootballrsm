@@ -4,7 +4,7 @@
 -- GENERATO da scripts/malta-dati-db.mjs: non modificare a mano. Si riesegue
 -- quando cambia il listone o il calendario di Malta (import MFA).
 --
--- 327 giocatori, 16 giornate.
+-- 326 giocatori, 16 giornate.
 
 begin;
 
@@ -288,7 +288,7 @@ with listone (player_id, ruolo, quotazione, nome, club) as (values
   ('sliema_24', 'A', 5, 'Montebello L.', 'Sliema Wanderers'),
   ('sliema_25', 'A', 11, 'Nwoko K.', 'Sliema Wanderers'),
   ('valletta_1', 'P', 19, 'Aguero Dos Santos A.', 'Valletta'),
-  ('valletta_2', 'P', 5, 'Archibald Julani.', 'Valletta'),
+  ('valletta_2', 'P', 5, 'Archibald J.', 'Valletta'),
   ('valletta_3', 'P', 5, 'Frendo L.', 'Valletta'),
   ('valletta_4', 'D', 25, 'Mbende M.', 'Valletta'),
   ('valletta_5', 'D', 21, 'Ellul M.', 'Valletta'),
@@ -309,7 +309,6 @@ with listone (player_id, ruolo, quotazione, nome, club) as (values
   ('valletta_20', 'A', 24, 'Gomes De Oliveira Conceicao B.', 'Valletta'),
   ('valletta_21', 'A', 24, 'De Aguiar Gomes A.', 'Valletta'),
   ('valletta_22', 'A', 10, 'Grech M.', 'Valletta'),
-  ('valletta_23', 'P', 5, 'Archibald Julani .', 'Valletta'),
   ('zabbar_1', 'P', 22, 'Mohorovic P.', 'Zabbar St.Patrick'),
   ('zabbar_2', 'P', 5, 'Gomes Dos Santos T.', 'Zabbar St.Patrick'),
   ('zabbar_3', 'P', 11, 'Kacaj L.', 'Zabbar St.Patrick'),

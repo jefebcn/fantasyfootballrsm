@@ -223,6 +223,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f1007', file: 'giocatori/f1007.webp', nome: 'Marzi', numero: 17 },
   { id: 'f220', file: 'giocatori/f220.webp', nome: 'Busignani', numero: 18 },
   { id: 'f1222', file: 'giocatori/f1222.webp', nome: 'Balducci', numero: 99 },
+  { id: 'f155', file: 'giocatori/f155.webp', nome: 'Cavalli', numero: 15 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -336,6 +337,7 @@ export const PERSONAGGI_ATTIVI = {
   f1007: 'giocatori/f1007.webp', // futsal · Ryan Marzi, Murata (18/12, verificato da Alex)
   f220: 'giocatori/f220.webp', // futsal · Danilo Busignani, Pennarossa (18/12, verificato da Alex)
   f1222: 'giocatori/f1222.webp', // futsal · Marco Balducci, portiere Murata (18/12, verificato da Alex)
+  f155: 'giocatori/f155.webp', // futsal · William Cavalli, Domagnano (18/12, verificato da Alex)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

@@ -33,6 +33,7 @@ condivisione nativa, link che aprono l'app.
 | Notifiche (lato server, invio tramite Apple) | `supabase/functions/promemoria/index.ts` | passo 3 |
 | Link universali (i link del sito aprono l'app) | `scripts/ios-link-universali.mjs` | passo 2 |
 | Pagina di assistenza per la scheda | `assistenza.html` → `fantatitano.site/assistenza.html` | passo 4 |
+| Acquisti in-app delle casse (StoreKit 2) | `ios/App/App/AcquistiApple.swift`; il resto nel repository del gioco | passo 14 |
 
 **Dati fissi dell'app**, da copiare dove servono:
 
@@ -42,7 +43,7 @@ condivisione nativa, link che aprono l'app.
 | Bundle ID | `site.fantatitano.app` |
 | SKU (codice interno, lo vedi solo tu) | `fantatitano-ios` |
 | Lingua principale | Italiano |
-| Versione / build | `1.2` / `3` (04/12; prima 1.0/1 e 1.1/2) |
+| Versione / build | `1.3` / `4` (18/12, acquisti in-app delle casse; prima 1.0/1, 1.1/2 e 1.2/3) |
 
 ---
 
@@ -424,6 +425,44 @@ invece si crea da Xcode (a mano nel progetto sarebbe fragile):
    `project.pbxproj`): se no al prossimo Pull si incastra.
 
 Poi la build 1.1 si archivia come sempre: il widget viaggia dentro l'app.
+
+## 14. Acquisti in-app delle casse (versione 1.3, 18/12) — **TU** e **IO**
+
+Le casse di Titan Deck (il gioco dentro l'app) si comprano con l'App Store, come chiede la regola 3.1.1:
+su iPhone e iPad niente Google Play e nessun link a pagamenti fuori. **IO** ho fatto la parte di codice:
+
+- `ios/App/App/AcquistiApple.swift`: il plugin StoreKit 2 (prezzi, acquisto, chiusura della transazione,
+  transazioni in sospeso, avviso di quelle approvate più tardi), registrato in `AccediConApple.swift`;
+- nel repository del gioco: il ponte `src/casa/nuova/negozio-apple.js` e il controllo sul server
+  (`supabase/funzioni/tretorri-partita/apple.js`), che chiede ad Apple ogni transazione con l'App Store Server
+  API prima di consegnare le buste. Lo stesso ID di transazione non si consegna mai due volte.
+
+Prodotti (già su App Store Connect, consumabili): `tretorri.cassa.piccola` 2,39 €, `tretorri.cassa.media`
+5,99 €, `tretorri.cassa.grande` 11,99 €. Niente «Ripristina acquisti»: per i consumabili Apple non lo chiede.
+
+**TU**, in quest'ordine:
+
+1. **La chiave per il server.** App Store Connect → Utenti e accessi → Integrazioni → **Acquisti in-app** →
+   genera una chiave e scarica il file `.p8` (si scarica una volta sola). Annota l'**Issuer ID** (in alto nella
+   pagina) e il **Key ID** della chiave. In Supabase (progetto dell'app) → Edge Functions → **Secrets** crea:
+   - `APPLE_IAP_ISSUER_ID` = l'Issuer ID;
+   - `APPLE_IAP_KEY_ID` = il Key ID;
+   - `APPLE_IAP_CHIAVE` = tutto il testo del file `.p8`, con le righe `-----BEGIN PRIVATE KEY-----` e
+     `-----END PRIVATE KEY-----`.
+   Non incollarla in chat: va solo lì.
+2. **La build 1.3** come al passo 7. In **Signing & Capabilities** controlla che ci sia **In-App Purchase**
+   (se manca: **+ Capability**). Il resto non cambia.
+3. **La prova con la Sandbox.** App Store Connect → Utenti e accessi → **Sandbox** → Tester → crea un tester
+   (un'e-mail nuova, non il tuo ID Apple). Sull'iPhone: Impostazioni → App Store → **Account Sandbox** → entra
+   col tester. Installa la 1.3 da TestFlight, apri il gioco → **Premi → Casse**: sul tasto devono comparire i
+   prezzi dell'App Store. Compra una cassa: la finestra di Apple dice «[Sandbox]» e non paghi niente. La cassa
+   si apre; ricomprala subito per controllare che si possa ripetere. Dimmelo e controllo nel database.
+4. **In revisione.** Nella pagina della versione 1.3, sezione **Acquisti in-app**, aggiungi le tre casse
+   (vanno mandate insieme alla prima versione che le usa). Ogni cassa ha lo screenshot in «Informazioni per la
+   verifica». Aggiorna le note per il revisore con il testo di `store/scheda-appstore.md`.
+5. **L'account di prova deve poter aprire il gioco.** Titan Deck si apre solo per te e per chi è nella beta:
+   l'account del passo 6 va aggiunto alla beta (con un tuo link d'invito del gioco, o dimmelo e lo aggiungo io).
+   Senza, il revisore non trova le casse e rifiuta.
 
 ## Tempi in breve
 

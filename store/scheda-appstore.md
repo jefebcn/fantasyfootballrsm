@@ -176,7 +176,9 @@ apposta (IOS.md, passo 6) e scrivi qui sotto e-mail e password.
 **Note** (da incollare, sono in inglese perché le legge un revisore Apple):
 
 ```
-Fantatitano is a free fantasy football game for the San Marino football league. There are no in-app purchases and no real-money prizes.
+Fantatitano is a free fantasy football game for the San Marino football league. There are no real-money prizes.
+
+In-app purchases (version 1.3): the card game "Titan Deck", opened from the "THE GAME" button, sells three consumable chests (tretorri.cassa.piccola, tretorri.cassa.media, tretorri.cassa.grande) with StoreKit. Each chest contains card packs that open immediately; the odds are shown before buying ("Vedi le probabilità"). To test: open THE GAME -> bottom bar "Premi" -> "Casse" -> "Compra". The demo account above has access to the game. Purchases are verified on our server with the App Store Server API and the transaction is finished after delivery, so a chest can be bought again.
 
 Shop: the "Shop" section (side menu) lets users order a physical item, a Fantatitano top, for pickup at the stadium or delivery. No payment happens in the app: it is arranged afterwards, outside the app. As a physical good it falls under guideline 3.1.3(e), so in-app purchase does not apply.
 

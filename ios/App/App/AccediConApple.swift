@@ -19,6 +19,8 @@ class FantaBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AccediConApplePlugin())
         bridge?.registerPluginInstance(FantaNativoPlugin())
+        // le casse di Titan Deck con StoreKit 2 (AcquistiApple.swift, versione 1.3)
+        bridge?.registerPluginInstance(AcquistiApplePlugin())
     }
 }
 

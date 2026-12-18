@@ -95,7 +95,7 @@ insert into public.futsal_giocatori (id, club, ruolo) values
   ('f1218', 'juvenes', 'P'),
   ('f334', 'juvenes', 'A'),
   ('f326', 'juvenes', 'D'),
-  ('f159', 'juvenes', 'P'),
+  ('f159', 'juvenes', 'D'),
   ('f995', 'juvenes', 'D'),
   ('f39', 'juvenes', 'A'),
   ('f965', 'juvenes', 'D'),

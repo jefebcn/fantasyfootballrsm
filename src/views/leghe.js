@@ -101,18 +101,24 @@ function elencoPubbliche(inCima, quanteMie = 0) {
     const pieno = l.membri >= l.max_membri;
     const primo = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];
     const stato = l.dentro ? t('Gioca') : pieno ? t('Al completo') : t('Entra');
+    // Lo sfondo dice la stagione (Alex, 18/12): Tito sugli sci per la lega
+    // aperta da inizio campionato, Tito in crociera per quella del ritorno.
+    const dalla = l.dalla_giornata || 1;
+    const sfondo = dalla > 1 ? 'lega-mare' : 'lega-sci';
     // Quella in cui sei gia' non e' spenta: si tocca e ci entri a giocare.
-    return `<button class="pubcard${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : `data-pubblica="${l.id}"`} ${!l.dentro && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
+    return `<button class="pubcard pubcard--foto${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : `data-pubblica="${l.id}"`} ${!l.dentro && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
+        <img class="pc-sfondo" src="media/tito/${sfondo}.webp" alt="" width="1024" height="576" decoding="async">
         <span class="pc-txt">
           <span class="pc-sotto"><i>${t('Campionato del Titano')}</i></span>
           <b class="pc-nome">${esc(l.name)}</b>
           <span class="pc-pills">
             <span class="pc-pill">${t('{membri} squadre · {budget} cr.', { membri: `${l.membri}${l.max_membri < 1000 ? `/${l.max_membri}` : ''}`, budget: l.budget })}</span>
+            ${dalla > 1 ? `<span class="pc-pill">${t('Dalla {n}ª giornata', { n: dalla })}</span>` : ''}
             ${primo ? `<span class="pc-pill oro">${t('In palio: {premio}', { premio: premioHtml(primo.premio) })}</span>` : ''}
           </span>
           <span class="pc-cta${!l.dentro && pieno ? ' spento' : ''}">${stato}${!l.dentro && pieno ? '' : icon('chev', 'ic sm')}</span>
         </span>
-        <span class="pc-tito" aria-hidden="true"><img src="media/tito/scheda.webp" alt="" width="260" height="266" decoding="async"></span>
+        <span class="pc-tito" aria-hidden="true"></span>
       </button>`;
   };
   // In cima l'elenco cambia mestiere: non e' piu' "le altre leghe che

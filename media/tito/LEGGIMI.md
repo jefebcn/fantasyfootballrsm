@@ -10,6 +10,8 @@ cargo viola. Conduce «Le Sfide di Tito» (design/06-sfide-di-tito.md).
 | `saluta.webp` | saluta a bocca aperta | benvenuto, scelte fatte, giornata andata bene |
 | `indica.webp` | ti indica | mancano le tue scelte, promemoria |
 | `braccia.webp` | braccia incrociate, sorrisetto | scelte chiuse in attesa dei risultati, giornata andata male |
+| `lega-sci.webp` | scia su una pista innevata (scena intera, 1024×576) | sfondo della scheda delle leghe pubbliche che partono dall'inizio |
+| `lega-mare.webp` | in crociera, occhiali da sole e bibita (scena intera) | sfondo della scheda della lega pubblica del ritorno (dalla 16ª) |
 
 Le pose del minigioco «Palleggi con Tito» (sfida di Natale 4) stanno in
 `palleggi/`: `pronto` (col cappello di Babbo Natale, piede sul pallone),

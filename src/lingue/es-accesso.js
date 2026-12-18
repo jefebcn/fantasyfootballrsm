@@ -258,6 +258,7 @@ export const ACCESSO = {
     'Mientras tanto puedes jugar con amigos: creas una liga y mandas el enlace de invitación.',
   'Gioca': 'Jugar',
   'Al completo': 'Completa',
+  'Dalla {n}ª giornata': 'Desde la jornada {n}',
   'Entra': 'Entrar',
   'Campionato del Titano': 'Campeonato del Titano',
   '{membri} squadre · {budget} cr.': '{membri} equipos · {budget} cr.',

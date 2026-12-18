@@ -2465,6 +2465,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pc-tito{position:relative;flex:0 0 42%;align-self:stretch}
 .pc-tito img{position:absolute;right:-8%;bottom:0;height:100%;width:auto;max-width:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:no-preference){.pc-tito img{animation:tito-entra .5s cubic-bezier(.2,.9,.3,1.2) both}}
+/* Tito in scena (18/12): la foto riempie la scheda, Tito a destra, e un velo
+   scuro da sinistra tiene leggibile la scritta. */
+.pubcard--foto{background:#070b16}
+.pc-sfondo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:72% center}
+.pubcard--foto::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,11,22,.9) 0%,rgba(7,11,22,.66) 40%,rgba(7,11,22,0) 68%)}
 
 /* Le tre schede delle leghe (Pubbliche / Private / Admin): pastiglie grandi
    con l'icona, quella scelta piena di blu. */

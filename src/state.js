@@ -1075,12 +1075,15 @@ export function giornataAperta() {
  * Senza data di creazione (lega non caricata, prove) si parte dalla prima.
  */
 export function primaGiornata() {
-  return memo('prima', () => {
-    const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
-    if (!nata || Number.isNaN(+nata)) return 1;
-    for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
-    return ultimaGiornata();
-  });
+  return memo('prima', () => Math.max(primaDallaNascita(), base.league.dallaGiornata || 1));
+}
+// Una lega pubblica puo' anche dire da sola da dove parte (114: la lega del
+// ritorno, dalla 16ª): allora vale la piu' tarda delle due.
+function primaDallaNascita() {
+  const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
+  if (!nata || Number.isNaN(+nata)) return 1;
+  for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
+  return ultimaGiornata();
 }
 
 /**
@@ -1942,7 +1945,8 @@ export function negozio() {
   // stessa regola della funzione mercato_aperto(), scritta una seconda volta
   // solo per poterla mostrare.
   const entrato = io.entrato ? new Date(io.entrato) : null;
-  const prima = entrato ? base.matchdays.find((md) => new Date(md.lockAt) > entrato) : null;
+  const dalla = base.league.dallaGiornata || 1;
+  const prima = entrato ? base.matchdays.find((md) => new Date(md.lockAt) > entrato && md.number >= dalla) : null;
   const chiude = prima ? new Date(prima.lockAt) : null;
   const riparazione = finestraRiparazione();
   const aperto = !!riparazione || (!!chiude && now() < chiude);

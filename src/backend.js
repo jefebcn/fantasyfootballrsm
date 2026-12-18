@@ -322,7 +322,13 @@ export async function creaLegaPubblica(name, shortName, teamName, color, initial
 export async function entraLegaPubblica(id, teamName, color, initials) {
   return must(await sb.rpc('entra_lega_pubblica', { p_league: id, p_team: teamName, p_color: color, p_initials: initials }));
 }
-export async function leghePubbliche() { return must(await sb.rpc('leghe_pubbliche')) || []; }
+// leghe_aperte (114) dice anche da che giornata parte e da quando ci si
+// iscrive; dove non c'e' ancora (Malta, Gibilterra) basta l'elenco di prima.
+export async function leghePubbliche() {
+  const { data, error } = await sb.rpc('leghe_aperte');
+  if (!error) return data || [];
+  return must(await sb.rpc('leghe_pubbliche')) || [];
+}
 export async function impostaPremi(id, premi) { return must(await sb.rpc('imposta_premi', { p_league: id, p_premi: premi })); }
 
 // --- console amministrativa (014)
@@ -506,7 +512,7 @@ export async function loadLeague(id) {
   for (const r of rosters) (rosterMap[r.member_id] ||= []).push({ playerId: r.player_id, pricePaid: r.price_paid });
   const lineupMap = {}; for (const l of lineups) lineupMap[`${l.matchday}:${l.member_id}`] = { ...l.lineup, submittedAt: l.submitted_at };
   const contestazioni = contest.map((c) => ({ id: c.id, at: c.created_at, by: c.member_id, matchId: c.match_id, playerId: c.player_id, minute: c.minute, text: c.text, status: c.status, note: c.note, resolvedAt: c.resolved_at }));
-  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12, chatLink: 'chat_link' in league ? league.chat_link || '' : null }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
+  return { league: { id: league.id, name: league.name, shortName: league.short_name || league.name, inviteCode: league.invite_code, started: league.started, createdBy: league.created_by, createdAt: league.created_at, dallaGiornata: league.dalla_giornata || null, rulesOverride: league.rules || {}, pubblica: !!league.pubblica, classifica: league.classifica || 'scontri', premi: league.premi || [], maxMembri: league.max_membri || 12, chatLink: 'chat_link' in league ? league.chat_link || '' : null }, managers, rosters: rosterMap, lineups: lineupMap, contestazioni };
 }
 export async function upsertLineup(leagueId, memberId, matchday, lineup) {
   // submittedAt e source non vanno nel JSON della formazione: il primo lo

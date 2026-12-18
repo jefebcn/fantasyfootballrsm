@@ -141,7 +141,8 @@ const OUT = process.env.USCITA || '/tmp';
     await p.click('[data-next]'); await w(300); await p.click('[data-next]'); await w(300); await p.click('[data-next]'); await w(400);
     await p.click('[data-fine="pubblica"]'); await w(1200);
     const r = await p.evaluate(() => {
-      const img = document.querySelector('.pubcard .pc-tito img');
+      // dal 18/12 TITO e' lo sfondo della scheda (sci o mare), non piu' un'immagine a parte
+      const img = document.querySelector('.pubcard .pc-sfondo, .pubcard .pc-tito img');
       return { hash: location.hash, entra: !!document.querySelector('#go-entra'), testo: document.body.textContent,
         tito: !!(img && img.complete && img.naturalWidth > 0), titolo: getComputedStyle(document.querySelector('.pc-nome') || document.body).fontFamily };
     });

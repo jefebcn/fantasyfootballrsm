@@ -1,5 +1,5 @@
 import * as S from '../state.js';
-import { esc, premioHtml, icon, crest, logo, pic, sec, t } from '../ui.js';
+import { esc, premioHtml, icon, crest, logo, pic, sec, t, dateIt } from '../ui.js';
 import { COLORI_SQUADRA } from '../colore.js';
 import * as AV from '../notifiche.js';
 import { riquadroNatale } from '../natale.js';
@@ -100,19 +100,33 @@ function elencoPubbliche(inCima, quanteMie = 0) {
   const riga = (l) => {
     const pieno = l.membri >= l.max_membri;
     const primo = (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0];
-    const stato = l.dentro ? t('Gioca') : pieno ? t('Al completo') : t('Entra');
+    // IL LUCCHETTO (Alex, 18/12): la lega si vede, ma fino alla data scritta
+    // nel database non ci si iscrive; toccandola esce il banner con la data.
+    const dal = l.dentro ? null : S.iscrizioniDal(l);
+    const stato = l.dentro ? t('Gioca') : dal ? t('Dal {data}', { data: dateIt(dal) }) : pieno ? t('Al completo') : t('Entra');
+    // Nome lungo e nome corto: se il corto chiude il lungo («Titano Open
+    // Season» + «Second Half»), la prima parte va su una riga piccola sopra.
+    const nome = String(l.name || ''), corto = String(l.short_name || '');
+    const sopra = corto && corto !== nome && nome.endsWith(` ${corto}`) ? nome.slice(0, -corto.length).trim() : '';
+    // Lo sfondo dice la stagione (Alex, 18/12): Tito sugli sci per la lega
+    // aperta da inizio campionato, Tito in crociera per quella del ritorno.
+    const dalla = l.dalla_giornata || 1;
+    const sfondo = dalla > 1 ? 'lega-mare' : 'lega-sci';
     // Quella in cui sei gia' non e' spenta: si tocca e ci entri a giocare.
-    return `<button class="pubcard${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : `data-pubblica="${l.id}"`} ${!l.dentro && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
+    return `<button class="pubcard pubcard--foto${entraIn === l.id ? ' on' : ''}" ${l.dentro ? `data-league="${l.id}"` : dal ? `data-chiusa="${esc(dateIt(dal))}"` : `data-pubblica="${l.id}"`} ${!l.dentro && !dal && pieno ? 'disabled' : ''} aria-label="${esc(l.name)}: ${stato.toLowerCase()}">
+        <img class="pc-sfondo" src="media/tito/${sfondo}.webp" alt="" width="1024" height="576" decoding="async">
         <span class="pc-txt">
           <span class="pc-sotto"><i>${t('Campionato del Titano')}</i></span>
-          <b class="pc-nome">${esc(l.name)}</b>
+          ${sopra ? `<span class="pc-sopra">${esc(sopra)}</span>` : ''}
+          <b class="pc-nome">${esc(sopra ? corto : nome)}</b>
           <span class="pc-pills">
             <span class="pc-pill">${t('{membri} squadre · {budget} cr.', { membri: `${l.membri}${l.max_membri < 1000 ? `/${l.max_membri}` : ''}`, budget: l.budget })}</span>
+            ${dalla > 1 ? `<span class="pc-pill">${t('Dalla {n}ª giornata', { n: dalla })}</span>` : ''}
             ${primo ? `<span class="pc-pill oro">${t('In palio: {premio}', { premio: premioHtml(primo.premio) })}</span>` : ''}
           </span>
-          <span class="pc-cta${!l.dentro && pieno ? ' spento' : ''}">${stato}${!l.dentro && pieno ? '' : icon('chev', 'ic sm')}</span>
+          <span class="pc-cta${dal ? ' chiusa' : !l.dentro && pieno ? ' spento' : ''}">${dal ? icon('lock', 'ic sm') : ''}${stato}${dal || (!l.dentro && pieno) ? '' : icon('chev', 'ic sm')}</span>
         </span>
-        <span class="pc-tito" aria-hidden="true"><img src="media/tito/scheda.webp" alt="" width="260" height="266" decoding="async"></span>
+        <span class="pc-tito" aria-hidden="true"></span>
       </button>`;
   };
   // In cima l'elenco cambia mestiere: non e' piu' "le altre leghe che
@@ -252,7 +266,7 @@ export const leghe = {
     } catch { /* niente storage: resta l'elenco */ }
     if (versoPubbliche && pubbliche !== null) {
       versoPubbliche = false;
-      const libere = pubbliche.filter((l) => !l.dentro && l.membri < l.max_membri);
+      const libere = pubbliche.filter((l) => !l.dentro && l.membri < l.max_membri && !S.iscrizioniDal(l));
       if (libere.length === 1 && entraIn !== libere[0].id) { entraIn = apriEntra = libere[0].id; ctx.render(); return; }
       if (libere.length > 1) root.querySelector('.pubcards--primo')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
       if (!libere.length) ctx.toast(t('Per ora non c\'è una lega pubblica aperta: creane una con gli amici'));
@@ -307,6 +321,8 @@ export const leghe = {
         occupa(bc);
         try { await S.createLeague(name, sq, color, initials(sq)); ctx.toast(t('Lega creata')); form = 'none'; ctx.go('lega'); } catch (err) { ctx.toast(t(err.message)); libera(bc); } return; }
       // scelta di una lega pubblica: prima si chiede nome squadra e colore
+      const ch = e.target.closest('[data-chiusa]');
+      if (ch) { ctx.toast(t('Iscrizioni aperte dal {data}', { data: ch.dataset.chiusa })); return; }
       const pb = e.target.closest('[data-pubblica]');
       if (pb) { entraIn = entraIn === pb.dataset.pubblica ? null : pb.dataset.pubblica; ctx.render(); return; }
 

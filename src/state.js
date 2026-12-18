@@ -722,11 +722,16 @@ export function caricaPubbliche(poi) {
  * Null quando non c'e' niente da mostrare — compresa l'attesa della
  * risposta dal server.
  */
+/** Una lega pubblica col lucchetto (114): la data da cui ci si iscrive, o null se si entra gia'. */
+export function iscrizioniDal(l) {
+  const d = l?.iscrizioni_dal ? new Date(l.iscrizioni_dal) : null;
+  return d && !Number.isNaN(+d) && now() < d ? d : null;
+}
 export function pubblicaInVetrina() {
   if (legaPubblica() || !cachePubbliche) return null;
   // al completo si puo' solo guardarla, e non ha senso proporla; se ci sei
   // dentro il numero di posti non conta
-  const buone = cachePubbliche.filter((l) => l.dentro || l.membri < l.max_membri);
+  const buone = cachePubbliche.filter((l) => l.dentro || (l.membri < l.max_membri && !iscrizioniDal(l)));
   if (!buone.length) return null;
   const premio = (l) => (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0] || null;
   // Col premio davanti: e' quello che fa venire voglia di entrare. Poi la
@@ -1075,12 +1080,15 @@ export function giornataAperta() {
  * Senza data di creazione (lega non caricata, prove) si parte dalla prima.
  */
 export function primaGiornata() {
-  return memo('prima', () => {
-    const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
-    if (!nata || Number.isNaN(+nata)) return 1;
-    for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
-    return ultimaGiornata();
-  });
+  return memo('prima', () => Math.max(primaDallaNascita(), base.league.dallaGiornata || 1));
+}
+// Una lega pubblica puo' anche dire da sola da dove parte (114: la lega del
+// ritorno, dalla 16ª): allora vale la piu' tarda delle due.
+function primaDallaNascita() {
+  const nata = base.league.createdAt ? new Date(base.league.createdAt) : null;
+  if (!nata || Number.isNaN(+nata)) return 1;
+  for (const md of base.matchdays) if (nata < new Date(md.lockAt)) return md.number;
+  return ultimaGiornata();
 }
 
 /**
@@ -1942,7 +1950,8 @@ export function negozio() {
   // stessa regola della funzione mercato_aperto(), scritta una seconda volta
   // solo per poterla mostrare.
   const entrato = io.entrato ? new Date(io.entrato) : null;
-  const prima = entrato ? base.matchdays.find((md) => new Date(md.lockAt) > entrato) : null;
+  const dalla = base.league.dallaGiornata || 1;
+  const prima = entrato ? base.matchdays.find((md) => new Date(md.lockAt) > entrato && md.number >= dalla) : null;
   const chiude = prima ? new Date(prima.lockAt) : null;
   const riparazione = finestraRiparazione();
   const aperto = !!riparazione || (!!chiude && now() < chiude);

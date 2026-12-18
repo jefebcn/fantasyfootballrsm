@@ -259,6 +259,8 @@ export const ACCESSO = {
   'Gioca': 'Jugar',
   'Al completo': 'Completa',
   'Dalla {n}ª giornata': 'Desde la jornada {n}',
+  'Dal {data}': 'Desde el {data}',
+  'Iscrizioni aperte dal {data}': 'Inscripciones abiertas desde el {data}',
   'Entra': 'Entrar',
   'Campionato del Titano': 'Campeonato del Titano',
   '{membri} squadre · {budget} cr.': '{membri} equipos · {budget} cr.',

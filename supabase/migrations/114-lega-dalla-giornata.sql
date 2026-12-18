@@ -11,12 +11,21 @@
 -- già (si comportano come prima). Se c'è, la classifica, il calendario e
 -- la finestra del mercato della prima giornata partono da lì e non prima.
 -- La scrive solo chi gestisce il database (non anon/authenticated).
+--
+-- IL LUCCHETTO (Alex, 18/12). La lega si vede subito ma ci si iscrive dal
+-- 24 dicembre: leagues.iscrizioni_dal. Prima di quell'ora
+-- entra_lega_pubblica (e quindi anche il link d'invito, 029) dice di no.
+--
+-- RIESEGUIBILE. leghe_pubbliche() resta com'è: cambiarle le colonne
+-- romperebbe la 013 rieseguita («cannot change return type», vedi 015). Le
+-- colonne nuove le dà leghe_aperte(), accanto.
 -- =====================================================================
 
 alter table public.leagues add column if not exists dalla_giornata int;
 alter table public.leagues drop constraint if exists leagues_dalla_giornata_ok;
 alter table public.leagues add constraint leagues_dalla_giornata_ok
   check (dalla_giornata is null or dalla_giornata between 1 and 30);
+alter table public.leagues add column if not exists iscrizioni_dal timestamptz;
 
 -- Dalla app non si cambia (come pubblica, premi, max_membri: 060).
 create or replace function public.leghe_protette() returns trigger
@@ -32,32 +41,61 @@ begin
     new.max_membri := old.max_membri;
     new.premi := old.premi;
     new.dalla_giornata := old.dalla_giornata;
+    new.iscrizioni_dal := old.iscrizioni_dal;
   end if;
   return new;
 end $$;
 revoke execute on function public.leghe_protette() from public, anon;
 
--- L'elenco delle pubbliche dice anche da che giornata parte ciascuna
--- (la scheda del ritorno ha un'altra immagine e la scritta «dalla 16ª»).
--- Cambia il tipo restituito: va tolta e rifatta.
-drop function if exists public.leghe_pubbliche();
-create function public.leghe_pubbliche()
+-- L'elenco delle pubbliche con le colonne nuove: da che giornata parte
+-- ciascuna (la scheda del ritorno ha un'altra immagine e «dalla 16ª») e da
+-- quando ci si iscrive (il lucchetto).
+create or replace function public.leghe_aperte()
 returns table(id uuid, name text, short_name text, premi jsonb, membri integer, max_membri integer,
-              budget integer, creata timestamptz, dentro boolean, dalla_giornata integer)
+              budget integer, creata timestamptz, dentro boolean, dalla_giornata integer,
+              iscrizioni_dal timestamptz)
 language sql stable security definer set search_path = public as $$
   select l.id, l.name, l.short_name, l.premi,
          (select count(*)::int from public.league_members m where m.league_id = l.id),
          l.max_membri, coalesce((l.rules->>'budget')::int, 500), l.created_at,
          exists (select 1 from public.league_members m
                   where m.league_id = l.id and m.user_id = public.current_user_id()),
-         l.dalla_giornata
+         l.dalla_giornata, l.iscrizioni_dal
     from public.leagues l
    where l.pubblica
    order by l.created_at desc
    limit 100
 $$;
-revoke execute on function public.leghe_pubbliche() from public, anon;
-grant execute on function public.leghe_pubbliche() to authenticated;
+revoke execute on function public.leghe_aperte() from public, anon;
+grant execute on function public.leghe_aperte() to authenticated;
+
+-- Entrare: come nella 013, più il lucchetto (grant in fondo al file).
+create or replace function public.entra_lega_pubblica(p_league uuid, p_team text, p_color text, p_initials text)
+returns uuid
+language plpgsql security definer set search_path = public as $$
+declare uid text; l record; n int;
+begin
+  uid := public.current_user_id();
+  if uid is null then raise exception 'non autenticato'; end if;
+  if coalesce(trim(p_team), '') = '' then raise exception 'Serve un nome per la tua squadra'; end if;
+  select id, pubblica, max_membri, iscrizioni_dal, coalesce((rules->>'budget')::int, 500) as budget
+    into l from public.leagues where id = p_league;
+  if l.id is null then raise exception 'Lega non trovata'; end if;
+  if not l.pubblica then raise exception 'Questa lega non e'' pubblica: serve il codice invito'; end if;
+  if exists (select 1 from public.league_members where league_id = l.id and user_id = uid) then
+    return l.id;                      -- già dentro: non è un errore, si rientra
+  end if;
+  if l.iscrizioni_dal is not null and now() < l.iscrizioni_dal then
+    raise exception 'Iscrizioni aperte dal %', to_char(l.iscrizioni_dal at time zone 'Europe/Rome', 'DD/MM');
+  end if;
+  select count(*) into n from public.league_members where league_id = l.id;
+  if n >= l.max_membri then raise exception 'Lega al completo (% su %)', n, l.max_membri; end if;
+  insert into public.league_members (league_id, user_id, team_name, owner_name, color, initials, credits)
+  values (l.id, uid, trim(p_team), (select display_name from public.profiles where id = uid),
+          coalesce(p_color, '#1B84C6'), p_initials, l.budget)
+  on conflict (league_id, user_id) do nothing;
+  return l.id;
+end $$;
 
 -- Il mercato della prima giornata (019/039): la tua prima giornata è la
 -- prima che si chiude dopo che sei entrato, ma mai prima di quella da cui
@@ -86,3 +124,5 @@ begin
 end $$;
 revoke execute on function public.mercato_aperto(uuid) from public, anon;
 grant execute on function public.mercato_aperto(uuid) to authenticated;
+revoke execute on function public.entra_lega_pubblica(uuid, text, text, text) from public, anon;
+grant execute on function public.entra_lega_pubblica(uuid, text, text, text) to authenticated;

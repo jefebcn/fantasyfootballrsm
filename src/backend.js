@@ -322,7 +322,13 @@ export async function creaLegaPubblica(name, shortName, teamName, color, initial
 export async function entraLegaPubblica(id, teamName, color, initials) {
   return must(await sb.rpc('entra_lega_pubblica', { p_league: id, p_team: teamName, p_color: color, p_initials: initials }));
 }
-export async function leghePubbliche() { return must(await sb.rpc('leghe_pubbliche')) || []; }
+// leghe_aperte (114) dice anche da che giornata parte e da quando ci si
+// iscrive; dove non c'e' ancora (Malta, Gibilterra) basta l'elenco di prima.
+export async function leghePubbliche() {
+  const { data, error } = await sb.rpc('leghe_aperte');
+  if (!error) return data || [];
+  return must(await sb.rpc('leghe_pubbliche')) || [];
+}
 export async function impostaPremi(id, premi) { return must(await sb.rpc('imposta_premi', { p_league: id, p_premi: premi })); }
 
 // --- console amministrativa (014)

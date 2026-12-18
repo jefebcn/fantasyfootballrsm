@@ -722,11 +722,16 @@ export function caricaPubbliche(poi) {
  * Null quando non c'e' niente da mostrare — compresa l'attesa della
  * risposta dal server.
  */
+/** Una lega pubblica col lucchetto (114): la data da cui ci si iscrive, o null se si entra gia'. */
+export function iscrizioniDal(l) {
+  const d = l?.iscrizioni_dal ? new Date(l.iscrizioni_dal) : null;
+  return d && !Number.isNaN(+d) && now() < d ? d : null;
+}
 export function pubblicaInVetrina() {
   if (legaPubblica() || !cachePubbliche) return null;
   // al completo si puo' solo guardarla, e non ha senso proporla; se ci sei
   // dentro il numero di posti non conta
-  const buone = cachePubbliche.filter((l) => l.dentro || l.membri < l.max_membri);
+  const buone = cachePubbliche.filter((l) => l.dentro || (l.membri < l.max_membri && !iscrizioniDal(l)));
   if (!buone.length) return null;
   const premio = (l) => (l.premi || []).slice().sort((a, b) => a.posto - b.posto)[0] || null;
   // Col premio davanti: e' quello che fa venire voglia di entrare. Poi la

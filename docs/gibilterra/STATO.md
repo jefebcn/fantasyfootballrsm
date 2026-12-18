@@ -1,6 +1,6 @@
 # Stato – FantaTitano Gibraltar
 
-Aggiornato: 2026-12-02 · tema: anteprima costruita sul modello di Malta (`gibilterra/`), in inglese e spagnolo, coi colori della bandiera; in attesa di «ok merge», sito online e mail
+Aggiornato: 2026-12-02 (sera) · tema: Gibilterra online su gibraltar.fantatitano.site (PR #232 unita), mail spedite a GFA, GBC e Chronicle; si aspettano le risposte
 
 ## Decisioni di Alex (2/12)
 - «Creiamo la sezione per Gibilterra come per Malta», con video iniziale e foto proprie, tutto in inglese, giocatori e club veri. Poi mail (solo dopo la conferma finale di Alex).
@@ -42,7 +42,7 @@ Aggiornato: 2026-12-02 · tema: anteprima costruita sul modello di Malta (`gibil
 Copia del build di Malta con i dati di Gibilterra. Prova `node prove/gibilterra-anteprima.cjs`: 23/23 (inglese, castello, listone e calendario di Gibilterra, lega pubblica, negozio, voti, niente italiano e niente «Malta» a schermo, giro in spagnolo, nessun errore). 300 giocatori nel listone (P 37, D 90, C 93, A 80).
 
 ## Prossimo passo
-1. «ok merge» di Alex sulla PR.
-2. Progetto Vercel `fantatitano-gibraltar` (Root Directory `gibilterra`) e CNAME `gibraltar` su GoDaddy (`DNS.md`).
-3. Mail (`docs/gibilterra/MAIL.md`): GFA per prima, poi testate; una pagina di presentazione come per Malta. Solo col via di Alex.
-4. Ruoli dei 9 mancanti (testate locali o UEFA.com, sempre con fonte).
+1. Aspettare le risposte (contiale2001@gmail.com): GFA per prima. Se dice sì: stemmi veri al posto di quelli provvisori (`gibilterra/stemmi.py`).
+2. Secondo giro di mail (club, GSLA, turismo: indirizzi in `MAIL.md`) solo col via di Alex.
+3. Ruoli dei 9 mancanti (testate locali o UEFA.com, sempre con fonte).
+4. Dati aggiornati: rilanciare `python3 scripts/importa-gfa.py` dopo ogni giornata (non è ancora automatico).

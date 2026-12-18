@@ -246,6 +246,15 @@ A_MANO = {
 }
 
 
+# Ruoli corretti a mano su decisione di Alex, quando il referto dà al giocatore
+# un ruolo che in campo non fa. Valgono a ogni import, anche se il referto
+# continua a dare l'altro ruolo.
+RUOLI_A_MANO = {
+    # Alex 18/12: Filippo Chiaruzzi (Juvenes Dogana) gioca centrale, non in porta
+    'f159': 'Centrale',
+}
+
+
 def scrivi(cal, fatti, provvisori=None):
     # Listone: chi è comparso almeno una volta in distinta. Ruolo = quello che
     # la FSGC gli dà più spesso (3 su 201 cambiano fra una partita e l'altra).
@@ -264,7 +273,7 @@ def scrivi(cal, fatti, provvisori=None):
     righe_g = []
     for pid in sorted(info, key=lambda x: (info[x]['club'], info[x]['cognome'], info[x]['nome'])):
         g = info[pid]
-        ruolo = ruoli[pid].most_common(1)[0][0] if pid in ruoli else g.get('ruolo')
+        ruolo = RUOLI_A_MANO.get(pid) or (ruoli[pid].most_common(1)[0][0] if pid in ruoli else g.get('ruolo'))
         righe_g.append('  [%s,%s,%s,%s,%s,%s]' % (json.dumps(pid), json.dumps(g['club']), json.dumps(g['nome']),
                                                  json.dumps(g['cognome']), json.dumps(ruolo),
                                                  'null' if g['numero'] is None else g['numero']))

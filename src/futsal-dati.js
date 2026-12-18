@@ -313,7 +313,7 @@ export const GIOCATORI = [
   ["f1218","juvenes","Leandro Damian","Bucci","Portiere",1],
   ["f334","juvenes","Lorenzo","Cecchini","Pivot",9],
   ["f326","juvenes","Thomas","Celli","Laterale",3],
-  ["f159","juvenes","Filippo","Chiaruzzi","Portiere",6],
+  ["f159","juvenes","Filippo","Chiaruzzi","Centrale",6],
   ["f995","juvenes","Mirko Alejandro","Cian","Laterale",7],
   ["f39","juvenes","Marco","De Angelis","Universale",8],
   ["f965","juvenes","Davide","Fabbri","Laterale",10],

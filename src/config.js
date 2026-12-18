@@ -127,7 +127,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cailungo_5', file: 'giocatori/cailungo_5.webp', nome: 'De Paoli', numero: 2 },
   { id: 'juvenes_17', file: 'giocatori/juvenes_17.webp', nome: 'Comuniello', numero: 24 },
   { file: 'esempi/ambrosini.webp', nome: 'Ambrosini', numero: 11 },
-  { id: 'domagnano_9', file: 'giocatori/domagnano_9.webp', nome: 'Nanni', numero: 31 },
+  { id: 'domagnano_9', file: 'giocatori/domagnano_9-2.webp', nome: 'Nanni', numero: 31 },
   { id: 'domagnano_23', file: 'giocatori/domagnano_23.webp', nome: 'Babboni', numero: 9 },
   { id: 'academy_5', file: 'giocatori/academy_5.webp', nome: 'Ciacci', numero: 26 },
   { id: 'cosmos_13', file: 'giocatori/cosmos_13.webp', nome: 'Lisi', numero: 7 },
@@ -239,7 +239,7 @@ export const PERSONAGGI_ESEMPI = [
  * Ritiro: togliere la riga qui e il file dal bucket.
  */
 export const PERSONAGGI_ATTIVI = {
-  domagnano_9: 'giocatori/domagnano_9.webp', // Simone Nanni
+  domagnano_9: 'giocatori/domagnano_9-2.webp', // Simone Nanni (disegno nuovo 18/12)
   domagnano_23: 'giocatori/domagnano_23.webp', // Daniele Babboni
   academy_5: 'giocatori/academy_5.webp', // Mattia Ciacci (FT-KVXK, 01/12)
   cosmos_13: 'giocatori/cosmos_13.webp', // Davide Lisi (FT-X2HC, 02/12)

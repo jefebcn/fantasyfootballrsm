@@ -71,7 +71,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   // la lega pubblica che c'e' gia' per tutti (gibilterra/avvio.js): si entra senza codice e la rosa si fa dal negozio
   await p.evaluate(() => { location.hash = '#/leghe'; }); await w(1000);
   await p.getByText('Public', { exact: true }).first().click().catch(() => {}); await w(800);
-  et(/FantaTitano Gibraltar League/i.test(await p.evaluate(() => document.querySelector('[data-pubblica]')?.innerText || '')), 'c\'e\' la lega pubblica, da cui si entra senza codice');
+  et(/FantaTitano\s+Gibraltar League/i.test(await p.evaluate(() => document.querySelector('[data-pubblica]')?.innerText || '')), 'c\'e\' la lega pubblica, da cui si entra senza codice');
   await p.click('[data-pubblica]').catch(() => {}); await w(500);
   await p.fill('#team', 'Rock United').catch(() => {}); await p.click('#go-entra').catch(() => {}); await w(1500);
   await p.evaluate(() => { location.hash = '#/negozio'; }); await w(1200);

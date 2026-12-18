@@ -212,7 +212,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f88', file: 'giocatori/f88.webp', nome: 'Rossini', numero: 10 },
   { id: 'f272', file: 'giocatori/f272.webp', nome: 'Celli', numero: 8 },
   { id: 'f258', file: 'giocatori/f258.webp', nome: 'Toccaceli', numero: 7 },
-  { id: 'f159', file: 'giocatori/f159.webp', nome: 'Chiaruzzi', numero: 6 },
+  { id: 'f159', file: 'giocatori/f159-2.webp', nome: 'Chiaruzzi', numero: 6 },
   { id: 'f90001', file: 'giocatori/f90001.webp', nome: 'Guidi', numero: 14 },
   { id: 'f1210', file: 'giocatori/f1210.webp', nome: 'Giardi', numero: 3 },
   { id: 'f991', file: 'giocatori/f991.webp', nome: 'Guidi', numero: 14 },
@@ -326,7 +326,7 @@ export const PERSONAGGI_ATTIVI = {
   f88: 'giocatori/f88.webp', // futsal · Nicolas Rossini, Fiorentino (16/12)
   f272: 'giocatori/f272.webp', // futsal · Simone Celli, Pennarossa (16/12)
   f258: 'giocatori/f258.webp', // futsal · Andrea Toccaceli, Fiorentino (16/12)
-  f159: 'giocatori/f159.webp', // futsal · Filippo Chiaruzzi, Juvenes Dogana (16/12)
+  f159: 'giocatori/f159-2.webp', // futsal · Filippo Chiaruzzi, Juvenes Dogana (16/12; disegno nuovo 18/12, verificato da Alex)
   f90001: 'giocatori/f90001.webp', // futsal · Matteo Guidi, La Fiorita (16/12, consenso confermato ad Alex)
   f1210: 'giocatori/f1210.webp', // futsal · Jacopo Giardi, Fiorentino (16/12, verificato da Alex)
   f991: 'giocatori/f991.webp', // futsal · Mattia Guidi, Faetano (16/12, verificato da Alex)

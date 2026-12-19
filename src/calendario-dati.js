@@ -115,7 +115,7 @@ export const CALENDARIO = [
   [14,"lafiorita","juvenes","2026-12-19T15:00:00+01:00","Stadio di Domagnano",2,1],
   [14,"cosmos","trefiori","2026-12-19T15:00:00+01:00","Stadio di Acquaviva",1,1],
   [14,"fiorentino","trepenne","2026-12-19T15:00:00+01:00","Stadio di Fiorentino",1,3],
-  [14,"academy","murata","2026-12-19T15:00:00+01:00","Stadio di Montecchio",null,null],
+  [14,"academy","murata","2026-12-19T15:00:00+01:00","Stadio di Montecchio",1,3],
   [14,"folgore","domagnano","2026-12-20T15:00:00+01:00","Stadio di Fiorentino",null,null],
   [14,"faetano","virtus","2026-12-20T15:00:00+01:00","Stadio di Acquaviva",null,null],
   [14,"libertas","sangiovanni","2026-12-20T15:00:00+01:00","Stadio di Domagnano",null,null],

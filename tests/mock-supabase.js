@@ -775,6 +775,11 @@ export function createClient(_url, _key, opts) {
               { sfida: 4, nome: 'Palleggi con Tito', apre_at: '2099-12-20T23:00:00Z', chiude_at: '2099-12-24T20:00:00Z', persone: 0, oggi: 0, pacchi: 0, scelte: 0, partite: 0, record: null }],
             giorni: [{ giorno: oggi, persone: 3 }] }, error: null };
         }
+        // Titan Deck per l'admin (repository fantatitano-gioco, 014): solo il proprietario; i numeri da window.__TITAN__ se ci sono
+        if (name === 'tretorri_admin') {
+          if (!T('profiles').find((x) => x.id === userId)?.is_owner) return { data: null, error: null };
+          return { data: (typeof window !== 'undefined' && window.__TITAN__) || { giocatori: { beta: 0 }, partite: {}, squadre: {}, totali: [], prove: 0, acquisti: [], per_giocatore: [] }, error: null };
+        }
         if (name === 'admin_attivita') {
           if (!T('profiles').find((x) => x.id === userId)?.is_owner) throw new Error('solo il proprietario');
           const n = Math.max(7, Math.min(Number(args.p_giorni) || 14, 60));

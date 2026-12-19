@@ -138,7 +138,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'juvenes_2', file: 'giocatori/juvenes_2.webp', nome: 'Colella', numero: 1 },
   { id: 'faetano_14', file: 'giocatori/faetano_14.webp', nome: 'Elia', numero: 26 },
   { id: 'lafiorita_22', file: 'giocatori/lafiorita_22.webp', nome: 'Bonetti', numero: 9 },
-  { id: 'virtus_12', file: 'giocatori/virtus_12.webp', nome: 'Amati', numero: 21 },
+  { id: 'virtus_12', file: 'giocatori/virtus_12-2.webp', nome: 'Amati', numero: 21 },
   { id: 'faetano_8', file: 'giocatori/faetano_8.webp', nome: 'Di Palma', numero: 22 },
   { id: 'fiorentino_14', file: 'giocatori/fiorentino_14.webp', nome: 'Azzurro', numero: 99 },
   { id: 'sangiovanni_3', file: 'giocatori/sangiovanni_3.webp', nome: 'Ronci', numero: 1 },
@@ -173,6 +173,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'folgore_12', file: 'giocatori/folgore_12.webp', nome: 'Pancotti', numero: 19 },
   { id: 'trepenne_4', file: 'giocatori/trepenne_4.webp', nome: 'Scarcella', numero: 19 },
   { id: 'domagnano_17', file: 'giocatori/domagnano_17.webp', nome: 'Ferraro', numero: 17 },
+  { id: 'juvenes_6', file: 'giocatori/juvenes_6.webp', nome: 'Sartini', numero: 6 },
   { id: 'domagnano_27', file: 'giocatori/domagnano_27.webp', nome: 'Fortunato', numero: 42 },
   { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
   { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
@@ -251,7 +252,7 @@ export const PERSONAGGI_ATTIVI = {
   juvenes_2: 'giocatori/juvenes_2.webp', // Rocco Colella (FT-TRKR, 02/12)
   faetano_14: 'giocatori/faetano_14.webp', // Giuseppe Elia (FT-E5R8, 02/12)
   lafiorita_22: 'giocatori/lafiorita_22.webp', // Matthias Bonetti (FT-LD52, 02/12)
-  virtus_12: 'giocatori/virtus_12.webp', // Armando Amati (FT-TG4L, 02/12)
+  virtus_12: 'giocatori/virtus_12-2.webp', // Armando Amati (FT-TG4L, 02/12; disegno nuovo 19/12)
   cailungo_7: 'giocatori/cailungo_7.webp', // Davide Montalti (FT-DB6V, 02/12)
   trefiori_11: 'giocatori/trefiori_11.webp', // Diego Moretti (FT-Q6FK, 02/12)
   faetano_8: 'giocatori/faetano_8.webp', // Ciro Di Palma (FT-HJ8E, 02/12)
@@ -347,6 +348,7 @@ export const PERSONAGGI_ATTIVI = {
   cailungo_5: 'giocatori/cailungo_5.webp', // Federico De Paoli (FT-VL62, 16/12)
   juvenes_17: 'giocatori/juvenes_17.webp', // Andrea Comuniello (FT-ZXPU, 16/12)
   murata_14: 'giocatori/murata_14.webp', // Filippo Pasolini (FT-8YNA, 17/12)
+  juvenes_6: 'giocatori/juvenes_6.webp', // Stefano Sartini (FT-ZTSE, 19/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

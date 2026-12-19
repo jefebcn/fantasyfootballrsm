@@ -1007,6 +1007,12 @@ export async function adminNataleCoppie(n = 3) {
   const { data, error } = await sb.rpc('admin_natale_coppie', { p_sfida: n });
   return error ? null : data || null;
 }
+/** Titan Deck per l'admin, solo per il proprietario: giocatori, partite, squadre, acquisti e parte dei giocatori
+ *  (tretorri_admin, repository fantatitano-gioco, supabase/014). null se manca o non sei tu. */
+export async function adminTitanDeck() {
+  const { data, error } = await sb.rpc('tretorri_admin');
+  return error ? null : data || null;
+}
 /** Cosa fanno le persone, solo per il proprietario (076). null se la 076 non c'e' o non sei tu. */
 export async function adminAttivita(giorni = 14) {
   const { data, error } = await sb.rpc('admin_attivita', { p_giorni: giorni });

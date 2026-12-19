@@ -349,7 +349,7 @@ export const adminRegistro = {
  * chiavi del database su ogni telefono. Si manda un link per reimpostarla e
  * se la rifa' la persona — che e' anche l'unico modo in cui resta sua.
  */
-let aTab = 'numeri';        // 'numeri' | 'consensi' (solo proprietario) | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' (solo proprietario)
+let aTab = 'numeri';        // 'numeri' | 'consensi' (solo proprietario) | 'formazioni' | 'persone' | 'squadre' | 'leghe' | 'sponsor' | 'shop' | 'attivita' e 'titan' (solo proprietario)
 let shopTutti = false;      // scheda Shop: solo gli ordini aperti, o anche consegnati e annullati
 let soloDaSistemare = true;  // scheda Formazioni: solo le squadre con qualcosa da fare
 // Le richieste dei calciatori, il registro dei passaggi e la sua verifica
@@ -361,6 +361,7 @@ async function ricaricaConsensi() {
 let cache = { numeri: null, persone: null, squadre: null, leghe: null, conteggi: null, errori: undefined, daConfermare: undefined };
 let cerca = '';
 let caricoAttivita = false;  // la scheda Attività la chiede una volta sola anche se si ridisegna mentre aspetta
+let caricoTitan = false;      // lo stesso per Titan Deck
 
 const quando = (iso) => (iso ? `${dateIt(iso)} ${timeIt(iso)}` : '—');
 
@@ -430,6 +431,65 @@ const COSE = [
   ['aperture', 'Aprono'], ['iscritti', 'Nuovi'], ['formazioni', 'Formaz.'], ['duello', 'Duello'], ['coppa', 'Coppa'],
   ['mercato', 'Mercato'], ['bacheca', 'Bacheca'], ['futsal_iscritti', 'Futsal nuovi'], ['futsal_formazioni', 'Futsal formaz.'],
 ];
+/*
+ * TITAN DECK (Alex, 19/12): il gioco di carte visto dall'admin, solo per il
+ * proprietario. I numeri li fa tretorri_admin() del database (repository
+ * fantatitano-gioco, supabase/014). Gli importi arrivano in centesimi. Di
+ * ogni acquisto vero una parte va ai giocatori e all'Associazione
+ * Sammarinese Calciatori: la percentuale è scritta sull'acquisto quando lo si
+ * consegna, per ora il 10% del prezzo pagato. Le prove degli store
+ * (TestFlight, sandbox, tester di Google) si vedono ma non sono incassi.
+ */
+const TIPI_PARTITA = { bot: 'Contro il bot', diretta: 'In diretta', amico: 'Con gli amici', '?': 'Altro' };
+const STORE = { apple: 'App Store', google: 'Google Play', prova: 'Prova' };
+const CASSE = { piccola: 'Cassa piccola', media: 'Cassa media', grande: 'Cassa grande' };
+const soldi = (c, v) => (c == null ? '—' : `${(c / 100).toFixed(2).replace('.', ',')} ${v === 'EUR' ? '€' : esc(v || '')}`.trim());
+function titanDeck(r) {
+  if (r === undefined) return '<p class="small muted">Carico…</p>';
+  if (r === null) return `<div class="a-sec"><b>Titan Deck</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>014</b> del gioco (repository fantatitano-gioco).</p>`;
+  const g = r.giocatori || {}, pa = r.partite || {}, sq = r.squadre || {};
+  const totali = r.totali || [], acquisti = r.acquisti || [], usciti = r.per_giocatore || [];
+  const eur = totali.find((t) => t.valuta === 'EUR') || { acquisti: 0, incassato: 0, giocatori: 0, alex: 0 };
+  const finite = Object.entries(pa.finite || {});
+  const tutteFinite = finite.reduce((a, [, n]) => a + n, 0);
+  const kpi = [
+    ['Giocatori', g.beta ?? 0, `nella beta · ${g.sette || 0} attivi in 7 giorni · ${g.oggi || 0} oggi`],
+    ['Partite', tutteFinite, `finite · ${pa.sfide || 0} sfide fra amici`],
+    ['Squadre', sq.squadre ?? 0, `${sq.membri || 0} giocatori dentro`],
+    ['Incassato', soldi(eur.incassato, 'EUR'), plurale(eur.acquisti || 0, 'acquisto vero', 'acquisti veri')],
+    ['Ai giocatori', soldi(eur.giocatori, 'EUR'), 'per l\'Associazione Sammarinese Calciatori'],
+    ['A te', soldi(eur.alex, 'EUR'), 'il resto dell\'incassato'],
+  ];
+  const riga = (a) => `<tr${a.prova ? ' class="adm-prova"' : ''}><td>${esc(quando(a.quando))}${a.prova ? '<br><small class="badge badge--froz" style="padding:1px 6px">prova</small>' : ''}${a.stato === 'rimborsato' ? '<br><small class="muted">rimborsato</small>' : ''}</td>
+    <td>${esc(CASSE[a.cassa] || a.cassa || '—')}<br><small class="muted">${esc(STORE[a.piattaforma] || a.piattaforma)}${a.paese ? ` · ${esc(a.paese)}` : ''}</small></td>
+    <td><b>${soldi(a.prezzo, a.valuta)}</b></td>
+    <td>${a.prova || a.prezzo == null ? '<small class="muted">—</small>' : `${soldi(Math.round((a.prezzo * (a.quota || 0)) / 100), a.valuta)}<br><small class="muted">${a.quota ?? 0}%</small>`}</td>
+    <td><small>${esc(a.squadra || '—')}</small></td></tr>`;
+  return `<div class="adm-att adm-titan">
+    <div class="adm-numeri">${kpi.map(([e, v, s]) => `<div class="adm-n"><span class="et">${e}</span><b>${v ?? '—'}</b><span class="sotto">${esc(s)}</span></div>`).join('')}</div>
+
+    <div class="a-sec"><b>Incassi divisi</b><span>solo acquisti veri</span></div>
+    ${totali.length ? `<div class="a-card adm-gioco"><table><thead><tr><th>Valuta</th><th>Acquisti</th><th>Incassato</th><th>Ai giocatori</th><th>A te</th></tr></thead>
+      <tbody>${totali.map((t) => `<tr><td>${esc(t.valuta)}</td><td>${t.acquisti}${t.senza_prezzo ? `<br><small class="muted">${t.senza_prezzo} senza prezzo</small>` : ''}</td><td><b>${soldi(t.incassato, t.valuta)}</b></td><td>${soldi(t.giocatori, t.valuta)}</td><td>${soldi(t.alex, t.valuta)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="small muted" style="margin:0 2px">Ancora nessun acquisto vero.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">La parte dei giocatori è la percentuale scritta su ogni acquisto quando è stato consegnato, oggi il 10% del prezzo pagato da chi compra. Cambiarla vale dagli acquisti dopo. Il prezzo è quello che dice Apple; per Google è il listino del paese. Le prove degli store non contano: ${plurale(r.prove || 0, 'acquisto', 'acquisti')} di prova.</p>
+
+    <div class="a-sec"><b>Acquisti</b><span>gli ultimi ${acquisti.length}</span></div>
+    ${acquisti.length ? `<div class="a-card adm-gioco adm-acquisti"><table><thead><tr><th>Quando</th><th>Cosa</th><th>Prezzo</th><th>Ai giocatori</th><th>Squadra</th></tr></thead>
+      <tbody>${acquisti.map(riga).join('')}</tbody></table></div>` : '<p class="small muted" style="margin:0 2px">Nessun acquisto, per ora.</p>'}
+
+    <div class="a-sec"><b>Giocatori usciti nelle casse a pagamento</b><span>solo acquisti veri</span></div>
+    ${usciti.length ? `<div class="a-card adm-gioco adm-usciti"><table><thead><tr><th>Giocatore</th><th>Casse</th><th>Copie</th></tr></thead>
+      <tbody>${usciti.map((u) => `<tr><td>${esc(u.nome || u.player_id)}</td><td>${u.casse}</td><td><b>${u.copie}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted" style="margin:0 2px">Ancora nessuno.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Serve se un giorno la parte dei giocatori si divide fra loro: quante casse vere hanno dato la sua carta e quante copie.</p>
+
+    <div class="a-sec"><b>Partite</b><span>finite, dai momenti del gioco</span></div>
+    ${finite.length ? `<div class="a-card adm-gioco adm-partite"><table><thead><tr><th>Tipo</th><th>Partite</th></tr></thead>
+      <tbody>${finite.sort((a, b) => b[1] - a[1]).map(([t, n]) => `<tr><td>${esc(TIPI_PARTITA[t] || t)}</td><td><b>${n}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted" style="margin:0 2px">Ancora nessuna partita.</p>'}
+    <p class="small muted" style="margin:-4px 2px 0">Giocatori con un progresso salvato: ${g.progresso || 0}; attivi in 30 giorni: ${g.trenta || 0}.</p>
+  </div>`;
+}
+
 function attivita(r) {
   if (r === undefined) return '<p class="small muted">Carico…</p>';
   if (r === null) return `<div class="a-sec"><b>Cosa fanno le persone</b><span>da attivare</span></div><p class="small muted" style="margin:0 2px">Serve la SQL <b>076</b>.</p>`;
@@ -1479,7 +1539,8 @@ export const adminConsole = {
       <button class="${aTab === 'leghe' ? 'on' : ''}" data-atab="leghe">Leghe</button>
       <button class="${aTab === 'sponsor' ? 'on' : ''}" data-atab="sponsor">Sponsor</button>
       <button class="${aTab === 'shop' ? 'on' : ''}" data-atab="shop">Shop</button>${S.isOwner() ? `
-      <button class="${aTab === 'attivita' ? 'on' : ''}" data-atab="attivita">Attività</button>` : ''}</div></div>`;
+      <button class="${aTab === 'attivita' ? 'on' : ''}" data-atab="attivita">Attività</button>
+      <button class="${aTab === 'titan' ? 'on' : ''}" data-atab="titan">Titan Deck</button>` : ''}</div></div>`;
     let corpo = '';
     // Sul telefono i blocchi restano in colonna, nell'ordine di sempre (lo
     // dice il CSS con `order`); dal computer diventano un cruscotto: i numeri
@@ -1506,6 +1567,7 @@ export const adminConsole = {
     } else if (aTab === 'sponsor') corpo = sponsor();
     else if (aTab === 'shop') corpo = shopOrdini(cache.shop);
     else if (aTab === 'attivita') corpo = S.isOwner() ? attivita(cache.attivita) : '';
+    else if (aTab === 'titan') corpo = S.isOwner() ? titanDeck(cache.titan) : '';
     else corpo = `${premiFutsal(cache.premiFs)}${legheFutsal(cache.legheFutsal)}<div class="a-sec"><b>Fantacalcio</b><span>${cache.leghe ? plur(cache.leghe.length, 'lega', 'leghe') : ''}</span></div>${leghe(cache.leghe)}`;
     return `<main class="a-body adm-console">${barra}
       ${aTab === 'numeri' ? `<div class="a-sec adm-titolo"><b>Come va</b><span>adesso · ${timeIt(new Date().toISOString())}</span></div>` : ''}
@@ -1541,6 +1603,11 @@ export const adminConsole = {
             const [att, prov, nat, arr, cop] = await Promise.all([S.adminAttivita(14), S.adminProvenienza().catch(() => null), S.adminNatale().catch(() => null), S.adminArrivi().catch(() => null), S.adminNataleCoppie().catch(() => null)]);
             cache.attivita = att && { ...att, provenienza: prov, natale: nat, arrivi: arr, coppie: cop };
           } finally { caricoAttivita = false; }
+          ctx.render();
+        }
+        if (aTab === 'titan' && cache.titan === undefined && S.isOwner() && !caricoTitan) {
+          caricoTitan = true;
+          try { cache.titan = await S.adminTitanDeck().catch(() => null); } finally { caricoTitan = false; }
           ctx.render();
         }
         if ((aTab === 'leghe' || aTab === 'sponsor') && !cache.leghe) { cache.leghe = await S.adminLeghe(200); ctx.render(); }
@@ -1652,7 +1719,7 @@ export const adminConsole = {
     root.querySelector('main').addEventListener('click', async (e) => {
       const t = e.target.closest('[data-atab]');
       // Attività si rilegge a ogni tocco: il giorno del lancio i numeri cambiano di minuto in minuto
-      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; if (aTab === 'consensi' && Array.isArray(cache.adesioni)) ricaricaConsensi().then(() => ctx.render()).catch(() => {}); ctx.render(); return; }
+      if (t) { aTab = t.dataset.atab; if (aTab === 'formazioni') cache.formazioni = undefined; if (aTab === 'attivita') cache.attivita = undefined; if (aTab === 'titan') cache.titan = undefined; if (aTab === 'consensi' && Array.isArray(cache.adesioni)) ricaricaConsensi().then(() => ctx.render()).catch(() => {}); ctx.render(); return; }
       const sf = e.target.closest('[data-shop-filtro]');
       if (sf) { shopTutti = sf.dataset.shopFiltro === 'tutti'; cache.shop = undefined; ctx.render(); return; }
       const ss = e.target.closest('[data-shop-stato]');

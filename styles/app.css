@@ -3532,6 +3532,8 @@ div.fs-carta{cursor:default}
 .adm-gioco th{font-size:11px;font-weight:600;color:var(--text-muted);text-align:left;padding:8px 6px;text-transform:uppercase;letter-spacing:.03em}
 .adm-gioco td{padding:8px 6px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;white-space:nowrap}
 .adm-gioco td small{color:var(--text-muted)}
+/* Titan Deck: gli acquisti di prova degli store si vedono, ma più chiari dei veri */
+.adm-gioco tr.adm-prova td{opacity:.62}
 /* Attività (076): giorno per giorno con la cella più piena più colorata, barre orizzontali, ore */
 .adm-att{display:flex;flex-direction:column;gap:12px}
 @media (min-width:900px){.adm-att .adm-numeri{grid-template-columns:repeat(4,1fr)}}

@@ -71,7 +71,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   // perche' una scheda che sparisce senza che nessuno se ne accorga e' un
   // pezzo di console che smette di esistere. Qui entra il proprietario: nove,
   // con Attività (076) e Consensi (16/12), che gli altri admin non hanno (prove/attivita-admin.cjs).
-  et(num.tab.length === 9 && /Consensi/i.test(num.tab.join(' ')) && /Shop/i.test(num.tab.join(' ')) && /Sponsor/i.test(num.tab.join(' ')) && /Consegne/i.test(num.tab.join(' ')) && /Attivit/i.test(num.tab.join(' ')), `con nove schede (${num.tab.join(', ')})`);
+  et(num.tab.length === 10 && /Consensi/i.test(num.tab.join(' ')) && /Shop/i.test(num.tab.join(' ')) && /Sponsor/i.test(num.tab.join(' ')) && /Consegne/i.test(num.tab.join(' ')) && /Attivit/i.test(num.tab.join(' ')) && /Titan Deck/i.test(num.tab.join(' ')), `con dieci schede, Titan Deck compresa (${num.tab.join(', ')})`);
   // Le etichette escono in maiuscolo: il CSS ha text-transform e innerText
   // restituisce il testo RESO. Confronto senza distinguere le maiuscole.
   et(/iscritti/i.test(num.testo) && /leghe/i.test(num.testo), 'fra cui iscritti e leghe');

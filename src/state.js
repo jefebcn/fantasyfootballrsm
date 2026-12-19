@@ -1483,6 +1483,7 @@ export const adminNatale = () => remote.adminNatale();
 export const adminNataleCoppie = () => remote.adminNataleCoppie(3);
 export const adminAccessi = (giorni) => remote.adminAccessi(giorni);
 export const adminAttivita = (giorni) => remote.adminAttivita(giorni);
+export const adminTitanDeck = () => remote.adminTitanDeck();
 /**
  * Le sezioni aperte (076, Alex 30/11: sapere cosa fanno le persone). Come
  * gli sponsor: il server conta solo un totale per sezione e per giorno, senza

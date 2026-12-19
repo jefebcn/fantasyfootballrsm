@@ -43,7 +43,7 @@ condivisione nativa, link che aprono l'app.
 | Bundle ID | `site.fantatitano.app` |
 | SKU (codice interno, lo vedi solo tu) | `fantatitano-ios` |
 | Lingua principale | Italiano |
-| Versione / build | `1.3` / `4` (18/12, acquisti in-app delle casse; prima 1.0/1, 1.1/2 e 1.2/3) |
+| Versione / build | `1.3` / `5` (19/12, acquisti in-app delle casse; la build 4 mostrava i prezzi di un altro negozio; prima 1.0/1, 1.1/2 e 1.2/3) |
 
 ---
 
@@ -457,6 +457,11 @@ Prodotti (già su App Store Connect, consumabili): `tretorri.cassa.piccola` 2,39
    col tester. Installa la 1.3 da TestFlight, apri il gioco → **Premi → Casse**: sul tasto devono comparire i
    prezzi dell'App Store. Compra una cassa: la finestra di Apple dice «[Sandbox]» e non paghi niente. La cassa
    si apre; ricomprala subito per controllare che si possa ripetere. Dimmelo e controllo nel database.
+   Sotto le casse (lo vedi solo tu) c'è scritto da dove vengono i prezzi, per esempio «Prezzi dallo store · negozio
+   ITA · EUR». Se compare **USA · USD** (il tasto dice $1.99 e la finestra di Apple 2,39 €, successo il 19/12 con la
+   build 4), StoreKit sta leggendo il negozio americano: su iPhone vai in Impostazioni → App Store → **Account
+   Sandbox** → Gestisci → paese **Italia**, oppure esci dall'account Sandbox (con TestFlight si compra comunque in
+   prova). Dalla build 5 il gioco richiede i prezzi da solo quando il negozio cambia.
 4. **In revisione.** Nella pagina della versione 1.3, sezione **Acquisti in-app**, aggiungi le tre casse
    (vanno mandate insieme alla prima versione che le usa). Ogni cassa ha lo screenshot in «Informazioni per la
    verifica». Aggiorna le note per il revisore con il testo di `store/scheda-appstore.md`.

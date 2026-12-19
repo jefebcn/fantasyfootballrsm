@@ -17,11 +17,13 @@ import StoreKit
  * l'evento «transazione». Niente «Ripristina acquisti»: i consumabili non si ripristinano.
  *
  * Metodi (jsName «AcquistiApple»):
- *  - prodotti({ ids }) → { prezzi: { id: displayPrice } }
+ *  - prodotti({ ids }) → { prezzi: { id: displayPrice }, paese, valuta }
  *  - compra({ prodotto }) → { stato: "fatto", prodotto, transazione } | { stato: "attesa" } | { stato: "annullato" };
  *    un acquisto fallito o non verificato arriva come errore
  *  - finisci({ transazione }) → { finita }
  *  - sospesi() → { acquisti: [{ prodotto, transazione }] }
+ * Eventi: «transazione» (un acquisto arrivato da solo) e «negozio» (è cambiato il negozio dell'App Store: i prezzi
+ * vanno richiesti, il gioco lo fa da sé).
  */
 @objc(AcquistiApplePlugin)
 public class AcquistiApplePlugin: CAPPlugin, CAPBridgedPlugin {
@@ -38,6 +40,8 @@ public class AcquistiApplePlugin: CAPPlugin, CAPBridgedPlugin {
     @MainActor private var caricati: [String: Product] = [:]
     /// L'ascolto delle transazioni che arrivano da sole (approvate più tardi, comprate su un altro dispositivo).
     private var ascolto: Task<Void, Never>?
+    /// L'ascolto del negozio dell'App Store (paese dell'account): se cambia, i prezzi vanno richiesti di nuovo.
+    private var ascoltoNegozio: Task<Void, Never>?
 
     override public func load() {
         // Apple chiede di ascoltare Transaction.updates appena parte l'app, se no gli acquisti in attesa si perdono
@@ -47,9 +51,17 @@ public class AcquistiApplePlugin: CAPPlugin, CAPBridgedPlugin {
                 self?.notifyListeners("transazione", data: AcquistiApplePlugin.dati(t))
             }
         }
+        /* Alex, 19/12: in TestFlight il tasto diceva $1.99 e la finestra di Apple 2,39 €. I prodotti tenuti in memoria
+           erano di un altro negozio: quando il negozio cambia si buttano e il gioco richiede i prezzi. */
+        ascoltoNegozio = Task.detached { [weak self] in
+            for await negozio in Storefront.updates {
+                await MainActor.run { self?.caricati.removeAll() }
+                self?.notifyListeners("negozio", data: ["paese": negozio.countryCode])
+            }
+        }
     }
 
-    deinit { ascolto?.cancel() }
+    deinit { ascolto?.cancel(); ascoltoNegozio?.cancel() }
 
     static func dati(_ t: Transaction) -> [String: Any] {
         ["prodotto": t.productID, "transazione": String(t.id)]
@@ -62,17 +74,21 @@ public class AcquistiApplePlugin: CAPPlugin, CAPBridgedPlugin {
         return p
     }
 
-    /// { ids: [String] } → { prezzi: { id: displayPrice } } nella valuta e con le tasse di chi compra
+    /// { ids: [String] } → { prezzi: { id: displayPrice }, paese, valuta } nella valuta e con le tasse di chi compra;
+    /// paese è il negozio dell'App Store (per esempio ITA), valuta quella dei prezzi (per esempio EUR)
     @objc func prodotti(_ call: CAPPluginCall) {
         let ids = call.getArray("ids", String.self) ?? []
         Task { @MainActor in
             do {
                 var prezzi: [String: Any] = [:]
+                var valuta = ""
                 for p in try await Product.products(for: ids) {
                     self.caricati[p.id] = p
                     prezzi[p.id] = p.displayPrice
+                    valuta = p.priceFormatStyle.currencyCode
                 }
-                call.resolve(["prezzi": prezzi])
+                let paese = await Storefront.current?.countryCode ?? ""
+                call.resolve(["prezzi": prezzi, "paese": paese, "valuta": valuta])
             } catch {
                 call.reject("L'App Store non ha dato i prezzi: \(error.localizedDescription)", "PRODOTTI")
             }

@@ -35,6 +35,7 @@ Aggiornato: 2026-12-10 (coda Buffer, scambio post 10-11/12) · temi: coda Buffer
 - Quando Google Play è pubblico: «Disponibile su Google Play» nelle grafiche e storia del lancio con i due store.
 
 ## Decisioni recenti di Alex ancora valide
+- Personaggi nei social (Alex 19/12): da ora in poi, se un post o una storia nomina un giocatore che ha il personaggio (elenco in `src/config.js`, file `giocatori/<id>.webp` nel bucket `personaggi`), il disegno va messo in un punto in cui si vede bene, anche nelle storie; vale anche per i giri automatici della coda Buffer.
 - Grafiche futsal (12/12): resta lo stile attuale (Teko/Lato, palette di RICETTE). La cornice nuova blu notte della chat FANTATITANO vale solo per il calcio: per il futsal non si modifica niente, coda Buffer compresa.
 - Fino al lancio il futsal lo vede solo lui; gli altri admin e gli utenti no.
 - Mai citare le app a cui ci ispiriamo (app, social, codice, documenti).

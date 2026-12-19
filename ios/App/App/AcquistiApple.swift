@@ -17,7 +17,8 @@ import StoreKit
  * l'evento «transazione». Niente «Ripristina acquisti»: i consumabili non si ripristinano.
  *
  * Metodi (jsName «AcquistiApple»):
- *  - prodotti({ ids }) → { prezzi: { id: displayPrice }, paese, valuta }
+ *  - prodotti({ ids }) → { prezzi: { id: displayPrice }, paese, valuta, dettagli, negozioId, lingua }
+ *    (dettagli: per prodotto displayPrice grezzo, valuta, prezzo e lingua del formato, per il controllo del proprietario)
  *  - compra({ prodotto }) → { stato: "fatto", prodotto, transazione } | { stato: "attesa" } | { stato: "annullato" };
  *    un acquisto fallito o non verificato arriva come errore
  *  - finisci({ transazione }) → { finita }
@@ -81,14 +82,28 @@ public class AcquistiApplePlugin: CAPPlugin, CAPBridgedPlugin {
         Task { @MainActor in
             do {
                 var prezzi: [String: Any] = [:]
+                var dettagli: [String: Any] = [:]
                 var valuta = ""
                 for p in try await Product.products(for: ids) {
                     self.caricati[p.id] = p
+                    // displayPrice così come lo dà StoreKit: niente price riformattato, niente valuta o lingua nostre
                     prezzi[p.id] = p.displayPrice
                     valuta = p.priceFormatStyle.currencyCode
+                    /* Alex, 19/12: il tasto diceva $1.99 e la finestra di Apple 2,39 €. Per capire dove si perde l'euro,
+                       per ogni prodotto quello che dice StoreKit: displayPrice grezzo, valuta, prezzo numerico e lingua
+                       del formato. Il gioco lo mostra solo al proprietario. */
+                    dettagli[p.id] = [
+                        "displayPrice": p.displayPrice,
+                        "valuta": p.priceFormatStyle.currencyCode,
+                        "prezzo": "\(p.price)",
+                        "locale": p.priceFormatStyle.locale.identifier
+                    ]
                 }
-                let paese = await Storefront.current?.countryCode ?? ""
-                call.resolve(["prezzi": prezzi, "paese": paese, "valuta": valuta])
+                let negozio = await Storefront.current
+                call.resolve([
+                    "prezzi": prezzi, "paese": negozio?.countryCode ?? "", "valuta": valuta,
+                    "dettagli": dettagli, "negozioId": negozio?.id ?? "", "lingua": Locale.current.identifier
+                ])
             } catch {
                 call.reject("L'App Store non ha dato i prezzi: \(error.localizedDescription)", "PRODOTTI")
             }

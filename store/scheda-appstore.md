@@ -41,6 +41,19 @@ Il fantacalcio di San Marino
 Novità: il FantaFutsal! Componi la rosa nel campionato di futsal di San Marino e sfida gli amici. E nel calcio il Voto Titano nasce dai referti delle partite.
 ```
 
+## Novità in questa versione (1.3, inviata in revisione il 19/12)
+
+Titan Deck non si nomina: fino all'apertura per tutti (verso il 10 gennaio) lo vedono solo il proprietario e la beta.
+
+```
+• Tanti nuovi personaggi: i giocatori del campionato del Titano e del futsal di San Marino hanno il loro personaggio disegnato, nel listone, nelle rose e nelle formazioni.
+• Futsal: personaggi più grandi in statistiche, liste e panchina, e la Porta mostra il personaggio del suo portiere.
+• Lega pubblica del ritorno: si parte dalla 16ª giornata, per chi vuole entrare adesso.
+• Notifiche più comode: toccandole si apre direttamente la pagina giusta.
+• Avvio più fluido e diverse correzioni.
+• Preparativi per le prossime novità.
+```
+
 ## Parole chiave
 
 Separate da virgole, senza spazi dopo la virgola: lo spazio conta come
@@ -82,7 +95,7 @@ Nessuna profilazione, nessun tracciatore di terze parti, nessun cookie di market
 
 Fantatitano non è affiliato alla Federazione Sammarinese Giuoco Calcio né alle società del campionato, e non ne rappresenta le posizioni. Calendario, risultati e tabellini arrivano dai referti pubblici della Federazione.
 
-Il gioco è gratis e non ha acquisti in-app. Nello shop si può ordinare il top Fantatitano: il pagamento si concorda dopo, fuori dall'app. Serve un account con e-mail e nome: si cancella da dentro l'app (Profilo, poi «Elimina account»).
+Il fantacalcio è gratis. Nel gioco a carte Titan Deck ci sono casse acquistabili, con le probabilità sempre visibili prima di comprare. Nello shop si può ordinare il top Fantatitano: il pagamento si concorda dopo, fuori dall'app. Serve un account con e-mail e nome: si cancella da dentro l'app (Profilo, poi «Elimina account»).
 ```
 
 ## Gli indirizzi
@@ -178,7 +191,7 @@ apposta (IOS.md, passo 6) e scrivi qui sotto e-mail e password.
 ```
 Fantatitano is a free fantasy football game for the San Marino football league. There are no real-money prizes.
 
-In-app purchases (version 1.3): the card game "Titan Deck", opened from the "THE GAME" button, sells three consumable chests (tretorri.cassa.piccola, tretorri.cassa.media, tretorri.cassa.grande) with StoreKit. Each chest contains card packs that open immediately; the odds are shown before buying ("Vedi le probabilità"). To test: open THE GAME -> bottom bar "Premi" -> "Casse" -> "Compra". The demo account above has access to the game. Purchases are verified on our server with the App Store Server API and the transaction is finished after delivery, so a chest can be bought again.
+In-app purchases (version 1.3): the card game "Titan Deck", opened from the "TITAN DECK" button, sells three consumable chests (tretorri.cassa.piccola, tretorri.cassa.media, tretorri.cassa.grande) with StoreKit. Each chest contains card packs that open immediately; the odds are shown before buying ("Vedi le probabilità"). To test: tap TITAN DECK -> bottom bar "Premi" -> "Casse" -> "Compra". The demo account above has access to the game. Purchases are verified on our server with the App Store Server API and the transaction is finished after delivery, so a chest can be bought again.
 
 Shop: the "Shop" section (side menu) lets users order a physical item, a Fantatitano top, for pickup at the stadium or delivery. No payment happens in the app: it is arranged afterwards, outside the app. As a physical good it falls under guideline 3.1.3(e), so in-app purchase does not apply.
 

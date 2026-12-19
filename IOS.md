@@ -469,6 +469,11 @@ Prodotti (già su App Store Connect, consumabili): `tretorri.cassa.piccola` 2,39
    l'account del passo 6 va aggiunto alla beta (con un tuo link d'invito del gioco, o dimmelo e lo aggiungo io).
    Senza, il revisore non trova le casse e rifiuta.
 
+**Fatto il 19/12:** 1.3 build 5 inviata in revisione con le tre casse (rilascio manuale). L'account
+revisione@fantatitano.site è nella beta del gioco. In TestFlight StoreKit può dire «negozio USA» e mostrare
+i dollari anche con un Apple ID italiano: è l'ambiente di prova di Apple, non il codice (la riga di controllo sotto
+le casse lo mostra).
+
 ## Tempi in breve
 
 | Passo | Chi | Tempo |

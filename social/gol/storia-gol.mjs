@@ -491,7 +491,9 @@ document.querySelectorAll('.chip').forEach((c)=>{let g=66;while(c.scrollWidth>c.
 // Alex 13/12: il giocatore si deve vedere. Le scritte stanno nella colonna di
 // sinistra (640px); il punto «centro» va a x 880 e il viso (15% della foto se
 // verticale, 28% se orizzontale) a y 500, nella colonna libera di destra.
-const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const r=e.naturalWidth/e.naturalHeight,fy=r<1?.15:.28,Y=500,H=Math.max(780/r,1300),W=H*r,L=Math.min(300,Math.max(1080-W,880-${centro}/100*W));Object.assign(e.style,{left:L+'px',top:(Y-fy*H)+'px',width:W+'px',height:H+'px'})}
+const e=document.querySelector('.eroe img');if(e&&e.naturalWidth){const r=e.naturalWidth/e.naturalHeight,fy=r<1?.15:.28,Y=500,H=Math.max(780/r,1300),W=H*r,L=Math.max(1080-W,880-${centro}/100*W);Object.assign(e.style,{left:L+'px',top:(Y-fy*H)+'px',width:W+'px',height:H+'px'});
+// 19/12: prima L restava al massimo 300 e nelle foto verticali il viso finiva sotto il cognome (Ghiggini, Dolcini): ora il punto «centro» va davvero a x 880, e la sfumatura parte dal bordo della foto
+if(L>300){const m='linear-gradient(90deg,transparent '+L+'px,#000 '+(L+300)+'px)';Object.assign(e.parentElement.style,{webkitMaskImage:m,maskImage:m})}}
 document.body.dataset.pronto='1';})();<\/script>
 </body></html>`;
 }

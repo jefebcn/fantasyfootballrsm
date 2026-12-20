@@ -29,8 +29,9 @@
 --      e' di un altro: il doppione si svincola e i crediti spesi tornano;
 --   5. il doppione esce dal listino e dalle offerte aperte; i nomi del
 --      listino diventano quelli della FSGC.
--- L'adesione firmata di Caverzan resta com'e' (player_id sangiovanni_26):
--- le adesioni non si toccano senza chiedere ad Alex.
+-- L'adesione firmata di Caverzan (FT-R3U9) passa sulla riga del listone,
+-- sangiovanni_9 (Alex, 20/12: «si procedi»). Solo il player_id, il resto
+-- dell'adesione resta com'e'.
 -- =====================================================================
 
 do $correzione$
@@ -98,6 +99,8 @@ begin
   update public.quotazioni set nome = 'Ceccaroni Gianmarco' where player_id = 'murata_7';
   update public.quotazioni set nome = 'Caverzan Thomas' where player_id = 'sangiovanni_9';
   update public.quotazioni set nome = 'Piantkivskyy I.' where player_id = 'murata_13';
+  update public.adesioni_giocatori set player_id = 'sangiovanni_9'
+  where player_id = 'sangiovanni_26' and codice = 'FT-R3U9';
 
   -- le giornate chiuse tornano chiuse, come prima
   insert into public.matchday_status select * from chiuse

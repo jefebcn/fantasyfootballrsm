@@ -27,7 +27,12 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * ancora uscito, niente nomi ne' dettagli): separata e mai gia' spuntata, perche' un consenso
  * legato per forza al personaggio gratuito non sarebbe libero (GDPR art. 7.4).
  * Si salva nella colonna `sponsor` di adesioni_giocatori, che il gioco legge.
+ * Ex giocatori (Alex, 19/12 e 20/12: chi non e' nel listone ne' nello
+ * staff di oggi, come Liverani): stesso testo p4 e stesse caselle, nome e
+ * cognome scritti come lo staff, squadra facoltativa; la nota e' EX_NOTA e la
+ * console propone la chiave leggenda_<cognome>.
  */
+export const EX_NOTA = 'Personaggio · ex giocatore';
 const IG = 'fantatitano';
 /** Da quando si disegnano i personaggi del futsal (Alex, 15/12: «già da oggi»). */
 export const PERSONAGGI_FUTSAL_DA = Date.parse('2026-12-15T00:00:00+01:00');
@@ -167,6 +172,7 @@ export const personaggio = {
           <div class="ades-seg" role="radiogroup" aria-labelledby="pg-l-chi">
             <label><input type="radio" name="pg-chi" value="giocatore" checked>Giocatore</label>
             <label><input type="radio" name="pg-chi" value="staff">Allenatore o staff</label>
+            <label><input type="radio" name="pg-chi" value="ex">Ex giocatore</label>
           </div>
           <div id="pg-b-gioc">
             <label class="lbl" for="pg-gioc">Chi sei</label>
@@ -179,6 +185,11 @@ export const personaggio = {
             <label class="lbl" for="pg-ruolo">Ruolo nello staff</label>
             <select class="field-input" id="pg-ruolo"><option value="">Scegli il ruolo</option>${RUOLI_STAFF.map((r) => `<option>${esc(r)}</option>`).join('')}</select>
             <span class="small muted">Il tuo personaggio compare nella scheda della tua squadra e nei social.</span>
+          </div>
+          <div id="pg-b-ex" hidden>
+            <label class="lbl" for="pg-nome-ex">Nome e cognome</label>
+            <input class="field-input" id="pg-nome-ex" maxlength="60" autocomplete="name">
+            <span class="small muted">Se non hai mai giocato in una squadra del campionato, la squadra puoi lasciarla vuota.</span>
           </div>
           <label class="lbl" for="pg-ig">Il tuo profilo Instagram</label>
           <input class="field-input" id="pg-ig" maxlength="60" placeholder="@" autocapitalize="off" autocomplete="off" spellcheck="false">
@@ -227,8 +238,9 @@ export const personaggio = {
       const eta = v('input[name="pg-eta"]:checked')?.value;
       v('#pg-eta-nota').classList.toggle('pg-avviso', eta === 'no');
       v('#pg-futsal').hidden = !/ Futsal$/.test(v('#pg-squadra').value);
-      const staff = v('input[name="pg-chi"]:checked')?.value === 'staff';
-      v('#pg-b-gioc').hidden = staff; v('#pg-b-ruolo').hidden = !staff;
+      const chi = v('input[name="pg-chi"]:checked')?.value;
+      const staff = chi === 'staff', ex = chi === 'ex';
+      v('#pg-b-gioc').hidden = staff || ex; v('#pg-b-ruolo').hidden = !staff; v('#pg-b-ex').hidden = !ex;
       const squadra = v('#pg-squadra').value;
       const sel = v('#pg-gioc');
       if (sel.dataset.squadra !== squadra) {
@@ -238,13 +250,13 @@ export const personaggio = {
         sel.innerHTML = squadra ? `<option value="">Scegli il tuo nome</option>${rosa.map((x) => `<option value="${esc(x.id)}">${esc(x.ordine)}${x.numero ? ` · ${esc(x.numero)}` : ''}</option>`).join('')}<option value="__manca">Non trovo il mio nome</option>`
           : '<option value="">Prima scegli la squadra</option>';
       }
-      v('#pg-manca').hidden = staff || sel.value !== '__manca';
-      const io = staff ? null : rosaDi(squadra).find((x) => x.id === sel.value);
-      const dati = { nome: staff ? nomeStaff(v('#pg-nome').value) : io?.nome || '', squadra,
-        giocatore: io?.id || '', numero: io?.numero || '', ruolo: staff ? v('#pg-ruolo').value : '',
+      v('#pg-manca').hidden = staff || ex || sel.value !== '__manca';
+      const io = staff || ex ? null : rosaDi(squadra).find((x) => x.id === sel.value);
+      const dati = { nome: staff ? nomeStaff(v('#pg-nome').value) : ex ? nomeStaff(v('#pg-nome-ex').value) : io?.nome || '', squadra,
+        giocatore: io?.id || '', numero: io?.numero || '', ruolo: staff ? v('#pg-ruolo').value : '', ex,
         instagram: v('#pg-ig').value.trim().replace(/^@+/, '').replace(/^(.+)$/, '@$1'),
         sponsor: v('#pg-paga').checked };
-      const ok = !!dati.nome && !!dati.squadra && (staff ? RUOLI_STAFF.includes(dati.ruolo) : !!io)
+      const ok = !!dati.nome && (ex || !!dati.squadra) && (staff ? RUOLI_STAFF.includes(dati.ruolo) : ex || !!io)
         && eta === 'si' && v('#pg-si').checked && v('#pg-io').checked;
       btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
       return ok ? dati : null;

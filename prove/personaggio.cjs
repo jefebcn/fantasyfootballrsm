@@ -120,6 +120,44 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await ctx.close();
   }
 
+  // --- ex giocatori (Alex, 19/12: Liverani): nome scritto,
+  // squadra facoltativa, stessa p4; in console la chiave leggenda_<cognome>
+  {
+    const { ctx, p, w } = await nuovo();
+    await p.goto(`${BASE}/#/`, { waitUntil: 'load' }); await w(1300);
+    await p.click('[data-tab="up"]'); await p.fill('#email', 'ex@e.it'); await p.fill('#name', 'Alex');
+    await p.fill('#password', 'password123'); await p.click('#primary'); await w(1200);
+    await p.evaluate(() => { location.hash = '#/personaggio'; }); await w(900);
+    await p.check('input[name="pg-chi"][value="ex"]'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-b-gioc').hidden && document.querySelector('#pg-b-ruolo').hidden && !document.querySelector('#pg-b-ex').hidden), '«Ex giocatore»: solo nome e cognome, niente rosa né ruolo');
+    await p.check('input[name="pg-eta"][value="si"]'); await p.check('#pg-si'); await p.check('#pg-io'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'true'), 'ex senza nome: non si invia');
+    await p.fill('#pg-nome-ex', 'alessandro liverani'); await w(200);
+    et(await p.evaluate(() => document.querySelector('#pg-invia').getAttribute('aria-disabled') === 'false'), 'ex col nome e senza squadra: si invia');
+    await p.check('#pg-paga'); await w(200);
+    await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#pg-invia')]); await w(1500);
+    const riga = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock') || '{}').tables?.adesioni_giocatori || []).slice(-1)[0] || null);
+    et(riga && riga.nota === 'Personaggio · ex giocatore' && riga.nome === 'Alessandro Liverani' && !riga.squadra && /^p4 /.test(riga.versione || '') && riga.sponsor === true,
+      `ex: nota sua, nome sistemato, niente squadra, p4 e sponsor (${riga?.nota} · ${riga?.nome} · ${riga?.squadra} · ${riga?.versione} · ${riga?.sponsor})`);
+    await p.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('fcs:mock'));
+      Object.assign(s.tables.profiles.find((x) => x.id === s.userId), { is_admin: true, is_owner: true });
+      localStorage.setItem('fcs:mock', JSON.stringify(s)); location.hash = '#/admin/console';
+    });
+    await p.reload({ waitUntil: 'load' });
+    await p.waitForSelector('[data-atab="consensi"]', { timeout: 8000 }).catch(() => {}); await p.click('[data-atab="consensi"]').catch(() => {}); await w(700);
+    await p.waitForFunction(() => /Alessandro Liverani/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
+    const k = await p.evaluate(() => document.querySelector('[data-ades-gioc][data-staff]')?.value);
+    et(k === 'leggenda_liverani', `in console la chiave dell'ex giocatore (${k})`);
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    await p.setInputFiles('[data-ades-file]', { name: 'dm.png', mimeType: 'image/png', buffer: PNG });
+    await p.click('[data-ades-ver$="|instagram"]');
+    await p.waitForFunction(() => /Verificato/.test(document.getElementById('toast')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+    const v = await p.evaluate(() => (JSON.parse(localStorage.getItem('fcs:mock')).tables.adesioni_giocatori || []).slice(-1)[0]);
+    et(v?.stato === 'verificato' && v.player_id === 'leggenda_liverani', `ex verificato con la sua chiave (${v?.stato} · ${v?.player_id})`);
+    await ctx.close();
+  }
+
   // --- allenatori e staff (p2, Alex 11/12): ruolo invece del numero, la
   // console propone la chiave staff_<club>_<cognome>, e con la riga in
   // STAFF_ATTIVI il personaggio sta nella scheda della squadra

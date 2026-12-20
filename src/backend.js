@@ -692,8 +692,8 @@ export async function inviaAdesione({ nome, squadra, scelta, contatto, nota, spo
 export async function inviaPersonaggio({ nome, squadra, giocatore, numero, ruolo, ex = false, instagram, versione, codice, sponsor = false }) {
   // allenatori e staff (p2, 11/12): il ruolo al posto della maglia; la console li riconosce da qui.
   // Dal 13/12 il giocatore si sceglie dalla rosa: il suo id nella nota, la console lo propone gia'.
-  // Ex giocatori e collaboratori (19/12): la nota e' EX_NOTA di src/views/personaggio.js.
-  const nota = ex ? 'Personaggio · ex giocatore o collaboratore' : ruolo ? `Personaggio · staff · ${ruolo}`
+  // Ex giocatori (19/12): la nota e' EX_NOTA di src/views/personaggio.js.
+  const nota = ex ? 'Personaggio · ex giocatore' : ruolo ? `Personaggio · staff · ${ruolo}`
     : giocatore ? `Personaggio · giocatore ${giocatore}${numero ? ` · maglia ${numero}` : ''}` : `Personaggio · maglia ${numero}`;
   const { error } = await sb.from('adesioni_giocatori').insert({
     nome, squadra: squadra || null, scelta: 'aderisco', nota,

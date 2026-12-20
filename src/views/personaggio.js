@@ -27,12 +27,12 @@ import { SQUADRE as SQUADRE_FUTSAL, GIOCATORI_FUTSAL } from '../futsal.js';
  * ancora uscito, niente nomi ne' dettagli): separata e mai gia' spuntata, perche' un consenso
  * legato per forza al personaggio gratuito non sarebbe libero (GDPR art. 7.4).
  * Si salva nella colonna `sponsor` di adesioni_giocatori, che il gioco legge.
- * Ex giocatori e collaboratori (Alex, 19/12: chi non e' nel listone ne' nello
+ * Ex giocatori (Alex, 19/12 e 20/12: chi non e' nel listone ne' nello
  * staff di oggi, come Liverani): stesso testo p4 e stesse caselle, nome e
  * cognome scritti come lo staff, squadra facoltativa; la nota e' EX_NOTA e la
  * console propone la chiave leggenda_<cognome>.
  */
-export const EX_NOTA = 'Personaggio · ex giocatore o collaboratore';
+export const EX_NOTA = 'Personaggio · ex giocatore';
 const IG = 'fantatitano';
 /** Da quando si disegnano i personaggi del futsal (Alex, 15/12: «già da oggi»). */
 export const PERSONAGGI_FUTSAL_DA = Date.parse('2026-12-15T00:00:00+01:00');
@@ -172,7 +172,7 @@ export const personaggio = {
           <div class="ades-seg" role="radiogroup" aria-labelledby="pg-l-chi">
             <label><input type="radio" name="pg-chi" value="giocatore" checked>Giocatore</label>
             <label><input type="radio" name="pg-chi" value="staff">Allenatore o staff</label>
-            <label><input type="radio" name="pg-chi" value="ex">Ex giocatore o collaboratore</label>
+            <label><input type="radio" name="pg-chi" value="ex">Ex giocatore</label>
           </div>
           <div id="pg-b-gioc">
             <label class="lbl" for="pg-gioc">Chi sei</label>

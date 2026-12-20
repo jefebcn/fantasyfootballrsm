@@ -44,7 +44,13 @@ RUOLI = {'Portiere': 'P', 'Difensore': 'D', 'Centrocampista': 'C', 'Attaccante':
 # diversa, dove il confronto delle parole non basta. Slug FSGC -> id nostro.
 #   Piscitella: «Giammario» per Transfermarkt, «Gianmario» per la FSGC (17/10,
 #   segnalato da un utente: era in vendita due volte, i voti al doppione).
-STESSA_PERSONA = {'piscitella-gianmario': 'virtus_14'}
+#   Ceccaroni: «Giacomo» per Transfermarkt, «Gianmarco» per la FSGC; Caverzan:
+#   «Caverzani» per Transfermarkt, «Caverzan» sulla maglia e per la FSGC (Alex,
+#   20/12: stesso ruolo, stessa eta', i voti andavano alla riga che non aveva
+#   quasi nessuno in rosa).
+STESSA_PERSONA = {'piscitella-gianmario': 'virtus_14',
+                  'Gianmarco-Ceccaroni': 'murata_7',
+                  'Thomas-Caverzan': 'sangiovanni_9', 'caverzan-thomas': 'sangiovanni_9'}
 
 
 ROMA = ZoneInfo('Europe/Rome')

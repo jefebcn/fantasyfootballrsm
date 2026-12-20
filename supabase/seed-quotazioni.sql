@@ -9,7 +9,7 @@
 -- Chi e' sparito dal listone NON viene cancellato di proposito: e' gia' nella
 -- rosa di qualcuno, e cancellarlo lascerebbe rose con giocatori senza prezzo.
 --
--- 416 giocatori.
+-- 414 giocatori.
 
 insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('academy_1', 'P', 16, 'Giulianelli F.', 'SM Academy U22'),
@@ -262,13 +262,13 @@ insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('murata_4', 'D', 12, 'Lombardi L.', 'Murata'),
   ('murata_5', 'D', 12, 'Mozzillo M.', 'Murata'),
   ('murata_6', 'D', 12, 'Kassi O.', 'Murata'),
-  ('murata_7', 'D', 10, 'Ceccaroni Giac.', 'Murata'),
+  ('murata_7', 'D', 10, 'Ceccaroni Gianmarco', 'Murata'),
   ('murata_8', 'D', 10, 'Martelli L.', 'Murata'),
   ('murata_9', 'D', 8, 'Raimondi Al.', 'Murata'),
   ('murata_10', 'C', 21, 'Baldazzi Alb.', 'Murata'),
   ('murata_11', 'C', 21, 'Palumbo A.', 'Murata'),
   ('murata_12', 'C', 19, 'Peri G.', 'Murata'),
-  ('murata_13', 'C', 18, 'Pyantkivskyi I.', 'Murata'),
+  ('murata_13', 'C', 18, 'Piantkivskyy I.', 'Murata'),
   ('murata_14', 'C', 17, 'Pasolini F.', 'Murata'),
   ('murata_15', 'C', 17, 'Sarti M.', 'Murata'),
   ('murata_16', 'C', 12, 'Scarcella C.', 'Murata'),
@@ -316,7 +316,7 @@ insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('sangiovanni_6', 'D', 15, 'Fratticci L.', 'San Giovanni'),
   ('sangiovanni_7', 'D', 10, 'Fratta L.', 'San Giovanni'),
   ('sangiovanni_8', 'D', 10, 'Osmani S.', 'San Giovanni'),
-  ('sangiovanni_9', 'D', 9, 'Caverzani T.', 'San Giovanni'),
+  ('sangiovanni_9', 'D', 9, 'Caverzan Thomas', 'San Giovanni'),
   ('sangiovanni_10', 'D', 8, 'Caddy A.', 'San Giovanni'),
   ('sangiovanni_11', 'D', 8, 'Filippi A.', 'San Giovanni'),
   ('sangiovanni_12', 'D', 8, 'Labudiak V.', 'San Giovanni'),
@@ -412,13 +412,11 @@ insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('virtus_24', 'A', 26, 'Gasperoni M.', 'Virtus'),
   ('faetano_26', 'C', 5, 'Abbadessa Cristiano.', 'Faetano'),
   ('academy_24', 'D', 5, 'Montali G.', 'SM Academy U22'),
-  ('sangiovanni_26', 'C', 5, 'Caverzan T.', 'San Giovanni'),
   ('trefiori_27', 'C', 5, 'Van Nek T.', 'Tre Fiori'),
   ('academy_25', 'C', 5, 'Grandoni G.', 'SM Academy U22'),
   ('academy_26', 'C', 5, 'Molinari N.', 'SM Academy U22'),
   ('academy_28', 'C', 5, 'Mularoni A.', 'SM Academy U22'),
   ('murata_27', 'C', 5, 'Raimondi An.', 'Murata'),
-  ('murata_28', 'C', 5, 'Ceccaroni Gian.', 'Murata'),
   ('academy_29', 'C', 5, 'Mattei L.', 'SM Academy U22'),
   ('academy_30', 'C', 5, 'Zavoli M.', 'SM Academy U22'),
   ('virtus_26', 'C', 5, 'Borioni Na.', 'Virtus'),

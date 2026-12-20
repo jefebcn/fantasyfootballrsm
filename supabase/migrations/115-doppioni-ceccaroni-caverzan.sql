@@ -95,8 +95,8 @@ begin
   update public.offerte o set stato = 'ritirata', chiusa_at = now()
     from doppi d where o.player_id = d.extra and o.stato = 'aperta';
   delete from public.quotazioni q using doppi d where q.player_id = d.extra;
-  update public.quotazioni set nome = 'Ceccaroni G.' where player_id = 'murata_7';
-  update public.quotazioni set nome = 'Caverzan T.' where player_id = 'sangiovanni_9';
+  update public.quotazioni set nome = 'Ceccaroni Gianmarco' where player_id = 'murata_7';
+  update public.quotazioni set nome = 'Caverzan Thomas' where player_id = 'sangiovanni_9';
   update public.quotazioni set nome = 'Piantkivskyy I.' where player_id = 'murata_13';
 
   -- le giornate chiuse tornano chiuse, come prima

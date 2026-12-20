@@ -136,6 +136,21 @@ def _elenco(nome):
     return {k: v for k, v in json.loads(f.read_text(encoding='utf-8')).items() if not k.startswith('_')} if f.exists() else {}
 
 
+# I poster del marcatore (Alex, 20/12): uno per giocatore, gia' col suo nome, il
+# credito della foto e la fascia vuota per minuto, gol e presenze. I colori
+# della fascia stanno in social/gol/poster-gol.json, le immagini su Supabase.
+POSTER = 'https://nskgzpbcssnpfuxmbepa.supabase.co/storage/v1/object/public/storie/poster-gol'
+
+
+def poster_per(pid):
+    """Il poster di pid, o None (portieri e giocatori senza foto sicure): allora
+    la storia esce come prima, con la foto. Lo stesso se non si scarica."""
+    x = _elenco('poster-gol.json').get(pid)
+    if not x:
+        return None
+    return {**x, 'id': f'poster_{pid}', 'tipo': 'poster', 'foto': f'{POSTER}/{pid}.jpg', 'credito': 'sul poster'}
+
+
 def foto_per(pid, articoli=None, tutti=None, usate=()):
     """La foto per il gol di pid: prima lui (social/gol/foto-giocatori.json),
     poi la sua squadra (foto-squadre.json). None: la storia esce con la grafica.

@@ -68,6 +68,20 @@ function marcatoriPrima(g) {
   return m;
 }
 
+/**
+ * I numeri della fascia del poster (Alex, 19/12): gol in campionato compreso
+ * questo, e presenze (titolare o subentrato nei referti) compresa questa
+ * partita. Chi segna e' in campo: conta anche se la FSGC non ha ancora scritto
+ * formazioni e cambi.
+ */
+export function numeriDelMarcatore(r, k) {
+  const gol = golDelReferto(r), { pid } = gol[k];
+  const nelMatch = gol.slice(0, k + 1).filter((y) => y.pid === pid && !y.autogol).length;
+  const prima = REFERTI.filter((y) => y.g < r.g
+    && (y.titolari.some((u) => u.includes(pid)) || (y.cambi || []).some(([entra]) => entra === pid))).length;
+  return { gol: (marcatoriPrima(r.g).get(pid) || 0) + nelMatch, presenze: prima + 1 };
+}
+
 const nome = (pid) => { const p = GIOCATORI.get(pid); return p ? `${p.firstName} ${p.lastName}` : pid; };
 /** «D. Babboni»: l'iniziale e il cognome, come nei tabellini. */
 // Omonimi nella stessa squadra (Folgore: Augusto e Azael Garcia Rufer, 12/12 Alex: «non devono
@@ -159,6 +173,7 @@ export function fattiDelGol(r, k, { aderenti = new Set(), possesso = {}, squadre
     g: r.g, minuto: x.minuto, autogol: x.autogol, nominabile,
     marcatore: nominabile ? nome(x.pid) : null,
     sigla: sigla(x.pid),
+    numeri: x.autogol ? null : numeriDelMarcatore(r, k),
     ruolo: nominabile ? GIOCATORI.get(x.pid)?.role : null,
     squadra: club, avversaria: CLUB.get(avv),
     casa: CLUB.get(r.casa), ospite: CLUB.get(r.ospite), punteggio: dopo,
@@ -502,4 +517,51 @@ document.body.dataset.pronto='1';})();<\/script>
 export function storieDellaGiornata(g, dati) {
   return REFERTI.filter((r) => r.g === g).flatMap((r) => golDelReferto(r).map((_, k) => fattiDelGol(r, k, dati)))
     .map((s, n) => ({ ...s, n }));
+}
+
+/**
+ * La storia col POSTER del marcatore (Alex, 20/12): l'immagine ha gia' nome,
+ * numero, squadra e credito; qui si riempie la fascia lasciata vuota (x60
+ * y1462, 960x124) con minuto, gol e presenze, e sotto il credito la partita
+ * col risultato in quel momento. Niente fantavoto.
+ * foto: { file, testo, accento, sotto, targa } da social/gol/poster-gol.json:
+ * sotto e' il colore delle righe della partita quando quello della fascia non
+ * si legge; targa le mette su una base scura (sfondo strappato o misto).
+ */
+export function htmlPoster(storia, foto, radice = '../..') {
+  RADICE = radice;
+  const { gol, presenze } = storia.numeri;
+  const [gc, go] = storia.punteggio;
+  const scuro = inchiostro(foto.testo) === '#FFFFFF';      // testo scuro = poster chiaro
+  // un fatto solo, e solo se e' raro: la tripletta, il primo gol, la testa dei marcatori
+  const raro = storia.fatti.filter((x) => ['match', 'marcatori', 'stagione'].includes(x.chiave) && x.peso >= 7).sort((a, b) => b.peso - a.peso)[0];
+  const nota = !raro ? '' : raro.chiave === 'match' ? raro.valore : raro.chiave === 'marcatori' ? 'Capocannoniere' : 'Primo gol in campionato';
+  const numero = (n, una, tante) => `<div class="n"><b>${n}</b><span>${n === 1 ? una : tante}</span></div>`;
+  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(${radice}/media/font/anton-400-latin.woff2)}
+@font-face{font-family:Lato;font-weight:700;src:url(${radice}/media/font/lato-700-latin.woff2)}
+@font-face{font-family:Lato;font-weight:900;src:url(${radice}/media/font/lato-900-latin.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Lato,sans-serif;color:${foto.testo};position:relative;background:#04173B}
+.poster{position:absolute;inset:0;width:1080px;height:1920px}
+.fascia{position:absolute;left:60px;top:1462px;width:960px;height:124px;display:flex;border-radius:24px;overflow:hidden;
+  background:${scuro ? 'rgba(10,10,12,.08)' : 'rgba(255,255,255,.14)'};box-shadow:inset 0 0 0 2px ${scuro ? 'rgba(10,10,12,.16)' : 'rgba(255,255,255,.22)'}}
+.min{width:236px;display:grid;place-items:center;background:${foto.accento};color:${inchiostro(foto.accento)};font:400 78px/1 Anton}
+.n{flex:1;display:flex;align-items:center;justify-content:center;gap:20px}
+.n+.n{border-left:2px solid ${scuro ? 'rgba(10,10,12,.16)' : 'rgba(255,255,255,.22)'}}
+.n b{font:400 74px/1 Anton}.n span{font:900 26px/1.1 Lato;letter-spacing:.04em;text-transform:uppercase;max-width:165px}
+.gara{position:absolute;left:60px;right:60px;top:1652px;height:96px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:26px;font:400 42px/1 Anton;text-transform:uppercase}
+.gara div{display:flex;align-items:center;gap:20px}.gara div:first-child{justify-content:flex-end;text-align:right}
+.gara .stemma{height:88px;width:auto}
+.gara>b{font:400 70px/1 Anton;padding:0 10px;white-space:nowrap}
+.gara,.sotto{color:${foto.sotto || foto.testo};z-index:1}
+.targa{position:absolute;left:60px;top:1638px;width:960px;height:184px;border-radius:24px;background:#0A0A0C}
+.sotto{position:absolute;left:0;right:0;top:1772px;text-align:center;font:900 28px/1 Lato;letter-spacing:.08em;text-transform:uppercase}
+.sotto em{font-style:normal;margin-right:18px;padding:9px 20px;border-radius:999px;background:${foto.accento};color:${inchiostro(foto.accento)}}
+</style></head><body><img class="poster" src="${foto.file}" alt="">
+<div class="fascia"><div class="min">${storia.minuto}'</div>${numero(gol, 'gol in campionato', 'gol in campionato')}${numero(presenze, 'presenza', 'presenze')}</div>
+${foto.targa ? '<div class="targa"></div>' : ''}
+<div class="gara"><div>${esc(storia.casa.name)}${stemma(storia.casa)}</div><b>${gc} – ${go}</b><div>${stemma(storia.ospite)}${esc(storia.ospite.name)}</div></div>
+<div class="sotto">${nota ? `<em>${esc(nota)}</em>` : ''}${storia.g}ª giornata</div>${RIDIPINGI}</body></html>`;
 }

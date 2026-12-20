@@ -12,6 +12,10 @@
  */
 import { writeFileSync } from 'node:fs';
 import { SUPABASE_URL } from '../src/config.js';
+import { buildSeason } from '../src/data.js';
+
+// un'adesione su un doppione vale per il giocatore vero (sigillo delle adesioni, 20/12)
+const doppioni = new Map(buildSeason().players.filter((p) => p.doppioneDi).map((p) => [p.id, p.doppioneDi]));
 
 const uscita = process.argv[2] || 'dati-storie.json';
 const chiave = process.env.SUPABASE_SERVICE_KEY;
@@ -26,7 +30,7 @@ const rpc = async (nome) => {
 let dati = { aderenti: [], possesso: {}, squadre: 0 };
 if (chiave) {
   try {
-    const aderenti = (await rpc('giocatori_aderenti')).map((x) => (typeof x === 'string' ? x : x.giocatori_aderenti));
+    const aderenti = (await rpc('giocatori_aderenti')).map((x) => (typeof x === 'string' ? x : x.giocatori_aderenti)).map((id) => doppioni.get(id) || id);
     const { squadre, possesso } = await rpc('possesso_giocatori');
     dati = { aderenti, possesso, squadre };
   } catch (e) {

@@ -935,13 +935,13 @@ function chiaveStaff(a) {
 }
 const chiaveStaffOk = (k) => /^staff_[a-z0-9]+_[a-z0-9]+$/.test(k || '');
 /**
- * Ex giocatori e collaboratori (19/12, Liverani): la nota e' «Personaggio · ex
- * giocatore o collaboratore», senza listone ne' squadra per forza. La chiave
+ * Ex giocatori (19/12, Liverani): la nota e' «Personaggio · ex giocatore»
+ * (prima del 20/12 «... o collaboratore», vale ancora), senza listone ne' squadra per forza. La chiave
  * proposta e' leggenda_<cognome> (si puo' correggere): quella del file nel
  * bucket e del gioco.
  */
-const exDi = (a) => a.nota === 'Personaggio · ex giocatore o collaboratore';
-const EX = 'Ex giocatore o collaboratore';
+const exDi = (a) => a.nota === 'Personaggio · ex giocatore' || a.nota === 'Personaggio · ex giocatore o collaboratore';
+const EX = 'Ex giocatore';
 const chiaveEx = (a) => `leggenda_${String(a.nome || '').trim().split(/\s+/).at(-1).normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase() || 'x'}`;
 const chiaveExOk = (k) => /^leggenda_[a-z0-9]+$/.test(k || '');
 const statoAdes = (a) => (a.ritirato_at ? 'ritirato' : a.stato || 'attesa');
@@ -1904,7 +1904,7 @@ export const adminConsole = {
         if (!file) { ctx.toast('Allega lo screenshot del messaggio: è la prova della verifica'); return; }
         if (file.size > 20 * 1024 * 1024) { ctx.toast('Lo screenshot supera 20 MB'); return; }
         const via = come === 'societa' ? 'dalla società' : 'via Instagram';
-        const domanda = ex ? `Confermi che ${a.nome} è ex giocatore o collaboratore${a.squadra ? ` (${a.squadra})` : ''}, verificato ${via}? La chiave del personaggio sarà ${pid}.`
+        const domanda = ex ? `Confermi che ${a.nome} è ex giocatore${a.squadra ? ` (${a.squadra})` : ''}, verificato ${via}? La chiave del personaggio sarà ${pid}.`
           : staff ? `Confermi che ${a.nome} è ${ruoloStaff(a) ? staff.toLowerCase() : 'dello staff'} (${a.squadra}), verificato ${via}? La chiave del personaggio sarà ${pid}.`
           : `Confermi che ${a.nome} è ${p.nome} ${p.cognome} (${p.squadra}), verificato ${via}? ${a.scelta === 'aderisco' ? (/^f\d+$/.test(p.id) ? `La chiave del personaggio sarà ${p.id}.` : 'Avrà il bollino «Ha aderito».') : 'Nell\'app comparirà come «Giocatore».'}`;
         if (!confirm(domanda)) return;

@@ -174,6 +174,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trepenne_4', file: 'giocatori/trepenne_4.webp', nome: 'Scarcella', numero: 19 },
   { id: 'domagnano_17', file: 'giocatori/domagnano_17.webp', nome: 'Ferraro', numero: 17 },
   { id: 'juvenes_6', file: 'giocatori/juvenes_6.webp', nome: 'Sartini', numero: 6 },
+  { id: 'murata_12', file: 'giocatori/murata_12.webp', nome: 'Peri', numero: 24 },
   { id: 'domagnano_27', file: 'giocatori/domagnano_27.webp', nome: 'Fortunato', numero: 42 },
   { id: 'sangiovanni_13', file: 'giocatori/sangiovanni_13.webp', nome: 'Zanni', numero: 99 },
   { id: 'cosmos_6', file: 'giocatori/cosmos_6.webp', nome: 'Varrella', numero: 5 },
@@ -351,6 +352,7 @@ export const PERSONAGGI_ATTIVI = {
   juvenes_17: 'giocatori/juvenes_17.webp', // Andrea Comuniello (FT-ZXPU, 16/12)
   murata_14: 'giocatori/murata_14.webp', // Filippo Pasolini (FT-8YNA, 17/12)
   juvenes_6: 'giocatori/juvenes_6.webp', // Stefano Sartini (FT-ZTSE, 19/12)
+  murata_12: 'giocatori/murata_12.webp', // Giacomo Peri (FT-6Q44, 20/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

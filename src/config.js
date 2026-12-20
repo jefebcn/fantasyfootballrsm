@@ -150,7 +150,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'folgore_21', file: 'giocatori/folgore_21.webp', nome: 'Pierri', numero: 10 },
   { id: 'murata_2', file: 'giocatori/murata_2.webp', nome: 'Olivieri', numero: 99 },
   { id: 'trepenne_8', file: 'giocatori/trepenne_8.webp', nome: 'Ruiz', numero: 33 },
-  { id: 'sangiovanni_26', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
+  { id: 'sangiovanni_9', file: 'giocatori/sangiovanni_26.webp', nome: 'Caverzan', numero: 22 },
   { id: 'juvenes_10', file: 'giocatori/juvenes_10.webp', nome: 'Calp', numero: 32 },
   { id: 'domagnano_6', file: 'giocatori/domagnano_6.webp', nome: 'Guglielmi', numero: 41 },
   { id: 'sangiovanni_22', file: 'giocatori/sangiovanni_22.webp', nome: 'Klyvchuk', numero: 7 },
@@ -268,7 +268,7 @@ export const PERSONAGGI_ATTIVI = {
   folgore_21: 'giocatori/folgore_21.webp', // Giuseppe Pierri (FT-33ZN, 04/12)
   murata_2: 'giocatori/murata_2.webp', // Alberto Olivieri (FT-T5RT, 04/12)
   trepenne_8: 'giocatori/trepenne_8.webp', // Brian Joel Ruiz (FT-AK2Z, 04/12)
-  sangiovanni_26: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12)
+  sangiovanni_9: 'giocatori/sangiovanni_26.webp', // Thomas Caverzan (FT-R3U9, 04/12; dal 20/12 sulla riga del listone, la 26 era il suo doppione)
   juvenes_10: 'giocatori/juvenes_10.webp', // Santiago Tomas Calp (FT-PUNY, 04/12)
   domagnano_6: 'giocatori/domagnano_6.webp', // Filippo Guglielmi (FT-VHNR, 04/12)
   sangiovanni_22: 'giocatori/sangiovanni_22.webp', // Denys Klyvchuk (FT-XS89, 04/12)

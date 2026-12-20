@@ -42,6 +42,12 @@ PARTICELLE = {'de', 'del', 'della', 'delle', 'dei', 'degli', 'di', 'da', 'dal', 
 # Cognomi doppi senza particella, che dal nome completo non si riconoscono:
 # «Azael Garcia Rufer» e' Garcia Rufer (storie dei gol, 7/11: usciva «A. Rufer»).
 COGNOMI_DOPPI = {'garcia rufer'}
+# Nomi che Transfermarkt scrive diversi dai referti ufficiali: in app vale la
+# FSGC (e la maglia). Si cambia solo il nome scritto nel listone, non
+# l'ordinamento ne' data/listone.json, che l'import FSGC usa per riconoscerli
+# (Alex, 20/12).
+NOMI_FSGC = {'Giacomo Ceccaroni': 'Gianmarco Ceccaroni', 'Thomas Caverzani': 'Thomas Caverzan',
+             'Ivan Pyantkivskyi': 'Ivan Piantkivskyy'}
 
 
 def dividi_nome(completo):
@@ -188,7 +194,7 @@ def scrivi_modulo(dati):
     quota(tutti)
     righe = []
     for g in sorted(tutti, key=lambda g: (g['clubId'], 'PDCA'.index(g['ruolo']), -g['quotazione'], g['nome'])):
-        nome, cognome = dividi_nome(g['nome'])
+        nome, cognome = dividi_nome(NOMI_FSGC.get(g['nome'], g['nome']))
         righe.append('  [%s,%s,%s,%s,%d,%s]' % (
             json.dumps(g['clubId']), json.dumps(nome), json.dumps(cognome),
             json.dumps(g['ruolo']), g['quotazione'], json.dumps(g['eta'])))

@@ -405,7 +405,9 @@ def main():
                         scelte = []
                         usate = stato.setdefault('foto_usate', {}).setdefault(str(c['g']), [])
                         try:
-                            scelte = [FG.foto_per(pid, articoli, giocatori, usate) if tipo == 'goal' else None,
+                            # Prima il poster del marcatore (Alex, 20/12), poi come sempre.
+                            scelte = [FG.poster_per(pid) if tipo == 'goal' else None,
+                                      FG.foto_per(pid, articoli, giocatori, usate) if tipo == 'goal' else None,
                                       FG.foto_squadra(sq, articoli, giocatori)]
                         except Exception as e:
                             dice('ERRORE foto', x, e)
@@ -417,7 +419,8 @@ def main():
                             try:
                                 mappa[gol[x]] = {'file': FG.scarica(sc, uscita), 'credito': sc['credito'],
                                                  'centro': sc.get('centro', 0.5), 'tipo': sc['tipo'],
-                                                 'sfocata': sc.get('sfocata', False)}
+                                                 'sfocata': sc.get('sfocata', False),
+                                                 **{k: sc[k] for k in ('testo', 'accento', 'sotto', 'targa') if k in sc}}
                                 if sc['tipo'] == 'giocatore':
                                     usate.append(sc['id'])
                                 break
@@ -436,7 +439,7 @@ def main():
                     # Alex, 20/11: «pubblica sempre con foto». Con --foto una
                     # storia senza foto non esce: il gol resta da fare e si
                     # riprova al giro dopo (la foto magari ora si scarica).
-                    if a.foto and '[foto]' not in riga:
+                    if a.foto and '[foto]' not in riga and '[poster]' not in riga:
                         dice('SENZA FOTO, non pubblicata: riprovo al giro dopo')
                         senza_foto = True
                         continue
@@ -445,7 +448,7 @@ def main():
                         id_storia = chi.get(jpg.stem, jpg.stem)
                         if id_storia in stato.get('bruciati', {}):
                             id_storia += f"-r{stato['bruciati'][id_storia]}"
-                        ia = '[foto]' not in riga
+                        ia = '[foto]' not in riga and '[poster]' not in riga
                         esito, ancora = pubblica(jpg, id_storia, ia)
                         dice(esito)
                         if ancora:

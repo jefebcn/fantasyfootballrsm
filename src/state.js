@@ -238,7 +238,7 @@ async function caricaTutto() {
   applicaNomi();
   squalifiche = await squalificheP;
   indisponibili = await indisponibiliP;
-  aderenti = new Set(await aderentiP);
+  aderenti = new Set((await aderentiP).map(sulVero));
   diretta = mappaLive(await liveP);
   programmaLive();
   remote.subscribe(prefs.currentLeagueId, debounced);
@@ -1226,6 +1226,10 @@ export const prudente = () => !!interruttori.prudente;
  */
 let esclusi = [];
 let aderenti = new Set();   // chi ha il bollino «Ha aderito» (044)
+// Un'adesione verificata non cambia giocatore (sigillo): se era su un doppione
+// (Caverzan, sangiovanni_26 → sangiovanni_9, 20/12) vale per il giocatore vero.
+const doppioni = new Map(base.players.filter((p) => p.doppioneDi).map((p) => [p.id, p.doppioneDi]));
+const sulVero = (id) => doppioni.get(id) || id;
 export const nomiBrevi = () => !!interruttori.nomi_brevi;
 export const giocatoriEsclusi = () => esclusi.slice();
 export const nomeVero = (p) => (p && (p._vero || p)) || null;
@@ -1382,6 +1386,7 @@ export async function ritiraAdesione(a) {
   await remote.ritiraAdesione(a.id);
   if (a.player_id) {
     aderenti.delete(a.player_id);
+    aderenti.delete(sulVero(a.player_id));
     // chi ritira il personaggio (082) torna all'avatar di sempre, non diventa «Giocatore»
     if (a.scelta === 'aderisco' && !/^Personaggio/.test(a.nota || '') && !esclusi.includes(a.player_id)) await escludiGiocatore(a.player_id, `ritiro #${a.id}`);
   }

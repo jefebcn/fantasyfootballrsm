@@ -319,5 +319,8 @@
  "faetano_23": {"testo": "#14141A", "accento": "#F7D21E"},
  "academy_16": {"testo": "#FFFFFF", "accento": "#8FC7EE"},
  "folgore_25": {"testo": "#FFFFFF", "accento": "#FFFFFF"},
- "academy_11": {"testo": "#14141A", "accento": "#14141A"}
+ "academy_11": {"testo": "#14141A", "accento": "#14141A"},
+ "academy_26": {"testo": "#FFFFFF", "accento": "#8FC7EE"},
+ "academy_25": {"testo": "#FFFFFF", "accento": "#8FC7EE"},
+ "trefiori_27": {"testo": "#FFFFFF", "accento": "#F2C51D"}
 }

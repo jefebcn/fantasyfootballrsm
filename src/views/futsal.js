@@ -280,7 +280,9 @@ function caricaE(ctx) {
   ctxAttivo = ctx;
   if (FS.stato().caricato) return;
   const h = location.hash;
-  FS.carica().then(() => { if (location.hash === h) ctx.render(); });
+  // si ridisegna solo a dati arrivati: se carica() torna senza aver caricato
+  // (niente sessione, niente server) il render rifarebbe il mount e di nuovo questo, senza fine
+  FS.carica().then(() => { if (location.hash === h && FS.stato().caricato) ctx.render(); });
 }
 
 // ---------------------------------------------------------------- statistiche di comodo

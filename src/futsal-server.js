@@ -36,8 +36,23 @@ const avvisa = () => { calcoli.clear(); ascolta.forEach((f) => f()); };
 const uid = () => S.currentUser()?.id || null;
 const manca = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache|could not find/i.test(e.message || ''));
 
-/** Carica tutto quello che serve alle schermate del futsal. Una volta, poi su richiesta. */
-export async function carica({ forza = false } = {}) {
+/**
+ * Carica tutto quello che serve alle schermate del futsal. Una volta, poi su richiesta.
+ *
+ * Mentre un caricamento è in corso si restituisce QUELLO, non una promessa già
+ * risolta: le schermate fanno carica().then(render) nel mount, e il render
+ * rifà il mount. Con la promessa già risolta, un secondo ridisegno durante il
+ * caricamento (entrando dalla home del calcio) girava render → mount → render
+ * senza fine nei microtask, e la risposta della rete non arrivava mai: la
+ * schermata restava ferma sul caricamento (Alex, 19/12).
+ */
+let inVolo = null;
+export function carica({ forza = false } = {}) {
+  if (st.inCorso && inVolo) return inVolo;
+  inVolo = caricaOra({ forza }).finally(() => { inVolo = null; });
+  return inVolo;
+}
+async function caricaOra({ forza }) {
   const sb = remote.client();
   if (!sb || !uid() || st.inCorso || (st.caricato && !forza && per === uid())) return;
   st.inCorso = true; per = uid();

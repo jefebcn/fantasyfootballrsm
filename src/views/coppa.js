@@ -390,7 +390,9 @@ export const coppa = {
   mount(root, ctx) {
     if (!finto && !CS.stato().caricato) {
       const h = location.hash;
-      CS.carica().then(() => { if (location.hash === h) ctx.render(); });
+      // solo a dati arrivati: un ridisegno durante il caricamento rifà il mount, carica() torna
+      // subito e render → mount → render girava senza fine (come nel futsal, Alex 19/12)
+      CS.carica().then(() => { if (location.hash === h && CS.stato().caricato) ctx.render(); });
     }
     root.querySelectorAll('[data-tutte]').forEach((x) => x.addEventListener('click', () => { aperti.add(x.dataset.tutte); ctx.render(); }));
     root.querySelectorAll('.cf-b-scorri').forEach((x) => {

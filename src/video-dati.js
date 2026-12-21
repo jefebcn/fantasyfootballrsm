@@ -99,6 +99,8 @@ export const PARTITE = [
   [13, "sangiovanni", "folgore", "fGrau2285J8", "2026-12-14"],
   [13, "trefiori", "fiorentino", "NZPX_64VBrM", "2026-12-14"],
   [13, "trepenne", "libertas", "X63MJP-8TYI", "2026-12-14"],
+  [14, "cosmos", "trefiori", "cgzcXiX-hZI", "2026-12-21"],
+  [14, "lafiorita", "juvenes", "_HrW0Bp-6KE", "2026-12-21"],
 ];
 export const VIDEO_CANALE = [
   ["BAPav18fah8", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Tre Fiori-Domagnano 4-0", "2026-12-16"],
@@ -106,6 +108,4 @@ export const VIDEO_CANALE = [
   ["eDwjE8BhrCA", "Campionato Sammarinese 2026-27, 13. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-14"],
   ["duQjPxj4C8Y", "Campionato Sammarinese 2026-27, 13. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-14"],
   ["H1-CTGMwnlE", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Virtus - Folgore 2-1", "2026-12-10"],
-  ["fOoAU_BBKaE", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Pennarossa - Tre Penne 4-1", "2026-12-10"],
-  ["5T9XGIVYF2M", "Coppa Titano 2026-27, Andata dei Quarti | HL Domagnano - Tre Fiori 2-1", "2026-12-10"],
 ];

@@ -56,6 +56,7 @@ Aggiornato: 2026-12-10 (coda Buffer, scambio post 10-11/12) · temi: coda Buffer
 - Risultati la sera: niente lettura automatica di Instagram (serve un account Facebook che Alex non può aprire, e lo scraping è vietato e fragile). Solo FSGC, a mano o, se Alex dice sì, link alle società.
 
 ## Attenzione
+- Cambi di squadra a mano (`CLUB_A_MANO` in `scripts/importa-futsal.py`): Bernacchia (f1227) al Fiorentino dal 21/12, senza numero (Alex: «il numero solo quando giocherà»). Voti e prezzo di prima del cambio restano della San Giovanni (`clubAl` in `src/futsal.js`, squadra dell'ultima distinta). Quando compare in una distinta del Fiorentino, togli la riga da `CLUB_A_MANO`.
 - Chiusura PROVVISORIA (`F.chiusura`): la prima giornata senza date FSGC chiude una settimana dopo la precedente, stessa ora; finisce anche in `futsal_lock`. Se il file SQL è già aggiornato nel commit, l'import non ricarica: la riga va messa a mano sul database.
 - Comandi per il PC di Alex (Windows, PowerShell): sempre completi, mai segnaposto; la cartella è `$env:USERPROFILE\Desktop\FOTO FSGC`.
 - Catalogo foto per giocatore (`social/futsal/foto-giocatori.json`, 205 giocatori, 9.402 voci; `foto-squadre.json`, 214 foto di squadra): TUTTE le foto Flickr FSGC delle giornate 1-12 (01/12), con `url` Flickr per scaricarle; pagina da sfogliare https://claude.ai/artifact/VgywahuBDVCrPNAtKVRTAB. 66 partite viste da un modello leggero: qualche foto può essere attribuita male. Ricetta in RICETTE («Catalogo foto futsal»).

@@ -106,8 +106,11 @@ export const PARTITE = [
   [14, "folgore", "domagnano", "yCeBFOBHZx0", "2026-12-21"],
   [14, "lafiorita", "juvenes", "_HrW0Bp-6KE", "2026-12-21"],
   [14, "libertas", "sangiovanni", "ph3UvOvPtG8", "2026-12-21"],
+  [14, "pennarossa", "cailungo", "gEQsFT5wvfA", "2026-12-21"],
 ];
 export const VIDEO_CANALE = [
+  ["OKPa3wWRhwM", "Campionato Sammarinese 2026-27, 14. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-21"],
+  ["VPi3OqxxK5I", "Campionato Sammarinese 2026-27, 14. giornata - VOTA IL GOL PIÙ BELLO!", "2026-12-21"],
   ["BAPav18fah8", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Tre Fiori-Domagnano 4-0", "2026-12-16"],
   ["Tlk6aghquwQ", "Campionato Sammarinese U12, 2026-27 | Finale, Cosmos-Cailungo Azzurro 4-0", "2026-12-15"],
   ["eDwjE8BhrCA", "Campionato Sammarinese 2026-27, 13. giornata - VOTA LA PARATA PIÙ BELLA!", "2026-12-14"],

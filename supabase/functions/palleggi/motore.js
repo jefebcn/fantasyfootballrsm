@@ -53,7 +53,8 @@ export const REGALO = 5;            // punti di un regalo
 export const RAGGIO_REGALO = 7;
 export const VITA_REGALO = 6;       // palleggi dopo cui un regalo non preso si sposta
 export const VENTO_DA = 15;         // palleggi: dal livello 4
-export const OGNI_MONDO = 15;       // palleggi per mondo: poi si sceglie una carta
+export const OGNI_MONDO = 10;       // palleggi per mondo: poi si sceglie una carta (Alex, 21/12: prima 15)
+export const OGNI_MONDO_PRIMA = 15; // le partite giocate fino al 21/12 mattina: valgono ancora
 const PASSO = 10;                   // ms tra un controllo dei regali e l'altro
 
 /**
@@ -74,7 +75,9 @@ export const ABILITA = [
 const NESSUNA = Object.fromEntries(ABILITA.map((a) => [a.id, 0]));
 
 /** Il mondo dopo n palleggi: 0, 1, 2, … (la grafica ne ha 5 e poi ricomincia). */
-export const mondo = (n) => Math.floor(n / OGNI_MONDO);
+export const mondo = (n, ogni = OGNI_MONDO) => Math.floor(n / ogni);
+/** Il mondo di una partita, con la sua regola (s.om: palleggi per mondo). */
+export const mondoDi = (s) => mondo(s.n, s.om || OGNI_MONDO);
 /** Gli effetti delle abilità prese (s.ab: quante volte ciascuna). */
 export const raggio = (s) => RAGGIO + 2.5 * s.ab.grande;
 export const presa = (s) => PRESA + 5 * s.ab.grande;
@@ -119,10 +122,10 @@ function regalo(seme, i) {
 }
 
 /** La partita al via: il pallone fermo in alto al centro, il primo regalo in cielo. */
-export function nuova(seme) {
+export function nuova(seme, om = OGNI_MONDO) {
   const sm = seme >>> 0;
   return {
-    seme: sm, caso: sm, n: 0, t0: 0, x0: L / 2, y0: PARTENZA, vx: 0, vy: 0, g: gravita(0), ax: 0, ultimo: -Infinity,
+    om, seme: sm, caso: sm, n: 0, t0: 0, x0: L / 2, y0: PARTENZA, vx: 0, vy: 0, g: gravita(0), ax: 0, ultimo: -Infinity,
     regali: 0, ir: 0, regaloDa: 0, ...posRegalo(sm, 0), k: 0,
     bonus: 0, ab: NESSUNA, carte: null, salvati: 0, r: RAGGIO,
   };
@@ -221,7 +224,7 @@ export function tocca(s0, t, dx, dy) {
     ir, regaloDa: sposta ? n : s.regaloDa, ...(sposta ? posRegalo(s.seme, ir) : {}),
     bonus: s.bonus + doppio, ab: doppio ? { ...s.ab, doppi: s.ab.doppi - 1 } : s.ab,
   };
-  return n % OGNI_MONDO === 0 ? { ...dopo, carte: carte(dopo) } : dopo;
+  return n % s.om === 0 ? { ...dopo, carte: carte(dopo) } : dopo;
 }
 
 /**
@@ -230,7 +233,7 @@ export function tocca(s0, t, dx, dy) {
  */
 export function carte(s) {
   const libere = ABILITA.filter((a) => s.ab[a.id] < a.max).map((a) => a.id);
-  let stato = (s.seme ^ Math.imul(mondo(s.n) + 3, 0xC2B2AE35)) >>> 0;
+  let stato = (s.seme ^ Math.imul(mondoDi(s) + 3, 0xC2B2AE35)) >>> 0;
   const fuori = [];
   while (fuori.length < 3 && libere.length) {
     const [r, st] = caso(stato); stato = st;
@@ -262,11 +265,20 @@ export function scegli(s, i) {
  *   [ms dal via, x in decimi, y in decimi], oppure [indice] per la carta scelta
  * @returns {{ ok: boolean, palleggi: number, regali: number, punti: number, durata: number, motivo?: string }}
  *   durata: ms di gioco dal via a quando il pallone è caduto (senza le pause delle carte)
+ *   om: i palleggi per mondo con cui la partita torna
+ * Senza om prova la regola di oggi e poi quella di prima (15): le partite
+ * giocate prima del cambio, o con l'app vecchia in cache, valgono ancora.
  */
-export function rifai(seme, tocchi) {
-  const no = (motivo) => ({ ok: false, palleggi: 0, regali: 0, punti: 0, durata: 0, motivo });
+export function rifai(seme, tocchi, om) {
+  if (om === undefined) {
+    const ora = rifai(seme, tocchi, OGNI_MONDO);
+    if (ora.ok) return ora;
+    const prima = rifai(seme, tocchi, OGNI_MONDO_PRIMA);
+    return prima.ok ? prima : ora;
+  }
+  const no = (motivo) => ({ ok: false, palleggi: 0, regali: 0, punti: 0, durata: 0, om, motivo });
   if (!Array.isArray(tocchi) || tocchi.length > MAX_TOCCHI) return no('tocchi non validi');
-  let s = nuova(seme);
+  let s = nuova(seme, om);
   for (let i = 0; i < tocchi.length; i++) {
     const k = tocchi[i];
     if (Array.isArray(k) && k.length === 1) {
@@ -283,5 +295,5 @@ export function rifai(seme, tocchi) {
   if (s.carte) s = { ...s, carte: null };
   s = avanza(s, Infinity);
   const durata = Math.ceil(caduta(s));
-  return { ok: true, palleggi: s.n, regali: s.regali, punti: punti(s), durata };
+  return { ok: true, palleggi: s.n, regali: s.regali, punti: punti(s), durata, om };
 }

@@ -115,7 +115,7 @@ function avviaCiclo(ctx) {
           const i = pt.tocchi[pt.prossimo++][0];
           const carta = P.ABILITA.find((a) => a.id === pt.s.carte?.[i]);
           const dopo = P.scegli(pt.s, i);
-          if (dopo) { pt.s = dopo; pt.v = dopo; effettoMondo(dopo.n, carta, now); }
+          if (dopo) { pt.s = dopo; pt.v = dopo; effettoMondo(dopo, carta, now); }
           continue;
         }
         const [t, dx, dy] = pt.tocchi[pt.prossimo++];
@@ -193,7 +193,7 @@ function scegliCarta(i, ctx) {
   pt.start += now - pt.pausaDa;   // il tempo della partita era fermo
   pt.ultimo = now;
   pt.fase = 'gioco';
-  effettoMondo(dopo.n, carta, now);
+  effettoMondo(dopo, carta, now);
   vibra('media');
   ctx.render();
 }
@@ -241,7 +241,8 @@ async function rivedi(ctx, id, nome) {
   try {
     const r = await remote.palleggiTocchi(id);
     if (!r?.tocchi) throw new Error('Tocchi non trovati');
-    const s = P.nuova(Number(r.seme));
+    // le partite di prima del 21/12 hanno un mondo ogni 15 palleggi: si rivedono con la loro regola
+    const s = P.nuova(Number(r.seme), P.rifai(Number(r.seme), r.tocchi).om);
     pt = { fase: 'rivedi', pieno: true, s, v: s, regaliVisti: 0, salvatiVisti: 0, tocchi: r.tocchi, prossimo: 0, start: performance.now() + 600, chi: nome, quanti: r.palleggi, recordDetto: true };
     ctx.render();
     document.getElementById('pl-gioco')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -276,8 +277,8 @@ function sovrapposto() {
     case 'pronto': return `<div class="pl-sopra"><b>Tieni il pallone in aria</b><span>Toccalo mentre scende, sotto la linea. Prendilo di lato per mandarlo sui regali 🎁 (+${P.REGALO}). Ogni ${P.OGNI_MONDO} palleggi cambi mondo e scegli un'abilità.</span>${r ? `<span class="pl-rec">Il tuo record: ${puntiTesto(r.record)}</span>` : ''}${tasto('Gioca')}</div>`;
     case 'attesa': return '<div class="pl-sopra"><span>Si parte…</span></div>';
     case 'scelta': {
-      const mo = MONDI[quale(pt.s.n)];
-      return `<div class="pl-sopra pl-scelta"><small>Mondo ${P.mondo(pt.s.n) + 1} · ${esc(mo.nome)}</small><b>Scegli un'abilità</b>
+      const mo = MONDI[quale(pt.s)];
+      return `<div class="pl-sopra pl-scelta"><small>Mondo ${P.mondoDi(pt.s) + 1} · ${esc(mo.nome)}</small><b>Scegli un'abilità</b>
         <div class="pl-carte">${pt.s.carte.map((id, i) => {
           const a = P.ABILITA.find((x) => x.id === id);
           const ce = pt.s.ab[id] ? `<em>hai già ${id === 'doppi' ? `${pt.s.ab[id]} palleggi` : `×${pt.s.ab[id]}`}</em>` : '';

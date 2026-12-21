@@ -55,3 +55,17 @@ test('le plusvalenze di chi si ha in rosa vanno nel patrimonio', () => {
   // chi tiene la rosa non perde crediti residui quando i prezzi cambiano
   assert.equal(b.residui, V.bilancio((k) => (k >= 7 ? rosa : null), 7).residui);
 });
+
+test('chi cambia squadra tiene voti e prezzo di prima del cambio (Bernacchia, Alex 21/12)', async () => {
+  const F = await import('../src/futsal.js');
+  // in listone al Fiorentino, ma fino all'ultima distinta resta della San Giovanni
+  assert.equal(F.giocatore('f1227').club, 'fiorentino');
+  assert.equal(F.clubAl('f1227', 1), 'sangiovanni');
+  assert.equal(F.clubAl('f1227', 14), 'sangiovanni');
+  assert.equal(F.clubAl('f1227', 41), 'fiorentino');
+  // 1ª: riposava la San Giovanni, non il Fiorentino → riposo, non «non in distinta»
+  assert.equal(F.votiGiornata(1).giocatori.get('f1227').riposo, true);
+  assert.equal(V.quotazione('f1227', 1), 5.5);
+  // chi non cambia squadra: sempre la sua
+  for (const g of F.GIOCATORI_FUTSAL.slice(0, 40)) if (g.id !== 'f1227') assert.equal(F.clubAl(g.id, 7), g.club, g.id);
+});

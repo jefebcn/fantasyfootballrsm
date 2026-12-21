@@ -60,6 +60,29 @@ export const nomeBreve = (g) => (g ? nomiBrevi.get(g.id) || corti[0](g) : '');
 const clubDi = (id) => perId.get(id)?.club;
 const ruoloDi = (id) => perId.get(id)?.ruoloFsgc;
 
+/**
+ * La squadra di un giocatore in una giornata, per chi cambia squadra (Alex
+ * 21/12, Bernacchia dalla San Giovanni al Fiorentino): quella dell'ultima
+ * distinta fino a quella giornata (prima della prima distinta, quella della
+ * prima); dopo l'ultima distinta, la squadra del listone. Conta solo quando
+ * il giocatore non è in distinta: decide se la sua squadra riposa (media) o
+ * gioca senza di lui (0), così prezzo e voti di prima del cambio non cambiano.
+ */
+const distinteDi = new Map();
+for (const r of [...REFERTI].sort((a, b) => a.g - b.g)) {
+  r.distinte.forEach((d, i) => d.forEach((id) => {
+    if (!distinteDi.has(id)) distinteDi.set(id, []);
+    distinteDi.get(id).push([r.g, i ? r.ospite : r.casa]);
+  }));
+}
+export function clubAl(id, n) {
+  const d = distinteDi.get(id);
+  if (!d || n > d[d.length - 1][0]) return clubDi(id);
+  let club = d[0][1];
+  for (const [g, c] of d) if (g <= n) club = c;
+  return club;
+}
+
 export const PARTITE = CALENDARIO.map(([g, casa, ospite, quando, impianto, gc, go]) => ({ g, casa, ospite, quando, impianto, gc, go }));
 const referti = (n) => REFERTI.filter((r) => r.g === n);
 /** Il referto di una partita, dalla giornata e dalla squadra di casa. */
@@ -157,7 +180,7 @@ export function votiGiornata(n) {
   if (cache.has(n)) return cache.get(n);
   const refs = referti(n);
   const porta = new Map(SQUADRE.map((s) => [s.id, votoPorta(s.id, refs, clubDi, ruoloDi)]));
-  const giocatori = new Map(GIOCATORI_FUTSAL.filter((g) => g.ruolo !== 'P').map((g) => [g.id, votoGiocatore(g, refs, clubDi)]));
+  const giocatori = new Map(GIOCATORI_FUTSAL.filter((g) => g.ruolo !== 'P').map((g) => { const c = clubAl(g.id, n); return [g.id, votoGiocatore(c === g.club ? g : { ...g, club: c }, refs, clubDi)]; }));
   const v = { porta, giocatori };
   cache.set(n, v);
   if (conclusa(n)) {

@@ -255,6 +255,16 @@ RUOLI_A_MANO = {
 }
 
 
+# Cambi di squadra decisi da Alex prima che il giocatore compaia in una
+# distinta della squadra nuova: squadra nuova e numero vuoto. Prezzo e voti di
+# prima del cambio restano quelli di prima (clubAl in src/futsal.js). Quando
+# gioca con la squadra nuova, il referto dà squadra e numero veri: la riga si toglie.
+CLUB_A_MANO = {
+    # Alex 21/12: Andrea Bernacchia passa dalla San Giovanni al Fiorentino a gennaio
+    'f1227': 'fiorentino',
+}
+
+
 def scrivi(cal, fatti, provvisori=None):
     # Listone: chi è comparso almeno una volta in distinta. Ruolo = quello che
     # la FSGC gli dà più spesso (3 su 201 cambiano fra una partita e l'altra).
@@ -270,6 +280,9 @@ def scrivi(cal, fatti, provvisori=None):
     for pid, g in A_MANO.items():
         if (g['club'], g['nome'].lower(), g['cognome'].lower()) not in veri:
             info[pid] = g
+    for pid, club in CLUB_A_MANO.items():
+        if pid in info and info[pid]['club'] != club:
+            info[pid] = dict(info[pid], club=club, numero=None)
     righe_g = []
     for pid in sorted(info, key=lambda x: (info[x]['club'], info[x]['cognome'], info[x]['nome'])):
         g = info[pid]

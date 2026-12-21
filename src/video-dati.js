@@ -101,9 +101,11 @@ export const PARTITE = [
   [13, "trepenne", "libertas", "X63MJP-8TYI", "2026-12-14"],
   [14, "academy", "murata", "vJegFBfDaXU", "2026-12-21"],
   [14, "cosmos", "trefiori", "cgzcXiX-hZI", "2026-12-21"],
+  [14, "faetano", "virtus", "SP45z5lDDdA", "2026-12-21"],
   [14, "fiorentino", "trepenne", "0t5KrB2U6gY", "2026-12-21"],
   [14, "folgore", "domagnano", "yCeBFOBHZx0", "2026-12-21"],
   [14, "lafiorita", "juvenes", "_HrW0Bp-6KE", "2026-12-21"],
+  [14, "libertas", "sangiovanni", "ph3UvOvPtG8", "2026-12-21"],
 ];
 export const VIDEO_CANALE = [
   ["BAPav18fah8", "Coppa Titano 2026-27, Ritorno dei Quarti | HL Tre Fiori-Domagnano 4-0", "2026-12-16"],

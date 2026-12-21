@@ -56,6 +56,8 @@ Aggiornato: 2026-12-10 (coda Buffer, scambio post 10-11/12) · temi: coda Buffer
 - Risultati la sera: niente lettura automatica di Instagram (serve un account Facebook che Alex non può aprire, e lo scraping è vietato e fragile). Solo FSGC, a mano o, se Alex dice sì, link alle società.
 
 ## Attenzione
+- Storie (Alex 21/12): niente storie solo testo su fondo nero, ognuna con una foto. Il 21/12 è uscita «Mercato aperto» (fatta il 17/12) tutta nera e con «ultimi cambi prima della chiusura», ma la 15ª chiude l'11/01: era stata preparata con la chiusura provvisoria. A ogni giro ricontrolla con `chiusura(n)` le storie in coda che parlano di chiusura o mercato.
+- Canale giusto su Buffer: il 21/12 alle 10:15 la storia del calcio «Coppia di Natale» (Buffer 6b28df767a0966409e0385e6, creata alle 9:12 da un'altra chat) è uscita su @fantatitano.futsal. Calcio = canale 6afcb03bece6dfde5ffd4fbb, futsal = 6afc2100ece6dfde5ff5006f.
 - Cambi di squadra a mano (`CLUB_A_MANO` in `scripts/importa-futsal.py`): Bernacchia (f1227) al Fiorentino dal 21/12, senza numero (Alex: «il numero solo quando giocherà»). Voti e prezzo di prima del cambio restano della San Giovanni (`clubAl` in `src/futsal.js`, squadra dell'ultima distinta). Quando compare in una distinta del Fiorentino, togli la riga da `CLUB_A_MANO`.
 - Chiusura PROVVISORIA (`F.chiusura`): la prima giornata senza date FSGC chiude una settimana dopo la precedente, stessa ora; finisce anche in `futsal_lock`. Se il file SQL è già aggiornato nel commit, l'import non ricarica: la riga va messa a mano sul database.
 - Comandi per il PC di Alex (Windows, PowerShell): sempre completi, mai segnaposto; la cartella è `$env:USERPROFILE\Desktop\FOTO FSGC`.

@@ -43,7 +43,7 @@ export const MONDI = [
   { nome: 'Il villaggio di Babbo Natale', foto: 'villaggio', cielo: ['#090B3A', '#110E46', '#1B1252'], campo: ['#F1E3CF', '#FBF4E8'], righe: 'rgba(170,60,50,.16)' },
 ];
 /** Il mondo da disegnare dopo n palleggi. */
-export const quale = (n) => P.mondo(n) % MONDI.length;
+export const quale = (s) => P.mondoDi(s) % MONDI.length;
 const foto = {};
 function caricaFoto(i) {
   const nome = MONDI[i].foto;
@@ -252,7 +252,7 @@ export function disegna(cv, now, pt, contoMs) {
   const vista = pt.v || pt.s;
   const inCampo = pt.s && pt.fase !== 'pronto' && pt.fase !== 'attesa';
   // il mondo: al cambio il panorama vecchio sfuma nel nuovo
-  const m = inCampo ? quale(vista.n) : 0;
+  const m = inCampo ? quale(vista) : 0;
   if (m !== fx.mondo.m) { fx.mondo = { m, da: fx.mondo.m, at: now }; caricaMondi(m); }
   const dv = (now - fx.mondo.at) / DISSOLVENZA;
   if (dv < 1) { cx.drawImage(fondoPronto(w, h, dpr, terra, fx.mondo.da), Math.round(ox * dpr), Math.round(oy * dpr)); cx.globalAlpha = Math.max(0, dv); }
@@ -326,7 +326,7 @@ export function disegna(cv, now, pt, contoMs) {
     cx.font = `600 ${Math.round(w * 0.24)}px Teko, 'Bebas Neue', sans-serif`;
     scritta(cx, String(punti), w / 2, w * 0.3, punti >= 80 ? ROSSO : punti >= 30 ? ORO : '#fff');
     cx.font = `600 ${Math.round(w * 0.06)}px Teko, sans-serif`;
-    scritta(cx, `MONDO ${P.mondo(n) + 1} · ${n} PALLEGGI · ${vista.regali} 🎁`, w / 2, w * 0.37, 'rgba(255,255,255,.85)');
+    scritta(cx, `MONDO ${P.mondoDi(vista) + 1} · ${n} PALLEGGI · ${vista.regali} 🎁`, w / 2, w * 0.37, 'rgba(255,255,255,.85)');
     // le abilità prese, col numero quando contano (scudi rimasti, palleggi doppi rimasti)
     const ab = P.ABILITA.filter((a) => vista.ab[a.id] > 0).map((a) => `${a.emoji}${vista.ab[a.id] > 1 ? vista.ab[a.id] : ''}`).join('  ');
     if (ab) { cx.font = `600 ${Math.round(w * 0.055)}px Teko, sans-serif`; scritta(cx, ab, w / 2, w * 0.44, '#fff'); }
@@ -455,7 +455,7 @@ export function effettiTocco(s, now, conSuoni = true) {
   if (!conSuoni) return;
   suono('toc', n);
   vibra('leggera');
-  if (n % P.OGNI_MONDO === 0) { fx.scossa = { at: now, forza: 8 }; suono('record'); }   // le carte: la scritta del mondo arriva dopo la scelta
+  if (s.carte) { fx.scossa = { at: now, forza: 8 }; suono('record'); }   // le carte: la scritta del mondo arriva dopo la scelta
   else if (n % 50 === 0 || n === 25) { fx.scritte.push({ testo: `${n} PALLEGGI!`, c: ROSSO, grande: true, at: now }); fx.scossa = { at: now, forza: 10 }; suono('record'); }
   else if (n === P.VENTO_DA) { fx.scritte.push({ testo: 'ARRIVA IL VENTO!', c: AZZURRO, at: now }); suono('livello'); }
   else if (n % 5 === 0) { fx.scritte.push({ testo: `LIVELLO ${n / 5 + 1}`, c: '#fff', at: now }); suono('livello'); }
@@ -477,8 +477,8 @@ export function effettoScudo(x, now, conSuoni = true) {
 }
 
 /** Il mondo nuovo e la carta presa, dopo la scelta. */
-export function effettoMondo(n, carta, now) {
-  fx.scritte.push({ testo: `MONDO ${P.mondo(n) + 1}`, c: '#fff', grande: true, at: now });
+export function effettoMondo(s, carta, now) {
+  fx.scritte.push({ testo: `MONDO ${P.mondoDi(s) + 1}`, c: '#fff', grande: true, at: now });
   if (carta) fx.scritte.push({ testo: `${carta.emoji} ${carta.nome.toUpperCase()}`, c: ORO, giu: 0.08, at: now + 250 });
   suono('livello');
 }

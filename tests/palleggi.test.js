@@ -8,8 +8,8 @@ import * as P from '../src/palleggi.js';
  * Un giocatore automatico: tocca il centro del pallone quando scende sotto
  * y=40; alle carte prende la prima di «preferite» che esce (se no la prima).
  */
-function gioca(seme, quanti, preferite = ['doppi', 'oro', 'scudo']) {
-  let s = P.nuova(seme); const tocchi = [];
+function gioca(seme, quanti, preferite = ['doppi', 'oro', 'scudo'], om = P.OGNI_MONDO) {
+  let s = P.nuova(seme, om); const tocchi = [];
   for (let t = 0; s.n < quanti; t += 16) {
     if (s.carte) {
       const i = Math.max(0, s.carte.findIndex((c) => preferite.includes(c)));
@@ -37,11 +37,22 @@ test('la copia del motore nella funzione del server è identica a quella dell\'a
 test('rifare la partita dai tocchi dà gli stessi palleggi', () => {
   const tocchi = gioca(424242, 60);
   assert.equal(tocchi.filter((k) => k.length === 3).length, 60);
-  assert.equal(tocchi.filter((k) => k.length === 1).length, 3, 'una carta a 15, 30 e 45 palleggi');
+  assert.equal(tocchi.filter((k) => k.length === 1).length, 5, 'una carta a 10, 20, 30, 40 e 50 palleggi');
   const r = P.rifai(424242, tocchi);
   assert.equal(r.ok, true);
+  assert.equal(r.om, 10);
   assert.equal(r.palleggi, 60);
   assert.ok(r.durata > tocchi.at(-1)[0], 'la partita finisce dopo l\'ultimo tocco');
+});
+
+test('le partite giocate col mondo ogni 15 palleggi (fino al 21/12) valgono ancora', () => {
+  const tocchi = gioca(424242, 60, undefined, P.OGNI_MONDO_PRIMA);
+  assert.equal(tocchi.filter((k) => k.length === 1).length, 3, 'una carta a 15, 30 e 45 palleggi');
+  const r = P.rifai(424242, tocchi);
+  assert.deepEqual([r.ok, r.palleggi, r.om], [true, 60, 15]);
+  assert.equal(P.rifai(424242, tocchi, 10).ok, false, 'con la regola nuova le carte arrivano prima');
+  const corta = gioca(99, 8);   // sotto i 10 palleggi le due regole sono uguali: vale la nuova
+  assert.equal(P.rifai(99, corta).om, 10);
 });
 
 test('i tocchi di una partita non valgono con un altro seme', () => {
@@ -52,7 +63,7 @@ test('i tocchi di una partita non valgono con un altro seme', () => {
 
 test('un tocco spostato o inventato fa scartare la partita', () => {
   const tocchi = gioca(7, 30);
-  const spostato = tocchi.map((k) => [...k]); spostato[10][1] += 300;   // il 15º tocco porta le carte: il 10 è ancora un tocco
+  const spostato = tocchi.map((k) => [...k]); spostato[8][1] += 300;   // il 10º tocco porta le carte: l'8 è ancora un tocco
   assert.equal(P.rifai(7, spostato).ok, false);
   const inventato = [...tocchi, [tocchi.at(-1)[0] + 5000, 500, 500]];
   assert.equal(P.rifai(7, inventato).ok, false);
@@ -83,7 +94,7 @@ test('nessun tocco è il record di zero, e la velocità cresce coi palleggi', ()
   assert.ok(pausa(110) < pausa(5) * 0.6, `a 110 palleggi si va più veloci (${pausa(5)} → ${pausa(110)} ms)`);
 });
 
-/** La partita col bot fino alle prime carte (15 palleggi). */
+/** La partita col bot fino alle prime carte (10 palleggi). */
 function finoAlleCarte(seme) {
   let s = P.nuova(seme); const tocchi = [];
   for (let t = 0; !s.carte; t += 16) {
@@ -177,7 +188,7 @@ test('la scena sullo sfondo: il modulo si carica e le sue immagini ci sono', asy
   const G = await import('../src/palleggi-grafica.js');
   assert.equal(G.MONDI.length, 5);
   for (const m of G.MONDI) assert.ok(readFileSync(new URL(`../media/natale/palleggi/mondi/${m.foto}.webp`, import.meta.url)).length > 50000, m.foto);
-  assert.deepEqual([G.quale(0), G.quale(P.OGNI_MONDO), G.quale(5 * P.OGNI_MONDO)], [0, 1, 0], 'dopo il quinto mondo si ricomincia');
+  assert.deepEqual([G.quale(P.nuova(1)), G.quale({ n: P.OGNI_MONDO }), G.quale({ n: 5 * P.OGNI_MONDO }), G.quale({ n: 15, om: 15 })], [0, 1, 0, 1], 'dopo il quinto mondo si ricomincia');
 });
 
 test('si tocca solo col pallone che scende e sotto la linea', () => {

@@ -156,11 +156,11 @@ const OUT = process.env.USCITA || '/tmp';
   const record = Math.max(punti1, punti2);
   vero(new RegExp(`${record}\\s*$`).test(cl2[0] || '') && /2 partite valide/.test(cl2[0] || ''), `dopo due partite (${punti1}, ${punti2}) la classifica dice: ${cl2}`);
 
-  // 2b. i mondi: a 15 palleggi il gioco si ferma, escono 3 carte, se ne sceglie una e si va avanti
+  // 2b. i mondi: a 10 palleggi (prima del 21/12: 15) il gioco si ferma, escono 3 carte, se ne sceglie una e si va avanti
   await p.click('[data-via]');
-  const al15 = await gioca(20);
+  const al10 = await gioca(20);
   const scelta = await p.evaluate(async () => { const pt = (await import('/src/views/palleggi.js')).statoPartita(); return { fase: pt.fase, carte: pt.s.carte }; });
-  vero(al15 === 15 && scelta.fase === 'scelta' && scelta.carte?.length === 3, `a 15 palleggi niente carte: ${al15} ${JSON.stringify(scelta)}`);
+  vero(al10 === 10 && scelta.fase === 'scelta' && scelta.carte?.length === 3, `a 10 palleggi niente carte: ${al10} ${JSON.stringify(scelta)}`);
   vero((await p.$$('[data-carta]')).length === 3 && /Scegli un'abilità/i.test(await testo()), 'le 3 carte non si vedono');
   await w(1000);   // in pausa il pallone sta fermo
   vero((await p.evaluate(async () => (await import('/src/views/palleggi.js')).statoPartita().fase)) === 'scelta', 'la pausa non tiene');
@@ -169,11 +169,11 @@ const OUT = process.env.USCITA || '/tmp';
   await p.click('[data-carta="1"]');
   await w(500);
   await p.screenshot({ path: `${OUT}/palleggi-mondo2.png` });
-  const al20 = await gioca(20);
+  const al18 = await gioca(18);   // a 20 escono di nuovo le carte
   await w(1500);
-  vero(al20 === 20, `dopo la carta: ${al20} palleggi`);
+  vero(al18 === 18, `dopo la carta: ${al18} palleggi`);
   const terza = (await db()).natale_palleggi.filter((r) => r.stato === 'valida').at(-1);
-  vero(terza?.palleggi >= 20 && terza.tocchi.some((k) => k.length === 1 && k[0] === 1), `la partita con la carta (${presa}) nel database: ${JSON.stringify([terza?.palleggi, terza?.motivo])}`);
+  vero(terza?.palleggi >= 18 && terza.tocchi.some((k) => k.length === 1 && k[0] === 1), `la partita con la carta (${presa}) nel database: ${JSON.stringify([terza?.palleggi, terza?.motivo])}`);
   const record3 = Math.max(record, terza?.palleggi || 0);
 
   // 3. tocchi inventati: scartata

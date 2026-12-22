@@ -238,6 +238,9 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'cosmos_8', file: 'giocatori/cosmos_8.webp', nome: 'Palazzi', numero: 24 },
   { id: 'murata_14', file: 'giocatori/murata_14.webp', nome: 'Pasolini', numero: 22 },
   { id: 'faetano_15', file: 'giocatori/faetano_15.webp', nome: 'Renzi', numero: 16 },
+  { id: 'murata_23', file: 'giocatori/murata_23.webp', nome: 'Brisigotti', numero: 11 },
+  { id: 'murata_8', file: 'giocatori/murata_8.webp', nome: 'Martelli', numero: 3 },
+  { id: 'trepenne_6', file: 'giocatori/trepenne_6.webp', nome: 'Meriano', numero: 6 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -363,6 +366,9 @@ export const PERSONAGGI_ATTIVI = {
   juvenes_6: 'giocatori/juvenes_6.webp', // Stefano Sartini (FT-ZTSE, 19/12)
   murata_12: 'giocatori/murata_12.webp', // Giacomo Peri (FT-6Q44, 20/12)
   faetano_15: 'giocatori/faetano_15.webp', // Alessandro Renzi (FT-TYBW, 21/12)
+  murata_23: 'giocatori/murata_23.webp', // Alessandro Brisigotti (FT-JUJF, 21/12)
+  murata_8: 'giocatori/murata_8.webp', // Luca Martelli (FT-HH2Z, 21/12)
+  trepenne_6: 'giocatori/trepenne_6.webp', // Gino Meriano (FT-HEXC, 21/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

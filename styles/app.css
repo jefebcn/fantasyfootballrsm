@@ -4111,6 +4111,9 @@ b > .stemma.xs:last-child{margin:0 0 0 6px}
 .li-staff img{width:52px;height:64px;object-fit:contain;border-radius:10px;background:#fff}
 .li-staff figcaption{display:flex;flex-direction:column;line-height:1.2}
 .li-staff figcaption span{font-size:12px;color:var(--text-muted)}
+.fs-staff figure{padding:8px 18px 8px 8px}
+.fs-staff img{width:72px;height:88px}
+.fs-staff figcaption b{font-size:16px}
 .li-num{flex:none;width:32px;text-align:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-muted)}
 .li-num.on{color:var(--text);font-weight:800;font-size:14px}
 .li-testa{display:flex;align-items:center;gap:4px;padding:6px 2px 6px 12px;background:color-mix(in srgb,var(--text) 4%,var(--surface))}

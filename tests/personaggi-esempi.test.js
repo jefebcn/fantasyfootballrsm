@@ -13,3 +13,13 @@ test('ogni personaggio LIVE e\' fra gli esempi, senza doppioni', () => {
   assert.ok(primoSenzaNome === -1 || es.slice(primoSenzaNome).every((e) => !e.nome), 'quelli col nome vengono prima');
   assert.ok(es.length >= PERSONAGGI_ESEMPI.length);
 });
+
+test('lo staff del futsal sta nel futsal e quello del calcio nel calcio', async () => {
+  const { STAFF_ATTIVI, staffDelClub } = await import('../src/config.js');
+  const { SQUADRE } = await import('../src/futsal.js');
+  const futsal = Object.values(STAFF_ATTIVI).filter((x) => x.sport === 'futsal');
+  for (const x of futsal) assert.ok(SQUADRE.some((s) => s.id === x.club), x.club);
+  assert.deepEqual(staffDelClub('lafiorita', [], 'futsal').map((x) => x.nome), ['Pietrangeli']);
+  assert.ok(!staffDelClub('lafiorita').some((x) => x.sport === 'futsal'));
+  assert.deepEqual(staffDelClub('domagnano').map((x) => x.nome), ['Manuel Amati']);
+});

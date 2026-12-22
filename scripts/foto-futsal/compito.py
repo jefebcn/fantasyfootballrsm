@@ -15,7 +15,7 @@ NOMI = {'virtus': 'Virtus', 'trepenne': 'Tre Penne', 'juvenes': 'Juvenes Dogana'
 
 def distinta(lato, club, dist):
     if dist:
-        righe = [f"  - {g['id']} · n. {g['numero']} · {g['nome']} ({g['ruolo']})" for g in sorted(dist, key=lambda g: g['numero'])]
+        righe = [f"  - {g['id']} · n. {g['numero']} · {g['nome']} ({g['ruolo']})" for g in sorted(dist, key=lambda g: g['numero'] or 999)]
     else:
         righe = ['  (distinta non disponibile: segna solo numero e colore)']
     return f"{lato} — {NOMI[club]} ({club}):\n" + '\n'.join(righe)

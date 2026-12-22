@@ -99,7 +99,7 @@ viste, home = [], []
 club_ord = sorted({g['club'] for g in rose.values()}, key=lambda c: NOMI[c])
 home.append('<nav class="chips">' + ''.join(f'<a class="chip" href="#c-{c}">{NOMI[c]}</a>' for c in club_ord) + '</nav>')
 for c in club_ord:
-    l = sorted([(i, g) for i, g in rose.items() if g['club'] == c], key=lambda x: x[1]['numero'])
+    l = sorted([(i, g) for i, g in rose.items() if g['club'] == c], key=lambda x: x[1]['numero'] or 999)
     tot = sum(len(gioc.get(i, {}).get('foto', [])) for i, _ in l)
     trovati = sum(1 for i, _ in l if gioc.get(i, {}).get('foto'))
     sq = squadre.get(c, [])
@@ -110,16 +110,16 @@ for c in club_ord:
         cerca = e(f"{g['nome']} {g['numero']} {NOMI[c]}".lower())
         if n:
             home.append(f'<a class="card" href="#g-{i}" data-q="{cerca}"><i class="mini cop" style="background-position:{cop[i]}"></i>'
-                        f'<span class="dati"><span class="num">{g["numero"]}</span><span class="nome">{e(g["nome"])}</span>'
+                        f'<span class="dati"><span class="num">{g["numero"] or "–"}</span><span class="nome">{e(g["nome"])}</span>'
                         f'<span class="sotto">{e(g["ruolo"])} · {n} foto</span></span></a>')
             lista = gioc[i]['foto']
             np = len({foto[f]['p'] for f in lista})
             viste.append(f'<section class="vista" id="g-{i}"><a class="indietro" href="#c-{c}">← {NOMI[c]}</a>'
-                         f'<div class="testa"><span class="num">{g["numero"]}</span><div><h2>{e(g["nome"])}</h2>'
+                         f'<div class="testa"><span class="num">{g["numero"] or "–"}</span><div><h2>{e(g["nome"])}</h2>'
                          f'<p>{NOMI[c]} · {e(g["ruolo"])} · {n} foto in {np} partite</p></div></div>{filtri(lista)}'
                          f'<div class="griglia">{"".join(scheda(f, i) for f in lista)}</div></section>')
         else:
-            home.append(f'<div class="card vuota" data-q="{cerca}"><i class="mini">Nessuna foto</i><span class="dati"><span class="num">{g["numero"]}</span>'
+            home.append(f'<div class="card vuota" data-q="{cerca}"><i class="mini">Nessuna foto</i><span class="dati"><span class="num">{g["numero"] or "–"}</span>'
                         f'<span class="nome">{e(g["nome"])}</span><span class="sotto">{e(g["ruolo"])}</span></span></div>')
     home.append('</div>')
     if sq:
@@ -128,8 +128,7 @@ for c in club_ord:
                      f'<div class="griglia">{"".join(scheda(f, None) for f in sq)}</div></section>')
 
 gg = sorted({p['g'] for p in partite.values()})
-dopo = [str(g) for g in gg if g > 12]
-giornate = f"1–{max(g for g in gg if g <= 12)}" + (f", più le partite della {'ª e '.join(dopo)}ª giocate in anticipo" if dopo else '')
+giornate = f"{gg[0]}–{gg[-1]}"
 conti = [(f"{len(foto):,}".replace(',', '.'), 'foto con giocatori'), (f"{len(gioc)}<small>/{len(rose)}</small>", 'giocatori trovati'),
          (len(partite), 'partite'), (sum(len(v) for v in squadre.values()), 'foto di squadra')]
 

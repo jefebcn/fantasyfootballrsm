@@ -1,57 +1,87 @@
 #!/usr/bin/env python3
-"""risultati/*.json -> sito/dati.json (per la pagina) + sito/sNN.jpg (miniature a mosaico)
-e catalogo.json (per il repo: giocatore -> tutte le foto)."""
-import os, json, pathlib
+"""Catalogo del repo (foto-giocatori.json, foto-squadre.json) + dati.json ->
+sito/dati.json e sito/sNNN.jpg (miniature a mosaico) per la pagina «Archivio foto FantaFutsal».
+La pagina ha tre cataloghi: giocatori, squadre, partite (sito.html, copiata in sito/index.html).
+Le miniature mancanti si scaricano da Flickr in foto/."""
+import concurrent.futures as cf, json, os, pathlib, re, shutil, subprocess
 from PIL import Image
 
 D = pathlib.Path(os.environ.get('LAVORO', '/tmp/foto-futsal'))  # cartella di lavoro (foto, fogli, risultati)
-SITO = D / 'sito'
+QUI = pathlib.Path(__file__).resolve().parent
+REPO = QUI.parents[1]
+SITO, FOTO = D / 'sito', D / 'foto'
 SITO.mkdir(exist_ok=True)
+FOTO.mkdir(exist_ok=True)
 TW, TH, PER_RIGA, PER_FOGLIO = 240, 160, 10, 100
+NOMI = {'virtus': 'Virtus', 'trepenne': 'Tre Penne', 'juvenes': 'Juvenes Dogana', 'folgore': 'Folgore',
+        'libertas': 'Libertas', 'faetano': 'Faetano', 'cosmos': 'Cosmos', 'domagnano': 'Domagnano',
+        'sangiovanni': 'San Giovanni', 'trefiori': 'Tre Fiori', 'lafiorita': 'La Fiorita',
+        'pennarossa': 'Pennarossa', 'murata': 'Murata', 'cailungo': 'Cailungo', 'fiorentino': 'Fiorentino'}
+CHIAVE = {v: k for k, v in NOMI.items()}
 
 dati = json.loads((D / 'dati.json').read_text())
-gioc = {g[0]: {'nome': f'{g[2]} {g[3]}', 'club': g[1], 'ruolo': g[4], 'numero': g[5]} for g in dati['GIOCATORI']}
-partite = {p['chiave']: p for p in json.loads((D / 'partite.json').read_text())}
+rose = {g[0]: {'nome': f'{g[2]} {g[3]}', 'club': g[1], 'ruolo': g[4], 'numero': g[5]} for g in dati['GIOCATORI']}
+distinte = {(r['casa'], r['ospite']): r['distinte'] for r in dati['REFERTI']}
+leggi = lambda n: {k: v for k, v in json.loads((REPO / 'social/futsal' / n).read_text(encoding='utf-8')).items() if not k.startswith('_')}
+G, S = leggi('foto-giocatori.json'), leggi('foto-squadre.json')
 
-foto, per_gioc, per_club, viste = {}, {}, {}, 0
-for f in sorted((D / 'risultati').glob('*.json')):
-    try:
-        r = json.loads(f.read_text())
-    except ValueError:
-        print('JSON rotto:', f.name); continue
-    p = partite.get(r.get('chiave') or f.stem)
-    if not p:
-        print('partita sconosciuta:', f.name); continue
-    idx = {i + 1: x for i, x in enumerate(p['foto'])}
-    viste += len(p['foto'])
-    for x in r.get('foto', []):
-        meta = idx.get(x.get('n'))
-        if not meta:
-            continue
-        ids = [g['id'] for g in x.get('giocatori', []) if g.get('id') in gioc and g.get('certezza') in ('alta', 'media')]
-        club = x.get('club') if x.get('tipo') == 'squadra' and x.get('club') in (p['casa'], p['ospite']) else None
-        if not ids and not club:
-            continue
-        fid = meta['id']
-        foto[fid] = {'id': fid, 'p': p['chiave'], 'g': p['giornata'] or p['album'], 'cr': meta['fotografo'],
-                     'w': meta['w'], 'h': meta['h'], 't': x.get('tipo', 'azione'), 'gi': ids,
-                     'pr': x.get('principale') if x.get('principale') in ids else None,
-                     'me': [g['id'] for g in x.get('giocatori', []) if g.get('certezza') == 'media'],
-                     'sv': meta['server'], 'se': meta['secret']}
-        for i in ids:
-            per_gioc.setdefault(i, []).append(fid)
-        if club:
-            per_club.setdefault(club, []).append(fid)
+foto, partite = {}, {}
 
-# miniature a mosaico
+
+def scheda(v):
+    if v['flickr'] in foto:
+        return foto[v['flickr']]
+    casa, osp = (CHIAVE[x] for x in v['partita'].split(' – '))
+    p = f'{casa}-{osp}'
+    partite.setdefault(p, {'casa': casa, 'ospite': osp, 'g': v['giornata']})
+    sv, se = re.search(r'\.com/(\d+)/\d+_(\w+)_b\.jpg', v['url']).groups()
+    foto[v['flickr']] = f = {'id': v['flickr'], 'p': p, 'g': v['giornata'], 'cr': v['credito'].split(' / ')[-1],
+                             't': v.get('tipo', 'azione'), 'gi': [], 'pr': None, 'me': [], 'cl': [], 'sv': sv, 'se': se}
+    return f
+
+
+def con_club(f, c):
+    if c and c not in f['cl']:
+        f['cl'].append(c)
+
+
+for gid, voci in G.items():
+    for v in voci:
+        f = scheda(v)
+        f['gi'].append(gid)
+        if v.get('principale'):
+            f['pr'] = gid
+        if v.get('certezza') == 'media':
+            f['me'].append(gid)
+        # La squadra di quel giorno (dalla distinta), non quella di oggi: vale per chi ha cambiato maglia.
+        p = partite[f['p']]
+        lati = distinte.get((p['casa'], p['ospite'])) or [[], []]
+        con_club(f, p['casa'] if gid in lati[0] else p['ospite'] if gid in lati[1] else rose[gid]['club'] if rose[gid]['club'] in p.values() else None)
+for c, voci in S.items():
+    for v in voci:
+        con_club(scheda(v), c)
+
+
+def scarica(f):
+    p = FOTO / f"{f['id']}.jpg"
+    if not (p.exists() and p.stat().st_size > 1500):
+        subprocess.run(['curl', '-sfL', '--retry', '4', '--max-time', '40', '-A', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36',
+                        '-o', str(p), f"https://live.staticflickr.com/{f['sv']}/{f['id']}_{f['se']}_n.jpg"])
+    return p.exists()
+
+
+with cf.ThreadPoolExecutor(6) as ex:
+    mancano = len(foto) - sum(ex.map(scarica, foto.values()))
+
 ordine = sorted(foto, key=lambda k: (foto[k]['g'], foto[k]['p'], k))
-for n in range(0, len(ordine), PER_FOGLIO):
+
+
+def mosaico(n):
     gruppo = ordine[n:n + PER_FOGLIO]
-    righe = (len(gruppo) + PER_RIGA - 1) // PER_RIGA
-    img = Image.new('RGB', (TW * PER_RIGA, TH * righe), (20, 20, 20))
+    img = Image.new('RGB', (TW * PER_RIGA, TH * ((len(gruppo) + PER_RIGA - 1) // PER_RIGA)), (20, 20, 20))
     for i, fid in enumerate(gruppo):
         try:
-            im = Image.open(D / 'foto' / f'{fid}.jpg').convert('RGB')
+            im = Image.open(FOTO / f'{fid}.jpg').convert('RGB')
         except Exception:
             continue
         s = max(TW / im.width, TH / im.height)
@@ -61,13 +91,18 @@ for n in range(0, len(ordine), PER_FOGLIO):
         foto[fid]['sp'] = [n // PER_FOGLIO, i]
     img.save(SITO / f's{n // PER_FOGLIO:03d}.jpg', quality=70, optimize=True)
 
-giocatori = {i: {**gioc[i], 'foto': sorted(v, key=lambda k: (foto[k]['pr'] != i, foto[k]['g'], k))} for i, v in per_gioc.items()}
-pagina = {'giocatori': giocatori, 'squadre': per_club, 'foto': foto,
-          'partite': {k: {'casa': p['casa'], 'ospite': p['ospite'], 'g': p['giornata'] or p['album'], 'tot': len(p['foto'])}
-                      for k, p in partite.items() if (D / 'risultati' / f'{k}.json').exists()},
-          'rose': {i: g for i, g in gioc.items()}, 'viste': viste, 'griglia': [TW, TH, PER_RIGA],
+
+for v in SITO.glob('s*.jpg'):
+    v.unlink()
+with cf.ThreadPoolExecutor(3) as ex:
+    list(ex.map(mosaico, range(0, len(ordine), PER_FOGLIO)))
+
+pagina = {'giocatori': {g: {**rose[g], 'foto': sorted({v['flickr'] for v in voci}, key=lambda k: (foto[k]['pr'] != g, foto[k]['g'], k))} for g, voci in G.items()},
+          'squadre': {c: [v['flickr'] for v in voci] for c, voci in S.items()}, 'foto': foto, 'partite': partite, 'rose': rose,
+          'viste': int(re.search(r'\(([\d.]+)\)', json.loads((REPO / 'social/futsal/foto-giocatori.json').read_text(encoding='utf-8'))['_come'][0]).group(1).replace('.', '')),
+          'griglia': [TW, TH, PER_RIGA],
           'righe': [(min(PER_FOGLIO, len(ordine) - n) + PER_RIGA - 1) // PER_RIGA for n in range(0, len(ordine), PER_FOGLIO)]}
 (SITO / 'dati.json').write_text(json.dumps(pagina, ensure_ascii=False, separators=(',', ':')))
-print(f"partite {len(pagina['partite'])}, foto guardate {viste}, foto con giocatori {len(foto)}, "
-      f"giocatori {len(giocatori)}/{len(gioc)}, foto di squadra {sum(len(v) for v in per_club.values())}, "
-      f"mosaici {(len(ordine) + PER_FOGLIO - 1) // PER_FOGLIO}")
+shutil.copy(QUI / 'sito.html', SITO / 'index.html')
+print(f"partite {len(partite)}, foto {len(foto)} (miniature mancanti {mancano}), giocatori {len(G)}/{len(rose)}, "
+      f"foto di squadra {sum(len(v) for v in S.values())}, mosaici {len(pagina['righe'])}")

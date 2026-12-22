@@ -15,7 +15,7 @@ NOMI = {'virtus': 'Virtus', 'trepenne': 'Tre Penne', 'juvenes': 'Juvenes Dogana'
         'sangiovanni': 'San Giovanni', 'trefiori': 'Tre Fiori', 'lafiorita': 'La Fiorita',
         'pennarossa': 'Pennarossa', 'murata': 'Murata', 'cailungo': 'Cailungo', 'fiorentino': 'Fiorentino'}
 COME = [
-    "Foto Flickr FSGC del futsal 2026-27, TUTTE quelle delle giornate 1-12 (14.647), guardate una per una (Alex, 01/12).",
+    "Foto Flickr FSGC del futsal 2026-27, TUTTE quelle delle giornate 1-14 (16.872), guardate una per una (Alex, 01/12 e 23/12).",
     "Un giocatore e' segnato solo se numero o cognome sulla maglia combaciano con la distinta FSGC della partita.",
     "Per voce: flickr (id), url (Flickr 1024 px, per scaricarla), credito, partita, giornata, tipo (azione, esultanza,",
     "squadra, ritratto, altro), principale (la foto e' su di lui), certezza 'media' se il numero era poco leggibile;",
@@ -65,7 +65,10 @@ def main():
                     if k in prima_g.get((gid, m['id']), {}):
                         v[k] = prima_g[(gid, m['id'])][k]
                 G.setdefault(gid, {})[m['id']] = v
-    # le voci a mano di foto che i nuovi aiutanti non hanno segnato restano
+    # Partita rifatta: valgono i risultati nuovi. Restano le voci delle altre partite e quelle fatte a mano (con «qualita»).
+    rifatte = {x['id'] for f in (D / 'risultati').glob('*.json') for x in partite[json.loads(f.read_text()).get('chiave') or f.stem]['foto']}
+    prima_g = {k: v for k, v in prima_g.items() if 'qualita' in v or k[1] not in rifatte}
+    prima_s = {k: v for k, v in prima_s.items() if 'qualita' in v or k[1] not in rifatte}
     for (gid, fid), v in prima_g.items():
         G.setdefault(gid, {}).setdefault(fid, {k: w for k, w in v.items() if k != 'drive'})
     for (club, fid), v in prima_s.items():

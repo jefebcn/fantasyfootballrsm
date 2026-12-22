@@ -9,4 +9,5 @@
  */
 export const GIOCATORI_GIORNATA = [
   { g: 13, id: 'juvenes_10', voti: 45, fv: 11.25, candidati: [['folgore_23', 20], ['murata_18', 19], ['trefiori_11', 15]] },
+  { g: 14, id: 'virtus_23', voti: 44, fv: 12.5, candidati: [['folgore_12', 32], ['murata_18', 16], ['libertas_22', 9]] },
 ];

@@ -40,6 +40,15 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(/I portieri/i.test(t) && /presenz[ae] in distinta/.test(t), 'la Porta ha l\'elenco dei portieri con le presenze');
   if (process.env.FOTO) { await p.evaluate(() => document.querySelector('.fs-portiere')?.scrollIntoView({ block: 'center' })); await w(300); await p.screenshot({ path: `${process.env.FOTO}-porta.png` }); }
 
+  et(!(await p.$('.fs-staff')), 'la Porta del Cailungo non ha staff col personaggio');
+
+  // la Porta della La Fiorita, la pagina della squadra: c'e' l'allenatore col personaggio (Alex, 22/12)
+  await vai('#/futsal/giocatore/P%3Alafiorita', 1500);
+  t = await testo();
+  et(!!(await p.$('.fs-staff img[src*="staff_futsal_lafiorita_pietrangeli"]')) && /Pietrangeli Allenatore/.test(t), 'la Porta della La Fiorita mostra l\'allenatore Pietrangeli');
+  if (process.env.FOTO) { await p.evaluate(() => document.querySelector('.fs-staff')?.scrollIntoView({ block: 'center' })); await w(800); await p.screenshot({ path: `${process.env.FOTO}-staff.png` }); }
+  await vai('#/futsal/giocatore/P%3Acailungo', 1500);
+
   // dalla Porta al portiere
   await p.click('a.fs-portiere[href*="f1240"]'); await w(1500);
   t = await testo();

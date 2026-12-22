@@ -230,6 +230,8 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f363', file: 'giocatori/f363.webp', nome: 'Beccari', numero: 11 },
   { id: 'f146', file: 'giocatori/f146.webp', nome: 'Quaranta', numero: 16 },
   { id: 'f1227', file: 'giocatori/f1227.webp', nome: 'Bernacchia', numero: null },
+  { id: 'f699', file: 'giocatori/f699.webp', nome: 'Oddone', numero: 11 },
+  { id: 'f179', file: 'giocatori/f179.webp', nome: 'Marinelli', numero: 4 },
   { id: 'f262', file: 'giocatori/f262.webp', nome: 'Pasqualini', numero: 30 },
   { id: 'f83', file: 'giocatori/f83.webp', nome: 'Verri', numero: 7 },
   { id: 'academy_26', file: 'giocatori/academy_26.webp', nome: 'Molinari', numero: 10 },
@@ -352,6 +354,8 @@ export const PERSONAGGI_ATTIVI = {
   f363: 'giocatori/f363.webp', // futsal · Mattia Beccari, Virtus (19/12, verificato da Alex)
   f146: 'giocatori/f146.webp', // futsal · Matteo Quaranta, Juvenes Dogana (21/12, verificato da Alex)
   f1227: 'giocatori/f1227.webp', // futsal · Andrea Bernacchia, Fiorentino da gennaio (21/12, verificato da Alex)
+  f699: 'giocatori/f699.webp', // futsal · Denis Gianpaolo Oddone, Tre Fiori (22/12, verificato da Alex)
+  f179: 'giocatori/f179.webp', // futsal · Fiorenzo Marinelli, Tre Fiori (22/12, verificato da Alex)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)
@@ -372,15 +376,19 @@ export const PERSONAGGI_ATTIVI = {
  * societa') e nei social. La chiave e' quella scelta in console quando si
  * verifica (staff_<club>_<cognome>), cosi' il ritiro si ritrova; `club` e'
  * l'id della societa', `ruolo` uno di RUOLI_STAFF (src/views/personaggio.js).
+ * Lo staff del futsal ha `sport: 'futsal'` e `club` e' l'id di src/futsal-dati.js:
+ * compare nella pagina della Porta della squadra e nelle statistiche filtrate
+ * per squadra, mai nel listone del calcio (Alex, 22/12).
  * Ritiro: togliere la riga qui e il file dal bucket, entro 7 giorni.
  *   staff_domagnano_rossi: { file: 'staff/staff_domagnano_rossi.webp', nome: 'Mario Rossi', ruolo: 'Allenatore', club: 'domagnano' },
  */
 export const STAFF_ATTIVI = {
   staff_domagnano_amati: { file: 'staff/staff_domagnano_amati.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }, // FT-8S3S, 11/12 (testo p1, modulo da giocatore)
+  staff_futsal_lafiorita_pietrangeli: { file: 'staff/staff_futsal_lafiorita_pietrangeli.webp', nome: 'Pierpaolo Pietrangeli', ruolo: 'Allenatore', club: 'lafiorita', sport: 'futsal' }, // 22/12, verificato da Alex (disegno mandato da lui)
 };
-/** Lo staff col personaggio di una societa', l'allenatore per primo. */
-export function staffDelClub(clubId, ruoli = []) {
-  return Object.entries(STAFF_ATTIVI).filter(([, x]) => x.club === clubId).map(([id, x]) => ({ id, ...x }))
+/** Lo staff col personaggio di una societa', l'allenatore per primo (calcio, o futsal con sport 'futsal'). */
+export function staffDelClub(clubId, ruoli = [], sport = 'calcio') {
+  return Object.entries(STAFF_ATTIVI).filter(([, x]) => x.club === clubId && (x.sport || 'calcio') === sport).map(([id, x]) => ({ id, ...x }))
     .sort((a, b) => (ruoli.indexOf(a.ruolo) + 1 || 99) - (ruoli.indexOf(b.ruolo) + 1 || 99) || a.nome.localeCompare(b.nome));
 }
 /** Subito dopo l'ultimo personaggio aggiunto, sempre questi (Alex, 02/12: Lisi e Prandelli). */

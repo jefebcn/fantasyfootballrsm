@@ -22,8 +22,8 @@ import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
 import { filaPartner, contaFila } from '../sponsor-partner.js';
 import { riquadroNatale } from '../natale.js';
-import { ricordaPersonaggio, PERSONAGGI_FUTSAL_DA } from './personaggio.js';
-import { PERSONAGGI_URL, esempiPersonaggi } from '../config.js';
+import { ricordaPersonaggio, PERSONAGGI_FUTSAL_DA, RUOLI_STAFF } from './personaggio.js';
+import { PERSONAGGI_URL, esempiPersonaggi, staffDelClub } from '../config.js';
 
 /**
  * Lo stemma di una squadra del FantaFutsal. Con l'AURA DEL TITANO (3 amici
@@ -1012,6 +1012,17 @@ function listino(r, idx, n, ctx) {
   };
 }
 
+// ---------------------------------------------------------------- staff
+/**
+ * L'allenatore e lo staff col personaggio di una squadra (STAFF_ATTIVI con
+ * sport 'futsal', Alex 22/12): nella pagina della Porta, che e' la pagina
+ * della squadra, e nelle statistiche filtrate per squadra. Se non c'e' nessuno, niente.
+ */
+function staffFutsal(club) {
+  const chi = staffDelClub(club, RUOLI_STAFF, 'futsal'); if (!chi.length) return '';
+  return `${sec(chi.length === 1 && chi[0].ruolo === 'Allenatore' ? 'L\'allenatore' : 'Lo staff')}<div class="li-staff fs-staff" aria-label="Lo staff">${chi.map((x) => `<figure><img src="${esc(PERSONAGGI_URL + x.file)}" alt="Il personaggio di ${esc(x.nome)}" width="64" height="78" loading="lazy" decoding="async"><figcaption><b>${esc(x.nome)}</b><span>${esc(x.ruolo)}</span></figcaption></figure>`).join('')}</div>`;
+}
+
 // ---------------------------------------------------------------- portieri
 /** I portieri della Porta di una squadra, con i loro numeri: dalla pagina della Porta. */
 function elencoPortieri(club) {
@@ -1108,7 +1119,7 @@ export const futsalGiocatore = {
       <div class="a-card fs-forma"><span><b>${media(giocate.slice(-3)) == null ? '–' : fmt(media(giocate.slice(-3)))}</b>media ultime 3</span><span><b>${media(giocate.slice(-5)) == null ? '–' : fmt(media(giocate.slice(-5)))}</b>media ultime 5</span><span><b>${x.presenze}</b>${porta ? 'partite' : 'presenze'}</span></div>
       ${sec('Punti per giornata')}<div class="a-card">${trend}<p class="small muted" style="margin:8px 0 0">Rosso sotto il 6, giallo fino a 9, verde da 9 in su. Grigio: riposo o partita non giocata.</p></div>
       ${sec('Quotazione')}<div class="a-card">${linea}<p class="small muted" style="margin:6px 0 0">Si muove dopo ogni giornata: sale se fa più punti di quanti ne promette il suo prezzo, scende se ne fa meno.</p></div>
-      ${porta ? (() => { const q = sp().get(club); return `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${q.subiti}</b>gol subiti</span><span><b>${q.inviolate}</b>inviolate</span><span><b>${q.v}-${q.n}-${q.p}</b>V-N-P</span></div>${elencoPortieri(club)}`; })()
+      ${porta ? (() => { const q = sp().get(club); return `${staffFutsal(club)}${sec('Numeri')}<div class="a-card fs-forma"><span><b>${q.subiti}</b>gol subiti</span><span><b>${q.inviolate}</b>inviolate</span><span><b>${q.v}-${q.n}-${q.p}</b>V-N-P</span></div>${elencoPortieri(club)}`; })()
     : `${sec('Numeri')}<div class="a-card fs-forma"><span><b>${x.gol}</b>gol</span><span><b>${x.amm}</b>ammonizioni</span><span><b>${x.esp}</b>espulsioni</span><span><b>${x.autogol + x.rs}</b>autogol e rigori sbagliati</span></div>`}`
     : `<p class="small muted fs-nota">Tocca una partita per vedere le due distinte del referto ufficiale.</p><div class="a-card fs-list fs-log">${log || '<p class="small muted" style="padding:12px">Nessuna partita.</p>'}</div>`}
     </main>`;
@@ -1145,6 +1156,7 @@ export const futsalStatistiche = {
       const cols = porte ? COLONNE_P : COLONNE_G;
       corpo = `<div class="fs-filtri">${porte ? '' : `<div class="chips">${[['', 'Tutti'], ['D', 'Difensori'], ['A', 'Attaccanti']].map(([r, l]) => `<button class="chip${filtroStat.ruolo === r ? ' on' : ''}" data-fr="${r}">${l}</button>`).join('')}</div>`}
         <div class="fs-filtri-r"><input class="field-input" id="fs-sq" placeholder="Cerca" value="${esc(filtroStat.q)}" autocomplete="off"><select id="fs-sclub" class="select" aria-label="Squadra"><option value="">Tutte le squadre</option>${F.SQUADRE.map((s) => `<option value="${s.id}" ${filtroStat.club === s.id ? 'selected' : ''}>${esc(s.nome)}</option>`).join('')}</select></div></div>
+        ${filtroStat.club ? staffFutsal(filtroStat.club) : ''}
         <div class="fs-tab-wrap"><table class="fs-tab"><thead><tr><th class="fs-tab-n">#</th><th class="fs-tab-g">${porte ? 'Porta' : 'Giocatore'}</th>${cols.map(([k, l, t]) => `<th data-col="${k}" title="${t}" class="${col === k ? (ordStat.verso < 0 ? 'giu' : 'su') : ''}">${l}</th>`).join('')}</tr></thead>
         <tbody>${righe.map((x, i) => `<tr><td class="fs-tab-n">${i + 1}</td><td class="fs-tab-g"><a href="${profilo(x.id)}">${magliaRiga(x.club, F.giocatore(x.id)?.numero, x.r, x.id)}<span><b>${esc(x.nome)}</b><small>${esc(nomeSq(x.club))}</small></span></a></td>${cols.map(([k]) => `<td class="${col === k ? 'on' : ''}${k === 'plus' ? (x.plus > 0 ? ' su' : x.plus < 0 ? ' giu' : '') : ''}">${k === 'vnp' ? x.vnpT : k === 'plus' ? piu(x.plus) : k === 'cr' || k === 'mpf' || k === 'pf' ? fmt(x[k], k === 'cr' ? 1 : 1) : x[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         <p class="small muted fs-nota">Tocca un'intestazione per ordinare. ${cols.map(([, l, t]) => `<b>${l}</b> ${t}`).join(' · ')}.</p>`;

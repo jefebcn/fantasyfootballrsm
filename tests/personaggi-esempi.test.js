@@ -19,7 +19,7 @@ test('lo staff del futsal sta nel futsal e quello del calcio nel calcio', async 
   const { SQUADRE } = await import('../src/futsal.js');
   const futsal = Object.values(STAFF_ATTIVI).filter((x) => x.sport === 'futsal');
   for (const x of futsal) assert.ok(SQUADRE.some((s) => s.id === x.club), x.club);
-  assert.deepEqual(staffDelClub('lafiorita', [], 'futsal').map((x) => x.nome), ['Pietrangeli']);
+  assert.deepEqual(staffDelClub('lafiorita', [], 'futsal').map((x) => x.nome), ['Pierpaolo Pietrangeli']);
   assert.ok(!staffDelClub('lafiorita').some((x) => x.sport === 'futsal'));
   assert.deepEqual(staffDelClub('domagnano').map((x) => x.nome), ['Manuel Amati']);
 });

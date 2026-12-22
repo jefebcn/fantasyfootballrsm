@@ -378,7 +378,7 @@ export const PERSONAGGI_ATTIVI = {
  */
 export const STAFF_ATTIVI = {
   staff_domagnano_amati: { file: 'staff/staff_domagnano_amati.webp', nome: 'Manuel Amati', ruolo: 'Allenatore', club: 'domagnano' }, // FT-8S3S, 11/12 (testo p1, modulo da giocatore)
-  staff_futsal_lafiorita_pietrangeli: { file: 'staff/staff_futsal_lafiorita_pietrangeli.webp', nome: 'Pietrangeli', ruolo: 'Allenatore', club: 'lafiorita', sport: 'futsal' }, // 22/12, verificato da Alex (disegno mandato da lui)
+  staff_futsal_lafiorita_pietrangeli: { file: 'staff/staff_futsal_lafiorita_pietrangeli.webp', nome: 'Pierpaolo Pietrangeli', ruolo: 'Allenatore', club: 'lafiorita', sport: 'futsal' }, // 22/12, verificato da Alex (disegno mandato da lui)
 };
 /** Lo staff col personaggio di una societa', l'allenatore per primo (calcio, o futsal con sport 'futsal'). */
 export function staffDelClub(clubId, ruoli = [], sport = 'calcio') {

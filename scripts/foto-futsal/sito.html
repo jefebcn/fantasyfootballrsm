@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Archivio foto FantaFutsal</title>
+<meta name="claude:search" content="Archivio fotografico del futsal di San Marino con tre cataloghi: giocatori, squadre e partite. Si cerca un giocatore per nome o numero, si apre la sua galleria divisa per giornata e si tocca una foto per vederla su Flickr. Photo catalogue, album, galleria, miniature.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Archivio da tribuna: tre cataloghi (giocatori, squadre, partite), poi la galleria scelta divisa per giornata */
+:root{
+  --carta:#F2F0E9; --carta2:#E7E3D8; --inchiostro:#111111; --tenue:#5d5a52; --linea:#d4cfc2;
+  --arancio:#FF4B2B; --arancio-testo:#C7301A; --scheda:#FBFAF6;
+  --titolo:'Teko',Impact,'Arial Narrow',sans-serif; --testo:'Lato',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --carta:#141311; --carta2:#1d1b18; --inchiostro:#F2F0E9; --tenue:#a8a396; --linea:#34312b;
+  --arancio:#FF5A3C; --arancio-testo:#FF7A5F; --scheda:#1a1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --carta:#141311; --carta2:#1d1b18; --inchiostro:#F2F0E9; --tenue:#a8a396; --linea:#34312b;
+  --arancio:#FF5A3C; --arancio-testo:#FF7A5F; --scheda:#1a1916; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--testo);font-size:15px;line-height:1.45}
+.giro{max-width:1240px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--titolo);font-weight:600;font-size:clamp(40px,7vw,72px);line-height:.85;margin:0;letter-spacing:.5px;text-transform:uppercase;text-wrap:balance}
+h1 b{color:var(--arancio)}
+.conti{display:flex;gap:20px;flex-wrap:wrap}
+.conto{display:flex;flex-direction:column}
+.conto strong{font-family:var(--titolo);font-size:34px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.conto small{font-size:20px}
+.conto span{font-size:12px;color:var(--tenue);font-weight:700}
+.nota{color:var(--tenue);font-size:13px;margin:10px 0 0;max-width:70ch}
+.schede{display:flex;gap:4px;margin:18px 0 0;border-bottom:3px solid var(--inchiostro)}
+.schede button{font-family:var(--titolo);font-weight:600;font-size:26px;line-height:1;text-transform:uppercase;padding:10px 16px 6px;border:0;background:none;color:var(--tenue);cursor:pointer;border-radius:6px 6px 0 0}
+.schede button[aria-selected="true"]{background:var(--inchiostro);color:var(--carta)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 14px}
+.barra input,.barra select{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid var(--linea);background:var(--scheda);color:var(--inchiostro);border-radius:6px;min-width:0}
+.barra input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
+.chip{font:700 13px var(--testo);padding:7px 12px;border-radius:999px;border:1.5px solid var(--linea);background:transparent;color:var(--inchiostro);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--inchiostro);color:var(--carta);border-color:var(--inchiostro)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}
+.gruppo{margin:22px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;border-bottom:1px solid var(--linea);padding-bottom:4px}
+.gruppo h2,.gruppo h3{font-family:var(--titolo);font-weight:600;font-size:30px;margin:0;line-height:1;text-transform:uppercase}
+.gruppo h3{font-size:24px}
+.gruppo span{color:var(--tenue);font-size:13px}
+.rosa{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.rosa.larga{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--scheda);border:1px solid var(--linea);border-radius:8px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover,.foto:hover{border-color:var(--inchiostro)}
+.card .dati{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:8px 10px 10px;align-items:center}
+.card .dati.solo{grid-template-columns:1fr}
+.card .num{font-family:var(--titolo);font-size:36px;line-height:.9;font-weight:600;color:var(--arancio-testo);grid-row:span 2;font-variant-numeric:tabular-nums;min-width:1.4ch}
+.card .nome{font-weight:900;font-size:14px;line-height:1.15;min-width:0}
+.larga .nome{font-size:16px}
+.card .sotto{font-size:12px;color:var(--tenue)}
+.card.vuota{cursor:default;opacity:.55}
+.card.vuota .mini{display:grid;place-items:center;color:var(--tenue);font-size:12px}
+.mini{width:100%;aspect-ratio:3/2;background-color:var(--carta2);background-repeat:no-repeat;display:block}
+.indietro{font:700 14px var(--testo);background:none;border:0;color:var(--arancio-testo);cursor:pointer;padding:14px 0 6px}
+.testa{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px;margin:6px 0 14px}
+.testa .num{font-family:var(--titolo);font-size:84px;line-height:.8;color:var(--arancio);font-weight:600}
+.testa h2{font-family:var(--titolo);font-size:48px;line-height:.9;margin:0;text-transform:uppercase;font-weight:600}
+.testa p{margin:2px 0 0;color:var(--tenue)}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.foto{display:block;text-decoration:none;color:inherit;background:var(--scheda);border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+.foto{content-visibility:auto;contain-intrinsic-size:auto 230px}
+.foto .cap{padding:6px 8px 8px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.foto .cap b{font-size:13px}
+.foto .cap span{color:var(--tenue)}
+.foto .cap .tag{align-self:flex-start;font-weight:900;font-size:11px;padding:2px 6px;border-radius:4px;background:var(--arancio);color:#111}
+.foto .cap .tag.m{background:var(--carta2);color:var(--tenue)}
+.vuoto{padding:30px 0;color:var(--tenue)}
+footer{margin-top:28px;color:var(--tenue);font-size:12px;max-width:80ch}
+@media (max-width:480px){.rosa,.griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.rosa.larga{grid-template-columns:1fr}.card .num{font-size:28px}.testa .num{font-size:64px}.testa h2{font-size:36px}.schede button{flex:1;padding-inline:4px;font-size:23px}}
+@media (prefers-reduced-motion:no-preference){.card,.foto{transition:border-color .15s}}
+</style>
+</head>
+<body>
+
+<div class="giro">
+  <header>
+    <div>
+      <h1>Archivio foto <b>FantaFutsal</b></h1>
+      <p class="nota" id="nota">Carico l'archivio…</p>
+    </div>
+    <div class="conti" id="conti"></div>
+  </header>
+
+  <section id="elenco">
+    <div class="schede" role="tablist" aria-label="Cataloghi">
+      <button type="button" role="tab" data-v="giocatori" aria-selected="true">Giocatori</button>
+      <button type="button" role="tab" data-v="squadre" aria-selected="false">Squadre</button>
+      <button type="button" role="tab" data-v="partite" aria-selected="false">Partite</button>
+    </div>
+    <div class="barra" id="barra">
+      <input id="cerca" type="search" placeholder="Cerca un giocatore o un numero" aria-label="Cerca un giocatore o un numero" autocomplete="off">
+      <select id="ordina" aria-label="Ordina i giocatori">
+        <option value="numero">Per numero di maglia</option>
+        <option value="foto">Per numero di foto</option>
+      </select>
+    </div>
+    <div class="chips" id="club"></div>
+    <div id="catalogo"></div>
+  </section>
+
+  <section id="galleria" hidden>
+    <button class="indietro" id="indietro" type="button">← Torna al catalogo</button>
+    <div class="testa" id="testa"></div>
+    <div class="chips" id="filtri"></div>
+    <div id="griglia"></div>
+  </section>
+
+  <footer>Foto © FSGC e dei fotografi indicati, dall'archivio Flickr ufficiale. Un giocatore è segnato solo se numero o cognome sulla maglia combaciano con la distinta della partita. Tocca una foto per aprirla su Flickr; su Drive è il file flickr_<i>numero</i>.jpg nella cartella della sua giornata.</footer>
+</div>
+
+<script>
+const NOMI={virtus:'Virtus',trepenne:'Tre Penne',juvenes:'Juvenes Dogana',folgore:'Folgore',libertas:'Libertas',faetano:'Faetano',cosmos:'Cosmos',domagnano:'Domagnano',sangiovanni:'San Giovanni',trefiori:'Tre Fiori',lafiorita:'La Fiorita',pennarossa:'Pennarossa',murata:'Murata',cailungo:'Cailungo',fiorentino:'Fiorentino'};
+const TIPI={azione:'Azione',esultanza:'Esultanza',squadra:'Squadra',ritratto:'Ritratto',altro:'Altro'};
+const CLUB=Object.keys(NOMI).sort((a,b)=>NOMI[a].localeCompare(NOMI[b]));
+let D=null, vista='giocatori', club='tutte', posto=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mila=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
+const num=g=>g.numero??'–', perNumero=(a,b)=>(a.numero??999)-(b.numero??999);
+
+function stileMini(fid){
+  const f=D.foto[fid]; if(!f||!f.sp) return '';
+  const [s,i]=f.sp, col=D.griglia[2], righe=D.righe[s];
+  const x=(i%col)/(col-1)*100, y=righe>1?Math.floor(i/col)/(righe-1)*100:0;
+  return `background-image:url(s${String(s).padStart(3,'0')}.jpg);background-size:${col*100}% ${righe*100}%;background-position:${x}% ${y}%`;
+}
+const nomePartita=k=>{const p=D.partite[k];return `${NOMI[p.casa]} – ${NOMI[p.ospite]}`};
+const recenti=(a,b)=>D.foto[b].g-D.foto[a].g||D.foto[a].p.localeCompare(D.foto[b].p)||a.localeCompare(b);
+/* copertina: una foto con un protagonista riconosciuto, se c'è */
+const copertina=l=>l.find(f=>D.foto[f].pr&&D.foto[f].t==='azione')||l[0];
+
+function conti(){
+  const giornate=[...new Set(Object.values(D.partite).map(p=>p.g))].sort((a,b)=>a-b);
+  $('#conti').innerHTML=[
+    [mila(Object.keys(D.foto).length),'foto catalogate'],
+    [`${Object.keys(D.giocatori).length}<small>/${Object.keys(D.rose).length}</small>`,'giocatori trovati'],
+    [Object.keys(D.partite).length,'partite']].map(([n,t])=>`<div class="conto"><strong>${n}</strong><span>${t}</span></div>`).join('');
+  $('#nota').textContent=`${mila(D.viste)} foto guardate una per una, dalla ${giornate[0]}ª alla ${giornate.at(-1)}ª giornata.`;
+}
+
+function catalogo(){
+  document.querySelectorAll('.schede button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vista));
+  $('#barra').hidden=vista!=='giocatori';
+  $('#club').hidden=vista==='squadre';
+  $('#club').innerHTML=['tutte',...CLUB].map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===club}">${c==='tutte'?'Tutte':NOMI[c]}</button>`).join('');
+  $('#catalogo').innerHTML={giocatori,squadre,partite}[vista]();
+}
+
+function giocatori(){
+  const q=$('#cerca').value.trim().toLowerCase(), ord=$('#ordina').value, per={};
+  for(const [id,g] of Object.entries(D.rose)){
+    if(club!=='tutte'&&g.club!==club) continue;
+    if(q&&!`${g.nome} ${num(g)}`.toLowerCase().includes(q)) continue;
+    (per[g.club]??=[]).push({id,...g,n:(D.giocatori[id]?.foto||[]).length});
+  }
+  const ordine=CLUB.filter(c=>per[c]);
+  if(!ordine.length) return '<p class="vuoto">Nessun giocatore con questo nome o numero.</p>';
+  return ordine.map(c=>{
+    const l=per[c].sort(ord==='foto'?(a,b)=>b.n-a.n||perNumero(a,b):perNumero);
+    return `<div class="gruppo"><h2>${NOMI[c]}</h2><span>${l.filter(x=>x.n).length} su ${l.length} con foto</span></div>
+    <div class="rosa">${l.map(g=>g.n?`<button class="card" type="button" data-g="${g.id}"><span class="mini" style="${stileMini(D.giocatori[g.id].foto[0])}"></span>
+        <span class="dati"><span class="num">${num(g)}</span><span class="nome">${esc(g.nome)}</span><span class="sotto">${esc(g.ruolo)} · ${g.n} foto</span></span></button>`
+      :`<div class="card vuota"><span class="mini">Nessuna foto</span><span class="dati"><span class="num">${num(g)}</span><span class="nome">${esc(g.nome)}</span><span class="sotto">${esc(g.ruolo)}</span></span></div>`).join('')}</div>`}).join('');
+}
+
+const fotoClub=c=>Object.keys(D.foto).filter(f=>D.foto[f].cl.includes(c)).sort(recenti);
+function squadre(){
+  return `<div class="rosa larga" style="margin-top:16px">${CLUB.map(c=>{
+    const l=fotoClub(c), sq=D.squadre[c]||[];
+    return `<button class="card" type="button" data-s="${c}"><span class="mini" style="${stileMini(sq[0]||copertina(l))}"></span>
+      <span class="dati solo"><span class="nome">${NOMI[c]}</span><span class="sotto">${mila(l.length)} foto · ${sq.length} di gruppo · ${new Set(l.map(f=>D.foto[f].p)).size} partite</span></span></button>`}).join('')}</div>`;
+}
+
+function partite(){
+  const per={}, conta={};
+  for(const f of Object.keys(D.foto)) (conta[D.foto[f].p]??=[]).push(f);
+  for(const [k,p] of Object.entries(D.partite)) if(club==='tutte'||p.casa===club||p.ospite===club) (per[p.g]??=[]).push(k);
+  return Object.keys(per).sort((a,b)=>b-a).map(g=>`<div class="gruppo"><h2>${g}ª giornata</h2><span>${per[g].length===1?'1 partita':`${per[g].length} partite`} con foto</span></div>
+    <div class="rosa larga">${per[g].sort((a,b)=>nomePartita(a).localeCompare(nomePartita(b))).map(k=>`<button class="card" type="button" data-p="${k}"><span class="mini" style="${stileMini(copertina(conta[k]))}"></span>
+      <span class="dati solo"><span class="nome">${nomePartita(k)}</span><span class="sotto">${conta[k].length} foto</span></span></button>`).join('')}</div>`).join('');
+}
+
+function scheda(fid,chi,conPartita){
+  const f=D.foto[fid], chiCe=f.gi.filter(x=>x!==chi).map(x=>D.rose[x]?.nome).filter(Boolean);
+  return `<a class="foto" href="https://www.flickr.com/photos/153298317@N08/${fid}" target="_blank" rel="noopener"><span class="mini" style="${stileMini(fid)}"></span>
+    <span class="cap">${chi&&f.pr===chi?'<span class="tag">Protagonista</span>':''}${f.me.includes(chi)?'<span class="tag m">Numero poco leggibile</span>':''}
+    ${conPartita?`<b>${nomePartita(f.p)}</b>`:''}${chiCe.length?`<span>${chi?'Con ':''}${chiCe.map(esc).join(', ')}</span>`:''}<span>${TIPI[f.t]||f.t} · © FSGC / ${esc(f.cr)}</span></span></a>`;
+}
+
+/* galleria: sempre divisa per giornata e partita, dalla più recente */
+function apri({titolo,sotto,numero,lista,chi,squadra}){
+  posto=scrollY; $('#elenco').hidden=true; $('#galleria').hidden=false;
+  $('#testa').innerHTML=`${numero!=null?`<span class="num">${numero}</span>`:''}<div><h2>${esc(titolo)}</h2><p>${esc(sotto)}</p></div>`;
+  const prove={tutte:()=>true};
+  if(chi) prove.pr=f=>D.foto[f].pr===chi;
+  for(const t of Object.keys(TIPI)) prove[t]=squadra&&t==='squadra'?f=>(D.squadre[squadra]||[]).includes(f):f=>D.foto[f].t===t;
+  const etichetta={tutte:'Tutte',pr:'Protagonista',...TIPI,...(squadra?{squadra:'Foto di gruppo'}:{})};
+  let filtro='tutte';
+  const disegna=()=>{
+    $('#filtri').innerHTML=Object.keys(prove).map(t=>[t,lista.filter(prove[t]).length]).filter(([,n])=>n).map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===filtro}">${etichetta[t]} (${mila(n)})</button>`).join('');
+    const per=new Map();
+    for(const f of lista.filter(prove[filtro])){const k=D.foto[f].p; per.has(k)?per.get(k).push(f):per.set(k,[f])}
+    $('#griglia').innerHTML=[...per].map(([k,l])=>`${per.size>1||chi||squadra?`<div class="gruppo"><h3>${D.partite[k].g}ª giornata</h3><span>${nomePartita(k)} · ${l.length} foto</span></div>`:''}<div class="griglia">${
+      (chi?l.sort((a,b)=>(D.foto[b].pr===chi)-(D.foto[a].pr===chi)):l).map(f=>scheda(f,chi,false)).join('')}</div>`).join('');
+  };
+  disegna();
+  $('#filtri').onclick=e=>{const b=e.target.closest('[data-t]');if(b){filtro=b.dataset.t;disegna()}};
+  scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+  if(!D) return;
+  const t=(a,f)=>{const b=e.target.closest(`[data-${a}]`);if(b)f(b.dataset[a])};
+  t('v',v=>{vista=v;club='tutte';catalogo()});
+  t('c',c=>{club=c;catalogo()});
+  t('g',id=>{const g=D.rose[id],l=[...D.giocatori[id].foto].sort(recenti);
+    apri({titolo:g.nome,sotto:`${NOMI[g.club]} · ${g.ruolo} · ${l.length} foto in ${new Set(l.map(f=>D.foto[f].p)).size} partite`,numero:g.numero,lista:l,chi:id})});
+  t('s',c=>{const l=fotoClub(c);apri({titolo:NOMI[c],sotto:`${mila(l.length)} foto in ${new Set(l.map(f=>D.foto[f].p)).size} partite`,lista:l,squadra:c})});
+  t('p',k=>{const l=Object.keys(D.foto).filter(f=>D.foto[f].p===k).sort();apri({titolo:nomePartita(k),sotto:`${D.partite[k].g}ª giornata · ${l.length} foto`,lista:l})});
+});
+$('#indietro').onclick=()=>{$('#galleria').hidden=true;$('#elenco').hidden=false;scrollTo(0,posto)};
+$('#cerca').oninput=catalogo; $('#ordina').onchange=catalogo;
+
+fetch('dati.json').then(r=>r.json()).then(d=>{D=d;conti();catalogo()})
+  .catch(()=>{$('#nota').textContent='Archivio non caricato: ricarica la pagina.'});
+</script>
+</body>
+</html>

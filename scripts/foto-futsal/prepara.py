@@ -9,6 +9,9 @@ NOMI = {'virtus': 'virtus', 'tre penne': 'trepenne', 'juvenes dogana': 'juvenes'
         'domagnano': 'domagnano', 'san giovanni': 'sangiovanni', 'tre fiori': 'trefiori',
         'la fiorita': 'lafiorita', 'pennarossa': 'pennarossa', 'murata': 'murata', 'cailungo': 'cailungo',
         'fiorentino': 'fiorentino'}
+# Etichette Flickr sbagliate, verificate dalle maglie: (album, casa, ospite) -> partita vera.
+SBAGLIATE = {(10, 'domagnano', 'cosmos'): ('domagnano', 'lafiorita'),
+             (13, 'sangiovanni', 'faetano'): ('cailungo', 'faetano')}
 
 
 def club(s):
@@ -44,7 +47,9 @@ for f in sorted((D / 'meta').glob('g*.json')):
         if not casa or not osp:
             sconosciute[t] = sconosciute.get(t, 0) + 1
             continue
-        if (casa, osp) not in cal and (osp, casa) in cal:
+        casa, osp = SBAGLIATE.get((album_g, casa, osp), (casa, osp))
+        # Il calendario ha andata e ritorno: vale il verso che si gioca nella giornata dell'album.
+        if cal.get((casa, osp), [None])[0] != album_g and cal.get((osp, casa), [None])[0] == album_g:
             casa, osp = osp, casa
         chiave = f'{casa}-{osp}'
         fot = re.search(r'©\s*FSGC\s*/\s*([^|]+)', m.get('description', ''))
@@ -60,6 +65,9 @@ for p in partite.values():
     p['foto'].sort(key=lambda f: f['id'])
 
 (D / 'partite.json').write_text(json.dumps(sorted(partite.values(), key=lambda p: (p['album'], p['chiave'])), ensure_ascii=False))
+for p in partite.values():
+    if p['giornata'] != p['album']:
+        print(f"ATTENZIONE {p['chiave']}: album della {p['album']}a, calendario {p['giornata']}a: recupero o etichetta sbagliata, guarda le maglie")
 tot = sum(len(p['foto']) for p in partite.values())
 print(f'{len(partite)} partite, {tot} foto; senza distinte: {[p["chiave"] for p in partite.values() if not p["distinte"]]}')
 print('titoli non riconosciuti:', sconosciute)

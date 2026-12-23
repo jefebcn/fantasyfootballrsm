@@ -1,5 +1,5 @@
 {
- "_come": ["Foto Flickr FSGC del futsal 2026-27, TUTTE quelle delle giornate 1-12 (14.647), guardate una per una (Alex, 01/12).", "Un giocatore e' segnato solo se numero o cognome sulla maglia combaciano con la distinta FSGC della partita.", "Per voce: flickr (id), url (Flickr 1024 px, per scaricarla), credito, partita, giornata, tipo (azione, esultanza,", "squadra, ritratto, altro), principale (la foto e' su di lui), certezza 'media' se il numero era poco leggibile;", "centro, qualita e nota solo nelle voci guardate a mano il 30/11. Ordinate: prima da protagonista, poi per giornata.", "Su Drive la stessa foto si chiama flickr_<id>.jpg (cerca per titolo). Ogni foto si usa una volta: le usate in docs/futsal/STATO.md.", "Si rifa' con scripts/foto-futsal/ (ricetta in docs/futsal/RICETTE.md)."],
+ "_come": ["Foto Flickr FSGC del futsal 2026-27, TUTTE quelle delle giornate 1-14 (16.872), guardate una per una (Alex, 01/12 e 23/12).", "Un giocatore e' segnato solo se numero o cognome sulla maglia combaciano con la distinta FSGC della partita.", "Per voce: flickr (id), url (Flickr 1024 px, per scaricarla), credito, partita, giornata, tipo (azione, esultanza,", "squadra, ritratto, altro), principale (la foto e' su di lui), certezza 'media' se il numero era poco leggibile;", "centro, qualita e nota solo nelle voci guardate a mano il 30/11. Ordinate: prima da protagonista, poi per giornata.", "Su Drive la stessa foto si chiama flickr_<id>.jpg (cerca per titolo). Ogni foto si usa una volta: le usate in docs/futsal/STATO.md.", "Si rifa' con scripts/foto-futsal/ (ricetta in docs/futsal/RICETTE.md)."],
  "cailungo": [
   {"flickr": "55544121480", "url": "https://live.staticflickr.com/65535/55544121480_54edeb2ab4_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Cailungo – Juvenes Dogana", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Cailungo in posa con lo staff"},
   {"flickr": "55544121485", "url": "https://live.staticflickr.com/65535/55544121485_d668672a9d_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Cailungo – Juvenes Dogana", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Cailungo in maglia rossa e verde, in posa"},
@@ -38,14 +38,14 @@
   {"flickr": "55543728986", "url": "https://live.staticflickr.com/65535/55543728986_3b0a0fb1fe_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – Fiorentino", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Domagnano in posa, inquadratura più stretta"},
   {"flickr": "55544113970", "url": "https://live.staticflickr.com/65535/55544113970_6b47de4d41_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – Fiorentino", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Domagnano in posa, maglie rosse"},
   {"flickr": "55578442594", "url": "https://live.staticflickr.com/65535/55578442594_632051cb03_b.jpg", "credito": "© FSGC / Ronconi", "partita": "Cailungo – Domagnano", "giornata": 4, "tipo": "squadra"},
+  {"flickr": "55590688686", "url": "https://live.staticflickr.com/65535/55590688686_440f7e7bfd_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – San Giovanni", "giornata": 5, "tipo": "squadra"},
+  {"flickr": "55591092700", "url": "https://live.staticflickr.com/65535/55591092700_a9a6f2ec15_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – San Giovanni", "giornata": 5, "tipo": "squadra"},
   {"flickr": "55615592506", "url": "https://live.staticflickr.com/65535/55615592506_73f7ea913b_b.jpg", "credito": "© FSGC / Onofri", "partita": "Domagnano – Tre Penne", "giornata": 7, "tipo": "squadra"},
-  {"flickr": "55671084538", "url": "https://live.staticflickr.com/65535/55671084538_f5c25c8097_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Cosmos – Domagnano", "giornata": 11, "tipo": "squadra"},
-  {"flickr": "55590688686", "url": "https://live.staticflickr.com/65535/55590688686_440f7e7bfd_b.jpg", "credito": "© FSGC / Caminiti", "partita": "San Giovanni – Domagnano", "giornata": 20, "tipo": "squadra"},
-  {"flickr": "55591092700", "url": "https://live.staticflickr.com/65535/55591092700_a9a6f2ec15_b.jpg", "credito": "© FSGC / Caminiti", "partita": "San Giovanni – Domagnano", "giornata": 20, "tipo": "squadra"}
+  {"flickr": "55671084538", "url": "https://live.staticflickr.com/65535/55671084538_f5c25c8097_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Cosmos – Domagnano", "giornata": 11, "tipo": "squadra"}
  ],
  "faetano": [
   {"flickr": "55549850973", "url": "https://live.staticflickr.com/65535/55549850973_53c5667882_b.jpg", "credito": "© FSGC / Onofri", "partita": "La Fiorita – Faetano", "giornata": 2, "tipo": "squadra", "centro": 0.45, "qualita": 3, "nota": "Faetano in maglia nera e gialla con staff, in posa"},
-  {"flickr": "55644741215", "credito": "© FSGC / Caminiti", "partita": "Faetano – Murata", "giornata": 9, "centro": 0.5, "qualita": 2, "nota": "Faetano in fila saluta gli arbitri prima del via"},
+  {"flickr": "55644741215", "credito": "© FSGC / Caminiti", "partita": "Faetano – Murata", "giornata": 9, "centro": 0.5, "qualita": 2, "nota": "Faetano in fila saluta gli arbitri prima del via", "url": "https://live.staticflickr.com/65535/55644741215_9137d9af11_b.jpg", "tipo": "azione"},
   {"flickr": "55529415571", "url": "https://live.staticflickr.com/65535/55529415571_06df3ab802_b.jpg", "credito": "© FSGC / Montanari", "partita": "Faetano – Tre Penne", "giornata": 1, "tipo": "squadra"},
   {"flickr": "55529801990", "url": "https://live.staticflickr.com/65535/55529801990_98782a64ab_b.jpg", "credito": "© FSGC / Montanari", "partita": "Faetano – Tre Penne", "giornata": 1, "tipo": "squadra"},
   {"flickr": "55529803475", "url": "https://live.staticflickr.com/65535/55529803475_089f8e32d9_b.jpg", "credito": "© FSGC / Montanari", "partita": "Faetano – Tre Penne", "giornata": 1, "tipo": "squadra"},
@@ -57,7 +57,8 @@
   {"flickr": "55663713663", "url": "https://live.staticflickr.com/65535/55663713663_10e913114d_b.jpg", "credito": "© FSGC / Ronconi", "partita": "Faetano – Juvenes Dogana", "giornata": 10, "tipo": "squadra"},
   {"flickr": "55663776019", "url": "https://live.staticflickr.com/65535/55663776019_3e8a971d32_b.jpg", "credito": "© FSGC / Ronconi", "partita": "Faetano – Juvenes Dogana", "giornata": 10, "tipo": "squadra"},
   {"flickr": "55669977452", "url": "https://live.staticflickr.com/65535/55669977452_565e0b2652_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Libertas – Faetano", "giornata": 11, "tipo": "squadra"},
-  {"flickr": "55669978677", "url": "https://live.staticflickr.com/65535/55669978677_9eb9d35079_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Libertas – Faetano", "giornata": 11, "tipo": "squadra"}
+  {"flickr": "55669978677", "url": "https://live.staticflickr.com/65535/55669978677_9eb9d35079_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Libertas – Faetano", "giornata": 11, "tipo": "squadra"},
+  {"flickr": "55710234938", "url": "https://live.staticflickr.com/65535/55710234938_9a762e905a_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Faetano – Virtus", "giornata": 14, "tipo": "squadra"}
  ],
  "fiorentino": [
   {"flickr": "55543894119", "url": "https://live.staticflickr.com/65535/55543894119_74f5daba3e_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – Fiorentino", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Fiorentino in posa, maglie bianche numerate"},
@@ -81,7 +82,8 @@
   {"flickr": "55649210942", "url": "https://live.staticflickr.com/65535/55649210942_7c3f9e5065_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
   {"flickr": "55649210957", "url": "https://live.staticflickr.com/65535/55649210957_678db5cd22_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
   {"flickr": "55649210977", "url": "https://live.staticflickr.com/65535/55649210977_5064369a58_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
-  {"flickr": "55650192251", "url": "https://live.staticflickr.com/65535/55650192251_d4bb7c21b8_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"}
+  {"flickr": "55650192251", "url": "https://live.staticflickr.com/65535/55650192251_d4bb7c21b8_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
+  {"flickr": "55699095090", "url": "https://live.staticflickr.com/65535/55699095090_5299bdbba8_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Folgore – Fiorentino", "giornata": 13, "tipo": "squadra"}
  ],
  "folgore": [
   {"flickr": "55529581714", "url": "https://live.staticflickr.com/65535/55529581714_8e5158da70_b.jpg", "credito": "© FSGC / Novelli", "partita": "Folgore – Murata", "giornata": 1, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Folgore in posa: 11, 15, 7 e portiere 12 in maglia gialla"},
@@ -101,7 +103,8 @@
   {"flickr": "55644554414", "url": "https://live.staticflickr.com/65535/55644554414_3b1c174e37_b.jpg", "credito": "© FSGC / Palmieri", "partita": "Virtus – Folgore", "giornata": 9, "tipo": "squadra"},
   {"flickr": "55673083681", "url": "https://live.staticflickr.com/65535/55673083681_25325f64a4_b.jpg", "credito": "© FSGC / Ronconi", "partita": "Juvenes Dogana – Folgore", "giornata": 11, "tipo": "squadra"},
   {"flickr": "55683910839", "url": "https://live.staticflickr.com/65535/55683910839_56c68cdc82_b.jpg", "credito": "© FSGC / Pierini", "partita": "Folgore – Cailungo", "giornata": 12, "tipo": "squadra"},
-  {"flickr": "55684143435", "url": "https://live.staticflickr.com/65535/55684143435_e746cd4812_b.jpg", "credito": "© FSGC / Pierini", "partita": "Folgore – Cailungo", "giornata": 12, "tipo": "squadra"}
+  {"flickr": "55684143435", "url": "https://live.staticflickr.com/65535/55684143435_e746cd4812_b.jpg", "credito": "© FSGC / Pierini", "partita": "Folgore – Cailungo", "giornata": 12, "tipo": "squadra"},
+  {"flickr": "55698800818", "url": "https://live.staticflickr.com/65535/55698800818_300165e342_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Folgore – Fiorentino", "giornata": 13, "tipo": "squadra"}
  ],
  "juvenes": [
   {"flickr": "55529804430", "url": "https://live.staticflickr.com/65535/55529804430_fa428e5421_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Juvenes Dogana – La Fiorita", "giornata": 1, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Juvenes schierata prima della partita, capitano saluta l'arbitro"},
@@ -123,11 +126,12 @@
  ],
  "lafiorita": [
   {"flickr": "55550124090", "url": "https://live.staticflickr.com/65535/55550124090_8d20da4620_b.jpg", "credito": "© FSGC / Onofri", "partita": "La Fiorita – Faetano", "giornata": 2, "tipo": "squadra", "centro": 0.4, "qualita": 3, "nota": "La Fiorita in maglia gialla con staff, in posa"},
-  {"flickr": "55529411836", "credito": "© FSGC / Mularoni", "partita": "Juvenes Dogana – La Fiorita", "giornata": 1, "centro": 0.5, "qualita": 2, "nota": "La Fiorita entra in campo"},
-  {"flickr": "55646464674", "credito": "© FSGC / Marinelli", "partita": "Cosmos – La Fiorita", "giornata": 9, "centro": 0.8, "qualita": 2, "nota": "La Fiorita schierata, Cosmos a sinistra, prima del via"},
+  {"flickr": "55529411836", "credito": "© FSGC / Mularoni", "partita": "Juvenes Dogana – La Fiorita", "giornata": 1, "centro": 0.5, "qualita": 2, "nota": "La Fiorita entra in campo", "url": "https://live.staticflickr.com/65535/55529411836_fcf4662afb_b.jpg", "tipo": "azione"},
+  {"flickr": "55646464674", "credito": "© FSGC / Marinelli", "partita": "Cosmos – La Fiorita", "giornata": 9, "centro": 0.8, "qualita": 2, "nota": "La Fiorita schierata, Cosmos a sinistra, prima del via", "url": "https://live.staticflickr.com/65535/55646464674_69a22bd243_b.jpg", "tipo": "azione"},
   {"flickr": "55528397207", "url": "https://live.staticflickr.com/65535/55528397207_ed1d0d5743_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Juvenes Dogana – La Fiorita", "giornata": 1, "tipo": "squadra"},
   {"flickr": "55529566669", "url": "https://live.staticflickr.com/65535/55529566669_1ab11cb488_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Juvenes Dogana – La Fiorita", "giornata": 1, "tipo": "squadra"},
-  {"flickr": "55635738728", "url": "https://live.staticflickr.com/65535/55635738728_eea14eec2a_b.jpg", "credito": "© FSGC / Onofri", "partita": "La Fiorita – San Giovanni", "giornata": 8, "tipo": "squadra"}
+  {"flickr": "55635738728", "url": "https://live.staticflickr.com/65535/55635738728_eea14eec2a_b.jpg", "credito": "© FSGC / Onofri", "partita": "La Fiorita – San Giovanni", "giornata": 8, "tipo": "squadra"},
+  {"flickr": "55710085666", "url": "https://live.staticflickr.com/65535/55710085666_88bc0af2ca_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – La Fiorita", "giornata": 14, "tipo": "squadra"}
  ],
  "libertas": [
   {"flickr": "55528420222", "url": "https://live.staticflickr.com/65535/55528420222_46939d01d6_b.jpg", "credito": "© FSGC / Novelli", "partita": "Libertas – Cailungo", "giornata": 1, "tipo": "squadra"},
@@ -171,7 +175,7 @@
   {"flickr": "55531257452", "url": "https://live.staticflickr.com/65535/55531257452_1a271356c0_b.jpg", "credito": "© FSGC / Pierini", "partita": "Pennarossa – Domagnano", "giornata": 1, "tipo": "squadra", "centro": 0.3, "qualita": 3, "nota": "Pennarossa schierato con arbitri prima del via (8, 9, 6 in prima fila)"},
   {"flickr": "55542713272", "url": "https://live.staticflickr.com/65535/55542713272_19d51a3115_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Pennarossa", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Pennarossa in posa con lo staff"},
   {"flickr": "55542713287", "url": "https://live.staticflickr.com/65535/55542713287_0d3a8d6491_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Pennarossa", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Pennarossa in posa prima della partita"},
-  {"flickr": "55656768022", "credito": "© FSGC / Onofri", "partita": "Pennarossa – Libertas", "giornata": 10, "centro": 0.5, "qualita": 2, "nota": "Pennarossa e Libertas schierate e applaudono prima della partita"},
+  {"flickr": "55656768022", "credito": "© FSGC / Onofri", "partita": "Pennarossa – Libertas", "giornata": 10, "centro": 0.5, "qualita": 2, "nota": "Pennarossa e Libertas schierate e applaudono prima della partita", "url": "https://live.staticflickr.com/65535/55656768022_6b3cb75d64_b.jpg", "tipo": "azione"},
   {"flickr": "55572516618", "url": "https://live.staticflickr.com/65535/55572516618_4bbd4e2c60_b.jpg", "credito": "© FSGC / Pierini", "partita": "Virtus – Pennarossa", "giornata": 4, "tipo": "squadra"},
   {"flickr": "55572568874", "url": "https://live.staticflickr.com/65535/55572568874_58dbfd7bcc_b.jpg", "credito": "© FSGC / Pierini", "partita": "Virtus – Pennarossa", "giornata": 4, "tipo": "squadra"},
   {"flickr": "55586590134", "url": "https://live.staticflickr.com/65535/55586590134_891ab76030_b.jpg", "credito": "© FSGC / Montanari", "partita": "Pennarossa – Fiorentino", "giornata": 5, "tipo": "squadra"},
@@ -185,6 +189,9 @@
   {"flickr": "55559303457", "url": "https://live.staticflickr.com/65535/55559303457_675bc7bcd6_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "San Giovanni – Juvenes Dogana", "giornata": 3, "tipo": "squadra"},
   {"flickr": "55559303472", "url": "https://live.staticflickr.com/65535/55559303472_c3109b58b5_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "San Giovanni – Juvenes Dogana", "giornata": 3, "tipo": "squadra"},
   {"flickr": "55560328121", "url": "https://live.staticflickr.com/65535/55560328121_2f38fd9564_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "San Giovanni – Juvenes Dogana", "giornata": 3, "tipo": "squadra"},
+  {"flickr": "55590688616", "url": "https://live.staticflickr.com/65535/55590688616_42b71ec19a_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – San Giovanni", "giornata": 5, "tipo": "squadra"},
+  {"flickr": "55590688656", "url": "https://live.staticflickr.com/65535/55590688656_f1341b6239_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – San Giovanni", "giornata": 5, "tipo": "squadra"},
+  {"flickr": "55590876844", "url": "https://live.staticflickr.com/65535/55590876844_9328011efb_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Domagnano – San Giovanni", "giornata": 5, "tipo": "squadra"},
   {"flickr": "55602070957", "url": "https://live.staticflickr.com/65535/55602070957_e16e3fdbf0_b.jpg", "credito": "© FSGC / Marinelli", "partita": "San Giovanni – Cailungo", "giornata": 6, "tipo": "squadra"},
   {"flickr": "55603088811", "url": "https://live.staticflickr.com/65535/55603088811_a09516a947_b.jpg", "credito": "© FSGC / Marinelli", "partita": "San Giovanni – Cailungo", "giornata": 6, "tipo": "squadra"},
   {"flickr": "55603090746", "url": "https://live.staticflickr.com/65535/55603090746_52957a8e93_b.jpg", "credito": "© FSGC / Marinelli", "partita": "San Giovanni – Cailungo", "giornata": 6, "tipo": "squadra"},
@@ -198,10 +205,7 @@
   {"flickr": "55683865268", "url": "https://live.staticflickr.com/65535/55683865268_849d4c2beb_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Pennarossa – San Giovanni", "giornata": 12, "tipo": "squadra"},
   {"flickr": "55683865278", "url": "https://live.staticflickr.com/65535/55683865278_caa057a40d_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Pennarossa – San Giovanni", "giornata": 12, "tipo": "squadra"},
   {"flickr": "55683865283", "url": "https://live.staticflickr.com/65535/55683865283_2aea76c1aa_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Pennarossa – San Giovanni", "giornata": 12, "tipo": "squadra"},
-  {"flickr": "55683865298", "url": "https://live.staticflickr.com/65535/55683865298_c8f1fd47b5_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Pennarossa – San Giovanni", "giornata": 12, "tipo": "squadra"},
-  {"flickr": "55590688616", "url": "https://live.staticflickr.com/65535/55590688616_42b71ec19a_b.jpg", "credito": "© FSGC / Caminiti", "partita": "San Giovanni – Domagnano", "giornata": 20, "tipo": "squadra"},
-  {"flickr": "55590688656", "url": "https://live.staticflickr.com/65535/55590688656_f1341b6239_b.jpg", "credito": "© FSGC / Caminiti", "partita": "San Giovanni – Domagnano", "giornata": 20, "tipo": "squadra"},
-  {"flickr": "55590876844", "url": "https://live.staticflickr.com/65535/55590876844_9328011efb_b.jpg", "credito": "© FSGC / Caminiti", "partita": "San Giovanni – Domagnano", "giornata": 20, "tipo": "squadra"}
+  {"flickr": "55683865298", "url": "https://live.staticflickr.com/65535/55683865298_c8f1fd47b5_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Pennarossa – San Giovanni", "giornata": 12, "tipo": "squadra"}
  ],
  "trefiori": [
   {"flickr": "55543741471", "url": "https://live.staticflickr.com/65535/55543741471_9dcf0a7d8e_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Pennarossa", "giornata": 2, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Tre Fiori in posa con lo staff"},
@@ -211,7 +215,11 @@
   {"flickr": "55536060959", "url": "https://live.staticflickr.com/65535/55536060959_47a3d51928_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Fiorentino – Tre Fiori", "giornata": 1, "tipo": "squadra"},
   {"flickr": "55536066189", "url": "https://live.staticflickr.com/65535/55536066189_91ebd7f9de_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Fiorentino – Tre Fiori", "giornata": 1, "tipo": "squadra"},
   {"flickr": "55536297100", "url": "https://live.staticflickr.com/65535/55536297100_6a984c7ae9_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Fiorentino – Tre Fiori", "giornata": 1, "tipo": "squadra"},
-  {"flickr": "55586584044", "url": "https://live.staticflickr.com/65535/55586584044_9b0622caae_b.jpg", "credito": "© FSGC / Onofri", "partita": "Murata – Tre Fiori", "giornata": 5, "tipo": "squadra"}
+  {"flickr": "55586584044", "url": "https://live.staticflickr.com/65535/55586584044_9b0622caae_b.jpg", "credito": "© FSGC / Onofri", "partita": "Murata – Tre Fiori", "giornata": 5, "tipo": "squadra"},
+  {"flickr": "55683008182", "url": "https://live.staticflickr.com/65535/55683008182_d21ac92f35_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Juvenes Dogana", "giornata": 12, "tipo": "squadra"},
+  {"flickr": "55684122478", "url": "https://live.staticflickr.com/65535/55684122478_3e8c3e9783_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Juvenes Dogana", "giornata": 12, "tipo": "squadra"},
+  {"flickr": "55684412095", "url": "https://live.staticflickr.com/65535/55684412095_6a7c282284_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – Juvenes Dogana", "giornata": 12, "tipo": "squadra"},
+  {"flickr": "55710208208", "url": "https://live.staticflickr.com/65535/55710208208_e605ccc0b3_b.jpg", "credito": "© FSGC / MovieByDaniels", "partita": "Tre Fiori – La Fiorita", "giornata": 14, "tipo": "squadra"}
  ],
  "trepenne": [
   {"flickr": "55650326498", "url": "https://live.staticflickr.com/65535/55650326498_2812a0b758_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Tre Penne schierato prima della partita, con portiere in maglia colorata"},
@@ -228,7 +236,9 @@
   {"flickr": "55616007850", "url": "https://live.staticflickr.com/65535/55616007850_24ca152ef1_b.jpg", "credito": "© FSGC / Onofri", "partita": "Domagnano – Tre Penne", "giornata": 7, "tipo": "squadra"},
   {"flickr": "55650326503", "url": "https://live.staticflickr.com/65535/55650326503_c3b61fdf17_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
   {"flickr": "55650394094", "url": "https://live.staticflickr.com/65535/55650394094_e371cbac43_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Fiorentino", "giornata": 9, "tipo": "squadra"},
-  {"flickr": "55684160255", "url": "https://live.staticflickr.com/65535/55684160255_6f5488d19d_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Tre Penne – Cosmos", "giornata": 12, "tipo": "squadra"}
+  {"flickr": "55684160255", "url": "https://live.staticflickr.com/65535/55684160255_6f5488d19d_b.jpg", "credito": "© FSGC / Caminiti", "partita": "Tre Penne – Cosmos", "giornata": 12, "tipo": "squadra"},
+  {"flickr": "55710431662", "url": "https://live.staticflickr.com/65535/55710431662_301504face_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Juvenes Dogana", "giornata": 14, "tipo": "squadra"},
+  {"flickr": "55711827185", "url": "https://live.staticflickr.com/65535/55711827185_82d59e45dc_b.jpg", "credito": "© FSGC / Mularoni", "partita": "Tre Penne – Juvenes Dogana", "giornata": 14, "tipo": "squadra"}
  ],
  "virtus": [
   {"flickr": "55528395597", "url": "https://live.staticflickr.com/65535/55528395597_6c26032869_b.jpg", "credito": "© FSGC / Montanari", "partita": "Virtus – Cosmos", "giornata": 1, "tipo": "squadra", "centro": 0.5, "qualita": 3, "nota": "Virtus in maglia grigia in posa con staff"},

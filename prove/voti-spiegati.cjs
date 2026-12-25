@@ -98,7 +98,7 @@ const num = (s) => Number(String(s).replace('+', '').replace('−', '-').replace
   et(/si cambia a ogni giornata/.test(spenti.nota) && /6ª/.test(spenti.nota), `e una riga dice quando si sceglie quello della prossima ("${spenti.nota}")`);
   const sezione = await p.evaluate(() => {
     const box = document.querySelector('.voti-spiegati'); if (!box) return null;
-    const dopoPanchina = !!document.querySelector('.bench') && (document.querySelector('.bench').compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING) > 0;
+    const dopoPanchina = !!document.querySelector('.panca') && (document.querySelector('.panca').compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING) > 0;
     const righe = [...box.querySelectorAll('.vr')].map((r) => ({ nome: r.querySelector('.nm b')?.innerText, fv: r.querySelector('.fv')?.innerText, cap: r.querySelector('.fv')?.classList.contains('cap') }));
     const dettagli = [...box.querySelectorAll('.vb')].map((vb) => ({ on: vb.classList.contains('on'),
       voci: [...vb.querySelectorAll(':scope > div:not(.tot)')].map((d) => [d.querySelector('span')?.innerText.split('\n')[0], d.lastElementChild?.innerText]),

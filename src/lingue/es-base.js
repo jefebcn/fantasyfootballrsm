@@ -185,7 +185,7 @@ export const BASE = {
   '{n} ore': '{n} horas',
   'meno di un\'ora': 'menos de una hora',
   'Giornata {n}: manca la formazione': 'Fecha {n}: falta tu alineación',
-  'Si chiude fra {quando}. Senza consegna la partita è persa 0-3 a tavolino.': 'Cierra en {quando}. Si no la entregas, pierdes el partido en mesa: 0-3.',
+  'Si chiude fra {quando}. Senza formazione la giornata è persa.': 'Cierra en {quando}. Sin alineación pierdes la fecha.',
 
   // pezzi comuni (src/ui.js)
   'posizione invariata': 'posición sin cambios',

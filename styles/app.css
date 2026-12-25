@@ -860,7 +860,10 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .rl-d{background:var(--ruolo-d);color:#0C2418}
 .rl-c{background:var(--ruolo-c);color:#fff}
 .rl-a{background:var(--ruolo-a);color:#fff}
-:root[data-theme="dark"] .rl-c,:root:not([data-theme="light"]) .rl-c{color:#16202E}
+:root[data-theme="dark"] .rl-c{color:#16202E}
+/* il blu del centrocampo si schiarisce solo al buio: fuori da qui la lettera
+   scura finiva anche sul blu pieno del tema chiaro (contrasto 3,6) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rl-c{color:#16202E}}
 
 /* riga voto */
 .vlist{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-card);overflow:hidden}
@@ -945,7 +948,7 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .line:first-of-type{padding-top:12px}
 .slot{display:flex;flex-direction:column;align-items:center;gap:5px;width:74px;position:relative;cursor:pointer}
 .slot .av{width:50px;height:54px;border-radius:0;background:transparent;box-shadow:none;display:grid;place-items:center;position:relative}
-.slot .av .rl{position:absolute;bottom:2px;right:-2px;width:19px;height:19px;font-size:9.5px;border:2px solid #fff}
+.slot .av .rl{position:absolute;bottom:2px;right:-2px;width:19px;height:19px;font-size:11px;border:2px solid #fff}
 .slot .av .cap{position:absolute;top:-2px;left:-2px;width:19px;height:19px;border-radius:50%;background:var(--c-oro-400);color:var(--c-titano-900);font:800 10px var(--font-display);display:grid;place-items:center;border:2px solid #fff;z-index:2}
 /* Targhetta col nome, come sui campi delle formazioni: il testo bianco sul
    verde chiaro del prato stava a meno di 3 di contrasto. */
@@ -962,29 +965,26 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .fase-punti{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:4px}
 .fase-punti span{font-size:12px;color:var(--text-muted)}
 .fase-punti b{font-family:var(--font-display);font-size:22px;font-variant-numeric:tabular-nums}
-.slot b{font:600 10.5px var(--font-body);text-align:center;line-height:1;white-space:nowrap;overflow:hidden;
+.slot b{font:600 11px var(--font-body);text-align:center;line-height:1;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;max-width:74px;background:rgba(9,32,20,.78);border-radius:6px;padding:3px 7px}
 /* la fantamedia sotto il nome (Alex, 23/10): verde da 7, rossa sotto il 6 */
-.slot .fm{font:700 9.5px/1 var(--font-data);font-style:normal;color:#fff;background:rgba(9,32,20,.62);border-radius:5px;padding:2px 5px;margin-top:-2px;white-space:nowrap}
-.slot .fm.fm-su{background:#1E8E4E}
+.slot .fm{font:700 11px/1 var(--font-data);font-style:normal;color:#fff;background:rgba(9,32,20,.62);border-radius:5px;padding:2px 5px;margin-top:-2px;white-space:nowrap}
+.slot .fm.fm-su{background:#1A7F45}
 .slot .fm.fm-giu{background:#B4363A}
 .slot .fm.fm-nd{opacity:.7}
 /* con chi gioca (storia «Dite la vostra», 10/11): sotto la fantamedia, piu' piccolo */
-.slot .avv{font:600 9px/1 var(--font-data);font-style:normal;color:rgba(255,255,255,.92);background:rgba(9,32,20,.5);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.slot .avv{font:600 11px/1 var(--font-data);font-style:normal;color:rgba(255,255,255,.92);background:rgba(9,32,20,.5);border-radius:5px;padding:2px 5px;white-space:nowrap}
 .slot .avv.riposo{opacity:.7}
 /* Con la partita sotto ogni giocatore la riga cresce di 16px: il campo si allunga
    quanto basta perche' le figure della riga sotto (alte fino a 81px) non coprano
    le scritte di quella sopra (Alex, 10/11: «non deve esserci sovrapposizione»). */
 .pitch.con-avv{aspect-ratio:auto;min-height:0;gap:30px;justify-content:flex-start}
 .avv-t{font-weight:600}
-.tribuna .fm{font:700 10px/1 var(--font-data);font-style:normal;color:var(--text-muted);padding:2px 5px;border-radius:5px}
 /* Verde e rosso dei fantavoti leggibili su tutti e due i temi (audit-ux,
    15/11: contrasto 2,9-3,8 contro 4,5): piu' scuri in chiaro, piu' chiari in scuro. */
 :root{--fm-su:#13703B;--fm-giu:#A82A30}
 :root[data-theme="dark"]{--fm-su:#5BD493;--fm-giu:#FF8A8E}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fm-su:#5BD493;--fm-giu:#FF8A8E}}
-.tribuna .fm.fm-su{background:color-mix(in srgb,var(--fm-su) 14%,transparent);color:var(--fm-su)}
-.tribuna .fm.fm-giu{background:color-mix(in srgb,var(--fm-giu) 13%,transparent);color:var(--fm-giu)}
 .fm-t{font-weight:700;color:var(--text)}
 .fm-t.fm-su,.fm-nota .fm-su{color:var(--fm-su)}
 .fm-t.fm-giu,.fm-nota .fm-giu{color:var(--fm-giu)}
@@ -1099,6 +1099,11 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
   color:var(--on-accent-soft);background:var(--accent-soft);border-radius:5px;padding:3px 0;text-align:center;
   letter-spacing:-.02em}
 .bench .br .primo.no{background:transparent}
+/* «Conferma formazione» sempre in vista mentre c'e' da consegnare */
+.conferma{display:flex;flex-direction:column;gap:12px}
+.conferma.fissa{position:sticky;bottom:-16px;z-index:5;margin:0 -16px;padding:14px 16px 12px;gap:8px;
+  background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+body:has(.conferma.fissa) .toast{bottom:calc(142px + var(--riserva-basso))}
 .bench .br .acts{display:flex;gap:2px;flex:none}
 .bench .br .rm:disabled{opacity:.3;cursor:default}
 .bench .br .rm:disabled:active{background:transparent}
@@ -1126,14 +1131,17 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .cambio-testa .av-w{width:44px;height:52px}
 .cambio-testa > span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cambio-testa b{font-size:18px;font-weight:700;line-height:1.15}
-.cambio-testa > span > span{font-size:12px;color:var(--text-muted)}
+.cambio-testa > span:not(.av-w) > span{font-size:13px;color:var(--text-muted)}
 .fascia{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
 .fascia .chip{gap:6px;font-weight:700;font-size:13px}
 .cambio-domanda{margin:10px 0 0}
 .pl-gruppo{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:14px 4px 2px}
-.plist.cambio button{grid-template-columns:auto minmax(0,1fr) auto;padding:9px 4px}
-.plist.cambio b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plist.cambio button > span > span{font-size:12px}
+.plist.cambio button{grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:7px 4px;min-height:64px}
+.plist.cambio .av-w{width:40px;height:50px}
+.plist.cambio .av-w .rl{width:18px;height:18px;font-size:10.5px}
+.plist.cambio strong{color:var(--text);font-weight:700}
+.plist.cambio b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist.cambio button > span:not(.av-w) > span{font-size:13px}
 .plist .tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap;
   background:var(--surface-2);color:var(--text-muted)}
 .plist .tag.panca{background:var(--accent-soft);color:var(--on-accent-soft)}
@@ -1151,19 +1159,59 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:4px 0}
 .copertura i:last-of-type{margin-right:6px}
 .a-btn.completa{margin-top:10px}
 /* la tribuna: chi non e' convocato, a portata di tocco */
-.tribuna{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tribuna button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 4px 8px;border:0;
-  border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-card);color:inherit;font:inherit;cursor:pointer}
-.tribuna button:active{background:var(--surface-2)}
-.tribuna b{font-size:11.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tribuna .q{font-family:var(--font-data);font-size:10px;color:var(--text-muted)}
-.tribuna .squal{margin:0}
+/* LE CARTE di panchina e tribuna (Alex, 25/12): personaggio, nome, fantamedia
+   e partita. Un tocco cambia, i puntini si trascinano. */
+.panca,.tribuna{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.carta{position:relative;min-width:0;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-card);transition:opacity .15s,box-shadow .15s}
+.carta-t{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:100%;height:100%;min-width:0;padding:12px 4px 9px;
+  border:0;border-radius:inherit;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+div.carta-t{cursor:default}
+button.carta-t:active{background:var(--surface-2)}
+button.carta-t:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.carta .av-w{width:46px;height:60px}
+/* il personaggio sta tutto dentro la carta, alto uguale agli altri */
+.carta .av-cal,.plist.cambio .av-cal,.ombra-carta .av-cal{max-width:135%;max-height:100%}
+.carta .av-w .rl{top:-7px;left:-17px;right:auto;bottom:auto;width:21px;height:21px;font-size:11px}
+.carta b{font-size:12.5px;font-weight:700;line-height:1.15;max-width:100%;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carta .fm,.plist .fm{font:700 11px/1 var(--font-data);font-style:normal;color:var(--text-muted);background:var(--surface-2);padding:3px 6px;border-radius:6px;white-space:nowrap}
+.carta .fm.fm-su,.plist .fm.fm-su{background:color-mix(in srgb,var(--fm-su) 14%,transparent);color:var(--fm-su)}
+.carta .fm.fm-giu,.plist .fm.fm-giu{background:color-mix(in srgb,var(--fm-giu) 13%,transparent);color:var(--fm-giu)}
+.carta .avv{font:600 11px/1 var(--font-data);font-style:normal;color:var(--text-muted);white-space:nowrap}
+.carta .squal{margin:0;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.carta .fvc{font:700 12px/1 var(--font-data);font-style:normal;color:var(--text)}
+/* 1º e 2º: chi entra prima fra le riserve dello stesso ruolo */
+.carta .num{position:absolute;top:27px;left:5px;font:700 11px/1 var(--font-data);font-style:normal;color:var(--text-muted)}
+/* i puntini: si vedono piccoli, si prendono grandi (44 punti) */
+.presa{position:absolute;top:0;right:0;width:44px;height:44px;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.presa::before{content:'';position:absolute;top:9px;right:8px;width:11px;height:16px;opacity:.55;
+  background:radial-gradient(circle,var(--text-muted) 1.6px,transparent 1.9px) 0 0/5.5px 5.5px}
+.carta.vuota{background:transparent;box-shadow:inset 0 0 0 1.5px var(--border-strong)}
+.carta.vuota .carta-t{justify-content:center;min-height:104px}
+.carta.vuota b{color:var(--text-muted);font-weight:600}
+.carta .av-ph{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--border-strong);color:var(--text-muted);font-size:19px;display:grid;place-items:center}
+/* mentre si trascina: acceso dove si puo' lasciare, spento il resto */
+.trascina .carta:not(.qui),.trascina .slot:not(.qui){opacity:.4}
+.trascina .carta.qui{box-shadow:0 0 0 2px var(--primary)}
+.trascina .slot.qui .av{outline:2px dashed #fff;outline-offset:3px;border-radius:12px}
+.trascina .carta.sopra{background:var(--primary-soft);box-shadow:0 0 0 3px var(--primary)}
+.trascina .slot.sopra .av{outline:3px solid var(--c-lime)}
+.ombra-carta{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px 8px;
+  border-radius:14px;background:var(--surface);box-shadow:0 12px 30px rgba(4,31,51,.35);color:var(--text)}
+.ombra-carta b{font-size:12.5px;font-weight:700}
+.sec-panca{align-items:center}
+.sec-panca > span{margin-left:auto}
+.come-panca{display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 8px 0 11px;border:0;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font:700 12px var(--font-body);cursor:pointer;white-space:nowrap}
+.come-lista{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:14px}
+.come-lista li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45}
+.come-lista li > b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary-ink);font-size:13px}
+.altri-ruoli{margin-top:14px;border-top:1px solid var(--border)}
+.altri-ruoli summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 4px;font-size:13.5px;font-weight:600;cursor:pointer;list-style:none}
+.altri-ruoli summary::-webkit-details-marker{display:none}
+.altri-ruoli[open] summary .ic{transform:rotate(90deg)}
 /* chi si e' appena mosso: un battito, cosi' si vede dov'e' finito */
 @keyframes appena{0%{transform:scale(1.14)}60%{transform:scale(.97)}100%{transform:none}}
-@keyframes appena-riga{0%{background:var(--primary-soft)}100%{background:transparent}}
-.slot.appena .av,.tribuna .appena{animation:appena .45s ease-out}
-.bench .br.appena{animation:appena-riga 1.2s ease-out}
-@media (prefers-reduced-motion:reduce){.slot.appena .av,.tribuna .appena,.bench .br.appena{animation:none}}
+.slot.appena .av,.carta.appena{animation:appena .45s ease-out}
+@media (prefers-reduced-motion:reduce){.slot.appena .av,.carta.appena{animation:none}.carta{transition:none}}
 .nota{margin:2px 2px 8px;line-height:1.45}
 .nota b{color:var(--text);font-weight:600}
 

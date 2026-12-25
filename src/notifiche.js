@@ -217,7 +217,7 @@ export async function avvisaFormazione(p, { giaAvvisato, segna }) {
   const quando = ore >= 24 ? t('{n} giorni', { n: Math.floor(ore / 24) }) : ore >= 1 ? t('{n} ore', { n: ore }) : t('meno di un\'ora');
   try {
     await reg.showNotification(t('Giornata {n}: manca la formazione', { n: p.giornata }), {
-      body: t('Si chiude fra {quando}. Senza consegna la partita è persa 0-3 a tavolino.', { quando }),
+      body: t('Si chiude fra {quando}. Senza formazione la giornata è persa.', { quando }),
       tag: `formazione-${p.giornata}`,       // una sola, e si sostituisce
       renotify: false,
       icon: './icons/icon-192.png',

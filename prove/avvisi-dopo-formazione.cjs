@@ -56,7 +56,7 @@ async function prova(b, { email, risposta, primaNo }) {
     await p.click('#sheet [data-push="si"]'); await w(1200);
     et(await p.evaluate(() => window.__chiesto === 1), '«Sì» apre la finestra del telefono, una volta');
     et(!(await scheda()), 'e la scheda si chiude');
-    await p.click('[data-down="0"]'); await w(600); await p.click('#confirm'); await w(1200);
+    await p.click('[data-bench="0"]'); await w(400); await p.click('#sheet [data-m="panca"]'); await w(600); await p.click('#confirm'); await w(1200);
     et(!(await scheda()), 'col permesso dato, al salvataggio dopo non si chiede più');
     et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
     await chiusura();
@@ -68,7 +68,7 @@ async function prova(b, { email, risposta, primaNo }) {
     await p.click('#sheet [data-push="no"]'); await w(800);
     et(!(await scheda()), '«Non ora» la chiude');
     et(await p.evaluate(() => !window.__chiesto), 'e non apre la finestra del telefono');
-    await p.click('[data-down="0"]'); await w(600); await p.click('#confirm'); await w(1200);
+    await p.click('[data-bench="0"]'); await w(400); await p.click('#sheet [data-m="panca"]'); await w(600); await p.click('#confirm'); await w(1200);
     et(!(await scheda()), 'al salvataggio dopo non torna (due settimane di pausa)');
     et(errori.length === 0, `nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
     await chiusura();

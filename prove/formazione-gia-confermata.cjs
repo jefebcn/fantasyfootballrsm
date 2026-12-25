@@ -47,7 +47,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.click('#confirm'); await w(900);
   et(await consegnate() === n, 'toccarlo non consegna un\'altra volta');
 
-  await p.click('[data-down="0"]'); await w(900);
+  await p.click('[data-bench="0"]'); await w(400); await p.click('#sheet [data-m="panca"]'); await w(900);
   const cambiata = await tasto();
   et(/conferma modifiche/i.test(cambiata.testo) && !cambiata.gia, `cambiata la panchina chiede di confermare le modifiche («${cambiata.testo}»)`);
   await p.click('#confirm'); await w(1200);

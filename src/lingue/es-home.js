@@ -66,6 +66,7 @@ export const HOME = {
   '{n} ore': '{n} horas',
   'meno di un\'ora': 'menos de una hora',
   'Giornata {n}: manca la formazione': 'Fecha {n}: falta tu alineación',
+  'Si chiude fra {quando}. Senza consegna la giornata vale zero (art. 8.4).': 'Cierra en {quando}. Si no entregas la alineación, la fecha vale cero (art. 8.4).',
   'Si chiude fra {quando}. Senza consegna la partita è persa 0-3 a tavolino (art. 8.4).': 'Cierra en {quando}. Si no entregas la alineación, el partido se pierde en mesa: 0-3 (art. 8.4).',
   'Voti della giornata {n}': 'Puntajes de la fecha {n}',
   'Punteggi in arrivo mano a mano che il Giudice inserisce gli eventi': 'Los puntajes llegan a medida que el Juez carga los eventos',

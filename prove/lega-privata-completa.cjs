@@ -99,6 +99,8 @@ function votoAtteso(pid, ruolo) {
     const t = await (await route.fetch()).text();
     await route.fulfill({ contentType: 'text/javascript', body: t.replace(/(\[(\d+),[^\n]*?),(?:null|\d+),(?:null|\d+)\]/g, (m, testa, g) => (+g >= taglia ? `${testa},null,null]` : m)) });
   });
+  // Il 7/10 nessuno aveva ancora lasciato il campionato (mercato d'inverno, src/partiti.js).
+  await ctx.route('**/partiti.js*', (route) => route.fulfill({ contentType: 'text/javascript', body: 'export const PARTITI = {};' }));
   await ctx.route('**/eventi-dati.js*', async (route) => {
     const t = await (await route.fetch()).text();
     await route.fulfill({ contentType: 'text/javascript', body: t.split('\n').filter((r) => { const g = r.match(/^\s*\{g:(\d+),/); return !g || +g[1] < taglia; }).join('\n') });

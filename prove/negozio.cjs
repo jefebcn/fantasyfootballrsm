@@ -326,7 +326,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     const n = S.base.matchdays.find((m) => new Date(m.lockAt) > new Date()).number;
     const lu = S.lineupFor(n, S.me().id);
     const ruolo = S.playersById.get(lu.starters.find(Boolean)).role;
-    const fuori = () => S.base.players.filter((g) => !S.rosterIds(S.me().id).includes(g.id) && g.role === ruolo).sort((a, b) => a.quotation - b.quotation);
+    const fuori = () => S.base.players.filter((g) => g.isActive !== false && !S.rosterIds(S.me().id).includes(g.id) && g.role === ruolo).sort((a, b) => a.quotation - b.quotation);
     // la rosa torna a 25 (se no la regola della rosa completa parla per prima)
     const preso = await S.compraGiocatore(fuori()[0].id).then(() => true, () => false);
     const venduto = fuori()[0];

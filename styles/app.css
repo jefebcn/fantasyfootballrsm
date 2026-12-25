@@ -329,9 +329,6 @@ button.nz-posto{cursor:pointer}
 .nz-carta:disabled:not(.mia) .av-w,.nz-carta:disabled:not(.mia) .stemma{opacity:.45;filter:grayscale(.6)}
 .nz-carta:disabled:not(.mia) .prezzo{background:var(--surface-sunk);color:var(--text-muted)}
 .nz-carta:disabled:not(.mia) .prezzo i{display:none}
-.come-lista{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:14px}
-.come-lista li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45}
-.come-lista li > b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary-ink);font-size:13px}
 /* la proposta di «Completa per me» */
 .nz-proposta{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px;margin:8px 0 4px}
 .nz-proposta > div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}

@@ -59,23 +59,28 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.screenshot({ path: `${USCITA}/economici-home.png` });
 
   await p.evaluate(() => { location.hash = '#/negozio'; }); await w(900);
-  const quando = await p.evaluate(() => document.querySelector('.neg-quando')?.innerText.replace(/\n/g, ' ') || '');
-  et(/riparazione, dal 1 febbraio al 6 febbraio/.test(quando), `dice quando si riapre il mercato, saltando la finestra che si sovrappone ("${quando}")`);
   await p.screenshot({ path: `${USCITA}/economici-inizio.png` });
+  await p.click('[data-come]'); await w(300);
+  const quando = await p.evaluate(() => [...document.querySelectorAll('#sheet li')].pop()?.innerText.replace(/\n/g, ' ') || '');
+  et(/riparazione, dal 1 febbraio al 6 febbraio/.test(quando), `dice quando si riapre il mercato, saltando la finestra che si sovrappone ("${quando}")`);
+  await p.click('[data-sheet-chiudi]'); await w(300);
 
   // --- con tutti i crediti l'elenco si allunga
+  await p.click('[data-ruolo="C"]'); await w(300);
   const prima = await p.evaluate(() => document.querySelectorAll('[data-compra]').length);
   await p.click('[data-ancora]'); await w(300);
   const piu = await p.evaluate(() => document.querySelectorAll('[data-compra]').length);
-  et(prima === 80 && piu === 160, `«Mostra altri» ne aggiunge 80 (${prima} → ${piu})`);
+  et(prima === 30 && piu === 60, `«Mostra altri» ne aggiunge 30 (${prima} → ${piu})`);
 
-  // --- si comprano sempre i piu' cari che entrano: non ci si ferma mai
+  // --- si comincia dagli attaccanti, sempre i piu' cari che entrano; a ruolo
+  // pieno la schermata passa da sola al prossimo: non ci si ferma mai
+  await p.click('[data-ruolo="A"]'); await w(300);
   let fermo = null, foto = false;
   for (let i = 0; i < 25; i++) {
     const r = await p.evaluate(() => {
       const x = document.querySelector('[data-compra]:not([disabled])');
       if (x) x.click();
-      return { ha: !!x, testa: document.querySelector('.neg-testa').innerText.replace(/\s+/g, ' ') };
+      return { ha: !!x, testa: document.querySelector('.nz-testa').innerText.replace(/\s+/g, ' ') };
     });
     if (!r.ha) { fermo = r.testa; break; }
     await w(90);
@@ -86,6 +91,21 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   }
   const fine = await p.evaluate(async () => { const S = await import('/src/state.js'); const n = S.negozio(); return { mancanti: n.mancanti, crediti: n.crediti }; });
   et(!fermo && fine.mancanti === 0, `comprando dai più cari si arriva a 25 senza restare fermi (${fermo ? `fermo a: ${fermo}` : `restano ${fine.crediti} crediti`})`);
+
+  // --- «Completa per me»: si vede la proposta, poi si compra tutta in un colpo
+  await p.evaluate(async () => { const S = await import('/src/state.js'); for (const id of S.rosterIds(S.me().id).slice(0, 18)) await S.vendiGiocatore(id); }); await w(500);
+  const crPrima = await p.evaluate(async () => { const S = await import('/src/state.js'); return S.negozio(); });
+  et(crPrima.mancanti === 18, `tolti 18 giocatori tornano i crediti (${crPrima.crediti})`);
+  await p.click('[data-auto]'); await w(500); await p.screenshot({ path: `${USCITA}/economici-proposta.png` });
+  const prop = await p.evaluate(() => ({ n: document.querySelectorAll('.nz-proposta > div').length, rosa: document.querySelector('.nz-barra b').textContent, fig: [...document.querySelectorAll('.nz-proposta .av-fig')].every((x) => x.getBoundingClientRect().height > 20 && x.getBoundingClientRect().bottom <= x.parentElement.getBoundingClientRect().bottom + 1) }));
+  et(prop.n === 18 && prop.rosa === '7' && prop.fig, `la proposta mostra i 18 che mancano e non compra ancora niente (${prop.rosa}/25)`);
+  await p.click('[data-prendi]'); await p.waitForFunction(() => !document.querySelector('#sheet.on'), null, { timeout: 20000 }).catch(() => {}); await w(400);
+  const auto = await p.evaluate(async () => { const S = await import('/src/state.js'); const n = S.negozio(); const db = JSON.parse(localStorage.getItem('fcs:mock')).tables.rosters.filter((r) => !r.released_at).length; return { m: n.mancanti, c: n.crediti, per: n.per, db }; });
+  et(auto.m === 0 && auto.c >= 0 && auto.db === 25, `un tocco e la rosa e' completa, anche nel database (${auto.db}, restano ${auto.c} crediti)`);
+  // --- un tocco su chi hai gia' lo toglie, senza domande se non e' in una formazione
+  await p.evaluate(() => document.querySelector('.nz-carta.mia').click()); await w(600);
+  et(await p.evaluate(async () => (await import('/src/state.js')).negozio().mancanti) === 1, 'un tocco sulla carta viola e il giocatore esce');
+  await p.evaluate(() => document.querySelector('.neg-liberi [data-compra]').click()); await w(600);
 
   // --- a rosa completa la Home torna com'era: il personaggio sotto la copertina
   await p.evaluate(() => { location.hash = '#/'; }); await w(900);

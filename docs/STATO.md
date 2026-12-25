@@ -1,15 +1,17 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-18 sera · ultima chat: lega pubblica del ritorno (#453) e prove di grafiche «epiche» dei giocatori (Cremonini). Prima: tanti personaggi del futsal (#441, #447, #452, #454, #455). Malta → `docs/malta/STATO.md`. Futsal → `docs/futsal/STATO.md`.
+Aggiornato: 2026-12-25 · ultima chat: mercato d'inverno (#494), Buffer di Natale, lega «Second Half» dalla 15ª. Malta → `docs/malta/STATO.md`. Futsal → `docs/futsal/STATO.md`.
 
 ## Dove siamo
-- **Lega «Titano Open Season Second Half»** creata il 18/12 (id `7c438f2f-77d8-4b59-bc0e-585175571dfd`): pubblica, a punti, max 300, budget 500, nessun premio. Conta dalla 16ª (`dalla_giornata`) e ha il lucchetto fino al 24/12 alle 00:00 (`iscrizioni_dal`, migrazione 114). Alex è admin con «Chirinquito Ducks». Nella scheda c'è Tito in crociera; la «Open Season 1» ha Tito sugli sci.
+- **Mercato d'inverno** (online dal 25/12, #494): partiti De Biagi, Gregorio, Osayande (`src/partiti.js`), arrivati Gheller, Rama, Ugolini, Diego Arlotti (Libertas). Mercato di riparazione della lega pubblica: 4/1 9:00 – 9/1 14:50 e 1/2 9:00 – 6/2 14:50 (`finestre_mercato`, migrazione 117). Come si fa: `docs/RICETTE.md`.
+- **Lega «Titano Open Season Second Half»** (id `7c438f2f-77d8-4b59-bc0e-585175571dfd`): pubblica, iscrizioni aperte dal 24/12, max 300, budget 500. Parte dalla **15ª** (9/1, migrazione 118). Premi: Alex li vuole, ma nel database non ci sono ancora.
 - **Grafiche epiche dei giocatori**: il metodo che funziona è descritto in `docs/RICETTE.md` («Poster epico di un giocatore»). Prova fatta su Cremonini, design Canva `DAHeGg_4yu4` (livelli separati, modificabile da Alex). **Alex l'ha messa in pausa il 18/12**: «ci ripenseremo più avanti».
 - Personaggi futsal: dopo il 16/12 sono entrati Michelotti, Rastelli, Pasquali (nuovo disegno), Marzi, Busignani, Balducci, Tani nuovo e Cavalli. In calcio è entrato Pasolini.
 
 ## Aperto / in corso
 - **Marchio, regola da decidere (in pausa per scelta di Alex)**. CLAUDE.md dice corona e scritta «alti uguali e attaccati». Nelle storie dei gol (`social/gol/storia-gol.mjs`) la corona è staccata di ~17 px. Finché Alex non decide, non toccare nessuna delle due.
-- Coppia di Natale (sfida 3): chiude sab 19/12 alle 13:50.
+- Mercato: attesa di conferma per Scott Arlotti (Rimini) e Vandi (Diegaro); Marco Gasperoni Virtus → Academy (cambio di squadra dentro il campionato: da gestire senza toccare le giornate passate). Controllo automatico ogni mattina fino al 31/1.
+- Premi della «Second Half»: aspettiamo la lista da Alex.
 - Tre Torri in `/gioco/`, solo per il proprietario (`src/views/futsal.js`, database 107-108). Testi pubblici sul gioco «velati» finché non esce.
 - Personaggio di Nicola Molinari (academy_26): manca il consenso e manca «ok carica».
 - Link di Time Off (`instagram.com/_timeoff`) non confermato.
@@ -17,9 +19,8 @@ Aggiornato: 2026-12-18 sera · ultima chat: lega pubblica del ritorno (#453) e p
 - Ancora aperti da prima: PR #198 (marcatore delle storie dei gol), «Domagnano Futsal» 44, Matteo Guidi `f90001` aggiunto a mano.
 
 ## Prossimo passo consigliato
-- 24/12: controllare che il lucchetto della «Second Half» sparisca e che ci si possa iscrivere.
+- 4/1: controllare che il mercato di riparazione si apra; se la FSGC anticipa la 20ª prima di sab 6/2 15:00, accorciare la seconda finestra.
 - Dopo i referti della 14ª: classifica della Coppia e storia per la coppia vincitrice (2 magliette).
-- Sfida 4 Palleggi con Tito: apre il 20/12 alle 23 UTC.
 - Sponsor: primo resoconto al Matterello e a Time Off a metà gennaio.
 
 ## Decisioni recenti di Alex ancora valide
@@ -27,6 +28,7 @@ Aggiornato: 2026-12-18 sera · ultima chat: lega pubblica del ritorno (#453) e p
 - Personaggi: prima l'anteprima, il caricamento solo dopo «ok carica». Se Alex dice «verificato», basta anche se la riga è in «attesa».
 - Merge solo dopo «ok merge», database dopo «ok database», bucket dopo «ok carica».
 - Grafiche dei giocatori: volti e stemmi solo dalle foto vere, mai rifatti dall'AI. Non gli piace il mio montaggio fatto a mano (ritagli tagliati, proporzioni sbagliate).
+- Post e storie di @fantatitano: questa chat programma fino al 2/1, dal 3/1 li fa la chat delle grafiche (Alex, 24/12).
 - Premi di Natale tutti insieme alla fine. I dati del vincitore non vanno mai nei post.
 
 ## Attenzione

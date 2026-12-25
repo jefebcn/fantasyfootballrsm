@@ -9,7 +9,7 @@
 -- Chi e' sparito dal listone NON viene cancellato di proposito: e' gia' nella
 -- rosa di qualcuno, e cancellarlo lascerebbe rose con giocatori senza prezzo.
 --
--- 414 giocatori.
+-- 418 giocatori.
 
 insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('academy_1', 'P', 16, 'Giulianelli F.', 'SM Academy U22'),
@@ -425,7 +425,11 @@ insert into public.quotazioni (player_id, ruolo, quotazione, nome, club) values
   ('academy_31', 'C', 5, 'Onano F.', 'SM Academy U22'),
   ('lafiorita_26', 'C', 5, 'Brighi A.', 'La Fiorita'),
   ('pennarossa_27', 'C', 5, 'Conti L.', 'Pennarossa'),
-  ('faetano_27', 'P', 6, 'Alberto G.', 'Faetano')
+  ('faetano_27', 'P', 6, 'Alberto G.', 'Faetano'),
+  ('libertas_24', 'C', 5, 'Gheller L.', 'Libertas'),
+  ('libertas_25', 'C', 5, 'Rama A.', 'Libertas'),
+  ('libertas_26', 'A', 6, 'Ugolini E.', 'Libertas'),
+  ('libertas_27', 'D', 5, 'Arlotti D.', 'Libertas')
 on conflict (player_id) do update
   set ruolo = excluded.ruolo, quotazione = excluded.quotazione,
       nome = excluded.nome, club = excluded.club;

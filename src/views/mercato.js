@@ -94,7 +94,7 @@ export const mercato = {
         <div class="a-card a-rule"><span class="art">Qui no</span><p>In una lega aperta non ci sono svincolati: lo stesso giocatore può stare nella rosa di tutti, quindi non c'è nessuno da contendersi. La rosa si cambia dal <b>negozio</b>, finché il mercato è aperto.</p></div>
         <a class="a-btn" href="#/negozio" style="text-decoration:none">Vai al negozio</a>
         ${fuori.length ? `<div class="a-sec"><b>Fuori dal campionato</b><span>${fuori.length}</span></div>
-        <div class="vlist">${fuori.map((p) => `<a class="vr" href="#/giocatore/${esc(p.id)}" style="text-decoration:none">${roleChip(p.role)}<span class="nm"><b style="text-decoration:line-through">${esc(p.name)}</b><span>${esc(CB(p.id).name)} · rimosso d'ufficio</span></span><span class="fv sv">—</span></a>`).join('')}</div>` : ''}
+        <div class="vlist">${fuori.map((p) => `<a class="vr" href="#/giocatore/${esc(p.id)}" style="text-decoration:none">${roleChip(p.role)}<span class="nm"><b style="text-decoration:line-through">${esc(p.name)}</b><span>${esc(CB(p.id).name)} · ${p.verso ? `ora al ${esc(p.verso)}` : 'ha lasciato il campionato'}</span></span><span class="fv sv">—</span></a>`).join('')}</div>` : ''}
       </main>`;
     }
 

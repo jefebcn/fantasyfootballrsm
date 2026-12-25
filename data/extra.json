@@ -182,5 +182,33 @@
   "slug": "gallinetta-alberto",
   "club": "faetano",
   "ruolo": "P"
+ },
+ {
+  "slug": "gheller-lorenzo",
+  "club": "libertas",
+  "ruolo": "C",
+  "nome": "Lorenzo",
+  "cognome": "Gheller"
+ },
+ {
+  "slug": "rama-alex",
+  "club": "libertas",
+  "ruolo": "C",
+  "nome": "Alex",
+  "cognome": "Rama"
+ },
+ {
+  "slug": "ugolini-eugenio",
+  "club": "libertas",
+  "ruolo": "A",
+  "nome": "Eugenio",
+  "cognome": "Ugolini"
+ },
+ {
+  "slug": "arlotti-diego",
+  "club": "libertas",
+  "ruolo": "D",
+  "nome": "Diego",
+  "cognome": "Arlotti"
  }
 ]

@@ -113,6 +113,11 @@ export const HOME = {
   // negozio e lega pubblica
   '{nome} aperto': '{nome} abierto',
   'Mercato di riparazione': 'Mercado de pases',
+  'Mercato di riparazione dal {inizio} al {fine}': 'Mercado de pases del {inizio} al {fine}',
+  '{nome} ha lasciato il campionato': '{nome} dejó el campeonato',
+  '{n} tuoi giocatori hanno lasciato il campionato': '{n} de tus jugadores dejaron el campeonato',
+  'si cambia e tornano i crediti pagati': 'se cambia y vuelven los créditos pagados',
+  'Dal {inizio} al {fine} togli e compri liberamente': 'Del {inizio} al {fine} quitas y compras libremente',
   'Fino a {data}: togli e compra liberamente': 'Hasta el {data}: quita y compra libremente',
   'Rosa bloccata: mancano {n} crediti': 'Plantel bloqueado: faltan {n} créditos',
   'Per completarla togli un giocatore caro dal Negozio: ti tornano i crediti che l\'avevi pagato.': 'Para completarlo, quita un jugador caro en la Tienda: recuperas los créditos que pagaste por él.',

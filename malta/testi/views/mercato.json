@@ -16,7 +16,7 @@
   ["<span class=\"art\">Qui no</span><p>In una lega aperta non ci sono svincolati: lo stesso giocatore può stare nella rosa di tutti, quindi non c'è nessuno da contendersi. La rosa si cambia dal <b>negozio</b>, finché il mercato è aperto.</p>", "<span class=\"art\">Not here</span><p>An open league has no free agents: the same player can be in everyone’s squad, so there is nobody to fight over. You change your squad from the <b>shop</b>, while the transfer window is open.</p>"],
   [">Vai al negozio</a>", ">Go to the shop</a>"],
   ["<b>Fuori dal campionato</b>", "<b>Left the league</b>"],
-  [" · rimosso d'ufficio</span>", " · removed automatically</span>"],
+  ["`ora al ${esc(p.verso)}` : 'ha lasciato il campionato'", "`now at ${esc(p.verso)}` : 'has left the league'"],
   ["<b>${me.credits}</b> crediti<span class=\"small muted\">${impegnati ? ` · ${impegnati} impegnati in offerte` : ''}</span>", "<b>${me.credits}</b> credits<span class=\"small muted\">${impegnati ? ` · ${impegnati} tied up in bids` : ''}</span>"],
   ["<span class=\"small muted\">rosa ${S.rosterOf(me.id).length}/25</span>", "<span class=\"small muted\">squad ${S.rosterOf(me.id).length}/25</span>"],
   ["La prima offerta apre una finestra di <b>24 ore</b>. Dentro la finestra si rilancia, ma la finestra non si allunga: alla scadenza vince la più alta, a parità la prima arrivata.", "The first bid opens a <b>24-hour</b> window. You can outbid inside the window, but it is not extended: when it closes the highest bid wins, and on a tie the earliest one."],

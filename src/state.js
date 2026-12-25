@@ -1213,6 +1213,12 @@ export function finestraRiparazione() {
   const f = finestre.find((x) => new Date(x.inizio) <= t && t <= new Date(x.fine));
   return f ? { nome: f.nome || 'Mercato di riparazione', fine: new Date(f.fine) } : null;
 }
+/** La prossima finestra di riparazione non ancora aperta: { inizio, fine }, o null. */
+export function prossimaRiparazione() {
+  const t = now();
+  const f = finestre.filter((x) => new Date(x.inizio) > t).sort((a, b) => new Date(a.inizio) - new Date(b.inizio))[0];
+  return f ? { inizio: new Date(f.inizio), fine: new Date(f.fine) } : null;
+}
 export const prudente = () => !!interruttori.prudente;
 /*
  * I NOMI DEI GIOCATORI, SE SERVE (041). Due strumenti pronti e spenti, per
@@ -1324,6 +1330,8 @@ export function indisponibile(playerId, n = giornataDaSchierare()) {
  * l'indisponibilita'. { tipo: 'sq'|'inf'|'out', etichetta, sigla, motivo } o null.
  */
 export function fuori(playerId, n = giornataDaSchierare()) {
+  const via = playersById.get(playerId);
+  if (via?.isActive === false) return { tipo: 'out', etichetta: 'PARTITO', sigla: 'OUT', motivo: via.verso ? t('Ha lasciato il campionato: ora è al {club}', { club: via.verso }) : t('Ha lasciato il campionato') };
   const sq = squalifica(playerId, n);
   if (sq) return { tipo: 'sq', etichetta: 'SQUALIFICATO', sigla: 'SQ', motivo: sq.motivo };
   const ind = indisponibile(playerId, n);
@@ -2017,6 +2025,7 @@ function ritocca(fn) {
 }
 export async function compraGiocatore(playerId) {
   const p = playersById.get(playerId);
+  if (p?.isActive === false) throw new Error(t('Ha lasciato il campionato'));
   const annulla = ritocca((io) => {
     (base.rosters[io.id] ||= []).push({ playerId, pricePaid: p?.quotation ?? 0 });
     io.credits = (io.credits ?? 0) - (p?.quotation ?? 0);

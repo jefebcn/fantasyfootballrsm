@@ -772,8 +772,10 @@ export const dashboard = {
     return `<main class="a-body home">
       <div id="install-slot"></div>
       ${copertina(me, row, ph)}
-      ${invitoPersonaggio()}
-      ${invitoNegozio()}
+      ${/* Il personaggio si vede appena si apre l'app; ma a chi deve ancora
+           finire la rosa quel tasto viene prima: restava sotto la barra in
+           fondo allo schermo (Alex, 25/12). */ S.negozio()?.completa === false
+    ? invitoNegozio() + invitoPersonaggio() : invitoPersonaggio() + invitoNegozio()}
       ${/* Le 4 sfide di Natale (085), dal 2 al 24/12: sotto gli inviti, sopra la giornata */ riquadroNatale()}
       ${giornata}
       ${direttaCampionato()}

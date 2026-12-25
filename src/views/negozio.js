@@ -16,6 +16,9 @@ import { locale } from '../lingua.js';
  * Se qualcuno aggira la schermata, trova la stessa regola un livello sotto.
  */
 let q = '', ruolo = null, inCorso = null;
+/** Quanti se ne vedono: si riparte da 80 a ogni filtro, «Mostra altri» ne aggiunge 80. */
+const PASSO = 80;
+let quanti = PASSO;
 
 const euro = (n) => `${n}`;
 const crediti = (n) => plurale(n, t('credito'), t('crediti'));
@@ -45,16 +48,39 @@ export const negozio = {
       if (!n.manca[p.role]) return ['', t('hai già {n} {ruolo}', { n: n.quote[p.role], ruolo: ROLE_NAME[p.role].toLowerCase() })];
       if (p.quotation > n.crediti) return ['', t('crediti finiti')];
       // 038: la riserva per completare la rosa coi meno cari
-      if (n.crediti - p.quotation < n.riserva(p.role)) return ['', t('riserva crediti')];
+      if (n.crediti - p.quotation < n.riserva(p.role, p.id)) return ['', t('riserva crediti')];
       return ['libero', ''];
     };
 
     let list = S.base.players.filter((p) => p.isActive !== false && !p.doppioneDi
       && (!ruolo || p.role === ruolo)
       && (!q || p.name.toLowerCase().includes(q) || p.firstName.toLowerCase().includes(q)));
-    list = list.sort((a, b) => b.quotation - a.quotation).slice(0, 80);
+    // PRIMA CHI PUOI PRENDERE (Alex, 25/12). L'elenco si fermava agli 80 piu'
+    // cari: con pochi crediti erano tutti spenti, e i giocatori da 5 crediti
+    // non si vedevano in nessun modo. Chi si puo' comprare adesso sta in cima,
+    // dal piu' caro; gli altri dopo, spenti, col motivo.
+    list = list.sort((a, b) => b.quotation - a.quotation).map((p) => ({ p, stato: compra(p) }));
+    const liberi = list.filter((x) => x.stato[0] === 'libero');
+    const altri = list.filter((x) => x.stato[0] !== 'libero');
+    const visti = liberi.slice(0, quanti);
+    const vistiAltri = altri.slice(0, Math.max(0, quanti - liberi.length));
+    const riga = ({ p, stato: [stato, perche] }) => {
+      const cb = S.clubsById.get(p.clubId);
+      return `<div class="vr${stato === 'dentro' ? ' neg-dentro' : ''}">${faccia(p, cb)}
+        <span class="nm"><b>${esc(p.name)}</b><span>${esc(cb.name)} · ${p.role}${perche ? ` · <i>${esc(perche)}</i>` : ''}</span></span>
+        <span class="fv" style="font-size:14px">${p.quotation}</span>
+        ${stato === 'dentro'
+    ? `<span class="neg-ok">${icon('check', 'ic sm')}</span>`
+    : `<button class="chip neg-piu" data-compra="${esc(p.id)}" ${stato ? '' : 'disabled'} aria-label="${t('Compra {nome}', { nome: esc(p.name) })}">${inCorso === p.id ? '…' : '+'}</button>`}
+      </div>`;
+    };
 
     const quando = n.chiude ? quandoDi(n.chiude) : null;
+    // Dopo la prima giornata la rosa si riapre solo nella riparazione: se le
+    // date ci sono si dicono, invece di «resta quella per tutta la stagione».
+    const rip = n.chiude ? S.prossimaRiparazione(n.chiude) : null;
+    const giornoDi = (d) => d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
+    const finoA = { quando: quando ? `<b>${quando}</b>` : t('l\'inizio della tua prima giornata'), comincia: n.giornata ? t(', quando comincia la {n}ª giornata', { n: n.giornata }) : '' };
 
     return `<main class="a-body">
       <div class="neg-testa">
@@ -69,7 +95,9 @@ export const negozio = {
     // Il testo dentro UN solo elemento: .neg-quando e' una riga flex, e un
     // <b> lasciato figlio diretto diventa un riquadro a se' con lo spazio
     // intorno — sullo schermo usciva "alle 13:00 , quando comincia".
-    ? `<p class="neg-quando">${icon('clock', 'ic sm')}<span>${t('Puoi cambiare la rosa fino a {quando}{comincia}. Poi resta quella per tutta la stagione.', { quando: quando ? `<b>${quando}</b>` : t('l\'inizio della tua prima giornata'), comincia: n.giornata ? t(', quando comincia la {n}ª giornata', { n: n.giornata }) : '' })}</span></p>`
+    ? `<p class="neg-quando">${icon('clock', 'ic sm')}<span>${rip
+      ? t('Puoi cambiare la rosa fino a {quando}{comincia}. Dopo si cambia solo nel mercato di riparazione, dal {inizio} al {fine}.', { ...finoA, inizio: giornoDi(rip.inizio), fine: giornoDi(rip.fine) })
+      : t('Puoi cambiare la rosa fino a {quando}{comincia}. Poi resta quella per tutta la stagione.', finoA)}</span></p>`
     : n.compra
     // 037: la finestra e' passata ma la rosa e' a meta'. Si compra solo
     // quello che manca, e senza rosa intera la formazione non si consegna.
@@ -91,24 +119,20 @@ export const negozio = {
       <p class="small muted nota">${t('Il modulo non si sceglie qui: con {p} portieri, {d} difensori, {c} centrocampisti e {a} attaccanti giochi con tutti ({moduli}), e lo cambi a ogni giornata in Formazione.', { p: n.quote.P, d: n.quote.D, c: n.quote.C, a: n.quote.A, moduli: S.rules().modules.join(', ') })}</p>
       <div class="topbar" style="padding-top:0"><input class="field-input" id="q" placeholder="${t('Cerca un giocatore')}" value="${esc(q)}" autocomplete="off" style="flex:1"></div>
       <div class="chips sticky"><button class="chip${!ruolo ? ' on' : ''}" data-ruolo="">${t('Tutti')}</button>${['P', 'D', 'C', 'A'].map((r) => `<button class="chip${ruolo === r ? ' on' : ''}" data-ruolo="${r}">${r}${n.manca[r] ? ` <i>${n.manca[r]}</i>` : ''}</button>`).join('')}</div>
-      <div class="vlist">${list.map((p) => {
-    const cb = S.clubsById.get(p.clubId); const [stato, perche] = compra(p);
-    return `<div class="vr${stato === 'dentro' ? ' neg-dentro' : ''}">${faccia(p, cb)}
-        <span class="nm"><b>${esc(p.name)}</b><span>${esc(cb.name)} · ${p.role}${perche ? ` · <i>${esc(perche)}</i>` : ''}</span></span>
-        <span class="fv" style="font-size:14px">${p.quotation}</span>
-        ${stato === 'dentro'
-    ? `<span class="neg-ok">${icon('check', 'ic sm')}</span>`
-    : `<button class="chip neg-piu" data-compra="${esc(p.id)}" ${stato ? '' : 'disabled'} aria-label="${t('Compra {nome}', { nome: esc(p.name) })}">${inCorso === p.id ? '…' : '+'}</button>`}
-      </div>`;
-  }).join('')}</div>
+      ${visti.length ? `<div class="vlist neg-liberi">${visti.map(riga).join('')}</div>` : ''}
+      ${vistiAltri.length ? `<div class="a-sec neg-altri"><b>${t('Gli altri')}</b><span>${t('adesso non li puoi prendere')}</span></div>
+      <div class="vlist">${vistiAltri.map(riga).join('')}</div>` : ''}
+      ${visti.length + vistiAltri.length < list.length ? `<button class="a-btn sec neg-ancora" data-ancora>${t('Mostra altri')}</button>` : ''}
+      ${list.length ? '' : `<p class="small muted nota">${t('Nessun giocatore con questo nome.')}</p>`}
     </main>`;
   },
   mount(root, ctx) {
     const inp = root.querySelector('#q');
-    if (inp) inp.oninput = () => { q = inp.value.trim().toLowerCase(); ctx.render(); const c = root.querySelector('#q'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } };
+    if (inp) inp.oninput = () => { q = inp.value.trim().toLowerCase(); quanti = PASSO; ctx.render(); const c = root.querySelector('#q'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } };
     root.querySelector('main').addEventListener('click', async (e) => {
       const r = e.target.closest('[data-ruolo]');
-      if (r) { ruolo = r.dataset.ruolo || null; ctx.render(); return; }
+      if (r) { ruolo = r.dataset.ruolo || null; quanti = PASSO; ctx.render(); return; }
+      if (e.target.closest('[data-ancora]')) { quanti += PASSO; ctx.render(); return; }
       const c = e.target.closest('[data-compra]');
       if (c && !c.disabled) {
         inCorso = c.dataset.compra; c.disabled = true;

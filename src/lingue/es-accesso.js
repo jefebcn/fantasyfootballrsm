@@ -200,8 +200,8 @@ export const ACCESSO = {
   'Si fa l\'asta, 500 crediti a testa. Poi il mercato degli svincolati.':
     'Se hace la subasta, 500 créditos por persona. Después, el mercado de libres.',
   'Ogni settimana': 'Cada semana',
-  'Schieri la formazione entro le 15 del giorno della prima partita.':
-    'Entregas la alineación antes de las 15 del día del primer partido.',
+  'Schieri la formazione fino a 10 minuti prima della prima partita.':
+    'Entregas la alineación hasta 10 minutos antes del primer partido.',
   'Mettimi sulla Home': 'Ponme en tu pantalla de inicio',
   'Ultima cosa: mettimi sulla Home. Così mi apri con un tocco e ti avviso io.':
     'Una última cosa: ponme en la pantalla de inicio. Así me abres con un toque y yo te aviso.',
@@ -236,11 +236,11 @@ export const ACCESSO = {
   'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.':
     'El puntaje nace de los eventos del acta oficial, no de la opinión de un periodista.',
   'Una giornata per settimana': 'Una fecha por semana',
-  'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.':
-    'Se entrega la alineación antes de las 15 del día del primer partido, normalmente el viernes. El martes la fecha se cierra.',
+  'Si gioca il sabato e la domenica: la formazione si chiude 10 minuti prima della prima partita. Il martedì i voti sono definitivi.':
+    'Se juega sábado y domingo: la alineación se cierra 10 minutos antes del primer partido. El martes los puntajes son definitivos.',
   'Rosa da 25': 'Plantel de 25',
-  'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).':
-    'Listado del campeonato del Titano y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después queda ese).',
+  'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata, poi si cambia solo nel mercato di riparazione).':
+    'Listado del campeonato del Titano y 500 créditos: en subasta en la liga entre amigos, desde la tienda en la liga pública (ahí el plantel se elige antes de tu primera fecha y después solo se cambia en el mercado de pases).',
   '<b>Come funziona una lega pubblica.</b> Ci entra chiunque, senza codice. I giocatori non sono esclusivi: possono stare nella rosa di tutti, altrimenti dal ventesimo iscritto non resterebbero più portieri. Non ci sono scontri diretti: ogni giornata i tuoi fantapunti si sommano, e vince chi ne ha di più. La rosa si compra dal negozio fino alla prima giornata di ognuno, poi resta quella per la stagione.':
     '<b>Cómo funciona una liga pública.</b> Entra cualquiera, sin código. Los jugadores no son exclusivos: pueden estar en el plantel de todos; si no, a partir del inscrito número veinte ya no quedarían arqueros. No hay duelos directos: en cada fecha tus fantapuntos se suman, y gana quien tenga más. El plantel se compra en la tienda hasta la primera fecha de cada uno, y después queda ese para toda la temporada.',
   'Nome della lega': 'Nombre de la liga',

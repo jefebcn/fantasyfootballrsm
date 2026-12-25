@@ -1213,9 +1213,8 @@ export function finestraRiparazione() {
   const f = finestre.find((x) => new Date(x.inizio) <= t && t <= new Date(x.fine));
   return f ? { nome: f.nome || 'Mercato di riparazione', fine: new Date(f.fine) } : null;
 }
-/** La prossima finestra di riparazione non ancora aperta: { inizio, fine }, o null. */
-export function prossimaRiparazione() {
-  const t = now();
+/** La prossima finestra di riparazione che si apre dopo `t`: { inizio, fine }, o null. */
+export function prossimaRiparazione(t = now()) {
   const f = finestre.filter((x) => new Date(x.inizio) > t).sort((a, b) => new Date(a.inizio) - new Date(b.inizio))[0];
   return f ? { inizio: new Date(f.inizio), fine: new Date(f.fine) } : null;
 }
@@ -1970,16 +1969,23 @@ export function negozio() {
   const riparazione = finestraRiparazione();
   const aperto = !!riparazione || (!!chiude && now() < chiude);
   // RISERVA CREDITI (038): quanto serve, al minimo, per riempire i posti
-  // vuoti coi giocatori meno cari di ogni ruolo. `riserva(ruolo)` e' quella
-  // che resta da coprire DOPO aver preso un giocatore di quel ruolo.
+  // vuoti coi giocatori meno cari di ogni ruolo. `riserva(ruolo, id)` e' quella
+  // che resta da coprire DOPO aver preso quel giocatore.
+  // Si sommano i prezzi VERI dei meno cari rimasti, non «il minimo per quanti
+  // mancano»: di portieri e attaccanti da 6 ce ne sono due soli, e con quel
+  // conto si arrivava a 24 senza i crediti per l'ultimo (Alex, 25/12). Il
+  // database (038) usa ancora il conto largo: qui si ferma prima, mai dopo.
   const miei = new Set((base.rosters[io.id] || []).map((r) => r.playerId));
-  const minimo = {};
+  const economici = { P: [], D: [], C: [], A: [] };
   for (const g of base.players) {
     if (g.isActive === false || g.doppioneDi || miei.has(g.id)) continue;
-    minimo[g.role] = Math.min(minimo[g.role] ?? Infinity, g.quotation);
+    economici[g.role]?.push(g);
   }
-  const riserva = (ruolo = null) => ['P', 'D', 'C', 'A'].reduce((tot, r) =>
-    tot + Math.max(0, manca[r] - (r === ruolo ? 1 : 0)) * (Number.isFinite(minimo[r]) ? minimo[r] : 0), 0);
+  for (const r of Object.keys(economici)) economici[r] = economici[r].sort((a, b) => a.quotation - b.quotation).slice(0, manca[r] + 1);
+  const riserva = (ruolo = null, preso = null) => ['P', 'D', 'C', 'A'].reduce((tot, r) => {
+    const posti = Math.max(0, manca[r] - (r === ruolo ? 1 : 0));
+    return tot + economici[r].filter((g) => g.id !== preso).slice(0, posti).reduce((x, g) => x + g.quotation, 0);
+  }, 0);
   // Comprare e vendere: nella finestra della prima giornata, oppure finche'
   // la rosa non e' completa (037, 038). A rosa completa, dopo, e' quella.
   // Senza crediti per finire nemmeno coi meno cari si e' bloccati: l'unica

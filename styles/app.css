@@ -254,13 +254,9 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 /* La testata del negozio: crediti, quanti ne hai, e le quattro quote. Sono i
    quattro numeri che decidono ogni acquisto, quindi stanno sempre sotto gli
    occhi mentre si scorre l'elenco. */
-.neg-testa{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:12px 10px;
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);text-align:center}
-.neg-num b,.neg-q b{display:block;font:800 17px var(--font-display);color:var(--text)}
+.neg-num b{display:block;font:800 17px var(--font-display);color:var(--text)}
 .neg-num small{font-size:11px;font-weight:600;opacity:.6}
-.neg-num span,.neg-q span{display:block;font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
-.neg-q b{font-size:14px;color:var(--text-muted)}
-.neg-q.pieno b{color:var(--positive-ink)}
+.neg-num span{display:block;font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
 .neg-quando{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.45;color:var(--text-muted);margin:0}
 .neg-quando .ic{flex:none;width:15px;height:15px;margin-top:2px}
 .neg-quando.chiuso{color:var(--negative)}
@@ -271,11 +267,77 @@ a.mrow.tocca{color:inherit;text-decoration:none;cursor:pointer}
 .neg-fatto b{display:block;font:800 14px var(--font-display)}
 .neg-fatto span span{font-size:12px;opacity:.85}
 .neg-fatto .a-btn{width:auto;padding:0 14px;height:36px;flex:none}
-.neg-piu{min-width:44px;height:44px;font:800 17px var(--font-display);line-height:1}
-.neg-piu[disabled]{opacity:.35}
-.neg-via{min-width:44px;height:44px;color:var(--negative)}
-.neg-ok{display:grid;place-items:center;width:38px;color:var(--positive-ink)}
-.neg-dentro{opacity:.75}
+/* CREA LA SQUADRA A CARTE (Alex, 25/12): crediti, quanti ne mancano e i ruoli
+   restano in vista; un tocco sulla carta prende, un altro toglie. */
+.nz-testa{position:sticky;top:-12px;z-index:6;margin:-12px -16px 0;padding:12px 16px 10px;display:flex;flex-direction:column;gap:12px;background:var(--surface);box-shadow:var(--sh-card)}
+.nz-conto{display:flex;align-items:center;gap:14px}
+.nz-conto .neg-num{text-align:left;flex:none}
+.nz-conto .neg-num b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.nz-conto .neg-num span{font-size:11px;margin-top:3px}
+.nz-barra{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--text-muted);white-space:nowrap}
+.nz-barra b{color:var(--text);font-size:15px}
+.nz-barra i{height:7px;border-radius:99px;background:var(--surface-sunk);overflow:hidden;display:block}
+.nz-barra i::before{content:'';display:block;height:100%;width:var(--q);border-radius:inherit;background:var(--c-viola);transition:width .25s}
+.nz-auto{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:var(--c-lime);color:var(--c-inchiostro);font:700 13px/1.1 var(--font-body);cursor:pointer}
+.nz-ruoli{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nz-ruoli button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--border-strong);border-radius:12px;background:none;color:var(--text);font:700 15px var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer}
+.nz-ruoli b{display:grid;place-items:center}
+.nz-ruoli .pieno b{color:var(--positive-ink)}
+.nz-ruoli .on,.nz-ruoli .on.pieno{background:var(--c-viola);border-color:var(--c-viola)}
+.nz-ruoli .on b,.nz-ruoli .on.pieno b{color:#fff}
+.neg-quando.corta{align-items:center}
+.neg-quando.corta .ic{margin-top:0}
+.nz-come{margin-left:auto;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 8px 0 11px;border:0;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font:700 12px var(--font-body);cursor:pointer;white-space:nowrap}
+.nz-tuoi{display:flex;flex-direction:column;gap:10px}
+.nz-tuoi p{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.nz-tuoi p > b{font:400 20px/1.1 var(--font-tito);letter-spacing:.03em;text-transform:uppercase}
+.nz-tuoi p > span{font-size:12.5px;color:var(--text-muted);white-space:nowrap}
+.nz-tuoi p > span b{color:var(--text)}
+.nz-posti{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.nz-posto{height:48px;border:0;border-radius:10px;padding:3px;background:var(--surface);box-shadow:var(--sh-card);display:grid;place-items:center;min-width:0;overflow:hidden;font:inherit;color:inherit}
+button.nz-posto{cursor:pointer}
+.nz-posto .av-cal,.nz-proposta .av-cal{position:static;transform:none;margin:0}
+.nz-posto .av-cal{max-width:100%;max-height:42px;width:auto;height:auto}
+.nz-posto svg.av-fig{height:42px}
+.nz-posto.vuoto{background:transparent;box-shadow:none;border:1.5px dashed var(--border-strong)}
+.nz-filtri{display:flex;flex-direction:column;gap:10px}
+.nz-cerca{position:relative;display:block}
+.nz-cerca svg{position:absolute;left:13px;top:50%;width:19px;height:19px;transform:translateY(-50%);fill:none;stroke:var(--text-muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.nz-cerca input{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--text);padding:0 12px 0 40px;font:inherit;font-size:16px}
+.nz-ordine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nz-ordine .chip{justify-content:center;min-height:38px;padding:0 6px;font-weight:600;white-space:nowrap}
+.nz-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.nz-carta{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:12px 6px 0;border:0;border-radius:14px;overflow:hidden;
+  background:var(--surface);box-shadow:var(--sh-card);color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.nz-carta:active:not(:disabled){transform:scale(.96)}
+.nz-carta:focus-visible,.nz-ruoli button:focus-visible,.nz-posto:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.nz-carta .stemma{position:absolute;top:8px;left:8px;width:22px;height:24px;object-fit:contain}
+.nz-carta .av-w{width:60px;height:74px;margin-bottom:3px}
+.nz-carta .av-cal{max-width:135%;max-height:100%}
+.nz-carta .av-w .rl{width:19px;height:19px;font-size:11px}
+.nz-carta > b{max-width:100%;font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nz-carta .club{max-width:100%;font-size:11.5px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nz-carta .fm,.nz-carta .perche{font:700 11px/1 var(--font-data);font-style:normal;color:var(--text-muted);background:var(--surface-2);padding:4px 7px;border-radius:6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nz-carta .perche{font-family:var(--font-body);font-weight:600}
+.nz-carta .fm-su{background:color-mix(in srgb,var(--fm-su) 14%,transparent);color:var(--fm-su)}
+.nz-carta .fm-giu{background:color-mix(in srgb,var(--fm-giu) 13%,transparent);color:var(--fm-giu)}
+.nz-carta .prezzo{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;margin:6px -6px 0;min-height:38px;background:var(--c-lime);color:var(--c-inchiostro);font:400 19px/1 var(--font-tito);letter-spacing:.02em}
+.nz-carta .prezzo i{font:800 20px/1 var(--font-body);font-style:normal;margin-top:-2px}
+.nz-carta.mia{box-shadow:0 0 0 2.5px var(--c-viola)}
+.nz-carta.mia .prezzo{background:var(--c-viola);color:#fff}
+.nz-carta:disabled{cursor:default}
+.nz-carta:disabled:not(.mia) .av-w,.nz-carta:disabled:not(.mia) .stemma{opacity:.45;filter:grayscale(.6)}
+.nz-carta:disabled:not(.mia) .prezzo{background:var(--surface-sunk);color:var(--text-muted)}
+.nz-carta:disabled:not(.mia) .prezzo i{display:none}
+/* la proposta di «Completa per me» */
+.nz-proposta{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px;margin:8px 0 4px}
+.nz-proposta > div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.nz-proposta .av-fig{width:auto;height:48px;max-width:58px;object-fit:contain}
+.nz-proposta svg.av-fig{width:42px}
+.nz-proposta b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nz-proposta span{font:600 11.5px var(--font-data);color:var(--text-muted)}
+.nz-azioni{position:sticky;bottom:calc(-16px - var(--sa-bottom));display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px;padding:10px 0 calc(16px + var(--sa-bottom));background:var(--surface)}
+.nz-azioni .a-btn{margin:0}
 .chips .chip i{font-style:normal;font-weight:800;opacity:.65;margin-left:2px}
 
 /* Lo spazio dello sponsor: dichiarato, non travestito da contenuto.
@@ -2834,7 +2896,6 @@ a.crow .cls-chev{flex:none;color:var(--text-muted);margin-left:-4px}
 /* Le azioni tonde: i video, il «+» del negozio */
 .vh-p,.vid-play{background:var(--c-lime);color:var(--c-inchiostro)}
 .vid-play{box-shadow:3px 3px 0 var(--c-viola)}
-.neg-piu:not([disabled]){border-color:var(--tito-ink);color:var(--tito-ink);font:400 21px/1 var(--font-tito)}
 
 /* I due avvisi in cima: installa l'app, c'e' una versione nuova */
 .install .ok{background:var(--c-lime);color:var(--c-inchiostro);font:400 14px/1 var(--font-tito);letter-spacing:.05em;text-transform:uppercase}

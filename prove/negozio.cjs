@@ -82,7 +82,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.click('[data-negozio]'); await w(1200);
   const testa = await p.evaluate(() => ({
     crediti: document.querySelector('.neg-num b')?.innerText || '',
-    testo: document.querySelector('.neg-testa')?.innerText.replace(/\n/g, ' ') || '',
+    testo: document.querySelector('.nz-testa')?.innerText.replace(/\n/g, ' ') || '',
     quando: document.querySelector('.neg-quando')?.innerText || '',
     bottoni: document.querySelectorAll('[data-compra]').length,
   }));
@@ -109,8 +109,10 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(dopo.pagato === atteso, `si paga la quotazione del listino (${dopo.pagato} contro ${atteso})`);
   et(dopo.crediti === 300 - atteso, `e i crediti scendono di quello (${dopo.crediti})`);
 
-  const notaModulo = await p.evaluate(() => [...document.querySelectorAll('.nota')].map((x) => x.innerText).find((t) => /modulo/i.test(t)) || '');
+  await p.click('[data-come]'); await w(300);
+  const notaModulo = await p.evaluate(() => [...document.querySelectorAll('#sheet li')].map((x) => x.innerText).find((t) => /modulo/i.test(t)) || '');
   et(/ogni giornata/.test(notaModulo) && /3-4-3/.test(notaModulo), `il negozio dice che il modulo si sceglie a ogni giornata, e quali ("${notaModulo.slice(0, 70)}…")`);
+  await p.click('[data-sheet-chiudi]'); await w(300);
 
   // --- IL TOCCO SI VEDE SUBITO (Alex, 10/10: «il tasto risponde con un po'
   // di ritardo»). La rete qui risponde dopo un secondo e mezzo, come su un
@@ -146,6 +148,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     return S.rosterOf(io.id).filter((r) => r.player.role === 'P').length;
   });
   et(portieri === 3, `più di tre portieri non entrano (${portieri})`);
+  const passato = await p.evaluate(() => document.querySelector('.nz-ruoli .on')?.dataset.ruolo);
+  et(passato === 'D', `a portieri finiti si passa da soli ai difensori (${passato})`);
+  await p.click('[data-ruolo="P"]'); await w(500);
   const spenti = await p.evaluate(() => {
     const b = [...document.querySelectorAll('[data-compra]')];
     return { tutti: b.length, spenti: b.filter((x) => x.disabled).length, perche: document.body.innerText.match(/hai già \d+ portieri/i)?.[0] || '' };
@@ -153,7 +158,6 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   et(spenti.tutti > 0 && spenti.spenti === spenti.tutti, `e i bottoni si spengono (${spenti.spenti} di ${spenti.tutti})`);
   et(!!spenti.perche, `dicendo perché ("${spenti.perche}")`);
 
-  await p.evaluate(() => { const t = document.querySelector('[data-ruolo=""]'); if (t) t.click(); }); await w(700);
   await p.screenshot({ path: `${process.env.USCITA || '/tmp'}/negozio.png` }).catch(() => {});
 
   // --- si vende, e i crediti tornano interi
@@ -199,15 +203,17 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.reload({ waitUntil: 'load' }); await w(1800);
   // --- MERCATO CHIUSO, ROSA A META': si compra ancora, solo per completarla
   await p.evaluate(() => { location.hash = '#/negozio'; }); await w(1200);
+  const daPrendere = await p.evaluate(() => document.querySelectorAll('[data-compra]:not([disabled])').length);
+  await p.click('[data-ruolo="P"]'); await w(400);
   const meta = await p.evaluate(() => ({
     avviso: document.querySelector('.neg-quando')?.innerText.replace(/\n/g, ' ') || '',
     compra: document.querySelectorAll('[data-compra]:not([disabled])').length,
     vendi: document.querySelectorAll('[data-vendi]').length,
     riserva: document.querySelector('.neg-riserva')?.innerText || '',
   }));
-  et(/Riserva crediti/.test(meta.riserva), `dice quanti crediti tenere da parte per completarla (${meta.riserva.slice(0, 60)})`);
+  et(/fino a \d+ crediti l'uno/.test(meta.riserva), `dice quanto si può spendere per il prossimo (${meta.riserva})`);
   et(/Completa la rosa/.test(meta.avviso), `a mercato chiuso con la rosa a metà dice di completarla (${meta.avviso.slice(0, 70)})`);
-  et(meta.compra > 0 && meta.vendi > 0, `si compra ancora, e si può togliere per liberare crediti (038) (${meta.compra} da comprare, ${meta.vendi} da togliere)`);
+  et(daPrendere > 0 && meta.vendi > 0, `si compra ancora, e si può togliere per liberare crediti (038) (${daPrendere} da comprare, ${meta.vendi} da togliere)`);
   const preso = await p.evaluate(async () => {
     const S = await import('/src/state.js');
     const miei = new Set(S.rosterIds(S.me().id)); const n = S.negozio();

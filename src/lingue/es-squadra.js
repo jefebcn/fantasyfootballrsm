@@ -14,6 +14,10 @@ export const SQUADRA = {
   INF: 'LES',
   '{club} · quot. {q} · pagato {p}': '{club} · cot. {q} · pagado {p}',
   'RIMOSSO · rimborso 50%': 'ELIMINADO · reembolso del 50%',
+  'da sostituire': 'a reemplazar',
+  'PARTITO': 'SE FUE',
+  'Ha lasciato il campionato': 'Dejó el campeonato',
+  'Ha lasciato il campionato: ora è al {club}': 'Dejó el campeonato: ahora está en {club}',
   crediti: 'créditos',
   'Ultimo fantavoto: giornata {n}. Tocca un giocatore per lo storico.': 'Último fantavoto: fecha {n}. Toca un jugador para ver su historial.',
 

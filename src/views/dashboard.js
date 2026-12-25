@@ -408,6 +408,19 @@ function invitoNegozio() {
       title: t('{nome} aperto', { nome: n.riparazione.nome === 'Mercato di riparazione' ? t('Mercato di riparazione') : n.riparazione.nome }),
       sub: t('Fino a {data}: togli e compra liberamente', { data: n.riparazione.fine.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'numeric' }) }) });
   }
+  // Chi in rosa ha un partito lo sa subito; gli altri, le date due settimane prima.
+  const dopo = S.prossimaRiparazione();
+  if (n.completa && dopo) {
+    const via = S.rosterOf(S.me().id).filter((x) => !x.player.isActive);
+    const g = (d) => d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
+    const date = t('Mercato di riparazione dal {inizio} al {fine}', { inizio: g(dopo.inizio), fine: g(dopo.fine) });
+    if (via.length) {
+      return tile({ href: '#/rosa', lead: icon('out'), leadKind: 'warn',
+        title: via.length === 1 ? t('{nome} ha lasciato il campionato', { nome: esc(via[0].player.lastName) }) : t('{n} tuoi giocatori hanno lasciato il campionato', { n: via.length }),
+        sub: `${date}: ${t('si cambia e tornano i crediti pagati')}` });
+    }
+    if (dopo.inizio - S.now() < 14 * 864e5) return tile({ href: '#/negozio', lead: icon('cart'), leadKind: 'accent', title: t('Mercato di riparazione'), sub: t('Dal {inizio} al {fine} togli e compri liberamente', { inizio: g(dopo.inizio), fine: g(dopo.fine) }) });
+  }
   if (n.completa) return '';
   const quando = n.chiude
     ? `${n.chiude.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'numeric' })} ${String(n.chiude.getHours()).padStart(2, '0')}:${String(n.chiude.getMinutes()).padStart(2, '0')}`

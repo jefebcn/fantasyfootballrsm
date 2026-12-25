@@ -76,7 +76,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.fill('#team', 'Il-Kavallieri').catch(() => {}); await p.click('#go-entra').catch(() => {}); await w(1500);
   await p.evaluate(() => { location.hash = '#/negozio'; }); await w(1200);
   await p.click('[data-compra]:not([disabled])').catch(() => {}); await w(1200);
-  et(/Bought for/.test(await p.evaluate(() => document.body.innerText)), 'nella lega pubblica il negozio vende (prezzi dal listone maltese)');
+  // l'avviso col nome e il prezzo, e la carta che diventa mia
+  const comprato = await p.evaluate(() => ({ avviso: document.getElementById('toast').textContent, mia: document.querySelectorAll('.nz-carta.mia').length }));
+  et(/signed for \d+ credit/.test(comprato.avviso) && comprato.mia === 1, `nella lega pubblica il negozio vende, coi prezzi del listone maltese (${comprato.avviso})`);
   await foto('5-negozio');
   await p.evaluate(() => { location.hash = '#/voti'; }); await w(1200);
   et(!/ratings not in yet/.test(await p.evaluate(() => document.body.innerText)), 'i voti dei referti ci sono anche per chi non e\' giudice');

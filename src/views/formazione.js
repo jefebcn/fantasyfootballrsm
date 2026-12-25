@@ -71,17 +71,27 @@ const clubOf = (id) => S.clubsById.get(P(id).clubId);
  *  (togli e sostituisci stanno nel foglio, come per gli slot in campo).
  *  Il segno "1º" marca chi entra per primo in quel ruolo: e' l'unica cosa che
  *  l'ordine della panchina decide davvero (art. 8.2). */
-function benchRow(id, i, bench, locked, voto = '', lampo = new Set()) {
-  if (!id) return `<div class="br vuota" data-bench="${i}"><span class="n">${i + 1}</span>
-    <span class="av-ph">+</span><span class="nm"><b>${t('Aggiungi un panchinaro')}</b><span>${t('tocca per scegliere')}</span></span></div>`;
-  const p = P(id); const primo = bench.findIndex((x) => x && P(x).role === p.role) === i;
-  const su = i > 0 && bench[i - 1]; const giu = i < 6 && bench[i + 1];
-  return `<div class="br${lampo.has(id) ? ' appena' : ''}" data-bench="${i}"><span class="n">${i + 1}</span>
-    ${faccia(p, clubOf(id))}
-    <span class="nm"><b>${esc(p.name)}${!locked && S.fuori(id) ? ` <i class="squal" title="${esc(S.fuori(id).motivo)}">${t(S.fuori(id).etichetta)}</i>` : ''}</b><span>${locked ? '' : `${avvTesto(id)}${fmTesto(id)} · `}${t('{club} · quot. {q}', { club: esc(clubOf(id).name), q: p.quotation })}</span></span>
-    ${voto}
-    <span class="primo${primo ? '' : ' no'}"${primo ? ` title="${t('Primo {ruolo} della panchina: entra lui se un {ruolo} titolare non prende voto', { ruolo: lingua() === 'it' ? ROLE_NAME[p.role].slice(0, -1).toLowerCase() : uno(p.role) })}"` : ' aria-hidden="true"'}>${primo ? `1º ${p.role}` : ''}</span>
-    ${locked ? '' : `<span class="acts"><button class="rm" data-up="${i}" aria-label="${t('Sposta su {nome}', { nome: esc(p.name) })}" ${su ? '' : 'disabled'}>${icon('up', 'ic sm')}</button><button class="rm" data-down="${i}" aria-label="${t('Sposta giù {nome}', { nome: esc(p.name) })}" ${giu ? '' : 'disabled'}>${icon('down', 'ic sm')}</button></span>`}</div>`;
+/**
+ * LA PANCHINA A CARTE (Alex, 25/12: «quella che abbiamo ora non era veloce o
+ * facile»). Prima era una lista con le frecce su e giu' e le scritte tagliate.
+ * Ora ogni giocatore e' una carta: un tocco apre chi puo' prendere il suo
+ * posto, e i puntini si trascinano su un'altra carta o sul campo. Tutto quello
+ * che si fa trascinando si fa anche toccando.
+ * `num` e' l'ordine d'ingresso fra le riserve dello stesso ruolo, l'unico che
+ * conta (art. 8.2): si scrive solo se in quel ruolo ce n'e' piu' d'una.
+ */
+function carta(id, attr, { num = 0, sotto = '', presa = '', ferma = false, lampo = false } = {}) {
+  const f = S.fuori(id, nAvv);
+  const dentro = `${faccia(P(id), clubOf(id))}<b>${esc(P(id).lastName)}</b>${sotto || (f && !ferma ? `<i class="squal" title="${esc(f.motivo)}">${t(f.etichetta)}</i>${avvChip(id)}` : `${fmChip(id)}${avvChip(id)}`)}${num ? `<i class="num" title="${t('Ordine d\'ingresso fra le riserve del ruolo')}">${num}º</i>` : ''}`;
+  return `<div class="carta${lampo ? ' appena' : ''}">${ferma ? `<div class="carta-t" ${attr}>${dentro}</div>` : `<button class="carta-t" ${attr}>${dentro}</button>`}${presa ? `<span class="presa" data-presa="${presa}" aria-hidden="true"></span>` : ''}</div>`;
+}
+/** La panchina in ordine di ruolo, coi posti veri (`k`) e il numero d'ingresso. */
+function panchinaPerRuolo(bench) {
+  const quanti = {}; const visti = {};
+  for (const id of bench) if (id) quanti[ruoloDi(id)] = (quanti[ruoloDi(id)] || 0) + 1;
+  return bench.map((id, k) => ({ id, k })).filter((x) => x.id)
+    .sort((a, b) => (M.RUOLI.indexOf(ruoloDi(a.id)) - M.RUOLI.indexOf(ruoloDi(b.id))) || a.k - b.k)
+    .map((x) => { const r = ruoloDi(x.id); visti[r] = (visti[r] || 0) + 1; return { ...x, num: quanti[r] > 1 ? visti[r] : 0 }; });
 }
 
 const ruoloDi = (id) => P(id)?.role;
@@ -123,6 +133,13 @@ const avvTesto = (id) => {
   const a = avversario(id); if (!a) return '';
   if (a.riposo) return `<span class="avv-t">${t('riposa')}</span> · `;
   return `<span class="avv-t">${esc(t(a.casa ? 'vs {club} in casa' : 'vs {club} fuori', { club: a.club.name }))}</span> · `;
+};
+/** «FOL – <b>TFI</b>»: la partita in corto, in neretto la squadra del giocatore. */
+const partitaCorta = (id) => {
+  const a = avversario(id); if (!a) return esc(clubOf(id).name);
+  if (a.riposo) return `${esc(clubOf(id).name)} · ${t('riposa')}`;
+  const io = `<strong>${esc(clubOf(id).shortName)}</strong>`; const loro = esc(a.club.shortName);
+  return a.casa ? `${io} – ${loro}` : `${loro} – ${io}`;
 };
 /** Chi scegliere prima: chi ha la fantamedia piu' alta, poi la quotazione. */
 const perFm = (a, b) => ((fmDi(b).media ?? -1) - (fmDi(a).media ?? -1)) || perQuot(a, b);
@@ -242,6 +259,7 @@ export const formazione = {
     // consegnata e mai toccata dopo: non serve confermarla di nuovo, e il tasto lo dice
     const giaConfermata = !!saved && comeBozza({ ...saved, bench: saved.bench || [] }) === comeBozza(d);
     const rosa = S.rosaIncompletaPerSchierare(me.id);
+    const daFare = !b && !locked && (!!rosa || !giaConfermata);
     const fx = S.myFixture(n, me.id); const opp = fx ? S.managersById.get(fx.homeManagerId === me.id ? fx.awayManagerId : fx.homeManagerId) : null;
     // chi si e' appena mosso lampeggia un attimo: si vede dove e' finito
     const lampo = appena; appena = new Set();
@@ -260,7 +278,7 @@ export const formazione = {
           ${locked ? badge('live') : badge('open')}</div>
         <div class="fase-lock">${icon('clock', 'ic sm')}<span>${locked ? t('bloccata da') : t('si chiude')} <b>${dateIt(md.lockAt)} ${timeIt(md.lockAt)}</b></span>
           <span class="sep"></span>${saved ? `<span>${t('salvata {quando}', { quando: `${dateIt(saved.submittedAt)} ${timeIt(saved.submittedAt)}` })}</span>` : `<span class="da-fare">${t('da consegnare')}</span>`}</div>
-        ${!saved && !locked ? `<p class="small muted">${t('<b>Se non consegni, la partita è persa 0-3 a tavolino</b> (art. 8.4). Quella qui sotto è solo una proposta — {proposta} — e non conta finché non la confermi.', { proposta: S.lineupFor(n, me.id).source === 'ufficio' ? t('il 4-4-2 con le quotazioni più alte') : t('l\'ultima che hai schierato ({da})', { da: daDove(S.lineupFor(n, me.id).source) }) })}</p>` : ''}
+        ${!saved && !locked ? `<p class="small muted">${t(S.aPunti() ? '<b>Se non consegni, la giornata vale zero</b> (art. 8.4). Quella qui sotto è solo una proposta — {proposta} — e non conta finché non la confermi.' : '<b>Se non consegni, la partita è persa 0-3 a tavolino</b> (art. 8.4). Quella qui sotto è solo una proposta — {proposta} — e non conta finché non la confermi.', { proposta: S.lineupFor(n, me.id).source === 'ufficio' ? t('il 4-4-2 con le quotazioni più alte') : t('l\'ultima che hai schierato ({da})', { da: daDove(S.lineupFor(n, me.id).source) }) })}</p>` : ''}
         ${tolti.length && !locked ? `<p class="small muted ceduti">${t(tolti.length === 1 ? '<b>{nomi}</b> non è più nella tua rosa: l\'abbiamo tolto dalla formazione. Scegli chi mettere al suo posto e conferma.' : '<b>{nomi}</b> non sono più nella tua rosa: li abbiamo tolti dalla formazione. Scegli chi mettere al loro posto e conferma.', { nomi: tolti.map((id) => esc(P(id) ? P(id).name : id)).join(', ') })}</p>` : ''}
         ${(() => {
     // CONSEGNATA COL LISTONE DI PRIMA (23/10, Faustina): il 17/10 Piscitella
@@ -272,7 +290,7 @@ export const formazione = {
     const err = validateLineup({ ...saved, starters: (saved.starters || []).filter(Boolean), bench: (saved.bench || []).filter(Boolean) }, S.playersById, S.rules());
     return err.length ? `<div class="warn block consegnata-vecchia">${icon('warn', 'ic sm')}<span>${t('<b>La formazione che hai consegnato non torna più</b> ({errori}): dopo la consegna è cambiato qualcosa nel listone, per esempio il ruolo di un giocatore. Sistemala qui sotto e riconferma.', { errori: err.map(esc).join(' · ') })}</span></div>` : '';
   })()}
-        ${!saved && locked ? `<p class="small muted">${t('<b>Formazione non consegnata</b>: la partita è persa 0-3 a tavolino (art. 8.4). Quella qui sotto non conta, è solo l\'ultima proposta.')}</p>` : ''}
+        ${!saved && locked ? `<p class="small muted">${t(S.aPunti() ? '<b>Formazione non consegnata</b>: la giornata vale zero (art. 8.4). Quella qui sotto non conta, è solo l\'ultima proposta.' : '<b>Formazione non consegnata</b>: la partita è persa 0-3 a tavolino (art. 8.4). Quella qui sotto non conta, è solo l\'ultima proposta.')}</p>` : ''}
         ${b ? (() => {
     // DA DOVE VIENE IL NUMERO. Con due voti sul campo il totale e' "quanto
     // farei se la giornata finisse adesso": chi non ha ancora giocato conta
@@ -307,17 +325,24 @@ export const formazione = {
       <div class="moduli" data-modules>${S.rules().modules.map((m) => `<button class="chip mod${m === d.formation ? ' on' : ''}" data-mod="${m}" ${locked ? 'disabled' : ''}>${m}</button>`).join('')}</div>`}
       ${cornice(`<div class="pitch-wrap"><div class="pitch${!locked ? ' con-avv' : ''}">${CAMPO}${line('P')}${line('D')}${line('C')}${line('A')}</div></div>`, S.sponsorCornice(), 'formazione')}
       ${!locked && !b ? `<p class="small muted nota fm-nota">${t('<b>FM</b> è la fantamedia: la media dei fantavoti nelle partite giocate fin qui. <span class="fm-su">Verde</span> da 7 in su, <span class="fm-giu">rossa</span> sotto il 6.')} ${t('Sotto, la partita della giornata: <b>vs</b> in casa, <b>@</b> fuori.')}</p>` : ''}
-      <div class="a-sec"><b>${t('Panchina')}</b><span class="copertura">${editabile ? M.RUOLI.map((r) => `<i class="${ruoliPanca.has(r) ? '' : 'manca'}" title="${ruoliPanca.has(r) ? t('{ruolo} in panchina', { ruolo: uno(r) }) : t('nessun {ruolo} in panchina', { ruolo: uno(r) })}">${r}</i>`).join('') : ''}${bench.filter(Boolean).length}/7</span></div>
-      <p class="small muted nota">${t('L\'ordine conta: al posto di un titolare senza voto entra il <b>primo panchinaro dello stesso ruolo</b> (art. 8.2).')}${editabile ? ` ${t('Tocca un panchinaro per mandarlo in campo.')}` : ''}</p>
-      <div class="bench">${bench.map((id, i) => benchRow(id, i, bench, locked, grezzo(id), lampo)).join('')}</div>
+      <div class="a-sec sec-panca"><b>${t('Panchina')}</b><span class="copertura">${editabile ? M.RUOLI.map((r) => `<i class="${ruoliPanca.has(r) ? '' : 'manca'}" title="${ruoliPanca.has(r) ? t('{ruolo} in panchina', { ruolo: uno(r) }) : t('nessun {ruolo} in panchina', { ruolo: uno(r) })}">${r}</i>`).join('') : ''}${bench.filter(Boolean).length}/7</span><button class="come-panca" data-come-panca>${t('Come funziona')}${icon('chev', 'ic sm')}</button></div>
+      ${editabile ? `<p class="small muted nota">${t('Tocca per cambiare, trascina i puntini per spostare.')}</p>` : ''}
+      <div class="panca">${panchinaPerRuolo(bench).map(({ id, k, num }) => carta(id, `data-bench="${k}"`, { num, sotto: locked || b ? grezzo(id) || avvChip(id) : '', presa: editabile ? `panca:${k}` : '', ferma: !editabile, lampo: lampo.has(id) })).join('')}${Array.from({ length: 7 - d.bench.filter(Boolean).length }, (_, i) => (editabile
+    ? `<div class="carta vuota"><button class="carta-t" data-bench="${d.bench.length + i}" aria-label="${t('Aggiungi un panchinaro')}"><span class="av-ph">+</span><b>${t('Aggiungi')}</b></button></div>`
+    : `<div class="carta vuota"><div class="carta-t"><span class="av-ph">–</span><b>${t('posto libero')}</b></div></div>`)).join('')}</div>
       ${editabile && d.bench.length < 7 && inTribuna.length ? `<button class="a-btn ghost completa" id="completa-panchina">${icon('userplus', 'ic sm')}${t('Completa la panchina · {posti}', { posti: 7 - d.bench.length === 1 ? t('1 posto libero') : t('{n} posti liberi', { n: 7 - d.bench.length }) })}</button>` : ''}
       ${editabile && inTribuna.length ? `<div class="a-sec"><b>${t('Tribuna')}</b><span>${inTribuna.length === 1 ? t('1 non convocato') : t('{n} non convocati', { n: inTribuna.length })}</span></div>
       <p class="small muted nota">${t('Non giocano questa giornata. Tocca per mandarli in campo o in panchina.')}</p>
-      <div class="tribuna">${inTribuna.map((id) => `<button data-trib="${id}"${lampo.has(id) ? ' class="appena"' : ''}>${faccia(P(id), clubOf(id))}<b>${esc(P(id).lastName)}</b>${S.fuori(id, n) ? `<span class="q"><i class="squal">${t(S.fuori(id, n).sigla)}</i></span>` : fmChip(id)}</button>`).join('')}</div>` : ''}
+      <div class="tribuna">${inTribuna.map((id) => carta(id, `data-trib="${id}"`, { presa: `trib:${id}`, lampo: lampo.has(id) })).join('')}</div>` : ''}
       ${esito ? daDoveVengono(esito, voti) : ''}
-      ${errors.length ? `<div class="warn block">${icon('warn', 'ic sm')}<span>${errors.map(esc).join(' · ')}</span></div>` : ''}
       ${!b && !locked ? scoperta(d, n) : ''}
       ${!b && !locked && rosa ? `<div class="warn block rosa-incompleta">${icon('warn', 'ic sm')}<span>${t('<b>Rosa incompleta: {ha} su {serve}.</b> Nella lega pubblica la formazione si consegna con tutti i {serve} giocatori: {manca}. Puoi ancora comprarli.', { ha: rosa.ha, serve: rosa.serve, manca: rosa.mancano === 1 ? t('te ne manca 1') : t('te ne mancano {n}', { n: rosa.mancano }) })}</span></div>` : ''}
+      ${/* IL TASTO SEMPRE IN VISTA (Alex, 25/12). Stava due schermate sotto il
+           campo: chi vedeva gli undici gia' schierati pensava di aver finito.
+           Finche' c'e' qualcosa da fare resta attaccato in fondo, col motivo
+           se e' spento; a formazione confermata torna al suo posto. */
+    `<div class="conferma${daFare ? ' fissa' : ''}">
+      ${errors.length ? `<div class="warn block">${icon('warn', 'ic sm')}<span>${errors.map(esc).join(' · ')}</span></div>` : ''}
       ${b
     ? `<a class="a-btn" href="#/voti/${n}" style="text-decoration:none">${icon('votes', 'ic sm')}${t('Voti della {n}ª', { n })}</a>
       <a class="a-btn sec" href="#/formazioni/${n}" style="text-decoration:none">${icon('users', 'ic sm')}${t('Le formazioni degli altri')}</a>`
@@ -326,6 +351,7 @@ export const formazione = {
     : !locked && giaConfermata
     ? `<button class="a-btn sec gia-confermata" id="confirm" data-gia="1">${icon('check', 'ic sm')}${t('Formazione già confermata')}</button>`
     : `<button class="a-btn" id="confirm" ${locked || errors.length ? 'disabled' : ''}>${icon('check', 'ic sm')}${locked ? t('Formazione bloccata') : t(saved ? 'Conferma modifiche · {n}/11' : 'Conferma formazione · {n}/11', { n: d.starters.filter(Boolean).length })}</button>`}
+      </div>`}
       <p class="small muted" style="text-align:center">${b ? t('La formazione della {g}ª si apre quando la {n}ª è finita.', { g: b.giornata, n }) : `${S.legaPubblica() && saved && !locked ? `${t('<b>Resta valida anche per le prossime giornate</b>: la riconfermi solo se la cambi.')} ` : ''}${t('Tocca un titolare per cambiarlo o dargli la fascia: il capitano raddoppia bonus e malus (art. 6).')}`}</p>
     </main>`;
   },
@@ -345,7 +371,7 @@ export const formazione = {
     // Prima chi stava in panchina compariva spento («gia' schierato») e per
     // cambiare un titolare bisognava toglierlo e poi scegliere: due passi, e se
     // ci si fermava a meta' il posto restava vuoto.
-    const riga = (id, mossa, tag = '', cls = '') => `<button ${mossa}>${faccia(P(id), clubOf(id))}<span><b>${nome(id)}</b><span>${avvTesto(id)}${fmTesto(id)} · ${t('{club} · quot. {q}', { club: esc(clubOf(id).name), q: P(id).quotation })}${sq(id) ? ` · <b class="squal-t">${t('squalificato')}</b>` : ''}</span></span>${tag ? `<span class="tag ${cls}">${tag}</span>` : '<span></span>'}</button>`;
+    const riga = (id, mossa, nota = '') => `<button ${mossa}>${faccia(P(id), clubOf(id))}<span><b>${nome(id)}</b><span>${partitaCorta(id)}${nota ? ` · ${nota}` : ''}${sq(id) ? ` · <b class="squal-t">${t('squalificato')}</b>` : ''}</span></span>${fmChip(id)}</button>`;
     const libero = (mossa, r) => `<button ${mossa}><span class="av-ph">+</span><span><b>${t('Posto libero')}</b><span>${t('manca un {ruolo}', { ruolo: uno(r) })}</span></span><span class="tag vuoto">${t('libero')}</span></button>`;
     const gruppo = (titolo, righe) => (righe.length ? `<p class="pl-gruppo">${titolo}</p><div class="plist cambio">${righe.join('')}</div>` : '');
     const testa = (id, sotto) => `<div class="cambio-testa">${faccia(P(id), clubOf(id))}<span><b>${nome(id)}</b><span>${sotto}</span></span></div>`;
@@ -362,8 +388,8 @@ export const formazione = {
     const foglioTitolare = (r, i, id) => apri(`${testa(id, t('Titolare · {ruolo}', { ruolo: uno(r) }))}
       <div class="fascia"><button class="chip${d.captainId === id ? ' on' : ''}" data-m="cap" data-pid="${id}">${icon('star', 'ic sm')}${d.captainId === id ? t('Capitano ✓') : t('Capitano')}</button><button class="chip${d.viceCaptainId === id ? ' on' : ''}" data-m="vice" data-pid="${id}">${icon('star', 'ic sm')}${d.viceCaptainId === id ? t('Vice ✓') : t('Vice')}</button></div>
       <p class="sheet-sub cambio-domanda">${t('Chi entra al posto suo? Un tocco e il cambio è fatto.')}</p>
-      ${gruppo(t('Dalla panchina · {nome} va a sedersi al suo posto', { nome: cognome(id) }), panchinari(r).map(([x, k]) => riga(x, inCampo(r, i, x), t('{n}º in panchina', { n: k + 1 }), 'panca')))}
-      ${gruppo(t('Dalla tribuna · {nome} va in tribuna', { nome: cognome(id) }), fuori(r).map((x) => riga(x, inCampo(r, i, x), t('tribuna'), 'trib')))}
+      ${gruppo(t('Dalla panchina · {nome} va a sedersi al suo posto', { nome: cognome(id) }), panchinari(r).map(([x, k]) => riga(x, inCampo(r, i, x), t('in panchina'))))}
+      ${gruppo(t('Dalla tribuna · {nome} va in tribuna', { nome: cognome(id) }), fuori(r).map((x) => riga(x, inCampo(r, i, x))))}
       ${!panchinari(r).length && !fuori(r).length ? `<p class="small muted">${t('In rosa non hai altri {ruoli}.', { ruoli: ROLE_NAME[r].toLowerCase() })}</p>` : ''}
       <div class="foglio-azioni">
         ${d.bench.length < 7 ? `<button class="a-btn sec" data-m="in-panca" data-r="${r}" data-i="${i}">${t('Mandalo in panchina')}</button>` : ''}
@@ -371,29 +397,43 @@ export const formazione = {
       </div>`);
     /** Un posto vuoto in campo. */
     const foglioVuoto = (r, i) => apri(`<h3>${t('Scegli il {ruolo}', { ruolo: uno(r) })}</h3>
-      ${gruppo(t('Dalla panchina'), panchinari(r).map(([x, k]) => riga(x, inCampo(r, i, x), t('{n}º in panchina', { n: k + 1 }), 'panca')))}
-      ${gruppo(t('Dalla tribuna'), fuori(r).map((x) => riga(x, inCampo(r, i, x), t('tribuna'), 'trib')))}
+      ${gruppo(t('Dalla panchina'), panchinari(r).map(([x, k]) => riga(x, inCampo(r, i, x), t('in panchina'))))}
+      ${gruppo(t('Dalla tribuna'), fuori(r).map((x) => riga(x, inCampo(r, i, x))))}
       ${!panchinari(r).length && !fuori(r).length ? `<p class="small muted">${t('In rosa non hai altri {ruoli}: comprane uno dal Negozio.', { ruoli: ROLE_NAME[r].toLowerCase() })}</p>` : ''}`);
-    /** Il panchinaro al posto `pos`: in campo al posto di qualcuno, o scambiato con la tribuna. */
+    /** Il panchinaro al posto `pos`: prima chi puo' lasciargli il posto in campo,
+     *  poi chi della tribuna puo' prendere il suo. Stesso ruolo in vista, gli
+     *  altri ruoli dietro un tocco: la lista corta si sceglie a colpo d'occhio. */
     const foglioPanchinaro = (pos, id) => {
-      const r = ruoloDi(id); const s = slotsByRole(d);
-      apri(`${testa(id, t('Panchina · {n}º posto · {ruolo}', { n: pos + 1, ruolo: uno(r) }))}
-        ${gruppo(t('In campo al posto di… · chi esce va in panchina'), s[r].map((x, i) => (x ? riga(x, inCampo(r, i, id), t('titolare'), 'campo') : libero(inCampo(r, i, id), r))))}
-        ${gruppo(t('Scambialo con uno della tribuna'), fuori(null).map((x) => riga(x, inPanca(pos, x), t('tribuna'), 'trib')))}
+      const r = ruoloDi(id); const s = slotsByRole(d); const ruoli = ROLE_NAME[r].toLowerCase();
+      const altri = fuori(null).filter((x) => ruoloDi(x) !== r);
+      const compagni = panchinari(r).filter(([x]) => x !== id);
+      apri(`${testa(id, `${t('Panchina · {ruolo}', { ruolo: uno(r) })} · ${avvTesto(id)}${fmTesto(id)}`)}
+        ${gruppo(t('Mandalo in campo al posto di…'), s[r].map((x, i) => (x ? riga(x, inCampo(r, i, id)) : libero(inCampo(r, i, id), r))))}
+        ${gruppo(t('Metti in panchina al posto suo'), fuori(r).map((x) => riga(x, inPanca(pos, x))))}
+        ${compagni.length ? gruppo(t('Cambia l\'ordine d\'ingresso con…'), compagni.map(([x, k]) => riga(x, inPanca(k, id), k < pos ? t('entra prima') : t('entra dopo')))) : ''}
+        ${altri.length ? `<details class="altri-ruoli"><summary>${t(fuori(r).length ? 'Altri ruoli dalla tribuna' : 'In tribuna non hai altri {ruoli}: vedi gli altri ruoli', { ruoli })}${icon('chev', 'ic sm')}</summary><div class="plist cambio">${altri.map((x) => riga(x, inPanca(pos, x))).join('')}</div></details>` : ''}
         <div class="foglio-azioni"><button class="a-btn ghost" data-m="via-panca" data-pos="${pos}">${icon('trash', 'ic sm')}${t('Togli dalla panchina')}</button></div>`);
     };
     /** Un posto libero in panchina. */
     const foglioPostoPanca = (pos) => apri(`<h3>${t('Aggiungi in panchina')}</h3><p class="sheet-sub">${t('{n}º posto di 7', { n: pos + 1 })}</p>
-      ${M.RUOLI.map((r) => gruppo(`${ROLE_NAME[r]}${d.bench.some((x) => ruoloDi(x) === r) ? '' : ` · ${t('nessuno in panchina')}`}`, fuori(r).map((x) => riga(x, inPanca(pos, x))))).join('')}
+      ${/* prima i ruoli senza riserva: sono quelli che servono */ [...M.RUOLI].sort((a, b) => d.bench.some((x) => ruoloDi(x) === a) - d.bench.some((x) => ruoloDi(x) === b)).map((r) => gruppo(`${ROLE_NAME[r]}${d.bench.some((x) => ruoloDi(x) === r) ? '' : ` · ${t('nessuno in panchina')}`}`, fuori(r).map((x) => riga(x, inPanca(pos, x))))).join('')}
       ${fuori(null).length ? `<div class="foglio-azioni"><button class="a-btn sec" data-m="completa">${icon('userplus', 'ic sm')}${t('Completa in automatico')}</button></div>` : `<p class="small muted">${t('In tribuna non c\'è nessuno: tutta la rosa è già convocata.')}</p>`}`);
     /** Uno della tribuna: in campo al posto di qualcuno, o in panchina. */
     const foglioTribuna = (id) => {
       const r = ruoloDi(id); const s = slotsByRole(d);
       apri(`${testa(id, t('In tribuna · {ruolo}', { ruolo: uno(r) }))}
         ${d.bench.length < 7 ? `<div class="foglio-azioni in-cima"><button class="a-btn sec" ${inPanca(d.bench.length, id)}>${t('Mettilo in panchina · {n}º posto', { n: d.bench.length + 1 })}</button></div>` : ''}
-        ${gruppo(t('In campo al posto di… · chi esce va in tribuna'), s[r].map((x, i) => (x ? riga(x, inCampo(r, i, id), t('titolare'), 'campo') : libero(inCampo(r, i, id), r))))}
-        ${gruppo(t('In panchina al posto di… · chi esce va in tribuna'), panchinari(null).map(([x, k]) => riga(x, inPanca(k, id), t('{n}º in panchina', { n: k + 1 }), 'panca')))}`);
+        ${gruppo(t('In campo al posto di… · chi esce va in tribuna'), s[r].map((x, i) => (x ? riga(x, inCampo(r, i, id)) : libero(inCampo(r, i, id), r))))}
+        ${gruppo(t('In panchina al posto di… · chi esce va in tribuna'), panchinari(null).map(([x, k]) => riga(x, inPanca(k, id), t('in panchina'))))}`);
     };
+
+    const comeFunziona = () => apri(`<h3>${t('Come funziona la panchina')}</h3>
+      <ul class="come-lista">
+        <li><b>1</b><span>${t('L\'ordine conta: al posto di un titolare senza voto entra il <b>primo panchinaro dello stesso ruolo</b> (art. 8.2).')}</span></li>
+        <li><b>2</b><span>${t('Se in un ruolo hai più riserve, <b>1º</b> e <b>2º</b> dicono chi entra prima.')}</span></li>
+        <li><b>3</b><span>${t('Tocca un giocatore per vedere con chi cambiarlo: un altro tocco e il cambio è fatto.')}</span></li>
+        <li><b>4</b><span>${t('Oppure trascina i puntini su un\'altra carta, o sul campo sopra uno dello stesso ruolo.')}</span></li>
+      </ul>`);
 
     const dove = (va) => (va === 'panchina' ? t('in panchina') : va === 'campo' ? t('cambia posto') : t('in tribuna'));
     const esegui = (x) => {
@@ -414,7 +454,7 @@ export const formazione = {
       if (x.m === 'panca') {
         const r = M.mettiInPanchina(d, +x.pos, x.pid);
         appena = new Set([x.pid, r.fuori].filter(Boolean));
-        msg = r.piena ? t('La panchina è piena: 7 su 7') : r.fuori ? t('{nome} in panchina · {fuori} in tribuna', { nome: cognome(x.pid), fuori: cognome(r.fuori) }) : t('{nome} in panchina', { nome: cognome(x.pid) });
+        msg = r.scambio ? t('Ordine d\'ingresso cambiato') : r.piena ? t('La panchina è piena: 7 su 7') : r.fuori ? t('{nome} in panchina · {fuori} in tribuna', { nome: cognome(x.pid), fuori: cognome(r.fuori) }) : t('{nome} in panchina', { nome: cognome(x.pid) });
       }
       if (x.m === 'via-campo') { const r = M.togliDalCampo(d, x.r, +x.i, ruoloDi); appena = new Set([r.fuori]); msg = t('{nome} in tribuna · il posto resta libero', { nome: cognome(r.fuori) }); }
       if (x.m === 'in-panca') { const r = M.togliDalCampo(d, x.r, +x.i, ruoloDi); M.mettiInPanchina(d, d.bench.length, r.fuori); appena = new Set([r.fuori]); msg = t('{nome} in panchina · il posto in campo resta libero', { nome: cognome(r.fuori) }); }
@@ -428,7 +468,71 @@ export const formazione = {
       return presi.length ? t('In panchina: {nomi}', { nomi: presi.map(cognome).join(', ') }) : t('Non c\'è nessuno da aggiungere');
     };
 
-    root.querySelector('main').addEventListener('click', async (e) => {
+    /*
+     * TRASCINARE. Parte solo dai puntini (touch-action:none), cosi' il resto
+     * della carta scorre la pagina come sempre. Si accende dove si puo'
+     * lasciare; vicino ai bordi la pagina scorre da sola, perche' il campo sta
+     * piu' su della panchina. Un tocco sui puntini senza muovere vale come il
+     * tocco sulla carta (lo fa il click, piu' sotto). Le mosse passano da esegui(), le stesse dei fogli.
+     */
+    const main = root.querySelector('main');
+    main.addEventListener('pointerdown', (e) => {
+      const presa = e.target.closest('[data-presa]'); if (!presa || e.button) return;
+      e.preventDefault();
+      const [da, v] = presa.dataset.presa.split(':'); const pid = da === 'panca' ? d.bench[+v] : v;
+      if (!pid) return;
+      const r = ruoloDi(pid); const x0 = e.clientX; const y0 = e.clientY;
+      let ombra = null, qui = null, giro = 0, y = y0, x = x0;
+      /** La mossa se si lascia su `el`, o null. */
+      const mossa = (el) => {
+        const sl = el?.closest('[data-slot]');
+        if (sl) { const [rs, i] = sl.dataset.slot.split(':'); return rs === r ? { m: 'campo', r: rs, i, pid } : null; }
+        const be = el?.closest('.carta')?.querySelector('[data-bench]');
+        if (be) {
+          const k = +be.dataset.bench; const c = d.bench[k];
+          if (da === 'trib') return { m: 'panca', pos: Math.min(k, d.bench.length), pid };
+          return c && c !== pid && ruoloDi(c) === r ? { m: 'panca', pos: k, pid } : null;
+        }
+        const tr = el?.closest('.carta')?.querySelector('[data-trib]');
+        return tr && da === 'panca' ? { m: 'panca', pos: d.bench.indexOf(pid), pid: tr.dataset.trib } : null;
+      };
+      const sotto = () => { const el = document.elementFromPoint(x, y); return el && main.contains(el) ? el.closest('[data-slot],.carta') : null; };
+      const segna = () => {
+        ombra.style.transform = `translate(${x}px,${y}px) translate(-50%,-70%)`;
+        const el = sotto(); const ora = el && mossa(el) ? el : null;
+        if (ora !== qui) { qui?.classList.remove('sopra'); qui = ora; qui?.classList.add('sopra'); }
+      };
+      const scorri = () => {
+        const su = 150 - y; const giu = y - (window.innerHeight - 170);
+        if (su > 0) main.scrollTop -= Math.min(14, su / 6); else if (giu > 0) main.scrollTop += Math.min(14, giu / 6);
+        if (su > 0 || giu > 0) segna();
+        giro = requestAnimationFrame(scorri);
+      };
+      const inizia = () => {
+        ombra = document.createElement('div'); ombra.className = 'ombra-carta'; ombra.innerHTML = faccia(P(pid), clubOf(pid)) + `<b>${esc(cognome(pid))}</b>`;
+        document.body.append(ombra); main.classList.add('trascina'); presa.closest('.carta').classList.add('presa-ora');
+        for (const el of main.querySelectorAll('[data-slot],.carta')) if (mossa(el)) el.classList.add('qui');
+        vibra('leggera'); giro = requestAnimationFrame(scorri);
+      };
+      const muovi = (ev) => {
+        if (ev.pointerId !== e.pointerId) return;
+        x = ev.clientX; y = ev.clientY;
+        if (!ombra) { if (Math.hypot(x - x0, y - y0) < 6) return; inizia(); }
+        segna();
+      };
+      const fine = (ev) => {
+        if (ev.pointerId !== e.pointerId) return;
+        window.removeEventListener('pointermove', muovi); window.removeEventListener('pointerup', fine); window.removeEventListener('pointercancel', fine);
+        cancelAnimationFrame(giro); const mosso = !!ombra; ombra?.remove();
+        const cosa = mosso && ev.type === 'pointerup' ? mossa(sotto()) : null;
+        main.classList.remove('trascina');
+        for (const el of main.querySelectorAll('.qui,.sopra,.presa-ora')) el.classList.remove('qui', 'sopra', 'presa-ora');
+        if (cosa) esegui(cosa);
+      };
+      window.addEventListener('pointermove', muovi); window.addEventListener('pointerup', fine); window.addEventListener('pointercancel', fine);
+    });
+
+    main.addEventListener('click', async (e) => {
       const mod = e.target.closest('[data-mod]'); if (mod) { d.formation = mod.dataset.mod; normalize(d, true); autofill(d, rosterIds); ctx.render(); return; }
       const sl = e.target.closest('[data-slot]');
       if (sl) {
@@ -436,8 +540,8 @@ export const formazione = {
         if (id) foglioTitolare(r, +i, id); else foglioVuoto(r, +i);
         return;
       }
-      const up = e.target.closest('[data-up]'); if (up) { M.spostaInPanchina(d, +up.dataset.up, -1); appena = new Set([d.bench[+up.dataset.up - 1]]); ctx.render(); return; }
-      const dn = e.target.closest('[data-down]'); if (dn) { M.spostaInPanchina(d, +dn.dataset.down, +1); appena = new Set([d.bench[+dn.dataset.down + 1]]); ctx.render(); return; }
+      const pr = e.target.closest('[data-presa]'); if (pr) { pr.closest('.carta').querySelector('.carta-t').click(); return; }
+      if (e.target.closest('[data-come-panca]')) { comeFunziona(); return; }
       const br = e.target.closest('[data-bench]');
       if (br) { const i = +br.dataset.bench; if (d.bench[i]) foglioPanchinaro(i, d.bench[i]); else foglioPostoPanca(Math.min(i, d.bench.length)); return; }
       const tr = e.target.closest('[data-trib]'); if (tr) { foglioTribuna(tr.dataset.trib); return; }

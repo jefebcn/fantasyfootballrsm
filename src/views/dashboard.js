@@ -79,7 +79,7 @@ function daConsegnare() {
   const quando = ore >= 24 ? t('{g}g {h}h', { g: Math.floor(ore / 24), h: ore % 24 }) : ore >= 1 ? t('{n} ore', { n: ore }) : t('meno di un\'ora');
   return tile({ href: '#/rosa/formazione', lead: icon('clock'), leadKind: 'warn',
     title: t('Giornata {n}: manca la formazione', { n: p.giornata }),
-    sub: t('Si chiude fra {quando}. Senza consegna la partita è persa 0-3 a tavolino (art. 8.4).', { quando }) });
+    sub: t(S.aPunti() ? 'Si chiude fra {quando}. Senza consegna la giornata vale zero (art. 8.4).' : 'Si chiude fra {quando}. Senza consegna la partita è persa 0-3 a tavolino (art. 8.4).', { quando }) });
 }
 
 function azione(ph, bloccato = null) {

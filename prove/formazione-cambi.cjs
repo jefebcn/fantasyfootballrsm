@@ -38,7 +38,7 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   const stato = () => p.evaluate(async () => {
     const S = await import('/src/state.js');
     const tit = [...document.querySelectorAll('[data-slot]')].map((x) => x.querySelector('b')?.innerText || '');
-    const panca = [...document.querySelectorAll('[data-bench]')].map((x) => (x.classList.contains('vuota') ? '' : x.querySelector('.nm b')?.innerText.trim() || ''));
+    const panca = [...document.querySelectorAll('[data-bench]')].sort((a, b) => a.dataset.bench - b.dataset.bench).map((x) => (x.closest('.vuota') ? '' : x.querySelector('b')?.innerText.trim() || ''));
     const trib = [...document.querySelectorAll('[data-trib]')].map((x) => x.dataset.trib);
     return { tit, panca, trib, ruoli: Object.fromEntries([...trib].map((id) => [id, S.playersById.get(id).role])) };
   });
@@ -46,11 +46,11 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   // ---- 0. la fantamedia sotto ogni titolare (Alex, 23/10)
   const fm = await p.evaluate(() => [...document.querySelectorAll('.slot .fm')].map((x) => x.innerText));
   et(fm.length === 11 && fm.every((x) => /^FM (\d+,\d{2}|–)$/.test(x)), `sotto ogni titolare la fantamedia (${fm.slice(0, 3).join(', ')}…)`);
-  et(await p.evaluate(() => [...document.querySelectorAll('[data-bench]:not(.vuota) .nm > span')].every((x) => /FM /.test(x.innerText))), 'e accanto a ogni panchinaro');
+  et(await p.evaluate(() => [...document.querySelectorAll('.carta:not(.vuota) > [data-bench] .fm')].length === 7), 'e accanto a ogni panchinaro');
   // con chi gioca (storia «Dite la vostra», 10/11): sotto ogni titolare la partita della giornata
   const avv = await p.evaluate(() => [...document.querySelectorAll('.slot .avv')].map((x) => x.innerText));
   et(avv.length === 11 && avv.every((x) => /^(vs|@) [A-Z]{3}$|^riposa$/.test(x)), `sotto ogni titolare con chi gioca (${avv.slice(0, 3).join(', ')}…)`);
-  et(await p.evaluate(() => [...document.querySelectorAll('[data-bench]:not(.vuota) .nm > span')].every((x) => /^(vs .+ (in casa|fuori)|riposa) · FM /.test(x.innerText))), 'e in panchina, per esteso');
+  et(await p.evaluate(() => [...document.querySelectorAll('.carta:not(.vuota) > [data-bench] .avv')].filter((x) => /^(vs|@) [A-Z]{3}$|^riposa$/.test(x.innerText)).length === 7), 'e su ogni carta della panchina');
   // e le scritte non finiscono sotto le figure della riga dopo (Alex, 10/11: «non deve esserci sovrapposizione»)
   const margini = await p.evaluate(() => { const ls = [...document.querySelectorAll('.pitch .line')]; return ls.slice(1).map((l, i) => {
     const sopra = Math.max(...[...ls[i].querySelectorAll('.slot > b, .slot .fm, .slot .avv')].map((x) => x.getBoundingClientRect().bottom));

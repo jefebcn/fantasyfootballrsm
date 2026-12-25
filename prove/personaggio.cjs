@@ -42,8 +42,14 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
     await p.fill('#team', 'Pg FC'); await p.click('#go-pubblica'); await w(1600);
     await p.evaluate(() => { location.hash = '#/'; }); await w(1500);
 
-    const dopo = await p.evaluate(() => document.querySelector('.a-herowrap')?.nextElementSibling?.classList.contains('invito-pg'));
-    et(dopo, 'il banner del personaggio sta subito sotto la copertina');
+    // Qui la rosa e' vuota: prima c'e' «Costruisci la tua rosa» (Alex, 25/12).
+    // A rosa completa il banner torna subito sotto la copertina: lo guarda
+    // prove/negozio-economici.cjs, che la rosa la completa davvero.
+    const dopo = await p.evaluate(() => {
+      const primo = document.querySelector('.a-herowrap')?.nextElementSibling;
+      return !!primo?.matches('[data-negozio]') && !!primo.nextElementSibling?.classList.contains('invito-pg');
+    });
+    et(dopo, 'il banner del personaggio sta sotto la copertina, dopo il tasto della rosa finche\' e\' vuota');
     const testo = await p.evaluate(() => document.querySelector('.invito-pg')?.textContent || '');
     et(/Vuoi il tuo personaggio\?/.test(testo) && !/statistiche/i.test(testo), 'il banner parla del personaggio, non di nome e statistiche');
     et(await p.evaluate(() => !!document.querySelector('.invito-pg .cp-logo .logo')), 'esempio non caricato: al suo posto la corona');

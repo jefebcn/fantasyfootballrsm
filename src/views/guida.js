@@ -56,7 +56,7 @@ const PASSI = [
     punti: [
       ['cart', 'Nella lega pubblica', 'Li compri subito nel Negozio, con i crediti della lega.'],
       ['cup', 'Con gli amici', 'Si fa l\'asta, 500 crediti a testa. Poi il mercato degli svincolati.'],
-      ['cal', 'Ogni settimana', 'Schieri la formazione entro le 15 del giorno della prima partita.'],
+      ['cal', 'Ogni settimana', 'Schieri la formazione fino a 10 minuti prima della prima partita.'],
     ],
   },
 ];

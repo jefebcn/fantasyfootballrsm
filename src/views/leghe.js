@@ -50,8 +50,8 @@ const coloreACaso = () => COLORI_SQUADRA[Math.floor(Math.random() * COLORI_SQUAD
 function comeFunziona() {
   const punti = [
     ['voti', 'Niente pagelle', 'Il voto nasce dagli eventi del referto ufficiale, non dal giudizio di un giornalista.'],
-    ['probabili', 'Una giornata per settimana', 'Si schiera entro le 15 del giorno della prima partita, di solito il venerdì. Il martedì la giornata si chiude.'],
-    ['quotazioni', 'Rosa da 25', 'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata e poi resta quella).'],
+    ['probabili', 'Una giornata per settimana', 'Si gioca il sabato e la domenica: la formazione si chiude 10 minuti prima della prima partita. Il martedì i voti sono definitivi.'],
+    ['quotazioni', 'Rosa da 25', 'Listone del campionato del Titano e 500 crediti: all\'asta nella lega fra amici, dal negozio nella lega pubblica (lì la rosa si sceglie prima della tua prima giornata, poi si cambia solo nel mercato di riparazione).'],
   ];
   return sec(t('Come funziona')) + `<div class="a-card howto">${punti.map(([ic, tit, d]) => `<div class="how"><i>${pic(ic, 'menu')}</i><span><b>${t(tit)}</b><span>${t(d)}</span></span></div>`).join('')}</div>`;
 }

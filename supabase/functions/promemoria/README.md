@@ -54,13 +54,13 @@ rimedio a «chiavi VAPID non configurate».
 ## 3. Deploy, e la pianificazione
 
 ```sh
-supabase functions deploy promemoria --no-verify-jwt
+supabase functions deploy promemoria- --no-verify-jwt   # col trattino: senza, ne nasce una seconda
 ```
 
-La cartella ha tre file: `index.ts`, `rosa.js` (i testi e la finestra degli
+La cartella ha quattro file: `index.ts`, `natale.js` (i Palleggi con Tito), `rosa.js` (i testi e la finestra degli
 avvisi sulla formazione consegnata, migrazione 103) e `voti-futsal.js` (il
 testo di «voti arrivati» del futsal, futsal-18). Il deploy li porta tutti;
-chi incolla a mano nel pannello deve creare anche gli altri due. Lo slug
+chi incolla a mano nel pannello deve creare anche gli altri tre. Lo slug
 online è `promemoria-` (col trattino).
 
 Ordine per gli avvisi sulla formazione (103): prima la migrazione, poi il

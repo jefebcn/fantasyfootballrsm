@@ -44,6 +44,8 @@ export function rinnovaSeScaduto(fetchFn, rinnova) {
   };
 }
 
+const ATTESA_SOCIAL = 8000;
+
 /**
  * accessToken: se presente, l'identità arriva da un fornitore esterno (Clerk) e
  * l'autenticazione di Supabase non viene usata. Altrimenti si usa Supabase Auth.
@@ -58,7 +60,11 @@ export async function init({ accessToken } = {}) {
       global: { fetch: rinnovaSeScaduto((...a) => fetch(...a), async () => (await sb.auth.refreshSession()).data?.session?.access_token || null) } });
   if (external) { providers = {}; return null; }
   const { data } = await withTimeout(sb.auth.getSession(), SUPABASE_TIMEOUT_MS, 'Supabase non raggiungibile');
-  providers = await loadProviders(c);
+  // Gli accessi social servono solo alla schermata d'ingresso: chi e' gia'
+  // dentro non li aspetta, e se la risposta tarda si entra comunque.
+  // (26/12: senza limite di tempo l'app restava ferma all'avvio)
+  const social = loadProviders(c).then((p) => { providers = p; });
+  if (!data.session?.user) await withTimeout(social, ATTESA_SOCIAL, 'Accessi social').catch(() => {});
   return data.session?.user || null;
 }
 

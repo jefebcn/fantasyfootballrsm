@@ -464,6 +464,7 @@ let prevPathSegnato;
  */
 let disegnando = false, ancora = false;
 export function render() {
+  if (S.inAvvio()) return;   // resta la schermata d'attesa: si disegna quando l'avvio ha risposto
   if (disegnando) { ancora = true; return; }
   disegnando = true;
   try {

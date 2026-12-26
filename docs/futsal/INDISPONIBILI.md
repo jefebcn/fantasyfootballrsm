@@ -62,6 +62,7 @@ Si aggiorna a ogni controllo: si aggiungono righe, si cambia lo stato, le righe 
 | Manuel Molari (f152) | Folgore | squalificato 1 giornata (somma di ammonizioni) | CU 30 del 9/12 | 14ª | 12/12 |
 | Alessandro Gualtieri (f184) | Cosmos | squalificato 2 giornate dalla 12ª: ha scontato la 13ª, salta la 14ª | CU 29 del 4/12 | 14ª | 12/12 |
 | Riccardo Michelotti (f1220) | Libertas | rientro: 3 giornate dalla 10ª, scontate 11ª-12ª-13ª | CU del 20/11 circa | 14ª | 12/12 |
+| Andrea Manzaroli (f977), portiere | San Giovanni | squalificato 1 giornata (doppia ammonizione) | CU 32 del 16/12 | 15ª, lun 11/01 20:05 | 26/12 |
 
 **Diffidati (al CU 30 del 9/12):**
 - Moretti (Libertas), Cola (Tre Penne), S. Celli (Pennarossa);

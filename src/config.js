@@ -245,6 +245,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'trepenne_6', file: 'giocatori/trepenne_6.webp', nome: 'Meriano', numero: 6 },
   { id: 'juvenes_12', file: 'giocatori/juvenes_12.webp', nome: 'Lisi', numero: 88 },
   { id: 'murata_15', file: 'giocatori/murata_15.webp', nome: 'Sarti', numero: 42 },
+  { id: 'cailungo_4', file: 'giocatori/cailungo_4.webp', nome: 'Santi', numero: 5 },
   { file: 'esempi/4.webp' }, { file: 'esempi/5.webp' }, { file: 'esempi/6.webp' }, { file: 'esempi/7.webp' },
 ];
 /**
@@ -377,6 +378,7 @@ export const PERSONAGGI_ATTIVI = {
   trepenne_6: 'giocatori/trepenne_6.webp', // Gino Meriano (FT-HEXC, 21/12)
   juvenes_12: 'giocatori/juvenes_12.webp', // Kevin Lisi (FT-HEJ5, 24/12)
   murata_15: 'giocatori/murata_15.webp', // Mattia Sarti (FT-F6YB, 25/12)
+  cailungo_4: 'giocatori/cailungo_4.webp', // Filippo Santi (FT-QNAS, 26/12)
 };
 /**
  * ALLENATORI E STAFF COL PERSONAGGIO (p2, 102; Alex, 11/12). Non sono nel

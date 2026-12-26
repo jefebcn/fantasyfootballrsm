@@ -32,7 +32,9 @@ ${css}</style>${corpo}`;
 /** Fotografa i lavori in JPG nella cartella `dove`, segnalando i testi che escono dal foglio. */
 async function stampa(lavori, dove) {
   const { chromium } = require('playwright');
-  const b = await chromium.launch();
+  // nel cloud il browser c'e' gia', ma non nella versione di node_modules
+  const cloud = '/opt/pw-browsers/chromium';
+  const b = await chromium.launch(fs.existsSync(cloud) ? { executablePath: cloud } : {});
   const p = await b.newPage();
   for (const l of lavori) {
     await p.setViewportSize({ width: 1080, height: l.h });

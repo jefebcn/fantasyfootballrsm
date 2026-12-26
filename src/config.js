@@ -230,6 +230,7 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f363', file: 'giocatori/f363.webp', nome: 'Beccari', numero: 11 },
   { id: 'f146', file: 'giocatori/f146.webp', nome: 'Quaranta', numero: 16 },
   { id: 'f1227', file: 'giocatori/f1227.webp', nome: 'Bernacchia', numero: null },
+  { id: 'f182', file: 'giocatori/f182.webp', nome: 'Flammini', numero: 11 },
   { id: 'f699', file: 'giocatori/f699.webp', nome: 'Oddone', numero: 11 },
   { id: 'f179', file: 'giocatori/f179.webp', nome: 'Marinelli', numero: 4 },
   { id: 'f983', file: 'giocatori/f983.webp', nome: 'Cavalli', numero: 9 },
@@ -360,6 +361,7 @@ export const PERSONAGGI_ATTIVI = {
   f699: 'giocatori/f699.webp', // futsal · Denis Gianpaolo Oddone, Tre Fiori (22/12, verificato da Alex)
   f179: 'giocatori/f179.webp', // futsal · Fiorenzo Marinelli, Tre Fiori (22/12, verificato da Alex)
   f983: 'giocatori/f983.webp', // futsal · Mattia Cavalli, Virtus (22/12, verificato da Alex)
+  f182: 'giocatori/f182.webp', // futsal · Brian Flammini, Cailungo (FT-ZDD6, 26/12)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

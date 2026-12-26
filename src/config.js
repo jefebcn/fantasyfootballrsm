@@ -224,12 +224,13 @@ export const PERSONAGGI_ESEMPI = [
   { id: 'f1213', file: 'giocatori/f1213-2.webp', nome: 'Pasquali', numero: 5 },
   { id: 'f1007', file: 'giocatori/f1007.webp', nome: 'Marzi', numero: 17 },
   { id: 'f220', file: 'giocatori/f220.webp', nome: 'Busignani', numero: 18 },
-  { id: 'f1222', file: 'giocatori/f1222.webp', nome: 'Balducci', numero: 99 },
+  { id: 'f1222', file: 'giocatori/f1222-2.webp', nome: 'Balducci', numero: 99 },
   { id: 'f155', file: 'giocatori/f155.webp', nome: 'Cavalli', numero: 15 },
   { id: 'f1218', file: 'giocatori/f1218.webp', nome: 'Bucci', numero: 1 },
   { id: 'f363', file: 'giocatori/f363.webp', nome: 'Beccari', numero: 11 },
   { id: 'f146', file: 'giocatori/f146.webp', nome: 'Quaranta', numero: 16 },
   { id: 'f1227', file: 'giocatori/f1227.webp', nome: 'Bernacchia', numero: null },
+  { id: 'f182', file: 'giocatori/f182.webp', nome: 'Flammini', numero: 11 },
   { id: 'f699', file: 'giocatori/f699.webp', nome: 'Oddone', numero: 11 },
   { id: 'f179', file: 'giocatori/f179.webp', nome: 'Marinelli', numero: 4 },
   { id: 'f983', file: 'giocatori/f983.webp', nome: 'Cavalli', numero: 9 },
@@ -352,7 +353,7 @@ export const PERSONAGGI_ATTIVI = {
   f1213: 'giocatori/f1213-2.webp', // futsal · Daniel Pasquali, Fiorentino, passa al San Giovanni (18/12, verificato da Alex; disegno nuovo 18/12)
   f1007: 'giocatori/f1007.webp', // futsal · Ryan Marzi, Murata (18/12, verificato da Alex)
   f220: 'giocatori/f220.webp', // futsal · Danilo Busignani, Pennarossa (18/12, verificato da Alex)
-  f1222: 'giocatori/f1222.webp', // futsal · Marco Balducci, portiere Murata (18/12, verificato da Alex)
+  f1222: 'giocatori/f1222-2.webp', // futsal · Marco Balducci, portiere Murata (18/12, verificato da Alex; disegno nuovo 26/12)
   f155: 'giocatori/f155.webp', // futsal · William Cavalli, Domagnano (18/12, verificato da Alex)
   f1218: 'giocatori/f1218.webp', // futsal · Leandro Bucci, portiere Juvenes Dogana (19/12, verificato da Alex)
   f363: 'giocatori/f363.webp', // futsal · Mattia Beccari, Virtus (19/12, verificato da Alex)
@@ -361,6 +362,7 @@ export const PERSONAGGI_ATTIVI = {
   f699: 'giocatori/f699.webp', // futsal · Denis Gianpaolo Oddone, Tre Fiori (22/12, verificato da Alex)
   f179: 'giocatori/f179.webp', // futsal · Fiorenzo Marinelli, Tre Fiori (22/12, verificato da Alex)
   f983: 'giocatori/f983.webp', // futsal · Mattia Cavalli, Virtus (22/12, verificato da Alex)
+  f182: 'giocatori/f182.webp', // futsal · Brian Flammini, Cailungo (FT-ZDD6, 26/12)
   f262: 'giocatori/f262.webp', // Elia Pasqualini, futsal La Fiorita (FT-E8D3, 16/12)
   f83: 'giocatori/f83.webp', // Paolo Verri, futsal Pennarossa (FT-8QM6, 16/12)
   academy_26: 'giocatori/academy_26.webp', // Nicola Molinari (FT-8HHZ, 16/12)

@@ -93,8 +93,15 @@ export const isReady = () => ready;
 export const supabaseConfigured = () => remote.isConfigured();
 
 export const authKind = () => (clerk.isEnabled() ? 'clerk' : 'supabase');
+// true finche' l'avvio non ha una risposta: ne' pronta ne' senza rete.
+// Cambiare pagina in quel momento mostrava «C'e' nebbia» senza un errore.
+let avviando = false;
+export const inAvvio = () => avviando && !ready;
 export async function init() {
-  connError = null; ready = false;
+  connError = null; ready = false; avviando = true;
+  try { await avvia(); } finally { avviando = false; }
+}
+async function avvia() {
   if (!remote.isConfigured()) return;
   try {
     if (authKind() === 'clerk') {

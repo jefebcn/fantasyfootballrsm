@@ -30,7 +30,7 @@ Aggiornato: 2026-12-26 · ultima chat: valutazione UI/UX, nuovo negozio e nuova 
 - Personaggi: prima l'anteprima, il caricamento solo dopo «ok carica». Se Alex dice «verificato», basta anche se la riga è in «attesa».
 - Merge solo dopo «ok merge», database dopo «ok database», bucket dopo «ok carica».
 - Grafiche dei giocatori: volti e stemmi solo dalle foto vere, mai rifatti dall'AI. Non gli piace il mio montaggio fatto a mano (ritagli tagliati, proporzioni sbagliate).
-- Post e storie di @fantatitano: questa chat programma fino al 2/1, dal 3/1 li fa la chat delle grafiche (Alex, 24/12).
+- Post e storie di @fantatitano: questa chat smette dal 31/12, l'ultimo giorno che programma è il 30/12 (Alex, 26/12). Non toccare la storia in coda per il 3/1 alle 12:15.
 - Premi di Natale tutti insieme alla fine. I dati del vincitore non vanno mai nei post.
 
 ## Attenzione

@@ -30,9 +30,9 @@ salva(campo, 'campo', 640)
 casa = Image.open(DA / 'home.png').convert('RGB')
 salva(casa, 'home', 600)
 # le testate delle schede «Il gioco»
-salva(casa.crop((0, 200, 780, 690)), 'scheda-calcio', 760)
+salva(casa.crop((118, 264, 660, 604)), 'scheda-calcio', 760)
 salva(Image.open(DA / 'futsal-squadra.png').convert('RGB').crop((0, 424, 780, 914)), 'scheda-futsal', 760)
-salva(campo.crop((80, 896, 700, 1286)), 'scheda-personaggi', 760)
+salva(campo.crop((92, 940, 696, 1319)), 'scheda-personaggi', 760)
 salva(casa.crop((0, 1118, 780, 1286)), 'fascia', 720)
 salva(casa.crop((0, 1300, 780, 1468)), 'partner', 720)
 for nome in ('indica', 'saluta'):

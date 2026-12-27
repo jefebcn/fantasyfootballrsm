@@ -57,7 +57,7 @@ test('link: ogni link del sito porta utm_source=instagram e il nome della voce, 
   const sito = voci.filter((a) => !/^https?:/.test(a.attrs.href));
   assert.ok(sito.length >= 4);
   for (const a of sito) {
-    assert.match(a.href, /^\.\/\?utm_source=instagram&utm_medium=bio&utm_content=[a-z-]+#\//, a.href);
+    assert.match(a.href, /^(?:\.\/\?utm_source=instagram&utm_medium=bio&utm_content=[a-z-]+#\/|\/(sponsor|partner)\?utm_source=instagram&utm_medium=bio&utm_content=\1$)/, a.href);
   }
   const ios = voci.find((a) => a.id === 'ios');
   assert.match(ios.attrs.href, /^https:\/\/apps\.apple\.com\/it\/app\/fantatitano\/id6834601552$/);

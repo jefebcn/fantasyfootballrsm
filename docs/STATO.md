@@ -11,7 +11,7 @@ Aggiornato: 2026-12-26 · ultima chat: valutazione UI/UX, nuovo negozio e nuova 
 
 ## Aperto / in corso
 - **UI/UX, il resto da fare** (Alex sceglie): notifiche chieste già mentre si fa la rosa (oggi solo dopo la prima formazione), guida iniziale da 8 a 2-3 schermate con la scelta calcio/futsal, tre icone senza nome in alto, menu di 22 voci. Dato di partenza al 25/12: in «Open Season 1» 107 iscritti su 287 non giocano a niente.
-- **Pagine pubbliche** `/partner`, `/campionati`, `/sponsor`, `/club`, `/san-marino` (con i punti per scaricare); sorgenti in `pagine/`: pubblicate (27/12). Il modulo prepara un'email, niente database. Giocatori delle schermate: Alex ha confermato gli ok (27/12). Aspetta da Alex: foto sua, ok dei tre sponsor sui loghi, conferma dei servizi promessi in pagina.
+- **Pagine pubbliche** `/partner`, `/campionati`, `/sponsor`, `/club`, `/san-marino` (con i punti per scaricare); sorgenti in `pagine/`: pubblicate (27/12). Il modulo prepara un'email, niente database. Giocatori delle schermate: Alex ha confermato gli ok (27/12). Aspetta da Alex: foto sua, ok dei tre sponsor sui loghi (servizi promessi: confermati).
 - **Marchio, regola da decidere (in pausa per scelta di Alex)**. CLAUDE.md dice corona e scritta «alti uguali e attaccati». Nelle storie dei gol (`social/gol/storia-gol.mjs`) la corona è staccata di ~17 px. Finché Alex non decide, non toccare nessuna delle due.
 - Mercato: attesa di conferma per Scott Arlotti (Rimini) e Vandi (Diegaro); Marco Gasperoni Virtus → Academy (cambio di squadra dentro il campionato: da gestire senza toccare le giornate passate). Controllo automatico ogni mattina fino al 31/1.
 - Premi della «Second Half»: aspettiamo la lista da Alex.

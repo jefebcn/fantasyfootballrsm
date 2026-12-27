@@ -92,6 +92,10 @@
       "destination": "/coppia.html"
     },
     {
+      "source": "/secondhalf",
+      "destination": "/secondhalf.html"
+    },
+    {
       "source": "/gioco/",
       "destination": "https://fantatitano-gioco.vercel.app/"
     },
@@ -107,6 +111,17 @@
   "redirects": [
     { "source": "/:p(personaggi|personaggio)", "destination": "/#/personaggio", "permanent": false },
     { "source": "/gioco", "destination": "/gioco/", "permanent": false },
+    {
+      "source": "/((?!secondhalf|src/|styles/|media/|icons/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "fantatitano-app.vercel.app"
+        }
+      ],
+      "destination": "https://fantatitano.site/$1",
+      "permanent": false
+    },
     {
       "source": "/:path*",
       "has": [

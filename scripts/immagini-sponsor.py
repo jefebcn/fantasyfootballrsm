@@ -34,6 +34,12 @@ for nome, im in (('campo', campo), ('home', casa), ('futsal', futsal), ('classif
 # le testate delle schede «Il gioco»
 salva(casa.crop((118, 264, 660, 604)), 'scheda-calcio', 760)
 salva(futsal.crop((0, 424, 780, 914)), 'scheda-futsal', 760)
+# Malta: La Valletta e Fenek, dal sito maltese
+malta = Image.open(RADICE / 'malta/media/sfondo-valletta.jpg').convert('RGB').crop((430, 40, 1177, 509))
+fenek = Image.open(RADICE / 'malta/media/mascotte/fenek-saluta.png').convert('RGBA')
+fenek.thumbnail((500, 500), Image.LANCZOS)
+malta.paste(fenek, (450, 25), fenek)
+salva(malta, 'scheda-malta', 760)
 # gli spazi in home: lo stesso pezzo di schermo, con in luce solo lo spazio di cui si parla
 def in_luce(nome, y0, da, a):
     pezzo = casa.crop((0, y0, 780, y0 + 490))

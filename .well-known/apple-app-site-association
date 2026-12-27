@@ -25,6 +25,38 @@
             "exclude": true
           },
           {
+            "/": "/partner",
+            "exclude": true
+          },
+          {
+            "/": "/partner.html",
+            "exclude": true
+          },
+          {
+            "/": "/campionati",
+            "exclude": true
+          },
+          {
+            "/": "/campionati.html",
+            "exclude": true
+          },
+          {
+            "/": "/club",
+            "exclude": true
+          },
+          {
+            "/": "/club.html",
+            "exclude": true
+          },
+          {
+            "/": "/san-marino",
+            "exclude": true
+          },
+          {
+            "/": "/san-marino.html",
+            "exclude": true
+          },
+          {
             "/": "/*"
           }
         ]

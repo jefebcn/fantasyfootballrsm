@@ -100,6 +100,22 @@
       "destination": "/sponsor.html"
     },
     {
+      "source": "/partner",
+      "destination": "/partner.html"
+    },
+    {
+      "source": "/campionati",
+      "destination": "/campionati.html"
+    },
+    {
+      "source": "/club",
+      "destination": "/club.html"
+    },
+    {
+      "source": "/san-marino",
+      "destination": "/san-marino.html"
+    },
+    {
       "source": "/gioco/",
       "destination": "https://fantatitano-gioco.vercel.app/"
     },

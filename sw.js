@@ -1,5 +1,5 @@
 /* Service worker — shell in cache, aggiornamento in background. */
-const VERSION = 'fcs-v4.2.763';
+const VERSION = 'fcs-v4.2.764';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './styles/app.css', './styles/futsal-tema.css', './styles/logo.css', './styles/font.css', './design/tokens/tokens.css',
   // I caratteri stanno in casa: nella cache ci vanno, se no senza rete si vede
@@ -155,8 +155,8 @@ self.addEventListener('fetch', (e) => {
   // se passasse da qui finirebbe nella cache di questa versione e chi ha l'app installata
   // continuerebbe a giocare alla versione vecchia fino al prossimo aggiornamento dell'app.
   if (url.pathname === '/gioco' || url.pathname.startsWith('/gioco/')) return;
-  // La pagina per sponsor e club non e' dell'app: sempre dalla rete, cosi' una correzione si vede subito.
-  if (/^\/(sponsor(\.html)?$|media\/pagina-sponsor\/)/.test(url.pathname)) return;
+  // Le pagine pubbliche (scripts/pagine-pubbliche.mjs) non sono dell'app: sempre dalla rete, cosi' una correzione si vede subito.
+  if (/^\/((sponsor|san-marino|partner|campionati|club)(\.html)?$|media\/pagina-sponsor\/)/.test(url.pathname)) return;
   // Guscio: dalla cache di QUESTA versione, e basta.
   //
   // Prima era stale-while-revalidate: si serviva la copia in cache e intanto si

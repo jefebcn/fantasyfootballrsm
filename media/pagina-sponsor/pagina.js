@@ -1,5 +1,5 @@
 /**
- * La pagina per campionati, sponsor e club (sponsor.html): menu, linguette, colori, modulo dei contatti.
+ * Lo script delle pagine pubbliche (scripts/pagine-pubbliche.mjs): menu, linguette, colori, modulo dei contatti.
  * Sta qui e non in src/ perche' non e' dell'app (src/ e' tutto nel guscio del service worker).
  * Un file a parte perche' la CSP accetta solo gli script inline elencati.
  * Nessuna chiamata al database: il modulo prepara un'email, che parte dalla posta di chi scrive.
@@ -32,6 +32,11 @@ if (carte && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-m
 const menu = document.querySelector('.menu');
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
 
+// La tendina del computer: si chiude toccando fuori o con Esc.
+const tendina = document.querySelector('.tendina');
+document.addEventListener('click', (e) => { if (!tendina.contains(e.target)) tendina.open = false; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { tendina.open = false; menu.open = false; } });
+
 // I modi di giocare: una linguetta alla volta, anche con le frecce. Senza script si vedono tutti.
 const linguette = [...document.querySelectorAll('[role="tab"]')];
 function apri(t) {
@@ -53,37 +58,42 @@ linguette.forEach((t, i) => {
     n.focus();
   });
 });
-apri(linguette[0]);
+if (linguette.length) apri(linguette[0]);
 
 // Il modulo: ogni «Parliamone» sceglie gia' chi sta scrivendo.
 const modulo = document.getElementById('modulo');
-const tipo = document.getElementById('tipo');
-const ENTE = { campionato: 'Campionato e paese', fantacalcio: 'Nome del fantacalcio', sponsor: 'Azienda', club: 'Club', altro: 'Per chi scrivi' };
-const etichetta = () => { document.getElementById('ente-t').textContent = ENTE[tipo.value]; };
-tipo.addEventListener('change', etichetta);
-for (const a of document.querySelectorAll('[data-tipo]')) {
-  a.addEventListener('click', () => { tipo.value = a.dataset.tipo; etichetta(); });
-}
-etichetta();
+if (modulo) {
+  const tipo = document.getElementById('tipo');
+  const ENTE = { campionato: 'Campionato e paese', fantacalcio: 'Nome del fantacalcio', sponsor: 'Azienda', club: 'Club', altro: 'Per chi scrivi' };
+  const etichetta = () => { document.getElementById('ente-t').textContent = ENTE[tipo.value]; };
+  tipo.addEventListener('change', etichetta);
+  for (const a of document.querySelectorAll('[data-tipo]')) {
+    a.addEventListener('click', () => { tipo.value = a.dataset.tipo; etichetta(); });
+  }
+  // la pagina da cui si scrive, o ?tipo= nell'indirizzo
+  const chiesto = new URLSearchParams(location.search).get('tipo');
+  tipo.value = Object.hasOwn(ENTE, chiesto) ? chiesto : modulo.dataset.iniziale;
+  etichetta();
 
-function messaggio() {
-  const d = new FormData(modulo);
-  const v = (k) => String(d.get(k) || '').trim();
-  return {
-    oggetto: `Fantatitano: ${v('ente')}`,
-    testo: [`Chi sono: ${tipo.selectedOptions[0].text}`, `Nome: ${v('nome')}`, `${ENTE[tipo.value]}: ${v('ente')}`, '', v('testo')].join('\r\n'),
-  };
+  function messaggio() {
+    const d = new FormData(modulo);
+    const v = (k) => String(d.get(k) || '').trim();
+    return {
+      oggetto: `Fantatitano: ${v('ente')}`,
+      testo: [`Chi sono: ${tipo.selectedOptions[0].text}`, `Nome: ${v('nome')}`, `${ENTE[tipo.value]}: ${v('ente')}`, '', v('testo')].join('\r\n'),
+    };
+  }
+  modulo.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = messaggio();
+    document.getElementById('esito').hidden = false;
+    location.href = `mailto:info@fantatitano.site?subject=${encodeURIComponent(m.oggetto)}&body=${encodeURIComponent(m.testo)}`;
+  });
+  document.getElementById('copia').addEventListener('click', async (e) => {
+    const m = messaggio();
+    try {
+      await navigator.clipboard.writeText(`${m.oggetto}\n\n${m.testo}`);
+      e.target.textContent = 'Copiato';
+    } catch { e.target.textContent = 'Copia non riuscita: scrivici tu'; }
+  });
 }
-modulo.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const m = messaggio();
-  document.getElementById('esito').hidden = false;
-  location.href = `mailto:info@fantatitano.site?subject=${encodeURIComponent(m.oggetto)}&body=${encodeURIComponent(m.testo)}`;
-});
-document.getElementById('copia').addEventListener('click', async (e) => {
-  const m = messaggio();
-  try {
-    await navigator.clipboard.writeText(`${m.oggetto}\n\n${m.testo}`);
-    e.target.textContent = 'Copiato';
-  } catch { e.target.textContent = 'Copia non riuscita: scrivici tu'; }
-});

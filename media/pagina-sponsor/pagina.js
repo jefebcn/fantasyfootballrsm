@@ -14,3 +14,16 @@ for (const b of colori) {
     lega.style.setProperty('--t', b.dataset.t);
   });
 }
+
+// L'entrata del gioco di carte: il logo cade al suo posto quando la scheda arriva
+// sullo schermo. Senza script, o con «riduci movimento», e' gia' al suo posto.
+const carte = document.getElementById('carte');
+if (carte && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  carte.classList.add('attende');
+  const guarda = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    carte.classList.remove('attende');
+    guarda.disconnect();
+  }, { threshold: 0.35 });
+  guarda.observe(carte);
+}

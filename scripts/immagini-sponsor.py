@@ -5,7 +5,7 @@
 
 Le schermate le fa scripts/schermate-sponsor.cjs; Tito arriva da
 media/tito-sorgenti/ (che non va online), la corona da media/logo.png,
-solo rimpicciolita.
+solo rimpicciolita. carte-*.webp vengono dal gioco di carte, gia' pronte.
 """
 import sys
 from pathlib import Path
@@ -28,13 +28,21 @@ campo = Image.open(DA / 'formazione.png').convert('RGB')
 campo.paste(campo.crop((4, 134, 5, 158)).resize((campo.width, 24)), (0, 132))
 salva(campo, 'campo', 640)
 casa = Image.open(DA / 'home.png').convert('RGB')
-salva(casa, 'home', 600)
 # le testate delle schede «Il gioco»
 salva(casa.crop((118, 264, 660, 604)), 'scheda-calcio', 760)
 salva(Image.open(DA / 'futsal-squadra.png').convert('RGB').crop((0, 424, 780, 914)), 'scheda-futsal', 760)
 salva(campo.crop((92, 940, 696, 1319)), 'scheda-personaggi', 760)
-salva(casa.crop((0, 1118, 780, 1286)), 'fascia', 720)
-salva(casa.crop((0, 1300, 780, 1468)), 'partner', 720)
+# gli spazi in home: lo stesso pezzo di schermo, con in luce solo lo spazio di cui si parla
+def in_luce(nome, y0, da, a):
+    pezzo = casa.crop((0, y0, 780, y0 + 490))
+    velo = Image.blend(pezzo, Image.new('RGB', pezzo.size, (10, 10, 12)), 0.72)
+    velo.paste(pezzo.crop((0, da - y0, 780, a - y0)), (0, da - y0))
+    salva(velo, nome, 760)
+
+
+in_luce('scheda-fascia', 1010, 1112, 1284)
+in_luce('scheda-fila', 1190, 1306, 1450)
+salva(campo.crop((0, 300, 780, 790)), 'scheda-cornice', 760)
 for nome in ('indica', 'saluta'):
     im = Image.open(RADICE / f'media/tito-sorgenti/{nome}.webp').convert('RGBA')
     salva(im.crop(im.getbbox()), f'tito-{nome}', 620)

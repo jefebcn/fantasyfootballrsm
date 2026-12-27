@@ -7,7 +7,7 @@
 <meta name="description" content="Il fantacalcio di San Marino, gratis su iPhone, Android e web. Porta il tuo marchio o il tuo club dove i tifosi tornano tutta la settimana.">
 <!-- noindex finche' Alex non dice «ok pubblica» -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4B06FC">
+<meta name="theme-color" content="#0A0A0C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantatitano">
 <meta property="og:url" content="https://fantatitano.site/sponsor">
@@ -25,93 +25,98 @@
 <style>
   @font-face{font-family:'Anton';src:url('/media/font/anton-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Montserrat';src:url('/media/font/montserrat-var-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-  :root{--viola:#4B06FC;--lime:#D9F51F;--nero:#0A0A0C;--rosso:#FF4B2B;--aria:clamp(56px,7.5vw,96px)}
+  :root{--viola:#4B06FC;--lilla:#8F66FF;--lime:#D9F51F;--nero:#0A0A0C;--scheda:#17161D;--filo:#302E3A;--grigio:#C6C4D0;--aria:clamp(56px,7vw,92px)}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:#fff;color:var(--nero);font:500 17px/1.55 'Montserrat',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--nero)}
+  body{margin:0;background:var(--nero);color:#fff;font:500 16px/1.6 'Montserrat',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   img{display:block;max-width:100%;height:auto}
-  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+  h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
   ul,ol{list-style:none}
-  h1,h2,.anton{font-family:'Anton',Impact,sans-serif;font-weight:400}
-  h1,h2{text-transform:uppercase;text-wrap:balance}
-  h1{font-size:clamp(48px,7.6vw,100px);line-height:1.06}
-  h2{font-size:clamp(36px,4.6vw,58px);line-height:1.12}
+  h1,h2,h3,.anton{font-family:'Anton',Impact,sans-serif;font-weight:400}
+  h1,h2,h3{text-transform:uppercase;text-wrap:balance}
+  h1{font-size:clamp(46px,6.2vw,80px);line-height:1.08}
+  h2{font-size:clamp(36px,4.4vw,56px);line-height:1.12}
   p{text-wrap:pretty}
   a{color:inherit}
-  a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-  section[id]{scroll-margin-top:12px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  [id]{scroll-margin-top:84px}
   .largo{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-  .due{display:grid;grid-template-columns:minmax(0,1fr);gap:48px 72px;align-items:center}
-  .testo{display:flex;flex-direction:column;align-items:flex-start;gap:24px;min-width:0}
-  .grande{font-size:19px;max-width:520px}
-  .btn{display:inline-block;background:var(--lime);color:var(--nero);font-weight:700;font-size:18px;line-height:1.2;padding:17px 30px;border-radius:12px;text-decoration:none}
+  .tema{font-weight:700;font-size:15px;line-height:1.3;color:var(--lime)}
+  .grande{font-size:18px;max-width:640px;color:var(--grigio)}
+  .btn{display:inline-block;background:var(--lime);color:var(--nero);font-weight:700;font-size:17px;line-height:1.2;padding:16px 28px;border-radius:12px;text-decoration:none}
   .btn:hover{background:#E6FF3D}
   .btn:active{transform:scale(.98)}
-  .btn.scuro{background:var(--viola);color:#fff}
-  .btn.scuro:hover{background:#3A00D6}
-  .tel{border:9px solid var(--nero);border-radius:44px;overflow:hidden;background:var(--nero)}
-  .tel img{width:100%}
+  .blocco{padding-top:var(--aria);padding-bottom:var(--aria)}
+  .blocco+.blocco{padding-top:0}
+  .capo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(30px,4vw,44px)}
+  .due{display:grid;grid-template-columns:minmax(0,1fr);gap:44px 72px;align-items:center}
 
-  .apre{background:var(--viola);color:#fff;overflow:hidden}
-  .testa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-top:20px}
-  .marchio{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:30px;line-height:1}
-  .marchio img{height:30px;width:auto}
+  .barra{position:sticky;top:0;z-index:5;background:rgba(10,10,12,.94);border-bottom:1px solid var(--filo)}
+  .barra .largo{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+  .marchio{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:27px;line-height:1}
+  .marchio img{height:27px;width:auto}
   .marchio b{font-weight:400;color:var(--lime)}
-  .testa nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600;font-size:16px}
-  .testa nav a{text-decoration:none;padding:11px 0}
-  .testa nav a:hover{text-decoration:underline;text-underline-offset:5px}
-  .apre .due{padding-top:28px;align-items:end;gap:36px 24px}
-  .scena{position:relative;height:clamp(430px,50vw,640px)}
-  .scena .tel{position:absolute;right:0;top:0;width:min(300px,64%)}
-  .scena .tito{position:absolute;left:0;bottom:-14px;width:min(350px,60%)}
+  .barra nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+  .barra nav a:not(.btn){display:none;text-decoration:none;padding:12px 0}
+  .barra nav a:not(.btn):hover{color:var(--lime)}
+  .barra .btn{font-size:15px;padding:12px 18px;border-radius:10px}
 
-  .capo{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:clamp(32px,4vw,48px)}
-  .tema{font-weight:700;font-size:15px;line-height:1.3;color:var(--viola)}
-  .schede{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-  .scheda{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden}
-  .scheda>img{width:100%;aspect-ratio:78/49;object-fit:cover}
-  .corpo{flex:1;display:flex;flex-direction:column;padding:22px 24px 20px}
-  .corpo h3{font:400 28px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;margin:6px 0 10px}
-  .corpo p:not(.tema){font-size:16px}
-  .dato{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.35;font-weight:600}
-  .corpo .dato{padding-top:16px}
-  .dato b{font:400 44px/1.1 'Anton',Impact,sans-serif;flex:none}
-  .dato small{display:block;font-size:13px;font-weight:500}
-  .riga{border-top:1px solid #3A3A44;margin-top:auto}
-  .corpo p:has(+ .riga){margin-bottom:18px}
-  .gioco{background:#ECEFF6}
-  .gioco .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
+  .apre{overflow:hidden;background:radial-gradient(70% 90% at 82% 60%,#3A07C4 0%,rgba(58,7,196,0) 100%)}
+  .apre .largo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;padding-top:clamp(44px,6vw,84px)}
+  .apre .testo{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+  .fatti{display:flex;flex-wrap:wrap;gap:4px 0;font-weight:700;font-size:15px}
+  .fatti li:not(:last-child)::after{content:'/';color:var(--lilla);margin:0 12px}
+  .tito{width:min(300px,74%);margin:0 auto -20px}
 
-  .settimana{padding-top:var(--aria);padding-bottom:var(--aria)}
-  .settimana strong{font-weight:700}
+  .schede{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+  .scheda{display:flex;flex-direction:column;background:var(--scheda);border:1px solid var(--filo);border-radius:20px;overflow:hidden}
+  .foto{position:relative}
+  .foto>img{width:100%;aspect-ratio:78/49;object-fit:cover}
+  .foto::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(180deg,rgba(23,22,29,0),var(--scheda))}
+  .targa{position:absolute;z-index:1;left:22px;bottom:-16px;height:44px;display:flex;align-items:center;background:#fff;color:var(--nero);border-radius:10px;padding:0 12px;font:400 19px/1 'Anton',Impact,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .targa img{height:32px;width:auto}
+  .targa em{font-style:normal;color:#E0310F}
+  .corpo{flex:1;display:flex;flex-direction:column;padding:28px 22px 6px}
+  .corpo h3{font-size:27px;line-height:1.18;margin:5px 0 10px}
+  .corpo p:not(.tema){color:var(--grigio)}
+  .vai{margin-top:auto;font-weight:700;font-size:15px;text-decoration:none}
+  .corpo .vai{border-top:1px solid var(--filo);padding:15px 0}
+  .corpo p+.vai{margin-top:auto}
+  .corpo p:has(+ .vai){margin-bottom:20px}
+  .vai::after{content:'→';display:inline-block;margin-left:8px;color:var(--lime);transition:transform .2s}
+  .vai:hover{color:var(--lime)}
+  .vai:hover::after{transform:translateX(4px)}
+
+  .carte{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:#1E0A52;border:1px solid #6B45D6;border-radius:20px;overflow:hidden}
+  .carte .scena{width:100%;height:300px;object-fit:cover;object-position:50% 40%}
+  .carte .dentro{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 24px 28px;margin-top:-90px}
+  .carte .logo{width:min(250px,70%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+  .carte p:not(.tema){font-size:18px;max-width:460px}
+  .carte .vai{margin-top:4px;padding:10px 0}
+  .attende .logo{opacity:0;transform:translateY(-60px) rotate(-9deg) scale(1.25)}
+  .attende .scena{transform:scale(1.12)}
+  .carte .logo{transition:transform .8s cubic-bezier(.2,1.3,.4,1),opacity .35s}
+  .carte .scena{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+
   .barre{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1vw,10px);align-items:end}
   .barre li{display:flex;flex-direction:column;align-items:center;gap:8px}
   .barre b{font:400 clamp(20px,2.4vw,26px)/1 'Anton',Impact,sans-serif}
-  .barre i{display:block;width:100%;height:calc(var(--n) * 2.4px);background:var(--viola);border-radius:6px 6px 0 0}
-  .barre .gioca i{background:var(--nero)}
+  .barre i{display:block;width:100%;height:calc(var(--n) * 2.1px);background:var(--lime);border-radius:4px 4px 0 0}
+  .barre .gioca i{background:#8E8B9C}
   .barre span{font-weight:600;font-size:15px;line-height:1.3;text-align:center;min-height:52px}
-  .barre small{display:block;font-weight:500;font-size:13px;line-height:1.15}
-  .settimana figcaption{margin-top:14px;font-size:14px;color:#4A4A55}
+  .barre small{display:block;font-weight:500;font-size:13px;line-height:1.15;color:var(--grigio)}
+  figcaption{margin-top:12px;font-size:14px;color:var(--grigio)}
+  .settimana .capo{margin-bottom:26px}
+  .dati{display:flex;flex-direction:column;width:100%}
+  .dati li{display:flex;align-items:center;gap:16px;border-top:1px solid var(--filo);padding:14px 0;font-weight:600;font-size:15px;line-height:1.4}
+  .dati b{font:400 42px/1.1 'Anton',Impact,sans-serif;min-width:96px}
+  .dati small{display:block;font-weight:500;font-size:14px;color:var(--grigio)}
 
-  .sponsor{background:var(--nero);color:#fff}
-  .sponsor .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
-  .sponsor .tema{color:var(--lime)}
-  .sponsor .scheda{background:#1A1A20}
-  .sponsor .dato b{color:var(--lime)}
-  .sponsor .colonna{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-  .sponsor .scheda>img{aspect-ratio:auto}
-  .sponsor .alta>img{width:min(100% - 48px,400px);margin:28px auto 0;border:8px solid #000;border-radius:36px}
-  .sponsor .totale{background:var(--viola)}
-  .sponsor .totale .riga{border-color:#7D4BFF}
-  .sponsor .btn{margin-top:clamp(32px,4vw,48px)}
-
-  .club{background:#fff}
-  .club .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
-  .club .punti{width:100%;display:flex;flex-direction:column;gap:14px}
-  .punti li{border-top:1px solid #B9C0D0;padding-top:14px}
-  .punti strong{font-weight:700}
+  .punti{display:flex;flex-direction:column;gap:14px;margin:0 0 28px}
+  .punti li{border-top:1px solid var(--filo);padding-top:14px;color:var(--grigio)}
+  .punti strong{font-weight:700;color:#fff}
   .prova{display:flex;width:100%;flex-direction:column;align-items:center;gap:20px;min-width:0}
-  .lega{--a:#4B06FC;--b:#D9F51F;--t:#fff;width:100%;max-width:440px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,35,63,.18)}
+  .lega{--a:#4B06FC;--b:#D9F51F;--t:#fff;width:100%;max-width:440px;background:#fff;color:var(--nero);border-radius:20px;overflow:hidden;box-shadow:none}
   .lega header{background:var(--a);color:var(--t);padding:24px 26px;display:flex;align-items:center;gap:18px}
   .lega header svg{flex:none}
   .lega header .anton{font-size:clamp(24px,7vw,30px);line-height:1.15}
@@ -122,100 +127,135 @@
   .lega li .anton:first-child{width:22px}
   .tinte{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .tinte p{flex:1 0 100%;text-align:center;font-weight:600}
-  .tinte button{width:46px;height:46px;padding:0;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px #B9C0D0}
-  .tinte button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--nero)}
+  .tinte button{border-color:var(--nero)!important;width:46px;height:46px;padding:0;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:none}
+  .tinte button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--lime)}
 
-  .storia{background:#ECEFF6}
-  .storia .largo{padding-top:var(--aria);padding-bottom:var(--aria);display:flex;flex-direction:column;gap:44px}
+
+  .tinte button:not([aria-pressed="true"]){box-shadow:0 0 0 1px #8E8B9C}
   .storia ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
-  .storia li{border-top:6px solid var(--viola);padding-top:14px}
+  .storia li{border-top:4px solid var(--viola);padding-top:14px;color:var(--grigio)}
   .storia li:last-child{border-color:var(--lime)}
-  .storia li .anton{font-size:26px;line-height:1.25;text-transform:uppercase}
-  .firma b{display:block;font-weight:700;font-size:20px}
+  .storia li .anton{font-size:25px;line-height:1.3;text-transform:uppercase;color:#fff}
 
-  .chiude{background:#05173B url('/media/sfondo-titano-notte.jpg') 60% 100%/cover;color:#fff;overflow:hidden;position:relative}
-  .chiude::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#05173B 40%,rgba(5,23,59,.35))}
-  .chiude .due{position:relative;padding-top:var(--aria);align-items:end;gap:28px 48px}
-  .chiude h2{font-size:clamp(42px,6vw,80px);line-height:1.08}
-  .chiude img{height:clamp(300px,36vw,460px);width:auto;margin:0 auto -14px}
+  .invito{position:relative;overflow:hidden;background:var(--viola);border-radius:24px;padding:clamp(40px,6vw,72px) 24px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+  .invito .grande{color:#fff;max-width:520px}
+  .invito img{width:min(270px,70%);margin:6px 0 -34px}
   .mail{font-weight:600;text-underline-offset:5px;padding:8px 0}
-  footer{background:var(--nero);color:#fff;font-size:15px}
-  footer .largo{padding-top:26px;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
-  footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
-  footer nav a{padding:11px 0;text-underline-offset:4px}
 
-  @media (min-width:860px){
+  footer{border-top:1px solid var(--filo);font-size:15px;color:var(--grigio)}
+  footer .largo{padding-top:44px;padding-bottom:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
+  footer .largo>div:first-child,footer .fondo{grid-column:1/-1}
+  footer h2{font:700 15px/1.3 'Montserrat',Arial,sans-serif;text-transform:none;color:var(--lime);margin-bottom:8px}
+  footer li a,footer .contatti a{display:inline-block;padding:7px 0;text-decoration:none}
+  footer li a:hover,footer .contatti a:hover{color:#fff;text-decoration:underline}
+  footer b{color:#fff;font-weight:700}
+  footer .marchio{color:#fff;margin-bottom:14px}
+  .fondo{border-top:1px solid var(--filo);padding-top:20px;font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+  @media (min-width:640px){.schede{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:900px){
+    .barra nav a:not(.btn){display:block}
     .due{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .apre .due{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-    .apre .testo{align-self:center;padding-bottom:48px}
-    .gioco .schede{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sponsor .schede{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .settimana .due{align-items:end}
-    .settimana .testo{align-self:center}
+    .apre .largo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+    .apre .testo{padding-bottom:clamp(44px,6vw,84px)}
+    .tito{width:min(370px,100%)}
+    .schede{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .carte{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+    .carte .scena{order:1;height:100%;min-height:430px;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+    .carte .dentro{align-self:center;margin:0;padding:32px 0 32px 44px}
+    .carte .logo{width:240px}
     .storia ol{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .chiude::before{background:linear-gradient(90deg,#05173B 46%,rgba(5,23,59,0) 88%)}
-    .chiude .testo{align-self:center;padding-bottom:64px}
+    footer .largo{grid-template-columns:1.6fr 1fr 1fr 1.3fr}
+    footer .largo>div:first-child{grid-column:auto}
   }
-  @media (max-width:640px){.testa nav a[href="#contatti"]{display:none}}
-  @media (max-width:359px){.testa nav{gap:0 12px;font-size:14px}.lega header,.lega li{padding-left:18px;padding-right:18px;gap:12px}h1{font-size:42px}h2{font-size:32px}.chiude h2{font-size:36px}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (min-width:640px) and (max-width:899px){.schede>.scheda:nth-child(3){grid-column:1/-1}}
+  @media (max-width:359px){h1{font-size:40px}h2{font-size:32px}.marchio{font-size:23px}.barra .btn{padding:11px 13px}.lega header,.lega li{padding-left:18px;padding-right:18px;gap:12px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="apre">
-  <header class="largo testa">
+<header class="barra">
+  <div class="largo">
     <a class="marchio anton" href="/" aria-label="Fantatitano"><img src="/media/pagina-sponsor/corona.webp" alt="" width="160" height="160"><span>FANTA<b>TITANO</b></span></a>
     <nav aria-label="Nella pagina">
       <a href="#gioco">Il gioco</a>
-      <a href="#numeri">Numeri</a>
       <a href="#sponsor">Sponsor</a>
+      <a href="#numeri">Numeri</a>
       <a href="#club">Club</a>
-      <a href="#contatti">Contatti</a>
+      <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20parliamone">Parliamone</a>
     </nav>
-  </header>
-  <main class="largo due">
+  </div>
+</header>
+
+<main>
+<section class="apre">
+  <div class="largo">
     <div class="testo">
+      <p class="tema">Per sponsor e club</p>
       <h1>Il campionato del Titano, tutta la settimana</h1>
       <p class="grande">Fantatitano è il fantacalcio di San Marino, gratis su iPhone, Android e web. Porta il tuo marchio o il tuo club dove i tifosi tornano anche quando non si gioca.</p>
-      <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20parliamone">Parliamone</a>
+      <ul class="fatti"><li>Calcio a 11</li><li>Futsal</li><li>Titan Deck, in arrivo</li></ul>
     </div>
-    <div class="scena">
-      <div class="tel"><img src="/media/pagina-sponsor/home.webp" alt="La home dell'app: la squadra dell'utente davanti al Monte Titano" width="600" height="1298" fetchpriority="high"></div>
-      <img class="tito" src="/media/pagina-sponsor/tito-indica.webp" alt="Tito, il draghetto viola di Fantatitano, ti indica" width="620" height="833">
-    </div>
-  </main>
-</div>
-
-<section class="gioco" id="gioco">
-  <div class="largo">
-    <div class="capo"><p class="tema">Il gioco</p><h2>Un campionato, due giochi</h2><p class="grande">I tifosi scelgono i giocatori di San Marino, schierano la formazione e si sfidano tra amici per tutta la stagione.</p></div>
-    <div class="schede">
-      <article class="scheda">
-        <img src="/media/pagina-sponsor/scheda-calcio.webp" alt="La testata dell'app con la squadra dell'utente davanti al Monte Titano" width="760" height="477" loading="lazy">
-        <div class="corpo"><p class="tema">Calcio · San Marino</p><h3>Calcio a 11</h3><p>Rosa, formazione, scambi e coppa. I voti nascono dai referti ufficiali delle partite.</p></div>
-      </article>
-      <article class="scheda">
-        <img src="/media/pagina-sponsor/scheda-futsal.webp" alt="Una squadra del FantaFutsal in campo" width="760" height="477" loading="lazy">
-        <div class="corpo"><p class="tema">Futsal · San Marino</p><h3>FantaFutsal</h3><p>Il futsal di San Marino, con la sua coppa e le sue classifiche. Aperto a tutti dal 1° dicembre.</p></div>
-      </article>
-      <article class="scheda">
-        <img src="/media/pagina-sponsor/scheda-personaggi.webp" alt="Quattro giocatori disegnati come personaggi" width="760" height="477" loading="lazy">
-        <div class="corpo"><p class="tema">Calcio e futsal</p><h3>I personaggi</h3><p>I giocatori diventano personaggi: disegnati uno per uno, con il loro consenso.</p></div>
-      </article>
-    </div>
+    <img class="tito" src="/media/pagina-sponsor/tito-indica.webp" alt="Tito, il draghetto viola di Fantatitano, ti indica" width="620" height="833" fetchpriority="high">
   </div>
 </section>
 
-<section class="largo settimana" id="numeri">
+<section class="largo blocco" id="gioco">
+  <div class="capo"><p class="tema">Il gioco</p><h2>Un campionato, più modi di giocarlo</h2><p class="grande">I tifosi scelgono i giocatori di San Marino, schierano la formazione e si sfidano tra amici per tutta la stagione.</p></div>
+  <div class="schede">
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-calcio.webp" alt="La testata dell'app davanti al Monte Titano" width="760" height="477" loading="lazy"><span class="targa" aria-hidden="true"><img src="/media/pagina-sponsor/corona.webp" alt="" width="160" height="160"></span></div>
+        <div class="corpo"><p class="tema">Calcio · San Marino</p><h3>Calcio a 11</h3><p>Rosa, formazione, scambi e coppa. I voti nascono dai referti ufficiali delle partite.</p><a class="vai" href="/">Apri il gioco</a></div>
+      </article>
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-futsal.webp" alt="Una squadra del FantaFutsal in campo" width="760" height="477" loading="lazy"><span class="targa" aria-hidden="true">FANTA<em>FUTSAL</em></span></div>
+        <div class="corpo"><p class="tema">Futsal · San Marino</p><h3>FantaFutsal</h3><p>Il futsal di San Marino, con la sua coppa e le sue classifiche. Aperto a tutti dal 1° dicembre.</p><a class="vai" href="/#/futsal">Apri il gioco</a></div>
+      </article>
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-personaggi.webp" alt="Giocatori disegnati come personaggi" width="760" height="477" loading="lazy"></div>
+        <div class="corpo"><p class="tema">Calcio e futsal</p><h3>I personaggi</h3><p>I giocatori diventano personaggi: disegnati uno per uno, con il loro consenso.</p><a class="vai" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20personaggi">Porta la tua squadra</a></div>
+      </article>
+      <article class="carte" id="carte">
+        <img class="scena" src="/media/pagina-sponsor/carte-scena.webp" alt="" width="752" height="740" loading="lazy">
+        <div class="dentro">
+          <h3><img class="logo" src="/media/pagina-sponsor/carte-logo.webp" alt="Titan Deck" width="600" height="553" loading="lazy"></h3>
+          <p class="tema">In arrivo a gennaio</p>
+          <p>Il nuovo gioco di carte dentro Fantatitano. Si sfidano gli amici o gli altri tifosi in diretta, anche quando il campionato è fermo.</p>
+          <a class="vai" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20Titan%20Deck">Esserci dal primo giorno</a>
+        </div>
+      </article>
+    </div>
+</section>
+
+<section class="largo blocco" id="sponsor">
+  <div class="capo"><p class="tema">Per gli sponsor</p><h2>Sei intorno al campo, non in fondo alla pagina</h2><p class="grande">Ogni spazio è dentro il gioco. Ogni mese ricevi un resoconto: quante volte ti hanno visto e toccato, spazio per spazio.</p></div>
+  <div class="schede">
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-cornice.webp" alt="Il campo della formazione con intorno la cornice «Il tuo marchio»" width="760" height="477" loading="lazy"></div>
+        <div class="corpo"><p class="tema">Nella formazione</p><h3>Cornice del campo</h3><p>Intorno alla formazione, nel calcio e nel futsal, a giorni fissi.</p><a class="vai" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20cornice%20del%20campo">Chiedi la cornice</a></div>
+      </article>
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-fascia.webp" alt="La home dell'app con in luce la fascia dello sponsor" width="760" height="477" loading="lazy"></div>
+        <div class="corpo"><p class="tema">In home</p><h3>Fascia grande</h3><p>Lo spazio più in vista, riservato a uno sponsor principale alla volta.</p><a class="vai" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20fascia%20in%20home">Chiedi la fascia</a></div>
+      </article>
+      <article class="scheda">
+        <div class="foto"><img src="/media/pagina-sponsor/scheda-fila.webp" alt="La home dell'app con in luce la fila dei partner" width="760" height="477" loading="lazy"></div>
+        <div class="corpo"><p class="tema">In home e nel futsal</p><h3>Fila dei partner</h3><p>«Con il sostegno di». L'ordine cambia ogni giorno, così nessuno resta ultimo.</p><a class="vai" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20partner">Entra tra i partner</a></div>
+      </article>
+  </div>
+  <!-- Qui i loghi di chi c'e' gia', solo dopo il loro ok scritto. -->
+</section>
+
+<section class="largo blocco settimana" id="numeri">
   <div class="due">
-    <div class="testo">
-      <p class="tema">I numeri</p>
-      <h2>Il martedì entra più gente che la domenica</h2>
-      <p>Da lunedì a mercoledì si guardano punti, voti e classifiche. Nel fine settimana si schiera la formazione e si seguono i risultati.</p>
-      <p><strong>Chi compare nell'app non si vede solo il giorno della partita.</strong></p>
-      <p class="dato"><b>240</b><span>persone attive in una settimana di campionato<small>9–15 dicembre 2026</small></span></p>
-      <p class="dato"><b>77%</b><span>delle aperture arriva dal lunedì al venerdì<small>14–20 dicembre 2026</small></span></p>
+    <div>
+      <div class="capo"><p class="tema">I numeri</p><h2>Il martedì entra più gente che la domenica</h2><p class="grande">Da lunedì a mercoledì si guardano punti, voti e classifiche. Chi compare nell'app non si vede solo il giorno della partita.</p></div>
+      <ul class="dati">
+        <li><b>240</b><span>persone attive in una settimana di campionato<small>9–15 dicembre 2026</small></span></li>
+        <li><b>77%</b><span>delle aperture arriva dal lunedì al venerdì<small>14–20 dicembre 2026</small></span></li>
+        <li><b>4.576</b><span>volte in cui uno sponsor è comparso nell'app<small>1–26 dicembre 2026</small></span></li>
+      </ul>
     </div>
     <figure>
       <ul class="barre">
@@ -232,44 +272,15 @@
   </div>
 </section>
 
-<section class="sponsor" id="sponsor">
-  <div class="largo">
-    <div class="capo"><p class="tema">Per gli sponsor</p><h2>Sei intorno al campo, non in fondo alla pagina</h2><p class="grande">Ogni spazio è dentro il gioco e ogni comparsa si conta. Qui sotto, quanto si sono visti gli sponsor dal 1° al 26 dicembre 2026.</p></div>
-    <div class="schede">
-      <article class="scheda alta">
-        <img src="/media/pagina-sponsor/campo.webp" alt="La formazione nell'app: i personaggi dei giocatori in campo e, tutto intorno, la cornice con scritto «Il tuo marchio»" width="640" height="1451" loading="lazy">
-        <div class="corpo"><p class="tema">Nella formazione</p><h3>Cornice del campo</h3><p>Intorno alla formazione, nel calcio e nel futsal, a giorni fissi.</p><div class="riga"></div><p class="dato"><b>1.401</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
-      </article>
-      <div class="colonna">
-      <article class="scheda">
-        <img src="/media/pagina-sponsor/fascia.webp" alt="La fascia dello sponsor nella home, di esempio" width="720" height="155" loading="lazy">
-        <div class="corpo"><p class="tema">In home</p><h3>Fascia grande</h3><p>Riservata a uno sponsor principale alla volta.</p><div class="riga"></div><p class="dato"><b>1.272</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
-      </article>
-      <article class="scheda">
-        <img src="/media/pagina-sponsor/partner.webp" alt="La fila dei partner nella home, di esempio" width="720" height="155" loading="lazy">
-        <div class="corpo"><p class="tema">In home e nel futsal</p><h3>Fila dei partner</h3><p>«Con il sostegno di». L'ordine cambia ogni giorno.</p><div class="riga"></div><p class="dato"><b>1.867</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
-      </article>
-      <article class="scheda totale">
-        <div class="corpo"><p class="tema">Ogni mese</p><h3>Resoconto</h3><p>Quante volte ti hanno visto e toccato, spazio per spazio.</p><div class="riga"></div><p class="dato"><b>4.576</b><span>comparse in tutto, pagina degli sponsor compresa<small>1–26 dicembre 2026</small></span></p></div>
-      </article>
-      </div>
-    </div>
-    <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20sponsor">Parliamone</a>
-    <!-- Qui i loghi di chi c'e' gia', solo dopo il loro ok scritto. -->
-  </div>
-</section>
-
-<section class="club" id="club">
-  <div class="largo due">
-    <div class="testo">
-      <p class="tema">Per i club</p>
-      <h2>Una lega tutta dei tuoi tifosi</h2>
-      <p class="grande">Una lega privata con il nome della società, da girare a tifosi, famiglie e soci. La prepariamo con i tuoi colori.</p>
+<section class="largo blocco" id="club">
+  <div class="due">
+    <div>
+      <div class="capo"><p class="tema">Per i club</p><h2>Una lega tutta dei tuoi tifosi</h2><p class="grande">Una lega privata con il nome della società, da girare a tifosi, famiglie e soci. La prepariamo con i tuoi colori.</p></div>
       <ul class="punti">
         <li><strong>Si entra con un invito.</strong> Un link da mandare nel gruppo della squadra.</li>
         <li><strong>Lo stemma lo dai tu.</strong> Lo usiamo solo con il permesso del club.</li>
       </ul>
-      <a class="btn scuro" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20club">Parliamone</a>
+      <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20club">Parliamone</a>
     </div>
     <div class="prova">
       <div class="lega" id="lega">
@@ -296,35 +307,34 @@
   </div>
 </section>
 
-<section class="storia">
-<div class="largo">
-  <h2>Nata a San Marino, in quattro mesi</h2>
+<section class="largo blocco storia">
+  <div class="capo"><p class="tema">Il percorso</p><h2>Nata a San Marino, in quattro mesi</h2></div>
   <ol>
     <li><p class="anton">Settembre</p><p>I primi iscritti</p></li>
     <li><p class="anton">Novembre</p><p>L'app arriva su App Store</p></li>
     <li><p class="anton">Dicembre</p><p>FantaFutsal, Google Play e i primi tre sponsor</p></li>
     <li><p class="anton">9 gennaio</p><p>Riparte il campionato, con la 15ª giornata</p></li>
   </ol>
-  <p class="firma"><b>Alex Conti</b>Founder</p>
-</div>
 </section>
 
-<section class="chiude" id="contatti">
-  <div class="largo due">
-    <div class="testo">
-      <h2>Si riparte il 9 gennaio. Parliamone prima.</h2>
-      <p class="grande">Scrivici chi sei e cosa ti piacerebbe fare: ti rispondiamo con una proposta su misura.</p>
-      <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20parliamone">Parliamone</a>
-      <a class="mail" href="mailto:info@fantatitano.site">info@fantatitano.site</a>
-    </div>
+<section class="largo blocco" id="contatti">
+  <div class="invito">
+    <h2>Si riparte il 9 gennaio. Parliamone prima.</h2>
+    <p class="grande">Scrivici chi sei e cosa ti piacerebbe fare: ti rispondiamo con una proposta su misura.</p>
+    <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20parliamone">Parliamone</a>
+    <a class="mail" href="mailto:info@fantatitano.site">info@fantatitano.site</a>
     <img src="/media/pagina-sponsor/tito-saluta.webp" alt="Tito saluta" width="620" height="833" loading="lazy">
   </div>
 </section>
+</main>
 
 <footer>
   <div class="largo">
-    <span>Fantatitano è un progetto indipendente, non affiliato alla FSGC.</span>
-    <nav aria-label="Altri collegamenti"><a href="/">fantatitano.site</a><a href="https://www.instagram.com/fantatitano" rel="noopener">Instagram</a><a href="/privacy.html">Privacy</a></nav>
+    <div><a class="marchio anton" href="/" aria-label="Fantatitano"><img src="/media/pagina-sponsor/corona.webp" alt="" width="160" height="160"><span>FANTA<b>TITANO</b></span></a><p>Il fantacalcio di San Marino, gratis su iPhone, Android e web.</p></div>
+    <div><h2>Il gioco</h2><ul><li><a href="/">Calcio a 11</a></li><li><a href="/#/futsal">FantaFutsal</a></li><li><a href="#carte">Titan Deck</a></li></ul></div>
+    <div><h2>Per chi</h2><ul><li><a href="#sponsor">Sponsor</a></li><li><a href="#club">Club</a></li></ul></div>
+    <div class="contatti"><h2>Contatti</h2><p><b>Alex Conti</b>, Founder</p><a href="mailto:info@fantatitano.site">info@fantatitano.site</a><br><a href="https://www.instagram.com/fantatitano" rel="noopener">Instagram</a></div>
+    <p class="fondo">Fantatitano è un progetto indipendente, non affiliato alla FSGC. <a href="/privacy.html">Privacy</a></p>
   </div>
 </footer>
 <script type="module" src="/media/pagina-sponsor/pagina.js"></script>

@@ -17,13 +17,13 @@ const BASE = process.env.BASE || 'http://localhost:4173';
     document.body.innerHTML = `<style>
       body{width:1200px;height:630px;overflow:hidden;background:#4B06FC;color:#fff;position:relative}
       .marchio{position:absolute;left:64px;top:52px;font-size:44px;gap:12px}.marchio img{height:44px}
-      h1{position:absolute;left:64px;top:150px;width:640px;font-size:84px;line-height:1.08}
+      h1{position:absolute;left:64px;top:150px;width:640px;font-size:80px;line-height:1.08}
       p{position:absolute;left:64px;bottom:58px;background:#D9F51F;color:#0A0A0C;font-weight:700;font-size:30px;line-height:1;padding:18px 26px;border-radius:12px}
       .tel{position:absolute;right:56px;top:44px;width:330px}
-      .tito{position:absolute;right:300px;bottom:-26px;width:330px}</style>
+      .tito{position:absolute;right:330px;bottom:-20px;width:250px}</style>
       <span class="marchio anton"><img src="/media/pagina-sponsor/corona.webp"><span>FANTA<b>TITANO</b></span></span>
-      <h1>Il campionato del Titano, tutta la settimana</h1><p>Per sponsor e club</p>
-      <div class="tel"><img src="/media/pagina-sponsor/campo.webp"></div><img class="tito" src="/media/pagina-sponsor/tito-indica.webp">`;
+      <h1>Il tuo campionato merita il suo <em>fantacalcio</em></h1><p>Lo costruiamo e lo gestiamo noi</p>
+      <div class="tel"><img src="/media/pagina-sponsor/tel-campo.webp"></div><img class="tito" src="/media/pagina-sponsor/tito-saluta.webp">`;
     return Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready);
   });
   const fuori = path.join(__dirname, '..', 'media/pagina-sponsor/anteprima.jpg');

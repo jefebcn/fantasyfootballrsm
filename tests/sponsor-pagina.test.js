@@ -42,7 +42,7 @@ test('niente cifre da tenere aggiornate (Alex, 27/12)', () => {
 
 test('il service worker e l\'app iPhone la lasciano al browser', () => {
   const re = new RegExp(leggi('sw.js').match(/if \(\/(\^\\\/\(sponsor.*?)\/\.test\(url\.pathname\)\) return;/)[1]);
-  for (const p of ['/sponsor', '/sponsor.html', '/media/pagina-sponsor/pagina.js', '/media/pagina-sponsor/campo.webp']) assert.ok(re.test(p), p);
+  for (const p of ['/sponsor', '/sponsor.html', '/media/pagina-sponsor/pagina.js', '/media/pagina-sponsor/tel-campo.webp']) assert.ok(re.test(p), p);
   for (const p of ['/', '/index.html', '/src/views/sponsor.js', '/src/sponsor-partner.js', '/media/sponsor/pepitos.png']) assert.ok(!re.test(p), `${p} e' dell'app`);
   const voci = JSON.parse(leggi('.well-known/apple-app-site-association')).applinks.details[0].components;
   const tutto = voci.findIndex((c) => c['/'] === '/*');

@@ -24,6 +24,15 @@ test('gli indirizzi portano alle pagine, e le pagine vanno online', () => {
   }
 });
 
+test('i motori di ricerca le trovano (Alex, 27/12: «ok pubblica»)', () => {
+  const mappa = leggi('sitemap.xml');
+  for (const n of NOMI) {
+    assert.doesNotMatch(PAGINE[n], /noindex/, n);
+    assert.ok(PAGINE[n].includes(`<link rel="canonical" href="https://fantatitano.site/${n}">`), n);
+    assert.ok(mappa.includes(`<loc>https://fantatitano.site/${n}</loc>`), n);
+  }
+});
+
 test('immagini, font, stile e script ci sono, e sono leggeri', () => {
   const file = new Set([...(TUTTE + leggi('media/pagina-sponsor/pagina.css')).matchAll(/(?:src|href)="(\/media\/[^"]+)"|url\('(\/media\/[^']+)'\)/g)].map((m) => m[1] || m[2]));
   file.add('/media/pagina-sponsor/anteprima.jpg');

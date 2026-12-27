@@ -16,6 +16,47 @@
             "exclude": true
           },
           {
+            "/": "/sponsor",
+            "exclude": true,
+            "comment": "la pagina per sponsor e club resta nel browser"
+          },
+          {
+            "/": "/sponsor.html",
+            "exclude": true
+          },
+          {
+            "/": "/partner",
+            "exclude": true
+          },
+          {
+            "/": "/partner.html",
+            "exclude": true
+          },
+          {
+            "/": "/campionati",
+            "exclude": true
+          },
+          {
+            "/": "/campionati.html",
+            "exclude": true
+          },
+          {
+            "/": "/club",
+            "exclude": true
+          },
+          {
+            "/": "/club.html",
+            "exclude": true
+          },
+          {
+            "/": "/san-marino",
+            "exclude": true
+          },
+          {
+            "/": "/san-marino.html",
+            "exclude": true
+          },
+          {
             "/": "/*"
           }
         ]

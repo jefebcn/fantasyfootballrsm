@@ -1,0 +1,24 @@
+<section class="contatto blocco" id="contatti">
+  <div class="largo due">
+    <div>
+      <div class="capo"><p class="tema">Il prossimo passo</p><h2>{{h2}}</h2><p class="grande">{{testo}}</p></div>
+      <div class="chi"><img src="/media/pagina-sponsor/tito-saluta.webp" alt="Tito, la mascotte di Fantatitano, saluta" width="320" height="430" loading="lazy"><p><b>Alex Conti</b>, Founder<br>San Marino<br><a href="mailto:info@fantatitano.site">info@fantatitano.site</a></p></div>
+    </div>
+    <form id="modulo" data-iniziale="{{tipo}}" action="mailto:info@fantatitano.site" method="post" enctype="text/plain">
+      <label>Chi sei
+        <select name="tipo" id="tipo">
+          <option value="campionato">Un campionato o una lega</option>
+          <option value="fantacalcio">Un fantacalcio che esiste già</option>
+          <option value="sponsor">Uno sponsor</option>
+          <option value="club">Un club</option>
+          <option value="altro">Altro</option>
+        </select></label>
+      <label>Il tuo nome <input name="nome" autocomplete="name" required maxlength="80"></label>
+      <label><span id="ente-t">Campionato e paese</span> <input name="ente" autocomplete="organization" required maxlength="120"></label>
+      <label>Cosa ti serve <textarea name="testo" maxlength="1200"></textarea></label>
+      <button class="btn" type="submit">Prepara l'email</button>
+      <p class="nota">Si apre la tua posta con il messaggio già scritto: controlli e invii tu. Questa pagina non salva niente.</p>
+      <div class="esito" id="esito" role="status" hidden>Non si è aperta la posta? <button type="button" id="copia">Copia il messaggio</button> e mandalo a info@fantatitano.site.</div>
+    </form>
+  </div>
+</section>

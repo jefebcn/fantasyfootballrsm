@@ -16,6 +16,15 @@
             "exclude": true
           },
           {
+            "/": "/sponsor",
+            "exclude": true,
+            "comment": "la pagina per sponsor e club resta nel browser"
+          },
+          {
+            "/": "/sponsor.html",
+            "exclude": true
+          },
+          {
             "/": "/*"
           }
         ]

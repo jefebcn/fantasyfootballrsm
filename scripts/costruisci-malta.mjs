@@ -244,6 +244,7 @@ for (const f of (await readdir(join(MALTA, 'pagine'))).filter((x) => x.endsWith(
 await rm(join(USCITA, 'link.html'), { force: true }); // link per Instagram di San Marino
 await rm(join(USCITA, 'coppia.html'), { force: true }); // Coppia di Natale: solo San Marino
 await rm(join(USCITA, 'secondhalf.html'), { force: true }); // lega di San Marino
+for (const x of ['sponsor.html', 'media/pagina-sponsor']) await rm(join(USCITA, x), { recursive: true, force: true }); // pagina per sponsor e club di San Marino
 await scrivi('styles/malta.css', await comprimi(await readFile(join(MALTA, 'tema.css'), 'utf8'), 'css'));
 
 // --- immagini: La Valletta al posto del Titano, stemmi provvisori (malta/stemmi.py)

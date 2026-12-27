@@ -96,6 +96,10 @@
       "destination": "/secondhalf.html"
     },
     {
+      "source": "/sponsor",
+      "destination": "/sponsor.html"
+    },
+    {
       "source": "/gioco/",
       "destination": "https://fantatitano-gioco.vercel.app/"
     },

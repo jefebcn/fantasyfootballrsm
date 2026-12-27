@@ -66,13 +66,28 @@
   .scena .tel{position:absolute;right:0;top:0;width:min(300px,64%)}
   .scena .tito{position:absolute;left:0;bottom:-14px;width:min(350px,60%)}
 
-  .numeri{background:var(--lime)}
-  .numeri .largo{padding-top:44px;padding-bottom:34px}
-  .numeri dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
-  .numeri dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-  .numeri dd{font:400 clamp(60px,7vw,92px)/1.08 'Anton',Impact,sans-serif}
-  .numeri dt{font-weight:600;line-height:1.35}
-  .numeri dt small{display:block;font-size:14px;font-weight:500;margin-top:4px}
+  .fatti{display:flex;flex-wrap:wrap;gap:6px 0;font-weight:600;font-size:16px}
+  .fatti li{padding-right:14px;margin-right:14px;border-right:2px solid var(--lime);line-height:1.3}
+  .fatti li:last-child{border:0;margin:0;padding:0}
+  .fatti b{font:400 20px/1 'Anton',Impact,sans-serif;color:var(--lime);margin-right:5px}
+  .apre .piccolo{margin-top:-14px}
+
+  .capo{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:clamp(32px,4vw,48px)}
+  .tema{font-weight:700;font-size:15px;line-height:1.3;color:var(--viola)}
+  .schede{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  .scheda{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden}
+  .scheda>img{width:100%;aspect-ratio:78/49;object-fit:cover}
+  .corpo{flex:1;display:flex;flex-direction:column;padding:22px 24px 20px}
+  .corpo h3{font:400 28px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+  .corpo p:not(.tema){font-size:16px}
+  .dato{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.35;font-weight:600}
+  .corpo .dato{padding-top:16px}
+  .dato b{font:400 44px/1.1 'Anton',Impact,sans-serif;flex:none}
+  .dato small{display:block;font-size:13px;font-weight:500}
+  .riga{border-top:1px solid #D5DAE6;margin-top:auto}
+  .corpo p:has(+ .riga){margin-bottom:18px}
+  .gioco{background:#ECEFF6}
+  .gioco .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
 
   .settimana{padding-top:var(--aria);padding-bottom:var(--aria)}
   .settimana strong{font-weight:700}
@@ -87,17 +102,18 @@
 
   .sponsor{background:var(--nero);color:#fff}
   .sponsor .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
-  .sponsor .tel{border-color:#34343D;width:min(360px,100%);margin:0 auto}
-  .spazi{width:100%;display:flex;flex-direction:column;gap:26px}
-  .spazi li{border-top:1px solid #3A3A44;padding-top:20px}
-  .spazi h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--lime);margin-bottom:4px}
-  .spazi img{margin-top:14px;border-radius:14px;width:min(420px,100%)}
-  .viste{margin-top:clamp(40px,5vw,64px);border-top:1px solid #3A3A44;padding-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
-  .viste p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;max-width:640px}
-  .viste .anton{font-size:60px;line-height:1.1;color:var(--lime)}
-  .viste p span:last-child{flex:1 1 260px}
+  .sponsor .tema{color:var(--lime)}
+  .sponsor .scheda{background:#1A1A20}
+  .sponsor .riga{border-color:#3A3A44}
+  .sponsor .dato b{color:var(--lime)}
+  .sponsor .colonna{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+  .sponsor .scheda>img{aspect-ratio:auto}
+  .sponsor .alta>img{width:min(100% - 48px,400px);margin:28px auto 0;border:8px solid #000;border-radius:36px}
+  .sponsor .totale{background:var(--viola)}
+  .sponsor .totale .riga{border-color:#7D4BFF}
+  .sponsor .btn{margin-top:clamp(32px,4vw,48px)}
 
-  .club{background:#ECEFF6}
+  .club{background:#fff}
   .club .largo{padding-top:var(--aria);padding-bottom:var(--aria)}
   .club .punti{width:100%;display:flex;flex-direction:column;gap:14px}
   .punti li{border-top:1px solid #B9C0D0;padding-top:14px}
@@ -117,14 +133,8 @@
   .tinte button{width:46px;height:46px;padding:0;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px #B9C0D0}
   .tinte button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--nero)}
 
-  .giochi{display:grid}
-  .giochi>div{padding:clamp(44px,5.6vw,72px) 24px 0;display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center}
-  .giochi .calcio{background:var(--viola);color:#fff}
-  .giochi .futsal{background:var(--rosso)}
-  .giochi p{max-width:440px;margin-top:12px;font-weight:600}
-  .giochi .tel{width:min(290px,100%);height:clamp(330px,34vw,430px);border-bottom:0;border-radius:42px 42px 0 0}
-
-  .storia{padding-top:var(--aria);padding-bottom:var(--aria);display:flex;flex-direction:column;gap:44px}
+  .storia{background:#ECEFF6}
+  .storia .largo{padding-top:var(--aria);padding-bottom:var(--aria);display:flex;flex-direction:column;gap:44px}
   .storia ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .storia li{border-top:6px solid var(--viola);padding-top:14px}
   .storia li:last-child{border-color:var(--lime)}
@@ -146,16 +156,16 @@
     .due{grid-template-columns:repeat(2,minmax(0,1fr))}
     .apre .due{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
     .apre .testo{align-self:center;padding-bottom:48px}
-    .numeri dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .gioco .schede{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sponsor .schede{grid-template-columns:repeat(2,minmax(0,1fr))}
     .settimana .due{align-items:end}
     .settimana .testo{align-self:center}
-    .giochi{grid-template-columns:repeat(2,minmax(0,1fr))}
     .storia ol{grid-template-columns:repeat(4,minmax(0,1fr))}
     .chiude::before{background:linear-gradient(90deg,#05173B 46%,rgba(5,23,59,0) 88%)}
     .chiude .testo{align-self:center;padding-bottom:64px}
   }
-  @media (max-width:859px){.sponsor .testo{order:-1;display:contents}.sponsor h2{order:-2}.sponsor .tel{order:-1}}
-  @media (max-width:359px){.lega header,.lega li{padding-left:18px;padding-right:18px;gap:12px}h1{font-size:42px}h2{font-size:32px}.chiude h2{font-size:36px}}
+  @media (max-width:640px){.testa nav{gap:0 17px;font-size:15px}.fatti{flex-direction:column}.fatti li{border:0;margin:0;padding:0}}
+  @media (max-width:359px){.testa nav{gap:0 12px;font-size:14px}.lega header,.lega li{padding-left:18px;padding-right:18px;gap:12px}h1{font-size:42px}h2{font-size:32px}.chiude h2{font-size:36px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -165,6 +175,7 @@
   <header class="largo testa">
     <a class="marchio anton" href="/" aria-label="Fantatitano"><img src="/media/pagina-sponsor/corona.webp" alt="" width="160" height="160"><span>FANTA<b>TITANO</b></span></a>
     <nav aria-label="Nella pagina">
+      <a href="#gioco">Il gioco</a>
       <a href="#numeri">Numeri</a>
       <a href="#sponsor">Sponsor</a>
       <a href="#club">Club</a>
@@ -176,6 +187,12 @@
       <h1>Il campionato del Titano, tutta la settimana</h1>
       <p class="grande">Fantatitano è il fantacalcio di San Marino, gratis su iPhone, Android e web. Porta il tuo marchio o il tuo club dove i tifosi tornano anche quando non si gioca.</p>
       <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20parliamone">Parliamone</a>
+      <ul class="fatti">
+        <li><b>520</b> registrazioni</li>
+        <li><b>240</b> persone in una settimana</li>
+        <li><b>165</b> nel futsal</li>
+      </ul>
+      <p class="piccolo">Al 27 dicembre 2026. Settimana dal 9 al 15 dicembre.</p>
     </div>
     <div class="scena">
       <div class="tel"><img src="/media/pagina-sponsor/home.webp" alt="La home dell'app: la squadra dell'utente davanti al Monte Titano" width="600" height="1298" fetchpriority="high"></div>
@@ -184,23 +201,34 @@
   </main>
 </div>
 
-<section class="numeri" id="numeri" aria-label="I numeri">
+<section class="gioco" id="gioco">
   <div class="largo">
-    <dl>
-      <div><dt>registrazioni<small>al 27 dicembre 2026</small></dt><dd>520</dd></div>
-      <div><dt>persone attive in una settimana di campionato<small>9–15 dicembre 2026</small></dt><dd>240</dd></div>
-      <div><dt>iscritti al FantaFutsal<small>al 27 dicembre 2026</small></dt><dd>165</dd></div>
-      <div><dt>delle aperture arriva dal lunedì al venerdì<small>14–20 dicembre 2026</small></dt><dd>77%</dd></div>
-    </dl>
+    <div class="capo"><p class="tema">Il gioco</p><h2>Un campionato, due giochi</h2><p class="grande">I tifosi scelgono i giocatori di San Marino, schierano la formazione e si sfidano tra amici per tutta la stagione.</p></div>
+    <div class="schede">
+      <article class="scheda">
+        <img src="/media/pagina-sponsor/scheda-calcio.webp" alt="La testata dell'app con la squadra dell'utente davanti al Monte Titano" width="760" height="477" loading="lazy">
+        <div class="corpo"><p class="tema">Calcio · San Marino</p><h3>Calcio a 11</h3><p>Rosa, formazione, scambi e coppa. I voti nascono dai referti ufficiali delle partite.</p><div class="riga"></div><p class="dato"><b>191</b><span>persone con una rosa in gioco<small>al 27 dicembre 2026</small></span></p></div>
+      </article>
+      <article class="scheda">
+        <img src="/media/pagina-sponsor/scheda-futsal.webp" alt="Una squadra del FantaFutsal in campo" width="760" height="477" loading="lazy">
+        <div class="corpo"><p class="tema">Futsal · San Marino</p><h3>FantaFutsal</h3><p>Il futsal di San Marino, con la sua coppa e le sue classifiche. Aperto a tutti dal 1° dicembre.</p><div class="riga"></div><p class="dato"><b>165</b><span>iscritti<small>al 27 dicembre 2026</small></span></p></div>
+      </article>
+      <article class="scheda">
+        <img src="/media/pagina-sponsor/scheda-personaggi.webp" alt="Quattro giocatori disegnati come personaggi" width="760" height="477" loading="lazy">
+        <div class="corpo"><p class="tema">Calcio e futsal</p><h3>I personaggi</h3><p>I giocatori diventano personaggi: disegnati uno per uno, con il loro consenso.</p><div class="riga"></div><p class="dato"><b>123</b><span>personaggi disegnati finora<small>al 27 dicembre 2026</small></span></p></div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="largo settimana">
+<section class="largo settimana" id="numeri">
   <div class="due">
     <div class="testo">
+      <p class="tema">I numeri</p>
       <h2>Il martedì entra più gente che la domenica</h2>
       <p>Da lunedì a mercoledì si guardano punti, voti e classifiche. Nel fine settimana si schiera la formazione e si seguono i risultati.</p>
       <p><strong>Chi compare nell'app non si vede solo il giorno della partita.</strong></p>
+      <p class="dato"><b>77%</b><span>delle aperture arriva dal lunedì al venerdì<small>14–20 dicembre 2026</small></span></p>
     </div>
     <figure>
       <ul class="barre">
@@ -219,22 +247,27 @@
 
 <section class="sponsor" id="sponsor">
   <div class="largo">
-    <div class="due">
-      <div class="tel"><img src="/media/pagina-sponsor/campo.webp" alt="La formazione nell'app: i personaggi dei giocatori in campo e, tutto intorno, la cornice con scritto «Il tuo marchio»" width="640" height="1451" loading="lazy"></div>
-      <div class="testo">
-        <h2>Sponsor: sei intorno al campo, non in fondo alla pagina</h2>
-        <ul class="spazi">
-          <li><h3>Cornice del campo</h3><p>Intorno alla formazione, nel calcio e nel futsal, a giorni fissi.</p></li>
-          <li><h3>Fascia in home</h3><p>Lo spazio grande, riservato a uno sponsor principale alla volta.</p><img src="/media/pagina-sponsor/fascia.webp" alt="La fascia dello sponsor nella home, di esempio" width="720" height="155" loading="lazy"></li>
-          <li><h3>Fila dei partner</h3><p>«Con il sostegno di», in home. L'ordine cambia ogni giorno.</p><img src="/media/pagina-sponsor/partner.webp" alt="La fila dei partner nella home, di esempio" width="720" height="155" loading="lazy"></li>
-          <li><h3>Resoconto mensile</h3><p>Quante volte ti hanno visto e toccato, spazio per spazio.</p></li>
-        </ul>
+    <div class="capo"><p class="tema">Per gli sponsor</p><h2>Sei intorno al campo, non in fondo alla pagina</h2><p class="grande">Ogni spazio è dentro il gioco e ogni comparsa si conta. Qui sotto, quanto si sono visti gli sponsor dal 1° al 26 dicembre 2026.</p></div>
+    <div class="schede">
+      <article class="scheda alta">
+        <img src="/media/pagina-sponsor/campo.webp" alt="La formazione nell'app: i personaggi dei giocatori in campo e, tutto intorno, la cornice con scritto «Il tuo marchio»" width="640" height="1451" loading="lazy">
+        <div class="corpo"><p class="tema">Nella formazione</p><h3>Cornice del campo</h3><p>Intorno alla formazione, nel calcio e nel futsal, a giorni fissi.</p><div class="riga"></div><p class="dato"><b>1.401</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
+      </article>
+      <div class="colonna">
+      <article class="scheda">
+        <img src="/media/pagina-sponsor/fascia.webp" alt="La fascia dello sponsor nella home, di esempio" width="720" height="155" loading="lazy">
+        <div class="corpo"><p class="tema">In home</p><h3>Fascia grande</h3><p>Riservata a uno sponsor principale alla volta.</p><div class="riga"></div><p class="dato"><b>1.272</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
+      </article>
+      <article class="scheda">
+        <img src="/media/pagina-sponsor/partner.webp" alt="La fila dei partner nella home, di esempio" width="720" height="155" loading="lazy">
+        <div class="corpo"><p class="tema">In home e nel futsal</p><h3>Fila dei partner</h3><p>«Con il sostegno di». L'ordine cambia ogni giorno.</p><div class="riga"></div><p class="dato"><b>1.867</b><span>volte sullo schermo<small>1–26 dicembre 2026</small></span></p></div>
+      </article>
+      <article class="scheda totale">
+        <div class="corpo"><p class="tema">Ogni mese</p><h3>Resoconto</h3><p>Quante volte ti hanno visto e toccato, spazio per spazio.</p><div class="riga"></div><p class="dato"><b>4.576</b><span>comparse in tutto, pagina degli sponsor compresa<small>1–26 dicembre 2026</small></span></p></div>
+      </article>
       </div>
     </div>
-    <div class="viste">
-      <p><span class="anton">4.576</span><span>volte in cui uno sponsor è comparso nell'app, 1–26 dicembre 2026</span></p>
-      <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20sponsor">Parliamone</a>
-    </div>
+    <a class="btn" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20sponsor">Parliamone</a>
     <!-- Qui i loghi di chi c'e' gia', solo dopo il loro ok scritto. -->
   </div>
 </section>
@@ -242,12 +275,12 @@
 <section class="club" id="club">
   <div class="largo due">
     <div class="testo">
-      <h2>Club: una lega tutta dei tuoi tifosi</h2>
+      <p class="tema">Per i club</p>
+      <h2>Una lega tutta dei tuoi tifosi</h2>
       <p class="grande">Una lega privata con il nome della società, da girare a tifosi, famiglie e soci. La prepariamo con i tuoi colori.</p>
       <ul class="punti">
         <li><strong>Si entra con un invito.</strong> Un link da mandare nel gruppo della squadra.</li>
         <li><strong>Lo stemma lo dai tu.</strong> Lo usiamo solo con il permesso del club.</li>
-        <li><strong>I giocatori diventano personaggi.</strong> Disegnati uno per uno, con il loro consenso.</li>
       </ul>
       <a class="btn scuro" href="mailto:info@fantatitano.site?subject=Fantatitano%3A%20club">Parliamone</a>
     </div>
@@ -276,18 +309,8 @@
   </div>
 </section>
 
-<section class="giochi" aria-label="I due giochi">
-  <div class="calcio">
-    <div><h2>Calcio a 11</h2><p>Rosa, formazione, scambi e coppa. I voti nascono dai referti ufficiali delle partite.</p></div>
-    <div class="tel"><img src="/media/pagina-sponsor/classifica.webp" alt="La classifica di una lega nell'app" width="560" height="1212" loading="lazy"></div>
-  </div>
-  <div class="futsal">
-    <div><h2>FantaFutsal</h2><p>Il futsal di San Marino, con la sua coppa e le sue classifiche. Aperto a tutti dal 1° dicembre.</p></div>
-    <div class="tel"><img src="/media/pagina-sponsor/futsal.webp" alt="Una squadra del FantaFutsal in campo, con i personaggi dei giocatori" width="560" height="1212" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="largo storia">
+<section class="storia">
+<div class="largo">
   <h2>Nata a San Marino, in quattro mesi</h2>
   <ol>
     <li><p class="anton">Settembre</p><p>I primi iscritti</p></li>
@@ -296,6 +319,7 @@
     <li><p class="anton">9 gennaio</p><p>Riparte il campionato, con la 15ª giornata</p></li>
   </ol>
   <p class="firma"><b>Alex Conti</b>Founder</p>
+</div>
 </section>
 
 <section class="chiude" id="contatti">

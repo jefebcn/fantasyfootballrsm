@@ -24,13 +24,20 @@ test('le immagini, i font e lo script della pagina ci sono, e sono leggeri', () 
   }
 });
 
-test('numeri fissi: nessuna chiamata al database ne\' ad altri siti', () => {
+test('pagina ferma: nessuna chiamata al database ne\' ad altri siti', () => {
   assert.doesNotMatch(html + leggi('media/pagina-sponsor/pagina.js'), /supabase|fetch\(|XMLHttpRequest|import |<script(?![^>]*src="\/media\/pagina-sponsor\/)/i);
 });
 
 test('i nomi e le cose che la pagina non deve dire', () => {
   const testo = html.replace(/<style>[\s\S]*?<\/style>/, '');
   assert.doesNotMatch(testo, /sammarinese|Coppa Titano|referto FSGC|Malta|€|\bpremi\b/i);
+});
+
+test('niente cifre da tenere aggiornate (Alex, 27/12)', () => {
+  const siLegge = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ');
+  const cifre = /\d\s*%|\d\s+(persone|iscritti|registrazioni|personaggi|comparse|volte)/i;
+  assert.match('<b>240</b><span>persone'.replace(/<[^>]+>/g, ' '), cifre);
+  assert.doesNotMatch(siLegge, cifre);
 });
 
 test('il service worker e l\'app iPhone la lasciano al browser', () => {

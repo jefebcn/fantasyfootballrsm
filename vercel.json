@@ -143,6 +143,17 @@
       "permanent": false
     },
     {
+      "source": "/((?!secondhalf|src/|styles/|media/|icons/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.fantatitano.site"
+        }
+      ],
+      "destination": "https://fantatitano.site/$1",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

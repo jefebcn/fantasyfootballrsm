@@ -38,6 +38,11 @@ test('la pagina dei link di Instagram porta a sponsor e campionati', () => {
   for (const n of ['sponsor', 'partner']) assert.ok(link.includes(`data-voce="${n}" href="/${n}"`), n);
 });
 
+test('si scrive a support@, la casella che riceve (Alex, 28/12)', () => {
+  const posta = new Set((TUTTE + SCRIPT).match(/[\w.]+@fantatitano\.site/g));
+  assert.deepEqual([...posta], ['support@fantatitano.site']);
+});
+
 test('immagini, font, stile e script ci sono, e sono leggeri', () => {
   const file = new Set([...(TUTTE + leggi('media/pagina-sponsor/pagina.css')).matchAll(/(?:src|href)="(\/media\/[^"]+)"|url\('(\/media\/[^']+)'\)/g)].map((m) => m[1] || m[2]));
   file.add('/media/pagina-sponsor/anteprima.jpg');

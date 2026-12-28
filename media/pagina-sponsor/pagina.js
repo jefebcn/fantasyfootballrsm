@@ -87,7 +87,7 @@ if (modulo) {
     e.preventDefault();
     const m = messaggio();
     document.getElementById('esito').hidden = false;
-    location.href = `mailto:info@fantatitano.site?subject=${encodeURIComponent(m.oggetto)}&body=${encodeURIComponent(m.testo)}`;
+    location.href = `mailto:support@fantatitano.site?subject=${encodeURIComponent(m.oggetto)}&body=${encodeURIComponent(m.testo)}`;
   });
   document.getElementById('copia').addEventListener('click', async (e) => {
     const m = messaggio();

@@ -77,6 +77,24 @@ jobs:
             *)   echo "il server c'è (risposta $codice)" ;;
           esac
 
+      # Malta ha un progetto Supabase suo (fantatitano-malta, piano gratuito).
+      # Finché il gioco non apre ha pochi visitatori, e Supabase mette in pausa
+      # i progetti senza attività per 7 giorni (mail del 28/12). Questa lettura
+      # ogni ora tiene vivo il database e, se fosse già in pausa, suona.
+      # Indirizzo e chiave pubblica: quelli del build di Malta, non copiati qui.
+      - name: Il database di Malta è sveglio?
+        run: |
+          url=$(grep -oP "MALTA_DB = \{ url: '\K[^']+" scripts/costruisci-malta.mjs || true)
+          key=$(grep -oP "MALTA_DB = \{[^}]*key: '\K[^']+" scripts/costruisci-malta.mjs || true)
+          [ -n "$url" ] && [ -n "$key" ] || { echo "::error::non trovo MALTA_DB in scripts/costruisci-malta.mjs"; exit 1; }
+          # Una lettura vera (non la radice di /rest/v1/): così tocca il database.
+          codice=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 25 \
+            -H "apikey: $key" -H "Authorization: Bearer $key" \
+            "$url/rest/v1/matchday_locks?select=matchday&limit=1" 2>/dev/null || true)
+          codice=${codice:-000}
+          echo "risposta: $codice"
+          [ "$codice" = "200" ] || { echo "::error::il database di Malta risponde $codice (in pausa?)"; exit 1; }
+
       # Le porte aperte non bastano: un'app su con dentro i risultati della
       # settimana scorsa, per chi la apre, e' rotta lo stesso. Questo passo
       # guarda l'ultima corsa riuscita dell'import (vedi lo script).

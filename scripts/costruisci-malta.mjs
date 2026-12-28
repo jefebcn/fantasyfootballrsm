@@ -268,6 +268,9 @@ html = cambia(html, /<title>[^<]*<\/title>/, '<title>FantaTitano Malta</title>',
 // (i commenti dell'HTML qui sono gia' tolti: si cerca il contenuto)
 html = cambia(html, /\s*<link rel="canonical"[^>]*>\s*<script type="application\/ld\+json">[^<]*<\/script>/, '', 'index.html');
 html = cambia(html, /(<div id="app" aria-live="polite">)[\s\S]*?<\/div>\s*<\/div>/, '$1</div>', 'index.html');
+// la corona che si riempie e' di San Marino: qui resta lo splash col marchio maltese (src/app.js)
+html = cambia(html, /\s*<style>\s*#velo-avvio[\s\S]*?<\/style>\s*<noscript><style>[^<]*<\/style><\/noscript>/, '', 'index.html');
+html = cambia(html, /\s*<section id="velo-avvio"[\s\S]*?<\/section>\s*<script>[\s\S]*?<\/script>/, '', 'index.html');
 html = cambia(html, "L'app ha bisogno di JavaScript.", 'The app needs JavaScript.', 'index.html');
 html = cambia(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${DESC}">`, 'index.html');
 html = cambia(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${DESC}">`, 'index.html');

@@ -43,7 +43,7 @@ const GRUPPI = {
     addEventListener('DOMContentLoaded', () => {
       const st = document.createElement('style');
       st.textContent = ':root{--sa-top:0px;--sa-bottom:34px}';
-      document.head.appendChild(st);
+      document.body.appendChild(st); // dopo gli stili dell'app, che stanno nel body
     });
     window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
     localStorage.setItem('fcs:auth', 'supabase');

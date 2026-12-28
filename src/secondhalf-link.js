@@ -8,7 +8,8 @@
  *   Android   intent:// col nome del pacchetto: parte da solo, e resta il
  *             tasto se il browser lo blocca. Senza l'app torna qui con ?p=2.
  *   iPhone    un link universale apre l'app solo se lo TOCCHI e se la pagina
- *             sta su un altro indirizzo: per questo si passa dal PONTE.
+ *             sta su un altro indirizzo: per questo si passa dal PONTE (www;
+ *             se www rimanda ancora al sito si torna con ?p=1 e si usa RISERVA).
  *             Se anche cosi' Instagram lo trattiene, si torna qui con ?p=2 e
  *             il tasto apre Safari, dove il tocco dopo porta nell'app.
  * Dentro l'app, o su un computer, si va dritti all'iscrizione.
@@ -16,7 +17,8 @@
 import { sistema, APP_STORE, PACCHETTO, PLAY } from './collegamento.js';
 
 export const CODICE = '38A87B';
-export const PONTE = 'fantatitano-app.vercel.app';
+export const PONTE = 'www.fantatitano.site';
+export const RISERVA = 'fantatitano-app.vercel.app';
 const SITO = 'https://fantatitano.site';
 export const ISCRIZIONE = `/?invito=${CODICE}`;
 const RITORNO = `${SITO}/secondhalf?p=2`;
@@ -34,13 +36,13 @@ const safariVero = (ua) => /Version\/[\d.]+.*Safari\//.test(ua) && !/Instagram|F
 export function mossa({ ua = '', host = '', search = '', referrer = '', capacitor = false, twa = false, tocchi = 0 } = {}) {
   if (capacitor || twa || String(referrer).startsWith(`android-app://${PACCHETTO}`)) return { tipo: 'vai', url: ISCRIZIONE };
   const s = sistema(ua, tocchi);
-  const tornato = new URLSearchParams(search).get('p') === '2';
+  const p = new URLSearchParams(search).get('p'); const tornato = p === '2';
   if (s === 'android') return tornato ? { tipo: 'store', url: PLAY, store: PLAY } : { tipo: 'intent', url: INTENT, store: PLAY };
   if (s === 'ios') {
-    if (host === PONTE) return { tipo: 'tasto', url: RITORNO, store: APP_STORE };
-    if (!tornato) return { tipo: 'vai', url: `https://${PONTE}/secondhalf` };
+    if (host === PONTE || host === RISERVA) return { tipo: 'tasto', url: RITORNO, store: APP_STORE };
+    if (!tornato) return { tipo: 'vai', url: p === '1' ? `https://${RISERVA}/secondhalf` : `https://${PONTE}/secondhalf?p=1` };
     return safariVero(ua) ? { tipo: 'store', url: APP_STORE, store: APP_STORE }
-      : { tipo: 'safari', url: `x-safari-https://${PONTE}/secondhalf`, store: APP_STORE };
+      : { tipo: 'safari', url: 'x-safari-https://fantatitano.site/secondhalf', store: APP_STORE };
   }
   return { tipo: 'vai', url: `${SITO}${ISCRIZIONE}` };
 }

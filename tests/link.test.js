@@ -119,18 +119,19 @@ test('link: sul computer ci sono tutte e due le app e la formazione resta sul si
   assert.match(el.ora.attrs.href, /^\.\/#\/rosa\/formazione$/);
 });
 
-test('link: l\'avviso del FantaTitano Futsal conta i giorni al 1° dicembre, poi dice che è arrivato', () => {
-  const { window } = pagina();
-  assert.match(html, /id="futsal"/);
-  assert.match(html, /class="bollino"[^>]*>Dal<b>01\/12<\/b>/);
-  const prima = window.__futsal(Date.parse('2026-11-19T13:38:00Z'));
-  assert.equal(prima.arrivato, false);
-  assert.match(prima.c, /mancano <em>11 giorni<\/em>/);
-  assert.match(window.__futsal(Date.parse('2026-11-30T22:30:00Z')).c, /30 minuti/);
-  assert.equal(window.__futsal(Date.parse('2026-11-30T23:00:00Z')).arrivato, true, 'a mezzanotte di Roma del 1/12');
+test('link: il futsal e\' una voce come le altre, dal telefono apre l\'app (Alex, 28/12)', () => {
+  assert.doesNotMatch(html, /class="futsal"|bollino|01\/12/);
+  const v = (ua) => pagina({ ua }).el.futsal.attrs.href;
+  assert.match(v('Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)'), /^https:\/\/apps\.apple\.com\//);
+  assert.match(v('Mozilla/5.0 (Linux; Android 14)'), /^https:\/\/play\.google\.com\//);
+  assert.equal(v('Mozilla/5.0 (X11; Linux x86_64)'), './#/futsal');
 });
 
-test('link: il font del futsal va online con la pagina', () => {
-  assert.match(html, /url\(media\/font\/teko-latin\.woff2\)/);
-  assert.ok(readFileSync('media/font/teko-latin.woff2').length > 1000);
+test('link: ogni voce ha la sua icona, leggera, e la prima cambia con la giornata', async () => {
+  const icone = [...html.matchAll(/media\/link\/[a-z]+\.webp/g)].map((m) => m[0]);
+  assert.equal(new Set(icone).size, 8);
+  for (const f of [...icone, 'media/link/classifica.webp']) assert.ok(readFileSync(f).length < 20_000, f);
+  const { el } = pagina({ ua: 'Mozilla/5.0 (X11; Linux x86_64)', widget: { giornate: [G(1, '2020-01-01T10:00:00Z', ['2020-01-01T10:00:00Z'])] } });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(el['ora-i'].attrs.src, 'media/link/classifica.webp');
 });

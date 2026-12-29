@@ -1,41 +1,37 @@
 # Stato – Fantatitano
 
-Aggiornato: 2026-12-26 · ultima chat: valutazione UI/UX, nuovo negozio e nuova formazione (#498-#500), mercato d'inverno. Malta → `docs/malta/STATO.md`. Futsal → `docs/futsal/STATO.md`.
+Aggiornato: 2026-12-28 · ultima chat: avvio dell'app (#503, #516), link della lega «Second Half» (#506, #514), fine della programmazione social. Malta → `docs/malta/STATO.md`. Futsal → `docs/futsal/STATO.md`.
 
 ## Dove siamo
-- **UI/UX** (25/12, online): negozio a carte un ruolo alla volta con «Completa per me» (`src/rosa-auto.js`), riserva crediti sui prezzi veri (#498, #500); formazione con panchina a carte, trascinamento e «Conferma» sempre in vista (#499); in Home la rosa prima del personaggio finché è incompleta. Promemoria push: «senza formazione la giornata è persa» (funzione `promemoria-`, versione 30).
-- **Mercato d'inverno** (online dal 25/12, #494): partiti De Biagi, Gregorio, Osayande (`src/partiti.js`), arrivati Gheller, Rama, Ugolini, Diego Arlotti (Libertas). Mercato di riparazione della lega pubblica: 4/1 9:00 – 9/1 14:50 e 1/2 9:00 – 6/2 14:50 (`finestre_mercato`, migrazione 117). Come si fa: `docs/RICETTE.md`.
-- **Lega «Titano Open Season Second Half»** (id `7c438f2f-77d8-4b59-bc0e-585175571dfd`): pubblica, iscrizioni aperte dal 24/12, max 300, budget 500. Parte dalla **15ª** (9/1, migrazione 118). Premi: Alex li vuole, ma nel database non ci sono ancora.
-- **Grafiche epiche dei giocatori**: il metodo che funziona è descritto in `docs/RICETTE.md` («Poster epico di un giocatore»). Prova fatta su Cremonini, design Canva `DAHeGg_4yu4` (livelli separati, modificabile da Alex). **Alex l'ha messa in pausa il 18/12**: «ci ripenseremo più avanti».
-- Personaggi futsal: dopo il 16/12 sono entrati Michelotti, Rastelli, Pasquali (nuovo disegno), Marzi, Busignani, Balducci, Tani nuovo e Cavalli. In calcio è entrato Pasolini.
+- **Avvio** (#503, online): «C'è nebbia» non compare più quando la risposta del server tarda. La nuova schermata con **la corona che si riempie** è pronta nella PR #516 (controlli verdi il 28/12) ed esce il **2 gennaio**.
+- **Link della lega** (online, #506 e #514): `https://fantatitano.site/secondhalf` porta dalle storie all'app, all'iscrizione di «Titano Open Season Second Half» (id `7c438f2f-77d8-4b59-bc0e-585175571dfd`, pubblica, max 300, budget 500, parte dalla 15ª, 9/1).
+- **UI/UX** (#498-#500, online): negozio a carte un ruolo alla volta, formazione con panchina a carte, rosa in Home finché è incompleta.
+- **Mercato d'inverno** (online, #494): partiti in `src/partiti.js`, arrivati nel listone. Mercato di riparazione della lega pubblica: 4/1 9:00 – 9/1 14:50 e 1/2 9:00 – 6/2 14:50. Controllo delle notizie attivo ogni mattina alle 8:37 fino al 31/1; il 27 e 28/12 niente di nuovo.
+- **Instagram @fantatitano**: la chat del calcio non programma più niente e il controllo della coda è spento (28/12). Dal 3/1 ci pensa la chat delle grafiche.
 
 ## Aperto / in corso
-- **UI/UX, il resto da fare** (Alex sceglie): notifiche chieste già mentre si fa la rosa (oggi solo dopo la prima formazione), guida iniziale da 8 a 2-3 schermate con la scelta calcio/futsal, tre icone senza nome in alto, menu di 22 voci. Dato di partenza al 25/12: in «Open Season 1» 107 iscritti su 287 non giocano a niente.
-- **Pagine pubbliche** `/partner`, `/campionati`, `/sponsor`, `/club`, `/san-marino` (con i punti per scaricare); sorgenti in `pagine/`: pubblicate (27/12). Il modulo prepara un'email, niente database. Giocatori delle schermate: Alex ha confermato gli ok (27/12). Aspetta da Alex: foto sua, ok dei tre sponsor sui loghi (servizi promessi: confermati).
-- **Marchio, regola da decidere (in pausa per scelta di Alex)**. CLAUDE.md dice corona e scritta «alti uguali e attaccati». Nelle storie dei gol (`social/gol/storia-gol.mjs`) la corona è staccata di ~17 px. Finché Alex non decide, non toccare nessuna delle due.
-- Mercato: attesa di conferma per Scott Arlotti (Rimini) e Vandi (Diegaro); Marco Gasperoni Virtus → Academy (cambio di squadra dentro il campionato: da gestire senza toccare le giornate passate). Controllo automatico ogni mattina fino al 31/1.
-- Premi della «Second Half»: aspettiamo la lista da Alex.
-- Tre Torri in `/gioco/`, solo per il proprietario (`src/views/futsal.js`, database 107-108). Testi pubblici sul gioco «velati» finché non esce.
-- Personaggio di Nicola Molinari (academy_26): manca il consenso e manca «ok carica».
-- Link di Time Off (`instagram.com/_timeoff`) non confermato.
-- Prova `futsal-server` rossa anche su main (distinte 19 contro 20). È un problema di dati e non blocca il deploy.
-- Ancora aperti da prima: PR #198 (marcatore delle storie dei gol), «Domagnano Futsal» 44, Matteo Guidi `f90001` aggiunto a mano.
+- **PR #516** (`claude/avvio-corona`): NON unirla prima del 2/1. L'uscita è programmata nella chat del 28/12 per sabato 2/1 alle 8:40 (main dentro, versione, impronta CSP, prove, unione, controllo del sito). Non ancora provata su un iPhone vero.
+- Da Alex: se «Apri nell'app» da Instagram apre davvero l'app sul suo iPhone; verifica in due passaggi su Vercel entro il 20/1; lista dei premi della «Second Half» (la scrive Alex); foto sua e ok dei tre sponsor sui loghi per le pagine pubbliche (`pagine/`, le segue un'altra chat).
+- Mercato, senza conferma: Scott Arlotti (Rimini), Ambrosini in partenza, Vandi (Diegaro), Cangini (Cosmos), Fuchi, Lasagni. Marco Gasperoni Virtus → Academy: cambio dentro il campionato, da gestire senza toccare le giornate passate.
+- UI/UX, il resto (Alex sceglie): notifiche chieste mentre si fa la rosa, guida iniziale più corta, nomi alle tre icone in alto, menu di 22 voci; all'avvio, sagome grigie al posto di «Carico…» e immagine di lancio nativa nella prossima versione per l'App Store.
+- Marchio nelle storie dei gol: corona staccata di ~17 px dalla scritta, diverso dalla regola di CLAUDE.md. In pausa: non toccare.
+- Tre Torri in `/gioco/`, solo per il proprietario (PR #114, non unire). Testi pubblici sul gioco «velati».
+- Personaggio di Nicola Molinari (academy_26): manca il consenso e manca «ok carica». Link di Time Off non confermato.
+- Prova `futsal-server` rossa anche su main (distinte 19 contro 20): dati, non blocca il deploy. PR vecchie: #352, #335, #280, #74.
 
 ## Prossimo passo consigliato
+- 2/1: uscita della #516, poi Alex riapre l'app dal telefono.
 - 4/1: controllare che il mercato di riparazione si apra; se la FSGC anticipa la 20ª prima di sab 6/2 15:00, accorciare la seconda finestra.
-- Dopo i referti della 14ª: classifica della Coppia e storia per la coppia vincitrice (2 magliette).
-- Sponsor: primo resoconto al Matterello e a Time Off a metà gennaio.
+- Storia per la coppia vincitrice di Natale (2 magliette); metà gennaio, primo resoconto a Matterello e Time Off.
 
 ## Decisioni recenti di Alex ancora valide
-- Nomi: «campionato del Titano», «futsal di San Marino», «Coppa FantaFutsal», «referti ufficiali».
-- Personaggi: prima l'anteprima, il caricamento solo dopo «ok carica». Se Alex dice «verificato», basta anche se la riga è in «attesa».
-- Merge solo dopo «ok merge», database dopo «ok database», bucket dopo «ok carica».
-- Grafiche dei giocatori: volti e stemmi solo dalle foto vere, mai rifatti dall'AI. Non gli piace il mio montaggio fatto a mano (ritagli tagliati, proporzioni sbagliate).
-- Post e storie di @fantatitano: questa chat smette dal 31/12, l'ultimo giorno che programma è il 30/12 (Alex, 26/12). Non toccare la storia in coda per il 3/1 alle 12:15.
-- Premi di Natale tutti insieme alla fine. I dati del vincitore non vanno mai nei post.
+- Merge solo dopo «ok merge», database dopo «ok database», bucket dopo «ok carica» (prima sempre l'anteprima). Se dice «verificato», basta anche se la riga è in «attesa».
+- Non toccare dati dei giocatori, consensi e adesioni firmate senza chiederglielo.
+- Coda Buffer: restano i post del 29/12 e 30/12 (Ben Kacem) e le storie dell'altra chat dall'1/1. Non aggiungere e non toccare niente.
+- Poster epici dei giocatori in pausa (18/12); volti e stemmi solo dalle foto vere. I dati dei vincitori non vanno mai nei post.
 
 ## Attenzione
-- Il ramo `claude/fantacalcio-sammarinese-design-xlxzd3` ha vecchi commit mai uniti: non spingerci sopra, usa un ramo nuovo.
-- Il bucket si sostituisce con `x-upsert: true` più policy temporanee. Dopo, le policy `tmp_%` devono tornare a 0.
-- `scripts/vercel-controlla.sh`: una prova rossa nel build CANCELLA il deploy. Dopo un merge controlla che il deploy sia READY.
-- Dai server cloud fantatitano.site dà 403: usa il connettore Vercel.
+- Il ramo `claude/fantacalcio-sammarinese-design-xlxzd3` ha vecchi commit mai uniti: usa un ramo nuovo.
+- Su Vercel `www.fantatitano.site` deve restare SENZA redirect: serve al link `/secondhalf`.
+- `scripts/vercel-controlla.sh`: una prova rossa nel build CANCELLA il deploy. Dopo un merge controlla che sia READY.
+- Bucket: si sostituisce con `x-upsert: true` più policy temporanee; dopo, le `tmp_%` tornano a 0. Dai server cloud fantatitano.site dà 403: usa il connettore Vercel.

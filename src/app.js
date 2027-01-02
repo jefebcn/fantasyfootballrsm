@@ -173,11 +173,11 @@ const splash = () => `<div class="splash">${marchio()}<i class="splash-bar"><i><
  * morta con il tema su Chiaro o Scuro, e funzionante su "Sistema" — dove
  * l'attributo non c'e'.
  */
+const coloreBarra = (c) => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = c; };
 export function applyTheme() {
   const tema = S.store.get().theme;
   if (tema === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', tema);
-  const meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.content = document.documentElement.getAttribute('data-theme') === 'dark' ? '#0A3E60' : '#1B84C6';
+  coloreBarra(document.documentElement.getAttribute('data-theme') === 'dark' ? '#0A3E60' : '#1B84C6');
 }
 
 // Sagome da media/icone/nav, colorate dalla CSS: la barra deve dire dove sei,
@@ -778,16 +778,23 @@ async function boot() {
   // Solo a chi il futsal l'ha gia' visto su questo telefono (fcs:futsal:visto,
   // segnato da sport()): prima del lancio agli altri non si mostra nemmeno il logo.
   let vistoFs = false; try { vistoFs = localStorage.getItem('fcs:futsal:visto') === '1'; } catch { /* niente storage */ }
-  if (location.hash.startsWith('#/futsal') && vistoFs) {
+  // La corona che si riempie sta gia' in index.html e copre tutto finche' l'app
+  // non e' disegnata. Malta non ce l'ha: li' resta lo splash col suo marchio.
+  const velo = window.__avvio;
+  const futsalSubito = location.hash.startsWith('#/futsal') && vistoFs;
+  if (futsalSubito) {
     document.documentElement.dataset.sport = 'futsal';
-    root.innerHTML = `<div class="app"><div class="splash fs-splash">${logoFs('velo')}${caricaFs('')}</div></div>`;
-  } else root.innerHTML = `<div class="app">${splash()}</div>`;
-  await S.init();
+    if (!velo) root.innerHTML = `<div class="app"><div class="splash fs-splash">${logoFs('velo')}${caricaFs('')}</div></div>`;
+  } else if (!velo) root.innerHTML = `<div class="app">${splash()}</div>`;
+  if (velo) { root.innerHTML = '<div class="app"></div>'; coloreBarra(futsalSubito ? COLORE_BARRA : '#22107A'); velo(66); }
+  await S.init(velo || undefined);
   // Da qui gli errori del telefono partono verso la console (022). Quelli
   // successi durante l'avvio erano in attesa, e partono adesso.
   diagnostica.impostaInvio((r) => S.segnalaErrore(r));
   cleanAuthUrl();
+  if (velo) applyTheme();   // il colore della barra del telefono torna quello del tema
   render();
+  velo?.fine();
   // IL FOGLIO SI APRE DOPO IL SALTO, NON PRIMA. Chi torna dal link non ha
   // una sessione, quindi la porta d'ingresso lo manda a #/login: quel
   // cambio d'indirizzo fa scattare hashchange, che chiude i fogli aperti —

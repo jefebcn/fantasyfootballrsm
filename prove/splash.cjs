@@ -1,136 +1,97 @@
 /**
- * Lo splash: il marchio intero, non tre pezzi.
+ * La prima schermata: la corona che si riempie (Alex, 28/12).
  *
- * "Quella corona e la scritta sembrano separate": lo splash montava la
- * corona, il nome e il sottotitolo come tre elementi in colonna, con
- * distanze e pesi decisi dal CSS invece che dal marchio. Adesso e' il
- * marchio vero — corona, FANTATITANO e il motto in un pezzo solo.
- *
- * Qui lo splash si guarda per davvero: il finto Supabase arriva con quattro
- * secondi di ritardo, cosi' la schermata di caricamento resta in piedi il
- * tempo di misurarla. Senza quel ritardo passa in un lampo e la prova
- * diventerebbe una corsa contro il caricamento.
- *
- * LA MASCHERA DEVE ESSERE DENTRO IL CSS. E' la prima schermata: una richiesta
- * a parte vorrebbe dire un marchio che arriva dopo, e senza rete non
- * arriverebbe. Qui si controlla che sia un data URI e che non pesi piu' del
- * dovuto — sta su styles/logo.css, che si carica a ogni apertura.
+ * Prima la disegnava app.js: finche' i moduli non erano arrivati restava lo
+ * schermo vuoto, con poca rete per quasi sei secondi. Adesso sta dentro
+ * index.html, prima dei fogli di stile. Qui si guarda che:
+ *   - si veda anche se stili e moduli non arrivano ancora;
+ *   - corona e scritta siano dentro la pagina (niente richieste a parte),
+ *     centrate e non deformate;
+ *   - la corona avanzi e non torni mai indietro, e copra l'app finche' non e'
+ *     disegnata; poi sparisca del tutto e si possa toccare;
+ *   - chi apre il futsal trovi il pallone, e solo se il futsal l'ha gia' visto;
+ *   - se l'app non parte, la corona si tolga e lasci il tasto «Ripara l'app»;
+ *   - con un app.js vecchio rimasto in memoria non resti bloccata.
  */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4173';
 const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
-const TETTO_CSS = 48 * 1024;   // oggi 35 kB: 16 di corona, 17 di marchio
+
+const prepara = (ctx, futsal) => ctx.addInitScript((fs) => {
+  window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
+  localStorage.setItem('fcs:auth', 'supabase');
+  localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'dark' }));
+  localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
+  if (fs) { localStorage.setItem('fcs:futsal', '1'); localStorage.setItem('fcs:futsal:visto', '1'); }
+}, futsal);
+const misura = (p) => p.evaluate(() => {
+  const v = document.getElementById('velo-avvio'); if (!v) return null;
+  const r = (e) => { const b = e.getBoundingClientRect(); return { w: b.width, h: b.height, x: b.left + b.width / 2, l: b.left, r: b.right, t: b.top, b: b.bottom }; };
+  const pieno = v.querySelectorAll('i')[1], cs = getComputedStyle(pieno), sv = [...v.querySelectorAll('svg')].filter((s) => getComputedStyle(s).display !== 'none');
+  return { velo: r(v), corona: r(pieno), scritte: sv.map(r), vb: sv[0]?.viewBox.baseVal.width / sv[0]?.viewBox.baseVal.height, colore: cs.backgroundColor,
+    data: /url\("data:/.test(cs.maskImage + cs.webkitMaskImage), manca: Number((pieno.style.clipPath.match(/inset\(([\d.]+)%/) || [])[1] ?? 94), larga: innerWidth, alta: innerHeight };
+});
 
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
+  const nuovo = (vp, extra = {}) => b.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', ...extra });
 
-  // il peso del CSS che porta le maschere: si misura una volta, senza browser
-  const risp = await fetch(`${BASE}/styles/logo.css`);
-  const css = await risp.text();
-  et(css.length <= TETTO_CSS, `styles/logo.css pesa ${Math.round(css.length / 1024)} kB (tetto ${TETTO_CSS / 1024})`);
-  et(/data:image\/webp;base64/.test(css), 'il marchio e\' dentro il CSS, non una richiesta a parte');
+  // 1) senza stili e senza moduli la corona c'e' gia'
+  {
+    const ctx = await nuovo({ width: 390, height: 844 }); await prepara(ctx);
+    const fermi = []; await ctx.route(/\/(styles|src|design)\//, (r) => { fermi.push(r); });
+    const p = await ctx.newPage(); await p.goto(`${BASE}/`, { waitUntil: 'commit' });
+    const dipinta = await p.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0 && document.getElementById('velo-avvio'), null, { timeout: 4000 }).then(() => true, () => false);
+    const m = await misura(p);
+    et(dipinta && m && m.corona.w > 150, `si dipinge prima di stili e moduli (${fermi.length} file ancora fermi)`);
+    await ctx.close();
+  }
 
-  for (const [nome, vp, ridotto] of [
-    ['telefono', { width: 390, height: 844 }, false],
-    ['stretto', { width: 320, height: 568 }, false],
-    ['motoridotto', { width: 390, height: 844 }, true],
-  ]) {
-    const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block',
-      ...(ridotto ? { reducedMotion: 'reduce' } : {}) });
-    await ctx.addInitScript(() => {
-      window.__SUPABASE_JS__ = '/tests/mock-supabase.js';
-      localStorage.setItem('fcs:auth', 'supabase');
-      localStorage.setItem('fcs:prefs', JSON.stringify({ onboarded: true, guidaVista: true, theme: 'dark' }));
-      localStorage.setItem('fcs:supabase', JSON.stringify({ url: 'https://mock.supabase.co', key: 'mock-key-mock-key-mock' }));
-    });
-    await ctx.route('**/tests/mock-supabase.js', async (r) => { await new Promise((k) => setTimeout(k, 4000)); await r.continue(); });
-    const p = await ctx.newPage();
-    const errori = []; p.on('pageerror', (e) => errori.push(e.message));
-    await p.goto(`${BASE}/#/`, { waitUntil: 'commit' });
-    await p.waitForSelector('.splash', { timeout: 10000 });
-    await p.waitForTimeout(600);
+  // 2) avanza, copre, sparisce
+  for (const [nome, vp, extra] of [['telefono', { width: 390, height: 844 }, {}], ['stretto', { width: 320, height: 568 }, {}], ['meno movimento', { width: 390, height: 844 }, { reducedMotion: 'reduce' }]]) {
+    const ctx = await nuovo(vp, extra); await prepara(ctx);
+    await ctx.route('**/tests/mock-supabase.js', async (r) => { await new Promise((k) => setTimeout(k, 1800)); await r.continue(); });
+    const p = await ctx.newPage(); const errori = []; p.on('pageerror', (e) => errori.push(e.message));
+    await p.goto(`${BASE}/#/`, { waitUntil: 'commit' }); await p.waitForSelector('#velo-avvio');
+    const giri = []; let m = null;
+    for (let i = 0; i < 60; i++) { const x = await misura(p).catch(() => null); if (!x) break; m = m || x; giri.push(100 - x.manca); if (i === 12) m = x; await p.waitForTimeout(100); }
+    et(m.velo.w >= m.larga && m.velo.h >= m.alta, `${nome}: copre tutto lo schermo`);
+    et(m.data, `${nome}: la corona e' dentro la pagina, non una richiesta`);
+    et(Math.abs(m.corona.x - m.larga / 2) < 1 && m.scritte.length === 1 && Math.abs(m.scritte[0].x - m.larga / 2) < 1, `${nome}: corona e scritta centrate, una scritta sola`);
+    et(m.scritte[0].t > m.corona.b && m.scritte[0].l >= 0 && m.scritte[0].r <= m.larga, `${nome}: la scritta sta sotto e dentro lo schermo`);
+    et(Math.abs(m.corona.w / m.corona.h - 400 / 346) < 0.02 && Math.abs(m.scritte[0].w / m.scritte[0].h - m.vb) < 0.05, `${nome}: niente e' schiacciato`);
+    et(giri.every((v, i) => !i || v >= giri[i - 1]) && giri[giri.length - 1] > giri[0] && giri.some((v) => v >= 60 && v < 100), `${nome}: avanza e non torna indietro (${[...new Set(giri.map(Math.round))].join(' ')})`);
+    et(await p.waitForSelector('#velo-avvio', { state: 'detached', timeout: 5000 }).then(() => true, () => false), `${nome}: ad app pronta sparisce`);
+    const tocca = await p.evaluate(() => { const e = document.querySelector('[data-tab="up"]'); if (!e) return false; const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); });
+    et(tocca, `${nome}: e sotto c'e' l'accesso, che si tocca`);
+    et(!errori.length, `${nome}: nessun errore JS ${errori[0] || ''}`);
+    await ctx.close();
+  }
 
-    const m = await p.evaluate(async () => {
-      const e = document.querySelector('.splash .marchio');
-      if (!e) return null;
-      const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
-      const sag = (cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage) || '';
-      const url = (sag.match(/url\("?([^")]+)"?\)/) || [])[1] || '';
-      // le proporzioni vere della maschera: la scatola non le deve deformare
-      let vera = null;
-      if (url) {
-        vera = await new Promise((k) => { const i = new Image(); i.onload = () => k({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => k(null); i.src = url; });
-      }
-      const bar = document.querySelector('.splash-bar')?.getBoundingClientRect() || null;
-      return {
-        w: +r.width.toFixed(1), h: +r.height.toFixed(1),
-        dentro: r.left >= 0 && r.right <= innerWidth + 0.5,
-        centrato: Math.abs((r.left + r.width / 2) - innerWidth / 2) < 1,
-        sopraLaBarra: bar ? r.bottom < bar.top : null,
-        barCentrata: bar ? Math.abs((bar.left + bar.width / 2) - innerWidth / 2) < 1 : null,
-        bianco: cs.backgroundColor,
-        // 1-14 dicembre (src/lancio-futsal.js): la corona e' meta' bianca e meta' arancio, fatta col gradiente
-        lancio: document.documentElement.classList.contains('lancio-futsal'),
-        colore: cs.color, gradiente: cs.backgroundImage,
-        dataUri: url.startsWith('data:'),
-        vera, pezziSeparati: document.querySelectorAll('.splash b, .splash span').length,
-      };
-    });
+  // 3) il futsal
+  for (const [visto, atteso] of [[true, 'rgb(255, 75, 43)'], [false, 'rgb(217, 245, 31)']]) {
+    const ctx = await nuovo({ width: 390, height: 844 }); await prepara(ctx, visto);
+    await ctx.route('**/tests/mock-supabase.js', async (r) => { await new Promise((k) => setTimeout(k, 1500)); await r.continue(); });
+    const p = await ctx.newPage(); await p.goto(`${BASE}/#/futsal`, { waitUntil: 'commit' }); await p.waitForSelector('#velo-avvio'); await p.waitForTimeout(300);
+    const m = await misura(p); et(m?.colore === atteso && m.scritte.length === 1, `futsal ${visto ? 'gia\' visto: il pallone rosso' : 'mai visto: la corona'} (${m?.colore})`);
+    await ctx.close();
+  }
 
-    et(!!m, `${nome}: il marchio c'e' nello splash`);
-    if (m) {
-      et(m.w > 150 && m.h > 90, `${nome}: e si vede, ${m.w}x${m.h}`);
-      et(m.dentro, `${nome}: sta dentro lo schermo`);
-      et(m.centrato && m.barCentrata !== false, `${nome}: centrato, e la barra con lui`);
-      et(m.sopraLaBarra === true, `${nome}: la barra del caricamento gli sta sotto`);
-      et(m.dataUri, `${nome}: la maschera e' un data URI (niente richiesta, funziona offline)`);
-      if (m.lancio) et(m.colore === 'rgb(255, 255, 255)' && /rgb\(255, 75, 43\)/.test(m.gradiente), `${nome}: nei giorni del lancio corona bianca e arancio (${m.colore} · ${m.gradiente.slice(0, 60)})`);
-      else et(m.bianco === 'rgb(255, 255, 255)', `${nome}: bianco sul blu (${m.bianco})`);
-      et(m.pezziSeparati === 0, `${nome}: niente piu' corona e scritte come pezzi separati (${m.pezziSeparati})`);
-      // deformazione: il rapporto della scatola contro quello della maschera
-      if (m.vera) {
-        const scarto = Math.abs((m.w / m.h) - (m.vera.w / m.vera.h)) / (m.vera.w / m.vera.h) * 100;
-        et(scarto < 1, `${nome}: non e' schiacciato (${scarto.toFixed(2)}% di scarto dalle proporzioni vere)`);
-      } else {
-        et(false, `${nome}: la maschera non si carica`);
-      }
-    }
-    // LA BARRA DEL CARICAMENTO. E' una cometa: un segmento con la coda che
-    // sfuma e un alone, quindi ha una direzione. Un blocchetto pieno che va
-    // avanti e indietro non dice da dove arriva.
-    const bar = await p.evaluate(() => {
-      const t = document.querySelector('.splash-bar'), i = t?.querySelector('i');
-      if (!t || !i) return null;
-      const cs = getComputedStyle(i), ct = getComputedStyle(t);
-      const rt = t.getBoundingClientRect(), ri = i.getBoundingClientRect();
-      return {
-        coda: /linear-gradient/.test(cs.backgroundImage),
-        alone: cs.boxShadow !== 'none',
-        pista: ct.backgroundColor,
-        tonda: parseFloat(ct.borderRadius) >= 2,
-        anim: i.getAnimations().map((a) => ({ n: a.animationName, s: a.playState })),
-        // il segmento non deve uscire dalla pista: la taglia overflow:hidden
-        dentro: ct.overflow === 'hidden',
-        visibile: ri.width > 0 && ri.height > 0,
-        largo: +(ri.width / rt.width * 100).toFixed(0),
-      };
-    });
-    et(!!bar, `${nome}: la barra del caricamento c'e'`);
-    if (bar) {
-      et(bar.coda, `${nome}: il segmento ha la coda che sfuma (gradiente)`);
-      et(bar.alone, `${nome}: e l'alone`);
-      et(bar.dentro, `${nome}: che resta dentro la pista`);
-      et(bar.largo >= 35 && bar.largo <= 60, `${nome}: il segmento occupa il ${bar.largo}% della pista`);
-      if (ridotto) {
-        // Chi ha chiesto meno movimento non deve vedere niente che scorra, ma
-        // la barra deve restare: se sparisce, lo splash sembra piantato.
-        et(bar.anim.length === 0, `${nome}: niente animazione (${bar.anim.map((a) => a.n).join(',') || 'nessuna'})`);
-        et(bar.visibile, `${nome}: la barra resta visibile lo stesso`);
-      } else {
-        et(bar.anim.some((a) => a.s === 'running'), `${nome}: l'animazione gira (${bar.anim.map((a) => `${a.n}:${a.s}`).join(', ') || 'nessuna'})`);
-      }
-    }
-    et(errori.length === 0, `${nome}: nessun errore JS${errori.length ? ' — ' + errori[0] : ''}`);
+  // 4) l'app non parte: il tasto per ripararla si vede e si tocca
+  {
+    const ctx = await nuovo({ width: 390, height: 844 }); await prepara(ctx); await ctx.addInitScript(() => localStorage.setItem('fcs:riparata', String(Date.now())));
+    await ctx.route('**/src/app.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: 'throw new Error("rotta")' }));
+    const p = await ctx.newPage(); await p.goto(`${BASE}/`, { waitUntil: 'commit' });
+    await p.waitForSelector('#ripara-app', { timeout: 6000 }).catch(() => {});
+    const via = await p.waitForSelector('#velo-avvio', { state: 'detached', timeout: 3000 }).then(() => true, () => false);
+    et(via && await p.isVisible('#ripara-app'), 'se l\'app non parte la corona lascia il posto a «Ripara l\'app»');
+    await ctx.close();
+  }
+  // 5) pagina nuova e app.js vecchio in memoria: la corona si toglie lo stesso
+  {
+    const ctx = await nuovo({ width: 390, height: 844 }); await prepara(ctx); await ctx.addInitScript(() => Object.defineProperty(window, '__avvio', { get: () => undefined, set: () => {} }));
+    const p = await ctx.newPage(); await p.goto(`${BASE}/`, { waitUntil: 'commit' }); await p.waitForSelector('#velo-avvio');
+    et(await p.waitForSelector('#velo-avvio', { state: 'detached', timeout: 8000 }).then(() => true, () => false), 'con un app.js vecchio la corona non resta bloccata');
     await ctx.close();
   }
   await b.close();
@@ -138,4 +99,4 @@ const TETTO_CSS = 48 * 1024;   // oggi 35 kB: 16 di corona, 17 di marchio
   for (const t of ko) console.log('  KO  ' + t);
   console.log(ko.length ? `${ko.length} problemi` : 'nessun problema');
   process.exit(ko.length ? 1 : 0);
-})();
+})().catch((e) => { console.error(e); process.exit(1); });

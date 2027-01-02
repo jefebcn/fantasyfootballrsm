@@ -97,11 +97,12 @@ export const authKind = () => (clerk.isEnabled() ? 'clerk' : 'supabase');
 // Cambiare pagina in quel momento mostrava «C'e' nebbia» senza un errore.
 let avviando = false;
 export const inAvvio = () => avviando && !ready;
-export async function init() {
+/** passo(n): a che punto e' l'avvio, da 0 a 100 (la corona di index.html). */
+export async function init(passo = () => {}) {
   connError = null; ready = false; avviando = true;
-  try { await avvia(); } finally { avviando = false; }
+  try { await avvia(passo); } finally { avviando = false; }
 }
-async function avvia() {
+async function avvia(passo) {
   if (!remote.isConfigured()) return;
   try {
     if (authKind() === 'clerk') {
@@ -112,6 +113,7 @@ async function avvia() {
       user = await remote.init();
       remote.onAuth(async (u) => { const was = user?.id; user = u; if (u?.id !== was) { await loadAll(); notify(); segnaAccesso(); } });
     }
+    passo(82);   // il server ha risposto: mancano i dati
     ready = true;
     segnaArrivo();
     if (user && !prefs.onboarded) { prefs.onboarded = true; persistPrefs(); }

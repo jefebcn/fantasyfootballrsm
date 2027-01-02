@@ -95,6 +95,7 @@ export const privacy = {
     ['Le sezioni che apri:', 'per ogni sezione dell\'app (per esempio Formazione, Classifica o Futsal) si conta <b>solo il totale del giorno</b>: un telefono conta una volta al giorno per sezione. Non si salva chi l\'ha aperta, né l\'ora, né il telefono: non c\'è niente che porti a te. Serve a capire quali parti dell\'app si usano e cosa migliorare, e si cancella da solo dopo 400 giorni.'],
     ['Gli ordini dello shop:', 'se compri qualcosa nello shop: nome e cognome, un recapito (telefono, e-mail o profilo Instagram), l\'indirizzo se chiedi la spedizione, taglia, quantità e note. Servono solo a consegnarti l\'ordine e a contattarti per il pagamento, che non passa dall\'app. Li vede solo chi gestisce l\'app.'],
     ['Il gioco in prova:', 'se giochi al nuovo gioco di Fantatitano (per ora solo in prova, su invito) si salvano sul tuo account i <b>progressi del gioco</b> — coppe, livelli e oggetti di gioco — per ritrovarli su un altro telefono. Se sei nella prova chiusa (beta), si segnano anche alcuni <b>momenti del gioco</b>: quando inizi o finisci una partita, come è finita e quanto è durata, se si è interrotta la connessione o c\'è stato un errore, con il tipo di telefono (iPhone, app per iPhone o Android). Niente nome, posizione né indirizzo IP: li vede solo chi gestisce l\'app per capire cosa migliorare, e si cancellano da soli dopo 90 giorni. Se usi «Segnala un problema», parte il testo che scrivi insieme a telefono, sistema, misura dello schermo, versione del gioco e sezione: lo legge solo chi gestisce l\'app. Per la <b>classifica generale</b> del gioco le coppe le tiene il server: ogni partita che conta ha un numero, con le scelte di gioco e com\'è finita, così il server può controllarla. Tutto questo se ne va se cancelli l\'account.'],
+    ['Se compri qualcosa nel gioco:', 'paghi ad Apple (App Store) o a Google (Google Play), non a noi: <b>carta e dati di pagamento non li vediamo e non li salviamo</b>. Sul tuo account si salvano il prodotto comprato, cosa conteneva, il numero della transazione dato dallo store, prezzo, valuta, paese, data e ora, e se poi è stato rimborsato. Servono a consegnarti quello che hai pagato una volta sola, ad aiutarti se qualcosa non arriva, a gestire i rimborsi e a tenere i conti.'],
     ['Chi ti ha invitato:', 'se ti iscrivi dal link di un altro giocatore, il tuo profilo si segna chi te l\'ha mandato. Serve solo a contare gli amici che ha portato (il badge «Reclutatore»): <b>agli altri si vede il numero, mai chi sono gli amici</b>. Vale solo per un account nuovo e non si cambia.'],
     'Non ci sono profilazione, tracciatori di terze parti né cookie di marketing. Nessun dato viene venduto o ceduto.',
     ['Lo spazio sponsor:', 'in home può comparire uno spazio comprato, dichiarato con la targhetta «Sponsor». <b>Non viene scelto in base a chi sei</b>: dipende solo dalla lega in cui stai guardando — è quello di tutta l\'app, uguale per tutti, oppure quello che un\'azienda ha comprato per quella lega, uguale per tutti quelli che ci giocano. Di quello spazio si contano due numeri al giorno — quante volte è comparso e quante è stato toccato — e basta: nessun identificativo, nessun indirizzo IP, nessuna riga che ti riguardi. Non si può risalire a te perché non c\'è niente da cui risalire.'],
@@ -102,6 +103,7 @@ export const privacy = {
       ${blocco('Su quale base', [
     ['Contratto:', 'account, squadra, rose, formazioni e punteggi. Sono quello che ti serve per giocare: senza, l\'app non può darti il servizio che hai chiesto iscrivendoti.'],
     ['Contratto, anche:', 'gli ordini dello shop: senza nome, recapito e indirizzo non si può consegnare quello che hai comprato.'],
+    ['Contratto, e obblighi di legge:', 'gli acquisti nel gioco: servono a consegnarli e, dove la legge lo chiede, a tenere i conti delle vendite.'],
     ['Legittimo interesse:', 'il registro delle modifiche del Giudice Dati, i log tecnici del server e i rapporti d\'errore dell\'app, per tenere in piedi il servizio, correggerne i difetti e poter dimostrare come è stato calcolato un voto contestato. E chi ti ha invitato, per riconoscere a chi porta amici il badge «Reclutatore». E il giorno in cui apri l\'app, con il totale di quante volte si apre ogni sezione, per capire se il servizio funziona e migliorarlo.'],
     ['Consenso:', 'solo per quello che scegli tu, come caricare una foto come stemma. Lo puoi togliere quando vuoi rimuovendo la foto.'],
   ])}
@@ -111,13 +113,15 @@ export const privacy = {
     ['Classifica generale del gioco in prova:', 'chi ci gioca vede, nella classifica di tutti i giocatori, il nome che usi nell\'app, le tue coppe e il tuo posto. Nient\'altro: né squadra, né lega, né e-mail.'],
     ['Reclutatori:', 'accanto alla tua squadra gli altri vedono il badge «Reclutatore» e quanti amici hai portato. Ogni settimana chi ne ha portati di più può comparire nelle storie di Fantatitano su Instagram <b>col nome della squadra</b>, mai col tuo nome o la tua e-mail.'],
     ['Fornitori:', 'il fornitore della banca dati e degli accessi, con server nell\'Unione Europea, tratta i dati per conto di chi gestisce l\'app, come responsabile del trattamento, e non li usa per sé.'],
+    ['Apple e Google, se compri nel gioco:', 'il pagamento lo gestiscono loro, con le loro regole sulla privacy. Il nostro server chiede allo store solo se quella transazione è pagata o rimborsata, col numero che lo store le ha dato: non gli manda né il tuo nome né la tua e-mail.'],
     ['YouTube:', 'gli highlights stanno sul canale della FSGC. Nessuna richiesta parte verso Google finché non tocchi play su un video; da quel momento Google vede il tuo indirizzo IP e cosa stai guardando, secondo le sue regole, non le nostre. Il dettaglio è in <a href="#/archiviazione">Cookie e memoria locale</a>.'],
   ])}
       ${blocco('Dove sta e per quanto', [
     rigaDove(),
     ['Per quanto:', 'finché la tua squadra esiste in una lega. Eliminata la lega o il tuo profilo, i dati vanno via con loro. Il registro delle modifiche ai voti resta finché resta la lega, in forma anonima rispetto a chi non ne fa più parte.'],
     ['Gli ordini dello shop:', 'restano finché servono a consegnarli e per quanto chiede la legge sulle vendite; se cancelli l\'account se ne vanno con lui.'],
-    ['Il gioco in prova:', 'i progressi del gioco restano finché c\'è il tuo account; i momenti segnati durante la prova si cancellano da soli dopo 90 giorni; le segnalazioni restano finché servono a correggere il gioco; le coppe della classifica generale restano finché c\'è il tuo account, le partite che contano si cancellano da sole dopo 30 giorni. Se cancelli l\'account se ne va tutto.'],
+    ['Il gioco in prova:', 'i progressi del gioco restano finché c\'è il tuo account; i momenti segnati durante la prova si cancellano da soli dopo 90 giorni; le segnalazioni restano finché servono a correggere il gioco; le coppe della classifica generale restano finché c\'è il tuo account, le partite che contano si cancellano da sole dopo 30 giorni. Se cancelli l\'account se ne va tutto, tranne quello che trovi qui sotto sugli acquisti.'],
+    ['Gli acquisti nel gioco:', 'restano finché c\'è il tuo account. Se lo cancelli resta solo la riga della vendita, <b>senza più il collegamento col tuo account</b>: prodotto, contenuto, numero della transazione, prezzo, paese e data. Serve ai conti e a non consegnare due volte lo stesso acquisto.'],
     'Il listone, il calendario e i tabellini del campionato non sono dati personali tuoi: sono dati statistici ricavati dai referti pubblici della FSGC.',
     '<b>Se giochi nel campionato:</b> nome e prestazioni dei calciatori compaiono per descrivere le partite. Dalla pagina <a href="#/giocatori">Per i calciatori</a> (fantatitano.site/#/giocatori) puoi dirci che sei d\'accordo, anche per iniziative con sponsor (una scelta a parte, facoltativa), oppure chiedere di non comparire: diventi «Giocatore», con ruolo e squadra. Per quel «sì» la base è il tuo consenso, che puoi ritirare quando vuoi; sotto i 18 anni serve anche un genitore. Vale solo dopo che abbiamo verificato che sei tu, con un codice che ci mandi dal tuo Instagram o che ci conferma la tua società.',
     '<b>Cosa teniamo di quella richiesta:</b> la scelta, nome, squadra, il profilo Instagram se lo dai, se sei maggiorenne (e il nome del genitore), un contatto se lo lasci, data e ora, l\'indirizzo IP e il tipo di dispositivo da cui hai inviato, la versione del testo che hai letto, come l\'abbiamo verificata e lo screenshot del messaggio di verifica. Ogni passaggio (invio, verifica, ritiro) resta in un registro che non si modifica. Serve a dimostrare, se qualcuno lo chiede, che il consenso c\'è ed è tuo. Lo legge solo chi gestisce l\'app. Lo teniamo finché il consenso vale e per 2 anni dopo un ritiro.',
@@ -153,7 +157,7 @@ export const termini = {
   render() {
     return `<main class="a-body">
       ${blocco('Cos\'è', [
-    'Fantatitano è un gioco fra amici sul campionato di San Marino. È gratuito, non ci sono acquisti, abbonamenti né premi in denaro.',
+    'Fantatitano è un gioco fra amici sul campionato di San Marino. È gratuito: non ci sono abbonamenti né premi in denaro. Si paga solo quello che scegli di comprare: i prodotti dello shop e, dove sono disponibili, i contenuti digitali facoltativi del gioco.',
     'Per il momento non è affiliato alla FSGC né alle società del campionato, e non ne rappresenta le posizioni.',
   ])}
       ${blocco('Di chi è l\'app', [
@@ -175,6 +179,16 @@ export const termini = {
     'Il Giudice Dati inserisce gli eventi e congela le giornate. Fino al congelamento puoi aprire una contestazione; dopo, la giornata non si tocca più.',
     'Chi amministra può cambiare alcune opzioni di regolamento a lega in corso: quando succede, le giornate non ancora congelate vengono ricalcolate. L\'app lo dice a chi sta per farlo.',
   ])}
+      ${blocco('Acquisti nel gioco', [
+    'Nel gioco possono esserci <b>contenuti digitali a pagamento</b>, come casse con dentro carte, monete e diamanti di gioco. Sono facoltativi: si può giocare anche senza comprare niente. Chi compra può far crescere le sue carte più in fretta.',
+    '<b>Il contenuto di una cassa è casuale.</b> Le probabilità si possono leggere prima di comprare, accanto a ogni cassa.',
+    'Il prezzo è quello che mostra l\'App Store o Google Play prima della conferma. Il pagamento lo gestisce lo store, con le sue condizioni. La cassa si apre appena lo store conferma il pagamento.',
+    'Quello che trovi nelle casse si usa solo nel gioco, sul tuo account: non si può vendere, scambiare con denaro o passare ad altri.',
+    `<b>Se hai meno di 18 anni</b>, compra solo col permesso di un genitore o di chi ne fa le veci. App Store e Google Play permettono ai genitori di approvare ogni acquisto.`,
+    '<b>Rimborsi:</b> si chiedono allo store dove hai pagato, che decide secondo le sue regole e la legge. Se un acquisto viene rimborsato, togliamo dal tuo account quello che conteneva; se l\'avevi già usato per far salire di livello una carta, la carta scende.',
+    `Hai pagato e non è arrivato niente? Riapri il gioco: di solito la cassa arriva da sola. Se no scrivi a ${esc(CONTATTO)} col numero dell'ordine che trovi nella ricevuta dello store.`,
+    'Per migliorare l\'equilibrio del gioco le carte e le probabilità possono cambiare nel tempo: valgono quelle mostrate quando compri.',
+  ])}
       ${blocco('Cosa ci si aspetta da te', [
     'Le squadre e i nomi che scegli li vedono gli altri: niente insulti, niente nomi che prendano di mira qualcuno, niente riferimenti che una persona della lega non gradirebbe vedere associati a sé.',
     'Le foto che carichi come stemma devono essere tue o libere da usare. Caricandole confermi di averne il diritto e permetti agli altri della lega di vederle, nient\'altro.',
@@ -187,6 +201,7 @@ export const termini = {
       ${blocco('Chiudere', [
     'Puoi uscire da una lega quando vuoi da Partecipanti. Chi ha creato la lega può eliminarla, e sparisce per tutti.',
     'Per cancellare l\'account c\'è un bottone in Profilo: se ne vanno account, squadre, rose, formazioni, contestazioni e i dati del gioco in prova. Resta il registro delle modifiche ai voti, senza più il tuo nome attaccato — è la prova di come è venuto fuori un punteggio e serve agli altri della lega.',
+    'Cancellando l\'account perdi anche i progressi del gioco e quello che avevi comprato: non si possono recuperare. Resta solo la riga delle vendite, senza più il collegamento col tuo account.',
   ])}
       ${blocco('Legge e modifiche', [
     TITOLARE.paese
@@ -240,6 +255,7 @@ export const cancella = {
   ])}
       ${blocco('Cosa resta, e perché non è una dimenticanza', [
     'Il <b>registro delle modifiche ai voti</b> e chi ha congelato una giornata restano, <b>senza più il tuo nome attaccato</b>: sono la prova di come è venuto fuori un punteggio, e servono agli altri della lega, non a te.',
+    'Se hai <b>comprato qualcosa nel gioco</b>, resta la riga della vendita (prodotto, numero della transazione, prezzo e data), <b>senza più il collegamento col tuo account</b>: serve ai conti e a non consegnare due volte lo stesso acquisto. I progressi del gioco e quello che avevi comprato invece si cancellano.',
     'I <b>risultati delle giornate già chiuse</b> restano nella storia della lega, per la stessa ragione: una classifica a cui si tolgono le partite giocate non è più una classifica.',
   ])}
       ${blocco('Un caso in cui la cancellazione si ferma', [

@@ -12,4 +12,6 @@ export const PARTITI = {
   libertas_5: {},                         // Alex De Biagi (comunicato Libertas, 24/12)
   libertas_6: { verso: 'Cesenatico' },    // Angelo Gregorio (comunicato Libertas, 24/12)
   libertas_21: { verso: 'Santarcangelo' }, // Osagie Osayande (altarimini, 18/12)
+  domagnano_24: { verso: 'Rimini' },      // Scott Arlotti (RTV 28 e 30/12, Carlino 29/12; in campo il 30/12)
+  pennarossa_13: { verso: 'Rimini' },     // Soufiane Belward (RTV 28/12: tesserato; in campo il 30/12)
 };

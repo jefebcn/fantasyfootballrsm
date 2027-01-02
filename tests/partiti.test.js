@@ -12,6 +12,8 @@ const g = (id) => players.find((p) => p.id === id);
 test('i partiti esistono nel listone e sono fuori dal campionato', () => {
   for (const id of Object.keys(PARTITI)) assert.equal(g(id)?.isActive, false, id);
   assert.deepEqual(['libertas_5', 'libertas_6', 'libertas_21'].map((id) => g(id).lastName), ['De Biagi', 'Gregorio', 'Osayande']);
+  // due gennaio: il Rimini pesca nel campionato. Nel listone c'e' anche un altro Arlotti (Diego, Libertas), che resta
+  assert.deepEqual(['domagnano_24', 'pennarossa_13'].map((id) => [g(id).firstName, g(id).lastName, g(id).verso]), [['Scott', 'Arlotti', 'Rimini'], ['Soufiane', 'Belward', 'Rimini']]);
   assert.match(validaAcquisto({ rosa: [], crediti: 500, player: g('libertas_6'), prezzo: 15 })[0], /Fuori dal campionato/);
 });
 

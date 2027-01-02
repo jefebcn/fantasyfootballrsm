@@ -3,6 +3,7 @@ import { esc, fmt, icon, crest, roleChip, avatar, evTiles, pic, voteRow, dateIt,
 import { videoDi } from '../video.js';
 import { figura } from '../personaggio.js';
 import { etichettaLive } from '../live.js';
+import { clubNella } from '../trasferiti.js';
 
 /** Nella testata dello scontro il personaggio di chi l'ha scelto; se ce l'ha
  *  solo l'altro, qui lo stemma alla stessa altezza, se no i nomi non stanno
@@ -12,7 +13,7 @@ const testaTm = (m, altro) => figura(m, 'fig-tm')
 
 let tab = 'campo';
 const P = (id) => S.playersById.get(id);
-const club = (id) => S.clubsById.get(P(id).clubId);
+const club = (id, n) => S.clubsById.get(clubNella(P(id), n));
 
 /**
  * CHI DEVE ANCORA GIOCARE (Alex, 24/10: «perché si vedono tutti S.V. col
@@ -23,13 +24,13 @@ const club = (id) => S.clubsById.get(P(id).clubId);
  * hanno ancora giocato, con l'ora della partita.
  */
 export function attese(n) {
-  const m = new Map();
+  const m = new Map(); m.giornata = n;
   for (const x of S.matchesOf(n)) if (x.status !== 'played') { m.set(x.homeClubId, x.kickoffAt); m.set(x.awayClubId, x.kickoffAt); }
   return m;
 }
 // partita gia' cominciata ma senza referto ancora: non e' piu' "sab 15:00", e' in attesa del voto
 const ora = (iso) => (!iso ? t('da giocare') : new Date(iso) <= S.now() ? t('in attesa') : `${dateIt(iso).split(' ')[0]} ${timeIt(iso)}`);
-const inAttesa = (attesa, id) => attesa.has(P(id)?.clubId);
+const inAttesa = (attesa, id) => attesa.has(clubNella(P(id), attesa.giornata));
 
 /**
  * CON CHI GIOCA (Alex, 27/11: «come in quella pubblica, sotto il nome di che
@@ -39,7 +40,7 @@ const inAttesa = (attesa, id) => attesa.has(P(id)?.clubId);
  * Senza giornata (la formazione di un altro) non si mette niente.
  */
 export function contro(id, n) {
-  const c = P(id)?.clubId; if (!c || !n) return '';
+  const c = clubNella(P(id), n); if (!c || !n) return '';
   const mio = S.clubsById.get(c); const m = S.matchesOf(n).find((x) => x.homeClubId === c || x.awayClubId === c);
   if (!m) return `<i class="avv riposo">${esc(mio.shortName)} · ${t('riposa')}</i>`;
   const casa = m.homeClubId === c; const o = S.clubsById.get(casa ? m.awayClubId : m.homeClubId);
@@ -60,16 +61,16 @@ export function fieldTeam(res, ratings, evs, mirrored, attesa = new Map(), n = 0
     ind.push(evTiles(evs[shown] || []).replace(/style="[^"]*"/g, ''));
     // in diretta (083): la pastiglia col puntino rosso, perche' quel voto cambia ancora
     const vivo = !row.official && ratings.get(shown)?.live;
-    const pill = aspetta ? `<span class="pill attesa"><span>${ora(attesa.get(P(shown).clubId))}</span></span>` : row.official ? `<span class="pill sv"><span>S.V.</span><span>${fmt(row.fantaVote)}</span></span>` : `<span class="pill${vivo ? ' live' : ''}"><span>${fmt(row.baseVote)}</span><span>${fmt(row.fantaVote)}</span></span>`;
+    const pill = aspetta ? `<span class="pill attesa"><span>${ora(attesa.get(clubNella(P(shown), attesa.giornata)))}</span></span>` : row.official ? `<span class="pill sv"><span>S.V.</span><span>${fmt(row.fantaVote)}</span></span>` : `<span class="pill${vivo ? ' live' : ''}"><span>${fmt(row.baseVote)}</span><span>${fmt(row.fantaVote)}</span></span>`;
     const cap = row.isCaptain ? '<span class="cap">C</span>' : (res.lineup.viceCaptainId === shown && !row.isCaptain ? '<span class="cap">V</span>' : '');
-    return `<div class="ps" style="--tc:${club(shown).color}"><span class="av faccia">${cap}${avatar(p, club(shown))}${roleChip(row.role)}</span><span class="ind">${ind.join('')}</span>${pill}<b>${esc(p.lastName)}${row.subFor ? ` <small>(x ${esc(P(row.subFor).lastName)})</small>` : ''}</b>${contro(shown, n)}</div>`;
+    return `<div class="ps" style="--tc:${club(shown, attesa.giornata).color}"><span class="av faccia">${cap}${avatar(p, club(shown, attesa.giornata))}${roleChip(row.role)}</span><span class="ind">${ind.join('')}</span>${pill}<b>${esc(p.lastName)}${row.subFor ? ` <small>(x ${esc(P(row.subFor).lastName)})</small>` : ''}</b>${contro(shown, n)}</div>`;
   }).join('')}</div>`).join('');
 }
 export function benchCol(res, ratings, attesa = new Map()) {
   const inUse = new Set(res.rows.map((r) => r.playerId));
   return res.lineup.bench.map((id) => { const r = ratings.get(id); const p = P(id);
-    const v = !inUse.has(id) && !r && inAttesa(attesa, id) ? `<span class="vpill attesa"><span>${ora(attesa.get(p.clubId))}</span></span>` : inUse.has(id) ? `<span class="vpill"><span>${fmt(r.baseVote)}</span><span>${fmt(r.fantaVote)}</span></span>` : !r || r.isSV ? (r?.svReason?.includes('rinviata') ? `<span class="vpill sv"><span>S.V.</span><span>${t('rinv.')}</span></span>` : '<span class="no">⊘</span>') : `<span class="vpill"><span>${fmt(r.baseVote)}</span><span>${fmt(r.fantaVote)}</span></span>`;
-    return `<div class="b2">${roleChip(p.role)}<span class="nm"><b>${esc(p.lastName)}${inUse.has(id) ? ` <i class="segno sm">${pic('sostituzione-in')}</i>` : ''}</b><span>${esc(club(id).name)}</span></span>${v}</div>`; }).join('');
+    const v = !inUse.has(id) && !r && inAttesa(attesa, id) ? `<span class="vpill attesa"><span>${ora(attesa.get(clubNella(p, attesa.giornata)))}</span></span>` : inUse.has(id) ? `<span class="vpill"><span>${fmt(r.baseVote)}</span><span>${fmt(r.fantaVote)}</span></span>` : !r || r.isSV ? (r?.svReason?.includes('rinviata') ? `<span class="vpill sv"><span>S.V.</span><span>${t('rinv.')}</span></span>` : '<span class="no">⊘</span>') : `<span class="vpill"><span>${fmt(r.baseVote)}</span><span>${fmt(r.fantaVote)}</span></span>`;
+    return `<div class="b2">${roleChip(p.role)}<span class="nm"><b>${esc(p.lastName)}${inUse.has(id) ? ` <i class="segno sm">${pic('sostituzione-in')}</i>` : ''}</b><span>${esc(club(id, attesa.giornata).name)}</span></span>${v}</div>`; }).join('');
 }
 
 /**

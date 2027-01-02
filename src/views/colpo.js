@@ -22,6 +22,7 @@ import * as E from '../engine.js';
 import { CLUBS } from '../data.js';
 import { esc, fmt, sec, dateIt, timeIt } from '../ui.js';
 import { SFIDE, COLPO, pacco, sfideOra } from '../natale.js';
+import { clubNella } from '../trasferiti.js';
 
 const SFIDA = 2;
 const GIORNATA = 13;
@@ -64,7 +65,7 @@ function voto(p, m) {
  */
 export function puntiIn(g, id) {
   const p = giocatori().get(id);
-  const m = p && S.base.matches.find((x) => x.matchday === g && (x.homeClubId === p.clubId || x.awayClubId === p.clubId));
+  const m = p && S.base.matches.find((x) => x.matchday === g && [x.homeClubId, x.awayClubId].includes(clubNella(p, g)));
   if (!m) return p ? 0 : null;
   if (E.SV_STATUSES.has(m.status)) return 0;
   if (m.status !== 'played') return null;
@@ -128,7 +129,7 @@ function carta(id, { on = false, tocca = false, spenta = false, i = 0 } = {}) {
   return `<${tag} class="nt-carta${on ? ' on' : ''}${spenta ? ' off' : ''}${appenaAperto ? ' entra' : ''}" style="--i:${i}"${tocca ? ` type="button" data-carta="${esc(id)}" aria-pressed="${on}"` : ''}>
     <small class="nt-ruolo">${esc(RUOLO[p.role] || '')}</small>
     <img class="nt-stemma" src="./media/stemmi/${encodeURIComponent(p.clubId)}-mini.webp" alt="" width="62" height="68" decoding="async">
-    <b>${esc(p.name)}</b><span class="nt-club">${esc(nomeSq(p.clubId))} · ${esc(avversario(p.clubId))}</span>
+    <b>${esc(p.name)}</b><span class="nt-club">${esc(nomeSq(clubNella(p, GIORNATA)))} · ${esc(avversario(clubNella(p, GIORNATA)))}</span>
     <span class="nt-num"><span><b>${s.n ? fmt(s.tot / s.n, 1) : '–'}</b>media</span><span><b>${s.gol}</b>gol</span></span>
     ${pt != null && on ? `<span class="nt-punti">${fmt(pt)} pt</span>` : ''}
   </${tag}>`;

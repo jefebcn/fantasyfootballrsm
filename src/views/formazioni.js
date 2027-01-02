@@ -1,6 +1,7 @@
 import * as S from '../state.js';
 import { esc, fmt, icon, crest, badge, dateIt, timeIt } from '../ui.js';
 import { giornateChiuse, nonTorna } from './formazione-di.js';
+import { clubNella } from '../trasferiti.js';
 
 /**
  * LE FORMAZIONI DI TUTTI (Alex, 23/10, girando un messaggio: «di solito nei
@@ -26,7 +27,7 @@ function voto(r, giocata = false) {
   return `<i class="fx-v${r.fantaVote >= 7 ? ' su' : r.fantaVote < 6 ? ' giu' : ''}">${fmt(r.fantaVote)}</i>`;
 }
 function undici(l, mie, voti, giocate = new Set()) {
-  const v = (p) => (voti ? voto(voti.get(p.id), giocate.has(p.clubId)) : '');
+  const v = (p) => (voti ? voto(voti.get(p.id), giocate.has(clubNella(p, giocate.giornata))) : '');
   const per = { P: [], D: [], C: [], A: [] };
   for (const id of (l.starters || []).filter(Boolean)) {
     const p = S.playersById.get(id); if (!p) continue;
@@ -56,7 +57,7 @@ export const formazioniTutte = {
     const mia = me ? S.savedLineup(n, me.id) : null;
     const mie = new Set(mia ? (mia.starters || []).filter(Boolean) : []);
     const voti = conVoti ? S.ratingsOf(n) : null;
-    const giocate = new Set(S.matchesOf(n).filter((x) => x.status === 'played').flatMap((x) => [x.homeClubId, x.awayClubId]));
+    const giocate = new Set(S.matchesOf(n).filter((x) => x.status === 'played').flatMap((x) => [x.homeClubId, x.awayClubId])); giocate.giornata = n;
     // chi ha piu' punti in cima quando ci sono i voti; prima, in ordine di nome
     const righe = S.base.managers.map((m) => {
       const l = S.savedLineup(n, m.id);

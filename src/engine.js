@@ -90,7 +90,9 @@ export function computeRating({ player, appearance, events, match, rules = DEFAU
   const minutes = appearance.minutesPlayed;
   if (minutes < rules.minMinutes && mine.length === 0) return sv(`meno di ${rules.minMinutes}' senza eventi`);
 
-  const isHome = player.clubId === match.homeClubId;
+  // la squadra di quella partita: chi ha cambiato maglia ha gia' dei voti con la vecchia
+  const suo = [match.homeClubId, match.awayClubId].includes(appearance.clubId) ? appearance.clubId : player.clubId;
+  const isHome = suo === match.homeClubId;
   const ownGoals = isHome ? match.homeGoals : match.awayGoals;
   const oppGoals = isHome ? match.awayGoals : match.homeGoals;
   const suspendedLate = match.status === 'suspended_after_45';
@@ -135,13 +137,13 @@ export function computeRating({ player, appearance, events, match, rules = DEFAU
     // chi e' arrivato al 90' c'era anche nel recupero
     const finoAllaFine = to >= 90 && (match.matchday ?? Infinity) >= (rules.recuperoAlPortiereDal ?? Infinity);
     const conceded = events.filter((e) =>
-      ((e.type === 'goal' && e.clubId !== player.clubId) || (e.type === 'own_goal' && e.clubId === player.clubId)) &&
+      ((e.type === 'goal' && e.clubId !== suo) || (e.type === 'own_goal' && e.clubId === suo)) &&
       e.minute >= from && (finoAllaFine || e.minute <= to)).length;
     if (conceded) add(`Gol subiti × ${conceded}`, rules.goalConcededGK * conceded);
   }
 
   if (rules.decisiveGoal && goals && !suspendedLate) {
-    const dec = golDecisivo(events, player.clubId, oppGoals);
+    const dec = golDecisivo(events, suo, oppGoals);
     if (dec && dec.playerId === player.id) add('Gol decisivo', rules.decisiveGoal, dec.nota);
   }
 

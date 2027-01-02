@@ -6,6 +6,7 @@ import * as M from '../formazione-mosse.js';
 import { chiediDopoIlSalvataggio } from './chiedi-avvisi.js';
 import { vibra, formazioneConfermata } from '../nativo.js';
 import { cornice, contaCornice } from '../sponsor-cornice.js';
+import { clubNella } from '../trasferiti.js';
 
 let draft = null; let draftFor = null;
 // la formazione com'era all'apertura (gia' sistemata) o all'ultima conferma: per formazioneInSospeso
@@ -118,7 +119,7 @@ const fmTesto = (id) => { const r = fmDi(id); return r.media == null ? '<span cl
  */
 let nAvv = 0;
 export function avversario(id, n = nAvv) {
-  const c = P(id)?.clubId; if (!c || !n) return null;
+  const c = clubNella(P(id), n); if (!c || !n) return null;
   const m = S.matchesOf(n).find((x) => x.homeClubId === c || x.awayClubId === c);
   if (!m) return { riposo: true };
   const casa = m.homeClubId === c; const club = S.clubsById.get(casa ? m.awayClubId : m.homeClubId);

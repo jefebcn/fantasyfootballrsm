@@ -12,6 +12,7 @@ import { LISTONE } from './listone-dati.js';
 import { CALENDARIO, GIORNATE } from './calendario-dati.js';
 import { LISTONE_EXTRA } from './listone-extra.js';
 import { PARTITI } from './partiti.js';
+import { TRASFERITI, squadreDelReferto } from './trasferiti.js';
 import { REFERTI } from './eventi-dati.js';
 
 /**
@@ -29,7 +30,7 @@ export function presenzeDalReferto(r, m, nuovoId = (() => { let n = 0; return ()
     const q = Math.min(90, Math.max(1, min));
     uscitoAl.set(fuori, q); entratoAl.set(dentro, q);
   }
-  const squadraDi = (pid) => (pid.startsWith(`${m.homeClubId}_`) ? m.homeClubId : m.awayClubId);
+  const squadraDi = squadreDelReferto(r, m.homeClubId, m.awayClubId, m.matchday);
   const visti = new Set();
   (r.titolari || []).flat().forEach((pid) => {
     if (visti.has(pid)) return; visti.add(pid);
@@ -193,6 +194,8 @@ export function buildSeason(_seed = 20262027) {
   for (const p of players) if (RUOLO_CORRETTO[p.id]) p.role = RUOLO_CORRETTO[p.id];
   // Chi ha lasciato il campionato (src/partiti.js): resta in elenco, non si compra e non si schiera.
   for (const p of players) if (PARTITI[p.id]) { p.isActive = false; p.verso = PARTITI[p.id].verso || null; }
+  // Chi ha cambiato squadra dentro il campionato (src/trasferiti.js): stesso id, squadra nuova.
+  for (const p of players) { const tr = TRASFERITI[p.id]; if (tr) Object.assign(p, { primaClubId: p.clubId, dallaGiornata: tr.dalla, clubId: tr.a }); }
 
   // Omonimi veri: la Folgore ha due Garcia Rufer, Azael e Augusto, che
   // abbreviati sarebbero entrambi «Rufer A.». Dove il cognome con la sola

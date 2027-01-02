@@ -41,6 +41,9 @@ ERRORE, FINE. In pagine/ l'HTML di ogni partita a ogni cambio dei gol.
 import argparse, importlib.util, json, pathlib, shutil, subprocess, sys, time
 from datetime import datetime
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from trasferiti import club_di  # noqa: E402
+
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('fsgc', RADICE / 'scripts' / 'importa-fsgc.py')
 fsgc = importlib.util.module_from_spec(spec)
@@ -305,7 +308,7 @@ def main():
             # una seconda storia. Il minuto e il marcatore restano nella storia.
             gol, conta, dettagli = {}, {}, {}
             for m, pid, tipo in sorted((m, pid, tipo) for pid, m, tipo in t['eventi'] if tipo in ('goal', 'own_goal')):
-                suo = pid.rsplit('_', 1)[0]
+                suo = club_di(pid, c['g'], t, c['casa'], c['ospite'])
                 sq = suo if tipo == 'goal' else (c['ospite'] if suo == c['casa'] else c['casa'])
                 conta[sq] = conta.get(sq, 0) + 1
                 gol[f"{chiave}-{sq}-{conta[sq]}"] = f"{chiave}-{m}-{pid}"

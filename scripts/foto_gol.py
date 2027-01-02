@@ -29,6 +29,9 @@ import re
 import sys
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from trasferiti import TRASFERITI  # noqa: E402
+
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 SITO = 'https://www.fsgc.sm'
 ELENCO = SITO + '/it/news/campionato-sammarinese/9'
@@ -146,7 +149,8 @@ def poster_per(pid):
     """Il poster di pid, o None (portieri e giocatori senza foto sicure): allora
     la storia esce come prima, con la foto. Lo stesso se non si scarica."""
     x = _elenco('poster-gol.json').get(pid)
-    if not x:
+    # Chi ha cambiato squadra ha il poster con la maglia vecchia: si rifa', poi «club» con la nuova.
+    if not x or (pid in TRASFERITI and x.get('club') != TRASFERITI[pid][0]):
         return None
     return {**x, 'id': f'poster_{pid}', 'tipo': 'poster', 'foto': f'{POSTER}/{pid}.jpg', 'credito': 'sul poster'}
 
@@ -166,11 +170,12 @@ def foto_per(pid, articoli=None, tutti=None, usate=()):
     # che esca con la persona giusta e che si veda»): meglio la foto di squadra.
     # usate: le foto gia' uscite in questa giornata (la doppietta di Hassler,
     # 13/12, era uscita con la stessa foto del primo gol): si passa alla dopo.
+    # Le foto con la maglia di prima non valgono: servono nuove, con «club» della squadra nuova.
     foto = [y for y in _elenco('foto-giocatori.json').get(pid, [])
-            if (y.get('fronte') or y.get('verificata')) and not y.get('scartata') and y.get('id') not in usate]
+            if (pid not in TRASFERITI or y.get('club') == TRASFERITI[pid][0]) and (y.get('fronte') or y.get('verificata')) and not y.get('scartata') and y.get('id') not in usate]
     for x in sorted(foto, key=lambda y: not y.get('fronte'))[:1]:
         return {**x, 'tipo': 'giocatore'}
-    club = (tutti or {}).get(pid, (None, None, pid.rsplit('_', 1)[0]))[2]
+    club = TRASFERITI[pid][0] if pid in TRASFERITI else (tutti or {}).get(pid, (None, None, pid.rsplit('_', 1)[0]))[2]
     return foto_squadra(club)
 
 

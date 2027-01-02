@@ -2,6 +2,7 @@ import * as S from '../state.js';
 import { esc, fmt, icon, crest, badge, dateIt, timeIt } from '../ui.js';
 import { fieldTeam, benchCol, campoProbabile, attese } from './live.js';
 import { figura } from '../personaggio.js';
+import { clubNella } from '../trasferiti.js';
 
 /**
  * LA FORMAZIONE DI UN ALTRO (Alex, 11/10: «che i partecipanti alla lega
@@ -85,7 +86,7 @@ export const formazioneDi = {
       const ratings = S.ratingsOf(n);
       const evs = {}; for (const mt of S.matchesOf(n)) for (const e of S.eventsOf(mt.id)) (evs[e.playerId] ||= []).push(e);
       const aspettano = attese(n);
-      const daGiocare = res.rows.filter((row) => row.official && aspettano.has(S.playersById.get(row.playerId)?.clubId)).length;
+      const daGiocare = res.rows.filter((row) => row.official && aspettano.has(clubNella(S.playersById.get(row.playerId), n))).length;
       campo = `<div class="field fd-campo">${fieldTeam(res, ratings, evs, true, aspettano)}<span class="box bot"></span></div>`;
       panchina = `<div class="bench2">${benchCol(res, ratings, aspettano)}</div>`;
       totale = `<div class="a-card fd-tot"><span>${daGiocare ? `Fantapunti finora <small>· ${daGiocare === 1 ? '1 deve ancora giocare' : `${daGiocare} devono ancora giocare`}</small>` : 'Fantapunti'}</span><b>${fmt(res.total)}</b></div>`;

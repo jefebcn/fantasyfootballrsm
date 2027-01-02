@@ -21,6 +21,7 @@ import { CLUBS } from '../data.js';
 import { esc, fmt, sec, dateIt, timeIt } from '../ui.js';
 import { COPPIA, pacco, coppiaInSospeso, dimenticaCoppia } from '../natale.js';
 import { puntiIn, stagioneFino, calendario } from './colpo.js';
+import { clubNella } from '../trasferiti.js';
 
 const SFIDA = 3;
 const GIORNATA = 14;
@@ -100,7 +101,7 @@ function carta(id, { on = false, tocca = false, spenta = false, i = 0, mini = fa
   return `<${tag} class="nt-carta${on ? ' on' : ''}${spenta ? ' off' : ''}${mini ? ' mini' : ''}${appenaAperto && !mini ? ' entra' : ''}" style="--i:${i}"${tocca ? ` type="button" data-carta="${esc(id)}" aria-pressed="${on}"` : ''}>
     <small class="nt-ruolo">${esc(RUOLO[p.role] || '')}</small>
     <img class="nt-stemma" src="./media/stemmi/${encodeURIComponent(p.clubId)}-mini.webp" alt="" width="62" height="68" decoding="async">
-    <b>${esc(p.name)}</b><span class="nt-club">${esc(nomeSq(p.clubId))} · ${esc(avversario(p.clubId))}</span>
+    <b>${esc(p.name)}</b><span class="nt-club">${esc(nomeSq(clubNella(p, GIORNATA)))} · ${esc(avversario(clubNella(p, GIORNATA)))}</span>
     <span class="nt-num"><span><b>${s.n ? fmt(s.tot / s.n, 1) : '–'}</b>media</span><span><b>${s.gol}</b>gol</span></span>
     ${pt != null && on ? `<span class="nt-punti">${fmt(pt)} pt</span>` : ''}
   </${tag}>`;

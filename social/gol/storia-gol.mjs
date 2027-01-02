@@ -19,13 +19,13 @@
  * la sua sigla, disegnato qui.
  */
 import { buildSeason, mulberry32 } from '../../src/data.js';
+import { squadreDelReferto } from '../../src/trasferiti.js';
 import { CALENDARIO } from '../../src/calendario-dati.js';
 import { REFERTI } from '../../src/eventi-dati.js';
 
 const STAGIONE = buildSeason();
 const GIOCATORI = new Map(STAGIONE.players.map((p) => [p.id, p]));
 const CLUB = new Map(STAGIONE.clubs.map((c) => [c.id, c]));
-const clubDi = (pid) => GIOCATORI.get(pid)?.clubId || pid.replace(/_\d+$/, '');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /** Alex 03/12: una riga piccola in fondo a ogni contenuto, per pararsi. */
@@ -38,7 +38,7 @@ const NOTA = 'Contenuto a fini statistici e informativi · dati dai referti uffi
  */
 export function golDelReferto(r) {
   const ev = [...r.eventi].reverse();
-  const out = [];
+  const out = []; const clubDi = squadreDelReferto(r, r.casa, r.ospite, r.g);
   for (const [pid, minuto, tipo] of ev) {
     if (tipo !== 'goal' && tipo !== 'own_goal') continue;
     const suo = clubDi(pid);

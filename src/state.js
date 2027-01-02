@@ -16,6 +16,7 @@ import { appleMostrabile, appleNativo, accediNativo, annullato } from './apple.j
 import { t } from './lingua.js';
 import { origine } from './origine.js';
 import { mappaLive, chiaveLive, partitaLive, presenzeLive } from './live.js';
+import { clubNella } from './trasferiti.js';
 
 const PREFS_KEY = 'fcs:prefs';
 export const base = buildSeason();
@@ -2257,7 +2258,7 @@ export function rendimento(playerId, fino = currentMatchday()) {
     const ev = { goal: 0, assist: 0, assist_set: 0, own_goal: 0, yellow: 0, second_yellow: 0, red_direct: 0, pen_saved: 0, pen_missed: 0, pen_won: 0, pen_conceded: 0 };
     for (let n = 1; n <= fino; n++) {
       const r = ratingsOf(n).get(playerId);
-      const m = matchesOf(n).find((x) => p && (x.homeClubId === p.clubId || x.awayClubId === p.clubId));
+      const m = matchesOf(n).find((x) => p && [x.homeClubId, x.awayClubId].includes(clubNella(p, n)));
       // Una giornata senza partita della sua squadra (riposo, rinvio) non e'
       // un'assenza: non entra nel conto e non finisce nel grafico.
       if (!m || m.status === 'scheduled') continue;

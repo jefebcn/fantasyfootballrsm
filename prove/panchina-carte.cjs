@@ -39,8 +39,9 @@ const ok = [], ko = []; const et = (c, t) => (c ? ok : ko).push(t);
   await p.evaluate(() => { location.hash = '#/rosa/formazione'; }); await w(1200);
 
   const stato = () => p.evaluate(async () => {
-    const S = await import('/src/state.js'); const ruolo = (n) => S.rosterOf(S.me().id).find((x) => x.player.lastName === n)?.player.role;
-    const carte = (s) => [...document.querySelectorAll(s)].map((x) => { const n = x.querySelector('b').textContent; return { n, r: ruolo(n), num: x.querySelector('.num')?.textContent || '', k: x.querySelector('[data-bench]')?.dataset.bench, id: x.querySelector('[data-trib]')?.dataset.trib }; });
+    // il ruolo si legge dal bollino della carta: dal cognome no, la rosa e' estratta a caso e due
+    // omonimi con ruoli diversi (Grandoni, Gori, Zavoli…) davano alla carta il ruolo dell'altro
+    const carte = (s) => [...document.querySelectorAll(s)].map((x) => { const n = x.querySelector('b').textContent; return { n, r: x.querySelector('.rl')?.textContent.trim(), num: x.querySelector('.num')?.textContent || '', k: x.querySelector('[data-bench]')?.dataset.bench, id: x.querySelector('[data-trib]')?.dataset.trib }; });
     return { panca: carte('.panca .carta:not(.vuota)'), trib: carte('.tribuna .carta'), campo: [...document.querySelectorAll('[data-slot]')].map((x) => ({ s: x.dataset.slot, n: x.querySelector('b').textContent })) };
   });
   const centro = (sel, q = 0.5) => p.evaluate(([s, f]) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * f }; }, [sel, q]);
